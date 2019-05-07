@@ -1,4 +1,4 @@
-// LINT_TAG A44120DDC413544EE4EB7177E621ABCB44B9B47043A73FE7F58F6B807CD7EC08
+// LINT_TAG 9C8AB6F6EAA84D9E7975F628DB4C42295591191F5FF7A6A5AA5FD20EBB77038A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -11,7 +11,7 @@ import { openCorrectiveActionFindForm } from '../../../common/correctiveActionFi
 
 class dmReleaseController extends dmProcessController {
     constructor(dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super('dmRelease',dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
+        super('dmRelease', dmReleaseService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = dmprocessdomain;
@@ -59,7 +59,7 @@ class dmReleaseController extends dmProcessController {
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
 
-        if(this.userData.menuAccessMap.DMtsRelease659.accessType === "E" && this.domain.screenViewOnly == false){
+        if (this.userData.menuAccessMap.DMtsRelease659.accessType === "E" && this.domain.screenViewOnly == false) {
             this.isStatusViewOnly = false;
         } else {
             this.isStatusViewOnly = true;
@@ -82,17 +82,17 @@ class dmReleaseController extends dmProcessController {
 
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        }); 
+        });
 
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
 
         this.ncStdDisElement = {
-            "id": "tancstddis",
+            "id":         "tancstddis",
             "isReadOnly": true,
             "dataSource": this,
-            "bindValue": "standardDispoModalValue"
+            "bindValue":  "standardDispoModalValue"
         };
 
         var displayAdminPane = false;
@@ -129,7 +129,7 @@ class dmReleaseController extends dmProcessController {
         }
         // if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
         //     this.canEditThisStatus = true;
-            this.activate();
+        this.activate();
         // }
         setTimeout(function () {
             self.dataLoading = false;
@@ -139,12 +139,11 @@ class dmReleaseController extends dmProcessController {
     activate() {
         super.activate();
         // this.initUISortingOptions();
-        this.loadDmReleaseGridWithData()
+        this.loadDmReleaseGridWithData();
         this.setDocumentAsPerDmSetUp();
     }
 
     setDocumentAsPerDmSetUp() {
-
         this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.todayDate);
         if (this.domain.dmTypeInDM) {
             if (this.domain.dmTypeInDM.forcePriorRevSuperseded === "T") {
@@ -158,9 +157,9 @@ class dmReleaseController extends dmProcessController {
     }
 
     verifyNoUpdate() {
+        this.domain.dmData.dmRecord.dateVerified = this.dateToFrmtDate(this.todayDate);
         if (this.domain.dmData.dmRecord.isVerified === 'T') {
             this.domain.dmData.dmRecord.verifiedBy = this.userData.loginId;
-            this.domain.dmData.dmRecord.dateVerified = this.dateToFrmtDate(this.todayDate);
         } else if (this.domain.dmData.dmRecord.isVerified === 'F') {
             this.domain.dmData.dmRecord.isVerified = null;
             this.domain.dmData.dmRecord.dateVerified = null;
@@ -181,42 +180,41 @@ class dmReleaseController extends dmProcessController {
         }
     }
 
-
     initAttachmentBars() {
         this.discrepancyAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "NC",
+            "isViewOnly":          false,
+            "moduleType":          "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.standardDispoAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "NC",
+            "isViewOnly":          false,
+            "moduleType":          "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.investigationAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "NC",
+            "isViewOnly":          false,
+            "moduleType":          "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.discrepancyAttachSettings);
@@ -239,7 +237,6 @@ class dmReleaseController extends dmProcessController {
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-
 
     enableDisableTaskPlanButton() {
         this.taskPlanEnable = true;
@@ -264,10 +261,10 @@ class dmReleaseController extends dmProcessController {
             let savePromise = this.saveData();
             savePromise.then(() => {
                 let params = {
-                    "currentLetter": this.ncLineItem.ncLetter,
-                    "fromState": this.$state.current.name,
+                    "currentLetter":    this.ncLineItem.ncLetter,
+                    "fromState":        this.$state.current.name,
                     "recordIsViewOnly": this.getIsStatusViewOnly(),
-                    "lineNumber": 1
+                    "lineNumber":       1
                 };
                 // this.$state.go('app.nonconformance.nctaskplan', params);
                 super.navigateToPage('nctaskplan', params);
@@ -289,29 +286,28 @@ class dmReleaseController extends dmProcessController {
         // }, () => {
         // });
         let params = {
-            'dmsn': this.domain.dmData.dmRecord.dmsn,
+            'dmsn':         this.domain.dmData.dmRecord.dmsn,
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
-            'dmStatus': this.domain.dmData.dmRecord.dmStatus
-        }
+            'dmStatus':     this.domain.dmData.dmRecord.dmStatus
+        };
         this.dataService.documentProcessToNextStatus(params)
-        .then( data => {
-            $log.info( 'Received: ', data );
-            if ( data.message ) {
-                this.$state.go( 'error', { "data": data.message } );
-            } else {
-                this.domain.setProcessEnabled(true);
-                this.domain.dmData.dmRecord = data.data.dmDocument;
-                if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                    this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                    this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.dmData.dmRecord.dmStatus === 'REL'){
-                    this.$state.go("app.documentmanagement.dmrelease");
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setProcessEnabled(true);
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
+                        this.$state.go("app.documentmanagement.dmapprovals");
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
+                        this.$state.go("app.documentmanagement.dmrelease");
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
+                        this.$state.go("app.documentmanagement.dmrelease");
+                    }
                 }
-            }
-        });
+            });
     }
-
 
     // Need memos loaded so we can do validation correctly
     preloadAllMemos() {
@@ -331,12 +327,12 @@ class dmReleaseController extends dmProcessController {
     processToNextNcStatus() {
         let self = this;
         let params = {
-            "ncsn": this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
+            "ncsn":                       this.ncRecord.ncsn,
+            "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode": this.ncRecord.ncLocation,
-            "isCreateApprovalGroup": false,
-            "loginId": this.userData.loginId
+            "locateCode":                 this.ncRecord.ncLocation,
+            "isCreateApprovalGroup":      false,
+            "loginId":                    this.userData.loginId
         };
         this.dmReleaseService.getNextStatusAssignTo(params).then(data => {
             if (data.message) {
@@ -350,7 +346,7 @@ class dmReleaseController extends dmProcessController {
                         self.processToNextStatus();
                     } else {
                         params = {
-                            "businessUnit": self.userData.businessUnit,
+                            "businessUnit":  self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
                         self.dmReleaseService.getApprovalData(params)
@@ -419,29 +415,29 @@ class dmReleaseController extends dmProcessController {
         if (params.docReviewDate !== null) {
             params.docReviewDate = this.dateToFrmtDate(this.domain.dmData.dmRecord.docReviewDate);
         }
-            this.dataService.saveOrUpdateDmDocument(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.message
-                    angular.element("#warningMess").modal("show");
-                } else if(data.data.dmDocument) {
-                    this.domain.dmData.dmRecord = data.data.dmDocument;
-                    this.saveDataDisable = true;
-                    this.domain.setProcessEnabled(false);
-                }
-            });
+        this.dataService.saveOrUpdateDmDocument(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.data.dmDocument) {
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                this.saveDataDisable = true;
+                this.domain.setProcessEnabled(false);
+            }
+        });
     }
 
     saveData() {
         let params = {
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
-            "businessUnit": this.domain.dmData.dmRecord.dmsn,
+            "dmsn":                this.domain.dmData.dmRecord.dmsn,
+            "businessUnit":        this.domain.dmData.dmRecord.dmsn,
             "dmNotificationsList": this.dmReleaseGridData,
-        }
+        };
         this.dataService.saveOrUpdateDmNotifications(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.message
+                this.warningMessage = data.message;
                 angular.element("#warningMessNcDiscrep").modal("show");
-            } else if(data.data.dmDocument) {
+            } else if (data.data.dmDocument) {
                 this.saveDataDisable = true;
             }
         });
@@ -458,15 +454,15 @@ class dmReleaseController extends dmProcessController {
         let params =
             {
                 "dmNotificationsPk": 0,
-                "dmsn": this.domain.dmData.dmRecord.dmsn,
-                "approvalGroup": null,
-                "businessUnit": this.userData.businessUnit,
-                "revision": 1,
-                "lastEscLoginid": '',
-                "docRev": this.domain.dmData.dmRecord.docRev,
-                "Status": '',
-                "isVerified": 'T',
-                "docReviewDate": null
+                "dmsn":              this.domain.dmData.dmRecord.dmsn,
+                "approvalGroup":     null,
+                "businessUnit":      this.userData.businessUnit,
+                "revision":          1,
+                "lastEscLoginid":    '',
+                "docRev":            this.domain.dmData.dmRecord.docRev,
+                "Status":            '',
+                "isVerified":        'T',
+                "docReviewDate":     null
             };
         this.dmReleaseGridData.push(params);
     }
@@ -508,7 +504,6 @@ class dmReleaseController extends dmProcessController {
         this.updateViews();
     }
 
-
     objectIsEmpty(obj) {
         return Object.keys(obj).length <= 0;
     }
@@ -529,7 +524,7 @@ class dmReleaseController extends dmProcessController {
         if (lineIndex > -1 && this.ncData.nclines.length > lineIndex) {
             let promise1 = this.loadDescMemoTextForLetter(lineIndex);
             let promise2 = this.loadInvestMemoTextForLetter(lineIndex);
-            Promise.all([promise1, promise2]).then(function () {
+            Promise.all([ promise1, promise2 ]).then(function () {
                 deferred.resolve([]);
             });
         } else {
@@ -545,9 +540,9 @@ class dmReleaseController extends dmProcessController {
             this.textLoadedSet.add(lineIndex);
             // Nonconformance Description
             let memoTextReqDto = {
-                "moduleType": "NC",
-                "rStatus": "A",
-                "mtsn": this.ncData.nclines[lineIndex].nclineMtsn,
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         this.ncData.nclines[lineIndex].nclineMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -645,9 +640,9 @@ class dmReleaseController extends dmProcessController {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType.dispPnValidate == "V") {
             let params = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit":       this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
-                "partNumber": this.ncLineItem.dispPn
+                "partNumber":         this.ncLineItem.dispPn
             };
             this.dmReleaseService.validatePartNum(params)
                 .then(data => {
@@ -678,7 +673,7 @@ class dmReleaseController extends dmProcessController {
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -686,7 +681,7 @@ class dmReleaseController extends dmProcessController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( self.dmReleaseGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
@@ -703,7 +698,7 @@ class dmReleaseController extends dmProcessController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if(col.dataField === 'approvalGroup') {
+                if (col.dataField === 'approvalGroup') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.approvalGroup) {
                             container.append(`${options.data.approvalGroup} `);
@@ -737,7 +732,7 @@ class dmReleaseController extends dmProcessController {
             //      this.newRecIndex = e.rowIndex;
             // }
             // e.component.selectRowsByIndexes(e.rowIndex);
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
         };
         gridConfig.onRowUpdating = ( e ) => {
@@ -753,9 +748,9 @@ class dmReleaseController extends dmProcessController {
             // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
             //     e.cancel = true;
             // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
+            let defer = $.Deferred();
+            this.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
             // }
         };
         return gridConfig;
@@ -763,26 +758,25 @@ class dmReleaseController extends dmProcessController {
 
     loadDmReleaseGridWithData() {
         this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
-        if(this.domain.dmData && this.domain.dmData.dmNotoficationsList){
+        if (this.domain.dmData && this.domain.dmData.dmNotoficationsList) {
             this.dmReleaseGridData = this.domain.dmData.dmNotoficationsList;
-        }else{
+        } else {
             this.dmReleaseGridData = [];
         }
-        
     }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -790,7 +784,7 @@ class dmReleaseController extends dmProcessController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -813,7 +807,6 @@ class dmReleaseController extends dmProcessController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -821,8 +814,8 @@ class dmReleaseController extends dmProcessController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
@@ -839,7 +832,6 @@ class dmReleaseController extends dmProcessController {
     openDmCategoryFormView() {
         openPersonApprovalGroupModal(this, "DM_APPROVALS");
     }
-    
 
     displayErrorMessage(message) {
         this.warningMessage = message;
