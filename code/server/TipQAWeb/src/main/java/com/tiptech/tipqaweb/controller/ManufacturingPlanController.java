@@ -1,4 +1,4 @@
-// LINT_TAG 4E5E33BFF742FDC366FF63517230E703A0D66C1D3F2168986706196041D549C9
+// LINT_TAG 21D71B9D13009CB04980322747F1EA7F5A310CB35FB14F7F18B1981D44D7FF44
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -434,6 +434,21 @@ public class ManufacturingPlanController {
         try{
             if(request != null && request.validate()){
                 response = manufacturingPlanService.createUpdatePlanApprovals(request);
+            }
+        } catch(Exception e){
+            response = new CreateUpdatePlanApprovalRequestDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/sortPlanApprovals", method = RequestMethod.PUT)
+    public CreateUpdatePlanApprovalRequestDTO sortPlanApprovals(@RequestBody CreateUpdatePlanApprovalRequestDTO request){
+        CreateUpdatePlanApprovalRequestDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.sortPlanApprovals(request);
             }
         } catch(Exception e){
             response = new CreateUpdatePlanApprovalRequestDTO();

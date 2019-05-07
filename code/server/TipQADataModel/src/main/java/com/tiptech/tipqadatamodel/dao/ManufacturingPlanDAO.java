@@ -1,4 +1,4 @@
-// LINT_TAG A7510D9EDF3B87D3CAD07D58C27BA7A087EC96BB1F2C4F5755C8A2A09647B191
+// LINT_TAG 99CDAF7C5830792A1F6AE8F68A5F58BF447E962AC64831C7C42E75F08E9E2F1B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -473,6 +474,29 @@ public class ManufacturingPlanDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         }
         List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions, session);
+        
+        Map<String, Long> planItemMap = new HashMap<>();
+        planItemMap.put("PLAN HEADER", 1L);
+        planItemMap.put("OPERATION CODE", 2L);
+        planItemMap.put("ROUTING", 3L);
+        planItemMap.put("INSTRUCTIONS", 4L);
+        responseList.sort((GPlanAppr a, GPlanAppr b) -> {
+            int returnVal;
+            if (Objects.equals(planItemMap.get(a.getPlanItem()), planItemMap.get(b.getPlanItem()))) {
+                if (a.getItemValue().compareTo(b.getItemValue()) == 0) {
+                    if (Objects.equals(a.getAsmntOrder(), b.getAsmntOrder())) {
+                        returnVal = (int) (a.getgPlanApprPk() - b.getgPlanApprPk());
+                    } else {
+                        returnVal = (int) (a.getAsmntOrder() - b.getAsmntOrder());
+                    }
+                } else {
+                    returnVal = a.getItemValue().compareTo(b.getItemValue());
+                }
+            } else {
+                returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
+            }
+            return returnVal;
+        });
         return responseList;
     }
     
@@ -566,6 +590,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             GOperationHist hist = new GOperationHist();
             
             operation.setRevision(operation.getRevision() + 1);
+            item.setRevision(String.valueOf(operation.getRevision()));
             operation.setWhoModified(whoModified);
             operation.setDateModified(now);
             
@@ -573,6 +598,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
             BeanUtils.copyProperties(operation, hist);
             
             session.saveOrUpdate(operation);
+            operation = operationDAO.getGOperationByPlanNumber(
+                    session,
+                    item.getItemValue(),
+                    item.getPlanNumber(),
+                    item.getPlanRevision(),
+                    item.getBusinessUnit()
+            );
+            ext.setGOperationPk(operation.getGOperationPk());
             session.save(ext);
             session.save(hist);
             
@@ -592,10 +625,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
             newInstruction.setDateModified(now);
             newInstruction.setRStatus("A");
             newInstruction.setSpecInstRev(newInstruction.getSpecInstRev() + 1);
+            item.setRevision(String.valueOf(newInstruction.getSpecInstRev()));
             
             SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
             BeanUtils.copyProperties(newInstruction, ext);
             session.save(newInstruction);
+            newInstruction = snSpecInstDAO.getSpecificInstructionDetails(
+                    item.getSpecInstSn(),
+                    item.getBusinessUnit(),
+                    session
+            );
+            ext.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
             session.save(ext);
         } else if ("ROUTING".equals(item.getPlanItem())) {
             List<String> businessUnitList = new ArrayList<>();
@@ -614,12 +654,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
             plan.setWhoModified(whoModified);
             plan.setDateModified(now);
             plan.setAuditRevision(plan.getAuditRevision() + 1);
+            item.setRevision(String.valueOf(plan.getAuditRevision()));
             
             GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
             BeanUtils.copyProperties(plan, hist);
             session.update(plan);
             session.save(hist);
         }
+        item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
     }
     
 }

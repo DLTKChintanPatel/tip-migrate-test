@@ -1,4 +1,4 @@
-// LINT_TAG B8941CD142F0D35FBA93C2F215120981732ABA045A92D0A8EA11A61CAB814FE3
+// LINT_TAG 9EB630D8BD95888EA1D0EEC9A7C366517462AC67C64D0886F030373E37002D7F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1137,7 +1137,7 @@ public class ManufacturingPlanService {
                     }
                     if (!isDuplicate) {
                         approval.setgPlanApprPk(0);
-                        approval.setAsmntOrder(1L);
+                        approval.setAsmntOrder(0L);
                         saveObjectList.add(approval);
                     } else {
                         response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
@@ -1158,19 +1158,30 @@ public class ManufacturingPlanService {
         }
         if (isNullorEmpty(response.getMessage())) {
             manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
-            List<GPlanAppr> responseApprovals = new ArrayList<>();
-            for (GPlanAppr approval : approvalList) {
-                responseApprovals.add(manufacturingPlanDAO.getGPlanApproval(
-                        approval.getPlanItem(), 
-                        approval.getPlanNumber(), 
-                        approval.getPlanRevision(), 
-                        businessUnitList, approval.getItemValue(), 
-                        approval.getSpecInstSn(), 
-                        approval.getApprovedBy()
-                ));
-            }
-            response.setApprovalList(responseApprovals);
+            items.forEach(item -> {
+                List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(item.getPlanItem(), 
+                        item.getPlanNumber(), 
+                        item.getPlanRevision(),
+                        businessUnitList,
+                        false,
+                        item.getItemValue(),
+                        item.getSpecInstSn());
+                CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
+                sortReqDto.setApprovalList(newApprovalList);
+                sortPlanApprovals(sortReqDto); // fixing the display order
+            });
+            response.setApprovalList(items); // So that client can know the plan item is approved or not along with the revision
         }
         return response;
     }
+    
+    public CreateUpdatePlanApprovalRequestDTO sortPlanApprovals(CreateUpdatePlanApprovalRequestDTO req) {
+        List<GPlanAppr> approvalList = req.getApprovalList();
+        for(int i=0;i<approvalList.size();i++) {
+            approvalList.get(i).setAsmntOrder(1L + i);
+        }
+        manufacturingPlanDAO.saveOrUpdateObjects(req.getApprovalList());
+        return req;
+    }
+    
 }
