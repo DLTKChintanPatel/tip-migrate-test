@@ -22,7 +22,7 @@ public class SchedulerConfiguration {
 
     final static Logger LOGGER = LogManager.getLogger(SchedulerConfiguration.class);
     
-    @Qualifier(value = "SpringScheduler"
+    @Qualifier(value = "SpringScheduler")
     @Bean
     public ThreadPoolTaskScheduler threadPoolTaskScheduler() {
         ThreadPoolTaskScheduler threadPoolTaskScheduler = new ThreadPoolTaskScheduler();
