@@ -1,4 +1,4 @@
-// LINT_TAG 695FDC1FC68A961EF0D5ED6085CD0AB1B20D0249CC1499E3735D70DFA6C1AECA
+// LINT_TAG B5025426109A499CC972B4530710229978B99ABA1A6D2C3829BB800B23560B36
 
 package com.tiptech.tipqaservices.dto;
 
@@ -8,6 +8,8 @@ public class GPlanApprListRequestDTO extends BaseRequestDTO{
     private String planItem;
     private long planNumber;
     private long planRevision;
+    private String itemValue;
+    private Long specInstSn;
 
     public String getPlanItem() {
         return planItem;
@@ -32,4 +34,21 @@ public class GPlanApprListRequestDTO extends BaseRequestDTO{
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
+
+    public String getItemValue() {
+        return itemValue;
+    }
+
+    public void setItemValue(String itemValue) {
+        this.itemValue = itemValue;
+    }
+
+    public Long getSpecInstSn() {
+        return specInstSn;
+    }
+
+    public void setSpecInstSn(Long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+    
 }

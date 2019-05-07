@@ -1,4 +1,4 @@
-// LINT_TAG 7895956155A53412F593219FB213BFCC684C46B827F1B5D5E021FEB4E5CBDAC6
+// LINT_TAG 76DE45A4B348C81677224B853A18D32FA94A39D0CE73219EB8CA7813317788FA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1092,7 +1092,8 @@ public class ManufacturingPlanService {
     public GPlanApprListResponseDTO getGPlanApprovalList(GPlanApprListRequestDTO request){
         GPlanApprListResponseDTO response = new GPlanApprListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setGPlanApprList(manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), businessUnitList, false));
+        response.setGPlanApprList(manufacturingPlanDAO.getGPlanApprList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), 
+                businessUnitList, false, request.getItemValue(), request.getSpecInstSn()));
         return response;
     }
     

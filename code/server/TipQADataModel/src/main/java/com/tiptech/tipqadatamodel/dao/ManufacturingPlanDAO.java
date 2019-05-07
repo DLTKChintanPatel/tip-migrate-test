@@ -1,4 +1,4 @@
-// LINT_TAG 5D8F964DCA35DD3E8D0B23948521253955B61D2C09836B2569F79A6C32086CD5
+// LINT_TAG 6C2E609EEDED2FA72B633C8DB66D0E8EF8FD643A5418267E91F09FACEA92D98C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -422,7 +422,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return queryList(GManufacturingChangeRecord.class, conditions);
     }
     
-    public List<GPlanAppr> getGPlanApprovalList(String planItem, long planNumber, long planRevision, List<String> businessUnitList, boolean statusExist){
+    public List<GPlanAppr> getGPlanApprList(String planItem,
+            long planNumber, 
+            long planRevision, 
+            List<String> businessUnitList, 
+            boolean statusExist,
+            String itemValue, 
+            Long specInstSn){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNullorEmpty(planItem)){
@@ -432,6 +438,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         if (statusExist == true) {
             conditions.add(new QueryCondition(ConditionType.NOT_NULL, "planApprovalStatus", ""));
+        }
+        if(!isNullorEmpty(itemValue)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", itemValue));
+        }
+        if(specInstSn != null){
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         }
         List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions);
         return responseList;
