@@ -1,4 +1,4 @@
-// LINT_TAG 6DD8F31C31C50345F6D070361DB1235ABC2D178C9DD939F273E5337878EFA458
+// LINT_TAG 1C68EBA602D3DCEC57344EF0CA559E4FF5819C03948B7EF38BD040AA0F8A837A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,9 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private long parentNcsn;
     private String parentNcLetter;
     private long parentLineNumber;
+    private String ncReferenceDoc;
+    private String ncFailChain;
+    private Long ncFailChainLvl;
     private Nonconform nonconformance;
     private NcHoldRel ncHoldRel;
     private boolean userAcceptedAllWarnings;
@@ -41,6 +44,30 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private List<DefectDTO> defects;
     private String paDateCheckedStatus;
     private String paComments;
+
+    public String getNcReferenceDoc() {
+        return ncReferenceDoc;
+    }
+
+    public void setNcReferenceDoc(String ncReferenceDoc) {
+        this.ncReferenceDoc = ncReferenceDoc;
+    }
+
+    public String getNcFailChain() {
+        return ncFailChain;
+    }
+
+    public void setNcFailChain(String ncFailChain) {
+        this.ncFailChain = ncFailChain;
+    }
+
+    public Long getNcFailChainLvl() {
+        return ncFailChainLvl;
+    }
+
+    public void setNcFailChainLvl(Long ncFailChainLvl) {
+        this.ncFailChainLvl = ncFailChainLvl;
+    }
 
     public boolean isIsNcCreating() {
         return isNcCreating;
