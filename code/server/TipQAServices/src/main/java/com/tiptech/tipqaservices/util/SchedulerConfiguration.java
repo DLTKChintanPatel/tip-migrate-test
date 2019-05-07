@@ -21,7 +21,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 public class SchedulerConfiguration {
 
     final static Logger LOGGER = LogManager.getLogger(SchedulerConfiguration.class);
-
+    
     @Qualifier(value = "SpringScheduler")
     @Bean
     public ThreadPoolTaskScheduler threadPoolTaskScheduler() {
