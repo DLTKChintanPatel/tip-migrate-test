@@ -50,12 +50,12 @@
         <exclude name="TC009_03_SecurityView"/>
         <exclude name="TC009_04_LoginIDListTab"/>
         <exclude name="TC009_05_SecurityRelationsTab"/>
-        <include name="TC009_06_ApprovalGroupRelation"/>
+        <exclude name="TC009_06_ApprovalGroupRelation"/>
         <exclude name="TC009_07_StockRoomToolTab"/>
         <exclude name="TC009_08_CA_Type_RelationTab"/>
         <exclude name="TC009_09_CH_Type_RelationTab"/>
         <exclude name="TC009_10_NC_Type_RelationTab"/>
-        <exclude name="TC009_11_AM_Type_RelationTab"/>
+        <include name="TC009_11_AM_Type_RelationTab"/>
         <exclude name="TC009_12_DM_Type_RelationTab"/>
         <exclude name="TC009_13_NC_Disposition_RelationTab"/>
         <exclude name="TC010_01_General"/>

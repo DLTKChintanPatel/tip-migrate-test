@@ -44,7 +44,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0002.01
 		testStepInfo("WR-AC/NC-JMW0002.01");
-		administration.verifyCurrentTab("QUERY");
+		administration.verifyCurrentTab("Query");
 
 		//WR-AC/NC-JMW0002.02
 		testStepInfo("WR-AC/NC-JMW0002.02");
@@ -102,7 +102,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0002.08
 		testStepInfo("WR-AC/NC-JMW0002.08");
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
 		administration.enterDatainInputBox("Sequence Number", nonexistentRecord);
 		clickOnButton("OK");
@@ -110,7 +110,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0002.10
 		testStepInfo("WR-AC/NC-JMW0002.10");
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
 		administration.enterDatainInputBox("Sequence Number", firstRecord);
 		clickOnButton("OK");
@@ -118,7 +118,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0002.11
 		testStepInfo("WR-AC/NC-JMW0002.11");
-		administration.clickOnTabs("QUERY");
+		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
 		clickOnButton("OK");
 		administration.verifyHeaderButton("Beginning");

@@ -22,6 +22,7 @@ import iSAFE.ApplicationKeywords;
 public class Administration extends ApplicationKeywords {
 	private static final String table = "Table Rows#xpath=//div[@id='acSecurityGroupGridContainer']";
 	private static final String table_containerID = "Table Rows#xpath=//tipgrid";
+	private static final String table_FindFormApprovalGroup = "Table Rows#xpath=//div[@id='findAssigneeQueryResult']";
 	private static final String table_Approvalgroup = "Table Rows#xpath=//div[@id='findLoginIdQueryResult']";
 	private static final String table_LoginId = "Administration Table Rows#xpath=//div[@id='loginIdListGridContainer']";
 	private static final String table_Approvalgrid = "Approval Table Rows#xpath=//div[@id='tab_secGrpToNcType']";
@@ -7064,4 +7065,39 @@ public void enterDatainPasswordChangeInputBox(String fieldName, String inputValu
 		e.printStackTrace();
 	}
 }
+
+public void clickOnApprovalGroupFindFormRow(String headerName, String desiredCell) {
+	String desiredColumn = null;
+	String actualResult = null;
+	try {
+		int coloumnheaderIndex = getTableColumnIndex(table_FindFormApprovalGroup, tableHeader, headerName);
+		List<WebElement> tableRows = getTableRows(table_FindFormApprovalGroup, tableRow);
+		if (!tableRows.isEmpty()) {
+			int rowSize = tableRows.size();
+			for (WebElement tableRow : tableRows) {
+				desiredColumn = "Desired Column#xpath=//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]//*[contains(text(),'" + desiredCell + "')]";
+				actualResult = tableRow
+						.findElement(By.xpath("//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]["
+								+ rowSize + "]//td[" + coloumnheaderIndex + "]"))
+						.getText();
+				if (actualResult.contains(desiredCell)) {
+					WebElement cell = findWebElement(desiredColumn);
+					cell.click();
+					testStepPassed("" + desiredCell + " clicked");
+
+					break;
+				} else {
+					testStepFailed("The desired cell is not be present");
+				}
+			}
+		} else {
+			testStepFailed("No row is be present in grid containing table");
+		}
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+
+}
+
 }

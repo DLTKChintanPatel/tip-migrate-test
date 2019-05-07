@@ -236,7 +236,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		clickOnButton("Cancel");
 
 
-		//WR-35484-MK0020.11 and 12
+		//WR-35484-MK0020.12
 		//TODO: These requirements should be tested in a master BU and NOT a child BU
 		//Steps: 
 		//  1. Change BU to master if not already there

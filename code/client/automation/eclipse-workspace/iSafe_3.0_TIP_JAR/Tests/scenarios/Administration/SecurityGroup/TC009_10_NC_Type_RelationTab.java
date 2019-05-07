@@ -42,7 +42,7 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
-		//administration.enterDatainInputBox("Security Group",securityGroup);
+		administration.enterDatainInputBox("Security Group",securityGroup);
 		//administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		clickOnTab("NC Type Relation");

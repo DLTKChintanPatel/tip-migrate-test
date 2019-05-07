@@ -507,7 +507,7 @@ public class ApplicationKeywords extends APIKeywords {
 			String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
 			if(isElementDisplayed(buttonXpath))
 			{
-				clickOnSpecialElement(buttonXpath);
+				clickOn(buttonXpath);
 				testStepPassed(""+titleName+" button is clicked");
 			}
 			else {
@@ -1006,5 +1006,29 @@ public void waitforElement(String objectLocator) {
 		// TODO: handle exception
 	}
 }
-	
+
+public void clickOnConfigurationButtonViewPersonApprovalGroupPopupPage(String id,String title) {
+	//id code usage = pageContent
+	//id for Query Tab = pageContent
+	//id for security Tab in autoLogin Creation = reporting
+
+	try {
+		String buttonXpath = ""+title+" Button#xpath=//*[@id='"+id+"']//button[@title='"+title+"']";
+		if(isElementDisplayed(buttonXpath))
+		{
+			clickOn(buttonXpath);
+			testStepPassed(""+title+" button is clicked");
+		}
+		else {
+			testStepFailed(""+title+" button is not clicked");
+		}
+	} catch (Exception e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+		testStepFailed(""+title+" button is not clicked");
+	}
+
+}
+
+
 }

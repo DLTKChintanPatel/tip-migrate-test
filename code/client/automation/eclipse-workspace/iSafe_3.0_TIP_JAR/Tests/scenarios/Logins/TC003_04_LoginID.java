@@ -84,7 +84,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyInputFieldisDisplayed("Middle Initial");
 		administration.validateInputFieldContains("Middle Initial", middleInitial);
 		//WR-V-35484-0004.06
-		/*	testStepInfo("WR-V-35484-0004.06");
+			testStepInfo("WR-V-35484-0004.06");
 		administration.verifyInputFieldisDisplayed("Office Phone Number");
 		administration.validateInputFieldContains("Office Phone Number", officePhoneNumber);
 		//WR-V-35484-0004.07
@@ -122,7 +122,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyInputFieldisDisplayed("Date Last Logged In");
 		administration.validatedateInputFieldContains("Date Last Logged In", dateLastLoggedIn);
 		
-		/*		//WR-V-35484-0004.15
+		//WR-V-35484-0004.15
 		testStepInfo("WR-V-35484-0004.15");
 		administration.validateLabelDisplayed("User Access Control");
 		//WR-V-35484-0004.16
@@ -137,7 +137,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.19");
 		administration.validateDivCheckboxDisplayed("Force Change Next Login");
 		
-		//WR-V-35484-0004.73
+/*		//WR-V-35484-0004.73
 		testStepInfo("WR-V-35484-0004.73");
 		administration.enterDatainLoginsInputBox("First Name", "test");
 		administration.verifyHeaderButtoninEditMode("Save");
@@ -155,10 +155,12 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		clickOnButton("Modify Password");
 		waitTime(2);
 		accessControl.verifyModalWindowIsDisplayed("modifyPassword");
+		administration.clickOnSetPasswordOkButton();
+		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
 		//clickOnConfigurationButton("Cancel", "modifyPassword");
 //		administration.clickOnSetPasswordOkButton();
 
-		//WR-V-35484-0004.28
+		/*//WR-V-35484-0004.28
 		testStepInfo("WR-V-35484-0004.28");
 		administration.validateInputFieldDisplayed("Enter Your Password");
 		//WR-V-35484-0004.29
@@ -214,7 +216,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
 		waitTime(3);
-
+*/
 		//WR-V-35484-0004.36
 		/*testStepInfo("WR-V-35484-0004.36");
 		clickOnButton("Modify Password");

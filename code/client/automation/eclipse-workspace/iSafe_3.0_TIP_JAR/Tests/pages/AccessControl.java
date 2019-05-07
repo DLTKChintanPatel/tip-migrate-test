@@ -4539,5 +4539,20 @@ public class AccessControl extends ApplicationKeywords {
 		}
 		
 	}
+	
+	public void clickonSaveorCancel(String id, String fieldName) {
+		String fieldNames = "button#xpath=//div[@id='" + id + "']//button[@title='" + fieldName + "']";
+		try {
+			WebElement tableXpath = findWebElement(fieldNames);
+
+			if (tableXpath.isEnabled()) {
+			clickOn(fieldNames);
+			} else {
+				clickOn(fieldNames);	
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
 
 }
