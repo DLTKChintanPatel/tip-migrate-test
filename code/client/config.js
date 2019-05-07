@@ -49,11 +49,13 @@ System.config({
     "jquery": "github:components/jquery@2.1.4",
     "jquery-ui-dist": "npm:jquery-ui-dist@1.12.1",
     "jquery/globalize": "github:jquery/globalize@0.1.1",
+    "jsbarcode": "npm:jsbarcode@3.11.0",
     "kylewelsby/angular-post-message": "github:kylewelsby/angular-post-message@1.4.1",
     "lodash": "npm:lodash@4.15.0",
     "moment": "npm:moment@2.10.6",
     "normalize.css": "github:necolas/normalize.css@3.0.3",
     "orgchart": "npm:orgchart@2.1.1",
+    "stompjs": "npm:stompjs@2.3.3",
     "text": "github:systemjs/plugin-text@0.0.3",
     "toastr": "github:CodeSeven/toastr@2.1.2",
     "github:CodeSeven/toastr@2.1.2": {
@@ -194,7 +196,7 @@ System.config({
     "npm:asn1.js@4.10.1": {
       "bn.js": "npm:bn.js@4.11.8",
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
-      "inherits": "npm:inherits@2.0.1",
+      "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1",
       "vm": "github:jspm/nodelibs-vm@0.1.0"
     },
@@ -270,7 +272,7 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "constants": "github:jspm/nodelibs-constants@0.1.0",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
-      "randombytes": "npm:randombytes@2.0.6"
+      "randombytes": "npm:randombytes@2.1.0"
     },
     "npm:browserify-sign@4.0.4": {
       "bn.js": "npm:bn.js@4.11.8",
@@ -281,7 +283,7 @@ System.config({
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
       "elliptic": "npm:elliptic@6.4.1",
       "inherits": "npm:inherits@2.0.1",
-      "parse-asn1": "npm:parse-asn1@5.1.1",
+      "parse-asn1": "npm:parse-asn1@5.1.4",
       "stream": "github:jspm/nodelibs-stream@0.1.0",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
     },
@@ -299,7 +301,7 @@ System.config({
     },
     "npm:buffer@5.2.1": {
       "base64-js": "npm:base64-js@1.3.0",
-      "ieee754": "npm:ieee754@1.1.12"
+      "ieee754": "npm:ieee754@1.1.13"
     },
     "npm:canvg@1.5.3": {
       "jsdom": "npm:jsdom@8.5.0",
@@ -390,7 +392,7 @@ System.config({
       "inherits": "npm:inherits@2.0.1",
       "pbkdf2": "npm:pbkdf2@3.0.17",
       "public-encrypt": "npm:public-encrypt@4.0.3",
-      "randombytes": "npm:randombytes@2.0.6",
+      "randombytes": "npm:randombytes@2.1.0",
       "randomfill": "npm:randomfill@1.0.4"
     },
     "npm:cssstyle@0.2.37": {
@@ -405,13 +407,16 @@ System.config({
       "process": "github:jspm/nodelibs-process@0.1.2",
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
+    "npm:debug@2.6.9": {
+      "ms": "npm:ms@2.0.0"
+    },
     "npm:delayed-stream@1.0.0": {
       "stream": "github:jspm/nodelibs-stream@0.1.0",
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
     "npm:des.js@1.0.0": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
-      "inherits": "npm:inherits@2.0.1",
+      "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1"
     },
     "npm:diffie-hellman@5.0.3": {
@@ -419,7 +424,7 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
       "miller-rabin": "npm:miller-rabin@4.0.1",
-      "randombytes": "npm:randombytes@2.0.6",
+      "randombytes": "npm:randombytes@2.1.0",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
     },
     "npm:ecc-jsbn@0.1.2": {
@@ -431,7 +436,7 @@ System.config({
     "npm:elliptic@6.4.1": {
       "bn.js": "npm:bn.js@4.11.8",
       "brorand": "npm:brorand@1.1.0",
-      "hash.js": "npm:hash.js@1.1.5",
+      "hash.js": "npm:hash.js@1.1.7",
       "hmac-drbg": "npm:hmac-drbg@1.0.1",
       "inherits": "npm:inherits@2.0.1",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1",
@@ -526,12 +531,12 @@ System.config({
       "safe-buffer": "npm:safe-buffer@5.1.2",
       "stream": "github:jspm/nodelibs-stream@0.1.0"
     },
-    "npm:hash.js@1.1.5": {
+    "npm:hash.js@1.1.7": {
       "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1"
     },
     "npm:hmac-drbg@1.0.1": {
-      "hash.js": "npm:hash.js@1.1.5",
+      "hash.js": "npm:hash.js@1.1.7",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1",
       "minimalistic-crypto-utils": "npm:minimalistic-crypto-utils@1.0.1",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
@@ -577,6 +582,12 @@ System.config({
     },
     "npm:jquery-ui-dist@1.12.1": {
       "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:jsbarcode@3.11.0": {
+      "child_process": "github:jspm/nodelibs-child_process@0.1.0",
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "systemjs-json": "github:systemjs/plugin-json@0.1.2"
     },
     "npm:jsdom@8.5.0": {
       "abab": "npm:abab@1.0.4",
@@ -676,6 +687,12 @@ System.config({
     "npm:moment@2.10.6": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
+    "npm:nan@2.13.2": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "path": "github:jspm/nodelibs-path@0.1.0",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
     "npm:nwmatcher@1.4.4": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
@@ -711,13 +728,14 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
-    "npm:parse-asn1@5.1.1": {
+    "npm:parse-asn1@5.1.4": {
       "asn1.js": "npm:asn1.js@4.10.1",
       "browserify-aes": "npm:browserify-aes@1.2.0",
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "create-hash": "npm:create-hash@1.2.0",
       "evp_bytestokey": "npm:evp_bytestokey@1.0.3",
       "pbkdf2": "npm:pbkdf2@3.0.17",
+      "safe-buffer": "npm:safe-buffer@5.1.2",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
     },
     "npm:parse5@1.5.1": {
@@ -758,8 +776,8 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "create-hash": "npm:create-hash@1.2.0",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
-      "parse-asn1": "npm:parse-asn1@5.1.1",
-      "randombytes": "npm:randombytes@2.0.6",
+      "parse-asn1": "npm:parse-asn1@5.1.4",
+      "randombytes": "npm:randombytes@2.1.0",
       "safe-buffer": "npm:safe-buffer@5.1.2"
     },
     "npm:punycode@1.3.2": {
@@ -771,7 +789,7 @@ System.config({
     "npm:punycode@2.1.1": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
-    "npm:randombytes@2.0.6": {
+    "npm:randombytes@2.1.0": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2",
@@ -781,14 +799,14 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2",
-      "randombytes": "npm:randombytes@2.0.6",
+      "randombytes": "npm:randombytes@2.1.0",
       "safe-buffer": "npm:safe-buffer@5.1.2"
     },
     "npm:readable-stream@1.1.14": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "core-util-is": "npm:core-util-is@1.0.2",
       "events": "github:jspm/nodelibs-events@0.1.1",
-      "inherits": "npm:inherits@2.0.1",
+      "inherits": "npm:inherits@2.0.3",
       "isarray": "npm:isarray@0.0.1",
       "process": "github:jspm/nodelibs-process@0.1.2",
       "stream-browserify": "npm:stream-browserify@1.0.0",
@@ -893,9 +911,14 @@ System.config({
     "npm:stackblur-canvas@1.4.1": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
+    "npm:stompjs@2.3.3": {
+      "net": "github:jspm/nodelibs-net@0.1.2",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "websocket": "npm:websocket@1.0.28"
+    },
     "npm:stream-browserify@1.0.0": {
       "events": "github:jspm/nodelibs-events@0.1.1",
-      "inherits": "npm:inherits@2.0.1",
+      "inherits": "npm:inherits@2.0.3",
       "readable-stream": "npm:readable-stream@1.1.14"
     },
     "npm:string_decoder@0.10.31": {
@@ -936,6 +959,10 @@ System.config({
     "npm:type-check@0.3.2": {
       "prelude-ls": "npm:prelude-ls@1.1.2"
     },
+    "npm:typedarray-to-buffer@3.1.5": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "is-typedarray": "npm:is-typedarray@1.0.0"
+    },
     "npm:uri-js@4.2.2": {
       "process": "github:jspm/nodelibs-process@0.1.2",
       "punycode": "npm:punycode@2.1.1"
@@ -971,6 +998,21 @@ System.config({
       "fs": "github:jspm/nodelibs-fs@0.1.2",
       "path": "github:jspm/nodelibs-path@0.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:websocket@1.0.28": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "crypto": "github:jspm/nodelibs-crypto@0.1.0",
+      "debug": "npm:debug@2.6.9",
+      "events": "github:jspm/nodelibs-events@0.1.1",
+      "http": "github:jspm/nodelibs-http@1.7.1",
+      "https": "github:jspm/nodelibs-https@0.1.0",
+      "nan": "npm:nan@2.13.2",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "systemjs-json": "github:systemjs/plugin-json@0.1.2",
+      "typedarray-to-buffer": "npm:typedarray-to-buffer@3.1.5",
+      "url": "github:jspm/nodelibs-url@0.1.0",
+      "util": "github:jspm/nodelibs-util@0.1.0",
+      "yaeti": "npm:yaeti@0.0.6"
     },
     "npm:whatwg-url@2.0.1": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",

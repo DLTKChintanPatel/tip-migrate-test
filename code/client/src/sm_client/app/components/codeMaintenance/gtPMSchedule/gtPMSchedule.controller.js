@@ -1,4 +1,4 @@
-// LINT_TAG 6A6093AF32B7EBC88EF7E4E486C2DAEC82B243632474E94085319060492BA21B
+// LINT_TAG B62277AE51451D10BE74FC503DD1DD816B4DF1C6CFFF79C692E60A71C83F0034
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -26,18 +26,18 @@ class gtPMScheduleController extends CodeMaintenanceController {
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 365)
+        fromDate.setDate(fromDate.getDate() - 365);
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
     }
 
-    activate(){
+    activate() {
         this.auditTypes = [];
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.gtPMScheduleService.AmTypeToCommCritAuditList( params )
             .then( data => {
                 $log.info( 'Received: ', data );
@@ -58,16 +58,15 @@ class gtPMScheduleController extends CodeMaintenanceController {
         return months <= 0 ? 0 : months;
     }
 
-    triggerReport(){
+    triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);
-        if(month > 0 && month <= 12){
+        if (month > 0 && month <= 12) {
             this.downloadReport();
-        }else{
-            this.scope.$emit("SET_WARNING_MESS","Enter valid date range");
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
         }
-        
     }
 
     downloadReport () {
@@ -76,7 +75,6 @@ class gtPMScheduleController extends CodeMaintenanceController {
         document.body.removeChild( form );
         return;
     }
-
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
@@ -93,7 +91,6 @@ class gtPMScheduleController extends CodeMaintenanceController {
         return form;
     }
 
-    
     addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
 
@@ -113,31 +110,31 @@ class gtPMScheduleController extends CodeMaintenanceController {
         let status = [];
 
         let type = [];
-        for(var i = 0; i < this.record.auditType.length; i++){
+        for (var i = 0; i < this.record.auditType.length; i++) {
             type.push(this.record.auditType[i].auditTypeCode);
         }
 
         let params = {
-            auditType: type,
-            amsn: this.record.amsn,
-            supplier: this.record.supplier ? this.record.supplier : "",
-            siteCode: this.record.siteCode ? this.record.siteCode : "",
-            location: this.record.location ? this.record.location : "",
-            project: this.record.project ? this.record.project : "",
-            factoryCode: this.record.factoryCode ? this.record.factoryCode : "",
-            assignedTo: this.record.assignedTo ? this.record.assignedTo : "",
-            toBeAudited: this.record.toBeAudited ? this.record.toBeAudited : "",
-            partNumber: this.record.partNumber ? this.record.partNumber : "",
-            processCode: this.record.processCode ? this.record.processCode : "",
-            programCode: this.record.programCode ? this.record.programCode : "",
-            toDate: this.record.dateCreatedTo,
-            fromDate: this.record.dateCreatedFrom,
-            waitingAudit: this.record.waitingAudit,
-            startedAudit: this.record.startedAudit,
-            completedAudit: this.record.completedAudit,
-            showInactive: this.record.showInactive,
-            businessUnit: this.userData.businessUnit,
-            groupBy: this.record.groupBy,
+            "auditType":      type,
+            "amsn":           this.record.amsn,
+            "supplier":       this.record.supplier ? this.record.supplier : "",
+            "siteCode":       this.record.siteCode ? this.record.siteCode : "",
+            "location":       this.record.location ? this.record.location : "",
+            "project":        this.record.project ? this.record.project : "",
+            "factoryCode":    this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":     this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":    this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":     this.record.partNumber ? this.record.partNumber : "",
+            "processCode":    this.record.processCode ? this.record.processCode : "",
+            "programCode":    this.record.programCode ? this.record.programCode : "",
+            "toDate":         this.record.dateCreatedTo,
+            "fromDate":       this.record.dateCreatedFrom,
+            "waitingAudit":   this.record.waitingAudit,
+            "startedAudit":   this.record.startedAudit,
+            "completedAudit": this.record.completedAudit,
+            "showInactive":   this.record.showInactive,
+            "businessUnit":   this.userData.businessUnit,
+            "groupBy":        this.record.groupBy,
         };
 
         return params;
@@ -156,7 +153,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
     openLocationCodeFindForm() {
         angular.element('#locationQuery').modal('show');
         let findFormParams = {};
-        findFormParams.moduleType = "AM";
+        findFormParams.moduleType = "GT";
         openLocationFindForm(this, findFormParams, false);
     }
 
@@ -193,15 +190,14 @@ class gtPMScheduleController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if(this.loginIdFind == "assignedTo"){
+        if (this.loginIdFind == "assignedTo") {
             this.record.assignedTo = data[0].loginId;
-        }
-        else{
+        } else {
             this.record.toBeAudited = data[0].loginId;
         }
     }
 
-    openToBeAuditedFindForm(){
+    openToBeAuditedFindForm() {
         this.loginIdFind = "toBe";
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
@@ -214,7 +210,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.record.partNumber = rowData[0].partNumber;
         }
     }
@@ -238,7 +234,6 @@ class gtPMScheduleController extends CodeMaintenanceController {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.record.programCode = selectedRow[0].programCode;
     }
-
 }
 
 export default gtPMScheduleController;

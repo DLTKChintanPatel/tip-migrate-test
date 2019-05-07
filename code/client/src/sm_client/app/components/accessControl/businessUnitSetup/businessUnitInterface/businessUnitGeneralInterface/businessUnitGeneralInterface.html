@@ -21,7 +21,7 @@
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
                                 <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;"><label>{{query.businessUnit}}</label></div>
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="glyphicon glyphicon-paste"></i></button>
+                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
                                     <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CONFIGURE_SCHEMA}}"><i class="fa fa-database"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.redirectTo('CONFIGURE', query)" ng-attr-title="{{vm.vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
@@ -269,7 +269,10 @@
                     <div class="col-md-5 col-sm-6">
                         <input type="password" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-1"  style="padding-left: 0; padding-right: 0">
+                        <button type="button" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.exportDclDml()" ng-attr-title="{{vm.vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
                         <button type="button" class="btn btn-primary" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
@@ -288,3 +291,46 @@
         </div>
     </div>
 </div>
+
+<!-- Export DCL / DML Modal -->
+<div class="modal fade" id="interfaceSelectOutputModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].INTERFACE_SELECT_OUTPUT}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].INTERFACE_SELECT_OUTPUT}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-attr-title="{{vm.vari[0].DEFAULT_DCL_DML_HINT}}" ng-model="vm.exportDefaultDclDml" ng-true-value="'T'" ng-false-value="'F'"> 
+                            {{vm.vari[0].DEFAULT_DCL_DML}}  
+                        </label>
+                    </div>
+                </div>   
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-attr-title="{{vm.vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING_HINT}}" ng-model="vm.exportOptionalDeletionTracking" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING}}  
+                        </label>
+                    </div>
+                </div>  
+            </div>    
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].EXPORT}}"
+                    ng-click="vm.exportOptions()" ng-disabled="vm.exportDefaultDclDml == 'F' && vm.exportOptionalDeletionTracking == 'F'">
+                    <div style="width: 35px;">{{vm.vari[0].EXPORT}}</div>
+                </button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipsecuritygroupfindform lang="vm.vari[0]" pagescope="vm"></tipsecuritygroupfindform>

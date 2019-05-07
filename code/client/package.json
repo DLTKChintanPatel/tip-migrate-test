@@ -131,11 +131,13 @@
       "jquery": "github:components/jquery@^2.1.4",
       "jquery-ui-dist": "npm:jquery-ui-dist@^1.12.1",
       "jquery/globalize": "github:globalizejs/globalize@0.1.1",
+      "jsbarcode": "npm:jsbarcode@^3.11.0",
       "kylewelsby/angular-post-message": "github:kylewelsby/angular-post-message@^1.3.1",
       "lodash": "npm:lodash@^3.10.1",
       "moment": "npm:moment@^2.10.6",
       "normalize.css": "github:necolas/normalize.css@^3.0.3",
       "orgchart": "npm:orgchart@2.1.1",
+      "stompjs": "npm:stompjs@^2.3.3",
       "text": "github:systemjs/plugin-text@^0.0.3",
       "toastr": "github:CodeSeven/toastr@^2.1.2"
     },
