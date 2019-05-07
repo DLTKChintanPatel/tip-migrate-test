@@ -195,10 +195,10 @@
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.domain.selectedListRow.manufacturingPlanRequired === 'T'" ng-click="vm.useRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.domain.selectedListRow.manufacturingPlanRequired === 'T'" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord || vm.workOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
