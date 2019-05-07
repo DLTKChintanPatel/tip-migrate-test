@@ -92,7 +92,12 @@ public class ContractDAO extends BaseDAO {
                         "  FROM G_CONTRACT\n" +
                         " WHERE  \n");
                         if(!isNullorEmpty(gContract.getProject())){
-                           sql.append( " (PROJECT = :project) AND \n" );
+                            
+                            if(gContract.getProject().contains("%")) {
+                                 sql.append( " (PROJECT like :project) AND \n" );
+                            } else {
+                                sql.append( " (PROJECT = :project) AND \n" );
+                            }                           
                         }
 
                         sql.append("  (   project NOT IN\n" +
