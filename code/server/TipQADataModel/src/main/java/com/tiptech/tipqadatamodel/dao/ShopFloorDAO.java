@@ -1,4 +1,4 @@
-// LINT_TAG 36E1806D423F399C4A14A20ADC06208D941221AFCB47DB699D400DE4B4A34F33
+// LINT_TAG BF5D303958629FF227DC911A3128301D851058B98EA1E85318C7478189F2883B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -636,7 +637,7 @@ public class ShopFloorDAO extends BaseDAO {
         return specInstruction;
     }
 
-    public boolean saveOrUpdateSpecificInstruction ( SnSpecInstructions specificInstruction, boolean isNew ) {
+    public boolean saveOrUpdateSpecificInstruction ( SnSpecInstructions specificInstruction, boolean isNew, GManufacturingChangeRecord changeEvent) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
@@ -647,6 +648,10 @@ public class ShopFloorDAO extends BaseDAO {
                 session.save( specificInstruction );
             } else {
                 session.update( specificInstruction );
+            }
+            
+            if(changeEvent != null) {
+                session.saveOrUpdate(changeEvent);
             }
 
             transaction.commit();

@@ -1,4 +1,4 @@
-// LINT_TAG 949523E34F1F093E2E90C044F196A2452EBAA42DF70CD28EA48A2C0E7D818A1B
+// LINT_TAG 1BE1BBB11E160E253144E6B9D03C6B3DF368BC2521C663D461D004F2B84C0AFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -299,6 +300,9 @@ public class ShopFloorService {
     
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+    
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -606,7 +610,7 @@ public class ShopFloorService {
                 if(existingInstructions.size() > 0) {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false);
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false, null);
 
                     // set it to make sure new SnSpecInstructions is saved
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
@@ -687,13 +691,15 @@ public class ShopFloorService {
 
             specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
             specificInstructionToSave.setWhoModified(userInfo.getLoginId());
-            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
             
             SnSpecInstructionsExt snSpecInstructionsExt = new SnSpecInstructionsExt();
             PropertyHelper.copyProperties(specificInstructionToSave, snSpecInstructionsExt);
             if(!isNull(existingManufacturingPlanDto)){
                 snSpecInstructionsExt.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());  
             }
+            
+            GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(snSpecInstructionsExt);
+            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             shopFloorDAO.saveOrUpdate(snSpecInstructionsExt);
             SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
@@ -711,6 +717,21 @@ public class ShopFloorService {
         }
 
         return response;
+    }
+    
+    public GManufacturingChangeRecord updateChangeEventForSpecInstruction(SnSpecInstructionsExt instructionsExt) throws SQLException {
+        GManufacturingChangeRecord changeEvent = null;
+        if(instructionsExt.getPlanNumber() != null && instructionsExt.getPlanRevision() != null) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(instructionsExt.getBusinessUnit());
+            businessUnitList.add(instructionsExt.getBusinessUnit());
+            changeEvent = manufacturingPlanService.updateChangeEventForAll(
+                    instructionsExt.getPlanNumber(),
+                    instructionsExt.getPlanRevision(),
+                    businessUnitList,
+                    "S",
+                    instructionsExt.getPlanApprovalStatus());
+        }
+        return changeEvent;
     }
 
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
@@ -2469,7 +2490,7 @@ public class ShopFloorService {
        SuccessDTO response = new SuccessDTO();
        SnSpecInstructions instructions = req.getSpecInstructions();
        instructions.setRStatus("I");
-       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false);
+       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false, null);
        return response;
    }
    
