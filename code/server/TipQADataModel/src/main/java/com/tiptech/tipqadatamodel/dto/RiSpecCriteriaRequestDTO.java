@@ -1,4 +1,4 @@
-// LINT_TAG 5C74E9B61F16C89D82FA4AA215C415ACAB11EACD250F1CDFE1D7E7AB75691AB3
+// LINT_TAG 56594E213AC990EA53B86E2F77B412ED266FD42420513CA2BAB704A25DA4A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,8 @@ public class RiSpecCriteriaRequestDTO extends BaseRequestDTO {
     private String manufacturer;
     private String poNumber;
     private Long poLine;
-
+    private String RStatus;
+    
     public String getCritCode() {
         return critCode;
     }
@@ -82,5 +83,13 @@ public class RiSpecCriteriaRequestDTO extends BaseRequestDTO {
 
     public void setPoLine(Long poLine) {
         this.poLine = poLine;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 }

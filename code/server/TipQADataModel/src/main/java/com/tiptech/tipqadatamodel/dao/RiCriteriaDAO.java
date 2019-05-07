@@ -1,4 +1,4 @@
-// LINT_TAG E60B5714C3FBB82DD693FEDBC28AFA0775BE79A06BCD6BE3775572905254AADF
+// LINT_TAG CA059BB48D95138FC13D45A114570ADA59ACDF16D32CCAE2A8ADF12D36B0B3EF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -47,6 +48,9 @@ public class RiCriteriaDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Autowired
+    private DateUtils dateUtils;
+    
     public RiCriteria getRiCriteria(long critSn, long critRev, List<String> busUnit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -76,6 +80,26 @@ public class RiCriteriaDAO extends BaseDAO{
                 builder.equal(root.get("businessUnit"), busUnit),
                 builder.equal(root.get("critCode"), critCode),
                 builder.equal(root.get("RStatus"), "A"),
+                builder.equal(root.get("riCriteriaPk"), riCriteriaPk)
+        );
+        List<RiCriteria> critList = session.createQuery(criteria).getResultList();
+        
+        if(!critList.isEmpty()) {
+            return critList.get(0);
+        }
+        return null;
+    }
+    
+    public RiCriteria getRiSpecCriteria(String critCode, String busUnit, long riCriteriaPk, String RStatus) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCriteria> criteria = builder.createQuery(RiCriteria.class);
+        Root<RiCriteria> root = criteria.from(RiCriteria.class);
+        criteria.select(root).where(
+                builder.equal(root.get("businessUnit"), busUnit),
+                builder.equal(root.get("critCode"), critCode),
+                builder.equal(root.get("RStatus"), RStatus),
                 builder.equal(root.get("riCriteriaPk"), riCriteriaPk)
         );
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
@@ -199,7 +223,7 @@ public class RiCriteriaDAO extends BaseDAO{
             }
             
             if(revisedDateTo != null){
-                predicates.add(builder.lessThanOrEqualTo(root.<Date>get("critDate"), revisedDateTo));
+                predicates.add(builder.lessThan(root.<Date>get("critDate"), DateUtils.truncate(dateUtils.addDay(revisedDateTo, 1))));
             }
             predicates.add(builder.notEqual(root.get("critCode"), "DFLT"));
             /** Build Predicate List Ends */
