@@ -1,3 +1,4 @@
+// LINT_TAG 86538358DBA7FDF62BF00471500C06D0343EA0C76EB76D12BBA32E1B0030DE6A
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.HashMap;
