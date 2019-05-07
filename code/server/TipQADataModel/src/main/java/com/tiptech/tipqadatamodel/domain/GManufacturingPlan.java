@@ -1,4 +1,4 @@
-// LINT_TAG BE36311D17BB4C6BBF432C131D20BFBFF597CC59F91F619C759B3CE27B99B966
+// LINT_TAG 284F3531FE4737F83E301B9A133A4FBDB83519B540B93D4C3C98966984B08B19
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -32,6 +32,8 @@ public class GManufacturingPlan extends DomainBase{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {
         this.gManufacturingPlanPk = gManufacturingPlanPk;
@@ -184,4 +186,22 @@ public class GManufacturingPlan extends DomainBase{
     public void setAlternate(String alternate) {
         this.alternate = alternate;
     }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
+    
+    
 }

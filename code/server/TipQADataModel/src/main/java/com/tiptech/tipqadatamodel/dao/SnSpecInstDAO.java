@@ -1,4 +1,4 @@
-// LINT_TAG D27BB5776A3385D243BAE000489828E92EAB018CDC3024FC02F4651A14055ED4
+// LINT_TAG BB859652D458E6D5DA0309E35E48B6D82A6B9DB90765279EE7725270101A0971
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -8,6 +8,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Order;
 import org.hibernate.query.NativeQuery;
@@ -90,5 +91,41 @@ public class SnSpecInstDAO extends BaseDAO{
             }
         }
         return response;
+    }
+    
+    public Boolean saveOrUpdateSnSpecInstruction(SnSpecInstructions oldInstructionRecord, SnSpecInstructions newInstructionRecord){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try{
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.update(oldInstructionRecord);
+            
+            SnSpecInstructionsExt extensionProperties = new SnSpecInstructionsExt();
+            BeanUtils.copyProperties(newInstructionRecord, extensionProperties);
+            
+            
+            session.save(newInstructionRecord);
+            
+            SnSpecInstructions instruction = getSpecificInstructionDetails(
+                    newInstructionRecord.getSpecInstSn(),
+                    newInstructionRecord.getBusinessUnit(),
+                    session
+            );
+            extensionProperties.setSnSpecInstructionsPk(instruction.getSnSpecInstructionsPk());
+            session.save(extensionProperties);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
     }
 }

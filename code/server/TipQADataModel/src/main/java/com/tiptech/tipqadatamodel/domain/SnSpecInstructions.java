@@ -1,4 +1,4 @@
-// LINT_TAG B516FC550D652C50F1AD8D50AAC58F0BDA4F9BBF466C64C79BEE09BB21F073AE
+// LINT_TAG C9AE6C1116A868D5C421E7F72DE41326CBCA09DB8D9A650DC76D5079C636C1FA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,6 +41,8 @@ public class SnSpecInstructions  extends DomainBase {
      private Long planNumber;
      private Long planRevision;
      private String planApprovalStatus;
+     private Long approvalMtsn;
+     private Long attachGrpAppr;
 
     public SnSpecInstructions() {
     }
@@ -241,6 +243,21 @@ public class SnSpecInstructions  extends DomainBase {
         this.planApprovalStatus = planApprovalStatus;
     }
 
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
+    }
 
 }
 

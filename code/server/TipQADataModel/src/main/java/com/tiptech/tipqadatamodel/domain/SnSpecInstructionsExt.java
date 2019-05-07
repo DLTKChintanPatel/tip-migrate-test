@@ -1,4 +1,4 @@
-// LINT_TAG 432593638277A03C89935724B947BD6F36D7691F7023148241536D78E07DA92
+// LINT_TAG 6D622EEB67DC367EE4B7C80C3002618A3BE521B0EF328761B96824362AC5D716
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -10,6 +10,8 @@ public class SnSpecInstructionsExt extends DomainBase {
     private Long planRevision;
     private String planApprovalStatus;
     private long snSpecInstructionsPk;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
 
     public long getSpecInstSn() {
         return specInstSn;
@@ -65,6 +67,22 @@ public class SnSpecInstructionsExt extends DomainBase {
 
     public void setSnSpecInstructionsPk(long snSpecInstructionsPk) {
         this.snSpecInstructionsPk = snSpecInstructionsPk;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
     }
     
 }

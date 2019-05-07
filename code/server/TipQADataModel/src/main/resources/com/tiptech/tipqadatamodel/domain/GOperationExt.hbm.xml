@@ -41,5 +41,13 @@
         <property name="commonOperation" type="string">
           <column length="1" name="COMMON_OPERATION"/>
         </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="java.lang.Long">
+            <column name="ATTACH_GRP_APPR" precision="10" scale="0">
+            </column>
+        </property> 
     </class>
 </hibernate-mapping>

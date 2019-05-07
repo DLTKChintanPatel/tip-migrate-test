@@ -1,4 +1,4 @@
-// LINT_TAG 21D71B9D13009CB04980322747F1EA7F5A310CB35FB14F7F18B1981D44D7FF44
+// LINT_TAG 86DA34CBD0E347B855B914B6EB0A15653B77E826E759BA98247ADB9EFEB32BE3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -34,6 +34,7 @@ import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SavePlanApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
@@ -452,6 +453,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e){
             response = new CreateUpdatePlanApprovalRequestDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gd/saveUpdateApprovalComments", method = RequestMethod.PUT)
+    public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(@RequestBody SavePlanApprovalCommentsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = manufacturingPlanService.saveUpdateApprovalComments(request);
+            }
+        } catch(Exception e){
+            response = new SavePlanApprovalCommentsRequestDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

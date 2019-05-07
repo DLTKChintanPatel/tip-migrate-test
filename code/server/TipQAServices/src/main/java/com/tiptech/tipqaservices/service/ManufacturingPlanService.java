@@ -1,4 +1,4 @@
-// LINT_TAG DB35C87B2FAD5036BC5BA5F344BFCB6D5BBD75E93EF954800D0C095F7875CAB9
+// LINT_TAG 7895956155A53412F593219FB213BFCC684C46B827F1B5D5E021FEB4E5CBDAC6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -70,6 +71,7 @@ import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SavePlanApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
@@ -146,7 +148,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private OperationCodeService operationCodeService;
-    
+
+    @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -1190,6 +1194,64 @@ public class ManufacturingPlanService {
         }
         manufacturingPlanDAO.saveOrUpdateObjects(req.getApprovalList());
         return req;
+    }
+    
+    public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(SavePlanApprovalCommentsRequestDTO request) throws SQLException{
+        SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        if( ("OPERATION CODE").equals(request.getPlanItem()) && request.getgOperation() != null){
+            GOperation gOperation = request.getgOperation();
+            
+            gOperation.setApprovalMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getApprovalDescription(), 0L));
+            gOperation.setRevision(gOperation.getRevision() + 1);
+            gOperation.setWhoModified(userInfo.getLoginId());
+            gOperation.setDateModified(dateUtils.getCurrentDBDate());
+            
+            operationDAO.saveOrUpdateOperationCode(gOperation, false, null);
+            response.setgOperation(operationDAO.getOperation(gOperation.getOperationCode(),
+                                                             gOperation.getPlanNumber(),
+                                                             gOperation.getPlanRevision(),
+                                                             businessUnitList));
+        
+        } else if( ("INSTRUCTIONS").equals(request.getPlanItem()) && request.getSnSpecInstructions() != null){
+            SnSpecInstructions oldInstruction = request.getSnSpecInstructions();
+            SnSpecInstructions newInstruction = new SnSpecInstructions();
+            BeanUtils.copyProperties(oldInstruction, newInstruction);
+            oldInstruction.setRStatus("I");
+            newInstruction.setSnSpecInstructionsPk(0L);
+            newInstruction.setWhoModified(userInfo.getLoginId());
+            newInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            newInstruction.setRStatus("A");
+            newInstruction.setSpecInstRev(newInstruction.getSpecInstRev() + 1);
+            newInstruction.setApprovalMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getApprovalDescription(), 0L));
+            
+            snSpecInstDAO.saveOrUpdateSnSpecInstruction(oldInstruction, newInstruction);
+            response.setSnSpecInstructions(snSpecInstDAO.getSpecificInstructionDetails(newInstruction.getSpecInstSn(), newInstruction.getBusinessUnit(), null));
+            
+        } else if( ("ROUTING").equals(request.getPlanItem()) && request.getgRouteCode() != null){
+            GRouteCode routeCode = request.getgRouteCode();
+            routeCode.setWhoModified(userInfo.getLoginId());
+            routeCode.setDateModified(dateUtils.getCurrentDBDate());
+            routeCode.setApprovalMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getApprovalDescription(), 0L));
+            manufacturingPlanDAO.saveOrUpdate(routeCode);
+            response.setgRouteCode(gRouteCodeDAO.getRouteCodeByManufacturingPlan(routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList));
+        
+        }  else if ("PLAN HEADER".equals(request.getPlanItem()) && request.getgManufacturingPlan() != null){
+            GManufacturingPlan plan = request.getgManufacturingPlan();
+            plan.setWhoModified(userInfo.getLoginId());
+            plan.setDateModified(dateUtils.getCurrentDBDate());
+            plan.setAuditRevision(plan.getAuditRevision() + 1);
+            plan.setApprovalMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getApprovalDescription(), 0L));
+            
+            GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
+            BeanUtils.copyProperties(plan, hist);
+            List<Object> objectsToSave = new ArrayList<>();
+            objectsToSave.add(plan);
+            objectsToSave.add(hist);
+            manufacturingPlanDAO.saveOrUpdateObjects(objectsToSave);
+        }
+        
+        return response;
     }
     
 }
