@@ -1,4 +1,4 @@
-// LINT_TAG 67D7BD0B2097FA6046A06D1C92AFC8BF7415A3A6846A6CBDCCF910E5A595779C
+// LINT_TAG 382348BE98D302EF6D417F214D974AD6F431C90A486B691B52E9B82DC4ACB742
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -125,6 +125,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             || !this.objectIsEmpty(this.domain.routingData.gRouteCode)
             || this.domain.routeScreenReadOnly
             || this.domain.findRoutingStart
+            || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW'
         ) {
             result = false;
         }
@@ -178,7 +179,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canAudit() {
-        return !this.domain.routeRecordEdited && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode);
+        return !this.domain.routeRecordEdited && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     openAuditHistory() {
@@ -505,18 +506,20 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canSaveOrCancel() {
-        return this.domain.routeRecordEdited;
+        return this.domain.routeRecordEdited && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     canFindRouting() {
         return !this.domain.routeScreenReadOnly
             && !this.domain.routeRecordEdited
-            && this.objectIsEmpty(this.domain.routingData.gRouteCode);
+            && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     canCopyPlan() {
         return !this.domain.routeScreenReadOnly && !this.domain.findRoutingStart &&
-            !this.objectIsEmpty(this.domain.routingData.gRouteCode);
+            !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     openMassUpdate() {
@@ -560,7 +563,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canAddToPlan() {
-        return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.routingData.gRouteCode.planNumber == null;
+        return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.routingData.gRouteCode.planNumber == null && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     addToPlanClick() {
@@ -597,7 +600,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canRemoveRouting() {
-        return !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart;
+        return !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     removeRoutingClick() {
