@@ -1,4 +1,4 @@
-// LINT_TAG 76DE45A4B348C81677224B853A18D32FA94A39D0CE73219EB8CA7813317788FA
+// LINT_TAG 7895956155A53412F593219FB213BFCC684C46B827F1B5D5E021FEB4E5CBDAC6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -146,9 +146,6 @@ public class ManufacturingPlanService {
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
     
-    @Autowired
-    private OperationCodeService operationCodeService;
-
     @Autowired
     private SnSpecInstDAO snSpecInstDAO;
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
@@ -1083,8 +1080,7 @@ public class ManufacturingPlanService {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
-        GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
-        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent);
+        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false);
         response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
         return response;
     }
@@ -1208,7 +1204,7 @@ public class ManufacturingPlanService {
             gOperation.setWhoModified(userInfo.getLoginId());
             gOperation.setDateModified(dateUtils.getCurrentDBDate());
             
-            operationDAO.saveOrUpdateOperationCode(gOperation, false, null);
+            operationDAO.saveOrUpdateOperationCode(gOperation, false);
             response.setgOperation(operationDAO.getOperation(gOperation.getOperationCode(),
                                                              gOperation.getPlanNumber(),
                                                              gOperation.getPlanRevision(),

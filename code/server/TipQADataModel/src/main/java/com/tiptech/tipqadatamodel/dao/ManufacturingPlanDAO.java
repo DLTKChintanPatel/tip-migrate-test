@@ -1,4 +1,4 @@
-// LINT_TAG 6C2E609EEDED2FA72B633C8DB66D0E8EF8FD643A5418267E91F09FACEA92D98C
+// LINT_TAG 5D8F964DCA35DD3E8D0B23948521253955B61D2C09836B2569F79A6C32086CD5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -679,4 +679,21 @@ public class ManufacturingPlanDAO extends BaseDAO{
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
     }
     
+    public GManufacturingChangeRecord getUpdatedChangedEvent(Session session, Long planNumber, Long planRevision, String changeType, String approvalStatus, String loginId, Date dateModified) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "changeEvent", changeType));
+        GManufacturingChangeRecord changeEvent = querySingle(GManufacturingChangeRecord.class, conditions, session);
+        if(changeEvent != null) {
+            changeEvent.setWhoModified(loginId);
+            changeEvent.setDateModified(dateModified);
+            changeEvent.setChanged("T");
+            changeEvent.setApprovalStatus(approvalStatus);
+        }
+        return changeEvent;
+    }
 }

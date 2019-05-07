@@ -1,6 +1,7 @@
-// LINT_TAG BB859652D458E6D5DA0309E35E48B6D82A6B9DB90765279EE7725270101A0971
+// LINT_TAG 31D1B2334D890852BA88871FBAD3AB9AB161544755280048DE57E0C335A85D19
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import java.util.ArrayList;
@@ -23,6 +24,10 @@ public class SnSpecInstDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
+    
     public List<SnSpecInstructions> getSpecInstructions(String workOrder, String substWorkOrder, String partNumber, String substPartNumber, String operationCode, String partRev, String substPartRev, Long stepOrder, Long subStepOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnSpecInstructions.class);
@@ -115,6 +120,14 @@ public class SnSpecInstDAO extends BaseDAO{
             );
             extensionProperties.setSnSpecInstructionsPk(instruction.getSnSpecInstructionsPk());
             session.save(extensionProperties);
+            
+            GManufacturingChangeRecord changeEvent = manufacturingPlanDAO.getUpdatedChangedEvent(session, extensionProperties.getPlanNumber(), extensionProperties.getPlanRevision(),
+                    "S", extensionProperties.getPlanApprovalStatus(), newInstructionRecord.getWhoModified(), newInstructionRecord.getDateModified());
+            
+            if(changeEvent != null) {
+                session.saveOrUpdate(changeEvent);
+            }
+            
             tx.commit(); 
             session.close(); 
             isSuccess = true;
