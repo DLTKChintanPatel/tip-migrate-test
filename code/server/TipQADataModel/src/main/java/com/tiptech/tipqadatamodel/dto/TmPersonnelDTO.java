@@ -1,6 +1,7 @@
-// LINT_TAG 2F06AB4F6A883CBB89F1875E350C5BE0756F8CDF688B0B6EE2FE12D14696FDBE
+// LINT_TAG D26907AAB686773A4C0288B9C4773F165834F3593D9700E0989DBEC0F092A5C
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 import java.util.List;
 
@@ -15,6 +16,7 @@ public class TmPersonnelDTO {
     private long pisn;
     private String personnelId;
     private String loginid;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String firstname;
     private String firstInitial;

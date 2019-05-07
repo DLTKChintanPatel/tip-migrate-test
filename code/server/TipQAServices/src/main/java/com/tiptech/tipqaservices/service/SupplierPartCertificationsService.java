@@ -1,3 +1,4 @@
+// LINT_TAG 8FD37307D1B1F24B401C4073E97D0237F6D7D45498CFB8E90BD6E3B8F676CFBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,7 +146,7 @@ public class SupplierPartCertificationsService {
         for(SupplierPartCertificationDTO partCertification: pnCertDto){
             boolean isNew = !partCertification.isIsExistInDb();
             boolean canSave = false;
-            boolean updateRiMaster = false;
+//            boolean updateRiMaster = false;
             SrPnCert srPnCert = new SrPnCert();
             
             this.updatePnCertComments(partCertification);
@@ -153,7 +154,7 @@ public class SupplierPartCertificationsService {
                 srPnCert = new SrPnCert();
                 BeanUtils.copyProperties(partCertification, srPnCert);
                 canSave = true;
-                updateRiMaster = true;
+//                updateRiMaster = true;
             }else{
                 SupplierPartCertificationDTO pnCertDtoOriginal = pnCertificationFromDb.get(partCertification.getListIndex());
                 SrPnCert originalSrPnCert = new SrPnCert();
@@ -164,8 +165,8 @@ public class SupplierPartCertificationsService {
                 canSave = (PropertyHelper.isModified(originalSrPnCert, srPnCert, false, excludedProperties) || 
                         (partCertification.isCommentTextChanged())); 
                 if(!originalSrPnCert.getSkipLotApproved().equals(srPnCert.getSkipLotApproved())){
-                    //update RI_MASTER on skip lot value change
-                    updateRiMaster = true;
+                    //updateRelation RI_MASTER on skip lot value change
+//                    updateRiMaster = true;
                 }
             }
             //Validate part number and manufacture part(pnly if it is exist)
@@ -218,8 +219,9 @@ public class SupplierPartCertificationsService {
     private void updateGHostVendorProcess(SupplierPartCertificationDTO srPnCert, SupplierPartCertificationListDTO request) throws SQLException{                        
         //get record from G_HOST_VENDOR_PNCERT for associated supplier, siteCode, part Number, BU and Host organization
             //create new record in G_HOST_VENDOR_PNCERT if doesn't exist
-	    //If record already exist than update TRANSTAT = 'R', R_STATUS = 'A', CHANGE_DATE and CERTIFICATION_FLAG.  
+	    //If record already exist than updateRelation TRANSTAT = 'R', R_STATUS = 'A', CHANGE_DATE and CERTIFICATION_FLAG.
             
+        if(request != null) {}
         GHostVendorPncert gHostVendorPnCert = partCertificationsDAO.getGHostVendorPnCert(srPnCert.getSupplierNumber(), srPnCert.getPartNumber(), srPnCert.getBusinessUnit(), srPnCert.getSiteCode(), srPnCert.getHostOrganization());
         if(gHostVendorPnCert == null){
             gHostVendorPnCert = new GHostVendorPncert();

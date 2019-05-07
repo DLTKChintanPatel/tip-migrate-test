@@ -1,7 +1,7 @@
+// LINT_TAG 85C3AB142446CAE72027040BD4D2FD9A99447E61B4A1C1E921218B6A3BB68AB9
 package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.domain.IpResult;
-import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
@@ -72,7 +72,7 @@ public class DTOHelper {
         riResult.setRevisionDate(riCriteria.getRevisionDate());
         riResult.setSampleSize(new BigDecimal(riCriteria.getSampleSize()));
         riResult.setSkillLevel(riCriteria.getSkillLevel());
-        riResult.setCritType(riCriteria.getCritType());//TODO need to update temorary 
+        riResult.setCritType(riCriteria.getCritType());//TODO need to updateRelation temorary
         return riResult;
     }
 

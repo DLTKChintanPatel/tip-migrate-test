@@ -1,4 +1,4 @@
-// LINT_TAG 380282AD1D97C49A7EB97D353816840C4B8C050ED6CF877504AA56D862FFED37
+// LINT_TAG F73EBD467A266FA8A252F8951A9D76DC330FE0F3290A5DD99A444428A1750AB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -1030,6 +1031,9 @@ public class TrainingManagementService {
         tmPersonnelDTO.setBusinessUnit(request.getBusinessUnit());
         tmPersonnelDTO.setWhoModified(userInfo.getLoginId());
         tmPersonnelDTO.setDateModified(dateUtils.getCurrentDBDate());
+        if(isNullorEmpty(tmPersonnelDTO.getRStatus())){
+            tmPersonnelDTO.setRStatus("A");
+        }
         if(!isNull(tmPersonnelDTO.getRevision())){
             tmPersonnelDTO.setRevision(tmPersonnelDTO.getRevision() + 1);
         }else{
@@ -1071,11 +1075,26 @@ public class TrainingManagementService {
         
         TmPersonnel tmPersonnel = new TmPersonnel();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+        if(tmPersonnel.getPisn() == 0) {
+            long pisn = trainingManagementDAO.getNextPisn();
+            tmPersonnel.setPisn(pisn);
+        }
         trainingManagementDAO.saveUpdateObject(tmPersonnel);
         
-        TmPersonnelBum tmPersonnelBum = new TmPersonnelBum();
-        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum);
+        TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit());
+        if(tmPersonnelBum == null) {
+            tmPersonnelBum = new TmPersonnelBum();
+            tmPersonnelBum.setAllowBuAccess("T");
+            tmPersonnelBum.setInstructor("F"); 
+        }
+        BeanUtils.copyProperties(tmPersonnel , tmPersonnelDTO);
+        String[] ignorProps = {"allowBuAccess", "instructor", "tmPersonnelBumPk"};
+        BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum, ignorProps);
+        TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
+        BeanUtils.copyProperties(tmPersonnelBum , tmPersonnelBumAudit);
+        trainingManagementDAO.saveUpdateObject(tmPersonnelBumAudit);
+        
         TmPersonnelMasterQueryListRequestDTO tmPersonnelMasterQueryListRequestDTO = new TmPersonnelMasterQueryListRequestDTO();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
 //        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);

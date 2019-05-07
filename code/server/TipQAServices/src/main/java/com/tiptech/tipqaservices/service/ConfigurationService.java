@@ -1,4 +1,4 @@
-// LINT_TAG 7824F1BD81E986B1E8CD191F95233D65DAF066453ED3E85B541F94018447F5E
+// LINT_TAG 94F888E0D64BA2526A06A06F6E01EA8FD0A22B764FE5E1BF2280F30DB28611BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -569,7 +569,7 @@ public class ConfigurationService {
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), request.getBusinessUnit());
         if ( srQICCode == null ) {
             response.setIsSuccess(false);
-            response.setMessage("QIC code not found for update.");
+            response.setMessage("QIC code not found for updateRelation.");
             return response;
         }
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/

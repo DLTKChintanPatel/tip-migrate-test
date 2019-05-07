@@ -1,4 +1,4 @@
-// LINT_TAG ACCE3E3B43D5A189487547DC412B98CB8152408225B0D001B470BB73C1C5DA5A
+// LINT_TAG 29360CA3739713D4C456F8739EDF6FD95931F2AD2AFDF6AF8610625B60A30AD6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -44,10 +44,8 @@ import java.util.stream.Collectors;
 import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Join;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import javax.persistence.criteria.JoinType;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -257,7 +255,9 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit, List<String> modules, List<Long> gtsnGroup) {
         if (modules == null || modules.isEmpty()) {
-            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", "NC", "RI", "SFE", "SN", "MD", "AC", "SPC", "TM"));
+            modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA", 
+                    "NC", "RI", "SFE", "SN", "MD", 
+                    "AC", "SPC", "TM","TCM"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -1178,6 +1178,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("srTrace", "SR");
         modulePropertyMap.put("tmTrace", "TM");
         modulePropertyMap.put("mdAccess", "MD");
+        modulePropertyMap.put("tcmAccess", "TCM");
 
         return modulePropertyMap;
     }

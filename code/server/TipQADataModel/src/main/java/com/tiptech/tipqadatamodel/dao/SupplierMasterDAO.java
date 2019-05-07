@@ -1,4 +1,4 @@
-// LINT_TAG 83112643D28C445E82E433FF4ABF450B0A9086C36AB8BE1B828F38965B1C2986
+// LINT_TAG 83A9EB76907A6F4DC36216278A8B5D0DC0DB56FB863BE3E0035704E03811E0D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,7 +584,7 @@ public class SupplierMasterDAO {
         
         
         Session session = sessionFactory.getCurrentSession();
-        // If this record is default query, update the version for all the other queries to 0
+        // If this record is default query, updateRelation the version for all the other queries to 0
         if (isDefault) {
 //            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GUserSettings.class);
@@ -647,10 +647,10 @@ public class SupplierMasterDAO {
                 session.save(gUserSettings);
                 return gUserSettings;
             } else {
-                // rjw: not sure why, but during update the version is being updated from 3 to 4, 
-                // so used executeUpdate instead to just update the 1 field
+                // rjw: not sure why, but during updateRelation the version is being updated from 3 to 4,
+                // so used executeUpdate instead to just updateRelation the 1 field
                 //   gUserSettings.setLData(lData);
-                //   session.update(gUserSettings);
+                //   session.updateRelation(gUserSettings);
         
                 StringBuilder sql = new StringBuilder(2048);
                 sql.append("UPDATE G_USER_SETTINGS ");
@@ -660,7 +660,7 @@ public class SupplierMasterDAO {
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
                 query.setParameter("version", VERSION);
-                // rjw: doing update via execute, needed to treat as string or 
+                // rjw: doing updateRelation via execute, needed to treat as string or
                 //  the L_DATA was getting corrupted.
                 query.setParameter("ldata", queryDetails);
                 query.executeUpdate();

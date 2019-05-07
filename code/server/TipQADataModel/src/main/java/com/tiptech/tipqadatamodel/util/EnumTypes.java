@@ -1,4 +1,4 @@
-// LINT_TAG 20DEA4F851DC75206C4A2ACE6ED7AB2C62F88C93EDCA00A861BA946B4CB27D92
+// LINT_TAG 7AB289202912FD8994F8941978A4F820FBB28C00552A28A8C188CB0B59A0E161
 package com.tiptech.tipqadatamodel.util;
 
 public final class EnumTypes {
@@ -56,7 +56,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, 
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -165,9 +165,8 @@ public final class EnumTypes {
         DAYS        
     };
     
-
     public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
-        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM;
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM;
         public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
             return moduleType.toString();
         }
@@ -189,6 +188,7 @@ public final class EnumTypes {
                 case "SPC":
                 case "SR":
                 case "TM":
+                case "TCM":
                     isSupported = true;
                 default:
                     break;
@@ -253,8 +253,7 @@ public final class EnumTypes {
             return value;
         }
         
-    };
     
     
-    
+}
 }

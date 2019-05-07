@@ -1,4 +1,4 @@
-// LINT_TAG F1E887BCF95C3EBA742E03334E566CAF38CCD3C93A538DDD5472E9200E80048C
+// LINT_TAG 608E946D23C456D4512517DFA2B763AF27222AC25BBBB0EB7EC3C1FBF6C56003
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -510,7 +510,7 @@ public class SupplierMasterController {
     }
 
     /*
-    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
+    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/updateRelation", method = RequestMethod.PUT)
     public @ResponseBody ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req){
         ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
         try {

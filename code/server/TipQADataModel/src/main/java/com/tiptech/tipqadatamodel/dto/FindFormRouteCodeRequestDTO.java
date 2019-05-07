@@ -1,4 +1,4 @@
-// LINT_TAG E97B54F647C7CBB8C1327957E46B22537AE53F390A236E25833FE8576823F21E
+// LINT_TAG 778CF46C633E762EBFE89745350025F86FE9FABC1CEFEAC06AB87DE838A7EDCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private String routingType;
     private String routingReleased;
     private long routeRev;
+    private boolean currentBusinessUnitOnly;
 
     public long getRouteRev() {
         return routeRev;
@@ -111,6 +112,14 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
 
     public void setRoutingReleased(String routingReleased) {
         this.routingReleased = routingReleased;
+    }
+
+    public boolean isCurrentBusinessUnitOnly() {
+        return currentBusinessUnitOnly;
+    }
+
+    public void setCurrentBusinessUnitOnly(boolean currentBusinessUnitOnly) {
+        this.currentBusinessUnitOnly = currentBusinessUnitOnly;
     }
 
     @Override

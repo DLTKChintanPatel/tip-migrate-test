@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.TcmCritAttach" optimistic-lock="version" table="TCM_CRIT_ATTACH">
+        <comment></comment>
+        <id name="tcmCritAttachPk" type="long">
+            <column name="TCM_CRIT_ATTACH_PK" precision="10" scale="0"/>
+            <generator class="identity" />
+        </id>
+        <property name="atSn" type="long">
+            <column name="AT_SN" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="atRev" type="long">
+            <column name="AT_REV" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="filename" type="string">
+            <column name="FILENAME" length="255"/>
+        </property>
+        <property name="storeFile" type="string">
+            <column name="STORE_FILE" length="1" not-null="true"/>
+        </property>
+        <property name="attachment" type="blob">
+            <column name="ATTACHMENT"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="storeDoc" type="string">
+            <column name="STORE_DOC" length="1" not-null="true"/>
+        </property>
+        <property name="dmsn" type="java.lang.Long">
+            <column name="DMSN" precision="10" scale="0"/>
+        </property>
+        <property name="proprietary" type="string">
+            <column name="PROPRIETARY" length="1" not-null="true"/>
+        </property>
+        <property name="dmsnBusinessUnit" type="string">
+            <column name="DMSN_BUSINESS_UNIT" length="3"/>
+        </property>
+        <property name="docRev" type="string">
+            <column name="DOC_REV" length="5"/>
+        </property>
+        <property name="docViewed" type="string">
+            <column name="DOC_VIEWED" length="1" not-null="true"/>
+        </property>
+
+    </class>
+</hibernate-mapping>
+

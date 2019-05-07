@@ -1,4 +1,4 @@
-// LINT_TAG 28B4889C52DDBF5B919EA7AD454F0442AD483DA1D566F27FA00842337E5B5FD4
+// LINT_TAG 5CF83AF9AF3A886554CC6DA14BADB99A3A65B755B5923C43034679A3BAF22AFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,31 +233,31 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return record;
     }
     
-    private GWorkOrderOperationSteps getWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, String operationCode, Long stepOrder, Long subStepOrder) {
-        StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
-        sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append(" where WORK_ORDER = :WORK_ORDER ");
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sql.append(" and OPERATION_CODE = :OPERATION_CODE ");
-        sql.append(" and STEP_ORDER = :STEP_ORDER ");
-        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
-        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
-        stepOrder = stepOrder == null ? 0 : stepOrder;
-        subStepOrder = subStepOrder == null ? 1 : subStepOrder;
-
-        query.addEntity(GWorkOrderOperationSteps.class);
-        query.setParameter("WORK_ORDER", workOrder);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("OPERATION_CODE", operationCode);
-        query.setParameter("STEP_ORDER", stepOrder);
-        query.setParameter("STEP_ORDER_SUB", subStepOrder);
-        return (GWorkOrderOperationSteps)query.uniqueResult();
-    }
+//    private GWorkOrderOperationSteps getWorkOrderOperationSteps(Session session, String workOrder, String businessUnit, String operationCode, Long stepOrder, Long subStepOrder) {
+//        StringBuilder sql = new StringBuilder(2048);
+//
+//        sql.append("select * ");  //HOST_ORGANIZATION, OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP
+//        sql.append(" from G_WORK_ORDER_OPERATION_STEPS ");
+//        sql.append(" where WORK_ORDER = :WORK_ORDER ");
+//        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
+//        sql.append(" and OPERATION_CODE = :OPERATION_CODE ");
+//        sql.append(" and STEP_ORDER = :STEP_ORDER ");
+//        sql.append(" and STEP_ORDER_SUB = :STEP_ORDER_SUB ");
+//        sql.append(" and ROUTE_REV = (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+//
+//        SQLQuery query = session.createSQLQuery(sql.toString());
+//
+//        stepOrder = stepOrder == null ? 0 : stepOrder;
+//        subStepOrder = subStepOrder == null ? 1 : subStepOrder;
+//
+//        query.addEntity(GWorkOrderOperationSteps.class);
+//        query.setParameter("WORK_ORDER", workOrder);
+//        query.setParameter("BUSINESS_UNIT", businessUnit);
+//        query.setParameter("OPERATION_CODE", operationCode);
+//        query.setParameter("STEP_ORDER", stepOrder);
+//        query.setParameter("STEP_ORDER_SUB", subStepOrder);
+//        return (GWorkOrderOperationSteps)query.uniqueResult();
+//    }
     
     public Boolean saveOrUpdateWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew) {
         Transaction tx = null;
@@ -300,6 +300,12 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         isSuccess = true;
         
         return isSuccess;
+    }
+    
+    public GWorkOrderOperationSteps getWorkOrderOperationStepsByPk(long GWorkOrderOperStepsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GWorkOrderOperStepsPk", GWorkOrderOperStepsPk));
+        return querySingle(GWorkOrderOperationSteps.class, conditions);
     }
     
 }

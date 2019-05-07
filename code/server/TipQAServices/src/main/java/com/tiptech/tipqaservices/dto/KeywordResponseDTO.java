@@ -1,4 +1,4 @@
-// LINT_TAG 5E997E1047D043BAAAE5BD85E6F2096861AA92625A2A98224E4A8A2660FB6ED7
+// LINT_TAG CAC3852609A19A52298E43AFBA162FCE0372B1F19A1F590C898444BFCB7840CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ public class KeywordResponseDTO extends BaseDTO {
     //For Query
     private List<GKeyword> gKeywordList;
 
-    //For update
+    //For updateRelation
     private GKeyword gKeyword;
 
     public KeywordResponseDTO() {

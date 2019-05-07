@@ -1,0 +1,337 @@
+// LINT_TAG 4E6CC41C371DAF485105BA34102B4702BA9B592DD1953BF14C9F84BD0A61B15B
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TCMWORelation;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
+import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
+import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Repository(value = "TemperatureControlledMaterialDAO")
+@Transactional
+public class TemperatureControlledMaterialDAO extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger(TemperatureControlledMaterialDAO.class);
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<ImSetup> getImSetupRevisionList(List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        List<ImSetup> response = queryList(ImSetup.class, conditions);
+        response.sort((ImSetup u1, ImSetup u2) -> (u2.getRevision() - u1.getRevision()) < 0 ? -1 : 1);
+        return response;
+    }
+
+    public ImSetup getImSetupByRevision(long revision, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        return querySingle(ImSetup.class, conditions);
+    }
+    
+    public long getMaxImSetupRevision(String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(REVISION) AS MAXSN FROM TCM_SETUP WHERE BUSINESS_UNIT = :bu ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXSN", StandardBasicTypes.LONG);
+        query.setParameter("bu", businessUnit);
+        Long max = (Long)query.uniqueResult();
+        return max == null ? 0L : max;
+    }
+    
+    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOut(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
+        List<IMInventoryTransactionRecordDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
+        sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("        G_ITEM_MASTER.PART_DESC, ");
+        sql.append("        TCM_INVENTORY.LOT_CODE, ");
+        sql.append("        TCM_INVENTORY.CONTAINER, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
+        sql.append("        TCM_INVENTORY.BUSINESS_UNIT, ");
+        sql.append("        G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS ");
+        sql.append(" FROM   TCM_INVENTORY ");
+        sql.append("        LEFT JOIN RI_PO_LINE_ITEM ");
+        sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
+        sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
+        sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
+        sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER ");
+        sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
+        sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ) ");
+        sql.append(" WHERE  TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList) ");
+        sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameterList("buList", buList);
+        query.setParameterList("withParentBuList", withParentBuList);
+        List<Object[]> records = query.list();
+        for(Object[] record: records) {
+            response.add(new IMInventoryTransactionRecordDTO(record, false));
+        }
+        return response;
+    }
+    
+    public List<String> getAllChildWorkOrderList(String workOrder, List<String> buList) {
+        List<String> result = new ArrayList<>();
+        List<String> parentList = new ArrayList<>();
+        result.add(workOrder);
+        parentList.add(workOrder);
+        while(!parentList.isEmpty()) {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+            conditions.add(new QueryCondition(ConditionType.IN, "parentName", parentList));
+            List<TCMWORelation> response = queryList(TCMWORelation.class, conditions);
+            parentList.clear();
+            response.forEach(row -> {
+                result.add(row.getChildName());
+                parentList.add(row.getChildName());
+            });
+        }
+        return result;
+    }
+    
+    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOutWorkOrder(String workOrder, List<String> buList, List<String> withParentBuList, TcmPwadmin pwadmin, String statusType) {
+        List<String> workOrderList = getAllChildWorkOrderList(workOrder, withParentBuList);
+        List<IMInventoryTransactionRecordDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER,  ");
+        sql.append("                 TCM_INVENTORY.INVENTORY_STATUS,  ");
+        sql.append("                 G_ITEM_MASTER.PART_NUMBER,  ");
+        sql.append("                 G_ITEM_MASTER.PART_DESC,  ");
+        sql.append("                 TCM_INVENTORY.LOT_CODE,  ");
+        sql.append("                 TCM_INVENTORY.CONTAINER,  ");
+        sql.append("                 TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE,  ");
+        sql.append("                 TCM_INVENTORY.REMAINING_ROOM_MINUTES,  ");
+        sql.append("                 TCM_INVENTORY.PRE_RELEASE_NUMBER,  ");
+        sql.append("                 TCM_INVENTORY.BUSINESS_UNIT,  ");
+        sql.append("                 G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.WORK_ORDER,  ");
+        sql.append("                 IM_MATERIAL_ALLOCATION.ALLOCATION_STATUS,  ");
+        sql.append("                 TCM_WO_RELATION.P_NAME  ");
+        sql.append(" FROM   IM_MATERIAL_ALLOCATION  ");
+        sql.append("        JOIN TCM_INVENTORY  ");
+        sql.append("          ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER  ");
+        sql.append("             AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT  ");
+        sql.append("        JOIN TCM_INV_STAT  ");
+        sql.append("          ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS  ");
+        sql.append("             AND TCM_INV_STAT.BUSINESS_UNIT IN (:withParentBuList)   ");
+        sql.append("        LEFT JOIN RI_PO_LINE_ITEM  ");
+        sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER  ");
+        sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE  ");
+        sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM  ");
+        sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER  ");
+        sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
+        sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT  IN (:withParentBuList)  )  ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER_EXT  ");
+        sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER  ");
+        sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT  IN (:withParentBuList) )  ");
+        sql.append("        LEFT JOIN TCM_WO_RELATION  ");
+        sql.append("               ON ( TCM_WO_RELATION.C_NAME = IM_MATERIAL_ALLOCATION.WORK_ORDER  ");
+        sql.append("                    AND TCM_WO_RELATION.BUSINESS_UNIT  IN (:withParentBuList) )  ");
+        sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
+        sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
+        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
+        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
+            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
+        } else {
+            sql.append("        AND ( TCM_INV_STAT.PRE_RELEASE = 'F'  ");
+            sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER IS NOT NULL )  ");
+            sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER <> '' ) )  ");
+        }
+        sql.append("        AND TCM_INV_STAT.IN_ACTIVE = 'F'  ");
+        sql.append("        AND TCM_INV_STAT.R_STATUS = 'A'  ");
+        sql.append("        AND TCM_INV_STAT.STATUS = :statusType  ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("workOrderList", workOrderList);
+        query.setParameterList("buList", buList);
+        query.setParameterList("withParentBuList", withParentBuList);
+        if(statusType == null) {
+            statusType = "OUT";
+        }
+        query.setParameter("statusType", statusType);
+        List<Object[]> records = query.list();
+        records.forEach((record) -> {
+            response.add(new IMInventoryTransactionRecordDTO(record, true));
+        });
+        return response;
+    }
+    
+    public TCMInventoryStatus getInventoryStatus(String inventoryStatus, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "title", inventoryStatus));
+        return querySingle(TCMInventoryStatus.class, conditions);
+    }
+    
+    public TcmTransaction getTcmOutTransactionRecordByInvetoryNumber(String inventoryItemNumber, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "statusType", "OUT"));
+        return querySingle(TcmTransaction.class, conditions); // there will be only one active transaction out record for an inventory item number
+    }
+    
+    public TcmTransaction getTcmTransactionRecordByTransactionSn(Long transactionSn, List<String> buList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transactionSn", transactionSn));
+        return querySingle(TcmTransaction.class, conditions);
+    }
+    
+    public List<TCMInventoryRecordDTO> getInventoryItemNumberRecords(String inventoryItemNumber, List<String> buList, List<String> withParentBuList) {
+        List<TCMInventoryRecordDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
+        sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("        G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append("        G_ITEM_MASTER.PART_DESC, ");
+        sql.append("        TCM_INVENTORY.LOT_CODE, ");
+        sql.append("        TCM_INVENTORY.CONTAINER, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
+        sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
+        sql.append("        TCM_INVENTORY.BUSINESS_UNIT, ");
+        sql.append("        G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
+        sql.append("        TCM_INVENTORY.REVISED_BY, ");
+        sql.append("        TCM_INVENTORY.DATE_REVISED ");
+        sql.append(" FROM   TCM_INVENTORY ");
+        sql.append("        LEFT JOIN RI_PO_LINE_ITEM ");
+        sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
+        sql.append("                    AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
+        sql.append("                    AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
+        sql.append("                    AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER ");
+        sql.append("               ON ( RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("                    AND G_ITEM_MASTER.BUSINESS_UNIT IN (:withParentBuList) ) ");
+        sql.append("        LEFT JOIN G_ITEM_MASTER_EXT ");
+        sql.append("               ON ( G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("                    AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT ) ");
+        sql.append(" WHERE  TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList) ");
+        sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameterList("buList", buList);
+        query.setParameterList("withParentBuList", withParentBuList);
+        List<Object[]> records = query.list();
+        for(Object[] record: records) {
+            response.add(new TCMInventoryRecordDTO(record));
+        }
+        return response;
+    }
+
+    public InvAndInStatusResponseDTO getInvAndInInventoryStatuses(List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<String> statusTypeList = new ArrayList<>();
+        statusTypeList.add("IN");
+        statusTypeList.add("INV");
+        conditions.add(new QueryCondition(ConditionType.IN, "status", statusTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<TCMInventoryStatus> list = queryList(TCMInventoryStatus.class, conditions);
+        List<String> statusList = new ArrayList<>();
+        for (TCMInventoryStatus statusObj : list) {
+            statusList.add(statusObj.getTitle());
+        }
+        InvAndInStatusResponseDTO dto = new InvAndInStatusResponseDTO();
+        dto.setStatuses(statusList);
+        return dto;
+    }
+    
+    public TcmBondingMaterialLabelDTO getBondingMaterialInformation(String transactionSn, List<String> buList, List<String> withParentBuList) throws SQLException {
+
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT  ");
+        sql.append(" 	TCM_INVENTORY.INVENTORY_ITEM_NUMBER, ");
+        sql.append(" 	G_ITEM_MASTER.PART_NUMBER, ");
+        sql.append(" 	G_ITEM_MASTER.PART_DESC, ");
+        sql.append(" 	RI_PO_LINE_ITEM.SUPPLIER, ");
+        sql.append(" 	RI_PO_LINE_ITEM.SITE_CODE, ");
+        sql.append(" 	TCM_INVENTORY.LOT_CODE, ");
+        sql.append(" 	TCM_INVENTORY.CONTAINER, ");
+        sql.append(" 	TCM_INVENTORY.RECEIVER_DISPOSITION, ");
+        sql.append(" 	TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ");
+        sql.append(" 	TCM_INVENTORY.INSPECTED_BY, ");
+        sql.append(" 	TCM_INVENTORY.DATE_OF_INVENTORY, ");
+        sql.append(" 	TCM_TRANSACTION.IN_DATE, ");
+        sql.append(" 	TCM_TRANSACTION.OUT_DATE, ");
+        sql.append(" 	TCM_TRANSACTION.CERTIFICATE_NUMBER, ");
+        sql.append(" 	TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append(" 	TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
+        sql.append(" 	TCM_INVENTORY.PRE_RELEASE_NUMBER ");
+        sql.append(" FROM TCM_TRANSACTION  ");
+        sql.append(" JOIN TCM_INVENTORY ON  ");
+        sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append(" 	AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN RI_PO_LINE_ITEM ON ( ");
+        sql.append(" 	RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");
+        sql.append(" 	AND RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE ");
+        sql.append(" 	AND RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM ");
+        sql.append(" 	AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+        sql.append(" LEFT JOIN G_ITEM_MASTER ON ( ");
+        sql.append(" 	RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append(" 	AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+        sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
+        sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("transactionSn", transactionSn);
+        query.setParameterList("buList", buList);
+        query.setParameterList("withParentBuList", withParentBuList);
+        List<Object[]> records = query.list();
+        TcmBondingMaterialLabelDTO response = null;
+        if(records != null && !records.isEmpty()) {
+            response = new TcmBondingMaterialLabelDTO(records.get(0));
+            response.setCurrentDate(dateUtils.getCurrentDBDate());
+            response.setExpirationTime(response.getRoomTemperatureExpirationDate());
+            String concatenatedSupplierSiteCode = response.getSupplier();
+            if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {
+                concatenatedSupplierSiteCode = concatenatedSupplierSiteCode.concat(" - ".concat(response.getSiteCode()));
+            }
+            response.setConcatenatedSupplierSiteCode(concatenatedSupplierSiteCode);
+        }
+        return response;
+    }
+}

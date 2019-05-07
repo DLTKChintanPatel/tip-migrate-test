@@ -1,4 +1,4 @@
-// LINT_TAG 966743610C350B30F1179706BCE679B452669DD0E278B78572C32FE3AB94DDE
+// LINT_TAG D042363DBCE025B34C72CAFD85F01FB3C45F5FD7E4112D437FA8554CB97B5694
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1952,7 +1952,7 @@ public class CommonCodeMaintService {
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req) {
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits));
+        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits, req.getAppliesToIm()));
         return response;
     }
 
@@ -2962,10 +2962,11 @@ public class CommonCodeMaintService {
         newgtCalCriteria.setCritRev(newgtCalCriteria.getCritRev() + 1);
         //newgtCalCriteria.setCritDate(UtilDAO.getDBCurrentDate());
         newgtCalCriteria.setWhoModified(userInfo.getLoginId());
-        /* if(req.isCaTypeCommentsUpdated()) {
-         * gtCalCriteria.setCommentsMtsn(memoService.saveMemo("CA",
-         * newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(),
-         * newCaTypeRecord.getCommentsMtsn())); } */
+        if("T".equals(req.getIsInstTextRevised())) {
+            newgtCalCriteria.setInstMtsn(memoService.saveMemo("GT",
+            req.getBusinessUnit(), req.getInstText(),
+            newgtCalCriteria.getInstMtsn())); 
+        }
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew());
         gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
         response.setGtCalCriteria(gtCalCriteria);
@@ -3248,7 +3249,7 @@ public class CommonCodeMaintService {
                 newgtType.getCommentsMtsn())); 
         }
         if(req.isCertReportTextEdited() && !req.isUseHistory()) {
-            newgtType.setCommentsMtsn(memoService.saveMemo("GT",
+            newgtType.setCertReportMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCertReportText(),
                 newgtType.getCertReportMtsn())); 
         }

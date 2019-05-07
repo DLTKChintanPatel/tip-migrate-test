@@ -1,0 +1,119 @@
+// LINT_TAG 6058CAD2206522E8DFDD8AC5985A73982763BB248DF7B371FB1F0BF687EECC0C
+package com.tiptech.tipqadatamodel.domain;
+
+import java.util.Date;
+
+
+public class ImMaterialAllocation {
+    private long imMaterialAllocationPk;
+    private String workOrder;
+    private String inventoryItemNumber;
+    private String allocationStatus;
+    private String whoModified;
+    private Date dateModified;
+    private String businessUnit;
+    private Long elementId;
+    private String isCured;
+    private String cureLoginId;
+    private Date dateCured;
+    private String ovenAutoclave;
+    ImMaterialAllocation() {
+        
+    }
+
+    public void setImMaterialAllocationPk(long imMaterialAllocationPk) {
+        this.imMaterialAllocationPk = imMaterialAllocationPk;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public void setAllocationStatus(String allocationStatus) {
+        this.allocationStatus = allocationStatus;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getImMaterialAllocationPk() {
+        return imMaterialAllocationPk;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public String getAllocationStatus() {
+        return allocationStatus;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public Long getElementId() {
+        return elementId;
+    }
+
+    public void setElementId(Long elementId) {
+        this.elementId = elementId;
+    }
+
+    public String getIsCured() {
+        return isCured;
+    }
+
+    public void setIsCured(String isCured) {
+        this.isCured = isCured;
+    }
+
+    public String getCureLoginId() {
+        return cureLoginId;
+    }
+
+    public void setCureLoginId(String cureLoginId) {
+        this.cureLoginId = cureLoginId;
+    }
+
+    public Date getDateCured() {
+        return dateCured;
+    }
+
+    public void setDateCured(Date dateCured) {
+        this.dateCured = dateCured;
+    }
+
+    public String getOvenAutoclave() {
+        return ovenAutoclave;
+    }
+
+    public void setOvenAutoclave(String ovenAutoclave) {
+        this.ovenAutoclave = ovenAutoclave;
+    }
+}

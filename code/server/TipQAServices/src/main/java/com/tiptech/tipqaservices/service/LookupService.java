@@ -1,4 +1,4 @@
-// LINT_TAG 799BF8D7110651C2023B5D5B3B7301688719F89481D1EB09EFF49E3DECCBE3F9
+// LINT_TAG 87A2CAEA59BBA59CC66F17DEA131E1BF8F3992B3649C381F75C36FB8FF0C7807
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -603,7 +603,7 @@ public class LookupService {
     public FindFormProductGroupResponseDTO getProductGroupList(FindFormProductGroupRequestDTO req) {
         FindFormProductGroupResponseDTO response = new FindFormProductGroupResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getDescription(), businessUnits);
+        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getDescription(), "A", businessUnits);
         response.setProductGroup(productGroupList);
         return response;
     }
@@ -618,7 +618,12 @@ public class LookupService {
 
     public FindFormRouteCodeResponseDTO getRouteCodeList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        if(req.isCurrentBusinessUnitOnly() == true) {            
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
         List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeFindForm(req, businessUnits);
         response.setRouteCodeList(routeCodeList);
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 84786EBDA10C5457D992431F4AA0DCE517538E24CC2C0F20C18DB5EC1293C0AA
+// LINT_TAG CCA94ECC039F7E4A7427293E1ABF3C5BB718FD7DFBD76B16E55C9DFBA59715A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,7 +128,7 @@ public class GlobalProductSetupService {
 
     @Transactional
     public GSetupDTO updateGSetup(GSetupDTO request, String client) throws Exception {
-        // there is no 'update', we always create a new record
+        // there is no 'updateRelation', we always create a new record
         Session session = sessionFactory.getCurrentSession();
 
         GSetupDTO response = new GSetupDTO();

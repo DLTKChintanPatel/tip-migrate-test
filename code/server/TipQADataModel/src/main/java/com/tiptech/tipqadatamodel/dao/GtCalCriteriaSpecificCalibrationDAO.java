@@ -1,14 +1,14 @@
-// LINT_TAG 6DF3B05B0C9F43D0FF099F2BC540528549B8B05E95D89D85B9410A4208CD4FD
+// LINT_TAG 9263E86A309BB8B67DF8EC5355265CEFB919557A7AE0CDCE53ED8793B7AE745C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -199,6 +199,11 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
     public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
+        ZNextId zNextId = null;
+        if (gtCalCriteria.getCritSn()== 0) {
+            zNextId = getNext("GT_CRITERIA", gtCalCriteria.getBusinessUnit(), "CRIT_SN");
+            gtCalCriteria.setCritSn(zNextId.getNextId());
+        } 
         try {
             transaction = session.beginTransaction();
             transaction.setTimeout(1000);
@@ -210,10 +215,6 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             }
              List<String> businessUnits = new ArrayList<>();
             businessUnits.add(gtCalCriteria.getBusinessUnit());
-            GtCalCriteria gtCalCriterianew = getSpecificCalibration(businessUnits, gtCalCriteria.getCritCode());
-            if (isNull(gtCalCriterianew)) {
-                gtCalCriterianew = new GtCalCriteria();
-            }
             String[] excluded = {"gtCommCritPk"};
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);

@@ -1,4 +1,4 @@
-// LINT_TAG A5D1FB28EDD856CF0AE060509723D866395B4E8AF36FB7D34B8C0C0C920E3EB3
+// LINT_TAG 6FDA947D8968F13D4F0799CBE4292D8DD8B4986403BA1D5CEB03FDCFD66FDAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1153,7 +1153,7 @@ public class AuditService {
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
-        //Todo : Check for update in memotext? and other fields. 
+        //Todo : Check for updateRelation in memotext? and other fields.
         long inspMtsn = 0;
         boolean isSuccess = false;
         if(request.isMemoChanged()) {
@@ -1220,7 +1220,7 @@ public class AuditService {
         
         String fullName = null;
         if ( foundAssignTo ) {
-            // update audit record
+            // updateRelation audit record
             amRecord.setRevision(amRecord.getRevision() + 1);        
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();

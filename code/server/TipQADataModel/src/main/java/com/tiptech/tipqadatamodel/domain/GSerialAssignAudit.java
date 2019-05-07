@@ -1,4 +1,4 @@
-// LINT_TAG 7C041BF3F080CA947116869064AF14DDB1AB4B57AAD2AEC01B62752A2F3B369A
+// LINT_TAG 109070C6492E73ECF72249EA5726F88A2D739DFC0F7618E30015B07D7CBA24F2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,6 +41,10 @@ public class GSerialAssignAudit  extends DomainBase {
      private String isCustSnTextRevised;
      private String project;
      private Long GSerialAssignPk;
+     protected String fromHost;
+     protected String hostMrpType;
+     protected String hostOrganization;
+     protected Date hostLastImportDate;
 
     public GSerialAssignAudit() {
     }
@@ -56,7 +60,7 @@ public class GSerialAssignAudit  extends DomainBase {
         this.isCustSnAttachmentRevised = isCustSnAttachmentRevised;
         this.isCustSnTextRevised = isCustSnTextRevised;
     }
-    public GSerialAssignAudit(long GSerialAssignAuditPk, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String assignRevision, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, String contract, Long contractLine, String assetId, String customerNumber, Long assetNumber, String locateCode, Long custSnMtsn, Long custSnAttachmentGrp, String isCustSnAttachmentRevised, String isCustSnTextRevised, String project, Long GSerialAssignPk) {
+    public GSerialAssignAudit(long GSerialAssignAuditPk, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String assignRevision, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, String contract, Long contractLine, String assetId, String customerNumber, Long assetNumber, String locateCode, Long custSnMtsn, Long custSnAttachmentGrp, String isCustSnAttachmentRevised, String isCustSnTextRevised, String project, Long GSerialAssignPk, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate) {
        this.GSerialAssignAuditPk = GSerialAssignAuditPk;
        this.serialnum = serialnum;
        this.partNumber = partNumber;
@@ -87,6 +91,10 @@ public class GSerialAssignAudit  extends DomainBase {
        this.isCustSnTextRevised = isCustSnTextRevised;
        this.project = project;
        this.GSerialAssignPk = GSerialAssignPk;
+       this.fromHost = fromHost;
+       this.hostMrpType = hostMrpType;
+       this.hostOrganization = hostOrganization;
+       this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getGSerialAssignAuditPk() {
@@ -300,8 +308,37 @@ public class GSerialAssignAudit  extends DomainBase {
         this.GSerialAssignPk = GSerialAssignPk;
     }
 
+    public String getFromHost() {
+        return fromHost;
+    }
 
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
 
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
 }
 

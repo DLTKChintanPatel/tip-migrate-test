@@ -1,4 +1,4 @@
-// LINT_TAG EBC249894F2EF35C5AA727943F1D5C17E36A3F2E651730CF7AD8FCB3AB23E37F
+// LINT_TAG 7AC1BBBF842ECF2647EAC94CC56045A4BF5B454F9CBFCBA6CCBB68237BF5EE5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ public class LocationCodeListRequestDTO extends BaseRequestDTO{
     private String primaryLocationContact;
     private String secondaryLocationContact;
     private String alternateLocationContact;
+    private String appliesToIm;
 
     public String getLocateCode() {
         return locateCode;
@@ -64,6 +65,14 @@ public class LocationCodeListRequestDTO extends BaseRequestDTO{
 
     public void setAlternateLocationContact(String alternateLocationContact) {
         this.alternateLocationContact = alternateLocationContact;
+    }
+
+    public String getAppliesToIm() {
+        return appliesToIm;
+    }
+
+    public void setAppliesToIm(String appliesToIm) {
+        this.appliesToIm = appliesToIm;
     }
 
     @Override

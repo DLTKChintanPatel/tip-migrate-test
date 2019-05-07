@@ -1,4 +1,4 @@
-// LINT_TAG 22933D462428F4256D2B1AE24ACD4AA1035A61CEEAFAB0415671E34157F620C9
+// LINT_TAG 216C4A995000ECD157F90B07AC86175D22EA214E4EAB8EB1342F8EB9B8516FD0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -325,7 +325,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if("T".equals(isResultTextRevised)){
             sql.append(", RESULT_MTSN = :RESULT_MTSN ");
         }  
-        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't update the field, but it is checked,
+        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't updateRelation the field, but it is checked,
         //we don't want to modify the saved date.                 
         if (updateDateCompleted && modifyDateCompleted){
             sql.append(", DATE_COMPLETED = :DATE_COMPLETED ");
@@ -334,7 +334,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
                 sql.append(", DATE_COMPLETED = null ");
             }    
         }
-        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't update the field, but it is checked,
+        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't updateRelation the field, but it is checked,
         //we don't want to modify the saved date. 
         if (updateDateInspected && modifyDateInspected){
             sql.append(", DATE_INSPECTED = :DATE_INSPECTED ");
@@ -361,12 +361,12 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if("T".equals(isResultTextRevised)){
             query.setParameter("RESULT_MTSN", resultMtsn);
         }
-        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't update the field, but it is checked,
+        //mwi 4/11/2016 32251 - added modifyDateCompleted.  If we didn't updateRelation the field, but it is checked,
         //we don't want to modify the saved date.
         if (updateDateCompleted && modifyDateCompleted){
             query.setParameter("DATE_COMPLETED", date);
         }
-        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't update the field, but it is checked,
+        //mwi 4/11/2016 32251 - added modifyDateInspected.  If we didn't updateRelation the field, but it is checked,
         //we don't want to modify the saved date. 
         if (updateDateInspected && modifyDateInspected){
             query.setParameter("DATE_INSPECTED", date);

@@ -1,4 +1,4 @@
-// LINT_TAG 47B0C605BCAFED0BFAEA48D166BDB3C168F487D8AE2A6B644F3D3E33563E8BB8
+// LINT_TAG 61B6149D7FD0E070FAAB02FB5E727EC60450E27F215BCF77FD2A1AF23A625183
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -109,6 +109,29 @@ public class BaseDAO {
         }
         return success;
     }
+    
+    public boolean deleteObjects(List<? extends Object> objects) {
+        Transaction tx = null;
+        boolean success = true;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for(Object object : objects) {
+                session.delete(object);
+            }
+            tx.commit();
+            success = true;
+        } catch (Exception e) {
+            tx.rollback();
+            success = false;
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
 
     public Boolean saveOrUpdateObjects(List<? extends Object> objects){
         Transaction tx = null;
@@ -135,7 +158,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        EQ, IN, LIKE //, GE, GT, LE, LT, NOT, NE
+        EQ, IN, LIKE, NE //, GE, GT, LE, LT, NOT,
     }
 
     public static class QueryCondition {
@@ -154,6 +177,8 @@ public class BaseDAO {
         switch (queryCondition.conditionType) {
             case EQ:
                 return builder.equal(root.get(queryCondition.fieldName), queryCondition.fieldValue);
+            case NE:
+                return builder.notEqual(root.get(queryCondition.fieldName), queryCondition.fieldValue);
             case IN:
                 return builder.in(root.get(queryCondition.fieldName)).value(queryCondition.fieldValue);
             case LIKE:

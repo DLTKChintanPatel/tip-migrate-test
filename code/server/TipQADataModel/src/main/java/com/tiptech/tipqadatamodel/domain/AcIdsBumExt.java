@@ -1,4 +1,4 @@
-// LINT_TAG 23DD14A7685BBC948DA6895733160A42FC73D804AB70B116ED6E09775B9F4722
+// LINT_TAG 64B7891553F4709311F9E782E8A3ABF3823EAA2C7854F3139F5E7AE3298A1C42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,10 +15,12 @@ public class AcIdsBumExt extends DomainBase {
     private String loginid;
     private String businessUnit;
     private String mdAccess;
+    private String tcmAccess;
 
     public AcIdsBumExt() {
         super();
         this.mdAccess = "F";
+        this.tcmAccess = "F";
     }
 
 //    public long getAcIdsBumExtPk() {
@@ -49,13 +51,21 @@ public class AcIdsBumExt extends DomainBase {
         this.mdAccess = mdAccess;
     }
 
+    public String getTcmAccess() {
+        return tcmAccess;
+    }
+
+    public void setTcmAccess(String tcmAccess) {
+        this.tcmAccess = tcmAccess;
+    }
+
     public String getMdAccess() {
         return mdAccess;
     }
 
     @Override
     public String toString() {
-        return "AcIdsBumExt{" + /*"acIdsBumExtPk=" + acIdsBumExtPk + */", loginid=" + loginid + ", businessUnit=" + businessUnit + ", mdAccess=" + mdAccess + '}';
+        return "AcIdsBumExt{" + /*"acIdsBumExtPk=" + acIdsBumExtPk + */", loginid=" + loginid + ", businessUnit=" + businessUnit + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + '}';
     }
 
     @Override
@@ -64,6 +74,7 @@ public class AcIdsBumExt extends DomainBase {
         hash = 83 * hash + Objects.hashCode(this.loginid);
         hash = 83 * hash + Objects.hashCode(this.businessUnit);
         hash = 83 * hash + Objects.hashCode(this.mdAccess);
+        hash = 83 * hash + Objects.hashCode(this.tcmAccess);
         return hash;
     }
 
@@ -86,6 +97,9 @@ public class AcIdsBumExt extends DomainBase {
             return false;
         }
         if (!Objects.equals(this.mdAccess, other.mdAccess)) {
+            return false;
+        }
+        if (!Objects.equals(this.tcmAccess, other.tcmAccess)) {
             return false;
         }
         return true;

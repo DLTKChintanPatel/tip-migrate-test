@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Apr 3, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GItemMasterExt" optimistic-lock="version" table="G_ITEM_MASTER_EXT">
+        <comment></comment>
+        <composite-id>
+            <key-property name="gItemMasterPk" type="long">
+                <column name="G_ITEM_MASTER_PK" precision="10" scale="0"/>
+            </key-property>
+        </composite-id>
+        <property name="shelfLifeWarningDays" type="java.lang.Long">
+            <column name="SHELF_LIFE_WARNING_DAYS" precision="10" scale="0"/>
+        </property>
+        <property name="shelfLifeDaysWip" type="java.lang.Long">
+            <column name="SHELF_LIFE_DAYS_WIP" precision="10" scale="0"/>
+        </property>
+        <property name="temperatureControlledItem" type="string">
+            <column name="TEMPERATURE_CONTROLLED_ITEM" length="1"/>
+        </property>
+        <property name="roomLifeMinutes" type="java.lang.Long">
+            <column name="ROOM_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="roomLifeWarningMinutes" type="java.lang.Long">
+            <column name="ROOM_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="minimumWarmupDays" type="java.lang.Long">
+            <column name="MINIMUM_WARMUP_DAYS" precision="10" scale="0"/>
+        </property>
+        <property name="requalificationLimit" type="java.lang.Long">
+            <column name="REQUALIFICATION_LIMIT" precision="10" scale="0"/>
+        </property>
+        <property name="cureType" type="string">
+            <column name="CURE_TYPE" length="20"/>
+        </property>
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3"/>
+        </property>
+    </class>
+</hibernate-mapping>
+

@@ -1,4 +1,4 @@
-// LINT_TAG 13C713EEAED9282A26AFF203AF491E0C475F9DD1186EE9EC86C76CA3C8C09112
+// LINT_TAG A9E1741D12D3083185336C2485EF7D4B5A06455B3BF52E497C761F00C06F71F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -739,11 +740,18 @@ public class ShopFloorDAO extends BaseDAO {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
+        
         if ( joins.isEmpty() ) {
-            sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+            sb.append( "SELECT " );
         } else {
-            sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
+            sb.append( "SELECT DISTINCT " );
         }
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            sb.append( " TOP 1000 " );
+        }
+
+        sb.append( "G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.ADDDATE, \n" );
         sb.append( "G_WORK_ORDERS.SUBJOB_NUM, \n" );
@@ -799,6 +807,9 @@ public class ShopFloorDAO extends BaseDAO {
         
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append( " AND ROWNUM <= 1 " );
+        }
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
@@ -1241,8 +1252,11 @@ public class ShopFloorDAO extends BaseDAO {
         return isSuccess;
 
     }
-
     public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode ) {
+        return getWorkinstructionList(operationCode, partNumber, partRevision, workOrder, stepOrder, stepOrderSub, businessUnitList, routeCode, null);
+    }
+
+    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode, Long routeNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
         List<String> partRevList = new ArrayList<>();
@@ -1250,7 +1264,9 @@ public class ShopFloorDAO extends BaseDAO {
             partRevList.add("N/A");
         List<String> woList = new ArrayList<>();
             woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
+            if(isNullorEmpty(workOrder)) {
             woList.add("N/A");
+            }
         List<String> pnList = new ArrayList<>();
             pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
             pnList.add("N/A");
@@ -1262,6 +1278,12 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "workOrder", woList ) );
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        if(!isNullorEmpty(routeCode)) {
+            cr.add( Restrictions.eq( "routeCode", routeCode ) );
+        }
+        if(routeNumber != null) {
+            cr.add( Restrictions.eq( "routeNumber", routeNumber ) );
+        }
         List<SnSpecInstructions> RouteCodeList = cr.list();
         return RouteCodeList;
     }
@@ -1308,6 +1330,14 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
 
+        if (!isNullorEmpty(request.getRouteCode())) {
+            if (request.getRouteCode().contains("%")) {
+                predicates.add(builder.like(root.<String>get("routeCode"), request.getRouteCode()));
+            } else {
+                predicates.add(builder.equal(root.get("routeCode"), request.getRouteCode()));
+            }
+        }
+
         if (request.getStepOrder() != null && request.getStepOrder() != 0L) {
              predicates.add(builder.equal(root.get("stepOrder"), request.getStepOrder()));
         }
@@ -1326,6 +1356,10 @@ public class ShopFloorDAO extends BaseDAO {
         
         if (request.getSpecInstRev() != null && request.getSpecInstRev() != 0L) {
              predicates.add(builder.equal(root.get("specInstRev"), request.getSpecInstRev()));
+        }
+        
+        if (request.getRouteNumber()!= null) {
+             predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
         
         return predicates;

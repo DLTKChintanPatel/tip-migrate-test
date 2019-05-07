@@ -1,3 +1,4 @@
+// LINT_TAG 2255E931BE69C2EB6DFE17C2CA2BA628556A9E3E01BE732A6C355343870DD65D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -8,6 +9,7 @@ import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -78,10 +80,10 @@ public class GridLayoutDAO extends BaseDAO{
                 session.save(gUserSettings);
                 return true;
             } else {
-                // rjw: not sure why, but during update the version is being updated from 3 to 4, 
-                // so used executeUpdate instead to just update the 1 field
+                // rjw: not sure why, but during updateRelation the version is being updated from 3 to 4,
+                // so used executeUpdate instead to just updateRelation the 1 field
                 //   gUserSettings.setLData(lData);
-                //   session.update(gUserSettings);
+                //   session.updateRelation(gUserSettings);
         
                 StringBuilder sql = new StringBuilder(2048);
                 sql.append("UPDATE G_USER_SETTINGS ");
@@ -91,7 +93,7 @@ public class GridLayoutDAO extends BaseDAO{
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
                 query.setParameter("settingType", !isPublic? SETTING_TYPE : GLOBAL_SETTING_TYPE);
-                // rjw: doing update via execute, needed to treat as string or 
+                // rjw: doing updateRelation via execute, needed to treat as string or
                 //  the L_DATA was getting corrupted.
                 query.setParameter("ldata", ldata);
                 int result = query.executeUpdate();
@@ -190,7 +192,7 @@ public class GridLayoutDAO extends BaseDAO{
         return securityGroups;
     }
     
-    public HashMap getUserSettingsToSecGrpRelMap(Long gUserSettingsPk){
+    public Map getUserSettingsToSecGrpRelMap(Long gUserSettingsPk){
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
@@ -201,7 +203,7 @@ public class GridLayoutDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         List<Object[]> queryResponse = query.list();
-        HashMap<Long, String> map = new HashMap<>();
+        Map<Long, String> map = new HashMap<>();
         for (Object[] o : queryResponse) {
             map.put(((BigDecimal) o[0]).longValueExact(), (String) o[1]);
         }

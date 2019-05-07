@@ -1,4 +1,4 @@
-// LINT_TAG 467CD8B7827C1E35E1F59B65816825FD2A6C7BC35860983B27F86BB0A0105A6
+// LINT_TAG D3356E1B62709E2DD84CEA5E69E2D8F13F7520E13336D9CB0CB7B69DE1C8A0CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -594,7 +594,7 @@ public class SupplierPerformanceBlendService {
         String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
 
         /* Need a deep copy of each Result object to the blended object so
-            we don't update the actual values (ie CcRate, NcRate, etc */
+            we don't updateRelation the actual values (ie CcRate, NcRate, etc */
         SpRIDelivery blendRiDelivery = resultRiDelivery.clone();
         SpRIQuality blendRiQuality = resultRiQuality.clone();
         SpPoDelivery blendPoDelivery = resultPoDelivery.clone();

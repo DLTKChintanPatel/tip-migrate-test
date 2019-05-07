@@ -1,4 +1,4 @@
-// LINT_TAG 89EA5454408AA733A22C0A54BFF4FBCBB4D00633C36B35EBAB0511D6C3B18878
+// LINT_TAG 8439DEAE2757DB53E55E2D7DEEF47D75CC4441CEF80452EF7E9DCC575E89C334
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class ItemMasterResponseDTO extends BaseDTO {
 
     private GItemMaster itemMaster;
+    private GItemMasterExt itemMasterExt;
 
     public ItemMasterResponseDTO () {
     }
@@ -26,6 +28,14 @@ public class ItemMasterResponseDTO extends BaseDTO {
 
     public void setItemMaster ( GItemMaster itemMaster ) {
         this.itemMaster = itemMaster;
+    }
+
+    public GItemMasterExt getItemMasterExt() {
+        return itemMasterExt;
+    }
+
+    public void setItemMasterExt(GItemMasterExt itemMasterExt) {
+        this.itemMasterExt = itemMasterExt;
     }
 
     @Override

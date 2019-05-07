@@ -1,4 +1,4 @@
-// LINT_TAG BA1DE67A414CAD862DAB443F13B7CFA99F1C59ACE934D7198D0201A2332DF5E3
+// LINT_TAG 959A9CEAC311BABCE63475446A820F5B4CFE210B367AE58A868641E3E29DB476
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class GSetupDTO extends BaseDTO {
     private List<GSetupModule> clientModuleList;
     private LicenseResponseDTO licenseInfo;
 
-    //For update only
+    //For updateRelation only
     private String loginId;
     private boolean isClientEnabledModuleUpdating;
     private boolean isCommentsUpdating;

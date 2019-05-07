@@ -1,4 +1,4 @@
-// LINT_TAG 74B8B0D91697B933F6D03A4434D11D094AAC0B4206715929C2E91B69FC41547
+// LINT_TAG 9CEF4431B5253054044BE9BE0C1783FD2936D8FDE9C24C64294A507E7E7FA4CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -100,7 +100,7 @@ public class AttachmentsService {
         String newFileName = "Rev" + docRev + fileName;
         AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFile(dmsn, businessUnit, useDmDocument);
         
-        //TODO lgh: we also need to update DM_NOTIFICATIONS?
+        //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
         
         response.setFilename(newFileName);
         return response;

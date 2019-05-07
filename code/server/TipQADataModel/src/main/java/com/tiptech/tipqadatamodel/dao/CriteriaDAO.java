@@ -1,4 +1,4 @@
-// LINT_TAG 1EF74790AB6DBF5793508150F2AF4F85736E0A000C9C21E7C4EB9BD4AD723D8A
+// LINT_TAG F251A6E5C365ECA4724FD16F7DF59B8703BBAF0D77DCB389EB72079029B6F0B9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1232,7 +1232,7 @@ public class CriteriaDAO extends BaseDAO{
         return result;
     }
     
-    //insert/update any opCodeToComCriteria. if rStatus is "I", sets to "A" and continues
+    //insert/updateRelation any opCodeToComCriteria. if rStatus is "I", sets to "A" and continues
     //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
     public boolean createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request, List<String> businessUnitList) throws Exception{
         IpOperationToCrit opCrit = new IpOperationToCrit();

@@ -1,4 +1,4 @@
-// LINT_TAG C9BBEC29B7FC98659D86D87C393554B01260CE03B209AC570A142C2960D0BEE
+// LINT_TAG D0B0E7B72C45688A12B910CE2302B37F7FFEFCC98AD29E99E3EBA9A90A589103
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -530,7 +530,7 @@ public class NonconformanceDAO extends BaseDAO {
 //                session.save(anNclineC);
 //            }
 //            else{
-//                session.update(anNclineC);
+//                session.updateRelation(anNclineC);
 //            }
             session.save(ncLineCHist);
             tx.commit();
@@ -612,7 +612,7 @@ public class NonconformanceDAO extends BaseDAO {
 //                session.save(anNclineD);
 //            }
 //            else{
-//                session.update(anNclineD);
+//                session.updateRelation(anNclineD);
 //            }
             session.save(ncLineDHist);
             tx.commit();
@@ -726,7 +726,7 @@ public class NonconformanceDAO extends BaseDAO {
 //                session.save(anNclineCls);
 //            }
 //            else{
-//                session.update(anNclineCls);
+//                session.updateRelation(anNclineCls);
 //            }
             session.save(ncLineClsHist);
             tx.commit();

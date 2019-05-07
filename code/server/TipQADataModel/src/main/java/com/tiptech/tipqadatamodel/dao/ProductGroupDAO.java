@@ -1,4 +1,4 @@
-// LINT_TAG 3A609FBA1B08008CA913F21AD5C1D30DD9D00C81DE4E86293E7CE99A7AC7FC5B
+// LINT_TAG 2672FE4966E1FBE4E313DB509D1B422B9AA28050FCB42B38DA4E0CB59B86FCA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,9 +28,9 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "ProductGroupDAO")
-@Transactional
 public class ProductGroupDAO extends BaseDAO{
     
+    @Transactional
     public List<ChProductGroup> getProductGroupList(String productGroup, String description, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChProductGroup.class);
@@ -53,6 +53,75 @@ public class ProductGroupDAO extends BaseDAO{
         return productGroupList;
     }
     
+    @Transactional
+    public List<ChProductGroup> getProductGroupList(String productGroup, String description, String RStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        return getProductGroupList(session, productGroup, description, RStatus, businessUnits);
+    }
+
+    public List<ChProductGroup> getProductGroupList(Session session, String productGroup, String description, String RStatus, List<String> businessUnits){
+        Criteria cr = session.createCriteria(ChProductGroup.class);
+        if(!StringHelper.isNullorEmpty(productGroup)){
+            if(productGroup.contains("%") || productGroup.contains("_")){
+                cr.add(Restrictions.like("productGroup", productGroup));
+            }else{
+                cr.add(Restrictions.eq("productGroup", productGroup));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(description)){
+            if(description.contains("%") || description.contains("_")){
+                cr.add(Restrictions.like("productGroupDesc", description));
+            }else{
+                cr.add(Restrictions.eq("productGroupDesc", description));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(RStatus)) {
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<ChProductGroup> productGroupList = cr.list();
+        return productGroupList;
+    }
+    
+    @Transactional
+    public List<ChProductSubgroup> getProductSubgroupList(String productSubgroup, String description, String RStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        return getProductSubgroupList(session, productSubgroup, description, RStatus, businessUnits);
+    }
+
+    public List<ChProductSubgroup> getProductSubgroupList(Session session, String productSubgroup, String description, String RStatus, List<String> businessUnits){
+        Criteria cr = session.createCriteria(ChProductSubgroup.class);
+        if(!StringHelper.isNullorEmpty(productSubgroup)){
+            if(productSubgroup.contains("%") || productSubgroup.contains("_")){
+                cr.add(Restrictions.like("productSubgroup", productSubgroup));
+            }else{
+                cr.add(Restrictions.eq("productSubgroup", productSubgroup));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(description)){
+            if(description.contains("%") || description.contains("_")){
+                cr.add(Restrictions.like("productSubgroupDesc", description));
+            }else{
+                cr.add(Restrictions.eq("productSubgroupDesc", description));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(RStatus)) {
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<ChProductSubgroup> productSubgroupList = cr.list();
+        return productSubgroupList;
+    }
+    
+    public void saveUpdateProductGroup(Session session, ChProductGroup productGroupRecord) {
+        session.saveOrUpdate(productGroupRecord);
+    }
+    
+    public void saveUpdateProductSubgroup(Session session, ChProductSubgroup productSubgroupRecord) {
+        session.saveOrUpdate(productSubgroupRecord);
+    }
+    
+    @Transactional
     public List<ChProductGroup> getProductGroupBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChProductGroup.class);
@@ -68,6 +137,7 @@ public class ProductGroupDAO extends BaseDAO{
         return productGroupBasedOnChType;
     }
     
+    @Transactional
     public List<ChProductSubgroup> getProductSubGroupBasedOnChType(List<String> businessUnits, String chType){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChProductSubgroup.class);
@@ -83,6 +153,7 @@ public class ProductGroupDAO extends BaseDAO{
         return productSubGroupBasedOnChType;
     }
     
+    @Transactional
     public List<ChProductSubgroup> getProductSubGroupList(String productGroup, String description, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChProductSubgroup.class);

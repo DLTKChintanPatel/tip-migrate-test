@@ -1,4 +1,4 @@
-// LINT_TAG 657D39A9C03ABA915FBE13D858A861D5F7557FB694C5095786E1BF7CA9351D5A
+// LINT_TAG C2FB6EA1F9895752EEFBDBA7E6B8C55FAE54DCAFD5F66C6A9763D3E7370217
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,8 @@ import com.tiptech.tipqadatamodel.dto.ChTypeToProgramCodeDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -194,6 +196,12 @@ import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
+import com.tiptech.tipqaservices.dto.ProductGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProductGroupUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ProductGroupUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ProductSubgroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -222,10 +230,12 @@ import org.apache.commons.lang.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 
@@ -234,7 +244,10 @@ import org.springframework.util.StringUtils;
 public class ComplaintHandlingService {
     
     final static Logger logger = LogManager.getLogger(ComplaintHandlingService.class);
-
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
     @Autowired 
     private AgingService agingService;
     
@@ -324,6 +337,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private CaTypeDAO caTypeDAO;
+    
+    @Autowired
+    private ProductGroupDAO productGroupDAO;
     
     
 //    @Autowired
@@ -554,6 +570,90 @@ public class ComplaintHandlingService {
         return chPwadmin;
     }
     
+    public ProductGroupListResponseDTO getProductGroupList(ProductGroupListRequestDTO req) {
+        ProductGroupListResponseDTO response = new ProductGroupListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getProductGroupDesc(), req.getRStatus(), businessUnits);
+        response.setProductGroupList(productGroupList);
+        return response;
+    }
+
+    @Transactional
+    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
+
+        if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
+            if ("A".equals(productGroupList.get(0).getRStatus())) {
+                response.setMessage("DUPLICATE_PRODUCT_GROUP");
+            } else {
+                response.setMessage("REACTIVATE_PRODUCT_GROUP");
+            }
+        } else if ((isNull(productGroupList) || productGroupList.isEmpty()) && !req.isIsNew()) {
+            response.setMessage("RECORD_NOT_FOUND");
+        } else {
+            ChProductGroup productGroup;
+            if (!req.isIsNew()) {
+                productGroup = productGroupList.get(0);
+            } else {
+                productGroup = new ChProductGroup();
+            }
+            PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
+            productGroupDAO.saveUpdateProductGroup(session, productGroup);
+            productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
+            if (!isNull(productGroupList) && !productGroupList.isEmpty()) {
+                response.setProductGroupRecord(productGroupList.get(0));
+            }
+        }
+
+        return response;
+    }
+
+    public ProductSubgroupListResponseDTO getProductSubgroupList(ProductSubgroupListRequestDTO req) {
+        ProductSubgroupListResponseDTO response = new ProductSubgroupListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(req.getProductSubgroup(), req.getProductSubgroupDesc(), req.getRStatus(), businessUnits);
+        response.setProductSubgroupList(productSubgroupList);
+        return response;
+    }
+
+    @Transactional
+    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnitList);
+
+        if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {
+            if ("A".equals(productSubgroupList.get(0).getRStatus())) {
+                response.setMessage("DUPLICATE_PRODUCT_SUBGROUP");
+            } else {
+                response.setMessage("REACTIVATE_PRODUCT_SUBGROUP");
+            }
+        } else if ((isNull(productSubgroupList) || productSubgroupList.isEmpty()) && !req.isIsNew()) {
+            response.setMessage("RECORD_NOT_FOUND");
+        } else {
+            ChProductSubgroup productSubgroup;
+            if (!req.isIsNew()) {
+                productSubgroup = productSubgroupList.get(0);
+            } else {
+                productSubgroup = new ChProductSubgroup();
+            }
+            PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
+            productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
+            productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnitList);
+            if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty()) {
+                response.setProductSubgroupRecord(productSubgroupList.get(0));
+            }
+        }
+
+        return response;
+    }
+ 
     
     public ComplaintHandlingDTO getChRecord(ChRecordGetRequestDTO aRequest) throws Exception {
         ComplaintHandlingDTO chResponse = new ComplaintHandlingDTO();
@@ -2425,7 +2525,7 @@ public class ComplaintHandlingService {
         String previousResp = fetched.getChWhoResp();
         String previousStatus = fetched.getChStatus();
         String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
-        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+        //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
         if (fetched.getRevision() > 0) {
             ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"chDateCreat", "chDateAware", "chDateNew","chDateWc","chDateWe","chDateWa", "chDateWca", "chDateWcl"});
         }

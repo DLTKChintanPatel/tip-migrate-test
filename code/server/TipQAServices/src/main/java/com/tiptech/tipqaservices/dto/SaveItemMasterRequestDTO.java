@@ -1,4 +1,4 @@
-// LINT_TAG 8F5C96C52BD2D3F3512BE3D11067423499006E23534D9ABC3B04BA00237FFD63
+// LINT_TAG 24C0DB899D78DB851EA5BBCE254640CFFACDB20D5D6B74B4F2C04B5F952F713C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class SaveItemMasterRequestDTO extends BaseDTO{
     private GItemMaster gItemMaster;
+    private GItemMasterExt gItemMasterExt;
     private boolean isUpdating;
     private boolean isCreating;
     private boolean isActivate;
@@ -51,8 +53,14 @@ public class SaveItemMasterRequestDTO extends BaseDTO{
     public void setIsActivate(boolean isActivate) {
         this.isActivate = isActivate;
     }
-    
-    
+
+    public GItemMasterExt getgItemMasterExt() {
+        return gItemMasterExt;
+    }
+
+    public void setgItemMasterExt(GItemMasterExt gItemMasterExt) {
+        this.gItemMasterExt = gItemMasterExt;
+    }
     
     @Override
     public boolean validate() throws Exception {

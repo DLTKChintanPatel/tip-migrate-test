@@ -1,4 +1,4 @@
-// LINT_TAG 68F45BF8595546A6439191939F39C94A0F34AFA677CCA94FEB0029B159C6D1BF
+// LINT_TAG 8E6B429B2DF69CDF2D5E6039176A81447CE28831B0B086E6299E3C012F9BFF0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,7 +182,7 @@ public class PurchasingDetailService {
         }
 
         response.setMessage(failedRecordMessage);
-        //only update records if there is something to update
+        //only updateRelation records if there is something to updateRelation
         if ( updateRouteCode || updateInspRequired || updateRStatus || updatePlanningStatus || mtsn > -1 || "T".equals(isAttachmentRevised)) {
             RiPoLineItem poResponse = purchasingDetailDao.updatePoLineRecord(poRecord, loginId, newRouteCode,
                     newInspRequired,  poRecord.getrStatus(), newPlanningStatus, updateInspRequired, updateRouteCode, updateRStatus, updatePlanningStatus, mtsn, attachmentGrp);

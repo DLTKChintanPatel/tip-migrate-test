@@ -1,4 +1,4 @@
-// LINT_TAG 830C1FDCF3E1B3CF40CC91B8B7B76825B3ABED2A4ABB5DB41F77D40F5DD0F76F
+// LINT_TAG 5C5B3D394CDDEECDB3170A14184855967927AA4BF6AF6B46132205C22B9F7DB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -527,7 +527,7 @@ public class SupplierMasterService {
                 canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false, excludedProperties )
                         || ( "T".equalsIgnoreCase( request.getIsCommentsRevised() ) ) );
             }
-            // Insert/update record into CORRECT/history table.
+            // Insert/updateRelation record into CORRECT/history table.
             if ( canSave ) {
                 isSuccess = gVendorDAO.updateSmRecord( smRecord );//
                 if ( isSuccess ) {
@@ -766,7 +766,7 @@ public class SupplierMasterService {
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {//if it is updating
                 canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );
             }
-            // Insert/update record into G_VENDOR_SITES table.
+            // Insert/updateRelation record into G_VENDOR_SITES table.
             if ( canSave ) {
                 isSuccess = gVendorSitesDAO.updateSmRecord( smRecord );
                 if ( isSuccess ) {
@@ -1019,7 +1019,7 @@ public class SupplierMasterService {
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );
             }
-            // Insert/update record into G_VENDOR_REPORT_SETUP table.
+            // Insert/updateRelation record into G_VENDOR_REPORT_SETUP table.
             if ( canSave ) {
                 isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup( smRecord );
                 if ( isSuccess ) {
@@ -1214,7 +1214,7 @@ public class SupplierMasterService {
     private void updateGHostPartStatus ( PartStatusSaveRequestDTO partStatus, boolean isDeleting ) throws SQLException {
         //get record from G_HOST_VENDOR_PART_STATUS for associated supplier, siteCode, part Number, BU and Host organization
         //create new record in G_HOST_VENDOR_PART_STATUS if doesn't exist
-        //If record already exist than update TRANSTAT = 'R'
+        //If record already exist than updateRelation TRANSTAT = 'R'
 
         GHostVendorPartStatus gHostVendorPartStatus = srPartNumberStatusDAO.getGHostVendorPartStatus( partStatus.getSupplierNumber(), partStatus.getPartNumber(), partStatus.getBusinessUnit(), partStatus.getSiteCode(), partStatus.getHostOrganization() );
         if ( gHostVendorPartStatus == null ) {

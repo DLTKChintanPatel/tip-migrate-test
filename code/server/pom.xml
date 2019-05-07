@@ -18,14 +18,14 @@
         <apache.tomcat.maven.deploy.version>3.0-r1756463</apache.tomcat.maven.deploy.version>
         <!--<deploy.server>prod.server.com</deploy.server>-->
         <deploy.server>localhost:8080</deploy.server>
-        <deploy.user>deploy</deploy.user>             
+        <deploy.user>deploy</deploy.user>
         <deploy.password>deploy#!</deploy.password>
-        
+
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
         <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>        
+        <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>
     </properties>
     <dependencies>
         <dependency>
@@ -90,14 +90,14 @@
             <artifactId>maven-pmd-plugin</artifactId>
             <version>3.8</version>
             <type>maven-plugin</type>
-        </dependency> 
+        </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-test</artifactId>
             <version>4.0.5.RELEASE</version>
             <scope>test</scope>
         </dependency>
-    </dependencies>   
+    </dependencies>
     <modules>
         <module>TipQAWeb</module>
         <module>TipQADataModel</module>
@@ -115,6 +115,7 @@
                     <compilerArguments>
                         <endorseddirs>${endorsed.dir}</endorseddirs>
                     </compilerArguments>
+                    <showDeprecation>true</showDeprecation>
                 </configuration>
             </plugin>
 
@@ -130,7 +131,7 @@
                             <Build-Number>${buildNumber}</Build-Number>
                             <TipQA-DB-Compatible-Version>${TipqaDBCompatibleVersion}</TipQA-DB-Compatible-Version>
                             <ServerGitHash>${serverHash}</ServerGitHash>
-                            <ClientGitHash>${clientHash}</ClientGitHash> 
+                            <ClientGitHash>${clientHash}</ClientGitHash>
                         </manifestEntries>
                     </archive>
                     <warSourceExcludes>
@@ -175,5 +176,5 @@
                 </configuration>
             </plugin>
         </plugins>
-    </build>   
+    </build>
 </project>
