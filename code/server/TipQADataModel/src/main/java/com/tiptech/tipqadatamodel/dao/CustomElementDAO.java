@@ -1,4 +1,4 @@
-// LINT_TAG C235288DF18CF3B4E4725ACB5B822FC8C78F61B50F383E6D82D9038979D2058F
+// LINT_TAG 849C9C615F5163263050FB3F340FC78B67C30BBA6E2B4A4DF11289B989654563
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -788,14 +788,14 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElements> findCustomElements(
             String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel) {
         Session session = sessionFactory.getCurrentSession();
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt);
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, dataCaptureLevel);
     }
     
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -830,6 +830,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if( !StringHelper.isNullorEmpty(appliesToGt) ) {
             sql.append( " AND APPLIES_TO_GT = :appliesToGt \n");
+        }
+        if( !StringHelper.isNullorEmpty(dataCaptureLevel) ) {
+            sql.append( " AND DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
         }
         
         if(!StringHelper.isNullorEmpty(label)){            
@@ -887,6 +890,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(appliesToGt)){          
             query.setParameter("appliesToGt", appliesToGt);
+        }
+        if(!StringHelper.isNullorEmpty(dataCaptureLevel)){          
+            query.setParameter("dataCaptureLevel", dataCaptureLevel);
         }
         List<GUiElements> result = query.list();
         return result;

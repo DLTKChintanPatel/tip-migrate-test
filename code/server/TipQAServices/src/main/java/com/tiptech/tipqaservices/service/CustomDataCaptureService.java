@@ -1,4 +1,4 @@
-// LINT_TAG BE46EFA14F9D5404E9C13C34B698B66E97A4F402613CB22AEE08A74C46974DDF
+// LINT_TAG 339E59AFE9396D88ED88CC57AC988E24954EA46C2EC8F57C76D28A6253E8C939
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -702,7 +702,8 @@ public class CustomDataCaptureService {
                     request.getAppliesToCA(),
                     request.getAppliesToAM(),
                     request.getAppliesToDM(),
-                    request.getAppliesToGT());
+                    request.getAppliesToGT(), 
+                    request.getDataCaptureLevel());
             
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
@@ -755,7 +756,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT());
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getDataCaptureLevel());
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -987,6 +988,7 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToAM(request.getAppliesToAM());
         uiElement.setAppliesToDM(request.getAppliesToDM());
         uiElement.setAppliesToGT(request.getAppliesToGT());
+        uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<CustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
@@ -1723,7 +1725,7 @@ public class CustomDataCaptureService {
         List<GUiElements> customElements = customElementDao.findCustomElements(
                 request.getLabel(), request.getElementType(), request.getBusinessUnit(), 
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
-                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT());
+                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(), request.getDataCaptureLevel());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

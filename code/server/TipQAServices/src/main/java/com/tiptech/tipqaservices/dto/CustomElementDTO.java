@@ -1,4 +1,4 @@
-// LINT_TAG 9E471B7D66087AB4377D2A9D115FC16740393A73CA0139720DBE0146A064B8F
+// LINT_TAG D87C0BA2E340CA192159C1F640FF552F5EEF70EB2A3168C5F123962EEA822D65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToNC;
     private String appliesToRI;
     private String appliesToSN;
+    private String dataCaptureLevel;
 
     public long getElementId() {
         return elementId;
@@ -224,6 +225,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setAppliesToSN(String appliesToSN) {
         this.appliesToSN = appliesToSN;
+    }
+
+    public String getDataCaptureLevel() {
+        return dataCaptureLevel;
+    }
+
+    public void setDataCaptureLevel(String dataCaptureLevel) {
+        this.dataCaptureLevel = dataCaptureLevel;
     }
 
     @Override
