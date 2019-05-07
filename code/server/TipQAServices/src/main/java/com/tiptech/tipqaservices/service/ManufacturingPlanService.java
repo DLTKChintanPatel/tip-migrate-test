@@ -1,4 +1,4 @@
-// LINT_TAG 9EB630D8BD95888EA1D0EEC9A7C366517462AC67C64D0886F030373E37002D7F
+// LINT_TAG DB35C87B2FAD5036BC5BA5F344BFCB6D5BBD75E93EF954800D0C095F7875CAB9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -143,6 +143,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
+    
+    @Autowired
+    private OperationCodeService operationCodeService;
     
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -713,11 +716,15 @@ public class ManufacturingPlanService {
                 planRevision, 
                 businessUnitList, 
                 changeType);
-        GManufacturingChangeRecord changeRecord = changeRecordList.get(0);
-        changeRecord.setApprovalStatus(status);
-        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
-        changeRecord.setWhoModified(userInfo.getLoginId());
-        changeRecord.setChanged("T");
+        GManufacturingChangeRecord changeRecord = null;
+        if(changeRecordList != null && changeRecordList.size() > 0) {
+            changeRecord = changeRecordList.get(0);
+            changeRecord.setApprovalStatus(status);
+            changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+            changeRecord.setWhoModified(userInfo.getLoginId());
+            changeRecord.setChanged("T");
+        }
+        
         return changeRecord;
     }
     
@@ -1068,11 +1075,12 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) {
+    public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(AddOperationCodeToPlanRequestDTO request) throws SQLException {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
-        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false);
+        GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
+        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent);
         response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
         return response;
     }
