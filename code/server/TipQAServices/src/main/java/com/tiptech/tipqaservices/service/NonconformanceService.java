@@ -1,4 +1,4 @@
-// LINT_TAG 608E2A64E7B46DB47916A0BAEEFC0045A421383301CDEE89AC08F3A0C6E97C86
+// LINT_TAG B4801E84B3073F0EFD7C74EDAFB6344F88B27497AA92ABAB69A2AF74EC41F216
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
@@ -2367,6 +2368,24 @@ public class NonconformanceService {
                         }
                     }
                     
+                    //force failure chain set parents child nc
+                    if(!isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals(EnumTypes.MODULE_NAME.NC.toString()) && req.isIsNcCreating()){
+                        //get parent document
+                        Nonconform parentNc = nonconformanceDAO.getNonconformance(ncRecord.getNcReferenceDoc(), ncRecord.getBusinessUnit());
+                        if(ncRecord.getNcFailChainLvl() == null) {
+                            //if null parent document will be set to 1
+                            ncRecord.setNcFailChainLvl(2L);
+                            parentNc.setNcFailChainLvl(1L);
+                        }
+                        if(isNullorEmpty(ncRecord.getNcFailChain())){
+                            ZNextId nextId = nonconformanceDAO.getNext("NONCONFORM", ncRecord.getBusinessUnit(), "NC_FAIL_CHAIN");
+                            
+                            ncRecord.setNcFailChain(String.format ("%07d", nextId.getNextId()));
+                            parentNc.setNcFailChain(ncRecord.getNcFailChain());
+                        }
+                        nonconformanceDAO.saveOrUpdate(parentNc);
+                    }
+                    
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
 
                     nonconformanceDAO.saveNonconformance(ncRecord);
@@ -2429,7 +2448,7 @@ public class NonconformanceService {
                             }
                         }
                     }
-
+                    
                     nonconformanceDAO.updateNonconformance(ncRecord);
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
@@ -2462,7 +2481,7 @@ public class NonconformanceService {
                         userInfo.getLoginId(),
                         currentDBDate);
                 }
-
+                
                 req.setNonconformance(ncRecord);
                 
                 if(req.isIsNcCreating()) {
@@ -3259,12 +3278,14 @@ public class NonconformanceService {
                     nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
                 } else {
     //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
-                    String[] excludedProperties = {"ndate", "nclinePk"};
+                    String[] excludedProperties = {"nclinePk"};
     //                updatesNcline.setNdate(dateUtils.getCurrentDBDate());
     //                updatesNcline.setLoginid(req.getLoginId());
     //                updatesNcline.setNclinePk(nclineUpdate.getNclinePk());
                     BeanUtils.copyProperties(updatesNcline, nclineUpdate, excludedProperties);
                     nclineUpdate.setRevision(nclineUpdate.getRevision() + 1);
+                    nclineUpdate.setNdate(dateUtils.getCurrentDBDate());
+                    nclineUpdate.setLoginid(req.getLoginId());
                     if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
                         nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
                     }
