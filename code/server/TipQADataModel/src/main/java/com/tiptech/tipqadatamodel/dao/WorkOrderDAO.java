@@ -1,6 +1,7 @@
-// LINT_TAG E3DDF6AE625E188DDCC09CBA3BCA232170CF0004710C962777EB1BEF1A1CF530
+// LINT_TAG A5B96EE91EF76B0B530D71443BE5EF7D3BA0E830DBC58D393FCBAEB15845C10F
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -1078,12 +1079,15 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n ");
         sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n ");
         sb.append("G_WORK_ORDERS.PLAN_REVISION, \n ");
-        sb.append("G_WORK_ORDERS.ALTERNATE \n ");
+        sb.append("G_WORK_ORDERS.ALTERNATE, \n ");
+        sb.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("LEFT JOIN SFE_PRIORITY SFE_PRIORITY ON (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER) \n ");
         sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("LEFT JOIN G_ITEM_MASTER_EXT ON(G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER) \n ");
+        sb.append("      AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1460,9 +1464,73 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartDesc((String) element[52]);
             record.setPriority((String) element[53]);
             record.setGWorkOrdersPk((element[54] != null) ? ((BigDecimal) element[54]).longValue() : 0);
-            record.setPlanNumber(((BigDecimal)element[55]).longValue());
-            record.setPlanRevision(((BigDecimal)element[56]).longValue());
+            record.setPlanNumber((element[55] != null) ? ((BigDecimal) element[55]).longValue() : 0);
+            record.setPlanRevision((element[56] != null) ? ((BigDecimal) element[56]).longValue() : 0);
             record.setAlternate((String)element[57]);
+            record.setManufacturingPlanRequired((String)element[58]);
+
+            response.add(record);
+
+        }
+        return response;
+    }
+    
+    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, List<String> businessUnits) {
+        StringBuilder sb = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT  ");
+        }else{
+            sb.append("SELECT  TOP(1000) ");
+        }
+        sb.append("G_MANUFACTURING_PLAN.PLAN_NUMBER, \n ");
+        sb.append("G_MANUFACTURING_PLAN.PLAN_REVISION, \n ");
+        sb.append("G_MANUFACTURING_PLAN.ALTERNATE, \n ");
+        sb.append("G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS, \n ");
+        sb.append("G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD \n ");
+        sb.append("FROM G_MANUFACTURING_PLAN \n ");
+        sb.append("WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber \n");
+        
+        if (!StringHelper.isNullorEmpty(partRevision)) {
+            sb.append("      AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision \n");
+        }
+        if (Strings.isNotBlank(alternate)) {
+            sb.append("      AND G_MANUFACTURING_PLAN.ALTERNATE = :alternate \n");
+        }
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1000 \n ");
+        }
+        sb.append("ORDER BY G_MANUFACTURING_PLAN.PLAN_REVISION DESC \n");
+        
+        logger.debug( sb.toString() );
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnits);
+        //query.setParameter("businessUnit", req.getBusinessUnit());
+        if (!StringHelper.isNullorEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if (!StringHelper.isNullorEmpty(partRevision)) {
+            query.setParameter("partRevision", partRevision);
+        }
+        if (Strings.isNotBlank(alternate)) {
+            query.setParameter("alternate", alternate);
+        }
+
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<WorkOrderManufacturingDTO> response = new ArrayList<>();
+        for (Object[] element : queryResponseList) {
+            WorkOrderManufacturingDTO record = new WorkOrderManufacturingDTO();
+            record.setPlanNumber((element[0] != null) ? ((BigDecimal) element[0]).longValue() : 0);
+            record.setPlanRevision((element[1] != null) ? ((BigDecimal) element[1]).longValue() : 0);
+            record.setAlternate((String) element[2]);
+            record.setPlanApprovalStatus((String) element[3]);
+            record.setPriorPlanOnHold((String) element[4]);
+            record.setMessage(null);
 
             response.add(record);
 

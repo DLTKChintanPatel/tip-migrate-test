@@ -1,4 +1,4 @@
-// LINT_TAG CB5A5BAD545DA9144542CBE3F773FF58478350B8BBF9F806EAD03830A135FC85
+// LINT_TAG 5EF7FC4D2281FC1D1F0808AB8CFBBC5E614359419046C6BC96F72E34A27C43EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,6 +96,10 @@ public class WorkOrderQueryResult extends BaseDTO{
     @Getter
     @Setter
     private String alternate;
+    
+    @Getter
+    @Setter
+    private String manufacturingPlanRequired;
 
 
     //GItemMaster
