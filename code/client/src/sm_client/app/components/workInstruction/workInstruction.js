@@ -1,4 +1,4 @@
-// LINT_TAG 286FD19D6C5D4A609948A632815A78C0C4A1DC1013304DB24C2F08A75AD4374E
+// LINT_TAG 1786FA89AA8565DFD29D93E6DA202B67236C0542647B2B1747ED84D59BDA2B6E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,25 +22,27 @@ import workInstructionSpecificCriteria from './workInstructionSpecificCriteria/w
 import massUpdateWorkOrder from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder';
 import massUpdateRoute from './workInstructionModals/massUpdateRoute/massUpdateRoute';
 import traceableConfiguration from "../traceableConfiguration/traceableConfiguration";
+import woOpStepRel from './workOrderworkInstructionStepRelation/woOpStepRel';
 
 let workInstruction = angular.module('app.workinstruction', [
-    'ui.router','dx','ngSanitize','app.common','workorderfindform','routecodefindform','partnumberfindform',
-     workInstructionQuery.name, workInstructionList.name, workInstructionStepRelation.name,
-     workInstructionSpecificInstructions.name, workInstructionSpecificCriteria.name, traceableConfiguration.name,
-     massUpdateWorkOrder.name,
-     massUpdateRoute.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'workorderfindform', 'routecodefindform', 'partnumberfindform',
+    workInstructionQuery.name, workInstructionList.name, workInstructionStepRelation.name,
+    workInstructionSpecificInstructions.name, workInstructionSpecificCriteria.name, traceableConfiguration.name,
+    massUpdateWorkOrder.name,
+    massUpdateRoute.name,
+    woOpStepRel.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.workinstruction', {
-                url: '/workinstruction',
-                template: '<workinstruction></workinstruction>'
+                "url":      '/workinstruction',
+                "template": '<workinstruction></workinstruction>'
             });
     })
-.directive('workinstruction', workInstructionComponent)
-.factory('workinstructiondomain', workInstructionDomain.factory)
-.factory('workInstructionService', workInstructionService.factory);
+    .directive('workinstruction', workInstructionComponent)
+    .factory('workinstructiondomain', workInstructionDomain.factory)
+    .factory('workInstructionService', workInstructionService.factory);
 
 export default workInstruction;

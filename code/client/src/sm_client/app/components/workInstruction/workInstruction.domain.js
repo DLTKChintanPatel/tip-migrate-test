@@ -1,4 +1,4 @@
-// LINT_TAG 721378C1A079115C0D26DF12F79741105C414CAA2EB3A939A433A6DC5FB8CDCA
+// LINT_TAG F1B8BF03A14499473D17134E6F2BFCA9881B1A6D1635B0F733101AAD23F9B258
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -69,6 +69,9 @@ class WorkInstructionDomain {
         this.testInspectRecordGridData = [];
         this.nonconformanceGridData = [];
         this.traceableConfigGridData = [];
+        this.currentGridResults = [];
+        this.selectedListRow = null;
+        this.active = true;
 
         this.QEChoices = [];
 
@@ -114,9 +117,6 @@ class WorkInstructionDomain {
 
     dumpToLog () {
         $log.info( 'testInspectCreate', TIC.get( this ) );
-    }
-    static factory () {
-        return new SfeTestInspectCreateDomain();
     }
 
     clearDomain () {
