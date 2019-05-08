@@ -51,9 +51,9 @@
 
         <div>
             <div class="row">
-                    <div class="col-sm-12" id="approvalsContainer">
-                        <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.gaData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
-                    </div>
+                <div class="col-sm-12" id="approvalsContainer">
+                    <div id="instructionsMemo" contenteditable="false" ng-disabled="true" ng-model="vm.memoText" class="form-control input-md" style="overflow:auto;resize:both;height:300px" readonly></div>
+                </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
@@ -113,7 +113,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12">
-                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.gaData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            <div class="form-control input-md" ng-model="vm.memoTextModal" contenteditable="true" style="overflow:auto;resize:both;height:300px"></div>
                         </div>
                     </div>
                     <div class="row">

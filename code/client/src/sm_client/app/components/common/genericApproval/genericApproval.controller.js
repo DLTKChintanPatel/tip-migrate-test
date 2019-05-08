@@ -1,4 +1,4 @@
-// LINT_TAG AB283C0BA106608FB1B9A3BD45A7CB491986FE9405E143902F834A108EAC518B
+// LINT_TAG C170276D38B1EA9244DFDB6ACBA0F0401DEFBDFCE36E11C6686FB8454CE3241B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -7,7 +7,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import ComponentController from '../../../components/components.controller';
 
 class GaApprovalsController extends ComponentController {
-    constructor(dataService, gaApprovalsService, $state, $stateParams, $q, $scope, $compile, $location, messageDialogBoxService) {
+    constructor(dataService, gaApprovalsService, $state, $stateParams, $q, $scope, $compile, $location, messageDialogBoxService, $timeout) {
         super( 'gaApprovals', dataService, $state, $q, $scope);
         this.vari = this.dataService.returnLanguage();
         this.dataService = dataService;
@@ -22,6 +22,7 @@ class GaApprovalsController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
         this.moduleInfo = this.parentVm.moduleInfo;
+        this.$timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.$onInit = ()=>{
@@ -98,10 +99,11 @@ class GaApprovalsController extends ComponentController {
                 "attachmentGrp":       0,
                 "viewingDoc":          false
             };
-
+            this.memoText = "";
             this.setupAttachBars(this.commentsAttachSettings);
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
+            this.loadCommentMemoText();
         }
     }
 
@@ -370,44 +372,58 @@ class GaApprovalsController extends ComponentController {
     }
 
     loadCommentMemoText () {
-        let descriptionMemoReqDto = {
-            "moduleType":   "CA", //this.moduleInfo.planItem
+        let params = {
+            "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
             "rStatus":      "A",
-            "mtsn":         this.caRecord.approvalMtsn ? this.caRecord.approvalMtsn : 0,
+            "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
-        this.gaApprovalsService.getMemoText( descriptionMemoReqDto )
-            .then( data => {
-                this.caData.descriptionText = data.text;
+        this.gaApprovalsService.getMemoText( params )
+            .then( res => {
+                if (res.message) {
+                    this.showWarningMessage(res.message);
+                } else {
+                    this.memoText = res.text;
+                    this.memoTextModal = this.memoText;
+                }
             } );
     }
 
     addMemoText () {
-        //this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
     }
 
     saveComments () {
-        let coRecordParams = angular.copy( this.caRecord );
-        this.formatDatesDB ( coRecordParams );
-
-        let descriptionMemoReqDto = {
-            "casn":                this.caRecord.casn,
-            "approvalDescription": this.caData.descriptionText,
-            "approvalMtsn":        this.caRecord.approvalMtsn,
-            "businessUnit":        this.userData.businessUnit,
-            "caRecord":            coRecordParams
+        let params = {
+            "approvalDescription": this.memoTextModal,
+            "planItem":            this.planItem,
+            "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
+            "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
+            "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
+            "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
+            "businessUnit":        this.userData.businessUnit
         };
-        this.gaApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+
+        this.gaApprovalsService.updateApprovalComment( params )
             .then( data => {
-                this.parentVm.setCaRecord( data.caRecord );
-                angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    angular.element( '#approvalCommentsModel' ).modal( 'hide' );
+                    this.$timeout(() => {
+                        this.memoText = this.memoTextModal;
+                    }, 0);
+                }
             } );
+    }
+
+    clearComments() {
+        this.memoTextModal = this.memoText;
     }
 
     saveCommentAttachments ( attachmentGrp ) {
         this.commentsAttachSettings.attachmentGrp = attachmentGrp;
-        this.caRecord.attachGrpAppr = attachmentGrp;
+        this.parentObject.attachGrpAppr = attachmentGrp;
     }
 
     sortApprovals () {

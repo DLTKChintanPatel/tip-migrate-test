@@ -1,4 +1,4 @@
-// LINT_TAG 67FEC2F5F06A0BFC2D3EA1B9D6EDBEE1E61BFAF5BFD96F85B4EDE31053ED8AE1
+// LINT_TAG 7F0845FF1E9A7E81478DC245B210AFA0571332F6F2313DEB09475BF93239E003
 'use strict';
 import $log from 'hlog';
 
@@ -20,11 +20,11 @@ class gaApprovalsService {
     }
 
     getMemoText(request) {
-        return this.dataService.getMemo(request).then(result => result.data);
+        return this.dataService.getMemoText(request).then(result => result.data);
     }
 
     updateApprovalComment(request) {
-        return this.dataService.updateCAApprovalComment(request).then(result => result.data);
+        return this.dataService.saveUpdateApprovalComments(request).then(result => result.data);
     }
 
     sortApprovals(request) {

@@ -7567,6 +7567,10 @@ class DataService {
         return this.doPut("gd/sortPlanApprovals", params);
     }
 
+    saveUpdateApprovalComments(params) {
+        return this.doPut("gd/saveUpdateApprovalComments", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
