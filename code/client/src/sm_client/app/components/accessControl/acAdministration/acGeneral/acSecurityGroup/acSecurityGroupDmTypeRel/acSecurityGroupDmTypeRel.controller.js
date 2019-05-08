@@ -1,4 +1,4 @@
-// LINT_TAG 7E219D5ACFAA110C1A19CDB3B57393B3E48F33BD8A6B987C0457B88CD3E4C616
+// LINT_TAG 815B0C48878310A5EBFDFACA344EA462434391C771E3AA12EF80139D471251C0
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -37,7 +37,6 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
@@ -45,9 +44,9 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
             }
             self.relationDataEdited = false;
         });
-        
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.domain.currentSelectedRecord.securityGroup) {
+            if (self.domain.currentSelectedRecord.securityGroup) {
                 self.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
@@ -66,23 +65,22 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
 
     loadSecGrpToDmTypeRelationGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+        };
         this.dataService.getSecGrpToDmTypeRelList(params)
             .then(data => {
                 $log.info('secGrpToDmTypeRelationGridData: ', data);
                 if (data.data.message) {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     if (data.data.securityGrpToDmTypeRelList) {
                         this.secGrpToDmTypeRelationGridData = data.data.securityGrpToDmTypeRelList;
                     } else {
                         this.secGrpToDmTypeRelationGridData = [];
                     }
-                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToDmTypeRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToDmTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -92,15 +90,15 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            denyCreate: "T",
-            denyViewEdit: "F",
-            allowCreate: "F",
-            allowEdit: "F",
-            allowView: "F",
-            gsecToDmTypePk: 0
-        }
+            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":   this.userData.businessUnit,
+            "denyCreate":     "T",
+            "denyViewEdit":   "F",
+            "allowCreate":    "F",
+            "allowEdit":      "F",
+            "allowView":      "F",
+            "gsecToDmTypePk": 0
+        };
         this.secGrpToDmTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToDmTypeRelationGridData.length - 1;
         this.selectedRelation = this.secGrpToDmTypeRelationGridData[this.selectedRelationIndex];
@@ -113,7 +111,7 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
             });
@@ -126,9 +124,9 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
     deleteRelation() {
         let params = {
             "secGrpToDmTypeRelList": [],
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit" : this.userData.businessUnit,
-            "isDeleting" : true
+            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":          this.userData.businessUnit,
+            "isDeleting":            true
         };
         params.secGrpToDmTypeRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToDmTypeRel(params).then(data => {
@@ -193,7 +191,7 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -220,7 +218,6 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -241,20 +238,19 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.secGrpToDmTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView'){
+                if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView') {
                     e.cancel = true;
                 }
-                if(self.relationDataEdited == true) {
+                if (self.relationDataEdited == true) {
                     e.cancel = true;
                 }
-            } else if(index == self.selectedRelationIndex){
+            } else if (index == self.selectedRelationIndex) {
                 self.oldRecord.gsecToDmTypePk = e.data.gsecToDmTypePk;
             }
             // self.gridDataCopyBeforeInserting = angular.copy(self.secGrpToDmTypeRelationGridData);
@@ -262,6 +258,9 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+            if (!e.row) {
+                return;
+            }
             self.selectedRelationIndex = e.row.rowIndex;
             self.selectedRow = self.secGrpToDmTypeRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
@@ -304,15 +303,15 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'dmTypeCode'){
+                if (col.dataField === 'dmTypeCode') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.dmTypeCodeList
+                                "store": self.dmTypeCodeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'dmTypeCode',
+                        "valueExpr":   'dmTypeCode',
                         "displayExpr": 'dmTypeCode'
                     };
                 }
@@ -327,12 +326,12 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
         this.relationNewRecord = newRecord;
     }
 
-    updateDesc(row){
-        for(var i = 0; i < this.dmTypeCodeList.length ; i++){
-            if(row.dmTypeCode == this.dmTypeCodeList[i].dmTypeCode){
+    updateDesc(row) {
+        for (var i = 0; i < this.dmTypeCodeList.length ; i++) {
+            if (row.dmTypeCode == this.dmTypeCodeList[i].dmTypeCode) {
                 row.dmTypeDesc = this.dmTypeCodeList[i].typeDesc;
                 break;
-            }else{
+            } else {
                 row.dmTypeDesc = "";
             }
         }
@@ -343,20 +342,19 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
 
         let params = {
             "secGrpToDmTypeRelList": [],
-            "securityGroup": null,
-            "businessUnit": this.userData.businessUnit
+            "securityGroup":         null,
+            "businessUnit":          this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].dmTypeCode){
+            if (data[i].dmTypeCode) {
                 var exists = false;
                 for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
-    
+
                     if (this.gridDataCopyBeforeInserting[j].dmTypeCode && (this.gridDataCopyBeforeInserting[j].dmTypeCode == data[i].dmTypeCode) && this.relationNewRecord) {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     let secGrpToDmTypeRel = angular.copy(data[i]);
@@ -369,15 +367,13 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
                     let warningMessage = this.vari[0].DUPLICATE_DM_TYPE_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToDmTypePk == 0) {
-                        this.setParamOnError();    
+                        this.setParamOnError();
                     } else {
                         this.multiSelectFindForm = false;
                     }
-    
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-
-            }else{
+            } else {
                 let warningMessage = this.vari[0].ENTER_VALID_DM_TYPE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
@@ -397,7 +393,6 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
                         let warningMessage = result.data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-
                 } else {
                     if (this.multiSelectFindForm) {
                         this.multiSelectFindForm = false;
@@ -405,18 +400,18 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     this.secGrpToDmTypeRelationGridData = result.data.securityGrpToDmTypeRelList;
-                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToDmTypeRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToDmTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
         }
     }
 
-    getDmTypeList(){ 
+    getDmTypeList() {
         let params = {
-            typeIdentifier: "DmType",   //Must be same as class name in java domain
-            businessUnit: this.userData.businessUnit
-        }
+            "typeIdentifier": "DmType",   //Must be same as class name in java domain
+            "businessUnit":   this.userData.businessUnit
+        };
         this.dataService.getActiveTypeList(params)
             .then( result => {
                 $log.info( 'Received: ', result );
@@ -429,7 +424,7 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
             } );
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

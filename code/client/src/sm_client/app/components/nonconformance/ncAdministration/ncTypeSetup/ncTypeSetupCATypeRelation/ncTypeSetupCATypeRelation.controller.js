@@ -1,4 +1,4 @@
-// LINT_TAG E208D61E501FB87D099DA0118CD082E4DF564F08F96D7E35D3118C159444FF05
+// LINT_TAG DFECAEC99F5332DA10FA7D2349D903E9B574FCF2C7B4EB136D0D2F4CA34F1B11
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -108,7 +108,10 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            self.selectedRowIndex = e.index;
+            if (!e.row) {
+                return;
+            }
+            self.selectedRowIndex = e.row.rowIndex;
             self.selectedRow = self.ncTypeSetupCaTypeRelationGridData[self.selectedRowIndex];
             e.component.selectRowsByIndexes( this.selectedRowIndex );
 
