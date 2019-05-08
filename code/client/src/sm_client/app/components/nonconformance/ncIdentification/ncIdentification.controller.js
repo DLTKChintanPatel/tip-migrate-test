@@ -1,4 +1,4 @@
-// LINT_TAG F79806374CE24FC3024ED5C3956AA79D60AEE6993673F6207E996491BC3A5BD9
+// LINT_TAG 65C1B60C86C4FA1FD75404F133CB4BE9467C93D4D99611179CA35B8985069D80
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -644,7 +644,12 @@ class NcIdentificationController extends NonconformanceController {
                 } else if (this.dataService.priviousState == "app.nonconformance.ncdiscrepancy") {
                     ncRecordParams.createFromDiscrepancy = true;
                 }
-                ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                if (this.domain.parentNcData && this.domain.parentNcData.ncsn ) {
+                    ncRecordParams.parentNcsn = this.domain.parentNcData.ncsn;
+                } else {
+                    ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                }
+                //ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn ? this.dataService.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
                 ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                 ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
                 ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber ? this.dataService.tempNcData.ncRecord.ncnumber : this.domain.parentNcData.ncnumber;
