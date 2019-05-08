@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="revision" type="string">
-            <column length="2" name="REVISION" not-null="true"/>
+            <column length="2" name="REVISION"/>
         </property>
         <property name="approvedBy" type="string">
             <column length="8" name="APPROVEDBY"/>
@@ -21,7 +21,7 @@
           </column>
         </property>
         <property name="planApprovalStatus" type="string">
-            <column length="8" name="PLAN_APPROVAL_STATUS" not-null="true"/>
+            <column length="8" name="PLAN_APPROVAL_STATUS"/>
         </property>
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
