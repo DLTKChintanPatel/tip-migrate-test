@@ -1,4 +1,4 @@
-// LINT_TAG 39E3DC1457291AD04E3F66F0869EDB3FF1A37070D1FB4E30AD696C5E84F3359B
+// LINT_TAG BB0B4CE0F88903EBCFC0E4410CDA3647905A3AF3C4C9DBF4C54B95D62B0C2A0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -88,6 +89,9 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private InspectionDAO inspectionDao;
+    
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -520,6 +524,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
         
+        List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null, null, null, "A", businessUnits);
         for(SnSpecInstructions item : specificInstructions){
             for(SnSpecInstructionsExt itemExt: snSpecInstructionsExtList){
                 if(item.getBusinessUnit().equals(itemExt.getBusinessUnit()) && item.getSpecInstSn() == itemExt.getSpecInstSn() && item.getSpecInstRev() == itemExt.getSpecInstRev()){
@@ -528,6 +533,14 @@ public class ShopFloorDAO extends BaseDAO {
                     item.setPlanApprovalStatus(itemExt.getPlanApprovalStatus());
                     item.setApprovalMtsn(itemExt.getApprovalMtsn());
                     item.setAttachGrpAppr(itemExt.getAttachGrpAppr());
+                    break;
+                }
+            }
+            
+            for(GManufacturingPlan plan : manufacturingPlans) {
+                if(item.getPlanNumber() != null && plan.getPlanNumber() == item.getPlanNumber()
+                        && item.getPlanRevision() != null && plan.getPlanRevision() == item.getPlanRevision()) {
+                    item.setPlanningApprovalType(plan.getPlanningApprovalType());
                     break;
                 }
             }
