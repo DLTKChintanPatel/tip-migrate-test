@@ -7794,3 +7794,6 @@ DEFAULT_DCL_DML_HINT=Default Schema Setup (Recommended)
 INCLUDE_OPTIONAL_DELETION_TRACKING=Include Optional Deletion Tracking
 INCLUDE_OPTIONAL_DELETION_TRACKING_HINT=Required Oracle EBS Setup.  Review the TIPQA Oracle Interface Configuration guide for more information.
 EXPORT=Export
+COUNTRY_OF_ORIGIN = Country of Origin
+COUNTRY_OF_MELT = Country of Melt
+SKIP_COUNTRY_OF_MELT_FIELD = Skip Country of Melt Field

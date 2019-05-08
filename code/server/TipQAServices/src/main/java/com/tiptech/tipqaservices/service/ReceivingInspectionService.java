@@ -1,4 +1,4 @@
-// LINT_TAG 6C2AE9ABDCC4D2AA8297D3D8486899DC0F26A2B3C6BEB35F53769718200728C1
+// LINT_TAG 1DB6F96AACDA9E213F796989A331E6DAA2C936B023CD94319C04B02C7960810
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4852,7 +4852,7 @@ public class ReceivingInspectionService {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiCriteria> critList = new ArrayList<>();
-        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, "A", null, null, null, businessUnits);
+        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, req.getRStatus(), null, null, null, businessUnits);
         response.setRiCriteriaRecords(critList);
         return response;
     }
