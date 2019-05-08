@@ -25,26 +25,7 @@ class MdManufacturingPlanDomain {
         this.changeCommentsTextEdited = false;
         this.planningApprovalTypeList = [];
 
-        this.planApprovalGridData = [
-            {
-                "planItem":          'Item1',
-                "itemValue":         'Value1',
-                "revision":          'revision1',
-                "respForApproval":   'resp1',
-                "transactCompleted": 'trans1',
-                "transactedBy":      'transBy1',
-                "approvalStatus":    'status1'
-            },
-            {
-                "planItem":          'Item2',
-                "itemValue":         'Value2',
-                "revision":          'revision2',
-                "respForApproval":   'resp2',
-                "transactCompleted": 'trans2',
-                "transactedBy":      'transBy2',
-                "approvalStatus":    'status2'
-            }
-        ];
+        this.planApprovalGridData = [];
         this.routingData = {};
 
         this.summeryChanges = [];

@@ -23,6 +23,9 @@ class SpecificInstructionController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         }
 
+        this.domain.accessType = this.userData.menuAccessMap
+                    .MDfrmSpecificInstructions953.accessType == 'E' ? false : true;
+
         this.isFromMfgPlan = this.$state.current.name
             .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
 

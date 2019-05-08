@@ -82,6 +82,9 @@ class SpecificInstructionListController extends SpecificInstructionController {
     }
 
     getSpecificInstructionForPlan() {
+        if (this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit == null) {
+            return;
+        }
         let params = {
             "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
             "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,

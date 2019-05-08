@@ -1,10 +1,10 @@
-// LINT_TAG 50838ECA1F90E38B368864D3A7CA65CBD0AE3A12797CEB96EF756E8303F96FC3
+// LINT_TAG F9CE7DABFF0FE175E4489AB23A0CC1EE7DD65079D719225B96113F68A2BF645D
 import $log from 'hlog';
 
 const OC = new WeakMap();
 
 class SpecificInstructionDomain {
-    constructor(){
+    constructor() {
         OC.set(this, {});
         this.initializeDomain();
     }
@@ -26,12 +26,12 @@ class SpecificInstructionDomain {
         this.snSetupObj = {};
 
         this.hideField = {
-            routeCode: true,
-            routingNumber: true,
-            planNumber: false,
-            approvalStatus: false,
-            approvalType: false,
-            planRevision: false
+            "routeCode":      true,
+            "routingNumber":  true,
+            "planNumber":     false,
+            "approvalStatus": false,
+            "approvalType":   false,
+            "planRevision":   false
         };
     }
 
