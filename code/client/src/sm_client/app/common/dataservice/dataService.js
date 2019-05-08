@@ -7563,6 +7563,10 @@ class DataService {
         return this.doPut("gd/createUpdatePlanApprovals", params);
     }
 
+    readyForPlanApproval(params) {
+        return this.doPut("gd/readyForApproval", params);
+    }
+
     sortPlanApprovals(params) {
         return this.doPut("gd/sortPlanApprovals", params);
     }

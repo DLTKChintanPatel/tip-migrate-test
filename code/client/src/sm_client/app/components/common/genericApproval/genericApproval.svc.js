@@ -1,4 +1,4 @@
-// LINT_TAG 7F0845FF1E9A7E81478DC245B210AFA0571332F6F2313DEB09475BF93239E003
+// LINT_TAG BD00F5AB2539F607F009B9D32221777293B91AE6071C9785493E8E3B02E25457
 'use strict';
 import $log from 'hlog';
 
@@ -29,6 +29,10 @@ class gaApprovalsService {
 
     sortApprovals(request) {
         return this.dataService.sortPlanApprovals(request).then(result => result.data);
+    }
+
+    readyForApproval(request) {
+        return this.dataService.readyForPlanApproval(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {

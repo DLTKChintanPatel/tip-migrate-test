@@ -1,4 +1,4 @@
-// LINT_TAG 382348BE98D302EF6D417F214D974AD6F431C90A486B691B52E9B82DC4ACB742
+// LINT_TAG CEA82BB2A4C282E5F463503138947933CC994C4B9743E9ACB4DBC0085258B97C
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -56,7 +56,11 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         } else {
             this.domain.routeScreenReadOnly = true;
         }
-        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
+            this.getManufacturingPlanRouteCodeData();
+            this.domain.findRoutingStart = false;
+            this.domain.routeScreenReadOnly = this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834;
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
         } );
 
         $scope.$on("MASS_UPDATE_WORK_ORDER", () => {
@@ -512,7 +516,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     canFindRouting() {
         return !this.domain.routeScreenReadOnly
             && !this.domain.routeRecordEdited
-            && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && this.objectIsEmpty(this.domain.routingData.gRouteCode)
             && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 

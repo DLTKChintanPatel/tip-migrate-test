@@ -1,4 +1,4 @@
-// LINT_TAG C170276D38B1EA9244DFDB6ACBA0F0401DEFBDFCE36E11C6686FB8454CE3241B
+// LINT_TAG 8E3743C11E27582FAC611C2604B4E90E85408211C9339F26621D336B3E915FF3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -126,7 +126,8 @@ class GaApprovalsController extends ComponentController {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.gaApprovalsGridData = data.gplanApprList;
+                    this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                    this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
                     this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
                 }
             } );
@@ -136,9 +137,6 @@ class GaApprovalsController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.$scope, this.$compile);
         gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -170,7 +168,6 @@ class GaApprovalsController extends ComponentController {
                 this.initDragging( e.element, this );
             }
         };
-        gridConfig.forceIsoDateParsing = false;
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
@@ -178,11 +175,32 @@ class GaApprovalsController extends ComponentController {
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
         };
-        gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
 
+    readyForApproval() {
+        let params = {
+            "specInstSn":            this.specInstSn,
+            "planItem":              this.planItem,
+            "planNumber":            this.planNumber,
+            "planRivision":          this.planRevision,
+            "businessUnit":          this.businessUnit,
+            "itemValue":             this.itemValue,
+            "gPlanningApprovalType": this.planApprovalType,
+            "planRevision":          this.planRevision,
+        };
+        this.gaApprovalsService.readyForApproval(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.loadGAApprovalsGrid();
+                // load parent object
+            }
+        });
+    }
+
     addRequirement () {
+        this.addApprovalGrp = true;
         openPersonApprovalGroupModal( this, "CA_APPROVALS" );
     }
 
@@ -198,10 +216,11 @@ class GaApprovalsController extends ComponentController {
             "approvedBy":   newWhoResp,
         };
         let params = {
-            "planNumber":   this.planNumber,
-            "planRevision": this.planRevision,
-            "businessUnit": this.businessUnit,
-            "approvalList": [ newApproval ]
+            "planNumber":         this.planNumber,
+            "planRevision":       this.planRevision,
+            "businessUnit":       this.businessUnit,
+            "planApprovalStatus": "NULL",
+            "approvalList":       [ newApproval ]
         };
         angular.element('#findAssigneeModel').modal('hide');
         this.gaApprovalsService.createUpdatePlanApprovals(params).then(data => {
@@ -237,26 +256,25 @@ class GaApprovalsController extends ComponentController {
                 let targetRowKey = $( event.target ).data( "keyValue" );
                 let draggingIndex = null;
                 let targetIndex = null;
-                if ( ( draggingRowKey.revision == self.curruntRevision ) && ( targetRowKey.revision == self.curruntRevision ) ) {
-                    draggingIndex = self.gaApprovalsGridData.indexOf( draggingRowKey );
-                    targetIndex = self.gaApprovalsGridData.indexOf( targetRowKey );
-                    let draggingSequence = null;
-                    let targetSequence = null;
-                    draggingSequence = draggingRowKey.asmntOrder;
-                    targetSequence = targetRowKey.asmntOrder;
-                    var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-                    var moveTo = angular.copy( self.gaApprovalsGridData[targetIndex] );
-                    for ( var dataIndex = 0; dataIndex < self.gaApprovalsGridData.length; dataIndex++ ) {
-                        if ( ( self.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( self.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
-                            self.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
-                        }
+                draggingIndex = self.gaApprovalsGridData.indexOf( draggingRowKey );
+                targetIndex = self.gaApprovalsGridData.indexOf( targetRowKey );
+                let draggingSequence = null;
+                let targetSequence = null;
+                draggingSequence = draggingRowKey.asmntOrder;
+                targetSequence = targetRowKey.asmntOrder;
+                var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+                var moveTo = angular.copy( self.gaApprovalsGridData[targetIndex] );
+                for ( var dataIndex = 0; dataIndex < self.gaApprovalsGridData.length; dataIndex++ ) {
+                    if ( ( self.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( self.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
+                        self.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
                     }
-                    self.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-                    self.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-                    $gridElement.dxDataGrid( "instance" ).refresh();
-                    $gridElement.dxDataGrid( "instance" ).repaint();
-                    self.sortApprovals();
                 }
+                self.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+                self.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+                self.gaApprovalsGridData = self.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
+                $gridElement.dxDataGrid( "instance" ).refresh();
+                $gridElement.dxDataGrid( "instance" ).repaint();
+                self.sortApprovals();
             }
         } );
     }
@@ -269,8 +287,7 @@ class GaApprovalsController extends ComponentController {
         let params = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.approvedBy,
-            "moduleName":         "G" // not necessary but to avoid null pointer exception
+            "responsibleForAppr": this.selectedRowData.approvedBy
         };
         this.gaApprovalsService.validateApprovedGrp(params)
             .then(data => {
@@ -296,7 +313,7 @@ class GaApprovalsController extends ComponentController {
         } else if (status == "N/A") {
             message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
         }
-        message.replace("%1%", this.selectedRowData.approvedBy);
+        message = message.replace("%1%", this.selectedRowData.approvedBy);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -344,7 +361,6 @@ class GaApprovalsController extends ComponentController {
                 "businessUnit":       this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.approvedBy,
                 "userChanged":        true,
-                "moduleName":         "G" // not necessary but to avoid null pointer exception
             };
             angular.element('#changeApprovalModel').modal('hide');
             this.gaApprovalsService.validateApprovedGrp( params )
