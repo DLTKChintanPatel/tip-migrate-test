@@ -1,4 +1,4 @@
-// LINT_TAG C4403CEBD623D548CE112598D880C8C7DED927F6812EB7AF645B42F14F3B498B
+// LINT_TAG F79806374CE24FC3024ED5C3956AA79D60AEE6993673F6207E996491BC3A5BD9
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -665,7 +665,7 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.ncIdentificationService.saveNcIdentification(ncRecordParams)
                     .then(data => {
-                        $log.info('Received: ', data);
+                        $log.info('saveNcDataToDb Received: ', data);
                         let message = data.message;
                         if (message) {
                             this.handleValidationErrors(message);
