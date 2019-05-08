@@ -1,4 +1,4 @@
-// LINT_TAG 7895956155A53412F593219FB213BFCC684C46B827F1B5D5E021FEB4E5CBDAC6
+// LINT_TAG 14B85BD82F4886C3395B077DC5252CC87764DB3198C07E70574E42FB0799FEE2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -148,6 +148,14 @@ public class ManufacturingPlanService {
     
     @Autowired
     private SnSpecInstDAO snSpecInstDAO;
+    
+    @Autowired
+    private OperationCodeService operationCodeService;
+    
+    @Autowired
+    private ShopFloorService shopFloorService;
+    
+    
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -1080,7 +1088,8 @@ public class ManufacturingPlanService {
         AddOperationCodeToPlanResponseDTO response = new AddOperationCodeToPlanResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
-        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false);
+        GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
+        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent);
         response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
         return response;
     }
@@ -1204,7 +1213,8 @@ public class ManufacturingPlanService {
             gOperation.setWhoModified(userInfo.getLoginId());
             gOperation.setDateModified(dateUtils.getCurrentDBDate());
             
-            operationDAO.saveOrUpdateOperationCode(gOperation, false);
+            GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(gOperation);
+            operationDAO.saveOrUpdateOperationCode(gOperation, false, changeEvent);
             response.setgOperation(operationDAO.getOperation(gOperation.getOperationCode(),
                                                              gOperation.getPlanNumber(),
                                                              gOperation.getPlanRevision(),
@@ -1222,7 +1232,8 @@ public class ManufacturingPlanService {
             newInstruction.setSpecInstRev(newInstruction.getSpecInstRev() + 1);
             newInstruction.setApprovalMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getApprovalDescription(), 0L));
             
-            snSpecInstDAO.saveOrUpdateSnSpecInstruction(oldInstruction, newInstruction);
+            GManufacturingChangeRecord changeEvent = shopFloorService.updateChangeEventForSpecInstruction(newInstruction);
+            snSpecInstDAO.saveOrUpdateSnSpecInstruction(oldInstruction, newInstruction, changeEvent);
             response.setSnSpecInstructions(snSpecInstDAO.getSpecificInstructionDetails(newInstruction.getSpecInstSn(), newInstruction.getBusinessUnit(), null));
             
         } else if( ("ROUTING").equals(request.getPlanItem()) && request.getgRouteCode() != null){

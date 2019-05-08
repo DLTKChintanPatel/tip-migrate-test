@@ -1,10 +1,11 @@
-// LINT_TAG EB781AAD915CE9242B0B816A03485E4ACADC4013A0FAC6DCF338551A0B093078
+// LINT_TAG D40215054426C63A2D5632F59E22A6DF99DDB65E684E212BC561C33A9576023D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -68,6 +69,9 @@ public class OperationCodeService {
     
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+    
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit){
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
@@ -144,7 +148,8 @@ public class OperationCodeService {
                             if(isNull(request.getOperationRecord().getPlanRevision())){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                             }
-                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false);
+                            GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent);
                             response.setOperationRecord(request.getOperationRecord());
                         }
                         else{
@@ -162,7 +167,7 @@ public class OperationCodeService {
                             if(isNull(request.getOperationRecord().getPlanRevision())){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                             }
-                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true);
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null);
                             response.setOperationRecord(request.getOperationRecord());
                         }
                         else{
@@ -185,6 +190,21 @@ public class OperationCodeService {
             }
         }   
         return response;
+    }
+    
+    public GManufacturingChangeRecord updateChangeEventForOperationCode(GOperation operationCode) throws SQLException {
+        GManufacturingChangeRecord changeEvent = null;
+        if(operationCode.getPlanNumber() != null && operationCode.getPlanRevision() != null) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(operationCode.getBusinessUnit());;
+            businessUnitList.add(operationCode.getBusinessUnit());
+            changeEvent = manufacturingPlanService.updateChangeEventForAll(
+                    operationCode.getPlanNumber(),
+                    operationCode.getPlanRevision(),
+                    businessUnitList,
+                    "O",
+                    operationCode.getPlanApprovalStatus());
+        }
+        return changeEvent;
     }
     
     //checks if operation code exists.
@@ -345,7 +365,7 @@ public class OperationCodeService {
             newOperationRecord.setRevision(1);
             newOperationRecord.setPlanNumber(null);
             newOperationRecord.setPlanRevision(null);
-            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true);
+            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null);
 
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
             operationRelationDataRequest.setOperationRecord(newOperationRecord);

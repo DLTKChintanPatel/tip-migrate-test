@@ -1,4 +1,4 @@
-// LINT_TAG 445B02C580EF560605ED72BC058BCD05E16FE52D7981AC701D25BCBBCEDFCDAA
+// LINT_TAG F57C9351F2A2B774409AFCF3D353C463B158D078A5B812F7B8617E57096E718E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
@@ -298,6 +299,9 @@ public class ShopFloorService {
     
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+    
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -605,7 +609,7 @@ public class ShopFloorService {
                 if(existingInstructions.size() > 0) {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false);
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false, null);
 
                     // set it to make sure new SnSpecInstructions is saved
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
@@ -690,7 +694,8 @@ public class ShopFloorService {
                 specificInstructionToSave.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());  
             }
             
-            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
+            GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
+            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
                                                                                                       specificInstructionToSave.getSpecInstRev());
@@ -707,6 +712,21 @@ public class ShopFloorService {
         }
 
         return response;
+    }
+    
+    public GManufacturingChangeRecord updateChangeEventForSpecInstruction(SnSpecInstructions specInstructions) throws SQLException {
+        GManufacturingChangeRecord changeEvent = null;
+        if(specInstructions.getPlanNumber() != null && specInstructions.getPlanRevision() != null) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(specInstructions.getBusinessUnit());
+            businessUnitList.add(specInstructions.getBusinessUnit());
+            changeEvent = manufacturingPlanService.updateChangeEventForAll(
+                    specInstructions.getPlanNumber(),
+                    specInstructions.getPlanRevision(),
+                    businessUnitList,
+                    "S",
+                    specInstructions.getPlanApprovalStatus());
+        }
+        return changeEvent;
     }
 
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
@@ -2465,7 +2485,7 @@ public class ShopFloorService {
        SuccessDTO response = new SuccessDTO();
        SnSpecInstructions instructions = req.getSpecInstructions();
        instructions.setRStatus("I");
-       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false);
+       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false, null);
        return response;
    }
    

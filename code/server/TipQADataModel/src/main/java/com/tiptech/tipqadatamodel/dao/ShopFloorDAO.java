@@ -1,4 +1,4 @@
-// LINT_TAG BF5D303958629FF227DC911A3128301D851058B98EA1E85318C7478189F2883B
+// LINT_TAG 39E3DC1457291AD04E3F66F0869EDB3FF1A37070D1FB4E30AD696C5E84F3359B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,9 +88,6 @@ public class ShopFloorDAO extends BaseDAO {
 
     @Autowired
     private InspectionDAO inspectionDao;
-    
-    @Autowired
-    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -642,7 +639,7 @@ public class ShopFloorDAO extends BaseDAO {
         return specInstruction;
     }
 
-    public boolean saveOrUpdateSpecificInstruction ( SnSpecInstructions specificInstruction, boolean isNew) {
+    public boolean saveOrUpdateSpecificInstruction ( SnSpecInstructions specificInstruction, boolean isNew, GManufacturingChangeRecord changeEvent) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
@@ -657,9 +654,6 @@ public class ShopFloorDAO extends BaseDAO {
             } else {
                 session.update( specificInstruction );
             }
-            
-            GManufacturingChangeRecord changeEvent = manufacturingPlanDAO.getUpdatedChangedEvent(session, specificInstructionExt.getPlanNumber(), specificInstructionExt.getPlanRevision(),
-                    "S", specificInstructionExt.getPlanApprovalStatus(), specificInstruction.getWhoModified(), specificInstruction.getDateModified());
             
             if(changeEvent != null) {
                 session.saveOrUpdate(changeEvent);

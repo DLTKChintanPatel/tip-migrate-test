@@ -1,4 +1,4 @@
-// LINT_TAG C9AE6C1116A868D5C421E7F72DE41326CBCA09DB8D9A650DC76D5079C636C1FA
+// LINT_TAG E29F038D6D4CBEB52D2FCC7B3DF14857EDB0BC4267E5CD9F77D8B34433CA23AB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -38,6 +38,8 @@ public class SnSpecInstructions  extends DomainBase {
      private Long stepOrderSub;
      private String partRevision;
      private Long routeNumber;
+     
+     //Non DB fields
      private Long planNumber;
      private Long planRevision;
      private String planApprovalStatus;

@@ -1,4 +1,4 @@
-// LINT_TAG 86D8E29270F0A4F218ECAD5F2179DE680C424D6CF656E1626A90A3361C0BF424
+// LINT_TAG DCC747843417F44B6941AD75785C4372BBFD052E41895298763C652EAEA0D093
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -58,9 +58,6 @@ public class OperationDAO extends BaseDAO {
     
     @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
-    
-    @Autowired
-    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public GOperation getOperation(String operationCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -690,7 +687,7 @@ public class OperationDAO extends BaseDAO {
         return Boolean.TRUE;
     }
     
-    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
+    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew, GManufacturingChangeRecord changeEvent) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -708,12 +705,6 @@ public class OperationDAO extends BaseDAO {
             }
             else{
                 session.update(operationRecord);
-            
-                GManufacturingChangeRecord changeEvent = manufacturingPlanDAO.getUpdatedChangedEvent(session, operationRecord.getPlanNumber(), operationRecord.getPlanRevision(),
-                        "O", operationRecord.getPlanApprovalStatus(), operationRecord.getWhoModified(), operationRecord.getDateModified());
-                if(changeEvent != null) {
-                    session.saveOrUpdate(changeEvent);
-                }
             }
             
             GOperation newGOperation = getGOperationByPlanNumber(session,
@@ -725,6 +716,10 @@ public class OperationDAO extends BaseDAO {
             extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
+            
+            if(changeEvent != null) {
+                session.saveOrUpdate(changeEvent);
+            }
             
             tx.commit(); 
             session.close(); 
