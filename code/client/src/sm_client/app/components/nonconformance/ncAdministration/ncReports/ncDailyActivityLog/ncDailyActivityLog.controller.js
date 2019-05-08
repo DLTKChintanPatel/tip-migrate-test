@@ -1,4 +1,4 @@
-// LINT_TAG 3FDD77DED1D55B2FA4BB0B898249906490DF4C65F604980E46E04E0843E35C9B
+// LINT_TAG 39FFB4AD1DAB4C5BC7BBF48AE0340CF242E23F0580670FCDC2541C9DD324465B
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -17,14 +17,11 @@ class ncDailyActivityLogController extends ncReportsController {
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncDailyActivityLogService = ncDailyActivityLogService;
-        this.record = [];
+        this.record = {};
         this.userData = this.dataService.getUser().getUserData();
-        this.record.dateTo = new Date();
-        let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 7)
-        this.record.dateFrom = fromDate;
 
         this.activate();
+        this.resetFields();
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -40,7 +37,7 @@ class ncDailyActivityLogController extends ncReportsController {
         });
     }
 
-    activate(){
+    activate() {
         super.activate();
         this.ncTypes = [];
         this.ncDailyActivityLogService.getNcTypeList( "", "" )
@@ -54,7 +51,7 @@ class ncDailyActivityLogController extends ncReportsController {
             } );
     }
 
-    downloadReport(){
+    downloadReport() {
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild( form );
@@ -109,6 +106,21 @@ class ncDailyActivityLogController extends ncReportsController {
         return params;
     }
 
+    resetFields() {
+        this.record.locationCode = null;
+        this.record.partNumber = null;
+        this.record.programCode = null;
+        this.record.factoryCode = null;
+        this.record.project = null;
+        this.record.contract = null;
+        this.record.assignedTo = null;
+
+        this.record.dateTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 7);
+        this.record.dateFrom = fromDate;
+    }
+
     //Find Form Start
     openLocationFindForm() {
         angular.element('#locationQuery').modal('show');
@@ -128,7 +140,7 @@ class ncDailyActivityLogController extends ncReportsController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.record.partNumber = rowData[0].partNumber;
         }
     }
@@ -183,7 +195,6 @@ class ncDailyActivityLogController extends ncReportsController {
         this.record.assignedTo = data[0].loginId;
     }
     //Find Form End
-    
 }
 
 export default ncDailyActivityLogController;

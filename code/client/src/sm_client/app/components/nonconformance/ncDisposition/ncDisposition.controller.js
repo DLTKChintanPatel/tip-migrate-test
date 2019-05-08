@@ -1,4 +1,4 @@
-// LINT_TAG C96F9104DF54947643EA70433D8CC0C52C74D91D9B643F13443BFD45E3580397
+// LINT_TAG A72F7EC25AF05B5072CD66B51585212560366608197EDBF32574C4B2E9089DB9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -319,6 +319,27 @@ class ncDispositionController extends NonconformanceController {
             }
         };
 
+        this.sortableOptionsChildView = {
+            "connectWith": '#NCDispositionId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if ( this.receiving ) {
+                    this.childView.map( function ( i ) {
+                        if ( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } );
+                    this.receiving = false;
+                }
+            }
+        };
+
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
@@ -476,11 +497,12 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView ) {
+    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView, childView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( subAssyView );
         this.assignUILayoutDataSources( standardView );
         this.assignUILayoutDataSources( NCDrawerView );
+        this.assignUILayoutDataSources( childView );
     }
 
     enableDisableTaskPlanButton () {
@@ -722,6 +744,49 @@ class ncDispositionController extends NonconformanceController {
                 "zoomMemoEventName":       "openZoomMemoForm"
             },
         ];
+
+        this.childView = [
+            {
+                "id":             "childNcStatus",
+                "elementType":    "input",
+                "displayLabelID": "STATUS",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem.childNc",
+                "bindValue":      "ncStatus"
+            },
+            {
+                "id":             "childNcsn",
+                "elementType":    "input",
+                "displayLabelID": "ASSIGNED_TO",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem.childNc",
+                "bindValue":      "ncWhoResp"
+            },
+            {
+                "id":             "childNcsn",
+                "elementType":    "input",
+                "displayLabelID": "CHILD_NC",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "childDocNcsn"
+            },
+            {
+                "id":             "splitToNcnumber",
+                "elementType":    "input",
+                "displayLabelID": "SPLIT_TO_NCNUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "splitToNcnumber"
+            },
+        ];
     }
 
     loadNCDispositionData () {
@@ -742,6 +807,7 @@ class ncDispositionController extends NonconformanceController {
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
+                this.getChildNc();
             } else {
                 this.ncLineItem = {};
                 this.scope.highestLine = '';
@@ -809,6 +875,9 @@ class ncDispositionController extends NonconformanceController {
                     return el.id != element;
                 });
                 this.standardView = this.standardView.filter(function(el) {
+                    return el.id != element;
+                });
+                this.childView = this.childView.filter(function(el) {
                     return el.id != element;
                 });
                 this.NCDrawerView.push(elmentToMove);
@@ -879,7 +948,7 @@ class ncDispositionController extends NonconformanceController {
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
@@ -1081,6 +1150,7 @@ class ncDispositionController extends NonconformanceController {
         this.ncLineItem = this.getNCLine(this.scope.currentNumber);
         this.checkModifyNclineD();
         this.updateViews();
+        this.getChildNc();
 
         return true;
     }
@@ -1651,6 +1721,7 @@ class ncDispositionController extends NonconformanceController {
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
+                this.getChildNc();
                 this.updateViews();
             } else {
                 this.saveData().then( () => {
@@ -1658,6 +1729,7 @@ class ncDispositionController extends NonconformanceController {
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.checkModifyNclineD();
                     this.getAllocatedBasedOnLetter();
+                    this.getChildNc();
                     this.updateViews();
                 } );
             }
@@ -1700,7 +1772,7 @@ class ncDispositionController extends NonconformanceController {
         angular.element('#letterSelect').modal('hide');
         let self = this;
         this.saveData().then(() => {
-            this.addLetter();
+            self.addLetter();
         });
     }
 
@@ -1792,6 +1864,7 @@ class ncDispositionController extends NonconformanceController {
             this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.checkModifyNclineD();
             this.getAllocatedBasedOnLetter();
+            this.getChildNc();
             this.updateViews();
             this.saveData();
             this.enableDisableFields();
@@ -1803,6 +1876,7 @@ class ncDispositionController extends NonconformanceController {
         this.ncLineItem = this.ncData.nclinesD[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
         this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
         this.checkModifyNclineD();
+        this.getChildNc();
         this.updateViews();
     }
 
@@ -1945,7 +2019,7 @@ class ncDispositionController extends NonconformanceController {
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then(() => {
-            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView );
+            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView );
         } );
     }
 
@@ -2089,7 +2163,7 @@ class ncDispositionController extends NonconformanceController {
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -2128,8 +2202,8 @@ class ncDispositionController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.childView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView ] );
                         if ( uiLayoutObj.generalView ) {
                             self.generalView = self.mergeUiLayout( uiLayoutObj.generalView, self.generalView, allSavedElements, allDefaultElements );
                         }
@@ -2142,6 +2216,9 @@ class ncDispositionController extends NonconformanceController {
                         if ( uiLayoutObj.NCDrawerView ) {
                             self.NCDrawerView = self.mergeUiLayout( uiLayoutObj.NCDrawerView, self.NCDrawerView, allSavedElements, allDefaultElements );
                         }
+                        if ( uiLayoutObj.childView ) {
+                            self.childView = self.mergeUiLayout( uiLayoutObj.childView, self.childView, allSavedElements, allDefaultElements );
+                        }
                     }
                 } else {
                     $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
@@ -2149,8 +2226,8 @@ class ncDispositionController extends NonconformanceController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                self.assignViewDataSources( self.generalView, self.subAssyView, self.standardView, self.NCDrawerView );
-                let combinedArrayOfAllSection = [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView ];
+                self.assignViewDataSources( self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView );
+                let combinedArrayOfAllSection = [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView ];
                 self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 self.determineCanEditThisStatus();
@@ -2215,8 +2292,9 @@ class ncDispositionController extends NonconformanceController {
                 let subAssyView = this.getViewWithoutDataSources( this.subAssyView );
                 let standardView = this.getViewWithoutDataSources( this.standardView );
                 let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+                let childView = this.getViewWithoutDataSources( this.childView );
 
-                let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+                let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView };
                 let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
                 let params = {
@@ -3414,6 +3492,25 @@ class ncDispositionController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcDisp' ).modal( 'show' );
+    }
+
+    getChildNc() {
+        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.ncLineItem.businessUnit,
+                "ncsn":         this.ncLineItem.childDocNcsn
+            };
+            this.ncDispositionService.getNcRecord(params).then( data => {
+                $log.info("getNcRecord result: ", data);
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
+                    this.displayErrorMessage(message);
+                } else {
+                    this.ncLineItem.childNc = data.ncRecord;
+                }
+            });
+        }
     }
 }
 

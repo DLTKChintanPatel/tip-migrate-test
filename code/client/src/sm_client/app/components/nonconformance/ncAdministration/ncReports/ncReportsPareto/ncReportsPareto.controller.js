@@ -1,4 +1,4 @@
-// LINT_TAG 4136B3B3DA46E53184151D4BA7E93BF731BBBF70C09279CAB5BE4C6B610F9898
+// LINT_TAG 30F6F60006D428CA9C5FDA8EB489AB51BE5554D772881966BBB6667B9FE9C294
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -32,16 +32,12 @@ class ncReportsParetoController extends ncReportsController {
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncReportsParetoService = ncReportsParetoService;
-        this.record = [];
-        this.record.dateCreatedTo = new Date();
-        let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 180)
-        this.record.dateCreatedFrom = fromDate;
+        this.record = {};
         this.setupReport();
         this.activate();
     }
 
-    activate(){
+    activate() {
         this.ncTypes = [];
         this.ncReportsParetoService.getNcTypeList( "", "" )
             .then( data => {
@@ -55,7 +51,7 @@ class ncReportsParetoController extends ncReportsController {
             } );
     }
 
-    triggerReport(){
+    triggerReport() {
         this.downloadReport();
     }
 
@@ -65,7 +61,6 @@ class ncReportsParetoController extends ncReportsController {
         document.body.removeChild( form );
         return;
     }
-
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
@@ -82,7 +77,6 @@ class ncReportsParetoController extends ncReportsController {
         return form;
     }
 
-    
     addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
 
@@ -100,62 +94,106 @@ class ncReportsParetoController extends ncReportsController {
 
     prepParamsForReport () {
         let status = [];
-        for(var i = 0; i < this.record.ncStatus.length; i++){
+        for (let i = 0; i < this.record.ncStatus.length; i++) {
             status.push(this.record.ncStatus[i].value);
         }
 
         let type = [];
-        for(var i = 0; i < this.record.ncType.length; i++){
+        for (let i = 0; i < this.record.ncType.length; i++) {
             type.push(this.record.ncType[i].typeCode);
         }
 
         let params = {
-            ncType: type,
-            dateCreatedFrom: this.record.dateCreatedFrom,
-            dateCreatedTo: this.record.dateCreatedTo,
+            "ncType":              type,
+            "dateCreatedFrom":     this.record.dateCreatedFrom,
+            "dateCreatedTo":       this.record.dateCreatedTo,
             // dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             // dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
-            ncNumber: this.record.ncNumber != undefined ? this.record.ncNumber : "",
-            ncPn: this.record.ncPn != undefined ? this.record.ncPn : "",
-            ncCommodity: this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
-            ncLocation: this.record.ncLocation != undefined ? this.record.ncLocation : "",
-            whoModified: this.record.whoModified != undefined ? this.record.whoModified : "",
-            ncDeptResp: this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
-            ncRecNum: this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
-            ncPo: this.record.ncPo != undefined ? this.record.ncPo : "",
+            "ncNumber":            this.record.ncNumber != undefined ? this.record.ncNumber : "",
+            "ncPn":                this.record.ncPn != undefined ? this.record.ncPn : "",
+            "ncCommodity":         this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
+            "ncLocation":          this.record.ncLocation != undefined ? this.record.ncLocation : "",
+            "whoModified":         this.record.whoModified != undefined ? this.record.whoModified : "",
+            "ncDeptResp":          this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
+            "ncRecNum":            this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
+            "ncPo":                this.record.ncPo != undefined ? this.record.ncPo : "",
             //ncLn: this.record.ncLn != undefined ? this.record.ncLn : null,
-            ncSupplier: this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
-            ncFactoryCode: this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
-            customerNumber: this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            operationCode: this.record.operationCode != undefined ? this.record.operationCode : "",
-            minPareto: this.record.minPareto,
-            ncContract: this.record.ncContract != undefined ? this.record.ncContract : "",
-            ncProject: this.record.ncProject != undefined ? this.record.ncProject : "",
-            ncPriority: this.record.ncPriority != undefined ? this.record.ncPriority : "",
-            ncProgramcode: this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
-            workOrder: this.record.workOrder != undefined ? this.record.workOrder : "",
-            workCenter: this.record.workCenter != undefined ? this.record.workCenter : "",
-            processCode: this.record.processCode != undefined ? this.record.processCode : "",
-            ncStatus: status,
-            lineDefectCode: this.record.lineDefectCode != undefined ? this.record.lineDefectCode : "",
-            lineDefectLocation: this.record.lineDefectLocation != undefined ? this.record.lineDefectLocation : "",
-            lineDispositionCode: this.record.lineDispositionCode != undefined ? this.record.lineDispositionCode : "",
-            lineCauseCode: this.record.lineCauseCode != undefined ? this.record.lineCauseCode : "",
-            lineComplaintCode: this.record.lineComplaintCode != undefined ? this.record.lineComplaintCode : "",
-            lineProcessCode: this.record.lineProcessCode != undefined ? this.record.lineProcessCode : "",
-            lineSubassy: this.record.lineSubassy != undefined ? this.record.lineSubassy : "",
-            reportOption: this.record.reportOption,
-            reportStyle: this.record.reportStyle,
-            paretoOption: this.record.paretoOption,
-            groupBy: this.record.groupBy,
-            showBlank: this.record.showBlank,
-            businessUnit: this.userData.businessUnit,
+            "ncSupplier":          this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
+            "ncFactoryCode":       this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
+            "customerNumber":      this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "operationCode":       this.record.operationCode != undefined ? this.record.operationCode : "",
+            "minPareto":           this.record.minPareto,
+            "ncContract":          this.record.ncContract != undefined ? this.record.ncContract : "",
+            "ncProject":           this.record.ncProject != undefined ? this.record.ncProject : "",
+            "ncPriority":          this.record.ncPriority != undefined ? this.record.ncPriority : "",
+            "ncProgramcode":       this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
+            "workOrder":           this.record.workOrder != undefined ? this.record.workOrder : "",
+            "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
+            "processCode":         this.record.processCode != undefined ? this.record.processCode : "",
+            "ncStatus":            status,
+            "lineDefectCode":      this.record.lineDefectCode != undefined ? this.record.lineDefectCode : "",
+            "lineDefectLocation":  this.record.lineDefectLocation != undefined ? this.record.lineDefectLocation : "",
+            "lineDispositionCode": this.record.lineDispositionCode != undefined ? this.record.lineDispositionCode : "",
+            "lineCauseCode":       this.record.lineCauseCode != undefined ? this.record.lineCauseCode : "",
+            "lineComplaintCode":   this.record.lineComplaintCode != undefined ? this.record.lineComplaintCode : "",
+            "lineProcessCode":     this.record.lineProcessCode != undefined ? this.record.lineProcessCode : "",
+            "lineSubassy":         this.record.lineSubassy != undefined ? this.record.lineSubassy : "",
+            "reportOption":        this.record.reportOption,
+            "reportStyle":         this.record.reportStyle,
+            "paretoOption":        this.record.paretoOption,
+            "groupBy":             this.record.groupBy,
+            "showBlank":           this.record.showBlank,
+            "businessUnit":        this.userData.businessUnit,
         };
 
         return params;
     }
 
-    setupReport(){
+    resetFields() {
+        this.record.ncNumber = null;
+        this.record.ncPn = null;
+        this.record.ncCommodity = null;
+        this.record.ncLocation = null;
+        this.record.whoModified = null;
+        this.record.ncDeptResp = null;
+        this.record.ncRecNum = null;
+        this.record.ncPo = null;
+        this.record.ncLn = null;
+        this.record.ncSupplier = null;
+        this.record.ncFactoryCode = null;
+        this.record.customerNumber = null;
+        this.record.operationCode = null;
+        this.record.ncContract = null;
+        this.record.ncProject = null;
+        this.record.ncPriority = null;
+        this.record.ncProgramcode = null;
+        this.record.workOrder = null;
+        this.record.workCenter = null;
+        this.record.processCode = null;
+        this.record.lineDefectCode = null;
+        this.record.lineDefectLocation = null;
+        this.record.lineDispositionCode = null;
+        this.record.lineCauseCode = null;
+        this.record.lineComplaintCode = null;
+        this.record.lineProcessCode = null;
+        this.record.lineSubassy = null;
+
+        this.record.ncStatus = null;
+        this.record.lineSubassy = null;
+        this.record.reportStyle = null;
+        this.record.paretoOption = null;
+        this.record.groupBy = null;
+        this.record.minPareto = null;
+        this.record.reportOption = null;
+        this.record.showBlank = null;
+        this.setupReport();
+    }
+
+    setupReport() {
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
         this.record.reportStyle = "R";
         this.record.paretoOption = "N";
         this.record.groupBy = "partNumber";
@@ -163,22 +201,21 @@ class ncReportsParetoController extends ncReportsController {
         this.record.reportOption = "D";
         this.record.showBlank = true;
         this.record.ncStatus = [
-                {value: 'NEW', text:'{{vm.vari[0].NEW_MULTI_SELECT}}'},
-                {value: 'SPR', text:'{{vm.vari[0].SPR_MULTI_SELECT}}'},
-                {value: 'WCA', text:'{{vm.vari[0].WCA_MULTI_SELECT}}'},
-                {value: 'WPD', text:'{{vm.vari[0].WPD_MULTI_SELECT}}'},
-                {value: 'WD', text:'{{vm.vari[0].WD_MULTI_SELECT}}'},
-                {value: 'WA', text:'{{vm.vari[0].WA_MULTI_SELECT}}'},
-                {value: 'WCL', text:'{{vm.vari[0].WCL_MULTI_SELECT}}'},
-        ]
+            { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+            { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
+            { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
+            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
+        ];
     }
 
-    minQuantity(){
-        if(!this.record.minPareto){
+    minQuantity() {
+        if (!this.record.minPareto) {
             this.record.minPareto = 0;
         }
     }
-
 
     openLocationFindForm() {
         angular.element('#locationQuery').modal('show');
@@ -198,7 +235,7 @@ class ncReportsParetoController extends ncReportsController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.record.ncPn = rowData[0].partNumber;
         }
     }
@@ -252,7 +289,7 @@ class ncReportsParetoController extends ncReportsController {
         angular.element( '#commodityQuery' ).modal( 'hide' );
         this.record.ncCommodity = selectedRow[0].commRefNum;
     }
-    
+
     openReceiverFindForm () {
         angular.element( '#receiverQuery' ).modal( 'show' );
         openReceiverFindForm( this );
@@ -306,8 +343,8 @@ class ncReportsParetoController extends ncReportsController {
     openOperationFindForm () {
         angular.element( '#operationQuery' ).modal( 'show' );
         let params = {
-            appliesTo: "NC"
-        }
+            "appliesTo": "NC"
+        };
         openOperationFindForm( this, params );
     }
 
@@ -386,35 +423,25 @@ class ncReportsParetoController extends ncReportsController {
         this.record.lineCauseCode = selectedRow.causeCode;
     }
 
-    openProcessCodeFindForm () {
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
-    }
-
-    processCodeFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#processCodeQuery' ).modal( 'hide' );
-        this.record.lineProcessCode = selectedRow[0].processCode;
-    }
-
-    openLoginIdForm(){
+    openLoginIdForm() {
         angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this,false)
+        openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData){
+    loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
-        if(selectedRowsData && selectedRowsData.length > 0){
-            this.record.whoModified = selectedRowsData[0].loginId
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.record.whoModified = selectedRowsData[0].loginId;
         }
     }
 
-    openComplaintCodeForm(){
+    openComplaintCodeForm() {
         angular.element('#complaintCodeQuery').modal('show');
         openComplaintCodeFindForm(this, false);
     }
 
-    complaintFindFormGridClickOK(selectedRow){
-        if(selectedRow){
+    complaintFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
             this.record.lineComplaintCode = selectedRow.complaintCode;
         }
     }
