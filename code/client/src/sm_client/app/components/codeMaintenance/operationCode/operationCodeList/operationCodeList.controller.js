@@ -71,7 +71,8 @@ class OperationCodeListController extends OperationCodeController {
         let params = {
             "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
             "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
+            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
+            "rStatus": "A"
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data => {
             if (data.message) {
