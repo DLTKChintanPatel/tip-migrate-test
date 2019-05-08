@@ -1,4 +1,4 @@
-// LINT_TAG A5B96EE91EF76B0B530D71443BE5EF7D3BA0E830DBC58D393FCBAEB15845C10F
+// LINT_TAG B8EF80B388CF064E77C6ABC9B747CACF3EC014072178832522ED48B73051F8FF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1080,7 +1080,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n ");
         sb.append("G_WORK_ORDERS.PLAN_REVISION, \n ");
         sb.append("G_WORK_ORDERS.ALTERNATE, \n ");
-        sb.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED \n ");
+        sb.append("G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n ");
+        sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1468,7 +1469,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPlanRevision((element[56] != null) ? ((BigDecimal) element[56]).longValue() : 0);
             record.setAlternate((String)element[57]);
             record.setManufacturingPlanRequired((String)element[58]);
-
+            record.setPlanApprovalStatus((String)element[59]);
             response.add(record);
 
         }
