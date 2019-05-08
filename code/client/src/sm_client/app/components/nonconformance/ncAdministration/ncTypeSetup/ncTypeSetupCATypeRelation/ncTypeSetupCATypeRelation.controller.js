@@ -1,4 +1,4 @@
-// LINT_TAG DCFD213553573214917BC89FE1D218D3AF104AE7DABC56ED55548C1D2267AF8C
+// LINT_TAG DFECAEC99F5332DA10FA7D2349D903E9B574FCF2C7B4EB136D0D2F4CA34F1B11
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -186,7 +186,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         this.isEdited = true;
         let row = {
             "caType": "",
-            "caDesc": "",
+            "caDesc": ""
         };
         this.ncTypeSetupCaTypeRelationGridData.push(row);
         this.selectedRow = row;

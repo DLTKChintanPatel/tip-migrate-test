@@ -1,4 +1,4 @@
-// LINT_TAG 5731E4C3207D28BF4A748D296AB8D63BC530D0B008F24D84EAEE923A4C36152B
+// LINT_TAG C4403CEBD623D548CE112598D880C8C7DED927F6812EB7AF645B42F14F3B498B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -647,10 +647,16 @@ class NcIdentificationController extends NonconformanceController {
                 ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
                 ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                 ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
-                ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber;
-                ncRecordParams.nonconformance.ncFailChain = this.domain.parentNcData.ncFailChain;
+                ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber ? this.dataService.tempNcData.ncRecord.ncnumber : this.domain.parentNcData.ncnumber;
+                ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain ? this.dataService.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
                 //if sends null set this and parent on server side
-                ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
+                if (this.dataService.tempNcData.ncRecord.ncFailChainLvl) {
+                    ncRecordParams.nonconformance.ncFailChainLvl = this.dataService.tempNcData.ncRecord.ncFailChainLvl ? this.dataService.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
+                } else {
+                    if (this.domain.parentNcData) {
+                        ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
+                    }
+                }
             }
             if (cleanup) {
                 if (!ncRecordParams.isNcCreating) {
