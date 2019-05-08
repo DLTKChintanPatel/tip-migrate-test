@@ -1,4 +1,4 @@
-// LINT_TAG B4801E84B3073F0EFD7C74EDAFB6344F88B27497AA92ABAB69A2AF74EC41F216
+// LINT_TAG 8A4603B71019CC7931534926D2E32890755D8E5B877815E3418B1FA3C90BEE21
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2388,7 +2388,8 @@ public class NonconformanceService {
                     
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
 
-                    nonconformanceDAO.saveNonconformance(ncRecord);
+                    long newNcsn = nonconformanceDAO.saveNonconformance(ncRecord);
+                    req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
 
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
@@ -2400,7 +2401,7 @@ public class NonconformanceService {
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, ((userInfo != null && userInfo.getLoginId() != null) ? userInfo.getLoginId() : req.getLoginId()), 
                             ((userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()));
-
+                    
                 }
                 else if(req.isIsNcUpdating()){
                     if(req.isIsPaCommentsUpdating()){
