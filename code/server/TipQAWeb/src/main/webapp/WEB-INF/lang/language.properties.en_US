@@ -7834,3 +7834,5 @@ FIND_MACHINE_CODE = FInd Machine Code
 COUNTRY_OF_ORIGIN = Country of Origin
 COUNTRY_OF_MELT = Country of Melt
 SKIP_COUNTRY_OF_MELT_FIELD = Skip Country of Melt Field
+CHILD_NC = Child NC
+SPLIT_TO_NCNUMBER = Split to NC Number
