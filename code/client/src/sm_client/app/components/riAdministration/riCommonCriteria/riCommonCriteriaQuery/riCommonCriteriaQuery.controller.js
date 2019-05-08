@@ -1,29 +1,30 @@
-// LINT_TAG 8B11C948EE2DE05239590523CD6F1ABA04CB3A9406E55FD7E2FC2810173EF21
+// LINT_TAG 650809F21EC7B61CD20FFA622BE8437529F42E5DD7118F6E8BD83C76C0073ED5
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openCriteriaClassCodeFindForm } from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm.controller';
 // import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
     constructor(riCommonCriteriaQueryService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riCommonCriteriaQuery', dataService, ricommoncriteriadomain,riCommonCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riCommonCriteriaQuery', dataService, ricommoncriteriadomain, riCommonCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.domain = ricommoncriteriadomain;
         this.riCommonCriteriaQueryService = riCommonCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
-        this.accountabilityArray = ["","C","P"];
+        this.accountabilityArray = [ "", "C", "P" ];
         $scope.$on( 'tip:logout', () => {
             $log.info("riCommonCriteriaQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -47,19 +48,18 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         }
 
         this.domain.setCurrentGridResults(this.domain.criteriaGridData);
-
     }
 
-    initializeVariables(){
+    initializeVariables() {
         this.activeDeactive = true;
         this.domain.queryObject.includeChildBu = false;
         this.domain.queryObject.revisionRequired = undefined;
 
-        this.domain.queryObject.critCode ="";
+        this.domain.queryObject.critCode = "";
         this.domain.queryObject.critDesc = "";
         this.domain.queryObject.classification = "";
         this.domain.queryObject.revisedDateFrom = undefined;
-        this.domain.queryObject.revisedDateTo=undefined;
+        this.domain.queryObject.revisedDateTo = undefined;
         this.domain.queryObject.revisedBy = "";
         this.domain.queryObject.skillLevel = "";
         this.domain.queryObject.accountabilityType = "";
@@ -69,36 +69,35 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
         this.domain.saveDataDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            critCode: this.domain.queryObject.critCode,
-            critDesc: this.domain.queryObject.critDesc,
-            classification: this.domain.queryObject.classification,
-            revisedBy: this.domain.queryObject.revisedBy,
-            skillLevel : this.domain.queryObject.skillLevel,
-            accountabilityType: this.domain.queryObject.accountabilityType,
-            revisedDateFrom: this.domain.queryObject.revisedDateFrom? this.dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
-            revisedDateTo: this.domain.queryObject.revisedDateTo? this.dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
+    performQuery() {
+        let params = {
+            "critCode":           this.domain.queryObject.critCode,
+            "critDesc":           this.domain.queryObject.critDesc,
+            "classification":     this.domain.queryObject.classification,
+            "revisedBy":          this.domain.queryObject.revisedBy,
+            "skillLevel":         this.domain.queryObject.skillLevel,
+            "accountabilityType": this.domain.queryObject.accountabilityType,
+            "revisedDateFrom":    this.domain.queryObject.revisedDateFrom ? this.dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
+            "revisedDateTo":      this.domain.queryObject.revisedDateTo ? this.dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
             // dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
-            includeChildBu: this.domain.queryObject.includeChildBu,
-            businessUnit: this.userData.businessUnit
-        }
+            "includeChildBu":     this.domain.queryObject.includeChildBu,
+            "businessUnit":       this.userData.businessUnit
+        };
         this.riCommonCriteriaQueryService.getRiCommonCriteriaList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#riCommonCriteriaQueryWarningModal").modal("show")
-            }
-            else{
+                angular.element("#riCommonCriteriaQueryWarningModal").modal("show");
+            } else {
                 this.domain.clear();
                 this.domain.criteriaGridData = data.riCommCritList;
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 this.$state.go( 'app.ricommoncriteria.ricommoncriterialist' );
             }
-        })
+        });
     }
 
-    clear(){
+    clear() {
         this.initializeVariables();
     }
 
@@ -122,7 +121,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
 
     loginIdFindFormGridClickOK ( selectedRowData ) {
         angular.element( '#loginIdQuery' ).modal( 'hide' );
-        if(selectedRowData && selectedRowData[0] && selectedRowData[0].loginId){  
+        if (selectedRowData && selectedRowData[0] && selectedRowData[0].loginId) {
             this.domain.queryObject.revisedBy = selectedRowData[0].loginId;
         }
     }
@@ -134,8 +133,20 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
 
     skillLevelFindFormGridClickOK ( rowData ) {
         angular.element( '#skillLevelQuery' ).modal( 'hide' );
-        if(rowData && rowData.skillLevel){
+        if (rowData && rowData.skillLevel) {
             this.domain.queryObject.skillLevel = rowData.skillLevel;
+        }
+    }
+
+    openCriteriaClassCodeFindForm () {
+        angular.element('#criteriaClassQuery').modal('show');
+        openCriteriaClassCodeFindForm(this, false);
+    }
+
+    criteriaClassCodeFindFormGridClickOK (rowsData) {
+        angular.element('#criteriaClassQuery').modal('hide');
+        if (rowsData && rowsData.length > 0 && rowsData[0] && rowsData[0].classification) {
+            this.domain.queryObject.classification = rowsData[0].classification;
         }
     }
 
@@ -148,8 +159,6 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
     //     angular.element( '#customerQuery' ).modal( 'hide' );
     //     this.domain.queryObject.customer = selectedRow[0].customer;
     // }
-    
-  
 }
 
 export default RiCommonCriteriaQueryController;

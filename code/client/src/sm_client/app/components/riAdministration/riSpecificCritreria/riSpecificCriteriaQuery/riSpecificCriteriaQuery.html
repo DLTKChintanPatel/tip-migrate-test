@@ -13,12 +13,12 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryObject.supplierNumber" capitalize="true">
+                <input type="text" class="form-control" ng-model="vm.domain.queryObject.supplierNumber" ng-change="vm.updateSiteCode()" capitalize="true">
                 <span ng-click="vm.openSupplierFindModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
-                <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.domain.queryObject.siteCode" />
+                <select class="form-control" class="form-control input-sm " ng-model="vm.domain.queryObject.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList"></select>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].MANUFACTURER }}</label>
@@ -43,8 +43,12 @@
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryObject.critCode" maxlength="15">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
-                <input type="date" ng-model="vm.domain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_FROM}}">{{vm.vari[0].DATE_REVISED_FROM }}</label>
+                <input type="date" ng-model="vm.domain.queryObject.dateRevisedFrom" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_TO}}">{{vm.vari[0].DATE_REVISED_TO }}</label>
+                <input type="date" ng-model="vm.domain.queryObject.dateRevisedTo" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
@@ -84,7 +88,7 @@
 
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <!-- <div dx-check-box='{value: true}' ng-model="vm.activeDeactive" ></div><label>{{vm.vari[0].ACTIVE}}</label> -->
+                <div dx-check-box='{value: true}' ng-model="vm.domain.queryObject.active" ></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-default" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>

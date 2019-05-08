@@ -2895,6 +2895,10 @@ class DataService {
         return this.doPut('Si/createBegin', params);
     }
 
+    getRiSetup(params) {
+        return this.getSIConfig(params); // This is re-added because code relied upon this function but this got removed, rather than track down every place it is used.
+    }
+
     getSiIdentiData(params) {
         return this.doPut('Si/getSiIdentification', params);
     }

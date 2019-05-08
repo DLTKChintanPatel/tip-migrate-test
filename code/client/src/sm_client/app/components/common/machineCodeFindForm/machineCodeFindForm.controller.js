@@ -1,4 +1,4 @@
-// LINT_TAG B3BBDB40D3F08BF19485F6B18D86143810162CBCB277B75DB4F5D7B3FEA3B6C0
+// LINT_TAG 9C34D1B99BE571A60F67D09B13341C4E9FC29F613D9D65736B12C52155D7C4CA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,12 +39,7 @@ class MachineCodeFindFormController {
     }
 
     findMachineCodes() {
-        try {
-            angular.element('#fmResultTab').trigger('click');
-        } catch (e) {
-            console.log(e);
-        }
-
+        angular.element('#fmResultTab').trigger('click');
         this.findMachineListGridData = [];
         let params = {
             "machine":       this.findForm.machine,
@@ -141,11 +136,7 @@ class MachineCodeFindFormController {
 }
 
 export function openMachineCodeFindForm(pageScope, selectionModeMultiple) {
-    try {
-        angular.element('#fmQueryTab').trigger('click');
-    } catch (e) {
-        console.log(e);
-    }
+    angular.element('#fmQueryTab').trigger('click');
     parentScope = pageScope;
     childScope.initialize();
     if ( selectionModeMultiple ) {
