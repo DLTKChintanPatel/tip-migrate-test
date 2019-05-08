@@ -1,4 +1,4 @@
-// LINT_TAG 72EB4B0CEF419B651C074F7A059A8DA581C31329CD16512B368F2DD2BC10551D
+// LINT_TAG DB20A887A0B12B3568ABA69DC2E0A303DE89BACCC4A4A34828493E9F0B8CD091
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -835,14 +835,10 @@ public class ManufacturingPlanService {
         }
         
         if(isNullorEmpty(errorMessage)) {
-            //WR-2019-MFG-PLAN-0004.32
-            //We are using alternate = null. Because requirement doesn't say that user can edit alternate.
-            //As initial saving time there have no routing with Manufacturing plan so it should be null
             List<ManufacturingPlanDTO> manufacturingPlanList = manufacturingPlanDAO.getManufacturingPlans(
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getAlternate(),
-                    manufacturingPlan.getBusinessUnit(),
                     businessUnitList);
             if (manufacturingPlanList != null && manufacturingPlanList.size() > 0) {
                 ManufacturingPlanDTO responseMfgPlan = manufacturingPlanList.get(0);

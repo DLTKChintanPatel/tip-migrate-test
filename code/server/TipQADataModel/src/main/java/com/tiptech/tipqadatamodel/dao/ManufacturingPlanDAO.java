@@ -1,4 +1,4 @@
-// LINT_TAG 24588E467D0829D79BF8FC743C696CE734987A8DED8D9617D2278EAE256173EA
+// LINT_TAG F34B5603804A679DBA205AF49A917DD8433C6E3CEC7C23C9E49106A2FD855A4C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -129,12 +129,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return manufacturingPlan;
     }
     
-    public List<ManufacturingPlanDTO> getManufacturingPlans(String partNumber, String partRevision, String alternate, String businessUnit, List<String> businessUnitList) {
+    public List<ManufacturingPlanDTO> getManufacturingPlans(String partNumber, String partRevision, String alternate, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
         sql.append("        FROM G_MANUFACTURING_PLAN");
         addManufacturingPlanDTOJoinString(sql);
-        sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
+        sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN :businessUnitList");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision");
         if(!isNullorEmpty(alternate)) {
@@ -146,7 +146,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
-        query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRevision", partRevision);
         if(!isNullorEmpty(alternate)) {
@@ -161,6 +160,27 @@ public class ManufacturingPlanDAO extends BaseDAO{
         });
         
         return response;
+    }
+    
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String rStatus, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        if(planNumber != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
+        
+        if(planRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        }
+        if(!isNullorEmpty(partNumber)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        }
+        if(!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        return queryList(GManufacturingPlan.class, conditions);
     }
     
     private void addManufacturingPlanDTOSelectString(StringBuilder sql) {

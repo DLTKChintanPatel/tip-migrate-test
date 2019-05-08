@@ -1,7 +1,8 @@
-// LINT_TAG DCC747843417F44B6941AD75785C4372BBFD052E41895298763C652EAEA0D093
+// LINT_TAG FCAD08DE7114073A8F197FCB34A9C67682F2A3BCF3CB4990E5DDFB37AC12E34F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
@@ -58,6 +59,9 @@ public class OperationDAO extends BaseDAO {
     
     @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
+    
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public GOperation getOperation(String operationCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -425,6 +429,8 @@ public class OperationDAO extends BaseDAO {
         OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
         List<GOperation> operations = getOperationCodes(session, request, businessUnitList);
         List<GOperationExt> extensions = getOperationCodeExtensionList(session, businessUnitList, null);
+        List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null,
+                null, null, "A", businessUnitList);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
                 if(ext != null
@@ -441,6 +447,15 @@ public class OperationDAO extends BaseDAO {
                    break;
                 }
             }
+
+            for(GManufacturingPlan plan : manufacturingPlans) {
+                if(gOp.getPlanNumber() != null && plan.getPlanNumber() == gOp.getPlanNumber()
+                        && gOp.getPlanRevision() != null && plan.getPlanRevision() == gOp.getPlanRevision()) {
+                    gOp.setPlanningApprovalType(plan.getPlanningApprovalType());
+                    break;
+                }
+            }
+            
             //set any null extension parameters to default values
             if(StringHelper.isNullorEmpty(gOp.getReqSfeWitness())){
                 gOp.setReqSfeWitness("N");
