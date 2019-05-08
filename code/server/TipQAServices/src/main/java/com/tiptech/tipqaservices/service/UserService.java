@@ -1,4 +1,4 @@
-// LINT_TAG 4B52FABEB8DE16C309D45C42A2C84CF576A589401DD5F7B51FDB80D7C97D9645
+// LINT_TAG B83A11A50159BAF62F0EBAEA2765EA95CBCBAE14FBDDC68F91062971754D97FE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -896,7 +896,7 @@ public class UserService {
                 }
             }
 
-            if (strPwErrorMessage == null && gSetup.getPasswdNumToRemember() > 0) {
+            if (strPwErrorMessage == null && gSetup.getPasswdNumToRemember() != null && gSetup.getPasswdNumToRemember() > 0) {
                 final List<AcIdsPwAndSaltDTO> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
                 for (AcIdsPwAndSaltDTO old : oldPwdList) {
                     // hash the new password with the old salt, compare to old hashedpw
