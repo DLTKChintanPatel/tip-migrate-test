@@ -1,4 +1,4 @@
-// LINT_TAG 7A3FC0C1263A75A97B1799FFCFBF3F2D9E7EDB86BF51B05153E33A1D5D649BB8
+// LINT_TAG 42ED80C51CC487A9984A0553FE98DC1D77E39936D0428050AB47AB5DC697512B
 'use strict';
 import $log from 'hlog';
 import RiSpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -16,14 +16,14 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
         this.specificCriteriaUsageService = riSpecificCriteriaUsageService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        this.specificCriteriaUsageGridContainer = this.enums.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER
-        this.specificCriteriaUsageGenericName = this.enums.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME
-        this.specificCriteriaUsage = []
+        this.specificCriteriaUsageGridContainer = this.enums.RI_SPECIFIC_CRITERIA_USAGE_LIST_GRID_CONTAINER;
+        this.specificCriteriaUsageGenericName = this.enums.RI_SPECIFIC_CRITERIA_USAGE_LIST_GENERIC_NAME;
+        this.specificCriteriaUsage = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
-        
+
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -49,11 +49,11 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadListData();
-         });
+        });
 
-         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
             self.specificcriteriadomain.criteriaGridData = [];
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
@@ -62,40 +62,39 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
             self.specificcriteriadomain.saveDataDisable = true;
             self.specificcriteriadomain.headerData = {};
             self.loadListData();
-         });
+        });
 
-         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event, arg) {
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
             self.updateHeaderInfo();
-         });
+        });
 
         this.domain.createNewDisable = true;
-        this.critRecord ={}
+        this.critRecord = {};
         //     // this.domain.deleteDisable = true;
-        this.loadListData()
-        if(this.$state.current.name.includes("workinstruction")){
+        this.loadListData();
+        if (this.$state.current.name.includes("workinstruction")) {
             $("#workInstructionIpSpecificCriteria").addClass("active");
         }
     }
 
-    loadListData(){
+    loadListData() {
         this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy( this.specificcriteriadomain.modifiedCritRecord ) : angular.copy( this.specificcriteriadomain.selectedListRow );
-        if(this.critRecord && this.critRecord.critSn > 0){
-            let params={
-                businessUnit: this.critRecord.businessUnit,
-                critSn: this.critRecord.critSn,
-                critCode: this.critRecord.critCode
-            }
+        if (this.critRecord && this.critRecord.critSn > 0) {
+            let params = {
+                "businessUnit": this.critRecord.businessUnit,
+                "critSn":       this.critRecord.critSn,
+                "critCode":     this.critRecord.critCode
+            };
             this.specificCriteriaUsageService.getRiCriteriaUsageList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element("#specCriteriaUsageWarningModal").modal("show")
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#specCriteriaUsageWarningModal").modal("show");
+                } else {
+                    this.specificCriteriaUsage = data.criteriaUsageList;
                 }
-                else{
-                    this.specificCriteriaUsage = data.criteriaUsageList
-                }
-            })
+            });
         }
     }
 
@@ -111,7 +110,7 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaUsageGridContainer, self.specificCriteriaUsageGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -147,8 +146,6 @@ class RiSpecificCriteriaUsageController extends RiSpecificCriteriaController {
         }
         return doLogout;
     }
-
-  
 }
 
 export default RiSpecificCriteriaUsageController;

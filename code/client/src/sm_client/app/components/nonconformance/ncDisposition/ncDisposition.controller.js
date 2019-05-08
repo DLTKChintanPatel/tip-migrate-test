@@ -1,4 +1,4 @@
-// LINT_TAG A72F7EC25AF05B5072CD66B51585212560366608197EDBF32574C4B2E9089DB9
+// LINT_TAG FD657FF5E467C2C7440206333AAA658D094F6D488BE16A7CBE74EFBF8B85FA14
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1285,6 +1285,7 @@ class ncDispositionController extends NonconformanceController {
                         this.domain.isNcCreateInit = true;
                         this.dataService.tempNcType = this.ncType;
                         this.dataService.tempNcData = this.ncData;
+                        this.domain.parentNcData = angular.copy(this.ncRecord);
                         this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                         this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                         this.dataService.childNcCreating = true;
@@ -3194,7 +3195,9 @@ class ncDispositionController extends NonconformanceController {
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
                     }
-                    self.updateQuantityBasedOnGrid();
+                    setTimeout( function () {
+                        self.updateQuantityBasedOnGrid();
+                    }, 0 );
                     if ( notUpdateViews ) {
                         //empty block
                     } else {

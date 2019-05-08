@@ -1,4 +1,4 @@
-// LINT_TAG 16DC03A04C5650A98A0AA9C1C22C175BA43F417287BBFCCBBE5B5C0A3D4B52C7
+// LINT_TAG A934BA341B06B06229C176F3705D5CC7BB79428C0A6D45A8EA853B3F1E25FCBB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,12 +11,14 @@ import riCommonCriteriaQueryComponent from './riCommonCriteriaQuery.component';
 import riCommonCriteriaQueryService from './riCommonCriteriaQuery.svc';
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
+import criteriaClassCodeFindForm from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let riCommonCriteriaQuery = angular.module('riCommonCriteriaQuery', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     'loginidfindform',
     'skilllevelfindform',
+    criteriaClassCodeFindForm.name
     // 'partnumberfindform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -24,14 +26,14 @@ let riCommonCriteriaQuery = angular.module('riCommonCriteriaQuery', [
 
         $stateProvider
             .state('app.ricommoncriteria.ricommoncriteriaquery', {
-                url: '/ricommoncriteriaquery',
-                template: '<ricommoncriteriaquery></ricommoncriteriaquery>',
-                params: {
-                    accessType : null, 
+                "url":      '/ricommoncriteriaquery',
+                "template": '<ricommoncriteriaquery></ricommoncriteriaquery>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('ricommoncriteriaquery', riCommonCriteriaQueryComponent)
-.factory('riCommonCriteriaQueryService', riCommonCriteriaQueryService.factory);
+    .directive('ricommoncriteriaquery', riCommonCriteriaQueryComponent)
+    .factory('riCommonCriteriaQueryService', riCommonCriteriaQueryService.factory);
 
 export default riCommonCriteriaQuery;

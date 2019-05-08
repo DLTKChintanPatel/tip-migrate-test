@@ -1,4 +1,4 @@
-// LINT_TAG A9236CC734C5966073CA02A12FC5EAC3FBB4409ECC3D1828E5B7F3AA91F0748
+// LINT_TAG 59D5D6C203CA16CC648456B2CE1C558DD8AEE96B1DDDD327B77F95B7B7F4A1FA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -630,7 +630,7 @@ class DataService {
     getIpInspectionDetailsMemo(qryParms) {
         return this.doPut('IPInspection/memotext', qryParms, true);
     }
-    
+
     getOperation(qryParms) {
         return this.doPut('getOperationCode', qryParms);
     }
@@ -2894,6 +2894,10 @@ class DataService {
     getSIConfig(params) {
         return this.doPut('Si/createBegin', params);
     }
+
+    // getRiSetup(params) {
+    //     return this.getSIConfig(params); // This is re-added because code relied upon this function but this got removed, rather than track down every place it is used.
+    // }
 
     getSiIdentiData(params) {
         return this.doPut('Si/getSiIdentification', params);
