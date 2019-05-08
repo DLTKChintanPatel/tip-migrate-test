@@ -274,7 +274,14 @@ class MDWorkOrderController extends MasterDataController {
             }
         })
     }
-    
+
+    allowApprovalTab() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.planNumber) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
 
 export default MDWorkOrderController;

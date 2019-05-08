@@ -39,7 +39,7 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdApprovalStatus">{{vm.vari[0].APPROVAL_STATUS}}</label>
-            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.approvalStatus" ng-disabled="true" capitalize="true">
+            <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.planApprovalStatus" ng-disabled="true" capitalize="true">
         </div>
     </div>
 </div>
@@ -92,6 +92,12 @@
             <a id="tab_7" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woopsteprel"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].OPERATION_STEP_RELATION}}
+            </a>
+        </li>
+        <li ng-if="vm.allowApprovalTab()" id="mdWoAppr" role="presentation" ui-sref-active="active" style="max-width:15em">
+            <a id="tab_8" ng-attr-title="{{vm.vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.mdworkorderapprovals"
+               aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].WORK_ORDER_APPROVAL}}
             </a>
         </li>
     </ul>
