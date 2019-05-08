@@ -1,4 +1,4 @@
-// LINT_TAG 86DA34CBD0E347B855B914B6EB0A15653B77E826E759BA98247ADB9EFEB32BE3
+// LINT_TAG 5E61B2F4A1AA2D3AE0BDBA37843158D630E6DDE0813B97FBD20802F3768F6BDA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -39,6 +39,8 @@ import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -468,6 +470,21 @@ public class ManufacturingPlanController {
             }
         } catch(Exception e){
             response = new SavePlanApprovalCommentsRequestDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value ="gd/readyForApproval", method = RequestMethod.PUT)
+    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(@RequestBody UpdateReadyForApprovalStatusRequestDTO request){
+        UpdateReadyForApprovalStatusResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
+            }
+        }catch(Exception e) {
+            response = new UpdateReadyForApprovalStatusResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
