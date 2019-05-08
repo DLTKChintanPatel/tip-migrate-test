@@ -1,4 +1,4 @@
-// LINT_TAG A0D04487213D2346A7158DB076BBD4A0A636035B8352CFE7737CBC8493CB48AA
+// LINT_TAG 6E2A8234B180EF04D83118F2C6B11964132B54B207FFB18969B4679BC8355153
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -204,6 +204,12 @@ public class RiResultDAO extends BaseDAO {
             riNumResult.setNumResultSn(riNumResultNext.getNextId());
             ReceivingDAO.logger.info("NEXT ID=" + riNumResultNext.getNextId() + " PIECE=" + riNumResult.getPiece());
         }
+        /** Temp code change*/
+        if(riNumResult.getMeasurementType() == null) {
+            riNumResult.setMeasurementType("A");
+        }
+        /** Temp code change */
+        
         if(newNumResult) {
             session.save(riNumResult);
             //            RiNumResult saved = getRiNumResult(riNumResult.getBusinessUnit(), riNumResult.getNumResultSn());

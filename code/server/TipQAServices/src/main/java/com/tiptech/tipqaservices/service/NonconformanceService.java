@@ -1,4 +1,4 @@
-// LINT_TAG B4801E84B3073F0EFD7C74EDAFB6344F88B27497AA92ABAB69A2AF74EC41F216
+// LINT_TAG 56BA97F9E89DD3A604D579C1CA30E367DDB905DEB4F184D02F0220E7161D379
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2388,7 +2388,8 @@ public class NonconformanceService {
                     
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
 
-                    nonconformanceDAO.saveNonconformance(ncRecord);
+                    long newNcsn = nonconformanceDAO.saveNonconformance(ncRecord);
+                    req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
 
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
@@ -2400,7 +2401,7 @@ public class NonconformanceService {
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, ((userInfo != null && userInfo.getLoginId() != null) ? userInfo.getLoginId() : req.getLoginId()), 
                             ((userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()));
-
+                    
                 }
                 else if(req.isIsNcUpdating()){
                     if(req.isIsPaCommentsUpdating()){
@@ -2816,7 +2817,11 @@ public class NonconformanceService {
         }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", businessUnits);
         List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnits);
-        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
+        List<String> securityGroups = aRequest.getSecurityGroups();
+        if ( securityGroups == null || securityGroups.isEmpty() ) {
+            securityGroups = userInfo.getSecurityGroups();
+        }
+        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), securityGroups);
         List<String> subtierSuppliers = new ArrayList<>();
         if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
            subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
