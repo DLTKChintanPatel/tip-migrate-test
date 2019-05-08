@@ -1,4 +1,4 @@
-// LINT_TAG B4801E84B3073F0EFD7C74EDAFB6344F88B27497AA92ABAB69A2AF74EC41F216
+// LINT_TAG 2A1CF5D7BE2889A0C2B36DCC14CC25ABEC352D4DF83B1D3922E021DEE332E89E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2816,7 +2816,11 @@ public class NonconformanceService {
         }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", businessUnits);
         List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnits);
-        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
+        List<String> securityGroups = aRequest.getSecurityGroups();
+        if ( securityGroups == null || securityGroups.isEmpty() ) {
+            securityGroups = userInfo.getSecurityGroups();
+        }
+        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), securityGroups);
         List<String> subtierSuppliers = new ArrayList<>();
         if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
            subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
