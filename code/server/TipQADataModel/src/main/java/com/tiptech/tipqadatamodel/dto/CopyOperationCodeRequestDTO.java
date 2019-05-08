@@ -1,4 +1,4 @@
-// LINT_TAG 85178BB1799CA364A7C33D5EF06D7D0207931D53B96FB47DF1914F05B4044753
+// LINT_TAG BFB70CA2711CA7E0B22BC04ACCC64F13596F5AE489AFEEC950ED05DCAA580876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ public class CopyOperationCodeRequestDTO {
     private String newOperationCode;
     private String newOperationCodeDesc;
     private Long newPlanNumber;
+    private Long newPlanRevision;
+    private String newPlanApprovalStatus;
     private Long oldPlanNumber;
     private Long oldPlanRevision;
 
@@ -73,5 +75,21 @@ public class CopyOperationCodeRequestDTO {
 
     public void setOldPlanRevision(Long oldPlanRevision) {
         this.oldPlanRevision = oldPlanRevision;
+    }
+
+    public void setNewPlanRevision(Long newPlanRevision) {
+        this.newPlanRevision = newPlanRevision;
+    }
+
+    public void setNewPlanApprovalStatus(String newPlanApprovalStatus) {
+        this.newPlanApprovalStatus = newPlanApprovalStatus;
+    }
+
+    public Long getNewPlanRevision() {
+        return newPlanRevision;
+    }
+
+    public String getNewPlanApprovalStatus() {
+        return newPlanApprovalStatus;
     }
 }

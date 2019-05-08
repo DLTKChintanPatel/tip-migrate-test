@@ -1,4 +1,4 @@
-// LINT_TAG D40215054426C63A2D5632F59E22A6DF99DDB65E684E212BC561C33A9576023D
+// LINT_TAG 78FF34EC451F887CC0DC5E6A4901E27F29F7E79439844B4E9CE910EF59BF8418
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -363,8 +363,10 @@ public class OperationCodeService {
             newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
             newOperationRecord.setRStatus("A");
             newOperationRecord.setRevision(1);
-            newOperationRecord.setPlanNumber(null);
-            newOperationRecord.setPlanRevision(null);
+            newOperationRecord.setCommonOperation("F");
+            newOperationRecord.setPlanNumber(request.getNewPlanNumber());
+            newOperationRecord.setPlanRevision(request.getNewPlanRevision());
+            newOperationRecord.setPlanApprovalStatus(request.getNewPlanApprovalStatus());
             operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null);
 
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
@@ -376,6 +378,8 @@ public class OperationCodeService {
                     record.getgOperationToSkill().setBusinessUnit(userInfo.getBusinessUnit());
                     record.getgOperationToSkill().setGOperationToSkillPk(0);
                     record.getgOperationToSkill().setOperationCode(newOperationRecord.getOperationCode());
+                    record.getgOperationToSkill().setPlanNumber(newOperationRecord.getPlanNumber());
+                    record.getgOperationToSkill().setPlanRevision(newOperationRecord.getPlanRevision());
                 }
                 operationRelationDataRequest.setOpeartionCodeToSkillLevelList(skillLevelRelation.getOpSkillRelationList());
                 saveOpCodeToSkillLevelRel(operationRelationDataRequest, businessUnitList);
@@ -387,6 +391,8 @@ public class OperationCodeService {
                     record.getgOperationDefect().setBusinessUnit(userInfo.getBusinessUnit());
                     record.getgOperationDefect().setGOperationToSnDefectPk(0);
                     record.getgOperationDefect().setOperationCode(newOperationRecord.getOperationCode());
+                    record.getgOperationDefect().setPlanNumber(newOperationRecord.getPlanNumber());
+                    record.getgOperationDefect().setPlanRevision(newOperationRecord.getPlanRevision());
                 }
                 operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
                 saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
