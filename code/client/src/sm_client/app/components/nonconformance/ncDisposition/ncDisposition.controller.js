@@ -1,4 +1,4 @@
-// LINT_TAG C96F9104DF54947643EA70433D8CC0C52C74D91D9B643F13443BFD45E3580397
+// LINT_TAG 75E8627882901753588A17AECD2A0F3B2E60D4C0640B0C55AC047C72AB036A1F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1215,6 +1215,7 @@ class ncDispositionController extends NonconformanceController {
                         this.domain.isNcCreateInit = true;
                         this.dataService.tempNcType = this.ncType;
                         this.dataService.tempNcData = this.ncData;
+                        this.domain.parentNcData = angular.copy(this.ncRecord);
                         this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                         this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                         this.dataService.childNcCreating = true;

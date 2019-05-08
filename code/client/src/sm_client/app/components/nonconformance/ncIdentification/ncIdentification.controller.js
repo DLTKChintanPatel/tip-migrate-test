@@ -1,4 +1,4 @@
-// LINT_TAG E0F27E0C58E656DF699CBEB07D8F4A7504CF172B4254C84068C546C360293206
+// LINT_TAG 5731E4C3207D28BF4A748D296AB8D63BC530D0B008F24D84EAEE923A4C36152B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -647,10 +647,10 @@ class NcIdentificationController extends NonconformanceController {
                 ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
                 ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                 ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
-                ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber;
-                ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain;
+                ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber;
+                ncRecordParams.nonconformance.ncFailChain = this.domain.parentNcData.ncFailChain;
                 //if sends null set this and parent on server side
-                ncRecordParams.nonconformance.ncFailChainLvl = this.dataService.tempNcData.ncRecord.ncFailChainLvl ? this.dataService.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
+                ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
             }
             if (cleanup) {
                 if (!ncRecordParams.isNcCreating) {
