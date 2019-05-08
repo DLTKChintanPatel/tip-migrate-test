@@ -1,4 +1,4 @@
-// LINT_TAG D0B0E7B72C45688A12B910CE2302B37F7FFEFCC98AD29E99E3EBA9A90A589103
+// LINT_TAG C24F8B0ADB6FB339FF0F601238A970FBA2E69CE8E7951298A0386B9B0120F3AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,15 +282,16 @@ public class NonconformanceDAO extends BaseDAO {
         return ncRecord;
     }
     
-    public void saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
-        writeNonconformance(aNonconformance, true);
+    public long saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
+        long ncsn = writeNonconformance(aNonconformance, true);
+        return ncsn;
     }
 
     public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, false);
     }
     
-    private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private long writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
 
         if(isNewRecord) {
@@ -324,6 +325,8 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+        
+        return aNonconformance.getNcsn();
     }
     
     
