@@ -5,7 +5,7 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-primary" ng-disabled="vm.disableAddToPlan()" ng-click="vm.addPlanToOperationCode()" ng-hide="vm.hideAddToPlan()">{{vm.vari[0].ADD_TO_PLAN}}</button>
-            <button class="btn btn-md btn-primary" ng-disabled=" vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.disabledCopyOperation()" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -159,7 +159,7 @@
                         <label>{{ vm.vari[0].NEW_OPERATION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control uppercase" readonly ng-model="vm.newOperationCode" capitalize="true">
+                        <input type="text" class="form-control uppercase" ng-model="vm.newOperationCode" capitalize="true">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -175,7 +175,7 @@
                         <label>{{ vm.vari[0].NEW_PLAN_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="number" class="form-control" ng-model="vm.newPlanNumber">
+                        <input type="number" readonly class="form-control" ng-model="vm.newPlanNumber">
                     </div>
                 </div>
             </div>

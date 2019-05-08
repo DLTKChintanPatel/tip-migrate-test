@@ -1,4 +1,4 @@
-// LINT_TAG 79309CFFFE5E83DED2A843AF997931EB7D078C1AD4728DCEE12BE61D910A440D
+// LINT_TAG B06A675229074D2D78BC40937ABA4E3E389C4FD1A6D663902B3E99B213446991
 'use strict';
 
 import angular from 'angular';
@@ -22,7 +22,10 @@ let mdManufacturingPlanOperationCodeList = angular.module('mdManufacturingPlanOp
         $urlRouterProvider.otherwise('/');
         $stateProvider.state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist', {
             "url":      '/mdmanufacturingplanoperationcodelist',
-            "template": '<mdmanufacturingplanoperationcodelist></mdmanufacturingplanoperationcodelist>'
+            "template": '<mdmanufacturingplanoperationcodelist></mdmanufacturingplanoperationcodelist>',
+            "params":   {
+                "accessType": null
+            }
         });
     })
     .directive('mdmanufacturingplanoperationcodelist', operationCodeListComponent)

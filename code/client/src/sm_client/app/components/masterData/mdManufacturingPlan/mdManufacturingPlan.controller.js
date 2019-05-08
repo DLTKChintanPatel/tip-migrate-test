@@ -1,4 +1,4 @@
-// LINT_TAG 2D8B016086425AC81EE4903C0EA3F080B5A3FC36EE635740CFD579495FA1A75
+// LINT_TAG 4C870A8F00D693115D35C5522A0A3ADAA6A7A268C050A43BDA3F5A5FB30D5030
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -14,6 +14,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.userData = this.dataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
+        this.operationCodeAccessType = this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
             this.domain.clear();

@@ -1,4 +1,4 @@
-// LINT_TAG 11137047083151863779CCFA757FA3830F397BCAEE44FA7E5742CED637B24A1E
+// LINT_TAG 9826D21F7F4FFD9383EC29FFE03A1755342B11D8D7D6907D1944FACFF274CA97
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -29,6 +29,11 @@ class OperationCodeController extends ComponentController {
         // }
 
         let self = this;
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
+
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -52,6 +57,7 @@ class OperationCodeController extends ComponentController {
         this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeapprovals";
         if (!this.isFromMfgPlan) {
             this.approvalStateUrl = "app.operationcode.operationcodeapprovals";
+            this.mdManufacturingPlanDomain = {};
         }
         this.initializeStateVariables();
     }
@@ -170,6 +176,12 @@ class OperationCodeController extends ComponentController {
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) {
             this.newOperationCode = "";
             this.newOperationCodeDesc = "";
+            if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                this.newPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+                this.newPlanRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+                this.newPlanApprovalStatus = "NEW";
+            }
             angular.element("#copyOperationCodeModal").modal("show");
         }
     }
@@ -177,13 +189,15 @@ class OperationCodeController extends ComponentController {
     copyOperation() {
         if ((this.domain.currentSelectedOperationRecord.operationCode != this.newOperationCode) && (this.newOperationCode != "")) {
             let params = {
-                "businessUnit":         this.domain.currentSelectedOperationRecord.businessUnit,
-                "oldOperationCode":     this.domain.currentSelectedOperationRecord.operationCode,
-                "newOperationCode":     this.newOperationCode ? this.newOperationCode.toUpperCase() : "",
-                "newOperationCodeDesc": this.newOperationCodeDesc,
-                "newPlanNumber":        this.newPlanNumber,
-                "oldPlanNumber":        this.domain.currentSelectedOperationRecord.planNumber,
-                "oldPlanRevision":      this.domain.currentSelectedOperationRecord.planRevision
+                "businessUnit":          this.domain.currentSelectedOperationRecord.businessUnit,
+                "oldOperationCode":      this.domain.currentSelectedOperationRecord.operationCode,
+                "newOperationCode":      this.newOperationCode ? this.newOperationCode.toUpperCase() : "",
+                "newOperationCodeDesc":  this.newOperationCodeDesc,
+                "newPlanNumber":         this.newPlanNumber,
+                "newPlanRevision":       this.newPlanRevision,
+                "newPlanApprovalStatus": this.newPlanApprovalStatus,
+                "oldPlanNumber":         this.domain.currentSelectedOperationRecord.planNumber,
+                "oldPlanRevision":       this.domain.currentSelectedOperationRecord.planRevision
             };
             this.dataService.copyOperationCode(params).then(data =>{
                 if (data.data.message == "DUPLICATE_OPERATION_CODE") {
@@ -319,6 +333,13 @@ class OperationCodeController extends ComponentController {
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.domain.currentSelectedOperationRecord.planNumber != null
         || this.domain.currentSelectedOperationRecord.commonOperation == true;
+    }
+
+    disabledCopyOperation() {
+        return this.domain.accessType != 'E'
+        || !this.domain.currentSelectedOperationRecord.operationCode
+        || this.domain.currentSelectedOperationRecord.rstatus == 'I'
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW");
     }
 }
 
