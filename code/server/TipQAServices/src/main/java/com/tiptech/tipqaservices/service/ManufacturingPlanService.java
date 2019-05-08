@@ -1,4 +1,4 @@
-// LINT_TAG CEFD6E8A8900AD97C71B45647447A5189A5BE81A29B1BB0901603D87EE3F7108
+// LINT_TAG 496D2AE608F5A27F77AE883E1CD1EFC60D1407508C180AF7C784DFDB4D3B63C5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1213,7 +1213,9 @@ public class ManufacturingPlanService {
                 }
             }
             if (!exist) {
-                items.add(approval);
+                GPlanAppr item = new GPlanAppr();
+                BeanUtils.copyProperties(approval, item);
+                items.add(item);
             }
         }
         if (isNullorEmpty(response.getMessage())) {
