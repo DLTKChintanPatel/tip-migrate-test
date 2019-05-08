@@ -1,4 +1,4 @@
-// LINT_TAG 6AFC5D9A4C90C72C28B1DAEEC7074BFE1E384453AD4718A34E468700900CF7DF
+// LINT_TAG 42D231F5F8A7911AC90AD5C9EDA4DB89A25F4054B865145FD5CE7FEA748A5633
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-@Service
+@Service(value = "PushNotificationService")
 public class PushNotificationService implements ApplicationListener<BrokerAvailabilityEvent> {
     private final SimpMessagingTemplate messagingTemplate;
     private final AtomicBoolean brokerAvailable = new AtomicBoolean();
