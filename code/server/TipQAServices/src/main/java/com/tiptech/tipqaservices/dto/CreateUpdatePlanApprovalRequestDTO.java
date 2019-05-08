@@ -1,4 +1,4 @@
-// LINT_TAG DC778FD53F40FFA6347BD726AFBF24A0FEC79248273AB0229D691050B4F5A81C
+// LINT_TAG F4058ED630EEC17BC562346D4E284F81A509C3E62560722C7032EAA1836F4A10
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
@@ -7,6 +7,7 @@ import java.util.List;
 
 public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     private List<GPlanAppr> approvalList;
+    private List<String> workOrderList;
     private Long planNumber;
     private Long planRevision;
     private String planApprovalStatus;
@@ -41,6 +42,14 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public List<String> getWorkOrderList() {
+        return workOrderList;
+    }
+
+    public void setWorkOrderList(List<String> workOrderList) {
+        this.workOrderList = workOrderList;
     }
     
 }

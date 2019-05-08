@@ -1,4 +1,4 @@
-// LINT_TAG DB20A887A0B12B3568ABA69DC2E0A303DE89BACCC4A4A34828493E9F0B8CD091
+// LINT_TAG CEFD6E8A8900AD97C71B45647447A5189A5BE81A29B1BB0901603D87EE3F7108
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -72,6 +73,8 @@ import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SavePlanApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProgramToLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateGdProjectToLoginRequestDTO;
@@ -1101,8 +1104,42 @@ public class ManufacturingPlanService {
     public GPlanApprListResponseDTO getGPlanApprovalList(GPlanApprListRequestDTO request){
         GPlanApprListResponseDTO response = new GPlanApprListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setGPlanApprList(manufacturingPlanDAO.getGPlanApprList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), 
-                businessUnitList, false, request.getItemValue(), request.getSpecInstSn()));
+        List<GPlanAppr> approvalList = manufacturingPlanDAO.getGPlanApprList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), 
+                businessUnitList, false, request.getItemValue(), request.getSpecInstSn());
+        
+        if(request.getPlanItem() == null) { // comes from plan screen
+            List<GPlanAppr> filterdApprovalList = new ArrayList<>();
+            List<String> operationList = new ArrayList<>();
+            GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
+                    request.getPlanNumber(),
+                    request.getPlanRevision(),
+                    businessUnitList);
+
+            if (priorPlanRouteCode != null) {
+                List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
+                        priorPlanRouteCode.getRouteCode(),
+                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getRoutingSequenceId(),
+                        businessUnitList,
+                        priorPlanRouteCode.getRouteNumber());
+                for(GRouteOperationSteps step: priorRouteSteps) {
+                    operationList.add(step.getOperationCode());
+                }
+            }
+            for(GPlanAppr appr: approvalList) {
+                if("OPERATION CODE".equals(appr.getPlanItem())) {
+                    if(operationList.contains(appr.getItemValue())) {
+                        filterdApprovalList.add(appr);
+                    }
+                } else{
+                    filterdApprovalList.add(appr);
+                }
+            }
+            
+            response.setGPlanApprList(filterdApprovalList);
+        } else {
+            response.setGPlanApprList(approvalList);
+        }
         return response;
     }
     
@@ -1132,7 +1169,7 @@ public class ManufacturingPlanService {
                     break;
                 case "REJ":
                     GPlanAppr newApproval = new GPlanAppr();
-                    BeanUtils.copyProperties(req, newApproval, "gPlanApprPk","transactionCompleted","transactedBy");
+                    BeanUtils.copyProperties(approval, newApproval, "gPlanApprPk","transactionCompleted","transactedBy");
                     approval.setTransactedBy(userInfo.getLoginId());
                     approval.setTransactionCompleted(dateUtils.getCurrentDBDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
@@ -1160,6 +1197,7 @@ public class ManufacturingPlanService {
                     if (!isDuplicate) {
                         approval.setgPlanApprPk(0);
                         approval.setAsmntOrder(0L);
+                        approval.setPlanApprovalStatus(null);
                         saveObjectList.add(approval);
                     } else {
                         response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
@@ -1180,21 +1218,103 @@ public class ManufacturingPlanService {
         }
         if (isNullorEmpty(response.getMessage())) {
             manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
-            items.forEach(item -> {
-                List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(item.getPlanItem(), 
-                        item.getPlanNumber(), 
+            for (GPlanAppr item : items) {
+                List<GPlanAppr> newApprovalList = manufacturingPlanDAO.getGPlanApprovalList(item.getPlanItem(),
+                        item.getPlanNumber(),
                         item.getPlanRevision(),
                         businessUnitList,
                         false,
                         item.getItemValue(),
                         item.getSpecInstSn());
+                if ("PLAN HEADER".equals(item.getPlanItem()) && "APPROVED".equals(item.getPlanApprovalStatus())) {
+                    response.setWorkOrderList(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList));
+                }
                 CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
                 sortReqDto.setApprovalList(newApprovalList);
                 sortPlanApprovals(sortReqDto); // fixing the display order
-            });
+            }
             response.setApprovalList(items); // So that client can know the plan item is approved or not along with the revision
         }
         return response;
+    }
+    
+    private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList) throws SQLException {
+        SFEFindWorkOrderRequestDTO findWorkOrderReqDto = new SFEFindWorkOrderRequestDTO();
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        findWorkOrderReqDto.setPartNumber(plan.getPartNumber());
+        findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
+        findWorkOrderReqDto.setAlternate(plan.getAlternate());
+        findWorkOrderReqDto.setCheckAlternate(true);
+        findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
+        SFEWorkOrderListResponseDTO findResponse = shopFloorService.findWorkOrderList(findWorkOrderReqDto);
+        List<SFEWorkOrderDTO> findWorkList = findResponse.getList();
+        List<String> workOrderStringList = new ArrayList<>();
+        for(SFEWorkOrderDTO findWork: findWorkList) {
+            workOrderStringList.add(findWork.getWorkOrder());
+        }
+        List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(workOrderStringList, "A", businessUnitList);
+
+        GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
+                plan.getPlanNumber(),
+                plan.getPlanRevision(),
+                businessUnitList);
+
+        if (workOrders != null && workOrders.size() > 0 && priorPlanRouteCode != null) {
+            List<Object> objectsToSaveOrUpdate = new ArrayList();
+            List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
+                    priorPlanRouteCode.getRouteCode(),
+                    priorPlanRouteCode.getRouteRev(),
+                    priorPlanRouteCode.getRoutingSequenceId(),
+                    businessUnitList,
+                    priorPlanRouteCode.getRouteNumber());
+
+            for (GWorkOrders workOrder : workOrders) {
+                workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
+                workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
+                workOrder.setPlanNumber(planNumber);
+                workOrder.setPlanRevision(planRevision);
+                workOrder.setAlternate(plan.getAlternate());
+
+                workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
+                workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
+                workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
+
+                workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
+                workOrder.setRouteType(priorPlanRouteCode.getRouteType());
+                workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
+                workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
+
+                objectsToSaveOrUpdate.add(workOrder);
+
+                for (GRouteOperationSteps operationStep : priorRouteSteps) {
+                    GWorkOrderOperationSteps workOrderOperationSteps = new GWorkOrderOperationSteps();
+                    BeanUtils.copyProperties(operationStep, workOrderOperationSteps);
+                    workOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                    workOrderOperationSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
+
+                    // Not Nullable fields
+                    ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "STEP_SN");
+                    workOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
+
+                    ZNextId zNextIdGroupId = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", workOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
+                    workOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+
+                    workOrderOperationSteps.setWorkOrder(workOrder.getWorkOrder());
+                    workOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
+                    workOrderOperationSteps.setRStatus("A");
+                    workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
+                    workOrderOperationSteps.setStepOrderMtsn(0);
+                    workOrderOperationSteps.setStepOrderAttachmentGrp(0);
+                    workOrderOperationSteps.setOperationStatus("W");
+                    objectsToSaveOrUpdate.add(workOrderOperationSteps);
+                }
+            }
+
+            manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+        }
+        return workOrderStringList;
     }
     
     public CreateUpdatePlanApprovalRequestDTO sortPlanApprovals(CreateUpdatePlanApprovalRequestDTO req) {
@@ -1202,7 +1322,7 @@ public class ManufacturingPlanService {
         for(int i=0;i<approvalList.size();i++) {
             approvalList.get(i).setAsmntOrder(1L + i);
         }
-        manufacturingPlanDAO.saveOrUpdateObjects(req.getApprovalList());
+        manufacturingPlanDAO.saveOrUpdateObjects(approvalList);
         return req;
     }
     
@@ -1276,7 +1396,7 @@ public class ManufacturingPlanService {
         try (Session session = sessionFactory.openSession()) {
             
             tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+            tx.setTimeout(3000); 
 
             
             //Transaction is here

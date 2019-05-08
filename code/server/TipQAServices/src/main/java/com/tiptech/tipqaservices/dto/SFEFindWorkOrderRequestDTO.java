@@ -1,3 +1,4 @@
+// LINT_TAG FF57CC84819C78375AE7C61BA2B0C30DF7B3624D2D2B2A97E8D2BD70976F03D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -41,6 +41,8 @@ public class SFEFindWorkOrderRequestDTO {
     private String routeType;
     private String traceMethod;
     private boolean excludeWorkOrderOpSteps;
+    private String alternate;
+    private boolean checkAlternate; // if true then will check alternate; if null then check for null alternate
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -251,5 +253,21 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setTraceMethod(String traceMethod) {
         this.traceMethod = traceMethod;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
+    }
+
+    public boolean isCheckAlternate() {
+        return checkAlternate;
+    }
+
+    public void setCheckAlternate(boolean checkAlternate) {
+        this.checkAlternate = checkAlternate;
     }
 }

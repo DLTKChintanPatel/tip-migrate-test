@@ -1,4 +1,4 @@
-// LINT_TAG F34B5603804A679DBA205AF49A917DD8433C6E3CEC7C23C9E49106A2FD855A4C
+// LINT_TAG 4DC5593D11F4CD86898E1162F02B692B027450253D6D3D71FD0BAD8D21A240C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -696,6 +696,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             BeanUtils.copyProperties(plan, hist);
             session.update(plan);
             session.save(hist);
+            // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
     }
