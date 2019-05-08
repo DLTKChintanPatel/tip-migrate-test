@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.ServiceRegistry" table="SERVICE_REG">
+        <id name="id" type="long">
+            <column name="ID" precision="10" scale="0"  not-null="true"/>
+        </id>
+        <property name="ipAddress" type="string">
+            <column length="20" name="IP" not-null="true"/>
+        </property>
+        <property name="portAddress" type="int">
+            <column length="4" name="PORT" not-null="true"/>
+        </property>
+        <property name="createdAt" type="long">
+            <column precision="10" scale="0" name="CREATED"/>
+        </property>
+        <property name="updatedAt" type="long">
+            <column precision="10" scale="0" name="UPDATED"/>
+        </property>
+    </class>
+</hibernate-mapping>
