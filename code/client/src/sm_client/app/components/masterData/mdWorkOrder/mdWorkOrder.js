@@ -17,6 +17,7 @@ import woQuery from './woQuery/woQuery';
 import woList from './woList/woList';
 import workOrder from './workOrder/workOrder';
 import mdWorkOrderDomain from './mdWorkOrder.domain';
+import mdWorkOrderApprovals from './mdWorkOrderApproval/mdWorkOrderApprovals';
 
 let mdWorkOrder = angular.module('mdWorkOrder', [
     'ui.router',
@@ -31,7 +32,8 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
     woSerialNumbers.name,
     woPickList.name,
     woBOM.name,
-    woOpStepRel.name
+    woOpStepRel.name,
+    mdWorkOrderApprovals.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
