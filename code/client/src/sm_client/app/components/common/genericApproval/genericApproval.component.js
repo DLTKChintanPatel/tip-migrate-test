@@ -1,4 +1,4 @@
-// LINT_TAG 27F5F0206BEBB8C88E33A1304389495074B3AA3DFF879D0806949B4762A62EC3
+// LINT_TAG FB525C200FC6CF6E705DD7BA03F8D81EA09E0A4253AF37860A1DB247FD49552C
 'use strict';
 import template from './genericApproval.html!text';
 import controller from './genericApproval.controller';
@@ -19,7 +19,8 @@ let gaApprovalsComponent = function() {
             "specInstSn":         '=',
             "revision":           '=',
             "planApprovalStatus": '=',
-            "planApprovalType":   '='
+            "planApprovalType":   '=',
+            "viewOnly":           '='
         },
         "bindToController": true
     };

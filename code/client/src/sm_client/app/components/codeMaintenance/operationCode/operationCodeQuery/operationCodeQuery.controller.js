@@ -1,4 +1,4 @@
-// LINT_TAG D95ED26440D39FBE0FE9F03DD9E97E5D86690D2EB014BABDF4F0DB0ADC9C447F
+// LINT_TAG 95E3E55A9CE4CF5A96485829BCF1CEB885115E6533399CB5E77C9D16DF63C1A1
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -19,6 +19,8 @@ class OperationCodeQueryController extends OperationCodeController {
         }
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
+        } else {
+            this.domain.accessType = this.userData.menuAccessMap.SFEfrmGOperation828.accessType;
         }
         this.initializeVariables();
 

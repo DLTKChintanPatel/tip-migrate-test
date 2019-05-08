@@ -1,4 +1,4 @@
-// LINT_TAG B6F9F825130B9394CB7BF92480F0CE6F28D2602948C70085CDCD4198751635B9
+// LINT_TAG 67FEC2F5F06A0BFC2D3EA1B9D6EDBEE1E61BFAF5BFD96F85B4EDE31053ED8AE1
 'use strict';
 import $log from 'hlog';
 
@@ -11,8 +11,8 @@ class gaApprovalsService {
         return this.dataService.getGAApprovals(param).then(result => result.data);
     }
 
-    markNotApplicable(param) {
-        return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
+    createUpdatePlanApprovals(param) {
+        return this.dataService.createUpdatePlanApprovals(param).then(result => result.data);
     }
 
     validateApprovedGrp(param) {
@@ -28,42 +28,47 @@ class gaApprovalsService {
     }
 
     sortApprovals(request) {
-        return this.dataService.sortCaApprovals(request).then(result => result.data);
+        return this.dataService.sortPlanApprovals(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
+        let defaultColumnConfig = {
+            "allowFiltering": false,
+            "allowGrouping":  false,
+            "allowSearch":    false,
+            "allowSorting":   false
+        };
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      lang.REVISION,
-                "allowSorting": false
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION,
+                ...defaultColumnConfig
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvedBy',
-                "caption":      lang.RESPONSIBLE_APPRO,
-                "allowSorting": false
+                "alignment": 'center',
+                "dataField": 'approvedBy',
+                "caption":   lang.RESPONSIBLE_APPRO,
+                ...defaultColumnConfig
             },
             {
-                "alignment":    'center',
-                "dataField":    'transactionCompleted',
-                "caption":      lang.TRANSACT_COMPLETE,
-                "allowSorting": false
+                "alignment": 'center',
+                "dataField": 'transactionCompleted',
+                "caption":   lang.TRANSACT_COMPLETE,
+                ...defaultColumnConfig
             },
             {
-                "alignment":    'center',
-                "dataField":    'transactedBy',
-                "caption":      lang.TRANSACTED_BY,
-                "allowSorting": false
+                "alignment": 'center',
+                "dataField": 'transactedBy',
+                "caption":   lang.TRANSACTED_BY,
+                ...defaultColumnConfig
             },
             {
-                "alignment":    'center',
-                "dataField":    'planApprovalStatus',
-                "caption":      lang.APPROVAL_STATUS,
-                "allowSorting": false
+                "alignment": 'center',
+                "dataField": 'planApprovalStatus',
+                "caption":   lang.APPROVAL_STATUS,
+                ...defaultColumnConfig
             }
-
         ];
         return columns;
     }

@@ -125,7 +125,7 @@
                 <input type="number" class="form-control" ng-model="vm.operationRecord.planNumber">
             </div>
             <div>
-                <div id="commonOperationChkBox" dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.operationRecord.planNumber'}, value: false, onValueChanged: checkBoxToggled}" 
+                <div id="commonOperationChkBox" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.operationRecord.planNumber'}, value: false, onValueChanged: checkBoxToggled}" 
                 ng-change="vm.dataModified()" 
                 ng-model="vm.operationRecord.commonOperation" ></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
             </div>
