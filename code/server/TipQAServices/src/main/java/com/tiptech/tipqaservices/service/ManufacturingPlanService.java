@@ -1,4 +1,4 @@
-// LINT_TAG 496D2AE608F5A27F77AE883E1CD1EFC60D1407508C180AF7C784DFDB4D3B63C5
+// LINT_TAG A7DE3B59E77399B74FAD736500E751E9E0E296661DB06EB6E82C7203C501773F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -12,8 +12,10 @@ import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -87,8 +90,10 @@ import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -163,6 +168,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private ShopFloorService shopFloorService;
+    
+    @Autowired
+    private UserDAO userDAO;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -1101,11 +1109,42 @@ public class ManufacturingPlanService {
         return response;
     }
     
+    
+    private List<String> getApprovalGroupsBySecurityGroup ( String loginId, String businessUnit ) {
+        List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp( loginId, businessUnit );
+        List<String> allowedSecurityGroupList = new ArrayList<>();
+        Set<String> allowedApprovalGroupsSet = new HashSet<>();
+        if ( loginIdToSecurityGrpList != null ) {
+            loginIdToSecurityGrpList.forEach( ( loginIdToSecurityGrp ) -> {
+                allowedSecurityGroupList.add( loginIdToSecurityGrp.getSecurityGroup() );
+            } );
+        }
+        if ( !allowedSecurityGroupList.isEmpty() ) {
+            List<GSecToApprGrp> securityGrpToApprovalGrpList = userDAO.getApprovalGrp( allowedSecurityGroupList, businessUnit );
+            if ( securityGrpToApprovalGrpList != null ) {
+                securityGrpToApprovalGrpList.forEach( ( securityGrpToApprovalGrp ) -> {
+                    allowedApprovalGroupsSet.add( securityGrpToApprovalGrp.getApprovalGroup() );
+                } );
+            }
+        }
+        List<String> response = new ArrayList<>();
+        allowedApprovalGroupsSet.forEach(row -> {
+            response.add(row);
+        });
+        response.add(loginId);
+        return response;
+    }
+    
     public GPlanApprListResponseDTO getGPlanApprovalList(GPlanApprListRequestDTO request){
         GPlanApprListResponseDTO response = new GPlanApprListResponseDTO();
+        
+        List<String> allowedApprovalGroupsList = null;
+        if(request.isAuthorizedOnly()) {
+            allowedApprovalGroupsList = this.getApprovalGroupsBySecurityGroup( userInfo.getLoginId(), userInfo.getBusinessUnit() );
+        }
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<GPlanAppr> approvalList = manufacturingPlanDAO.getGPlanApprList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), 
-                businessUnitList, false, request.getItemValue(), request.getSpecInstSn());
+        List<GPlanAppr> approvalList = manufacturingPlanDAO.getGPlanApprovalList(request.getPlanItem(), request.getPlanNumber(), request.getPlanRevision(), 
+                businessUnitList, false, request.getItemValue(), request.getSpecInstSn(), allowedApprovalGroupsList);
         
         if(request.getPlanItem() == null) { // comes from plan screen
             List<GPlanAppr> filterdApprovalList = new ArrayList<>();
@@ -1549,6 +1588,13 @@ public class ManufacturingPlanService {
                 sortReqDto.setApprovalList(newApprovalList);
                 sortPlanApprovals(sortReqDto); 
 
+        return response;
+    }
+    public SavePlanApprovalCommentsRequestDTO getMfgPlanByNumberAndRevision(MfgPlanApplyRoutingStepsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        response.setgManufacturingPlan(plan);
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4DC5593D11F4CD86898E1162F02B692B027450253D6D3D71FD0BAD8D21A240C
+// LINT_TAG 8D282DBC5AAFCA34E1171D675FDF1A2F0E913584C663845EB672429A1D488353
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -443,60 +443,65 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return queryList(GManufacturingChangeRecord.class, conditions);
     }
     
-    public List<GPlanAppr> getGPlanApprList(String planItem,
-            long planNumber, 
-            long planRevision, 
-            List<String> businessUnitList, 
-            boolean statusExist,
-            String itemValue, 
-            Long specInstSn){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if(!isNullorEmpty(planItem)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "planItem", planItem));
-        }
-        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        if (statusExist == true) {
-            conditions.add(new QueryCondition(ConditionType.NOT_NULL, "planApprovalStatus", ""));
-        }
-        if(!isNullorEmpty(itemValue)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", itemValue));
-        }
-        if(specInstSn != null){
-            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        }
-        List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions);
-        return responseList;
-    }
-    
     public List<GPlanAppr> getGPlanApprovalList(String planItem, 
-            long planNumber, 
-            long planRevision, 
+            Long planNumber, 
+            Long planRevision, 
             List<String> businessUnitList, 
             boolean statusExist, 
-            String itemValue, 
+            String itemValue,
             Long specInstSn){
         Session session = sessionFactory.getCurrentSession();
         return getGPlanApprovalList(planItem, planNumber, planRevision, businessUnitList, statusExist, itemValue, specInstSn, session);
     }
+    public List<GPlanAppr> getGPlanApprovalList(String planItem, 
+            Long planNumber, 
+            Long planRevision, 
+            List<String> businessUnitList, 
+            boolean statusExist, 
+            String itemValue,
+            Long specInstSn,
+            List<String> allowedApprovalGroupsList){
+        Session session = sessionFactory.getCurrentSession();
+        return getGPlanApprovalList(planItem, planNumber, planRevision, businessUnitList, statusExist, itemValue, specInstSn, allowedApprovalGroupsList, session);
+    }
     
     public List<GPlanAppr> getGPlanApprovalList(String planItem, 
-            long planNumber, 
-            long planRevision, 
+            Long planNumber, 
+            Long planRevision, 
             List<String> businessUnitList, 
             boolean statusExist, 
             String itemValue, 
             Long specInstSn,
+            Session session){
+        return getGPlanApprovalList(planItem, planNumber, planRevision, businessUnitList, statusExist, itemValue, specInstSn, null, session);
+    }
+    public List<GPlanAppr> getGPlanApprovalList(String planItem, 
+            Long planNumber, 
+            Long planRevision, 
+            List<String> businessUnitList, 
+            boolean statusExist, 
+            String itemValue, 
+            Long specInstSn,
+            List<String> allowedApprovalGroupsList,
             Session session){
         
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!isNullorEmpty(planItem)){
             conditions.add(new QueryCondition(ConditionType.EQ, "planItem", planItem));
+        } else {
+            List<String> planItemList = new ArrayList<>();
+            planItemList.add("PLAN HEADER");
+            planItemList.add("OPERATION CODE");
+            planItemList.add("ROUTING");
+            planItemList.add("INSTRUCTIONS");
         }
-        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        if(planNumber != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
+        if(planRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        }
         if (statusExist == true) {
             conditions.add(new QueryCondition(ConditionType.NOT_NULL, "planApprovalStatus", ""));
         }
@@ -505,6 +510,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         if(specInstSn != null){
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
+        }
+        if(allowedApprovalGroupsList != null && !allowedApprovalGroupsList.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "approvedBy", allowedApprovalGroupsList));
         }
         List<GPlanAppr> responseList = queryList(GPlanAppr.class, conditions, session);
         
@@ -531,33 +539,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
             return returnVal;
         });
         return responseList;
-    }
-    
-    public GPlanAppr getGPlanApproval(String planItem, 
-            long planNumber, 
-            long planRevision, 
-            List<String> businessUnitList,
-            String itemValue, 
-            Long specInstSn,
-            String approvedBy){
-        
-        Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        if(!isNullorEmpty(planItem)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "planItem", planItem));
-        }
-        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        if(!isNullorEmpty(itemValue)){
-            conditions.add(new QueryCondition(ConditionType.EQ, "itemValue", itemValue));
-        }
-        if(specInstSn != null){
-            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        }
-        conditions.add(new QueryCondition(ConditionType.EQ, "approvedBy", approvedBy));
-        GPlanAppr response = querySingle(GPlanAppr.class, conditions, session);
-        return response;
     }
     
     public Boolean saveUpdatePlanApprovals(List<Object> objectList, List<GPlanAppr> itemList, List<String> businessUnitList, Date now, String whoModified){

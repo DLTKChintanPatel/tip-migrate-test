@@ -1,4 +1,4 @@
-// LINT_TAG 5E61B2F4A1AA2D3AE0BDBA37843158D630E6DDE0813B97FBD20802F3768F6BDA
+// LINT_TAG F73E1B6BC288AB62EFE1ADED0EFD790AFC4F7DFCB5503C31EDEC585AAB959574
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -485,6 +485,21 @@ public class ManufacturingPlanController {
             }
         }catch(Exception e) {
             response = new UpdateReadyForApprovalStatusResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value ="gd/getMfgPlanByNumberAndRevision", method = RequestMethod.PUT)
+    public SavePlanApprovalCommentsRequestDTO getMfgPlanByNumberAndRevision(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getMfgPlanByNumberAndRevision(request);
+            }
+        }catch(Exception e) {
+            response = new SavePlanApprovalCommentsRequestDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
