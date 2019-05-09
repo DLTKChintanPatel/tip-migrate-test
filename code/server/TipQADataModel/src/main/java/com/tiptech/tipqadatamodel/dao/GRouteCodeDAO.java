@@ -684,4 +684,19 @@ public class GRouteCodeDAO extends BaseDAO{
         instructionList = query.list();
         return instructionList;
     }
+    
+    public List<GRouteOperationSteps> getRouteOperationStepsByOperation(String operationCode, Long planNumber, Long planRevision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        if(planNumber != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
+        if(planRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        }
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        
+        return queryList(GRouteOperationSteps.class, conditions);
+    }
 }

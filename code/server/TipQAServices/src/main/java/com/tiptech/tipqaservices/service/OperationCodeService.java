@@ -3,6 +3,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -10,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
@@ -73,6 +76,9 @@ public class OperationCodeService {
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
     
+    @Autowired
+    private GRouteCodeDAO gRouteCodeDAO;
+    
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit){
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         
@@ -116,7 +122,7 @@ public class OperationCodeService {
         return response;
     }
     
-    public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException{
+    public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException, Exception{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
@@ -141,16 +147,41 @@ public class OperationCodeService {
                         canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) 
                                 || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
                         if(canSave){
-                            request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                            request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
-                            request.getOperationRecord().setWhoModified(userInfo.getLoginId());
-                            request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
-                            if(isNull(request.getOperationRecord().getPlanRevision())){
-                                request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+                            boolean hasActiveRouteCode = false;
+                            if(request.getOperationRecord().getRStatus().equals("I")) {
+                                List<GRouteOperationSteps> routeOperationSteps = gRouteCodeDAO.getRouteOperationStepsByOperation(request.getOperationRecord().getOperationCode(),
+                                        request.getOperationRecord().getPlanNumber(),
+                                        request.getOperationRecord().getPlanRevision(),
+                                        businessUnits);
+                                if(routeOperationSteps != null && routeOperationSteps.size() > 0) {
+                                    for(GRouteOperationSteps steps: routeOperationSteps) {
+                                        GRouteCode roteCode = gRouteCodeDAO.getRouteCodeDetail(steps.getRouteCode(),
+                                                steps.getRouteRev(),
+                                                steps.getRoutingSequenceId(),
+                                                businessUnits,
+                                                "A",
+                                                steps.getRouteNumber());
+                                        if(roteCode != null) {
+                                            hasActiveRouteCode = true;
+                                            break;
+                                        }
+                                    }
+                                }
                             }
-                            GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
-                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent);
-                            response.setOperationRecord(request.getOperationRecord());
+                            if(hasActiveRouteCode) {
+                                response.setMessage("HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING");
+                            } else {
+                                request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
+                                request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                                request.getOperationRecord().setWhoModified(userInfo.getLoginId());
+                                request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
+                                if(isNull(request.getOperationRecord().getPlanRevision())){
+                                    request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+                                }
+                                GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
+                                operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent);
+                                response.setOperationRecord(request.getOperationRecord());                                
+                            }
                         }
                         else{
                             response.setMessage("NO_DATA_CHANGES");
