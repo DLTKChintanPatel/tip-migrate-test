@@ -1,4 +1,4 @@
-// LINT_TAG 1736B9BCED9B6472D65BCEE1960F359BF22DE5912F13DBD471B6CAF59B9ADE95
+// LINT_TAG 6DAD3665C238DB0D5A23DCD486C4A30E98816DADEF1DB34656BCCB8E02AB7585
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -15,6 +15,7 @@ class AppController extends ComponentController {
         super('app', dataService, $state, $q, $scope);
         REST.set(this, dataService);
         this.dataService = dataService;
+        this.timeout = $timeout;
         //alert(dataService.returnLanguage());
         this.domain = domain;
         this.$scope = $scope;
@@ -979,13 +980,17 @@ class AppController extends ComponentController {
     openOperationFind() {
         let findFormParams = {};
         findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC' ];
-        openOperationFindForm(this, findFormParams);
-        angular.element('#operationQuery').modal('show');
+        angular.element('#OperationFind').modal('show');
+        this.timeout(() => {
+            openOperationFindForm(this, findFormParams);
+        }, 0);
     }
 
     selectOperationFind(rowData) {
-        angular.element('#operationQuery').modal('hide');
-        this.defaultOperationCode = rowData.operationCode;
+        angular.element('#OperationFind').modal('hide');
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
+            this.defaultOperationCode = rowData[0].operationCode;
+        }
     }
 
     userCanViewPage(menuItem) {

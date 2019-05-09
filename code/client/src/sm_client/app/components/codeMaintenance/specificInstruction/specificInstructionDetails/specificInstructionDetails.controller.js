@@ -1,4 +1,4 @@
-// LINT_TAG 699483E81C203AF47D9CC3D0A2012BFD56C7D59D9521A78D4C62DB53B17BDF9C
+// LINT_TAG AF52701890058EADA5048660B12CE2EDA26DAB8F9FB183E188E9F8B611CC3AD0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -31,7 +31,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.springlogout();
             }
         } );
-        if(this.stateParams.invokeCreateNew) {
+        if (this.stateParams.invokeCreateNew) {
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -58,11 +58,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on( 'AUDIT_TRAIL', function ( event, args ) {
             self.openAuditTrailModal();
         } );
-
     }
 
     getEditorConfig() {
-        let self = this; 
+        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
@@ -75,11 +74,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     self.updateSpecificInstructionText();
                 }
             });
-        }
-        editorConfig.readOnly = 'vm.screenIsViewOnly' 
+        };
+        //editorConfig.readOnly = 'vm.screenIsViewOnly'
         editorConfig.bindingOptions = {
-            value: 'vm.specificInstructionRecord.specificInstruction'
-        }
+            "value":    'vm.specificInstructionRecord.specificInstruction',
+            "readOnly": 'vm.screenIsViewOnly',
+            "disabled": 'vm.screenIsViewOnly'
+        };
         return editorConfig;
     }
 
@@ -95,13 +96,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
-        this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber)? initialValues.partNumber : "");
-        this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : ((initialValues && initialValues.operationCode)? initialValues.operationCode : "");
+        this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber) ? initialValues.partNumber : "");
+        this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : ((initialValues && initialValues.operationCode) ? initialValues.operationCode : "");
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder)? initialValues.workOrder : "");
-        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision)? initialValues.partRevision : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : "");
+        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : "");
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
@@ -113,8 +114,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.routeCode = this.originalSpecificInstruction.routeCode;
             this.specificInstructionRecord.routeNumber = this.originalSpecificInstruction.routeNumber;
         } else {
-            this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder)? initialValues.stepOrder : null;
-            this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub)? initialValues.stepOrderSub : null;
+            this.specificInstructionRecord.stepOrder = (initialValues && initialValues.stepOrder) ? initialValues.stepOrder : null;
+            this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
         }
         this.initAttachmentBars();
 
@@ -167,7 +168,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
             this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
-            $('#specificInstructionsText').attr('contenteditable',!this.screenIsViewOnly); 
+            $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";

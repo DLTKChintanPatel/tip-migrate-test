@@ -1,4 +1,4 @@
-// LINT_TAG 4A1F438BF37E84BAD550C28138840784E0C195F029BB2390F39744D023D809C0
+// LINT_TAG 579522F1F37D44AD19BF3F97855A06BC029188026D171F4C4BCAF19DC3C43B5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -630,6 +630,11 @@ class DataService {
     getIpInspectionDetailsMemo(qryParms) {
         return this.doPut('IPInspection/memotext', qryParms, true);
     }
+
+    getOperation(qryParms) {
+        return this.doPut('getOperationCode', qryParms);
+    }
+
     getSupplierFromReceiver(params) {
         return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
     }
@@ -2890,6 +2895,10 @@ class DataService {
         return this.doPut('Si/createBegin', params);
     }
 
+    // getRiSetup(params) {
+    //     return this.getSIConfig(params); // This is re-added because code relied upon this function but this got removed, rather than track down every place it is used.
+    // }
+
     getSiIdentiData(params) {
         return this.doPut('Si/getSiIdentification', params);
     }
@@ -3693,6 +3702,10 @@ class DataService {
 
     saveClockOnClockOffData(params) {
         return this.doPut('sf/saveClockOnClockOffRecord', params);
+    }
+
+    getSfeClock(params) {
+        return this.doPut('sf/getClockedTime', params);
     }
 
     saveSFEWitnessData(params) {
@@ -5125,6 +5138,15 @@ class DataService {
     }
 
     // RI Group
+    getRiSetup(params) {
+        return this.doPut("ri/getRiSetup", params);
+    }
+    getRiSetupVersion(params) {
+        return this.doPut("ri/getRiSetupVersion", params);
+    }
+    saveRiSetup(params) {
+        return this.doPut("ri/saveRiSetup", params);
+    }
 
     queryRIList(params) {
         return this.doPut("ri/queryRIList", params);
@@ -5788,6 +5810,10 @@ class DataService {
 
     updateDmVoidDocument(params) {
         return this.doPut("dm/updateDmVoidDocument", params);
+    }
+
+    getDmTypeDocumentList(params) {
+        return this.doPut("dm/getDmTypeDocumentList", params);
     }
 
     getCommonCalibration(params) {

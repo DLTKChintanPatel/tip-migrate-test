@@ -133,7 +133,7 @@
                 </div>
                 <div class="row has-feedback" style="">
                     <div class="col-md-6">
-                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN_FIELD}}</label>
+                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.country" ng-change="vm.valueChanged()" />
                     </div>
@@ -146,7 +146,7 @@
                 </div>
                 <div class="row has-feedback" style="">
                     <div class="col-md-6">
-                        <label>{{vm.vari[0].COUNTRY_OF_MELT_FIELD}}</label>
+                        <label>{{vm.vari[0].COUNTRY_OF_MELT}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.countryOfMelt" ng-change="vm.valueChanged()" />
                     </div>
@@ -154,7 +154,7 @@
                         </br>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipCoOfMelt" />
-                            {{vm.vari[0].SKIP_COUNTRY_OF_MELT}}</label>
+                            {{vm.vari[0].SKIP_COUNTRY_OF_MELT_FIELD}}</label>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
