@@ -1,4 +1,4 @@
-// LINT_TAG 3234E6272EB950328DCE807C6D64FF1EF40F6930FF66055B837E48727DD51AE2
+// LINT_TAG C7CA62C4B5B38E533FCEFD559813B21BC48FA9CD40C86BA702D20022FFF5BF2B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -42,6 +42,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         $scope.$on( 'DELETE_OPERATION_CODE', function ( event, arg ) {
             self1.deleteOperationCode();
         } );
+        this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
     }
 
@@ -71,6 +72,19 @@ class OperationCodeDetailsController extends OperationCodeController {
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
+        } else {
+            if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                if (!angular.equals(this.operationRecord, {})) {
+                    //WR-2019-MFG-PLAN-0025.15
+                    if (this.operationRecord.planApprovalStatus != "NEW") {
+                        this.screenIsViewOnly = true;
+                    } else {
+                        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain) && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                            this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber) ? false : true;
+                        }
+                    }
+                }
+            }
         }
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          false,
@@ -85,14 +99,15 @@ class OperationCodeDetailsController extends OperationCodeController {
             "useDmTemplate":       true
         };
 
+        this.isNew = false;
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.initializeDmTemplate();
     }
 
     createNewOperationCode () {
         this.originalOperationRecord = this.domain.currentSelectedOperationRecord;
-        this.domain.currentSelectedOperationRecord = {};
         this.operationRecord = {};
+        this.domain.currentSelectedOperationRecord = this.operationRecord;
         this.operationRecord.GOperationPk = 0;
         this.operationRecord.operationCode = "";
         this.operationRecord.operationDesc = "";
@@ -133,8 +148,18 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.isAttachmentGrpTemplateRevised = "F";
         this.operationRecord.useForFaiProcessing = "T";
         this.operationRecord.reqSfeWitness = "N";
-        this.operationRecord.planApprovalStatus = "APPROVED";
+
+        this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
+
         this.operationRecord.commonOperation = false;
+
+        this.operationRecord.planNumber = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
 
         this.dateModified = "";
 
@@ -150,6 +175,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
         this.screenIsViewOnly = false;
+        this.isNew = true;
         this.initializeDmTemplate();
     }
 
@@ -213,6 +239,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+
+        //WR-2019-MFG-PLAN-0025.07
+        this.operationRecord.planApprovalStatus = "NEW";
     }
 
     operationMethodChanged () {
@@ -229,6 +258,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.deleteDisable = false;
         this.domain.createNewDisable = false;
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
+        this.isNew = false;
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.screenIsViewOnly = true;
         }
@@ -275,6 +305,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.domain.saveDataDisable = true;
                             this.domain.deleteDisable = false;
                             this.domain.createNewDisable = false;
+                            this.isNew = false;
                             let formParams = {
                                 "operationRecord": this.operationRecord
                             };
@@ -396,6 +427,15 @@ class OperationCodeDetailsController extends OperationCodeController {
                 break;
         }
         return doLogout;
+    }
+
+    disableCommonOperation() {
+        let disableCO = this.domain.isScreenReadOnly || this.operationRecord.planNumber;
+        if (this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')) {
+            return this.isNew || disableCO;
+        } else {
+            return disableCO;
+        }
     }
 }
 

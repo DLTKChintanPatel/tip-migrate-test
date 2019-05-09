@@ -6,9 +6,6 @@
                 <input type="text" class="form-control" ng-model="vm.dateModified" readonly>    
             </div>
             <div>
-                <div dx-check-box='{value: false, disabled: true, onValueChanged: checkBoxToggled}' ng-model="vm.domain.currentSelectedOperationRecord.commonOperation"></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
-            </div>
-            <div>
                 <div class="equal-margin">
                     <hr class="sqm-hr">
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</label>
@@ -118,14 +115,14 @@
             <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.screenIsViewOnly"></attachmentbar>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-                <input type="text" class="form-control" ng-model="vm.operationRecord.planApprovalStatus">
+                <input type="text" class="form-control" ng-model="vm.operationRecord.planApprovalStatus" readonly >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.operationRecord.planNumber">
+                <input type="number" class="form-control" ng-model="vm.operationRecord.planNumber" readonly>
             </div>
             <div>
-                <div id="commonOperationChkBox" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.operationRecord.planNumber'}, value: false, onValueChanged: checkBoxToggled}" 
+                <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation()'}, value: false}" 
                 ng-change="vm.dataModified()" 
                 ng-model="vm.operationRecord.commonOperation" ></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
             </div>

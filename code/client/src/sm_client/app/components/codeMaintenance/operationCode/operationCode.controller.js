@@ -1,4 +1,4 @@
-// LINT_TAG 9826D21F7F4FFD9383EC29FFE03A1755342B11D8D7D6907D1944FACFF274CA97
+// LINT_TAG E82C6324287622EA7D053FF1D9D952A6C9AA65D906F84321DF33AC2B553B7363
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,8 +62,12 @@ class OperationCodeController extends ComponentController {
         this.initializeStateVariables();
     }
 
-    hideAddToPlan() {
+    hideManufactureElements() {
         return this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") ? false : true;
+    }
+
+    disabledRefreshBtn() {
+        return this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist") ? false : true;
     }
 
     dateToFrmtDate(dateObj) {
@@ -300,28 +304,36 @@ class OperationCodeController extends ComponentController {
         }
     }
 
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
     addPlanToOperationCode() {
-        let params = {
-            "operation": {
-                ...this.domain.currentSelectedOperationRecord,
-                "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-                "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
-            },
-            "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
-        };
-        this.operationCodeService.addOperationCodeToPlan(params).then(data => {
-            if (data.message ) {
-                let warningMessage = data.message;
-                //Show Message
-            } else {
-                let currentOperationCode = this.domain.currentSelectedOperationRecord;
-                let index = this.domain.operationCodeGridData.indexOf(currentOperationCode);
-                if (index != -1) {
-                    this.domain.operationCodeGridData[index] = data.operation;
-                    this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[index];
-                    this.opCodeScope.$broadcast('PLAN_ADDED_TO_OPERATION_CODE');
-                }
+        this.showWarningMessage('ADD_PLAN_TO_OPERATION_CODE_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "operation": {
+                        ...this.domain.currentSelectedOperationRecord,
+                        "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                        "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
+                    },
+                    "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
+                };
+                this.operationCodeService.addOperationCodeToPlan(params).then(data => {
+                    if (data.message ) {
+                        let warningMessage = data.message;
+                        //Show Message
+                    } else {
+                        let currentOperationCode = this.domain.currentSelectedOperationRecord;
+                        let index = this.domain.operationCodeGridData.indexOf(currentOperationCode);
+                        if (index != -1) {
+                            this.domain.operationCodeGridData[index] = data.operation;
+                            this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[index];
+                            this.opCodeScope.$broadcast('PLAN_ADDED_TO_OPERATION_CODE');
+                        }
+                    }
+                });
             }
         });
     }
@@ -340,6 +352,10 @@ class OperationCodeController extends ComponentController {
         || !this.domain.currentSelectedOperationRecord.operationCode
         || this.domain.currentSelectedOperationRecord.rstatus == 'I'
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW");
+    }
+
+    refreshList() {
+        this.opCodeScope.$broadcast('REFRESH_OPERATION_CODE_LIST');
     }
 }
 

@@ -4,11 +4,12 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-primary" ng-disabled="vm.disableAddToPlan()" ng-click="vm.addPlanToOperationCode()" ng-hide="vm.hideAddToPlan()">{{vm.vari[0].ADD_TO_PLAN}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.disableAddToPlan()" ng-click="vm.addPlanToOperationCode()" ng-hide="vm.hideManufactureElements()">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.disabledCopyOperation()" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
+            <button class="btn" title="Refresh" ng-hide="vm.hideManufactureElements()" ng-disabled="vm.disabledRefreshBtn()" ng-click="vm.refreshList()"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -20,7 +21,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-3">
+        <div class="col-md-4 col-sm-2">
             <div class="row">
                 <div class="col-md-3">
                     <label>{{ vm.vari[0].OPERATION_CODE}}</label>
@@ -31,7 +32,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 col-sm-5">
+        <div class="col-md-3 col-sm-4">
             <div class="row">
                 <div class="col-md-3">
                     <label>{{ vm.vari[0].DESCRIPTION}}</label>
@@ -42,7 +43,10 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-2 col-sm-3">
+            <div dx-check-box='{value: false, disabled: true}' ng-model="vm.domain.currentSelectedOperationRecord.commonOperation"></div><label>{{vm.vari[0].COMMON_OPERATION}}</label>
+        </div>
+        <div class="col-md-3 col-sm-3">
             <div class="row">
                 <div class="col-md-7">
                     <button class="btn btn-md btn-primary"
@@ -52,6 +56,41 @@
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows" ng-hide = "vm.hideManufactureElements()">
+            <div class="col-md-4 col-sm-3">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.planApprovalStatus"
+                            class="form-control" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-5">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-7">
+                        <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.planNumber"
+                            class="form-control" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <div class="row">
+                    <div class="col-md-3">
+                            <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
+                        </div>
+                        <div class="col-md-7">
+                            <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.planningApprovalType"
+                                class="form-control" readonly>
+                        </div>
+                </div>
+            </div>
+        </div>
 </div>
 
 <div class="Header-drawable-wrapper">

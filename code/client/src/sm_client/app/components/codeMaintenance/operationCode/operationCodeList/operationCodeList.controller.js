@@ -1,4 +1,4 @@
-// LINT_TAG 146311F349A3AA19FD7E5EAB35BA9121EB176B7A99727121462D3820060C550A
+// LINT_TAG 97BF550E1B54BD11885B317CA78C1E613FE0C405512647C216EFEE5CD57E1DB2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -36,6 +36,10 @@ class OperationCodeListController extends OperationCodeController {
             self1.domain.clearDomain();
             self1.loadData();
         });
+        $scope.$on('REFRESH_OPERATION_CODE_LIST', function(event, arg) {
+            self1.domain.clearDomain();
+            self1.getOperationCodeForPlan();
+        });
 
         if (!this.$state.current.name.includes("app.operationcode")) {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
@@ -72,7 +76,7 @@ class OperationCodeListController extends OperationCodeController {
             "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
             "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
             "businessUnit": this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit,
-            "rStatus": "A"
+            "rStatus":      "A"
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data => {
             if (data.message) {
