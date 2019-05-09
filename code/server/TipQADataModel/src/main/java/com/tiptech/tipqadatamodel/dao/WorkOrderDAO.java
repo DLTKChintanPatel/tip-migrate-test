@@ -1,7 +1,8 @@
-// LINT_TAG B8EF80B388CF064E77C6ABC9B747CACF3EC014072178832522ED48B73051F8FF
+// LINT_TAG 480D11F032FACFA696805DDDEA76EEFC90915892D6BD7D88090126F6465A42F1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -2057,5 +2058,82 @@ public class WorkOrderDAO extends BaseDAO {
         }
         
         return queryList(GWorkOrders.class, conditions);
+    }
+    
+    public WorkOrderApprovalValidationResponseDTO getWorkOrderApprovalValidation (String project, List<String> businessUnitList) {
+        StringBuilder sb = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT  ");
+        }else{
+            sb.append("SELECT  TOP(1) ");
+        }
+        sb.append("G_CONTRACT.PROJECT, \n ");
+        sb.append("G_CONTRACT.USE_PROJ_MRB_APPR, \n ");
+        sb.append("G_BUSINESS_UNIT.SIG_NUM_OF_PRJ_CH, \n ");
+        sb.append("G_BUSINESS_UNIT.ACTIVATE_PROJ_ACCS \n ");
+        sb.append("FROM G_CONTRACT INNER JOIN G_BUSINESS_UNIT \n");
+        sb.append("      ON G_CONTRACT.BUSINESS_UNIT = G_BUSINESS_UNIT.BUSINESS_UNIT \n");
+        sb.append("WHERE G_CONTRACT.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND G_CONTRACT.PROJECT = :project \n");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1 \n ");
+        }
+        
+        sb.append(" ORDER BY G_BUSINESS_UNIT.BUSINESS_UNIT_REV DESC ");
+        
+        logger.debug( sb.toString() );
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("project", project);
+        //query.setParameter("businessUnit", req.getBusinessUnit());
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        WorkOrderApprovalValidationResponseDTO response = new WorkOrderApprovalValidationResponseDTO();
+        response.setProject((String) queryResponseList.get(0)[0]);
+        response.setUseProjMrbAppr((String) queryResponseList.get(0)[1]);
+        response.setBuNumSigChar( ((BigDecimal) queryResponseList.get(0)[2]).longValue());
+        response.setActivateAcControlByProjNum((String) queryResponseList.get(0)[3]);
+        
+        return response;
+    }
+    
+    public String ProjectLoginID (String project, String loginId, List<String> buList) {
+        StringBuilder sb = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT  ");
+        }else{
+            sb.append("SELECT  TOP(1000) ");
+        }
+        sb.append("G_PROJECT_ID_REL.PROJECT, \n ");
+        sb.append("G_PROJECT_ID_REL.LOGINID \n ");
+        sb.append("FROM G_PROJECT_ID_REL \n");
+        sb.append("WHERE G_PROJECT_ID_REL.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("      AND G_PROJECT_ID_REL.PROJECT = :project \n");
+        sb.append("      AND G_PROJECT_ID_REL.LOGINID = :loginId \n");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1000 \n ");
+        }
+        
+        logger.debug(sb.toString());
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", buList);
+        query.setParameter("project", project);
+        query.setParameter("loginId", loginId);
+        
+        List<Object[]> queryResponseList = query.list();
+        
+        if (queryResponseList.isEmpty()) {
+            return null;
+        } else {
+            return (String) queryResponseList.get(0)[0];
+        }
     }
 }

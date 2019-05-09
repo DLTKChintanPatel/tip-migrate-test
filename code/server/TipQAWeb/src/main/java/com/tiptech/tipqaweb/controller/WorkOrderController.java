@@ -1,4 +1,4 @@
-// LINT_TAG 4EEB96CCC41104D006E41DAFB5FA717523A61A88BD823DBE4393FFFF44F6593A
+// LINT_TAG 16046DCF9A4E44E7AFC90AE93ADE25CB93218DC075DA1CCA9B096241DC8908B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,8 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
@@ -444,6 +446,22 @@ public class WorkOrderController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new ActiveWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "wo/workOrderApprovalValidate", method = RequestMethod.PUT)
+    public WorkOrderApprovalValidationResponseDTO getWorkOrderApprovalValidation(@RequestBody WorkOrderApprovalValidationRequestDTO request) {
+        WorkOrderApprovalValidationResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = workOrderService.getWorkOrderApprovalValidation(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderApprovalValidationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

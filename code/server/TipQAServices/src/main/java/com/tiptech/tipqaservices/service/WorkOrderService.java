@@ -1,4 +1,4 @@
-// LINT_TAG E40BC96D2AF4CE8C5A9E8105EAE386CCEF3B87B84AD29FB0FCE5DAFE407E73B5
+// LINT_TAG 7BD14BE04DC1126FFD504C17FEB9CEA30E7F7CB47E3AF5E1588A37F8A28C91E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,8 @@ import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
@@ -999,5 +1001,51 @@ public class WorkOrderService {
         }
         logger.debug("WorkOrderCompleteResponse : " + workOrderCompleteResponse);
         return workOrderCompleteResponse;
+    }
+    
+    public WorkOrderApprovalValidationResponseDTO getWorkOrderApprovalValidation(WorkOrderApprovalValidationRequestDTO request) {
+        WorkOrderApprovalValidationResponseDTO response = new WorkOrderApprovalValidationResponseDTO();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        response = workOrderDAO.getWorkOrderApprovalValidation(request.getProject(), businessUnitList);
+        response.setMessage(null); // default message
+        
+        if ( !isNull(request.getLoginId()) ) {
+            if (isNull(workOrderDAO.ProjectLoginID(request.getProject(), request.getLoginId(), businessUnitList))) {
+                // no loginID found
+                response.setMessage("THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB");
+            }
+            return response;
+        }
+        if ( "F".equals( response.getUseProjMrbAppr()) ) {
+            response.setMessage("NO_VALIDATION_REQUIRED");
+        } else {
+            if ( "F".equals( response.getActivateAcControlByProjNum()) ) {
+                if ( isNull(workOrderDAO.ProjectLoginID(request.getProject(), userInfo.getLoginId(), businessUnitList)) ) {
+                    // no loginID found
+                    response.setMessage("THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB");
+                }
+            } else {
+                // checked
+                if ( ! isNull(response.getBuNumSigChar())) {
+                    // populated
+                    String proj = response.getProject();
+                    int sigNum = Integer.parseInt(response.getBuNumSigChar().toString());
+                    int endIndex = sigNum > proj.length() ? proj.length() : sigNum;
+                    String sigProject = proj.substring(0, endIndex);
+                    if (isNull(workOrderDAO.ProjectLoginID(sigProject, userInfo.getLoginId(), businessUnitList))) {
+                        // no loginID found
+                        response.setMessage("THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB");
+                    }
+                } else {
+                    // not populated
+                    if (isNull(workOrderDAO.ProjectLoginID(request.getProject(), userInfo.getLoginId(), businessUnitList))) {
+                        // no loginID found
+                        response.setMessage("THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB");
+                    }
+                }       
+            }
+        }
+        return response;
     }
 }
