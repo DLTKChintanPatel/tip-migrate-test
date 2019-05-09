@@ -1,4 +1,4 @@
-// LINT_TAG 8A4603B71019CC7931534926D2E32890755D8E5B877815E3418B1FA3C90BEE21
+// LINT_TAG 380F41B34990C5205E4C6A00BEEDCAA67F3DCF1627613BE2587BF7020515F53C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2347,26 +2347,6 @@ public class NonconformanceService {
 //                        }
 //                    }
 
-                    //Save childNcsn in ncLine/ncLineD items on creation of child NC
-                    if(req.isCreateFromDiscrepancy()){
-                        Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
-                        if(ncLine != null){
-                            Ncline updatesNcline = new Ncline();
-                            BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
-                            updatesNcline.setChildDocNcsn(req.getParentNcsn());
-                            updatesNcline.setRevision(ncLine.getRevision() + 1);
-                            nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
-                        }
-                    }else if(req.isCreateFromDisposition()){
-                        NclineD oldNclineD = nonconformanceDAO.getNclineD(req.getParentNcsn(), req.getBusinessUnit(), req.getParentNcLetter(), req.getParentLineNumber());
-                        if(oldNclineD != null){
-                            NclineD updatesNclineD = new NclineD();
-                            BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
-                            updatesNclineD.setChildDocNcsn(req.getParentNcsn());
-                            updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
-                            nonconformanceDAO.updateNcLineD(updatesNclineD);
-                        }
-                    }
                     
                     //force failure chain set parents child nc
                     if(!isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals(EnumTypes.MODULE_NAME.NC.toString()) && req.isIsNcCreating()){
@@ -2394,6 +2374,27 @@ public class NonconformanceService {
 
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     createNcFromAnyModule(req,ncRecord);
+                    
+                    //Save childNcsn in ncLine/ncLineD items on creation of child NC
+                    if(req.isCreateFromDiscrepancy()){
+                        Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
+                        if(ncLine != null){
+                            Ncline updatesNcline = new Ncline();
+                            BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
+                            updatesNcline.setChildDocNcsn(newNcsn);
+                            updatesNcline.setRevision(ncLine.getRevision() + 1);
+                            nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
+                        }
+                    }else if(req.isCreateFromDisposition()){
+                        NclineD oldNclineD = nonconformanceDAO.getNclineD(req.getParentNcsn(), req.getBusinessUnit(), req.getParentNcLetter(), req.getParentLineNumber());
+                        if(oldNclineD != null){
+                            NclineD updatesNclineD = new NclineD();
+                            BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
+                            updatesNclineD.setChildDocNcsn(newNcsn);
+                            updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
+                            nonconformanceDAO.updateNcLineD(updatesNclineD);
+                        }
+                    }
 
 					//create outboud record
                     doMrbUpdloadCreate(ncRecord);
@@ -2817,7 +2818,11 @@ public class NonconformanceService {
         }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", businessUnits);
         List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnits);
-        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
+        List<String> securityGroups = aRequest.getSecurityGroups();
+        if ( securityGroups == null || securityGroups.isEmpty() ) {
+            securityGroups = userInfo.getSecurityGroups();
+        }
+        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), securityGroups);
         List<String> subtierSuppliers = new ArrayList<>();
         if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
            subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
