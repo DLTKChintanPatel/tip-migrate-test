@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="revision" type="string">
-            <column length="2" name="REVISION"/>
+            <column length="10" name="REVISION"/>
         </property>
         <property name="approvedBy" type="string">
             <column length="8" name="APPROVEDBY"/>

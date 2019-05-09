@@ -1,4 +1,4 @@
-// LINT_TAG FCAD08DE7114073A8F197FCB34A9C67682F2A3BCF3CB4990E5DDFB37AC12E34F
+// LINT_TAG 48D8809C9C68AFC8A721D6707AB533FF0FD5442A233251A2FCBF494DC8AC31C9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -271,7 +271,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(request.getPlanNumber() != null) {
-            cr.add(Restrictions.eq("planRevision", request.getPlanRevision()));
+            cr.add(Restrictions.eq("planNumber", request.getPlanNumber()));
         }
         
         Disjunction appliesToOr = Restrictions.disjunction();
@@ -358,14 +358,14 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
         cr.add(Restrictions.eq("operationCode", operation.getOperationCode()));
         if(operation.getPlanNumber() == null) {
-            maxRevisionQuery.add(Restrictions.isNull("planNumber"));
+            cr.add(Restrictions.isNull("planNumber"));
         } else {            
-            maxRevisionQuery.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
+            cr.add(Restrictions.eq("planNumber", operation.getPlanNumber()));
         }
         if(operation.getPlanRevision() == null) {
-            maxRevisionQuery.add(Restrictions.isNull("planRevision"));
+            cr.add(Restrictions.isNull("planRevision"));
         } else {            
-            maxRevisionQuery.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
+            cr.add(Restrictions.eq("planRevision", operation.getPlanRevision()));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GOperationExt result = (GOperationExt) cr.uniqueResult();
@@ -396,27 +396,55 @@ public class OperationDAO extends BaseDAO {
         List<GOperationExt> extensionList = new ArrayList<GOperationExt>();
         
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("SELECT A.*\n"
-                    + "FROM G_OPERATION_EXT A\n"
-                + "INNER JOIN(\n"
+        sb.append("SELECT "
+                + " A.OPERATION_CODE, \n"
+                + " A.BUSINESS_UNIT, \n"
+                + " A.REVISION, \n"
+                + " A.REQ_SFE_WITNESS, \n"
+                + " A.PLAN_NUMBER, \n"
+                + " A.COMMON_OPERATION, \n"
+                + " A.PLAN_APPROVAL_STATUS, \n"
+                + " A.PLAN_REVISION, \n"
+                + " A.G_OPERATION_PK, \n"
+                + " A.APPROVAL_MTSN, \n"
+                + " A.ATTACH_GRP_APPR "
+                + " FROM G_OPERATION_EXT A\n"
+                + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
-                    + ",BUSINESS_UNIT\n"
+                    + ",BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION \n"
                     + ",MAX(REVISION) AS REVISION\n"
                 + "FROM G_OPERATION_EXT B\n"
-                + "GROUP BY B.OPERATION_CODE, B.BUSINESS_UNIT) C\n"
-                + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION\n"
-                + "AND A.BUSINESS_UNIT IN (:businessUnitList)");
+                + "GROUP BY B.OPERATION_CODE, B.BUSINESS_UNIT, B.PLAN_NUMBER, B.PLAN_REVISION) C\n"
+                + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION "
+                + " AND A.PLAN_NUMBER = C.PLAN_NUMBER  "
+                + " AND A.PLAN_REVISION = C.PLAN_REVISION "
+                + " AND A.BUSINESS_UNIT IN (:businessUnitList)");
         
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
             sb.append(" WHERE A.OPERATION_CODE IN ( :operationCodeIds )");
         }
-        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(GOperationExt.class);
+        SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
            query.setParameterList("operationCodeIds", operationCodeIds); 
         }
-        extensionList = query.list();
-
+        List<Object[]> objectList = query.list();
+        for(Object[] element: objectList) {
+            GOperationExt ext = new GOperationExt();
+            int i = 0;
+            ext.setOperationCode((String) element[i++]);
+            ext.setBusinessUnit((String ) element[i++]);
+            ext.setRevision(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setReqSfeWitness((String) element[i++]);
+            ext.setPlanNumber(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setCommonOperation((String) element[i++]);
+            ext.setPlanApprovalStatus((String ) element[i++]);
+            ext.setPlanRevision(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setGOperationPk( element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setApprovalMtsn(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setAttachGrpAppr(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            extensionList.add(ext);
+        }
         return extensionList;
     }
     

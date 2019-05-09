@@ -1,4 +1,4 @@
-// LINT_TAG A7DE3B59E77399B74FAD736500E751E9E0E296661DB06EB6E82C7203C501773F
+// LINT_TAG 20A49E293D4123560C28DA166CFCF41F2CE6BDBEFC821F8C59AFA18DD5DADA88
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
@@ -1293,6 +1294,9 @@ public class ManufacturingPlanService {
         for(SFEWorkOrderDTO findWork: findWorkList) {
             workOrderStringList.add(findWork.getWorkOrder());
         }
+        if(workOrderStringList.isEmpty()) {
+            return workOrderStringList;
+        }
         List<GWorkOrders> workOrders = workOrderDAO.getWorkOrders(workOrderStringList, "A", businessUnitList);
 
         GRouteCode priorPlanRouteCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(
@@ -1316,6 +1320,7 @@ public class ManufacturingPlanService {
                 workOrder.setPlanNumber(planNumber);
                 workOrder.setPlanRevision(planRevision);
                 workOrder.setAlternate(plan.getAlternate());
+                workOrder.setPlanApprovalStatus("APPROVED");
 
                 workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                 workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
@@ -1451,8 +1456,8 @@ public class ManufacturingPlanService {
                                  = manufacturingPlanDAO.UpdateGManufactoringPlan(
                                          request.planNumber,
                                          request.planRivision,
-                                         request.businessUnit,
                                          userInfo.getLoginId(),
+                                         request.businessUnit,
                                          session);
                          rivision = String.valueOf(gManufactoringPlanResponse.getAuditRevision());
                          gPlanAppr.setApprovedBy(gManufactoringPlanResponse.getWhoModified());
@@ -1543,6 +1548,7 @@ public class ManufacturingPlanService {
                 
                 GPlanAppr gPlanApprov = new GPlanAppr();
                 gPlanApprov.setItemValue(request.itemValue);
+                gPlanApprov.setPlanItem(request.planItem);
                 gPlanApprov.setPlanNumber(request.planNumber);
                 gPlanApprov.setPlanRevision(request.planRevision);
                 gPlanApprov.setBusinessUnit(request.businessUnit);
@@ -1610,6 +1616,40 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
         response.setgManufacturingPlan(plan);
+        return response;
+    }
+    
+    public SavePlanApprovalCommentsRequestDTO getSpecificInstructionBySn(MfgPlanApplyRoutingStepsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
+                    request.getSpecInstSn(),
+                    request.getBusinessUnit(),
+                    null
+            );
+        instruction.setPlanningApprovalType(plan.getPlanningApprovalType());
+        response.setSnSpecInstructions(instruction);
+        return response;
+    }
+    
+    public SavePlanApprovalCommentsRequestDTO getOperationCodeByPlanAndOperation(MfgPlanApplyRoutingStepsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = new SavePlanApprovalCommentsRequestDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
+        GOperation operation = operationDAO.getGOperationByPlanNumber(
+                    null,
+                    request.getOperationCode(),
+                    request.getPlanNumber(),
+                    request.getPlanRevision(),
+                    request.getBusinessUnit()
+            );
+        GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation,null);
+        if(oldExt != null) {
+            BeanUtils.copyProperties(oldExt, operation, "GOperationPk");
+        }
+        operation.setPlanningApprovalType(plan.getPlanningApprovalType());
+        response.setgOperation(operation);
         return response;
     }
 }

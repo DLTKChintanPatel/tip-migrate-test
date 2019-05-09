@@ -1,4 +1,4 @@
-// LINT_TAG 3FB9782EEF397A23B64560B67DCFAEB4DEB7B5B096D50F0806F9F13E32F490B3
+// LINT_TAG A4523EA11BE4BFDB116DB5734D10BC0AEFEC07E2C0EC6715430964517CDEE1F4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -9,6 +9,8 @@ import java.util.List;
 public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private Long planNumber;
     private Long planRevision;
+    private Long specInstSn;
+    private String operationCode;
     private GRouteCode routeCode;
     private List<GRouteOperationSteps> operationSteps;
 
@@ -42,6 +44,22 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
 
     public void setOperationSteps(List<GRouteOperationSteps> operationSteps) {
         this.operationSteps = operationSteps;
+    }
+
+    public Long getSpecInstSn() {
+        return specInstSn;
+    }
+
+    public void setSpecInstSn(Long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
     }
     
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG F73E1B6BC288AB62EFE1ADED0EFD790AFC4F7DFCB5503C31EDEC585AAB959574
+// LINT_TAG B21040E2C3DE0BEACB7AE1074054A5EC2C20798D34F1449B59BD0BDFB6FA86D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -518,6 +518,36 @@ public class ManufacturingPlanController {
         try{
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.getMfgPlanByNumberAndRevision(request);
+            }
+        }catch(Exception e) {
+            response = new SavePlanApprovalCommentsRequestDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value ="gd/getSpecificInstructionBySn", method = RequestMethod.PUT)
+    public SavePlanApprovalCommentsRequestDTO getSpecificInstructionBySn(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getSpecificInstructionBySn(request);
+            }
+        }catch(Exception e) {
+            response = new SavePlanApprovalCommentsRequestDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value ="gd/getOperationCodeByPlanAndOperation", method = RequestMethod.PUT)
+    public SavePlanApprovalCommentsRequestDTO getOperationCodeByPlanAndOperation(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
+        SavePlanApprovalCommentsRequestDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getOperationCodeByPlanAndOperation(request);
             }
         }catch(Exception e) {
             response = new SavePlanApprovalCommentsRequestDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG FDC3E0EC0E3AC95344FE5041EB155EF6E050DB8409C253553509B55659BF09FB
+// LINT_TAG 3B5884DCE83F571D2DB230E9685FCF6E50B1F0B666A9A12846F3A5104B54242F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -429,6 +429,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         return item;
                     })
                     .collect(Collectors.toList());
+            for(SnSpecInstructions row: specificInstructions) {
+                SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
+                    row.getSpecInstSn(),
+                    row.getBusinessUnit(),
+                    null
+                );
+                BeanUtils.copyProperties(instruction, row);
+            }
         }
         
         return specificInstructions;
@@ -708,7 +716,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         GManufacturingPlan response = new GManufacturingPlan();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRivision", planRivision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRivision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         GManufacturingPlan gManufacturingPlan = querySingle(GManufacturingPlan.class, conditions, session);
         long auditRivision = gManufacturingPlan.getAuditRevision();
@@ -718,8 +726,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
             gManufacturingPlan.setWhoModified(loginId);            
             gManufacturingPlan.setAuditRevision(auditRivision + 1);
+            GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
+            BeanUtils.copyProperties(gManufacturingPlan, hist);
             session.saveOrUpdate(gManufacturingPlan);
-            response = querySingle(GManufacturingPlan.class, conditions);
+            session.saveOrUpdate(hist);
+            response = querySingle(GManufacturingPlan.class, conditions, session);
             
         } catch (Exception e) {
            throw e;
@@ -764,12 +775,15 @@ public class ManufacturingPlanDAO extends BaseDAO{
             }
            GOperation response = new GOperation();
            List<QueryCondition> conditions = new ArrayList<>();
-           conditions.add(new QueryCondition(ConditionType.EQ, "PLAN_NUMBER", planNumber));
-           conditions.add(new QueryCondition(ConditionType.EQ, "PLAN_RIVISION", planRivision));
+           conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+           conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRivision));
            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", itemValue));
            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-           GOperation gOperation = querySingle(GOperation.class, conditions);
-           BeanUtils.copyProperties(operationDAO.getOperationCodeExtensionForPlanNumber(gOperation,session), gOperation, "GOperationPk");
+           GOperation gOperation = querySingle(GOperation.class, conditions, session);
+           GOperationExt oldExt = operationDAO.getOperationCodeExtensionForPlanNumber(gOperation,session);
+           if(oldExt != null) {
+            BeanUtils.copyProperties(oldExt, gOperation, "GOperationPk");
+           }
            Long rivision = gOperation.getRevision();
 
 
@@ -779,9 +793,15 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gOperation.setDateModified(dateUtils.getCurrentDBDate());
             gOperation.setWhoModified(loginId);            
             gOperation.setRevision(rivision + 1);
+            GOperationExt ext = new GOperationExt();
+            GOperationHist hist = new GOperationHist();
+            BeanUtils.copyProperties(gOperation, ext);
+            BeanUtils.copyProperties(gOperation, hist);
             session.saveOrUpdate(gOperation);
-        
-            response = querySingle(GOperation.class, conditions);
+            response = querySingle(GOperation.class, conditions, session);
+            ext.setGOperationPk(response.getGOperationPk());
+            session.save(ext);
+            session.save(hist);
            }catch(Exception e){
                throw e;
            }
@@ -808,7 +828,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        SnSpecInstructions snSpecInstructionRecord  = querySingle(SnSpecInstructions.class, conditions); 
+        SnSpecInstructions snSpecInstructionRecord  = querySingle(SnSpecInstructions.class, conditions, session); 
         
         if(snSpecInstructionRecord != null) {
           SnSpecInstructionsExt ext = getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(), snSpecInstructionRecord.getSpecInstRev(), snSpecInstructionRecord.getBusinessUnit());
@@ -818,11 +838,22 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
           Long rivision = snSpecInstructionRecord.getSpecInstRev();
         try{
-            snSpecInstructionRecord.setPlanApprovalStatus("WAITING");
-            snSpecInstructionRecord.setDateModified(dateUtils.getCurrentDBDate());
-            snSpecInstructionRecord.setWhoModified(loginId);            
-            snSpecInstructionRecord.setSpecInstRev(rivision + 1);
-            session.saveOrUpdate(snSpecInstructionRecord);
+            SnSpecInstructions newInstruction = new SnSpecInstructions();
+            BeanUtils.copyProperties(snSpecInstructionRecord, newInstruction);
+            snSpecInstructionRecord.setRStatus("I");
+            session.update(snSpecInstructionRecord);
+            newInstruction.setSnSpecInstructionsPk(0);
+            newInstruction.setPlanApprovalStatus("WAITING");
+            newInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            newInstruction.setWhoModified(loginId);            
+            newInstruction.setSpecInstRev(rivision + 1);
+            newInstruction.setRStatus("A");
+            SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
+            BeanUtils.copyProperties(newInstruction, ext);
+            session.saveOrUpdate(newInstruction);
+            response = querySingle(SnSpecInstructions.class, conditions, session); 
+            ext.setSnSpecInstructionsPk(response.getSnSpecInstructionsPk());
+            session.save(ext);
         }
         catch(Exception e){
             throw e;
@@ -842,13 +873,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        GRouteCode gRouteCodeRecord = querySingle(GRouteCode.class, conditions);
+        GRouteCode gRouteCodeRecord = querySingle(GRouteCode.class, conditions, session);
       
             gRouteCodeRecord.setPlanApprovalStatus("WAITING");
             gRouteCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
             gRouteCodeRecord.setWhoModified(loginId);            
             session.saveOrUpdate(gRouteCodeRecord);
-            response = querySingle(GRouteCode.class, conditions);
+            response = querySingle(GRouteCode.class, conditions, session);
      
         return response;
     }
