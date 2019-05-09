@@ -1,4 +1,4 @@
-// LINT_TAG 8D282DBC5AAFCA34E1171D675FDF1A2F0E913584C663845EB672429A1D488353
+// LINT_TAG FDC3E0EC0E3AC95344FE5041EB155EF6E050DB8409C253553509B55659BF09FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -679,6 +680,22 @@ public class ManufacturingPlanDAO extends BaseDAO{
             session.update(plan);
             session.save(hist);
             // apply routing
+        } else if ("WORK ORDER".equals(item.getPlanItem())) {
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(item.getBusinessUnit());
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", item.getPlanNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", item.getPlanRevision()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", item.getBusinessUnit()));
+            GWorkOrders workOrder = querySingle(GWorkOrders.class, conditions, session);
+
+            workOrder.setPlanApprovalStatus("APPROVED");
+            workOrder.setWhoModifiedRouting(whoModified);
+            workOrder.setDateModifiedRouting(now);
+            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+            item.setRevision(String.valueOf(workOrder.getRouteRev()));
+            session.update(workOrder);
+            // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
     }
@@ -710,7 +727,37 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         return response;
     }
-    
+
+    public GWorkOrders updateGWorkOrders(String workOrder, Long planNumber, Long planRevision,String businessUnit, String loginId, Session session) throws Exception {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+
+        GWorkOrders response = new GWorkOrders();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GWorkOrders gWorkOrders = querySingle(GWorkOrders.class, conditions, session);
+        long routeRev = gWorkOrders.getRouteRev();
+
+        try {
+            gWorkOrders.setPlanApprovalStatus("WAITING");
+            gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            gWorkOrders.setWhoModifiedRouting(loginId);
+            gWorkOrders.setRouteRev(routeRev + 1);
+            session.saveOrUpdate(gWorkOrders);
+            response = querySingle(GWorkOrders.class, conditions, session);
+
+        } catch (Exception e) {
+            throw e;
+        }
+
+        return response;
+    }
+
     public GOperation UpdateGOperation(Long planNumber, Long planRivision, String itemValue, String businessUnit, String loginId, Session session) throws Exception {
             if(session == null) {
                 session = sessionFactory.getCurrentSession();

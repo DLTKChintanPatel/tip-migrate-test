@@ -1,4 +1,4 @@
-// LINT_TAG B70F1E03E6531B72BBD6EFC1058814272883CD5F3CABD482CB1EDF1C32A96442
+// LINT_TAG BDB359F864F620FDB1726C4D333CF8FE21A9E23FAE5378CC1789495285F05E6F
 
 package com.tiptech.tipqaservices.dto;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
@@ -19,6 +20,7 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
     private GOperation gOperationResponse;
     private SnSpecInstructions snSpecInstructionsResponse;
     private GPlanAppr gPlanApprResponse;
+    private GWorkOrders gWorkOrderResponse;
 
     public GManufacturingPlan getgManufacturingPlanResponse() {
         return gManufacturingPlanResponse;
@@ -60,6 +62,12 @@ public class UpdateReadyForApprovalStatusResponseDTO extends BaseDTO{
         this.gPlanApprResponse = gPlanApprResponse;
     }
 
-   
+    public GWorkOrders getgWorkOrderResponse() {
+        return gWorkOrderResponse;
+    }
+
+    public void setgWorkOrderResponse(GWorkOrders gWorkOrderResponse) {
+        this.gWorkOrderResponse = gWorkOrderResponse;
+    }
 }
 

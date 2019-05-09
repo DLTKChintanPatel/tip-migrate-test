@@ -7841,3 +7841,4 @@ THE_MANUFACTURING_PLAN_ASSOCIATED_TO_THIS_PART_NUMBER_IS_UNDER_REVISION_AND_NO_R
 WORK_ORDER_APPROVAL = Work Order Approval
 THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST = The Routing Associated to this Manufacturing Plan has been applied to the following released work orders %1%
 HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING = Warning. The Operation Code is currently associated to one or more active Routing (DATA) and cannot be deleted
+PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING = Please enter a Plan Approval Type before continuing

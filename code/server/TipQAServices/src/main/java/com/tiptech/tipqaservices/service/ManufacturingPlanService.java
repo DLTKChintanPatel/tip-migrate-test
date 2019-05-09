@@ -1,4 +1,4 @@
-// LINT_TAG A7DE3B59E77399B74FAD736500E751E9E0E296661DB06EB6E82C7203C501773F
+// LINT_TAG E1BE0F4B577B0DCF953CA87D63887AF94F3794B617D5ADCD215EC5F53C8F414F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1500,6 +1500,21 @@ public class ManufacturingPlanService {
                          gPlanAppr.setSpecInstSn(snSpecInstructionsResponse.getSpecInstSn());
                          gPlanAppr.setItemValue(snSpecInstructionsResponse.getOperationCode());
                          response.setSnSpecInstructionsResponse(snSpecInstructionsResponse);
+                         break;
+                     case "WORK ORDER":
+                         GWorkOrders gWorkOrderResponse
+                                 = manufacturingPlanDAO.updateGWorkOrders(
+                                 request.itemValue,
+                                 request.planNumber,
+                                 request.planRivision,
+                                 request.businessUnit,
+                                 userInfo.getLoginId(),
+                                 session);
+                         rivision = String.valueOf(gWorkOrderResponse.getRouteRev());
+                         gPlanAppr.setApprovedBy(gWorkOrderResponse.getWhoModifiedRouting());
+                         gPlanAppr.setTransactedBy(gWorkOrderResponse.getWhoModifiedRouting());
+                         gPlanAppr.setItemValue(String.valueOf(gWorkOrderResponse.getWorkOrder()));
+                         response.setgWorkOrderResponse(gWorkOrderResponse);
                          break;
                      default:
                          break;
