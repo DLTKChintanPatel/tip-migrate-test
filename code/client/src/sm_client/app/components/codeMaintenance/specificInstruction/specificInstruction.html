@@ -1,7 +1,7 @@
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-3 col-sm-3">
             <h4>{{ vm.vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -10,7 +10,8 @@
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
         </div>
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-5 col-sm-5">
+            <button class="btn" title="Refresh" ng-click="vm.refreshSpecificInstructionsList()" ng-disabled="vm.domain.isDataModified" ng-hide="{{vm.hideRefreshBtn}}"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -38,7 +39,7 @@
             </div>
             <div ng-hide="vm.domain.hideField.planNumber" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly>
             </div>
         </div>
 
@@ -57,11 +58,11 @@
             </div>
             <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly>
             </div>
             <div ng-hide="vm.domain.hideField.approvalType" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
-                <input type="text" class="form-control" ng-readonly="">
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly>
             </div>
         </div>
 
@@ -72,11 +73,11 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].WORK_ORDER}}</label>
-                <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div ng-hide="vm.domain.hideField.planRevision" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].PLAN_REVISION}}</label>
-                <input type="text" class="form-control" ng-readonly="">
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planRevision" readonly>
             </div>
         </div>
     </div>

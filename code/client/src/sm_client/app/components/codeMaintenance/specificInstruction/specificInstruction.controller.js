@@ -1,4 +1,4 @@
-// LINT_TAG C16EB264D40A14453E3A520953E72EF1CE6CF27AB867A6D92600DD3B05CFCFF8
+// LINT_TAG FE2A2F37B3FE540F25C8193622FA21FE9DAAB63D5703756C97CC8BDCB9CF30AB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,7 +24,7 @@ class SpecificInstructionController extends ComponentController {
         }
 
         this.domain.accessType = this.userData.menuAccessMap
-                    .MDfrmSpecificInstructions953.accessType == 'E' ? false : true;
+            .MDfrmSpecificInstructions953.accessType == 'E' ? false : true;
 
         this.isFromMfgPlan = this.$state.current.name
             .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
@@ -34,9 +34,18 @@ class SpecificInstructionController extends ComponentController {
             this.approvalStateUrl = "app.codemaintenance.specificinstructionapprovals";
         }
 
-        this.hideAddToPlan = !this.isInMfgPlanSpecificInstruction();
+        this.hideRefreshBtn = false;
+        if (!this.isInMfgPlanSpecificInstruction()) {
+            this.hideRefreshBtn = true;
+            this.hideAddToPlan = true;
+            this.mdManufacturingPlanDomain = {};
+        }
 
         this.initStateForManufacturingPlan();
+    }
+
+    refreshSpecificInstructionsList() {
+        this.specificInstructionScope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 
     isInMfgPlanSpecificInstruction() {

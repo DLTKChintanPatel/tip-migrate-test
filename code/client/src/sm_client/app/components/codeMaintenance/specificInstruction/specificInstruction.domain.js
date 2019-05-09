@@ -1,4 +1,4 @@
-// LINT_TAG F9CE7DABFF0FE175E4489AB23A0CC1EE7DD65079D719225B96113F68A2BF645D
+// LINT_TAG C87076D922AF47760DEEDB0732071A94102AAE44637ACBCB27751472795C056B
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -48,6 +48,10 @@ class SpecificInstructionDomain {
         this.createNewDisable = true;
         this.deleteDisable = true;
         this.saveDataDisable = false;
+        // WR-2019-MFG-PLAN-0031.07
+        if (this.currentSelectedSpecificInstructionRecord.planNumber) {
+            this.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
+        }
     }
 
     static factory () {

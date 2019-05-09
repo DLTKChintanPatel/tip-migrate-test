@@ -1,4 +1,4 @@
-// LINT_TAG EC21010FA3E0AC60D56A687744C7ABF88DEF1FF49D33B16B056227DFC8878AC2
+// LINT_TAG F90F94939C10D8A612EEEA850772FC9F649D69E179E8277110B057F597B7D1BE
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -13,6 +13,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain = specificInstructionDomain;
         this.dataService = dataService;
         this.domain.reactivateDisable = false;
+        this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initAttachmentBars();
         this.initializeVariables();
         this.getSnSetUp ();
@@ -86,7 +87,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         };
         editorConfig.bindingOptions = {
             "readOnly": "vm.screenIsViewOnly",
-            "value": 'vm.specificInstructionRecord.specificInstruction'
+            "value":    'vm.specificInstructionRecord.specificInstruction'
         };
         return editorConfig;
     }
@@ -101,7 +102,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
-        this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus = "APPROVED";
+        if (this.isNullOrEmpty(this.mdManufacturingPlanDomain)
+            && this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+            && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber) {
+            this.specificInstructionRecord.planApprovalStatus = "NEW";
+        } else {
+            this.specificInstructionRecord.planApprovalStatus = "APPROVED";
+        }
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
         this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber) ? initialValues.partNumber : "");
@@ -115,6 +122,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
+        if (this.isNullOrEmpty(this.mdManufacturingPlanDomain)
+            && this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+            this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
+        }
         this.dateModified = "";
         if ( isForCopyHeader ) {
             this.specificInstructionRecord.stepOrder = this.originalSpecificInstruction.stepOrder;
@@ -180,6 +193,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.isCopyHeaderDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || !this.specificInstructionRecord.operationCode;
+        }
+        if (this.isInMfgPlanSpecificInstruction()) {
+            let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
+            let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            let specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
+            let condition = planApprovalStatus != 'NEW' || manufacturingPlansPlanNumber != specificInstructionsPlanNumber;
+            this.screenIsViewOnly |= condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
         this.specificInstructionAttachmentSettings.isViewOnly = this.screenIsViewOnly;
