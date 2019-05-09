@@ -1,4 +1,4 @@
-// LINT_TAG 661E6486EABAFD2D4B5D325457E7E1C3682CB07EEF5CDE77602564695BE194A4
+// LINT_TAG E40BC96D2AF4CE8C5A9E8105EAE386CCEF3B87B84AD29FB0FCE5DAFE407E73B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -494,7 +494,7 @@ public class WorkOrderService {
                     }
                 }
                 if(workOrderNew.getPlanNumber() != null) {
-                    workOrderNew.setPlanApprovalStatus("APPROVED");
+                    workOrderNew.setPlanApprovalStatus("NEW");
                 }
                 workOrderDAO.saveGWorkOrders(workOrderNew);
                 response.setWorkOrder(workOrderNew);
@@ -507,7 +507,7 @@ public class WorkOrderService {
             //Update Work Order
             workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
             if(workOrderNew.getPlanNumber() != null) {
-                workOrderNew.setPlanApprovalStatus("APPROVED");
+                workOrderNew.setPlanApprovalStatus("NEW");
             }
             workOrderDAO.saveGWorkOrders(workOrderNew);
             response.setWorkOrder(workOrderNew);
