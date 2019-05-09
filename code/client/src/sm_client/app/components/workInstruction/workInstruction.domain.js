@@ -1,4 +1,4 @@
-// LINT_TAG F1B8BF03A14499473D17134E6F2BFCA9881B1A6D1635B0F733101AAD23F9B258
+// LINT_TAG 88F70B50E560B2A2E19BF035AE3A34F7494BE64D8EDDD5933B33D8E66F79722
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -76,6 +76,14 @@ class WorkInstructionDomain {
         this.QEChoices = [];
 
         this.quickQueryEntry = false;
+
+        // wo step relation
+        this.newRecord = false;
+        this.recordEdited = false;
+        this.screenIsViewOnly = false;
+        this.workInstructions = {};
+        this.active = true;
+        this.moduleSetupCanEdit = false;
     }
 
     clear () {

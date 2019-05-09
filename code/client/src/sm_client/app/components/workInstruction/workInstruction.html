@@ -39,6 +39,12 @@
                             </span>
                         </div>
                     </div>
+                    <div class="col-sm-12  has-feedback" ng-hide="vm.domain.workInstructions.queryType == 'routing'">
+                        <label>{{vm.vari[0].APPROVAL_STATUS}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input" ng-disabled="true" ng-model="vm.domain.workInstructions.header.approvalStatus" capitalize="true"/>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="col-sm-4 col-xs-12" style="padding-top: 23px">
@@ -88,15 +94,15 @@
                         {{vm.vari[0].LIST}}
                     </a>
                 </li>
-                <li id="workInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType == 'routing'">
+                <li id="workInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'routing'">
                     <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].OPERATION_STEP_RELATION}}
                     </a>
                 </li>
-                <li id="workorderInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'routing'">
-                    <a id="sfe_workorderinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workorderinstructionsteprelation"
+                <li id="workOrderOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'workOrder'">
+                    <a id="sfe_workorder_operationsteprelation" ng-attr-title="'Work Order Operation Step Relation'" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].OPERATION_STEP_RELATION}}

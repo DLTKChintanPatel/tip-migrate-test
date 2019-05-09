@@ -1,4 +1,4 @@
-// LINT_TAG 1786FA89AA8565DFD29D93E6DA202B67236C0542647B2B1747ED84D59BDA2B6E
+// LINT_TAG 53045484589592E7BE9A39AF7164A9CB6A97BADB5167AAB4B7809B4B3C1C4A49
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,7 +22,7 @@ import workInstructionSpecificCriteria from './workInstructionSpecificCriteria/w
 import massUpdateWorkOrder from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder';
 import massUpdateRoute from './workInstructionModals/massUpdateRoute/massUpdateRoute';
 import traceableConfiguration from "../traceableConfiguration/traceableConfiguration";
-import woOpStepRel from './workOrderworkInstructionStepRelation/woOpStepRel';
+import workOrderStepRelation from './workOrderStepRelation/workOrderStepRelation';
 
 let workInstruction = angular.module('app.workinstruction', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'workorderfindform', 'routecodefindform', 'partnumberfindform',
@@ -30,7 +30,7 @@ let workInstruction = angular.module('app.workinstruction', [
     workInstructionSpecificInstructions.name, workInstructionSpecificCriteria.name, traceableConfiguration.name,
     massUpdateWorkOrder.name,
     massUpdateRoute.name,
-    woOpStepRel.name,
+    workOrderStepRelation.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

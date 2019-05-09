@@ -1,4 +1,4 @@
-// LINT_TAG EF7819C69022EC8409AB33D095937180EFDCDA22971AE1F3AD9D371CF8A8A97B
+// LINT_TAG 44B804FEC2E614258A8D4689F8C1D03072ED974B21600FBDDE9DCDB2789EB94E
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -14,6 +14,7 @@ class WorkInstructionController extends ComponentController {
 
         this.dataService = dataService;
         this.domain = workinstructiondomain;
+        this.workInstructionService = workInstructionService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.workOrderMRUValues = [];
@@ -35,9 +36,16 @@ class WorkInstructionController extends ComponentController {
         $scope.$on( 'OPERATION_CHANGED', function () {
             self.activate();
         } );
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+
+        // set moduleSetup parameter
+        this.workInstructionService.getCanUserModifyWorkOrder(this.userData.businessUnit, this.userData.consolidatedSecurityGroup.securityGroup)
+            .then(result => {
+                this.domain.screenIsViewOnly = !result;
+                this.domain.moduleSetupCanEdit = result;
+            });
     }
 
     activate () {
@@ -48,7 +56,7 @@ class WorkInstructionController extends ComponentController {
 
     setHeader () {
         // this.domain.workInstructions.header = {};
-        switch( this.domain.workInstructions.queryType ) {
+        switch ( this.domain.workInstructions.queryType ) {
             case "routing":
                 if ( this.domain.workInstructions.selectedRouting ) {
                     this.domain.workInstructions.header.routeCode = angular.copy(this.domain.workInstructions.selectedRouting.routeCode);
@@ -66,7 +74,7 @@ class WorkInstructionController extends ComponentController {
                 }
                 break;
             default:
-                $log.info( "We somehow have not picked a queryType.")
+                $log.info( "We somehow have not picked a queryType.");
                 break;
         }
     }
@@ -87,11 +95,11 @@ class WorkInstructionController extends ComponentController {
     getRoutingStepRelation ( req ) {
         let deferred = this.$q.defer();
         let params = {
-            "businessUnit":         this.userData.businessUnit,
-            "routeCode":            req.routeCode,
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         req.routeCode,
             // "routeRev":             req.routeRev,
-            "routeNumber":          req.routeNumber,
-            "routingSequenceId":    req.routingSequenceId
+            "routeNumber":       req.routeNumber,
+            "routingSequenceId": req.routingSequenceId
         };
         this.dataService.getRoutingStepRelation( params )
             .then( data => {
@@ -102,13 +110,13 @@ class WorkInstructionController extends ComponentController {
                     deferred.reject(false);
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.operationSteps;
-                    this.domain.workInstructions.header.routingNumber = data.data.gRouteCode ? data.data.gRouteCode.routeNumber : null
+                    this.domain.workInstructions.header.routingNumber = data.data.gRouteCode ? data.data.gRouteCode.routeNumber : null;
                     // setTimeout(function(){$("#routingNumber").val(this.domain.workInstructions.header.routingNumber)},100);
                     // this.navigateToOpStepTab();
-                    deferred.resolve(true)
+                    deferred.resolve(true);
                 }
             } );
-            return deferred.promise
+        return deferred.promise;
     }
 
     getWoStepRelation ( req ) {
@@ -129,10 +137,10 @@ class WorkInstructionController extends ComponentController {
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOpStepList;
                     // this.navigateToOpStepTab();
-                    deferred.resolve(true)
+                    deferred.resolve(true);
                 }
             } );
-            return deferred.promise
+        return deferred.promise;
     }
 
     clearSpecificInstructionDomain () {
@@ -154,8 +162,8 @@ class WorkInstructionController extends ComponentController {
             "workOrder":     selectedRecord ? selectedRecord.workOrder : null,
             "stepOrder":     selectedOpStep.stepOrder,
             "stepOrderSub":  selectedOpStep.stepOrderSub,
-            "routeCode": selectedRecord.routeCode,
-            "routeNumber": selectedRecord.routeNumber,
+            "routeCode":     selectedRecord.routeCode,
+            "routeNumber":   selectedRecord.routeNumber,
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
@@ -165,37 +173,37 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
-                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList) 
+                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList)
                         || this.domain.workInstructions.specificInstructionList.length == 0) {
-                            if (this.domain.workInstructions.queryType == 'routing') {
-                                params.routeCode = null;
-                                params.routeNumber = null;
-                                this.dataService.getWorkInstructionList(params).then(result => result.data)
-                                    .then(data2 => {
-                                        this.domain.workInstructions.specificInstructionList =data2.specInstructionList;
-                                        this.scope.$broadcast('OP_STEP_CHANGED');
-										if(navigate) {
-											this.navigateToSpecificInstructionTab();
-										}
-                                    });
-                            } else {
-                                params.workOrder = null;
-                                params.routeCode = selectedRecord.templateRouteCodeUsed;
-                                params.routeNumber = selectedRecord.templateRouteNumberUsed;
-                                this.dataService.getWorkInstructionList(params).then(result => result.data)
-                                    .then(data2 => {
-                                        this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
-                                        this.scope.$broadcast('OP_STEP_CHANGED');
-                                        if(navigate) {
-											this.navigateToSpecificInstructionTab();
-										}
-                                    });
-                            }
+                        if (this.domain.workInstructions.queryType == 'routing') {
+                            params.routeCode = null;
+                            params.routeNumber = null;
+                            this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                .then(data2 => {
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.scope.$broadcast('OP_STEP_CHANGED');
+                                    if (navigate) {
+                                        this.navigateToSpecificInstructionTab();
+                                    }
+                                });
+                        } else {
+                            params.workOrder = null;
+                            params.routeCode = selectedRecord.templateRouteCodeUsed;
+                            params.routeNumber = selectedRecord.templateRouteNumberUsed;
+                            this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                .then(data2 => {
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.scope.$broadcast('OP_STEP_CHANGED');
+                                    if (navigate) {
+                                        this.navigateToSpecificInstructionTab();
+                                    }
+                                });
+                        }
                     } else {
                         this.scope.$broadcast( 'OP_STEP_CHANGED' );
-                        if(navigate) {
-							this.navigateToSpecificInstructionTab();
-						}
+                        if (navigate) {
+                            this.navigateToSpecificInstructionTab();
+                        }
                     }
                 }
             } );
@@ -218,9 +226,9 @@ class WorkInstructionController extends ComponentController {
     openPartNumberFindForm (routeCode, pnData) {
         if ( this.domain.workInstructions.queryType == 'routing' ) {
             this.pnData = [];
-            if(routeCode){
+            if (routeCode) {
                 this.pnQueryRouteCode = routeCode;
-                this.pnData = pnData
+                this.pnData = pnData;
             }
             openPartNumberFindForm( this, true );
         }
@@ -245,7 +253,7 @@ class WorkInstructionController extends ComponentController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if ( rows && rows.length > 0 ) {
             this.domain.workInstructions.selectedRouting.partNumber = rows[0].partNumber;
-            this.domain.workInstructions.selectedRouting.partRevision = rows[0].partRevision
+            this.domain.workInstructions.selectedRouting.partRevision = rows[0].partRevision;
             this.setHeader();
         }
     }
@@ -261,12 +269,12 @@ class WorkInstructionController extends ComponentController {
 
     refresh ( type ) {
         let header = {
-            "routeCode":  angular.copy( this.domain.workInstructions.header.routeCode ),
-            "workOrder":  angular.copy( this.domain.workInstructions.header.workOrder ),
-            "partNumber": angular.copy( this.domain.workInstructions.header.partNumber ),
-            "partRevision": angular.copy( this.domain.workInstructions.header.partRevision ),
+            "routeCode":         angular.copy( this.domain.workInstructions.header.routeCode ),
+            "workOrder":         angular.copy( this.domain.workInstructions.header.workOrder ),
+            "partNumber":        angular.copy( this.domain.workInstructions.header.partNumber ),
+            "partRevision":      angular.copy( this.domain.workInstructions.header.partRevision ),
             "routingSequenceId": angular.copy( this.domain.workInstructions.header.routingSequenceId ),
-            "routingNumber": angular.copy( this.domain.workInstructions.header.routingNumber )
+            "routingNumber":     angular.copy( this.domain.workInstructions.header.routingNumber )
         };
         this.queryData = [];
         this.dataObject = [];
@@ -280,18 +288,17 @@ class WorkInstructionController extends ComponentController {
             this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
         } else {
             this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
-            this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId
+            this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
         }
         header.businessUnit = this.userData.businessUnit;
-        if(type == "routing"){
+        if (type == "routing") {
             this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting).then(() =>{
                 this.navigateToOpStepTab();
-            })
-        }
-        else{
+            });
+        } else {
             this.getWoStepRelation(this.domain.workInstructions.selectedWo).then(() =>{
                 this.navigateToOpStepTab();
-            })
+            });
         }
 
         // this.dataService.getSpecificInstructionQueryResult( header )
@@ -309,14 +316,14 @@ class WorkInstructionController extends ComponentController {
         //     } );
     }
 
-    // Mass Update 
+    // Mass Update
     massUpdate() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
             openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
         } else if (this.domain.workInstructions.queryType == 'routing') {
             openRouteCodeFindForm(this, true, true);
             angular.element('#routeCodeQuery').modal('show');
-}
+        }
     }
 
     routeCodeFindFormGridMultipleClickOK(data) {
@@ -337,14 +344,10 @@ class WorkInstructionController extends ComponentController {
             ) {
                 if (this.domain.workInstructions.queryType == 'workOrder' &&
                     !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.workOrder)) {
-
                     flag = true;
-
                 } else if (this.domain.workInstructions.queryType == 'routing' &&
                     !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.routeCode)) {
-
                     flag = true;
-
                 }
             }
         }
