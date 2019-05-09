@@ -1,4 +1,4 @@
-// LINT_TAG 4EA02D637230C0E0F80492D08D5ECF3CD96164567D1E73E5450F08FDB29C103B
+// LINT_TAG 33AEF5364F3B3FA22D9219EF464DE8278E990A62076B50AE01230C11D366BE07
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -10,6 +10,7 @@ import {
 import {
     openPartNumberFindForm
 } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import $log from 'hlog';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -345,6 +346,24 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             this.domain.currentSelectedRecord.planningApprovalType = this.selectedPlanningApprovalType;
             this.saveData(true);
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if (this.domain.recordEdited) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
