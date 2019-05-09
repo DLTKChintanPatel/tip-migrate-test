@@ -1,4 +1,4 @@
-// LINT_TAG 90D16F78B47C3D6E60BCD7BFDFC702BD475332F5147F5F38D84256F96400FB9E
+// LINT_TAG F47AE68EB73A366AAD5CA08DF84B023CFF2BA2F73AE69906769406A2E0750F89
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -12,7 +12,7 @@ import {
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class TraceableBOMLowerRelController extends TraceableBOMController {
-	constructor ( traceableBOMLowerRelService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
+    constructor ( traceableBOMLowerRelService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
         super( 'traceableBOMLowerRel', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         let self = this;
         this.scope = $scope;
@@ -20,7 +20,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.parentScope = $scope.$parent.$parent;
         this.domain = traceablebomdomain;
         this.stateName = $state.current.name;
-        this.dataService = dataService
+        this.dataService = dataService;
         this.state = $state;
         this.stateParams = $stateParams;
         this.location = $location;
@@ -48,8 +48,8 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         } );
         this.loadMapSource();
 
-		this.loadData();
-		this.initAttachmentBars();
+        this.loadData();
+        this.initAttachmentBars();
     }
 
     loadData() {
@@ -58,12 +58,12 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     loadMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.traceableBOMLowerRelGridData.slice(),
-            paginate: false
-        })
+            "store":    this.domain.traceableBOMLowerRelGridData.slice(),
+            "paginate": false
+        });
     }
 
-    setRecord(record){
+    setRecord(record) {
         this.domain.currentSelectedLowerRecord = record;
         this.changeSelectedRow();
     }
@@ -102,17 +102,17 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.editing = {
-            mode: "cell",
-        }
+            "mode": "cell",
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -131,14 +131,13 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                     e.component.selectRowsByIndexes(0);
                     self.traceableBOMLowerRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.traceableBOMLowerRowData) {
-                        this.domain.currentSelectedLowerRecord = self.traceableBOMLowerRowData
+                        this.domain.currentSelectedLowerRecord = self.traceableBOMLowerRowData;
                         this.domain.currentSelectedLowerRecordOriginalData = angular.copy(this.domain.currentSelectedLowerRecord);
                         this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.indexOf(self.traceableBOMLowerRowData);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
-                
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -152,7 +151,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                             self.domain.traceableBOMLowerGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordLowerIndex = items.indexOf(self.domain.currentSelectedLowerRecord);
-                                if(newCurrentRecordLowerIndex === -1) {
+                                if (newCurrentRecordLowerIndex === -1) {
                                     self.domain.currentRecordLowerIndex = 0;
                                     self.setRecord(self.domain.traceableBOMLowerGridResults[self.domain.currentRecordLowerIndex]);
                                     self.changeSelectedRow();
@@ -160,7 +159,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -178,13 +177,13 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 this.changeSelectedRow();
             }
         };
-        
+
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'llPartNumber' || col.dataField === 'phantomNextAssembly') {
                     col.cellTemplate = (container, options) => {
@@ -194,9 +193,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                             container.append(`${""} `);
                         }
                         const lookupMethodMap = {
-                            llPartNumber: 'lookupPartNumber',
-                            phantomNextAssembly: 'lookupPhantomNextAssembly'
-                        }
+                            "llPartNumber":        'lookupPartNumber',
+                            "phantomNextAssembly": 'lookupPhantomNextAssembly'
+                        };
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
                     };
                 }
@@ -205,7 +204,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         gridConfig.onRowUpdated = (e) => {
             self.domain.lowerRelDataEdited = true;
             self.saveDeleteEnabled = false;
-        }
+        };
         gridConfig.onEditingStart = (e) => {
             if (this.traceableOnly) {
                 e.cancel = true;
@@ -226,7 +225,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 self.domain.lowerRelDataEdited = true;
                 e.row.data[e.dataField] = args.value;
             };
-        }
+        };
 
         return gridConfig;
     }
@@ -234,40 +233,40 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     lookupPartNumber(rowIndex) {
         this.partFindDataField = 'llPartNumber';
         $log.info("lookupPartNumber");
-        openPartNumberFindForm(this, true)
+        openPartNumberFindForm(this, true);
     }
 
     lookupPhantomNextAssembly() {
         this.partFindDataField = 'phantomNextAssembly';
         $log.info("lookupPartNumber");
-        openPartNumberFindForm(this, true)
+        openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK([row]) {
+    partNumberFindFormGridClickOK([ row ]) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (row) {
             if (this.partFindDataField === 'llPartNumber') {
                 const partFieldMap = {
-                    llPartNumber: row.partNumber,
-                    llPartRev: row.partRevision,
-                    partDesc: row.partDesc,
-                    externallyManged: row.externallyManged,
-                    partCriticalityCode: row.partCriticalityCode,
-                    traceBySerialNumber: row.traceBySerialNumber,
-                    traceByDateCode: row.traceByDateCode,
-                    traceByHeatCode: row.traceByHeatCode,
-                    traceByLotCode: row.traceByLotCode,
-                    traceByReceiverNumber: row.traceByReceiverNumber,
-                    traceByShelfLife: row.traceByShelfLife,
-                    traceByTraceCode: row.traceByTraceCode,
-                    traceByUid: row.traceByUid,
-                    traceByWorkOrder: row.traceByWorkOrder,
-                    timeControlledItem: row.timeControlledItem,
-                    lifeCycleDuration: row.lifeCycleDuration,
-                    softwareRequired: row.softwareRequired,
-                    softwareType: row.softwareType,
-                    itemType: row.itemType,
-                    partPlanner: row.partPlanner
+                    "llPartNumber":          row.partNumber,
+                    "llPartRev":             row.partRevision,
+                    "partDesc":              row.partDesc,
+                    "externallyManged":      row.externallyManged,
+                    "partCriticalityCode":   row.partCriticalityCode,
+                    "traceBySerialNumber":   row.traceBySerialNumber,
+                    "traceByDateCode":       row.traceByDateCode,
+                    "traceByHeatCode":       row.traceByHeatCode,
+                    "traceByLotCode":        row.traceByLotCode,
+                    "traceByReceiverNumber": row.traceByReceiverNumber,
+                    "traceByShelfLife":      row.traceByShelfLife,
+                    "traceByTraceCode":      row.traceByTraceCode,
+                    "traceByUid":            row.traceByUid,
+                    "traceByWorkOrder":      row.traceByWorkOrder,
+                    "timeControlledItem":    row.timeControlledItem,
+                    "lifeCycleDuration":     row.lifeCycleDuration,
+                    "softwareRequired":      row.softwareRequired,
+                    "softwareType":          row.softwareType,
+                    "itemType":              row.itemType,
+                    "partPlanner":           row.partPlanner
                 };
                 Object.assign(this.domain.currentSelectedLowerRecord, partFieldMap);
             } else if (this.partFindDataField === 'phantomNextAssembly') {
@@ -281,7 +280,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         dataGrid.selectRows(this.domain.currentSelectedLowerRecord, false);
     }
 
-	initAttachmentBars () {
+    initAttachmentBars () {
         this.commentsAttachSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "SN",
@@ -296,7 +295,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
         this.setupAttachBars( this.commentsAttachSettings );
     }
-    
+
     /**
      * This method is used to configure and setup attachment bars
      */
@@ -312,14 +311,15 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     newRecord() {
         const newRecord = {
-            snBomLowerPk: 0,
-            llUlsn: this.domain.currentSelectedRecord.ulsn,
-            llPartNumber: '',
-            llOrder: 1,
-            llQuantity: 1,
-            llComponentReleaseDate: null,
-            llComponentRelease: 'T',
-            llComponentLnNumber: 0
+            "snBomLowerPk":           0,
+            "llUlsn":                 this.domain.currentSelectedRecord.ulsn,
+            "llPartNumber":           '',
+            "llOrder":                1,
+            "llQuantity":             1,
+            "llComponentReleaseDate": null,
+            "llComponentRelease":     'T',
+            "llComponentLnNumber":    0,
+            "businessUnit":           this.userData.businessUnit
         };
         this.domain.traceableBOMLowerRelGridData.push(newRecord);
         this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.length - 1;
@@ -334,11 +334,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.domain.traceableBOMLowerRelGridData.splice(
-                        this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
-                        1
-                    );
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
+                        1);
                     this.loadMapSource();
                     this.saveDeleteEnabled = false;
                 }
@@ -363,14 +361,11 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     cancelCurrentChange() {
         if (this.domain.currentSelectedLowerRecord && this.domain.currentSelectedLowerRecord.snBomLowerPk === 0) {
-            this.domain.traceableBOMLowerRelGridData.splice(
-                this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
-                1
-            );
+            this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
+                1);
         } else {
             this.domain.traceableBOMLowerRelGridData[this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord)] = angular.copy(this.orgSelectRowStatus);
             this.domain.currentSelectedLowerRecord = angular.copy(this.orgSelectRowStatus);
-
         }
         this.saveDeleteEnabled = true;
     }
@@ -447,6 +442,5 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         return deferred.promise;
     }
 }
-
 
 export default TraceableBOMLowerRelController;
