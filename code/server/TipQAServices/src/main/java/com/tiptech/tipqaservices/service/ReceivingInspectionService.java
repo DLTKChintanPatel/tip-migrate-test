@@ -1,4 +1,4 @@
-// LINT_TAG 1DB6F96AACDA9E213F796989A331E6DAA2C936B023CD94319C04B02C7960810
+// LINT_TAG D9BA75BCF95CF507E4D954E87C6A205E190456E3E0B6B7C99E832C73A57A5E73
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3371,7 +3371,8 @@ public class ReceivingInspectionService {
         riSetup.setRisetupSn(sn);
         //
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             // save riSetup
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -3409,10 +3410,12 @@ public class ReceivingInspectionService {
             }
 
             tx.commit();
+            session.close ();
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             if(tx != null) {
                 tx.rollback();
+                session.close();
             }
             throw e;
         }
