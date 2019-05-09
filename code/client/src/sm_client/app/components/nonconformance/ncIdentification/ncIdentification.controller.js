@@ -1,4 +1,4 @@
-// LINT_TAG 65C1B60C86C4FA1FD75404F133CB4BE9467C93D4D99611179CA35B8985069D80
+// LINT_TAG DA14EAA846D577AD95FBBC51786CB39CFFA4AC2703CB7917FF2BA318E4977A20
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1711,6 +1711,7 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
         self.ncType.woValidate = self.lookUpUIElementById.workOrder.validationType;
         self.ncType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked ? "T" : "F";
+        self.ncType.siteCodeValidate = self.lookUpUIElementById.siteCode.validationType;
         self.ncType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
         self.ncType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
         self.ncType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
@@ -2039,9 +2040,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         },
         {
             "id":                      "workSupervisor",
@@ -2123,9 +2124,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   true,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         },
         {
             "id":                      "stepOrderSub",
@@ -2139,9 +2140,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   true,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         },
         {
             "id":                      "workCenter",
@@ -2464,9 +2465,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "openProductGroupFindForm",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         },
         {
             "id":                      "productSubgroup",
@@ -2481,9 +2482,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "openProductSubGroupFindForm",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         },
         {
             "id":                      "ncEndItemSn",
@@ -2585,7 +2586,7 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": true
         },
         {
             "id":                      "ncDrawRev",
@@ -2813,7 +2814,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncToolNum",
             "ngChangeEventName":       "dataModified",
-            "isLockIconVisible":       true,
+            "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
