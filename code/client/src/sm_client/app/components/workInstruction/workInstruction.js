@@ -22,6 +22,7 @@ import workInstructionSpecificCriteria from './workInstructionSpecificCriteria/w
 import massUpdateWorkOrder from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder';
 import massUpdateRoute from './workInstructionModals/massUpdateRoute/massUpdateRoute';
 import traceableConfiguration from "../traceableConfiguration/traceableConfiguration";
+import workOrderApproval from '../workInstruction/workOrderApproval/workOrderApproval';
 import workOrderStepRelation from './workOrderStepRelation/workOrderStepRelation';
 
 let workInstruction = angular.module('app.workinstruction', [
@@ -31,6 +32,7 @@ let workInstruction = angular.module('app.workinstruction', [
     massUpdateWorkOrder.name,
     massUpdateRoute.name,
     workOrderStepRelation.name,
+    workOrderApproval.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

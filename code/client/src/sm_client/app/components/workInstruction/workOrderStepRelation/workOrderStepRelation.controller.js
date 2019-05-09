@@ -48,15 +48,7 @@ class WOOpStepRelController extends MasterDataController {
         //  })
 
 
-        // var self = this;
-        // if (this.vari) {
-        //     this.gridListConfig = this.getListGridConfigs(this);
-        // } else {
-        //     $scope.$on('LANGUAGE_READY', function () {
-        //         self.vari = self.dataService.returnLanguage();
-        //         self.gridListConfig = self.getListGridConfigs(self);
-        //     });
-        // }
+        this.gridListConfig = this.getListGridConfigs(this);
 
         this.stepOrderAttachSettings = {
             "isViewOnly": false,
@@ -574,7 +566,6 @@ class WOOpStepRelController extends MasterDataController {
             }
             else {
                 this.operationCodes = data.data.operationList;
-                this.gridListConfig = this.getListGridConfigs();
             }
         });
     }

@@ -20,6 +20,7 @@ class WorkInstructionController extends ComponentController {
         this.workOrderMRUValues = [];
         this.routeCodeMRUValues = [];
         this.partNumberMRUValues = [];
+        this.planApprovalTypes = [];
         this.scope = $scope;
 
         if ( !this.domain.workInstructions ) {
@@ -52,8 +53,37 @@ class WorkInstructionController extends ComponentController {
         this.workOrderMRUValues = this.dataService.getMRUList( 'workOrderMRU' );
         this.routeCodeMRUValues = this.dataService.getMRUList( 'routeCodeMRU' );
         this.partNumberMRUValues = this.dataService.getMRUList( 'partNumberMRU' );
+        this.dataService.getPlanningApprovalTypeList({
+            businessUnit: this.userData.businessUnit,
+            active: true
+        })
+            .then(data => {
+                this.planApprovalTypes = data.data.approvalList
+                    .map(approval => approval.planningApprovalType)
+                    .sort();
+            });
     }
 
+    allowApprovalTab() {
+        if (this.$state.current.name.includes('app.workinstruction.workinstructionquery')) {
+            return false;
+        }
+        if (this.domain.workInstructions.queryType == 'routing') {
+            if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber) {
+                return true;
+            } else {
+                return false;
+            }
+
+        } else {
+            if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planNumber) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+    
     setHeader () {
         // this.domain.workInstructions.header = {};
         switch ( this.domain.workInstructions.queryType ) {

@@ -27,6 +27,7 @@ class WorkInstructionDomain {
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
         this.enums = new Enums();
+        this.planningApprovalType = null;
 
         this.infoTI = {
             "queryType":      'SFE_TI',

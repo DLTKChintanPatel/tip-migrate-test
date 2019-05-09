@@ -193,24 +193,30 @@ class GaApprovalsController extends ComponentController {
     }
 
     readyForApproval() {
-        let params = {
-            "specInstSn":            this.specInstSn,
-            "planItem":              this.planItem,
-            "planNumber":            this.planNumber,
-            "planRivision":          this.planRevision,
-            "businessUnit":          this.businessUnit,
-            "itemValue":             this.itemValue,
-            "gPlanningApprovalType": this.planApprovalType,
-            "planRevision":          this.planRevision,
-        };
-        this.gaApprovalsService.readyForApproval(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                this.loadGAApprovalsGrid();
-                // load parent object
-            }
-        });
+        let d = $.Deferred();
+        if (!this.planApprovalType) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+        } else {
+            let params = {
+                "specInstSn": this.specInstSn,
+                "planItem": this.planItem,
+                "planNumber": this.planNumber,
+                "planRivision": this.planRevision,
+                "businessUnit": this.businessUnit,
+                "itemValue": this.itemValue,
+                "gPlanningApprovalType": this.planApprovalType,
+                "planRevision": this.planRevision,
+            };
+            this.gaApprovalsService.readyForApproval(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.loadGAApprovalsGrid();
+                    this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                }
+            });
+        }
     }
 
     addRequirement () {

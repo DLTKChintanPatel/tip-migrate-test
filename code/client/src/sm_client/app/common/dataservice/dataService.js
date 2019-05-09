@@ -7547,10 +7547,6 @@ class DataService {
         return this.doPut("cm/getGPlanApprovalGroupList", params);
     }
 
-    getPlanningApprovalTypeList(params) {
-        return this.doPut("cm/getPlanningApprovalTypeList", params);
-    }
-
     getGAApprovals(params) {
         return this.doPut('gd/getGPlanApprovalList', params);
     }

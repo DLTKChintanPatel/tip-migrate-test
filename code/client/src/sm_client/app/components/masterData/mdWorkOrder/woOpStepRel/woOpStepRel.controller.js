@@ -73,6 +73,8 @@ class WOOpStepRelController extends MasterDataController {
 
         this.setupAttachBars(this.stepOrderAttachSettings);
 
+        this.gridListConfig = this.getListGridConfigs();
+
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
             self.removeOrAddListeners(false);
@@ -580,7 +582,6 @@ class WOOpStepRelController extends MasterDataController {
             }
             else {
                 this.operationCodes = data.data.operationList;
-                this.gridListConfig = this.getListGridConfigs();
             }
         });
     }
