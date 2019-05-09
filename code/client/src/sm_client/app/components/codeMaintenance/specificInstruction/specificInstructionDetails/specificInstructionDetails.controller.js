@@ -84,8 +84,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 }
             });
         };
-        editorConfig.readOnly = 'vm.screenIsViewOnly';
         editorConfig.bindingOptions = {
+            "readOnly": "vm.screenIsViewOnly",
             "value": 'vm.specificInstructionRecord.specificInstruction'
         };
         return editorConfig;
@@ -176,7 +176,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
             this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
-            $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
