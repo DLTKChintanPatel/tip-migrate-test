@@ -1,4 +1,4 @@
-// LINT_TAG 8E3743C11E27582FAC611C2604B4E90E85408211C9339F26621D336B3E915FF3
+// LINT_TAG 840E174F7E152B3CF35E80AF942090335DF11CAD899C1267EAB2DCC3D0891B41
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -75,6 +75,20 @@ class GaApprovalsController extends ComponentController {
     activate () {
         super.activate();
         if ( this.businessUnit != null ) {
+            if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS") ) {
+                let params = {
+                    "planNumber":   this.planNumber,
+                    "planRevision": this.planRevision,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.gaApprovalsService.getMfgPlanByNumberAndRevision(params).then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (data.gManufacturingPlan) {
+                        this.planApprovalType = data.gManufacturingPlan.planApprovalType;
+                    }
+                });
+            }
             this.dateCompleted = new Date(this.parentObject.dateModified);
             this.commentsAttachSettings = {
                 "isViewOnly":          true,
@@ -84,7 +98,7 @@ class GaApprovalsController extends ComponentController {
                 "allowProprietary":    false,
                 "canShowProprietary":  false,
                 "businessUnit":        "",
-                "attachmentGrp":       0,
+                "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
                 "viewingDoc":          false
             };
 

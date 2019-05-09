@@ -11,7 +11,9 @@
         </div>
         <div class="row">
             <div class="col-md-3">
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.readyForApproval()" ng-disabled="vm.mdSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'NEW' " ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.readyForApproval()"
+                    ng-disabled="vm.mdSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'NEW' || !vm.planApprovalType"
+                    ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-md-3">
                 <input type="date" class="form-control" ng-model="vm.dateCompleted" readonly>
