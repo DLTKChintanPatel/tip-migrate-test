@@ -221,6 +221,7 @@ class AppController extends ComponentController {
         });
 
         Layout.init();
+
         this.dropdownSettings = {
             "scrollableHeight": '300px',
             "scrollable":       true,
@@ -3405,6 +3406,12 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.MASS_DOCUMENT_REASSIGNMENT,
                                     "url":        "app.massdocreassignment.massdocreassignmentquery",
+                                    "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
+                                    "accessType": this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
+                                },
+                                {
+                                    "name":       lang.MOTD,
+                                    "url":        "app.motd.motdlist",
                                     "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
                                     "accessType": this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
                                 }
