@@ -1,4 +1,4 @@
-// LINT_TAG E1BE0F4B577B0DCF953CA87D63887AF94F3794B617D5ADCD215EC5F53C8F414F
+// LINT_TAG A7DE3B59E77399B74FAD736500E751E9E0E296661DB06EB6E82C7203C501773F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1110,7 +1110,7 @@ public class ManufacturingPlanService {
     }
     
     
-    private List<String> getApprovalGroupsBySecurityGroup ( String loginId, String businessUnit ) {
+    public List<String> getApprovalGroupsBySecurityGroup ( String loginId, String businessUnit ) {
         List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp( loginId, businessUnit );
         List<String> allowedSecurityGroupList = new ArrayList<>();
         Set<String> allowedApprovalGroupsSet = new HashSet<>();

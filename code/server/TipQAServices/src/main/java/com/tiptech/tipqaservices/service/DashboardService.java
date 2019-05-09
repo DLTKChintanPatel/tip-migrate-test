@@ -1,4 +1,4 @@
-// LINT_TAG C34D6F3030BEE07FEA36FE1B1417FCEF7BA6CFB13025FF6682A23C0F8AB85B9B
+// LINT_TAG 40AE1F497F98D3056729615D6DB50220EC5EBDD9EC86F0ED1E40A5844F970280
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,16 +16,19 @@ import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
+import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
@@ -123,6 +126,12 @@ public class DashboardService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
+    
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -877,11 +886,44 @@ public class DashboardService {
         
         List<AcIds> users = accessControlDAO.getLoginIdRecords(session, logins);
         
+        List<AcIdsBum> acIdsBums = accessControlDAO.getAcidsBum(logins);
+        
         List<DashboardActionCountDTO> result = new ArrayList<>();
         
         if(logins != null && !logins.isEmpty()) {
             Map<String,Map<String,Integer>> mapMap;
             Map<String,Integer> userMap;
+            
+            List<String> allowedApprovalGroupsList = null;
+            if(acIdsBums != null ) {
+                for(AcIdsBum user : acIdsBums) {
+                    allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(user.getLoginid(), user.getBusinessUnit());
+                    List<String> businessUnitList = new ArrayList();
+                    businessUnitList.add(user.getBusinessUnit());
+                    
+                    //For Plan
+                    List<GPlanAppr> approvalListForPlan = manufacturingPlanDAO.getGPlanApprovalList("PLAN HEADER", null, null, 
+                    businessUnitList, false, null, null, allowedApprovalGroupsList)
+                            .stream()
+                            .filter(item -> !item.getPlanApprovalStatus().equals("APPROVED"))
+                            .collect(Collectors.toList());
+                    if(approvalListForPlan.size() > 0) {
+                        DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
+                        dto.setManufacturingPlanCount(approvalListForPlan.size());
+                    }
+                    
+                    //For Work Order
+                    List<GPlanAppr> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList("WORK ORDER", null, null, 
+                    businessUnitList, false, null, null, allowedApprovalGroupsList)
+                            .stream()
+                            .filter(item -> !item.getPlanApprovalStatus().equals("APPROVED"))
+                            .collect(Collectors.toList());
+                    if(approvalListForWorkOrder.size() > 0) {
+                        DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
+                        dto.setWorkOrderCount(approvalListForWorkOrder.size());
+                    }
+                }
+            }
             
             mapMap = gDashboardDAO.getNcCounts(session, logins);
             if(!mapMap.isEmpty()) {

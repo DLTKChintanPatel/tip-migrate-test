@@ -1,4 +1,4 @@
-// LINT_TAG 3ED0095FEF29C7AA89139A3F15A379F2608211534BC369AEB01110010218B4B2
+// LINT_TAG F166B0912EF839D6EB7A12EE7394974FEAA536D036ADFB1823331077CA641F61
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -21,12 +21,22 @@ public class DashboardActionCountDTO {
     private int ipCommCritCount;
     private int riCriteriaCount;
     private int riCommCritCount;
+    private int manufacturingPlanCount;
+    private int workOrderCount;
 
     public DashboardActionCountDTO() {
     }
 
     public String getLoginid() {
         return loginid;
+    }
+
+    public void setWorkOrderCount(int workOrderCount) {
+        this.workOrderCount = workOrderCount;
+    }
+
+    public int getWorkOrderCount() {
+        return workOrderCount;
     }
 
     public void setLoginid(String loginid) {
@@ -135,6 +145,14 @@ public class DashboardActionCountDTO {
 
     public void setRiCommCritCount(int riCommCritCount) {
         this.riCommCritCount = riCommCritCount;
+    }
+
+    public int getManufacturingPlanCount() {
+        return manufacturingPlanCount;
+    }
+
+    public void setManufacturingPlanCount(int manufacturingPlanCount) {
+        this.manufacturingPlanCount = manufacturingPlanCount;
     }
 
 }
