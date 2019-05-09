@@ -1,8 +1,9 @@
-// LINT_TAG B21040E2C3DE0BEACB7AE1074054A5EC2C20798D34F1449B59BD0BDFB6FA86D
+// LINT_TAG 8E402FDFAEBD32BF55AE3642581AB62AD48DDB060E4B2A0FAA5C7A10D93931C2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -551,6 +552,21 @@ public class ManufacturingPlanController {
             }
         }catch(Exception e) {
             response = new SavePlanApprovalCommentsRequestDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value ="gd/getManufacturingPlanForDashBoard", method = RequestMethod.PUT)
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(@RequestBody BaseRequestDTO request) {
+        ManufacturingPlanQueryListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getManufacturingPlanForDashBoard(request);
+            }
+        }catch(Exception e) {
+            response = new ManufacturingPlanQueryListResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

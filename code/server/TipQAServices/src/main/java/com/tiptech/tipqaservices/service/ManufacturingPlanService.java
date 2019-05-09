@@ -1,4 +1,4 @@
-// LINT_TAG 20A49E293D4123560C28DA166CFCF41F2CE6BDBEFC821F8C59AFA18DD5DADA88
+// LINT_TAG FD2E3BCE6009F75E7F45D6F878DFA09927C8AADF7DE5F823697DD5FB337E60A7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GdProjectToLogin;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -1650,6 +1651,15 @@ public class ManufacturingPlanService {
         }
         operation.setPlanningApprovalType(plan.getPlanningApprovalType());
         response.setgOperation(operation);
+        return response;
+    }
+    
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(BaseRequestDTO request) {
+        ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
+        List<String> allowedApprovalGroupsList = getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(userInfo.getBusinessUnit());
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, userInfo.getBusinessUnit(), businessUnitList));
         return response;
     }
 }

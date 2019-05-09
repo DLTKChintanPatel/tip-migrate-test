@@ -1,4 +1,4 @@
-// LINT_TAG 3B5884DCE83F571D2DB230E9685FCF6E50B1F0B666A9A12846F3A5104B54242F
+// LINT_TAG 95A69A40B6F48F92FB8203E12596341D94A12AA83F643028A67BEF839E223F4B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -227,6 +227,37 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION");
         sql.append("        AND G_ROUTE_CODE.R_STATUS = 'A'");
         sql.append("        AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList )");
+    }
+    
+    public List<ManufacturingPlanDTO> getManufacturingPlanForDashBoard(List<String> approvalGroup, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(4096);
+        addManufacturingPlanDTOSelectString(sql);
+        sql.append("        FROM G_MANUFACTURING_PLAN");
+        addManufacturingPlanDTOJoinString(sql);
+        sql.append("        INNER JOIN G_PLAN_APPR");
+        sql.append("        ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_PLAN_APPR.PLAN_NUMBER");
+        sql.append("        AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_PLAN_APPR.PLAN_REVISION");
+        sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_PLAN_APPR.BUSINESS_UNIT");
+        sql.append("        WHERE G_PLAN_APPR.PLAN_APPROVAL_STATUS != 'APPROVED'");
+        sql.append("        AND G_PLAN_APPR.PLAN_ITEM = 'PLAN HEADER'");
+        sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
+        sql.append("        AND G_PLAN_APPR.APPROVEDBY IN ( :approvalGroup )");
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("approvalGroup", approvalGroup);
+        
+        List<Objects[]> elements = query.list();
+        List<ManufacturingPlanDTO> manufacturingPlanList = new ArrayList();
+        for(Object[] element : elements) {
+            ManufacturingPlanDTO plan = new ManufacturingPlanDTO(element);
+            manufacturingPlanList.add(plan);
+        }
+        
+        return manufacturingPlanList;
     }
     
     public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
