@@ -424,6 +424,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         item.setPlanNumber(manufacturingPlan.getPlanNumber());
                         item.setPlanRevision(manufacturingPlan.getPlanRevision());
                         item.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+                        item.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
                         return item;
                     })
                     .collect(Collectors.toList());
