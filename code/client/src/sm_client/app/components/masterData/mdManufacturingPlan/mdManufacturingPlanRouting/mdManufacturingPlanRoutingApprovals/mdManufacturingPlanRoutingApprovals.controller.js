@@ -1,4 +1,4 @@
-// LINT_TAG 6DB31418679494B706899AA16EF45673F865636F5E2BB28C7BD04C95941D5AAD
+// LINT_TAG BBB192DEF0005081665BD8B006648FB1A3A09A6BD5FB4879F6813B971207D569
 'use strict';
 import $log from 'hlog';
 import RoutingController from '../mdManufacturingPlanRouting.controller';
@@ -16,6 +16,9 @@ class RoutingApprovalsController extends RoutingController {
         $scope.$on('ROUTING_CHANGED', function (event, arg) {
             $scope.$broadcast('APPROVAL_PARENT_RECORD_CHANGED');
         });
+    }
+    refreshParentData() {
+        this.getManufacturingPlanRouteCodeData();
     }
 }
 

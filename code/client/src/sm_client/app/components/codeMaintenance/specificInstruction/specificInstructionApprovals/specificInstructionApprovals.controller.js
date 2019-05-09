@@ -1,4 +1,4 @@
-// LINT_TAG A356091CBCD2BE24BCCC71550694F6E742F3D1162F9FB6C74E25C1238A2AC9D0
+// LINT_TAG 8E9005045179FECD6B96107A671B26DA52A2C76B2391C69AD8C90C4E143CAC5
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -13,6 +13,7 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;
         this.domain = specificInstructionDomain;
         this.vari = this.dataService.returnLanguage();
+        this.$scope = $scope;
         $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event, arg) {
             $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
             this.viewOnlyCheck();
@@ -23,11 +24,29 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
     viewOnlyCheck() {
         this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType;
         this.screenIsViewOnly = false;
-        if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I" 
-        || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit 
+        if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
+        || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
         || this.domain.accessType == "V" || !this.domain.accessType) {
             this.screenIsViewOnly = true;
         }
+    }
+
+    refreshParentData() {
+        let params = {
+            "specInstSn":   this.domain.currentSelectedSpecificInstructionRecord.specInstSn,
+            "planNumber":   this.domain.currentSelectedSpecificInstructionRecord.planNumber,
+            "planRevision": this.domain.currentSelectedSpecificInstructionRecord.planRevision,
+            "businessUnit": this.domain.currentSelectedSpecificInstructionRecord.businessUnit,
+        };
+        this.dataService.getSpecificInstructionBySn(params).then(result => result.data).then(data => {
+            if (data.message) {
+                console.log(data.message);
+            } else {
+                let inst = data.snSpecInstructions;
+                angular.merge(this.domain.currentSelectedSpecificInstructionRecord, inst);
+                this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
+            }
+        });
     }
 }
 

@@ -7579,6 +7579,14 @@ class DataService {
         return this.doPut("wo/workOrderApprovalValidate", params);
     }
 
+    getOperationCodeByPlanAndOperation(params) {
+        return this.doPut("gd/getOperationCodeByPlanAndOperation", params);
+    }
+
+    getSpecificInstructionBySn(params) {
+        return this.doPut("gd/getSpecificInstructionBySn", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

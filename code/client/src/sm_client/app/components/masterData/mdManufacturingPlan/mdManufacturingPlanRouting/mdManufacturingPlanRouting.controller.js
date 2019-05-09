@@ -1,4 +1,4 @@
-// LINT_TAG CEA82BB2A4C282E5F463503138947933CC994C4B9743E9ACB4DBC0085258B97C
+// LINT_TAG 325EE6B8E8FCFAF1CDECFE1D6F565676B4140070B6FE25363C9BBE4D793B9829
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -506,7 +506,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     // plan related functionalities
 
     allowUpdatingRoute() {
-        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode);
+        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+        && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
     canSaveOrCancel() {

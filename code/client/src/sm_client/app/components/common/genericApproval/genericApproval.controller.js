@@ -1,4 +1,4 @@
-// LINT_TAG A20EF2AAD97923F46DFC403980DA7A56B77B55400B3230029F8C1231F7B8588A
+// LINT_TAG 640DD79B92C157A14112518490589DF8092EEF2EAEEA9FD4FA2C4484B2E286E3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -213,7 +213,12 @@ class GaApprovalsController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else {
                     this.loadGAApprovalsGrid();
-                    this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                    if (this.parentVm.refreshWorkOrder) {
+                        this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                    }
+                    if (this.parentVm.refreshParentData) {
+                        this.parentVm.refreshParentData();
+                    }
                 }
             });
         }
@@ -388,11 +393,18 @@ class GaApprovalsController extends ComponentController {
                         data.approvalList.forEach(approval => {
                             if ( approval.planItem == this.planItem &&
                                 approval.itemValue == this.itemValue &&
-                                approval.specInstSn == this.specInstSn &&
                                 approval.planApprovalStatus == "APPROVED" ) {
-                                approved = true; // TODO: reload the parent object
+                                approved = true;
                             }
                         });
+                        if (approved) {
+                            if (this.parentVm.refreshWorkOrder) {
+                                this.parentVm.refreshWorkOrder(data.gWorkOrderResponse);
+                            }
+                            if (this.parentVm.refreshParentData) {
+                                this.parentVm.refreshParentData();
+                            }
+                        }
                     }
                     this.loadGAApprovalsGrid();
                 }

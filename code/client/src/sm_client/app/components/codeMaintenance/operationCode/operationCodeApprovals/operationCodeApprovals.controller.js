@@ -1,4 +1,4 @@
-// LINT_TAG B361F7E36A1333EC0A2794842DAEA00D47F085E6F47FA856C4D40DC7621E6908
+// LINT_TAG C7FEDCBB45DD825890DA020EE4E27DAEC5960DB48C242C59B7A7113AF296F012
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -13,6 +13,7 @@ class OperationCodeApprovalsController extends OperationCodeController {
         this.operationCodeApprovalsService = operationCodeApprovalsService;
         this.domain = operationcodedomain;
         this.vari = this.dataService.returnLanguage();
+        this.$scope = $scope;
         $scope.$on('OPERATION_RECORD_CHANGED', function (event, arg) {
             $scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
             this.viewOnlyCheck();
@@ -34,6 +35,24 @@ class OperationCodeApprovalsController extends OperationCodeController {
                 this.domain.createNewDisable = true;
             }
         }
+    }
+
+    refreshParentData() {
+        let params = {
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
+            "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
+            "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
+        };
+        this.dataService.getOperationCodeByPlanAndOperation(params).then(result => result.data).then(data => {
+            if (data.message) {
+                console.log(data.message);
+            } else {
+                let gOperation = data.gOperation;
+                angular.merge(this.domain.currentSelectedOperationRecord, gOperation);
+                this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
+            }
+        });
     }
 }
 
