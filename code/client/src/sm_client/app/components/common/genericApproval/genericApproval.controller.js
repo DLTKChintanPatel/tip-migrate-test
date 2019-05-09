@@ -1,4 +1,4 @@
-// LINT_TAG 840E174F7E152B3CF35E80AF942090335DF11CAD899C1267EAB2DCC3D0891B41
+// LINT_TAG A20EF2AAD97923F46DFC403980DA7A56B77B55400B3230029F8C1231F7B8588A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -196,17 +196,17 @@ class GaApprovalsController extends ComponentController {
         let d = $.Deferred();
         if (!this.planApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params = {
-                "specInstSn": this.specInstSn,
-                "planItem": this.planItem,
-                "planNumber": this.planNumber,
-                "planRivision": this.planRevision,
-                "businessUnit": this.businessUnit,
-                "itemValue": this.itemValue,
+                "specInstSn":            this.specInstSn,
+                "planItem":              this.planItem,
+                "planNumber":            this.planNumber,
+                "planRivision":          this.planRevision,
+                "businessUnit":          this.businessUnit,
+                "itemValue":             this.itemValue,
                 "gPlanningApprovalType": this.planApprovalType,
-                "planRevision": this.planRevision,
+                "planRevision":          this.planRevision,
             };
             this.gaApprovalsService.readyForApproval(params).then(data => {
                 if (data.message) {
@@ -325,6 +325,32 @@ class GaApprovalsController extends ComponentController {
     }
 
     markApprovalAs(status) {
+        if ( !this.validationFinish && this.planItem === "WORK ORDER" && this.parentObject.planApprovalStatus === "WAITING") {
+            let params = {
+                "project":      this.parentObject.project,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.gaApprovalsService.getWoApprovalValidationResult(params)
+                .then(data => {
+                    if (data.message) {
+                        if (data.message === "NO_VALIDATION_REQUIRED") {
+                            this.validationFinish = true;
+                        } else {
+                            let message = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(res => {
+                                    if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                        // show change approval modal
+                                        angular.element("#changeApprovalModel").modal('show');
+                                        this.validationFinish = true;
+                                        this.checkLoginId = true;
+                                    }
+                                });
+                        }
+                    }
+                });
+            return;
+        }
         let message = "";
         if (status == "ACC") {
             message = this.getVariMessage("MARK_LINE_AS_APPROVED");
@@ -340,6 +366,8 @@ class GaApprovalsController extends ComponentController {
                     this.continueMarkApprovalAs(status);
                 }
             });
+
+        this.validationFinish = false;
     }
 
     continueMarkApprovalAs(status) {
@@ -374,6 +402,31 @@ class GaApprovalsController extends ComponentController {
     changeAppr () {
         if ( !this.ApprUserName && !this.ApprPassword ) {
             this.showWarningMessage("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING");
+        } else if (this.checkLoginId) {
+            this.checkLoginId = false;
+            angular.element('#changeApprovalModel').modal('hide');
+            let params = {
+                "project":      this.parentObject.project,
+                "loginId":      this.ApprUserName,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.gaApprovalsService.getWoApprovalValidationResult(params)
+                .then(data => {
+                    if (data.message) {
+                        if (data.message === "NO_VALIDATION_REQUIRED") {
+                            // valid
+                        } else {
+                            let message = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(res => {
+                                    if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                        // show change approval modal
+                                        angular.element("#changeApprovalModel").modal('show');
+                                    }
+                                });
+                        }
+                    }
+                });
         } else {
             let params = {
                 "loginid":            this.ApprUserName,

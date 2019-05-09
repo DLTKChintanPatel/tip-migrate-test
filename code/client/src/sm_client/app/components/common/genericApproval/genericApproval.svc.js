@@ -1,4 +1,4 @@
-// LINT_TAG 96F18CAF6CE62AF2E065B0540CC1A93475D045F57F7B8E3CE0A619DF267E214A
+// LINT_TAG 6E40ECC91826D8191D15643A8891F295A8F284440846ABF5E937F04081D00272
 'use strict';
 import $log from 'hlog';
 
@@ -37,6 +37,10 @@ class gaApprovalsService {
 
     getMfgPlanByNumberAndRevision(request) {
         return this.dataService.getMfgPlanByNumberAndRevision(request).then(result => result.data);
+    }
+
+    getWoApprovalValidationResult(request) {
+        return this.dataService.getWoApprovalValidationResult(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
