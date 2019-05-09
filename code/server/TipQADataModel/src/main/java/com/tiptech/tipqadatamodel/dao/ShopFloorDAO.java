@@ -1,4 +1,4 @@
-// LINT_TAG 525EE3D7E2B67847AE420AE5B3326373172C4B2F410F5C80A08C4DA16284BB00
+// LINT_TAG CD17016C35E98CBBA40BF370603180A525A7F1D5871258A9231F742F4C8B70EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -777,7 +777,7 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SnSpecInstructions> getSpecificInstructionsInstRel ( SnTransHist req, String businessUnit ) {
+    public List<SnSpecInstructions> getSpecificInstructionsInstRel ( SnTransHist req, String businessUnit , Long planNumber, Long planRevision) {
 
         List<SnSpecInstructions> response = new ArrayList<>();
 
@@ -788,6 +788,9 @@ public class ShopFloorDAO extends BaseDAO {
                 + " ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n"
                 + " AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
                 + " AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
+                + " LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SIEXT \n"
+                + " ON (    SIEXT.PLAN_NUMBER = :planNumber )\n"
+                + " AND (    SIEXT.PLAN_REVISION = :planRevision )\n"
                 + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n"
                 + " ORDER BY SI.SPEC_INST_ORDER \n" );
 
@@ -796,6 +799,8 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "snSn", req.getSnsn() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "rev", req.getRevision() );
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
         List<Object[]> result = query.list();
         for ( Object[] temp : result ) {
             SnSpecInstructions inst = new SnSpecInstructions();
