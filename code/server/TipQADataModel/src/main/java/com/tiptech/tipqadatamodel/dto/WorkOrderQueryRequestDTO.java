@@ -1,4 +1,4 @@
-// LINT_TAG 898520067B3D933489CB272628AB05347ACA57CB91E466B1881ADF460CFADAB7
+// LINT_TAG CE8F41B47216BAF2055ECE659F4CD07A805B842985E6FED9364344FCBB9FD48C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     @Getter
     @Setter
     private String alternate;
+    private boolean isFromDashboard;
+    private String dashboradSelectedBU;
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -458,4 +460,22 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setJobDate(Date jobDate) {
         this.jobDate = jobDate;
     }
+
+    public boolean getIsFromDashboard() {
+        return isFromDashboard;
+    }
+
+    public void setIsFromDashboard(boolean isFromDashboard) {
+        this.isFromDashboard = isFromDashboard;
+    }
+
+    public String getDashboradSelectedBU() {
+        return dashboradSelectedBU;
+    }
+
+    public void setDashboradSelectedBU(String dashboradSelectedBU) {
+        this.dashboradSelectedBU = dashboradSelectedBU;
+    }
+    
+    
 }

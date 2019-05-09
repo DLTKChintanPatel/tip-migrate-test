@@ -1,4 +1,4 @@
-// LINT_TAG 480D11F032FACFA696805DDDEA76EEFC90915892D6BD7D88090126F6465A42F1
+// LINT_TAG AF6DD342F18D36122C9639A2BB10840822FDE0EED25A42EACF8ED17B3041D017
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1270,12 +1270,23 @@ public class WorkOrderDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
+        
+        if(req.getIsFromDashboard()){
+            sb.append("AND PLAN_APPROVAL_STATUS <> APROVED ");
+            sb.append("AND BUSINESS_UNIT = :dashboardBU");
+            
+        }
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        if(req.getIsFromDashboard()){
+
+            query.setParameter("dashboardBU", req.getDashboradSelectedBU());
+        }
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
