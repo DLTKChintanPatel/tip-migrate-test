@@ -205,36 +205,45 @@ class SpecificInstructionController extends ComponentController {
         this.$state.go("app.operationcode.operationcodequery",
             { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
     }
+    
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
 
     addSpecificInstructionToPlan() {
-        let params =  {
-            "snSpecificInstruction": {
-                ...this.domain.currentSelectedSpecificInstructionRecord,
-                "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-                "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
-            },
-            "isSpecificInstructionDetailUpdated": true,
-            "businessUnit":                       this.userData.businessUnit
-        };
-
-        this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {
-            if (data.message ) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(response => {
-                        //@TODO Set Focus on code
-                    });
-            } else {
-                let currentSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
-                let index = this.domain.specificInstructionGridData.indexOf(currentSpecificInstruction);
-                if (index != -1) {
-                    this.domain.specificInstructionGridData[index] = data.snSpecificInstruction;
-                    this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[index];
-                    this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_UPDATED');
-                }
+        this.showWarningMessage("ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params =  {
+                    "snSpecificInstruction": {
+                        ...this.domain.currentSelectedSpecificInstructionRecord,
+                        "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                        "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
+                    },
+                    "isSpecificInstructionDetailUpdated": true,
+                    "businessUnit":                       this.userData.businessUnit
+                };
+        
+                this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {
+                    if (data.message ) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(response => {
+                                //@TODO Set Focus on code
+                            });
+                    } else {
+                        let currentSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
+                        let index = this.domain.specificInstructionGridData.indexOf(currentSpecificInstruction);
+                        if (index != -1) {
+                            this.domain.specificInstructionGridData[index] = data.snSpecificInstruction;
+                            this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[index];
+                            this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_UPDATED');
+                        }
+                    }
+                });
             }
-        });
+        })
+        
     }
 
     disableAddToPlan () {

@@ -1,4 +1,4 @@
-// LINT_TAG E82C6324287622EA7D053FF1D9D952A6C9AA65D906F84321DF33AC2B553B7363
+// LINT_TAG 2EADD6BA09A33B921833193DB4CB9F83B55E357D6B4569CC95B344BEC1C3AF7E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -322,8 +322,7 @@ class OperationCodeController extends ComponentController {
                 };
                 this.operationCodeService.addOperationCodeToPlan(params).then(data => {
                     if (data.message ) {
-                        let warningMessage = data.message;
-                        //Show Message
+                        this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let currentOperationCode = this.domain.currentSelectedOperationRecord;
                         let index = this.domain.operationCodeGridData.indexOf(currentOperationCode);
