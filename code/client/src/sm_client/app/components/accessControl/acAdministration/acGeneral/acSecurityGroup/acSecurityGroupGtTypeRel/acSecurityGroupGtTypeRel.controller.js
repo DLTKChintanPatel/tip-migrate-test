@@ -1,4 +1,4 @@
-// LINT_TAG 89B5A770711F65D4D8B9E6E2F32312985B7C5B369F1C5770D34DF62F646F8B58
+// LINT_TAG 310A428807962E1DAA5F2E9F6082684D84269BD7C4C88874ED9B0A0090CD3BC2
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -38,7 +38,6 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
@@ -46,9 +45,9 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             }
             self.relationDataEdited = false;
         });
-        
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.domain.currentSelectedRecord.securityGroup) {
+            if (self.domain.currentSelectedRecord.securityGroup) {
                 self.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
@@ -67,23 +66,22 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
 
     loadSecGrpToGtTypeRelationGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+        };
         this.dataService.getSecGrpToGtTypeRelList(params)
             .then(data => {
                 $log.info('secGrpToGtTypeRelationGridData: ', data);
                 if (data.data.message) {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     if (data.data.securityGrpToGtTypeRelList) {
                         this.secGrpToGtTypeRelationGridData = data.data.securityGrpToGtTypeRelList;
                     } else {
                         this.secGrpToGtTypeRelationGridData = [];
                     }
-                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -93,11 +91,11 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            acGtAccessPk: 0,
-            acGtsn: null
-        }
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "acGtAccessPk":  0,
+            "acGtsn":        null
+        };
         this.secGrpToGtTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToGtTypeRelationGridData.length - 1;
         this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
@@ -110,7 +108,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
             });
@@ -123,9 +121,9 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
     deleteRelation() {
         let params = {
             "secGrpToGtTypeRelList": [],
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit" : this.userData.businessUnit,
-            "isDeleting" : true
+            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":          this.userData.businessUnit,
+            "isDeleting":            true
         };
         params.secGrpToGtTypeRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToGtTypeRel(params).then(data => {
@@ -190,7 +188,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -217,7 +215,6 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -238,20 +235,19 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.secGrpToGtTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose'){
+                if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
                     e.cancel = true;
                 }
-                if(self.relationDataEdited == true) {
+                if (self.relationDataEdited == true) {
                     e.cancel = true;
                 }
-            } else if(index == self.selectedRelationIndex){
+            } else if (index == self.selectedRelationIndex) {
                 self.oldRecord.acGtAccessPk = e.data.acGtAccessPk;
                 self.oldRecord.acGtsn = e.data.acGtsn;
             }
@@ -260,6 +256,9 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+            if (!e.row) {
+                return;
+            }
             self.selectedRelationIndex = e.row.rowIndex;
             self.selectedRow = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
@@ -289,29 +288,29 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'gtype'){
+                if (col.dataField === 'gtype') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.gtypeList
+                                "store": self.gtypeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'gtype',
+                        "valueExpr":   'gtype',
                         "displayExpr": 'gtype'
-                    }
+                    };
                 }
-                if(col.dataField === 'stockRoom'){
+                if (col.dataField === 'stockRoom') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.stockRoomList
+                                "store": self.stockRoomList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'stockRoom',
+                        "valueExpr":   'stockRoom',
                         "displayExpr": 'stockRoom'
-                    }
+                    };
                 }
             } );
         };
@@ -340,20 +339,19 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
 
         let params = {
             "secGrpToGtTypeRelList": [],
-            "securityGroup": null,
-            "businessUnit": this.userData.businessUnit
+            "securityGroup":         null,
+            "businessUnit":          this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].gtype && data[i].stockRoom){
+            if (data[i].gtype && data[i].stockRoom) {
                 var exists = false;
                 for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
-    
+
                     if (this.gridDataCopyBeforeInserting[j].gtype && (this.gridDataCopyBeforeInserting[j].gtype == data[i].gtype) && this.gridDataCopyBeforeInserting[j].stockRoom && (this.gridDataCopyBeforeInserting[j].stockRoom == data[i].stockRoom) && this.relationNewRecord) {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     let secGrpToGtTypeRel = angular.copy(data[i]);
@@ -364,17 +362,16 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     params.secGrpToGtTypeRelList.push(secGrpToGtTypeRel);
                     params.isDeleting = false;
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_TOOL_TYPE_STOCK_ROOM_REL_EXIST
+                    let warningMessage = this.vari[0].DUPLICATE_TOOL_TYPE_STOCK_ROOM_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].acGtAccessPk == 0) {
-                        this.setParamOnError();    
+                        this.setParamOnError();
                     } else {
                         this.multiSelectFindForm = false;
                     }
-    
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-            }else{
+            } else {
                 let warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
@@ -401,17 +398,17 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     this.secGrpToGtTypeRelationGridData = result.data.securityGrpToGtTypeRelList;
-                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
         }
     }
 
-    getGtTypeList(){ 
+    getGtTypeList() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getGTTypeList(params)
             .then( result => {
                 $log.info( 'Received: ', result );
@@ -424,10 +421,10 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             } );
     }
 
-    getStockRoomList(){ 
+    getStockRoomList() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.listStockRoom(params)
             .then( result => {
                 $log.info( 'Received: ', result );
@@ -440,7 +437,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             } );
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

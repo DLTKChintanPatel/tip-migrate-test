@@ -1,4 +1,4 @@
-// LINT_TAG 5731E4C3207D28BF4A748D296AB8D63BC530D0B008F24D84EAEE923A4C36152B
+// LINT_TAG 65C1B60C86C4FA1FD75404F133CB4BE9467C93D4D99611179CA35B8985069D80
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -644,13 +644,24 @@ class NcIdentificationController extends NonconformanceController {
                 } else if (this.dataService.priviousState == "app.nonconformance.ncdiscrepancy") {
                     ncRecordParams.createFromDiscrepancy = true;
                 }
-                ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                if (this.domain.parentNcData && this.domain.parentNcData.ncsn ) {
+                    ncRecordParams.parentNcsn = this.domain.parentNcData.ncsn;
+                } else {
+                    ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn;
+                }
+                //ncRecordParams.parentNcsn = this.dataService.tempNcData.ncRecord.ncsn ? this.dataService.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
                 ncRecordParams.parentNcLetter = this.dataService.tempNcData.ncLetter;
                 ncRecordParams.parentLineNumber = this.dataService.tempNcData.lineNumber;
-                ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber;
-                ncRecordParams.nonconformance.ncFailChain = this.domain.parentNcData.ncFailChain;
+                ncRecordParams.nonconformance.ncReferenceDoc = this.dataService.tempNcData.ncRecord.ncnumber ? this.dataService.tempNcData.ncRecord.ncnumber : this.domain.parentNcData.ncnumber;
+                ncRecordParams.nonconformance.ncFailChain = this.dataService.tempNcData.ncRecord.ncFailChain ? this.dataService.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
                 //if sends null set this and parent on server side
-                ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
+                if (this.dataService.tempNcData.ncRecord.ncFailChainLvl) {
+                    ncRecordParams.nonconformance.ncFailChainLvl = this.dataService.tempNcData.ncRecord.ncFailChainLvl ? this.dataService.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
+                } else {
+                    if (this.domain.parentNcData) {
+                        ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
+                    }
+                }
             }
             if (cleanup) {
                 if (!ncRecordParams.isNcCreating) {
@@ -659,7 +670,7 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.ncIdentificationService.saveNcIdentification(ncRecordParams)
                     .then(data => {
-                        $log.info('Received: ', data);
+                        $log.info('saveNcDataToDb Received: ', data);
                         let message = data.message;
                         if (message) {
                             this.handleValidationErrors(message);
