@@ -1,4 +1,4 @@
-// LINT_TAG 1F18D0971E2F3EC38ECDC9E9D1969A62BDF00DA0205416997C920B00BED61968
+// LINT_TAG D3C9DD0EB686CE2BCA9DB57C53661CBD5E0CE0EA2653A1807DCD7C284B5E6191
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -8,6 +8,8 @@ import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/pro
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
@@ -185,6 +187,30 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         if (supplierRowData && supplierRowData.supplierNumber) {
             this.domain.queryObject.supplierNumber = supplierRowData.supplierNumber;
             this.updateSiteCode();
+        }
+    }
+
+    openManufacturerFindForm () {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK (selectedRow) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0] && selectedRow[0].manufacturer) {
+            this.domain.queryObject.manufacturer = selectedRow[0].manufacturer;
+        }
+    }
+
+    openLoginIdFindForm () {
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK (selectedRowData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowData && selectedRowData[0].loginId) {
+            this.domain.queryObject.revisedBy = selectedRowData[0].loginId;
         }
     }
 

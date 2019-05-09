@@ -3,7 +3,10 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PART_NUMBER }}</label>
-                <input type="text" ng-model="vm.domain.queryObject.partNumber" class="form-control" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" ng-model="vm.domain.queryObject.partNumber" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
                 <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
@@ -13,8 +16,10 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryObject.supplierNumber" ng-change="vm.updateSiteCode()" capitalize="true">
-                <span ng-click="vm.openSupplierFindModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.supplierNumber" ng-change="vm.updateSiteCode()" capitalize="true">
+                    <span ng-click="vm.openSupplierFindModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class="equal-margin">
                 <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
@@ -22,7 +27,10 @@
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].MANUFACTURER }}</label>
-                <input type="text" ng-model="vm.domain.queryObject.manufacturer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" ng-model="vm.domain.queryObject.manufacturer" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <span ng-click="vm.openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PO_NUMBER }}</label>
@@ -36,7 +44,10 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
-                <input type="text" ng-model="vm.domain.queryObject.customer" class="form-control" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" ng-model="vm.domain.queryObject.customer" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
@@ -52,12 +63,17 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
-                <input type="text" ng-model="vm.domain.queryObject.revisedBy" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" ng-model="vm.domain.queryObject.revisedBy" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="15">
-                <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="15">
+                    <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class="equal-margin">
                 <label class="fixed-length" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
@@ -97,12 +113,11 @@
 </div>
 
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
-
 <tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
-
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
-
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipmanufacturerfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

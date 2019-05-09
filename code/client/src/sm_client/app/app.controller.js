@@ -1,4 +1,4 @@
-// LINT_TAG 6DAD3665C238DB0D5A23DCD486C4A30E98816DADEF1DB34656BCCB8E02AB7585
+// LINT_TAG B53EB868918B2FB2EBBB698AFDC1B4FCC1F7A5AFFD10AE923870F8F6FF056348
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2086,12 +2086,13 @@ class AppController extends ComponentController {
                                 "name":       lang.SKIP_LOT,
                                 "url":        "app.riskiplotgeneral.riskiplotgeneralquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
-                            }
-                        ]
-                    },
-                    {
-                        "name": lang.CODE_MAINTENANCE,
-                        "li":   [
+                            },
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
+                                "name":       lang.FAI_INSPECT,
+                                "url":        "app.rifai.rifaiquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
+                            },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRICommCrit70'),
                                 "name":       lang.COMMON_CRITERIA,
@@ -2111,22 +2112,22 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiDefaultCriteria70 ? this.userData.menuAccessMap.RIfrmRiDefaultCriteria70.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmGClauseCode92'),
-                                "name":       lang.CLAUSE,
-                                "url":        "app.riclause.riclausequery",
-                                "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
-                            }, {
-                                "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
-                                "name":       lang.FAI_INSPECT,
-                                "url":        "app.rifai.rifaiquery",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
                                 "isVisible":  this.userCanViewPage('RIfrmRiMaster70'),
                                 "name":       lang.RI_MASTER_RELATION,
                                 "url":        "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
+                        ]
+                    },
+                    {
+                        "name": lang.CODE_MAINTENANCE,
+                        "li":   [
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmGClauseCode92'),
+                                "name":       lang.CLAUSE,
+                                "url":        "app.riclause.riclausequery",
+                                "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
+                            },
                         ]
                     } ]
                 } ]

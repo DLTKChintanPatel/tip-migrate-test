@@ -1,9 +1,9 @@
-// LINT_TAG 45F6EBAF1024E107E97BCF50D456F61BF812E66EE92B777A80394C772CB8F181
+// LINT_TAG 3618B487385700F8B281A7EC55556A35952C06F177C1AE7E8800092F61C31E8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../components.controller';
-import { showFirstPane } from '../../../splitter/splitter'
+import { showFirstPane } from '../../../splitter/splitter';
 
 class TraceableElementTransactionsController extends ComponentController {
     constructor(name, dataService, traceableelementtransactionsdomain, traceableelementtransactionsservice, $state, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -96,7 +96,7 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     prevRecord() {
-        if(!this.checkIfUnsavedDataAvailable()){
+        if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
                 this.domain.currentRecordIndex--;
                 this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
@@ -105,7 +105,7 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     nextRecord() {
-        if(!this.checkIfUnsavedDataAvailable()){
+        if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.transDataGridResults.length - 1) {
                 this.domain.currentRecordIndex++;
                 this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
@@ -114,7 +114,7 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     firstRecord() {
-        if(!this.checkIfUnsavedDataAvailable()){
+        if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1) {
                 this.domain.currentRecordIndex = 0;
                 this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
@@ -123,7 +123,7 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     lastRecord() {
-        if(!this.checkIfUnsavedDataAvailable()){
+        if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1) {
                 this.domain.currentRecordIndex = this.domain.transDataGridResults.length - 1;
                 this.setRecord(this.domain.transDataGridResults[this.domain.currentRecordIndex]);
@@ -156,7 +156,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.Scope.$broadcast('RECORD_CHANGED');
     }
 
-    dataModified(){
+    dataModified() {
         if (!this.isTraceElemTransactionsViewOnly() ) {
             this.domain.dataChanged = true;
             this.domain.saveDataDisable = false;
@@ -165,35 +165,35 @@ class TraceableElementTransactionsController extends ComponentController {
         }
     }
 
-    isTraceElemTransactionsViewOnly(){
+    isTraceElemTransactionsViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedGridRow || this.domain.selectedGridRow.rstatus != 'A' || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit){
+        if (this.domain.accessType != 'E' || !this.domain.selectedGridRow || this.domain.selectedGridRow.rstatus != 'A' || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;
     }
 
-    deleteWarning(){
+    deleteWarning() {
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element( "#warningMessYesNoTraceElemTransParent" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true, false);
     }
 
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
-        if(this.domain.selectedGridRow){
+        if (this.domain.selectedGridRow) {
             this.domain.selectedGridRow.opdatetime = this.dateToFrmtDate(this.domain.selectedGridRow.opdatetime);
             this.domain.selectedGridRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedGridRow.commentText);
             let params = {
-                "snTransHistRecord":             this.domain.selectedGridRow,
-                "businessUnit":            this.domain.selectedGridRow.businessUnit,
-                "isReactivating":           isReactivating? true: false,
-                "isUpdating":              !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
-                "isDeleting" :             isDeleting? true: false,
+                "snTransHistRecord": this.domain.selectedGridRow,
+                "businessUnit":      this.domain.selectedGridRow.businessUnit,
+                "isReactivating":    isReactivating ? true : false,
+                "isUpdating":        !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
+                "isDeleting":        isDeleting ? true : false,
             };
             // if((params.isUpdating) && !this.validateData()){
             //     return;
@@ -201,14 +201,14 @@ class TraceableElementTransactionsController extends ComponentController {
             this.dataService.updateDelTraceElemTransactions( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.data.message ) {
-                    if(data.data.message != "NO_CHANGES_MADE"){
+                    if (data.data.message != "NO_CHANGES_MADE") {
                         this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                         angular.element( "#warningMessTraceElemTransParent" ).modal( "show" );
                     }
                 } else {
                     if ( params.isUpdating && !params.isReactivating) {
                         this.domain.transDataGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
-                    } else if(params.isDeleting || params.isReactivating) {
+                    } else if (params.isDeleting || params.isReactivating) {
                         if ( this.domain.transDataGridResults && this.domain.transDataGridResults.length > 0 ) {
                             let rowIndex = this.domain.transDataGridResults.indexOf( this.domain.selectedGridRow );
                             if ( rowIndex > -1 ) {
@@ -220,26 +220,25 @@ class TraceableElementTransactionsController extends ComponentController {
                         this.$state.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
                         return;
                     }
-                    
+
                     this.setRecord( data.data.snTransHistRecord);
                 }
             });
         }
     }
 
-    checkIfUnsavedDataAvailable(){
-        if(this.domain.dataChanged){
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#warningMessTraceElemTransParent" ).modal( "show" );
-            return true
+            return true;
         }
         return false;
     }
 
-
-    isFromSFE(){
+    isFromSFE() {
         let fromSFE = false;
-        if(this.$state.current.name.includes("sfetransactions")){
+        if (this.$state.current.name.includes("sfetransactions")) {
             fromSFE = true;
         }
         return fromSFE;
@@ -252,6 +251,5 @@ class TraceableElementTransactionsController extends ComponentController {
     allowNext () {
         return ( this.domain.transDataGridResults && this.domain.currentRecordIndex < ( this.domain.transDataGridResults.length - 1 ) ) ? true : false;
     }
-
 }
 export default TraceableElementTransactionsController;
