@@ -337,7 +337,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.warningMessage = this.vari[0][data.message];
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else if ( data.message ) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0 ) {
