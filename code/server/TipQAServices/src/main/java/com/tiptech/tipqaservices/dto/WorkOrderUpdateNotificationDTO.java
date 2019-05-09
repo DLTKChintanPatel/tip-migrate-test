@@ -19,6 +19,15 @@ public class WorkOrderUpdateNotificationDTO {
     private boolean forWOInst;
     private long routingRev;
     private String businessUnit;
+    private boolean forApprStatus;
+
+    public boolean isForApprStatus() {
+        return forApprStatus;
+    }
+
+    public void setForApprStatus(boolean forApprStatus) {
+        this.forApprStatus = forApprStatus;
+    }
 
     public String getWorkOrder() {
         return workOrder;

@@ -1,6 +1,7 @@
 // LINT_TAG F73E1B6BC288AB62EFE1ADED0EFD790AFC4F7DFCB5503C31EDEC585AAB959574
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
@@ -41,7 +42,10 @@ import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,6 +57,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ManufacturingPlanController")
 public class ManufacturingPlanController {
     
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
     final static Logger logger = LogManager.getLogger(ManufacturingPlanController.class);
     
     @Autowired
@@ -476,12 +485,24 @@ public class ManufacturingPlanController {
         return response;
     }
 
-    @RequestMapping(value ="gd/readyForApproval", method = RequestMethod.PUT)
-    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(@RequestBody UpdateReadyForApprovalStatusRequestDTO request){
+    @RequestMapping(value = "gd/readyForApproval", method = RequestMethod.PUT)
+    public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(@RequestBody UpdateReadyForApprovalStatusRequestDTO request) {
         UpdateReadyForApprovalStatusResponseDTO response = null;
-        try{
-            if(request != null && request.validate()) {
+        try {
+            if (request != null && request.validate()) {
                 response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
+
+                if (request.getPlanItem().equals("WORK ORDER")) {
+                    
+                    GWorkOrders wo = response.getgWorkOrderResponse();
+                    String businessUnit = wo.getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload
+                            = new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrderInfo(wo);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setForApprStatus(true);
+                    pushNotificationService.publish(businessUnit, payload);
+                }
             }
         }catch(Exception e) {
             response = new UpdateReadyForApprovalStatusResponseDTO();
