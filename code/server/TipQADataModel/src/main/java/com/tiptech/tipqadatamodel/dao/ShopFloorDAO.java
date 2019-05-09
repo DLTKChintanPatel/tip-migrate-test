@@ -1,4 +1,4 @@
-// LINT_TAG BB0B4CE0F88903EBCFC0E4410CDA3647905A3AF3C4C9DBF4C54B95D62B0C2A0E
+// LINT_TAG 525EE3D7E2B67847AE420AE5B3326373172C4B2F410F5C80A08C4DA16284BB00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -585,19 +585,19 @@ public class ShopFloorDAO extends BaseDAO {
             );
         }
 
-        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("planNumber", req.getPlanNumber()))
-                    .add(Restrictions.eq("planNumber", "N/A"))
-            );
-        }
-
-        if (!Long.valueOf(0L).equals(req.getPlanRevision())) {
-            cr.add(Restrictions.disjunction()
-                    .add(Restrictions.eq("planRevision", req.getPlanRevision()))
-                    .add(Restrictions.eq("planRevision", "N/A"))
-            );
-        }
+//        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
+//            cr.add(Restrictions.disjunction()
+//                    .add(Restrictions.eq("planNumber", req.getPlanNumber()))
+//                    .add(Restrictions.eq("planNumber", "N/A"))
+//            );
+//        }
+//
+//        if (!Long.valueOf(0L).equals(req.getPlanRevision())) {
+//            cr.add(Restrictions.disjunction()
+//                    .add(Restrictions.eq("planRevision", req.getPlanRevision()))
+//                    .add(Restrictions.eq("planRevision", "N/A"))
+//            );
+//        }
 
         if (activeOnly) {
             cr.add(Restrictions.eq("RStatus", "A"));

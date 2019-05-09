@@ -7844,3 +7844,4 @@ HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING = Warning. The Operation Code is cu
 PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING = Please enter a Plan Approval Type before continuing
 
 THE_CURRENTLY_LOGGED_IN_USER_IS_NOT_ASSIGNED_TO_THE_PROJECT_TO_APPROVAL_RELATION_FOR_THE_PROJECT_ENTERED_ON_THE_IDENTIFICATION_TAB = The Currently Logged in user is not assigned to the Project to Approval Relation for the Project entered on the Identification Tab
+ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING = Would you like to copy this Operation Code and make it available for use in the Manufacturing Plan?
