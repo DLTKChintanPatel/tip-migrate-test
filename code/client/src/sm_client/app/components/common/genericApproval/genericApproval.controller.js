@@ -85,7 +85,7 @@ class GaApprovalsController extends ComponentController {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.gManufacturingPlan) {
-                        this.planApprovalType = data.gManufacturingPlan.planApprovalType;
+                        this.planApprovalType = data.gManufacturingPlan.planningApprovalType;
                     }
                 });
             }

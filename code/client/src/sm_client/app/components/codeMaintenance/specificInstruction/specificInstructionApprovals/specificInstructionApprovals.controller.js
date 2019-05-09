@@ -21,13 +21,12 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
     }
 
     viewOnlyCheck() {
-        this.screenIsViewOnly = this.domain.accessType;
-        if (this.domain.currentSelectedSpecificInstructionRecord.rstatus == "I" || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType) {
+        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType;
+        this.screenIsViewOnly = false;
+        if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I" 
+        || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit 
+        || this.domain.accessType == "V" || !this.domain.accessType) {
             this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
-            if (this.domain.accessType) {
-                this.domain.createNewDisable = true;
-            }
         }
     }
 }
