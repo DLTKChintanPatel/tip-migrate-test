@@ -157,6 +157,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_APPROVAL_STATUS \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -279,6 +280,10 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanNumber(Objects.isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
             dto.setPlanRevision(Objects.isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
             dto.setAttachmentGrp(( (BigDecimal) item[52] ).longValue());
+            
+            if(item[53]!=null){
+                dto.setPlanApprovalStatus((String)item[53]);
+            }
             response.add( dto );
         }
         return response;

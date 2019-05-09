@@ -100,6 +100,16 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     @Setter
     private long planRevision;
     private long attachmentGrp;
+    
+    private String planApprovalStatus;
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
 
     public SFEWorkOrderDTO () {
         super();
