@@ -10,6 +10,9 @@ var ngAnnotate = require('gulp-ng-annotate');
 var uglify = require('gulp-uglify');
 var gulp = require('gulp');
 
+// To watch individually changed files
+var watch = require('gulp-watch');
+
 /**
 *	This task builds the javascript files 
 * 	and is used in the product buildscript.
@@ -28,7 +31,6 @@ var $ = require('gulp-load-plugins')({DEBUG:false});
  */
 gulp.task('help', $.taskListing);
 gulp.task('default', ['help']);
-
 
 /**
  * serve the dev environment. This is the task every developer runs.
@@ -60,9 +62,9 @@ function serve() {
 
     PlugIn link: https://www.npmjs.com/package/gulp-sass
     */
-    gulp.src('./src/sm_client/app/sass/**/*.scss')
-            .pipe(sass().on('error', sass.logError))
-            .pipe(gulp.dest('./src/sm_client/app'));
+    // gulp.src('./src/sm_client/app/sass/**/*.scss')
+    //         .pipe(sass().on('error', sass.logError))
+    //         .pipe(gulp.dest('./src/sm_client/app'));
     
 
     return $.nodemon(nodeOptions)
@@ -85,6 +87,7 @@ function serve() {
             log('*** nodemon exited cleanly');
         });
 }
+
 var port = process.env.PORT || config.defaultPort;
 function getNodeOptions() {
     return {
@@ -98,28 +101,27 @@ function getNodeOptions() {
     };
 }
 
-var browserSync = require('browser-sync');
+// recommended way to create a browswer-sync instance
+var bs = require('browser-sync').create();
 /**
  * Start BrowserSync
  * --nosync will avoid browserSync
  */
 function startBrowserSync() {
-    if (args.nosync || browserSync.active) {
+    if (args.nosync || bs.active) {
         return;
     }
 
     log('Starting BrowserSync on port ' + port);
-    gulp.watch([config.less], ['styles']).on('change', changeEvent);
-
-
-    var options = {
+   
+    bs.init({
         proxy: 'localhost:' + port,
-	port: 3000,
-//        port: 3001,
-//	https: {
-//	    key: config.devSsl.key,
-//	    cert: config.devSsl.crt
-//	},
+	    port: 3000,
+        //        port: 3001,
+        //	https: {
+        //	    key: config.devSsl.key,
+        //	    cert: config.devSsl.crt
+        //	},
         files: [
             config.client + '**/*.*',
             '!' + config.less,
@@ -146,14 +148,49 @@ function startBrowserSync() {
             },
 
         reloadDelay: 0 //1000
-    } ;
+    });
 
+    gulp.watch([config.less], ['styles']).on('change', changeEvent);
+    
+    // sass injection works on change it will refresh page with new css
+    gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
 
-    browserSync(options);
+    // These don't work yet
+    // gulp.watch("./src/**/*.html", bs.reload);
+    // gulp.watch('./src/sm_client/app/components/**/*.js', ['jsscript']);
 }
 
+// reload methods please leave as is
+gulp.task('html', function() {
+    gulp.src('./src/**/*.html')
+    .pipe(watch('./src/**/*.html'))
+    .pipe(bs.reload({stream: true}))
+});
+
+gulp.task('jsscript', function() {
+    gulp.src('./src/sm_client/app/**/*.js')
+    .pipe(watch('./src/sm_client/app/**/*.js'))
+    // .pipe(gulp.dest('./src/sm_client/dist'))
+    .pipe(bs.reload({stream: true}))
+});
+
+gulp.task('sass', function() {
+    gulp.src('./src/sm_client/app/sass/**/*.scss')
+    .pipe(sass().on('error', sass.logError))
+    .pipe(gulp.dest('./src/sm_client/app'))
+    .pipe(bs.reload({stream: true}));    
+});
+
+
+// gulp.task('watch', ['serve-dev'], function () {
+//     gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
+//     gulp.watch("*.html").on('change', bs.reload({stream:true}));
+//     gulp.watch('./src/sm_client/app/components/**/*.js').on('change', bs.reload({stream:true}));
+// });
+
 /**
- * Log a message or series of messages using chalk's blue color.
+ * Log a message or series of messages using chalk's blu
+ * e color.
  * Can pass in a string, object or array.
  */
 function log(msg) {
