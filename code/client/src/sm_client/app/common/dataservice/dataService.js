@@ -7574,7 +7574,6 @@ class DataService {
     getMfgPlanByNumberAndRevision(params) {
         return this.doPut("gd/getMfgPlanByNumberAndRevision", params);
     }
-
     getWoApprovalValidationResult(params) {
         return this.doPut("wo/workOrderApprovalValidate", params);
     }
@@ -7585,6 +7584,10 @@ class DataService {
 
     getSpecificInstructionBySn(params) {
         return this.doPut("gd/getSpecificInstructionBySn", params);
+    }
+
+    getManufacturingPlanForDashboard(params) {
+        return this.doPut("gd/getManufacturingPlanForDashBoard", params);
     }
 
     static factory($q, $http, restService) {

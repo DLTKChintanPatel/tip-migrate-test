@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 447B0CAD95EE04E171DA80273B18F23779AAE3D2052B43C96CCEE393D46CFBEF
+// LINT_TAG 8845A910830ED43784D6ECF5079109A15A7A4FEDDF48F12F30707CC7ED58A6D3
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 class MdManufacturingPlanListController extends MdManufacturingPlanController {
-    constructor(dataService, mdManufacturingPlanDomain,mdManufacturingPlanService, mdmanufacturingplanlistservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdmanufacturingplanlistservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('mdManufacturingPlanList', dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.domain = mdManufacturingPlanDomain;
@@ -23,14 +23,18 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         this.gridListConfig = this.getListGridConfigs(this);
         this.timeout = $timeout;
 
+        if ($stateParams.data) {
+            this.qeueryFromDashboard();
+        }
+
         this.queryArg = {
-            "queryType": 'MANUFAC_PLAN',
-            "accessName": '',
-            "useDefault": true,
-            "loadFunction": this.queryData,
-            "autoLoad": false,
-            "ctx": this,
-            "addCol": this.domain.addCol,
+            "queryType":        'MANUFAC_PLAN',
+            "accessName":       '',
+            "useDefault":       true,
+            "loadFunction":     this.queryData,
+            "autoLoad":         false,
+            "ctx":              this,
+            "addCol":           this.domain.addCol,
             "hideQueryBuilder": true,
             "hideSavedQueries": true
             //TO DO update domain.addCol
@@ -40,7 +44,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
-        
+
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         });
@@ -48,6 +52,20 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+    }
+
+    qeueryFromDashboard() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.mdManufacturingPlanListService.getManufacturingPlanForDashboard(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.manufacturingPlanListGridData = res.manufacturingPlanList;
+                this.domain.currentRecordIndex = 0;
+            }
+        });
     }
 
     queryData(params) {
@@ -68,7 +86,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 let tempData = data.manufacturingPlanList.map(item => {
                     item.priorPlanOnHoldValue = item.priorPlanOnHold == 'T' ? true : false;
                     return item;
-                })
+                });
                 this.domain.manufacturingPlanListGridData = tempData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
@@ -76,7 +94,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         });
     }
 
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
@@ -90,9 +108,9 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             self.domain.manufacturingPlanListGridDataResult = e.component.getVisibleRows().map(row => row.data);
-            if(self.domain.manufacturingPlanListGridData.length > 0){
+            if (self.domain.manufacturingPlanListGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
                     e.component.selectRowsByIndexes(0);
@@ -115,7 +133,6 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                 self.domain.currentRecordIndex = self.domain.manufacturingPlanListGridDataResult.indexOf(e.data);
             }
-
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -129,69 +146,69 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'prodGroup',
-                caption: lang.PRODUCT_GROUP
+                "alignment": 'center',
+                "dataField": 'prodGroup',
+                "caption":   lang.PRODUCT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'modelNumber',
-                caption: lang.END_USE_PART_MODEL_NUM
+                "alignment": 'center',
+                "dataField": 'modelNumber',
+                "caption":   lang.END_USE_PART_MODEL_NUM
             },
             {
-                alignment: 'center',
-                dataField: 'planNumber',
-                caption: lang.PLAN_NUMBER
+                "alignment": 'center',
+                "dataField": 'planNumber',
+                "caption":   lang.PLAN_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'planApprovalStatus',
-                caption: lang.PLAN_APPROVAL_STATUS
+                "alignment": 'center',
+                "dataField": 'planApprovalStatus',
+                "caption":   lang.PLAN_APPROVAL_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'planningType',
-                caption: lang.PLANNING_TYPE
+                "alignment": 'center',
+                "dataField": 'planningType',
+                "caption":   lang.PLANNING_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'planningApprovalType',
-                caption: lang.PLAN_APPROVAL_TYPE
+                "alignment": 'center',
+                "dataField": 'planningApprovalType',
+                "caption":   lang.PLAN_APPROVAL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'partPlanner',
-                caption: lang.PLANNER
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption":   lang.PLANNER
             }
         ];
 
