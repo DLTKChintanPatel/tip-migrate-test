@@ -1,4 +1,4 @@
-// LINT_TAG AF6DD342F18D36122C9639A2BB10840822FDE0EED25A42EACF8ED17B3041D017
+// LINT_TAG 75864C4CB2D46260D9ADBDCE9BF307559BEC09C834FFFBEBF93763B4FE433806
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1016,7 +1016,7 @@ public class WorkOrderDAO extends BaseDAO {
         return list;
     }
 
-    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList) {
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup) {
         StringBuilder sb = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("SELECT  ");
@@ -1095,6 +1095,17 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
             sb.append("      AND GSN.SERIALNUM = :serialNumber \n ");
         }
+        
+        if(req.isIsFromDashboard()) {
+            sb.append("        INNER JOIN (SELECT Count(ITEM_VALUE) CNT, ITEM_VALUE, BUSINESS_UNIT, PLAN_ITEM\n" +
+                        "FROM G_PLAN_APPR WHERE PLAN_APPROVAL_STATUS IS NULL AND APPROVEDBY IN (:approvalGroup)\n" +
+                        "GROUP BY ITEM_VALUE, BUSINESS_UNIT, PLAN_ITEM ) APPR ");
+            sb.append("        ON G_WORK_ORDERS.WORK_ORDER = APPR.ITEM_VALUE");
+            sb.append("        AND G_WORK_ORDERS.BUSINESS_UNIT = APPR.BUSINESS_UNIT");
+            sb.append("        AND APPR.PLAN_ITEM = 'WORK ORDER'");
+            sb.append("        AND APPR.BUSINESS_UNIT = :businessUnit ");
+        }
+        
         sb.append("WHERE G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0 ){
@@ -1271,22 +1282,12 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND ROWNUM <= 1000 \n ");
         }
         
-        if(req.getIsFromDashboard()){
-            sb.append("AND PLAN_APPROVAL_STATUS <> APROVED ");
-            sb.append("AND BUSINESS_UNIT = :dashboardBU");
-            
-        }
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
         logger.debug( sb.toString() );
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
-        
-        if(req.getIsFromDashboard()){
-
-            query.setParameter("dashboardBU", req.getDashboradSelectedBU());
-        }
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
@@ -1415,6 +1416,11 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
             query.setParameter("serialNumber", req.getSerialNmber());
+        }
+        
+        if(req.isIsFromDashboard()) {
+            query.setParameter("businessUnit", req.getBusinessUnit());
+            query.setParameterList("approvalGroup", approvalGroup);
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();

@@ -1,4 +1,4 @@
-// LINT_TAG CE8F41B47216BAF2055ECE659F4CD07A805B842985E6FED9364344FCBB9FD48C
+// LINT_TAG 9648CC13C568C381864A71E29359A6B182B84E3D8FECA96A0D5AAD15A3250E89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,12 +461,12 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.jobDate = jobDate;
     }
 
-    public boolean getIsFromDashboard() {
-        return isFromDashboard;
-    }
-
     public void setIsFromDashboard(boolean isFromDashboard) {
         this.isFromDashboard = isFromDashboard;
+    }
+
+    public boolean isIsFromDashboard() {
+        return isFromDashboard;
     }
 
     public String getDashboradSelectedBU() {

@@ -1,4 +1,4 @@
-// LINT_TAG 40AE1F497F98D3056729615D6DB50220EC5EBDD9EC86F0ED1E40A5844F970280
+// LINT_TAG 6C79AFE0B36D4A23BADC8032D7F610DFE3C019A9BAF266FAA5880B2C814F0E84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -905,7 +905,7 @@ public class DashboardService {
                     List<GPlanAppr> approvalListForPlan = manufacturingPlanDAO.getGPlanApprovalList("PLAN HEADER", null, null, 
                     businessUnitList, false, null, null, allowedApprovalGroupsList)
                             .stream()
-                            .filter(item -> !item.getPlanApprovalStatus().equals("APPROVED"))
+                            .filter(item -> item.getPlanApprovalStatus()==null)
                             .collect(Collectors.toList());
                     if(approvalListForPlan.size() > 0) {
                         DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
@@ -916,7 +916,7 @@ public class DashboardService {
                     List<GPlanAppr> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList("WORK ORDER", null, null, 
                     businessUnitList, false, null, null, allowedApprovalGroupsList)
                             .stream()
-                            .filter(item -> !item.getPlanApprovalStatus().equals("APPROVED"))
+                            .filter(item -> item.getPlanApprovalStatus()==null)
                             .collect(Collectors.toList());
                     if(approvalListForWorkOrder.size() > 0) {
                         DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);

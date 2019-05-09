@@ -1,4 +1,4 @@
-// LINT_TAG FD2E3BCE6009F75E7F45D6F878DFA09927C8AADF7DE5F823697DD5FB337E60A7
+// LINT_TAG F2857BEA6EC75468F8A5B54364C09B03EBA084A8469B8425F35775EC171CB269
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1081,6 +1081,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRStatus("A");
                         workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                         workOrderOperationSteps.setStepOrderMtsn(0);
+                        workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
@@ -1355,6 +1356,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setStepOrderMtsn(0);
                     workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                     workOrderOperationSteps.setOperationStatus("W");
+                    workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }

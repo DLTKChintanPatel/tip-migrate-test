@@ -1,4 +1,4 @@
-// LINT_TAG 7BD14BE04DC1126FFD504C17FEB9CEA30E7F7CB47E3AF5E1588A37F8A28C91E0
+// LINT_TAG B5454E6A642B63C9973228EB85E56877CCB93BA90576B7B98306983B27E78445
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,6 +159,9 @@ public class WorkOrderService {
     
     @Autowired
     TransactionDAO transactionDAO;
+    
+    @Autowired
+    private ManufacturingPlanService manufacturingPlanService;
     
     private static final String TRUE_FLAG = "T";
 
@@ -371,9 +374,8 @@ public class WorkOrderService {
         WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
-
-        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList);
-
+        List<String> allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, allowedApprovalGroupsList);
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
     }
@@ -777,7 +779,7 @@ public class WorkOrderService {
          List<JasperPrint> reportList = new ArrayList();
          List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList);
+        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null);
       
         for(WorkOrderQueryResult  workORder : workOrderTravelerReportList ){
          List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(),request.getSerialNmber(),request.getWorkCenter());
