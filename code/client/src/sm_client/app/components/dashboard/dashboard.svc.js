@@ -1,4 +1,4 @@
-// LINT_TAG B1CB689D41550AF0A5942EDDE1683363B8CCEF58A9D7AF4774927B6214872E21
+// LINT_TAG C2A2D9EDBB8655E9E444CBDB897E457625E546E06F621B4C2F6D900680433F1A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -95,6 +95,23 @@ class DashboardService {
                 "alignment": 'center',
                 "dataField": 'name',
                 "caption": lang.NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang.WORK_ORDER,
+                "cellTemplate": (container, options) => {
+                    if (options.data.workOrderCount >= 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.workOrderCount)
+                            .on('dxclick', function () {
+                                self.onWorkOrderClick(options.data);
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.workOrderCount);
+                    }
+                }
             },
             {
                 "alignment": 'center',

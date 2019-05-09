@@ -1,4 +1,4 @@
-// LINT_TAG 6C6215097419F3369CFC51B9F92A15D9F6C59247E06A6DC2EFECBE79629ABBDF
+// LINT_TAG E994CB102460509B4CD18824B88E0B9933626D2D9737A44EBBC03EC5B7BC28F0
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -22,6 +22,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
+        this.stateParam = $stateParams;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -31,10 +32,15 @@ class WorkInstructionQueryController extends WorkInstructionController {
             this.domain.workInstructions.queryType = "routing"; 
         }
 
+        if($stateParams && $stateParams.data) {
+            this.queryApply();
+        }
+
         if($stateParams && $stateParams.accessType){
             this.domain.accessType = $stateParams.accessType
         }
         this.loadDropDownInfo()
+        
 
         let self = this
 
@@ -220,6 +226,14 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions.queryType = "workOrder"; 
         this.domain.selectedRouting = null;
         let params = this.setBaseParams();
+
+        //isFromDashBoard
+        if(this.stateParam && this.stateParam.data) {
+        params.dashboardBU = this.stateParam.data.businessUnit;
+        params.isFromDashboard = true
+        }
+
+
         this.dataService.getWOQueryResult( params ).then( data => {
             $log.info( "getWOQueryResult: ", data );
             if ( data.data.message ) {

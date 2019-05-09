@@ -1,4 +1,4 @@
-// LINT_TAG C176195D6F3DFCB2B38F73D5CC63ECEDB9DF866099FC4AA426B8F745465DB45E
+// LINT_TAG A9C7A16C9F028AB36B0D7599BAADEE23E293D1529EB641C6F03AC859D86802E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -108,7 +108,7 @@ class DashboardController extends ComponentController {
             this.loadSupplierPerformanceDashboard();            
         }
         this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
-
+        this.getMdSetup()
         let params = {
             "loginid": this.userData.loginId
         }
@@ -128,6 +128,26 @@ class DashboardController extends ComponentController {
     //         });
     //     }
     // }
+
+    onWorkOrderClick(data){
+        if(this.mdSetup.alwEditWorkOrder == 'T'){
+
+            this.$state.go('app.workinstruction.workinstructionquery', {"data": data} );
+        }
+        
+    }
+
+    getMdSetup() {
+        let params = {
+            "moduleType":   "MD",
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getModuleSetupData(params)
+            .then(result => result.data)
+            .then(data => {
+                this.mdSetup = data.mdPwadmin;
+            });
+    }
     actionCountGetGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -681,16 +701,18 @@ class DashboardController extends ComponentController {
                 params.amsn = uniqueSn.SEQUENCE_NUMBER,
                 stateToGo = 'app.auditprocess.auditidentification' 
                 break;
-            case "NC":
+            case "NC": {
                 let ncsn = (uniqueSn.NC_NUMBER).substring(2);
                 params.ncsn = parseInt(ncsn),
                 stateToGo = 'app.nonconformance.ncidentification' 
                 break;
-            case "CA":
+            }
+            case "CA":{
                 let casn = (uniqueSn.CA_NUMBER).substring(2);
                 params.casn = parseInt(casn),
                 stateToGo = 'app.correctiveaction.caidentification' 
                 break;
+            }
             default:
                 this.warningMessage = "Drilldown is not supported for module " + moduleName
                 angular.element('#warningMess').modal('show');
