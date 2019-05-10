@@ -1,4 +1,4 @@
-// LINT_TAG AD19A6F43B56D1E32BE4F2B28D407DDE5B7038B272AE7A754FC9D765D1B0D7E2
+// LINT_TAG B1B5D82E521DAD36FD801BEAF753F4838EBDA03184AA1F87DF9C9836CC1B694A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,18 +9,19 @@ import * as dx from 'DevExpress';
 import activationComponent from './activation.component';
 import activationService from './activation.svc';
 import loginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindForm';
+import reassigneeFindForm from '../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let activation = angular.module('activation', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        loginIdFindForm.name
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    loginIdFindForm.name, reassigneeFindForm.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.catype.activation', {
-                url: '/activation',
-                template: '<activation></activation>'
+                "url":      '/activation',
+                "template": '<activation></activation>'
             });
     })
     .directive('activation', activationComponent)
