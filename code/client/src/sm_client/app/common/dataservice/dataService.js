@@ -1,4 +1,4 @@
-// LINT_TAG 579522F1F37D44AD19BF3F97855A06BC029188026D171F4C4BCAF19DC3C43B5E
+// LINT_TAG BA378D80551E61F0981D2F2D4C133223C03CFBF4C2A1F97E7FBBC38A85BD9202
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5957,6 +5957,9 @@ class DataService {
     }
     listAssetInventory(params) {
         return this.doPut("gt/getInventory", params);
+    }
+    saveUpdateAssetinventory(params) {
+        return this.doPut("gt/saveOrUpdateInventory", params);
     }
     listAssetTransaction(params) {
         return this.doPut("cm/getGtCustTransList", params);
