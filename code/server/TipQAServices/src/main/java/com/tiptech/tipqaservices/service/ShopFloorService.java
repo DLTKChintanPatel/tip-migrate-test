@@ -1,4 +1,4 @@
-// LINT_TAG BCD11AABADCD336A16699A29C75C0612D6DD97B0999CDC8C4AA41298AD7D59A7
+// LINT_TAG CE19667BEA1115AE9369EBA1215AFFA7A6460B5B934F0B080A43E18C832A3382
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -221,7 +221,7 @@ public class ShopFloorService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private InspectionDAO inspectionDAO;
 
@@ -365,7 +365,7 @@ public class ShopFloorService {
                     customElementsMap.put(elementDto.getElementId(), elementDto);
                 }
             }
-            for(CustomElementDTO elementDto : customElementResponse.getElements()){   
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){
                 if("O".equals(elementDto.getDataCaptureLevel())) {  //No need to display piece level elements in work order list screen
                     OperationCustomElement operationCustomElement = new OperationCustomElement();
                     operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
@@ -384,21 +384,21 @@ public class ShopFloorService {
                             //if timeControlled
                             timeControlledElements.add(elementDto.getElementId());
                             CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
-                            customDataFields.put("timeDuration", timeDuration); 
+                            customDataFields.put("timeDuration", timeDuration);
                             CustomDataFieldDTO startTime = new CustomDataFieldDTO("startTime", "Start Time");
-                            customDataFields.put("startTime", startTime); 
+                            customDataFields.put("startTime", startTime);
                             CustomDataFieldDTO endTime = new CustomDataFieldDTO("endTime", "End Time");
-                            customDataFields.put("endTime", endTime); 
+                            customDataFields.put("endTime", endTime);
                             CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
-                            customDataFields.put("elapsedTime", elapsedTime); 
+                            customDataFields.put("elapsedTime", elapsedTime);
                             CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
-                            customDataFields.put("remainingTime", remainingTime); 
+                            customDataFields.put("remainingTime", remainingTime);
                             CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
-                            customDataFields.put("duration", duration);   
+                            customDataFields.put("duration", duration);
                         }
                     } else {
                         if(elementDto.getElementType().equals("timeControlled")) {
-                            timeControlledElements.add(elementDto.getElementId());   
+                            timeControlledElements.add(elementDto.getElementId());
                         }
                     }
                 }
@@ -1735,7 +1735,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        for(int i = 0; i< request.getSerialNumbers().size(); i++){   
+        for(int i = 0; i< request.getSerialNumbers().size(); i++){
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
@@ -1766,7 +1766,7 @@ public class ShopFloorService {
         response = performCompletionUpdates(request);
         return response;
     }
-    
+
     public SnTransHistReponseDTO getSnTransHistForWoStep(GetGSerialAssignRecordsRequestDTO request) {
         SnTransHistReponseDTO response = new SnTransHistReponseDTO();
         List<SnTransHist> snTransRecords = snProcDAO.getSnTransHistForWoStep(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
