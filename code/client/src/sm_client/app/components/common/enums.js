@@ -1,4 +1,4 @@
-// LINT_TAG 45BB10178C5C91FA170DE5AF038674E931D727247F79F9A4770A1F7EC9184F9F
+// LINT_TAG F1F0558EFC206EB7DAEBCD528A72E0DF6FC498922AFE10CBCE9A31CA8E0DF7C7
 'use strict';
 
 class Enums {
@@ -348,6 +348,7 @@ class Enums {
         this.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME = "operationCodeDefectRelation";
         this.OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer";
         this.OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList";
+        this.PIECE_LEVEL_DATA_CAPTURE_GRID = "pieceLevelDataCaptureGridContainer";
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer";
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation";
         this.OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer";

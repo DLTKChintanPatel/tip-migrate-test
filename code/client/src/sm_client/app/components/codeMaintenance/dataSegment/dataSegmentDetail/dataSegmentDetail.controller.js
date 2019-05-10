@@ -1,4 +1,4 @@
-// LINT_TAG EA8C64505E14DDF3648288A3133AF0F199A941AD24E1A3F0A3F0FC2B384B9FDD
+// LINT_TAG CECEF763AA60F1A68AE8425CCA2631988AFFE34A65079ADD27985D7F6144A7CB
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -207,6 +207,7 @@ class DataSegmentDetailController extends DataSegmentController {
             if ('radiogroup' != this.previewElement.elementType) {
                 this.customDataCaptureView.push(this.previewElement);
             }
+            this.loadPieceLevelDataCaptureGrid();
         }
     }
 
@@ -244,7 +245,7 @@ class DataSegmentDetailController extends DataSegmentController {
         let params = {
             "guiElementsPk": this.segmentRecord.guiElementsPk,
             "loginId":       this.userData.loginId,
-            "businessUnit":  this.segmentRecord.businessUnit
+            "businessUnit":  this.userData.businessUnit
         };
         if (confirm) {
             this.dataSegmentService.deleteCustomElement(params).then(data => {
@@ -372,6 +373,53 @@ class DataSegmentDetailController extends DataSegmentController {
         } else {
             this.continueCreateOrUpdateCustomElement();
         }
+    }
+
+    loadPieceLevelDataCaptureGrid() {
+        this.pieceLevelElementsGridData = [];
+        this.pieceLevelDataCaptureGridContainer = "pieceLevelDataCaptureGridContainer";
+        this.pieceLevelElementsGridCanEdit = false;
+        this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+        let gridInstance = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+        if (gridInstance) {
+            gridInstance.option("columns", this.pieceLevelElementsGridConfig.columns);
+        }
+    }
+
+    getPieceLevelElementsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.generateColumnsFromElements();
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        gridConfig['height'] = 100;
+        return gridConfig;
+    }
+
+    generateColumnsFromElements() {
+        let customDataCaptureView = this.customDataCaptureView;
+        let columns = [
+            {
+                "alignment":       'center',
+                "dataField":       'serialNum',
+                "allowReordering": false,
+                "caption":         this.vari[0].PIECE
+            }
+        ];
+        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                let column = {
+                    "alignment": 'center',
+                    "dataField": customDataCaptureView[i].elementId,
+                    "caption":   customDataCaptureView[i].label,
+                };
+                columns.push(column);
+            }
+        }
+        return columns;
     }
 
     continueCreateOrUpdateCustomElement() {

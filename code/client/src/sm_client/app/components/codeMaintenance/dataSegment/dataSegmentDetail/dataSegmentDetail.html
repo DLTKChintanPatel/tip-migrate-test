@@ -141,14 +141,14 @@
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O" 
-                                ng-disabled="!vm.canChangeDataCaptureLevel()"/>
+                                ng-disabled="!vm.canChangeDataCaptureLevel()" ng-change="vm.dataModified(); vm.updatePreviewEvent();"/>
                         <label>{{vm.vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="P"
-                                ng-disabled="!vm.canChangeDataCaptureLevel()"/>
+                                ng-disabled="!vm.canChangeDataCaptureLevel()" ng-change="vm.dataModified(); vm.updatePreviewElement();"/>
                         <label>{{vm.vari[0].PIECE}}</label>
                     </div>
                 </div>
@@ -159,7 +159,7 @@
                 <div class="row equal-margin">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].DATA_SEGMENT_PREVIEW}}</label>
                 </div>
-                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry'">
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'O'">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
                         <div>
                             <div class="col-sm-12 tipqaui-dotted-border">
@@ -257,6 +257,16 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'P'">
+                    <tipgrid 
+                        gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
+                        gridconfig= "vm.pieceLevelElementsGridConfig" 
+                        results= "vm.pieceLevelElementsGridData" 
+                        gridcanedit= "vm.pieceLevelElementsGridCanEdit"
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">
+                    </tipgrid>
                 </div>
                 <div class="row equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].SAMPLING}}</label>

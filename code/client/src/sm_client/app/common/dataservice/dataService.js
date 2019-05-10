@@ -1,4 +1,4 @@
-// LINT_TAG 4A1F438BF37E84BAD550C28138840784E0C195F029BB2390F39744D023D809C0
+// LINT_TAG 9278F603727B0FE440D34B553C22995014887DC2F74B85BE8895941F009E97DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3710,6 +3710,10 @@ class DataService {
         return this.doPut('sf/woOperationStepCompletionQtyUpdate', params);
     }
 
+    getSnTransHistForWoStep(params) {
+        return this.doPut('getSnTransHistForWoStep', params);
+    }
+    
     completeWorkOrderAfterCompeteAllWoSteps(params) {
         return this.doPut('sf/completeWorkOrderAfterCompeteAllWoSteps', params);
     }
