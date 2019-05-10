@@ -1,4 +1,4 @@
-// LINT_TAG DFB7BB4A88A0A5EFAD6054E8ADA8A50379E1003CA0F1D33DC47B899188BC5C0B
+// LINT_TAG 43EBFB6AACA5049E7F29B913396037C237847D85F3ADB9BF530F83B3527002CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -278,7 +278,6 @@ import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
 
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
@@ -336,6 +335,8 @@ import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import java.util.ArrayList;
@@ -2706,29 +2707,29 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/gt/getInventory", method = RequestMethod.PUT)
-    public GtInventoryResponseDTO getInventory(@RequestBody GtInventoryRequestDTO req) {
-        GtInventoryResponseDTO response = null;
+    public GtAssetinventoryResponseDTO getInventory(@RequestBody GtInventoryRequestDTO req) {
+        GtAssetinventoryResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = commonCodeMaintService.getInventory(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new GtInventoryResponseDTO();
+            response = new GtAssetinventoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
-    @RequestMapping(value = "/gt/saveOrupdateInventory", method = RequestMethod.PUT)
-    public GtInventoryResponseDTO saveOrupdateInventory(@RequestBody GtInventoryRequestDTO request) {
-        GtInventoryResponseDTO response = null;
+    @RequestMapping(value = "/gt/saveOrUpdateInventory", method = RequestMethod.PUT)
+    public GtAssetinventoryResponseDTO saveOrupdateInventory(@RequestBody GtAssetInventoryUpdateRequestDTO request) {
+        GtAssetinventoryResponseDTO response = null;
         try {
             response = commonCodeMaintService.saveOrUpdateInventory(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new GtInventoryResponseDTO();
+            response = new GtAssetinventoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -7825,3 +7825,5 @@ NRCB_BOTH = B - Both
 AUD_APPROVED = A - Approved
 AUD_UNAPPROVED = U - Unapproved
 AUD_DISAPPROVED = D - Disapproved
+SPLIT_TO_NCNUMBER = Split to NC Number
+UPDATED_RECORD = Updated Record
