@@ -1,4 +1,4 @@
-// LINT_TAG F2346F707F8A027296D460E8ED650A07730E795BBF7388EFB0F32DB381F61E7B
+// LINT_TAG 807C1BCD58FC7F73FC28A329FE53CFD3EBFF4C872889B8C29E4F7DAA49F7D535
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3703,7 +3703,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (serialNumberList.length > 0) {
                     //Validation for serialized work order
                     this.pieceLevelElementsGridData.forEach((rowData) => {
-                        if (serialNumberList.includes(rowData.serialNum) && this.elementMap[elementId].isRequired && (this.isNullOrEmpty(rowData[elementId]) && this.pieceLevelElementsGridData[i][elementId] != 0)) {
+                        if (serialNumberList.includes(rowData.serialNum) && this.elementMap[elementId].isRequired && (this.isNullOrEmpty(rowData[elementId]) && rowData[elementId] != 0)) {
                             this.warningMessage = this.warningMessage.concat("\n" + this.elementMap[elementId].label + "(" + rowData.serialNum + ")");
                             isValid = false;
                         }
