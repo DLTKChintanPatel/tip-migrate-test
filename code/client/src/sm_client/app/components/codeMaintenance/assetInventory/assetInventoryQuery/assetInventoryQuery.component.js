@@ -1,17 +1,17 @@
-// LINT_TAG 16DD551FD13118805A10259664EC76C1E45C4362169C545A90D063FD3C5F720C
+// LINT_TAG 36E2436F06C2171BD0DFB25FB9E9B24521DC38E49804F5AABC30560F5227159
 'use strict';
 import template from './assetInventoryQuery.html!text';
 import controller from './assetInventoryQuery.controller';
 
-let assetInventoryQueryComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let assetInventoryQueryComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default assetInventoryQueryComponent;

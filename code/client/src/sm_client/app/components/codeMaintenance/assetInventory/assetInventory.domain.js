@@ -1,4 +1,4 @@
-// LINT_TAG BC8D57C1B072B53F68B97E55EAB40723D52C429ECEA52CA5231B6B33AD84362
+// LINT_TAG 6A029E918A5BC05E31C1F6D205D9ACFD3383B5BD8965B4B65427CB7BA4E7E1F0
 'use strict';
 import $log from 'hlog';
 
@@ -8,25 +8,27 @@ class AssetInventoryDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
-        this.queryData = [];
+        this.queryData = {
+            "toolOptions": "E",
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +40,7 @@ class AssetInventoryDomain {
 
     dumpToLog () {
         $log.info( 'AssetInventoryDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetInventoryDomain();

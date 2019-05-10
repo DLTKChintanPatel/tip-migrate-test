@@ -1,7 +1,7 @@
-// LINT_TAG DCFCE65B78B9E82007EF29041305671110F69894CFDCA8FA4D0BA2EA7C2D97DB
+// LINT_TAG F4E0B1B4CB99077AE2473CBC5FAE30DE17B349A557C8E78C4A224AAE5C170728
 'use strict';
 import $log from 'hlog';
-import AssetInventoryController from '../assetInventory.controller'
+import AssetInventoryController from '../assetInventory.controller';
 
 class AssetInventoryQueryController extends AssetInventoryController {
     constructor(assetInventoryQueryService, dataService, $state, assetinventorydomain, $stateParams, $q, $scope, $location, $timeout, assetinventoryservice) {
@@ -17,20 +17,27 @@ class AssetInventoryQueryController extends AssetInventoryController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
-        this.domain.queryData = [];
+        this.domain.queryData = {
+            "toolOptions": "E",
+        };
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            //toolClass: this.domain.queryData.toolClass,
-            //toolClassDesc: this.domain.queryData.toolClassDesc,
-            //status: this.domain.active == true ? "A" : "I",
-            //businessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
+            "itemNumber":        this.domain.queryData.itemNumber,
+            "outEmployee":       this.domain.queryData.outEmployee,
+            "supplier":          this.domain.queryData.supplier,
+            "siteCode":          this.domain.queryData.siteCode,
+            "stockRoomLocation": this.domain.queryData.stockRoomLocation,
+            "dateOfInventory":   this.domain.queryData.dateOfInventory,
+            "businessUnit":      this.userData.businessUnit,
+            "toolOptions":       this.domain.queryData.toolOptions,
+            "stockRoom":         this.userData.gtData.stockRoom,
+            "gtype":             this.userData.gtData.gtype,
         };
         this.dataService.listAssetInventory( params )
             .then( data => {
@@ -39,13 +46,13 @@ class AssetInventoryQueryController extends AssetInventoryController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetInventoryQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.data.gtInventoryList;
+                    this.domain.originalGridData = data.data.inventoryList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
             } );
-    }  
+    }
 
     listAssetInventory( params ) {
         return this.dataService.listAssetInventory(params).then(result => result.data);

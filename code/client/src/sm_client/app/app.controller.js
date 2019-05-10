@@ -2086,8 +2086,8 @@ class AppController extends ComponentController {
                                 "name":       lang.SKIP_LOT,
                                 "url":        "app.riskiplotgeneral.riskiplotgeneralquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
-                            },
-                            {
+                    },
+                    {
                                 "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
                                 "name":       lang.FAI_INSPECT,
                                 "url":        "app.rifai.rifaiquery",
@@ -3083,12 +3083,12 @@ class AppController extends ComponentController {
                                         "url":        "app.gtprocess.gtprocesslist", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
                                     },
-                                    /*{
-                                        "isVisible": this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
-                                        "name": lang.ASSET_INVENTORY,
-                                        "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
+                                    {
+                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
+                                        "name":       lang.ASSET_INVENTORY,
+                                        "url":        "app.assetinventory.assetinventoryquery", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
-                                    },*/
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPageForGt('GTfrmGtRepair233'),
                                         "name":       lang.ASSET_REPAIR,
