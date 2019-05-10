@@ -1,4 +1,4 @@
-// LINT_TAG D042363DBCE025B34C72CAFD85F01FB3C45F5FD7E4112D437FA8554CB97B5694
+// LINT_TAG 3FF4772EAA4274B49BCF124E37BCC99FDF7C1502643EF4CFA96742A13DCD1609
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,7 +179,6 @@ import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
-import com.tiptech.tipqadatamodel.domain.GtInventory;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -303,6 +302,8 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriahstRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
@@ -423,6 +424,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -495,7 +497,6 @@ import com.tiptech.tipqaservices.dto.GtIndustrialSecClassResponseListDTO;
 
 import com.tiptech.tipqaservices.dto.GtIntervalResponseDTO;
 import com.tiptech.tipqaservices.dto.GtIntervalResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtInventoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterCalibrationResponseDTO;
@@ -3936,55 +3937,40 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public GtInventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
-        GtInventoryResponseDTO response = new GtInventoryResponseDTO();
+    public GtAssetinventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
+        GtAssetinventoryResponseDTO response = new GtAssetinventoryResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtInventory> inventory = gtInventoryDAO.getInventory(businessUnit, req);
-        List<GtInventory> inventoryList = new ArrayList<GtInventory>();
-        for(GtInventory cc : inventory) {
-            GtInventory gtInventory = new GtInventory();
-            PropertyHelper.copyProperties(cc, gtInventory);
-            inventoryList.add(gtInventory);
-        }
-        response.setGtInventoryList(inventoryList);
+        List<assetInventoryDTO> inventory = gtInventoryDAO.getAssetInventoryList(businessUnit, req);
+        response.setInventoryList(inventory);
         return response;
     }
 
-    public GtInventoryResponseDTO saveOrUpdateInventory(GtInventoryRequestDTO req) throws Exception {
-        GtInventoryResponseDTO response = new GtInventoryResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtInventory gtInventory = null;
-        gtInventory = gtInventoryDAO.getInventory(req.getItemNumber(), businessUnits);
-        GtInventory newgtInventory = new GtInventory();
-        if(req.isIsNew()) {
-            if(!isNull(gtInventory)) {
-                response.setMessage("DUPLICATE_COMM_CRIT_CODE");
+    public GtAssetinventoryResponseDTO saveOrUpdateInventory(GtAssetInventoryUpdateRequestDTO req) throws Exception {
+        GtAssetinventoryResponseDTO response = new GtAssetinventoryResponseDTO();
+        for(assetInventoryDTO inv : req.getInventoryList()){
+            GtMaster gtMaster = gtMasterDAO.getGtMaster(inv.getBusinessUnit(), inv.getToolNum());
+            if(gtMaster == null){
+                response.setMessage("Tool Does Not Exist");
                 return response;
             }
-        } else if(!isNull(gtInventory)) {
-            copyProperties(gtInventory, newgtInventory);
-        } else {
-            response.setMessage("CA_TYPE_NOT_FOUND");
-            return response;
+            gtMaster.setInvDate(req.getInvDate());
+            if(isNullorEmpty(req.getInvRefDoc())){
+                gtMaster.setInvRefDoc(req.getInvRefDoc());
+            }
+            if(req.getInvRefDocDate() != null){
+                gtMaster.setInvRefDocDate(req.getInvRefDocDate());
+            }
+            gtMaster.setInvPostDate(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setLastActivityDate(dateUtils.getCurrentDBDate());
+            gtMaster.setInvLastAccounted(inv.getUpdatedRecord());
+            gtMasterDAO.saveOrUpdate(gtMaster);
+            GtMasterHist hist = new GtMasterHist();
+            copyProperties(gtMaster, hist);
+            gtMasterDAO.saveOrUpdate(hist);
         }
-        String[] excluded = {"gtInventoryPk", "businessUnit", "RStatus", "whoModified"};
-        PropertyHelper.copyProperties(req, newgtInventory, excluded);
-        if(req.isIsNew()) {
-            newgtInventory.setBusinessUnit(req.getBusinessUnit());
-        }
-        newgtInventory.setRStatus("A");
-        //newgtInventory.setCritRev(newgtInventory.getCritRev() + 1);
-        //newGtCommCrit.setCritDate(UtilDAO.getDBCurrentDate());
-        newgtInventory.setWhoModified(userInfo.getLoginId());
-        /* if(req.isCaTypeCommentsUpdated()) {
-         * gtCommCrit.setCommentsMtsn(memoService.saveMemo("CA",
-         * newCaTypeRecord.getBusinessUnit(), req.getCaTypeCommentsText(),
-         * newCaTypeRecord.getCommentsMtsn())); } */
-        gtInventoryDAO.saveOrUpdateInventory(newgtInventory, req.isIsNew());
-        gtInventory = gtInventoryDAO.getInventory(req.getItemNumber(), businessUnits);
-        response.setGtInventory(gtInventory);
         return response;
-
     }
     
     public void massUpdateGtMaster(GTMasterMassUpdateRequestDTO request) throws Exception {
