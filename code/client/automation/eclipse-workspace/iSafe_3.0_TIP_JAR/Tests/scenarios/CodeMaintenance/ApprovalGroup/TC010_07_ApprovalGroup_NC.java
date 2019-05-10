@@ -61,7 +61,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 
 		//WR-V-35484-0370.09
 		testStepInfo("WR-V-35484-0370.09");
-		administration.verifyDataIsAlreadyExist("Login ID", loginIdwithMailID, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
+		//administration.verifyDataIsAlreadyExist("Login ID", loginIdwithMailID, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 
 
@@ -73,7 +73,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
+		//accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
 		verifyRecordIsInserted("Login ID", loginIdwithMailID, "gridListContainer");
 
 		//WR-V-35484-0370.02
@@ -180,7 +180,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record","Yes");
 
-		waitTime(5);
+		waitTime(3);
 		//To delete all existing Rows	
 		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
@@ -189,7 +189,7 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		accessControl.isInsertMultipleButtonPresent("tab_secGrpToNcType");
 
 		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+		//administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0370.27
 		testStepInfo("WR-V-35484-0370.27");
@@ -216,11 +216,11 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnfindFormCheckBox("Select all");
 		administration.clickOnFindFormelipseIcon("Login Id", "right");
-		administration.enterDatainElipseForm("indium,indium1");
+		administration.enterDatainElipseForm(multipleLoginId);
 		administration.clickOnfindFormCheckBox("Select all");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		administration.verifyApprovedGroupGridData("Login ID", "indium,indium1");
+		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
 		
 		//WR-V-35484-0370.28	
 		testStepInfo("WR-V-35484-0370.28");

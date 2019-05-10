@@ -1945,6 +1945,7 @@ public class AccessControl extends ApplicationKeywords {
 
 	public void verifyModalWindowIsDisplayed(String id) {
 		String modalWindow = "ModalWindow#xpath=//div[@id='"+id+"']//div[contains(@class,'modal-dialog')]";
+		explicitWait(modalWindow);
 		try {
 			if (isElementDisplayed(modalWindow)) {
 				testStepPassed("Modal window is displayed");

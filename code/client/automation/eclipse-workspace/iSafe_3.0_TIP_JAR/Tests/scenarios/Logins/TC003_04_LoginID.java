@@ -46,7 +46,8 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		String password2 = retrieve("Password2");
 		String countryCode = retrieve("CountryCode");
 		String incorrectPassword = retrieve("IncorrectPassword");
-/*		clickOnSideTab("Access Control");
+		String loginId2 = retrieve("LoginId2");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		administration.clickOnTabs("Logins");
 
@@ -54,7 +55,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.18");
 		administration.verifyButtonisDisplayed("Modify Password");
 		waitTime(5);
-		accessControl.buttonIsDisabled("Modify Password");*/
+		accessControl.buttonIsDisabled("Modify Password");
 		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
@@ -136,14 +137,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.19
 		testStepInfo("WR-V-35484-0004.19");
 		administration.validateDivCheckboxDisplayed("Force Change Next Login");
-		
-/*		//WR-V-35484-0004.73
-		testStepInfo("WR-V-35484-0004.73");
-		administration.enterDatainLoginsInputBox("First Name", "test");
-		administration.verifyHeaderButtoninEditMode("Save");
-		administration.verifyHeaderButtoninEditMode("Cancel");
-		clickOnConfigurationButton("Cancel", "pageContent");*/
-		
+			
 		//TODO: WR-V-35484-0004.22
 		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
 		//TODO: WR-V-35484-0004.24
@@ -153,16 +147,14 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.27
 		testStepInfo("WR-V-35484-0004.27");
 		clickOnButton("Modify Password");
-		waitTime(2);
+		//waitTime(2);
 		accessControl.verifyModalWindowIsDisplayed("modifyPassword");
-		administration.clickOnSetPasswordOkButton();
-		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
-		//clickOnConfigurationButton("Cancel", "modifyPassword");
-//		administration.clickOnSetPasswordOkButton();
 
-		/*//WR-V-35484-0004.28
+
+		//WR-V-35484-0004.28
 		testStepInfo("WR-V-35484-0004.28");
 		administration.validateInputFieldDisplayed("Enter Your Password");
+
 		//WR-V-35484-0004.29
 		testStepInfo("WR-V-35484-0004.29");
 		administration.validateInputFieldContains("Username", loginId);
@@ -179,6 +171,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		
 		testStepInfo("WR-V-35484-0004.33");
 		//clickOnButton("Modify Password");
+		waitTime(2);
 		administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 		administration.verifyTextValue("Enter Your Password",password1);
 		administration.enterDatainLoginsInputBox("Enter Your Password", "");
@@ -186,13 +179,14 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainLoginsInputBox("Re-enter Password", password2);
 		administration.clickOnSetPasswordOkButton();
 		administration.verifyFailedToChangePasswordPopupisAppear("Enter Your Password", "Failed to change Password. Please enter a valid Login ID and Password combination before continuing.");
-		waitTime(2);
+		//waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. Please enter a valid Login ID and Password combination before continuing.");
-		waitTime(3);
+		//waitTime(3);
 
 		//WR-V-35484-0004.34
 		testStepInfo("WR-V-35484-0004.34");
 		clickOnButton("Modify Password");
+		waitTime(2);
 		administration.enterDatainLoginsInputBox("New Password", password2);
 		administration.verifyTextValue("New Password", password2);
 		administration.enterDatainLoginsInputBox("New Password", "");
@@ -200,12 +194,13 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainLoginsInputBox("Re-enter Password", password2);
 		administration.clickOnSetPasswordOkButton();
 		administration.verifyFailedToChangePasswordPopupisAppear("New Password", "Failed to change Password. The Passwords do not match. Please re-enter.");
-		waitTime(2);
+		//waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
-		waitTime(3);		
+		//waitTime(3);		
 		//WR-V-35484-0004.35
 		testStepInfo("WR-V-35484-0004.35");
 		clickOnButton("Modify Password");
+		waitTime(2);
 		administration.enterDatainLoginsInputBox("Re-enter Password", password2);
 		administration.verifyTextValue("Re-enter Password", password2);
 		administration.enterDatainLoginsInputBox("Re-enter Password", "");
@@ -213,44 +208,55 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainLoginsInputBox("New Password", password2);
 		administration.clickOnSetPasswordOkButton();
 		administration.verifyFailedToChangePasswordPopupisAppear("New Password", "Failed to change Password. The Passwords do not match. Please re-enter.");
-		waitTime(2);
+		//waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
-		waitTime(3);
-*/
+		//waitTime(3);
+
 		//WR-V-35484-0004.36
-		/*testStepInfo("WR-V-35484-0004.36");
+		testStepInfo("WR-V-35484-0004.36");
 		clickOnButton("Modify Password");
+		waitTime(2);
 		administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 		administration.enterDatainLoginsInputBox("New Password", password1);
 		administration.enterDatainLoginsInputBox("Re-enter Password", password2);
 		administration.clickOnSetPasswordOkButton();
-		waitTime(2);
+		//waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. The Passwords do not match. Please re-enter.");
 
 		//WR-V-35484-0004.37
 		testStepInfo("WR-V-35484-0004.37");
 		clickOnButton("Modify Password");
+		waitTime(2);
 		administration.enterDatainLoginsInputBox("Enter Your Password", incorrectPassword);
 		administration.enterDatainLoginsInputBox("New Password", password2);
 		administration.enterDatainLoginsInputBox("Re-enter Password", password2);
 		administration.clickOnSetPasswordOkButton();
-		waitTime(2);
+		//waitTime(2);
 		administration.clickOnFailedLoginOkButton("Failed to change Password. Invalid Login id or Password");
 
 
 		//WR-V-35484-0004.38
 		testStepInfo("WR-V-35484-0004.38");
-		administration.clickOnDivCheckbox("Force Change Next Login");
+		clickOnButton("Modify Password");
+		waitTime(2);
+		administration.clickOnForceChangeNextLoginCheckbox("Force Change Next Login");
 		administration.verifyDivCheckboxState("Force Change Next Login", "true");
-		//clickOnButton("Cancel"); 
+		//clickOnButton("Cancel");  
 		 
-		//WR-V-35484-0004.39
+			//WR-V-35484-0004.39
 		testStepInfo("WR-V-35484-0004.39");
 		//clickOnButton("Ok");
-		administration.clickOnForceChangeNextLoginCheckbox("Force Change Next Login","false");
+		waitTime(2);
+		administration.enterDatainLoginsInputBox("Enter Your Password", password1);
+		administration.enterDatainLoginsInputBox("New Password", password2);
+		administration.enterDatainLoginsInputBox("Re-enter Password", password2);
+		administration.verifyDivCheckboxState("Force Change Next Login", "true");
+		administration.clickOnSetPasswordOkButton();
+		administration.clickOnconformationButton("Password has been successfully changed.","Ok");
 		 clickOnConfigurationButton("Save", "pageContent");
 		logout();
-		login_logout.Login("indium", "indium");  
+		login_logout.Login(loginId2, incorrectPassword);  
+		login_logout.Login(loginId, password2);  
 		administration.verifyModelBox("Password Change Required");
 		
 		//WR-V-35484-0004.40
@@ -274,6 +280,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		
 		//WR-V-35484-0004.45
 		testStepInfo("WR-V-35484-0004.45");
+		waitTime(2);
 		administration.enterDatainPasswordChangeInputBox("Old Password", incorrectPassword);
 		administration.enterDatainPasswordChangeInputBox("New Password", password1);
 		administration.enterDatainPasswordChangeInputBox("Confirm Password", password1);
@@ -282,30 +289,47 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 
 		//WR-V-35484-0004.46
 		testStepInfo("WR-V-35484-0004.46");
+		waitTime(2);
 		administration.enterDatainPasswordChangeInputBox("Old Password", password1);
 		administration.enterDatainPasswordChangeInputBox("New Password", password2);
 		administration.enterDatainPasswordChangeInputBox("Confirm Password", incorrectPassword);
 		clickOnConfigurationButton("Submit", "forcePassword");
-		administration.clickOnFailedLoginOkButton("Failed to change Password. Password does not match");
-		*/
+		administration.clickOnFailedLoginOkButton("Failed to change Password. Invalid Login id or Password");
 		
-/*		//WR-V-35484-0004.47	
+		
+		//WR-V-35484-0004.47	
 		testStepInfo("WR-V-35484-0004.47");
-		administration.enterDatainPasswordChangeInputBox("Old Password", password1);
-		administration.enterDatainPasswordChangeInputBox("New Password", password2);
-		administration.enterDatainPasswordChangeInputBox("Confirm Password", incorrectPassword);
-		administration.clickonPopupButton("Password has been successfully changed.", "OK");*/
+		waitTime(2);
+		administration.enterDatainPasswordChangeInputBox("Old Password", password2);
+		administration.enterDatainPasswordChangeInputBox("New Password", password1);
+		administration.enterDatainPasswordChangeInputBox("Confirm Password", password1);
+		clickOnConfigurationButton("Submit", "forcePassword");
+		administration.clickOnconformationButton("Password has been successfully changed.","Ok");
+		
+		
+		
 		
 		//-----------------------------------------------------------------------------------------------
 		//NOTE: The following group of requirements should all be run in order and require the user
 		//to login with an ID that will be forced to change its password on next login:
 		//-----------------------------------------------------------------------------------------------
-
-		/*	//WR-V-35484-0004.49
-		testStepInfo("WR-V-35484-0004.49");
+		//WR-V-35484-0004.48
+		testStepInfo("WR-V-35484-0004.48");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, loginId2);	
+		clickOnButton("Ok");
+		waitTime(3);
+		//administration.clickOnExistingRow("Login ID", loginId, loginListResultsGridId);
 		administration.clickOnTabs("Logins");
+		administration.verifyButtonIsEnabled("reporting", "Clear Failed Login Count");
+		clickOnButton("Clear Failed Login Count");
+		administration.clickOnconformationButton("Clear Failed Login Count?","Yes");
+		administration.validateInputFieldvalue("Failed Login Count");
+
+	
+		//WR-V-35484-0004.49
+		testStepInfo("WR-V-35484-0004.49");
 		administration.validateLabelDisplayed("Item Master");
 		//WR-V-35484-0004.50
 		testStepInfo("WR-V-35484-0004.50");
@@ -324,13 +348,13 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.54");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, "admin");
+		accessControl.enterQueryDetails(loginIdFieldName, loginId2);
 		clickOnButton("Ok");
-		administration.clickOnExistingRow("Login ID", "admin", loginListResultsGridId);
+		waitTime(3);
 		administration.clickOnTabs("Logins");
 		administration.validateDivCheckboxDisplayed("AM");
 		administration.verifyReceivingDocumentCheckboxState("AM", "false");
-		//WR-V-35484-0004.55
+		/*//WR-V-35484-0004.55
 		testStepInfo("WR-V-35484-0004.55");
 		administration.validateDivCheckboxDisplayed("CA");
 		administration.verifyReceivingDocumentCheckboxState("CA", "false");
@@ -362,7 +386,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.62 - Out of Scope since this requires checking for an email to be received 
 		//(or checking a database/backend system for the trigger to send the email being triggered/not triggered).
 		
-/*		//WR-V-35484-0004.64
+		/*//WR-V-35484-0004.64
 		testStepInfo("WR-V-35484-0004.64");
 		administration.verifyButtonisDisplayed("Get Image");
 		//WR-V-35484-0004.65 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
@@ -377,9 +401,10 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyButtonisDisplayed("Remove Image");
 		//WR-V-35484-0004.73
 		testStepInfo("WR-V-35484-0004.73");
-		administration.enterDatainInputBox("Mobile Phone Number", mobilePhoneNumber);
+		administration.enterDatainLoginsInputBox("First Name", "test");
 		administration.verifyHeaderButtoninEditMode("Save");
 		administration.verifyHeaderButtoninEditMode("Cancel");
+		clickOnConfigurationButton("Cancel", "pageContent");
 		
 		//WR-V-35484-0004.74
 		testStepInfo("WR-V-35484-0004.74");
@@ -427,9 +452,9 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.13");
 		administration.getReadOnlyText("vm.domain.currentSelectedLoginIdDetail.lastLoggedInDateText");
 		testStepInfo("WR-V-35484-0004.63");
-		administration.verifyGroupOfElementsDisplayedInBorder();
+		administration.verifyGroupOfElementsDisplayedInBorder();*/
 		
-		testStepInfo("WR-V-35484-0004.20");		
+		/*		testStepInfo("WR-V-35484-0004.20");		
 		logout();
 		login("Admin", "admn");
 		login("Admin", "admin");

@@ -507,7 +507,7 @@ public class ApplicationKeywords extends APIKeywords {
 			String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
 			if(isElementDisplayed(buttonXpath))
 			{
-				clickOn(buttonXpath);
+				clickOnSpecialElement(buttonXpath);
 				testStepPassed(""+titleName+" button is clicked");
 			}
 			else {
@@ -1028,6 +1028,18 @@ public void clickOnConfigurationButtonViewPersonApprovalGroupPopupPage(String id
 		testStepFailed(""+title+" button is not clicked");
 	}
 
+}
+
+public void explicitWait(String objectLocator) {
+	try {
+		parseidentifyByAndlocator(objectLocator);
+		System.out.println(locator);
+		WebDriverWait wait = new WebDriverWait(driver, 20);
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(""+locator+"")));		
+	} catch (Exception e) {
+		testStepFailed("No element is present");
+	}
+	
 }
 
 

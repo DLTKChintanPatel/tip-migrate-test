@@ -115,7 +115,7 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		administration.clickOnApprovalGroupFindFormRow("Appr Grp", "PURCH");
 		clickOnConfigurationButtonViewPersonApprovalGroupPopupPage("findAssigneeQueryResult", "Ok");
 
-		clickOnConfigurationButton("tab_secGrpToApproval","Save");
+		clickOnConfigurationButton("Save","tab_secGrpToApproval");
 		//Verify that the warning message displays, then dismiss it:
 		//accessControl.verifyModalWindowIsDisplayed();
 		//accessControl.verifyModalWindowText("A duplicate Approval Group Relation already exists. Please re-enter.");
@@ -125,8 +125,8 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 
 		//WR-V-35484-0140.07
 		testStepInfo("WR-V-35484-0140.07");
-		administration.verifyApprovalGroupData("Approval Group", "PURCH");
-		administration.verifyApprovalGroupData("Description", "Purchasing");
+		administration.verifySecurityGroupApprovalGroupData("Approval Group", "PURCH");
+		administration.verifySecurityGroupApprovalGroupData("Description", "Purchasing");
 
 		//WR-V-35484-0140.08
 		testStepInfo("WR-V-35484-0140.08");

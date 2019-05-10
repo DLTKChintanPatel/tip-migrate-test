@@ -36,6 +36,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 		String licenseValidLesserThan = retrieve("LicenseValidLesserThan");
 		String licenseValidGreaterThan = retrieve("LicenseValidGreaterThan");
 		String issuingAgency = retrieve("IssuingAgency");
+		String businessUnit = retrieve("BusinessUnit");
 		String destinationCountry = retrieve("DestinationCountry");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
@@ -188,10 +189,11 @@ public class TC011_01_Query extends ApplicationKeywords{
 		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","validFromDate");
 		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","validToDate");
 		clickOnButton("Ok");
-		administration.verifyGridDataMayPresent("Between", "Date Prepared");
+		administration.verifyGridDataMayPresent("Between two date", "Date Prepared");
 
 		//WR-V-35484-0400.15
 		testStepInfo("WR-V-35484-0400.15");
+		administration.clickOnExportLicenseTabs("Query");
 		administration.verifyLicenseTypeRadioGroup("All License Types");
 		administration.verifyLicenseTypeRadioGroup("Permanent Export");
 		administration.verifyLicenseTypeRadioGroup("Temporary Export");
@@ -200,13 +202,13 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 
 
-		//WR-V-35484-0400.18
+		//WR-V-35484-0400.18 Fail due to MBU Record not displayed 5/8/2019
 		testStepInfo("WR-V-35484-0400.18");
 		administration.clickOnExportLicenseTabs("Query");
 		administration.clickOnInActiveCheckbox("Active");
 		administration.enterDatainInputBox("Export License",exportLicenseMBU,"reporting");
 		clickOnButton("Ok");
-		administration.verifyeExportLicenseMBUColumnData("tab_identification","Business Unit", "MBU");
+		administration.verifyeExportLicenseMBUColumnData("tab_identification","Business Unit", businessUnit);
 
 		//WR-V-35484-0400.09
 		testStepInfo("WR-V-35484-0400.09");
