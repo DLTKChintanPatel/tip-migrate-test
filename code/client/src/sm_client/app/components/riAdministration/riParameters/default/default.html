@@ -1,3 +1,4 @@
+
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-6">
@@ -7,7 +8,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.sampMthdDflt" class="form-control"
-                            ng-options="type for type in vm.sampMthdDfltOptions" ng-change="vm.changeSampleMethod()"></select>
+                            ng-options="type.method as type.label for type in vm.sampMthdDfltOptions" ng-change="vm.changeSampleMethod()"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -21,7 +22,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.inspLevelDflt" class="form-control"
-                            ng-options="type for type in vm.inspLevelDfltOptions"></select>
+                            ng-options="type.level as type.label for type in vm.inspLevelDfltOptions"></select>
                     </div>
                 </div>
             </fieldset>
@@ -57,7 +58,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLE_METHOD}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.asSampMthdDflt" class="form-control"
-                            ng-options="type for type in vm.asSampMthdDfltOptions" ng-change="vm.changeAsSampleMethod()"></select>
+                            ng-options="type.method as type.label for type in vm.asSampMthdDfltOptions" ng-change="vm.changeAsSampleMethod()"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -71,7 +72,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.riDfltInspLevel" class="form-control"
-                            ng-options="type for type in vm.riDfltInspLevelOptions"></select>
+                            ng-options="type.level as type.label for type in vm.riDfltInspLevelOptions"></select>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
@@ -133,7 +134,7 @@
                 </div>
                 <div class="row has-feedback" style="">
                     <div class="col-md-6">
-                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN_FIELD}}</label>
+                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.country" ng-change="vm.valueChanged()" />
                     </div>
@@ -146,7 +147,7 @@
                 </div>
                 <div class="row has-feedback" style="">
                     <div class="col-md-6">
-                        <label>{{vm.vari[0].COUNTRY_OF_MELT_FIELD}}</label>
+                        <label>{{vm.vari[0].COUNTRY_OF_MELT}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.countryOfMelt" ng-change="vm.valueChanged()" />
                     </div>
@@ -154,7 +155,7 @@
                         </br>
                         <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipCoOfMelt" />
-                            {{vm.vari[0].SKIP_COUNTRY_OF_MELT}}</label>
+                            {{vm.vari[0].SKIP_COUNTRY_OF_MELT_FIELD}}</label>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">

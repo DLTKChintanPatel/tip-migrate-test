@@ -17,7 +17,7 @@ class motdListService {
             {
                 "alignment": "center",
                 "dataField": 'motdIdentifier',
-                "caption":   lang.FRACAS_IDENTIFIER
+                "caption":   lang.MOTD_IDENTIFIER
             },
             {
                 "alignment": "center",

@@ -4,9 +4,56 @@
             <tipgrid 
             gridcontainer="vm.gridListContainer" 
             gridconfig="vm.gridListConfig" 
-            results="vm.routingListGridData"
+            results="vm.assetListGridData"
             lang= "vm.vari[0]"
             pagescope= "vm"></tipgrid>     
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border tipitem">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY}}">{{vm.vari[0].INVENTORY}}</legend>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="equal-margin has-feedback">
+                            <input type="text" maxlength="20" class="form-control uppercase" class="form-control uppercase" ng-model="vm.assetDocumentNumber" capitalize="true">
+                        </div>
+                    </div>
+                    <div class="col-md-3 ">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="equal-margin has-feedback">
+                            <input type="date" class="form-control uppercase" class="form-control uppercase" ng-model="vm.dateOfInventory">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="equal-margin has-feedback">
+                            <input type="date" class="form-control uppercase" class="form-control uppercase" ng-model="vm.dateofAuthorizing">
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly" title="Apply"> {{ vm.vari[0].APPLY }}</button>
+                            <button class="btn btn-primary" ng-disabled="vm.domain.viewOnly" title="Cancel"> {{ vm.vari[0].CANCEL }}</button>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
         </div>
     </div>
 </div>

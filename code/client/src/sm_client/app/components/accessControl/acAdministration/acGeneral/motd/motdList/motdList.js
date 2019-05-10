@@ -20,7 +20,10 @@ let motdList = angular.module('motdlist', [
         $stateProvider
             .state('app.motd.motdlist', {
                 "url":      '/motdlist',
-                "template": '<motdlist></motdlist>'
+                "template": '<motdlist></motdlist>',
+                params: {
+                    accessType : null, 
+                }
             });
     })
     .directive('motdlist', motdListComponent)

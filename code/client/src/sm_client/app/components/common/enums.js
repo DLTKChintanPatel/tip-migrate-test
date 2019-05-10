@@ -1081,6 +1081,10 @@ class Enums {
         // Machine code find form constants
         this.FIND_MACHINE_LIST_GRID_CONTAINER = 'findMachineListGridContainer';
         this.FIND_MACHINE_LIST_GENERIC_NAME = 'findMachineListGridContainer';
+
+        // Criteria classification code find form constants
+        this.FIND_CRITERIA_CLASS_LIST_GRID_CONTAINER = 'findCriteriaClassListGridContainer';
+        this.FIND_CRITERIA_CLASS_LIST_GENERIC_NAME = 'findCriteriaClassListGenericName';
     }
 }
 

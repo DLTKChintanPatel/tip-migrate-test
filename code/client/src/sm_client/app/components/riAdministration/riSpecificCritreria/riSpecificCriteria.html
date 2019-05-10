@@ -15,10 +15,11 @@
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0)" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-hide="vm.domain.selectedListRow && vm.domain.selectedListRow.rstatus == 'I'" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteWarning()" ng-hide="vm.domain.selectedListRow && vm.domain.selectedListRow.rstatus == 'I'"  ng-disabled="vm.domain.deleteDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0)" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-hide="vm.domain.selectedListRow && vm.domain.selectedListRow.rstatus == 'I'" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-hide="vm.domain.selectedListRow && vm.domain.selectedListRow.rstatus == 'I'" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn btn-primary" title="Reactivate" ng-click="vm.reactivateRecord()" ng-hide="!vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
             </div>
         </div>
     </div>

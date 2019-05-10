@@ -2,11 +2,13 @@
     <div class="row">
         <div class="col-md-6">
             <div class="row">
-                <div class="col-sm-2 col-md-1 col-lg-1">
-                    <label>{{vm.vari[0].CONTRACT}}</label>
-                </div>
-                <div class="col-md-5 col-md-5 col-lg-5">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedContract.contract" readonly>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-6 has-feedback">
+                            <label>{{vm.vari[0].CONTRACT}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedContract.contract" readonly>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

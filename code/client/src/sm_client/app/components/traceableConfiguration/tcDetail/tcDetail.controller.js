@@ -1,4 +1,4 @@
-// LINT_TAG 6321EEC9EB11806B84B36D2B1976C7D6D6F2D349C50EE77F6894735D4AA6CE87
+// LINT_TAG B05CB5ECA7B90581E03DE25F6005F87C94BFFEF61B73E8ED2A7A75490C0F1D6E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -43,7 +43,8 @@ class TcDetailController extends TraceableConfigurationController {
             "ulDateCode":       null,
             "workOrder":        null,
             "ulReceiverNumber": null,
-            "ulTraceCode":      null
+            "ulTraceCode":      null,
+            "ulPartNumber":     null
         };
         this.oldSnUpperLevelFilter = {
             "ulLotCode":        null,
@@ -52,7 +53,8 @@ class TcDetailController extends TraceableConfigurationController {
             "ulDateCode":       null,
             "workOrder":        null,
             "ulReceiverNumber": null,
-            "ulTraceCode":      null
+            "ulTraceCode":      null,
+            "ulPartNumber":     null
         };
         this.snLowerLevelEntry = {};
         this.isOperationalizedBom = false;
@@ -413,6 +415,14 @@ class TcDetailController extends TraceableConfigurationController {
                 "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
                 "dataSourceName": "snUpperLevelFilter",
                 "bindValue":      "ulTraceCode",
+            }, {
+                "id":             19,
+                "elementType":    "input",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible":      showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "dataSourceName": "snUpperLevelFilter",
+                "bindValue":      "ulPartNumber",
             }
         ];
 
@@ -928,7 +938,8 @@ class TcDetailController extends TraceableConfigurationController {
             "ulDateCode":       this.snUpperLevelFilter.ulDateCode ? this.snUpperLevelFilter.ulDateCode : null,
             "workOrder":        this.snUpperLevelFilter.workOrder ? this.snUpperLevelFilter.workOrder : null,
             "ulReceiverNumber": this.snUpperLevelFilter.ulReceiverNumber ? this.snUpperLevelFilter.ulReceiverNumber : null,
-            "ulTraceCode":      this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null
+            "ulTraceCode":      this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null,
+            "ulPartNumber":     this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
         };
         this.tcDetailService.filterTraceableConfiguration( params ).then( data => {
             $log.info( "getTcLowerLevelList: ", data );
@@ -1919,7 +1930,8 @@ class TcDetailController extends TraceableConfigurationController {
             || this.oldSnUpperLevelFilter.ulDateCode != this.snUpperLevelFilter.ulDateCode
             || this.oldSnUpperLevelFilter.workOrder != this.snUpperLevelFilter.workOrder
             || this.oldSnUpperLevelFilter.ulReceiverNumber != this.snUpperLevelFilter.ulReceiverNumber
-            || this.oldSnUpperLevelFilter.ulTraceCode != this.snUpperLevelFilter.ulTraceCode;
+            || this.oldSnUpperLevelFilter.ulTraceCode != this.snUpperLevelFilter.ulTraceCode
+            || this.oldSnUpperLevelFilter.ulPartNumber != this.snUpperLevelFilter.ulPartNumber;
     }
 
     updateOldSnUpperLevelFilter () {
@@ -1930,6 +1942,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.oldSnUpperLevelFilter.workOrder = this.snUpperLevelFilter.workOrder;
         this.oldSnUpperLevelFilter.ulReceiverNumber = this.snUpperLevelFilter.ulReceiverNumber;
         this.oldSnUpperLevelFilter.ulTraceCode = this.snUpperLevelFilter.ulTraceCode;
+        this.oldSnUpperLevelFilter.ulPartNumber = this.snUpperLevelFilter.ulPartNumber;
     }
 
     clickYes () {
@@ -2218,6 +2231,24 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }
         angular.element("#WorkOrderFind").modal("hide");
+    }
+
+    getWorkOrder() {
+        if (this.newTcRecord.workOrder) {
+            let params = {
+                "workOrder":    this.ncRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.tcDetailService.getWorkOrder(params).then(data => {
+                if (data.workOrder) {
+                    this.newTcRecord.ulPartNumber = data.workOrder.partNumber;
+                    this.newTcRecord.quantity = data.workOrder.orderQty;
+                    if (this.domain.snSetup.revFromBomRecv == "T") {
+                        this.newTcRecord.ulPartRevision = data.workOrder.partRevision;
+                    }
+                }
+            });
+        }
     }
 
     getWorkOrderSerialNumber() {

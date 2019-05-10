@@ -1,4 +1,4 @@
-// LINT_TAG 42DF82E2605C67028FAA90A2AFA31C40B659F2D62B678C54AEA7AB8090BF001A
+// LINT_TAG D3C9DD0EB686CE2BCA9DB57C53661CBD5E0CE0EA2653A1807DCD7C284B5E6191
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -8,6 +8,8 @@ import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/pro
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
@@ -19,13 +21,13 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain = rispecificcriteriadomain;
         this.riSpecificCriteriaQueryService = riSpecificCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         // this.critStatusArray =['','A','W','N'];
-        this.accountabilityArray = ["","C","P"];
+        this.accountabilityArray = [ "", "C", "P" ];
         $scope.$on( 'tip:logout', () => {
             $log.info("riSpecificCriteriaQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -46,11 +48,12 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
 
         this.initializeVariables();
         this.domain.setCurrentGridResults(this.domain.criteriaGridData);
-
     }
 
-    initializeVariables(){
-        this.activeDeactive = true;
+    initializeVariables() {
+        this.siteCodeList = [];
+
+        this.domain.queryObject.active = true;
         this.domain.queryObject.revisionRequired = undefined;
         this.domain.queryObject.supplierNumber = "";
         this.domain.queryObject.siteCode = "";
@@ -58,11 +61,11 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.poNumber = "";
         this.domain.queryObject.poLine = null;
         this.domain.queryObject.accountability = "";
-        this.domain.queryObject.critCode ="";
+        this.domain.queryObject.critCode = "";
         this.domain.queryObject.operationCode = "";
         this.domain.queryObject.stepOrderSub = undefined;
         this.domain.queryObject.partNumber = "";
-        this.domain.queryObject.defectLocation="";
+        this.domain.queryObject.defectLocation = "";
         this.domain.queryObject.customer = "";
         this.domain.queryObject.revisedBy = "";
         this.domain.queryObject.skillLevel = "";
@@ -70,7 +73,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.processCode = "";
         this.domain.queryObject.partRevision = "";
         this.domain.queryObject.refrenceLocation = "";
-        this.domain.queryObject.approvedBy ="";
+        this.domain.queryObject.approvedBy = "";
         this.domain.queryObject.completedBy = "";
         this.domain.queryObject.critStatus = '';
         this.domain.queryObject.dateRevised = null;
@@ -82,55 +85,54 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.saveDataDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            rStatus: "A",    
-            critCode: this.domain.queryObject.critCode,
-            supplier: this.domain.queryObject.supplierNumber,
-            siteCode: this.domain.queryObject.siteCode,
-            manufacturer: this.domain.queryObject.manufacturer,
-            poNumber: this.domain.queryObject.poNumber,
-            poLine: this.domain.queryObject.poLine,
-            accountability: this.domain.queryObject.accountability,
-            operationCode: this.domain.queryObject.operationCode,
-            stepOrderSub: this.domain.queryObject.stepOrderSub,
-            partNumber: this.domain.queryObject.partNumber,
-            defectLocation: this.domain.queryObject.defectLocation,
-            customer: this.domain.queryObject.customer,
-            revisedBy: this.domain.queryObject.revisedBy,
-            skillLevel : this.domain.queryObject.skillLevel,
-            stepOrder: this.domain.queryObject.stepOrder,
-            processCode: this.domain.queryObject.processCode,
-            partRevision: this.domain.queryObject.partRevision,
-            refrenceLocation: this.domain.queryObject.refrenceLocation,
-            revisionRequired: (this.domain.queryObject.revisionRequired == true || this.domain.queryObject.revisionRequired == false) ? ((this.domain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
-            criteriaStatus: this.domain.queryObject.criteriaStatus,
-            approvedBy: this.domain.queryObject.approvedBy,
-            completedBy: this.domain.queryObject.completedBy,
-            activeDeactive: this.domain.queryObject.activeDeactive? "A":"I",
-            businessUnit: this.userData.businessUnit,
-            critStatus: this.domain.queryObject.critStatus,
-            dateRevised: this.domain.queryObject.dateRevised? this.dateToFrmtDate(this.domain.queryObject.dateRevised) : this.domain.queryObject.dateRevised,
-            dateApproved: this.domain.queryObject.dateApproved? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
-            dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted
-        }
+    performQuery() {
+        let params = {
+            "rStatus":          this.domain.queryObject.active ? 'A' : 'I',
+            "critCode":         this.domain.queryObject.critCode,
+            "supplier":         this.domain.queryObject.supplierNumber,
+            "siteCode":         this.domain.queryObject.siteCode,
+            "manufacturer":     this.domain.queryObject.manufacturer,
+            "poNumber":         this.domain.queryObject.poNumber,
+            "poLine":           this.domain.queryObject.poLine,
+            "accountability":   this.domain.queryObject.accountability,
+            "operationCode":    this.domain.queryObject.operationCode,
+            "stepOrderSub":     this.domain.queryObject.stepOrderSub,
+            "partNumber":       this.domain.queryObject.partNumber,
+            "defectLocation":   this.domain.queryObject.defectLocation,
+            "customer":         this.domain.queryObject.customer,
+            "revisedBy":        this.domain.queryObject.revisedBy,
+            "skillLevel":       this.domain.queryObject.skillLevel,
+            "stepOrder":        this.domain.queryObject.stepOrder,
+            "processCode":      this.domain.queryObject.processCode,
+            "partRevision":     this.domain.queryObject.partRevision,
+            "refrenceLocation": this.domain.queryObject.refrenceLocation,
+            "revisionRequired": (this.domain.queryObject.revisionRequired == true || this.domain.queryObject.revisionRequired == false) ? ((this.domain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
+            "criteriaStatus":   this.domain.queryObject.criteriaStatus,
+            "approvedBy":       this.domain.queryObject.approvedBy,
+            "completedBy":      this.domain.queryObject.completedBy,
+            "businessUnit":     this.userData.businessUnit,
+            "critStatus":       this.domain.queryObject.critStatus,
+            "dateRevisedFrom":  this.domain.queryObject.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedFrom) : this.domain.queryObject.dateRevisedFrom,
+            "dateRevisedTo":    this.domain.queryObject.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryObject.dateRevisedTo) : this.domain.queryObject.dateRevisedTo,
+            "dateApproved":     this.domain.queryObject.dateApproved ? this.dateToFrmtDate(this.domain.queryObject.dateApproved) : this.domain.queryObject.dateApproved,
+            "dateCompleted":    this.domain.queryObject.dateCompleted ? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted
+        };
         this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#specCriteriaQueryWarningModal").modal("show")
-            }
-            else{
+                angular.element("#specCriteriaQueryWarningModal").modal("show");
+            } else {
                 this.domain.clear();
                 this.domain.criteriaGridData = data.riSpecCritList;
-                this.domain.newQueryExecuted = true
+                this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();
                 this.$state.go( 'app.rispecificcriteria.rispecificcriterialist' );
             }
-        })
+        });
     }
 
-    clear(){
+    clear() {
         this.initializeVariables();
     }
 
@@ -176,16 +178,63 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.customer = selectedRow[0].customer;
     }
 
-    openSupplierFindModal(){
+    openSupplierFindModal() {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
     }
 
-    supplierFindFormGridClickOK(supplierRowData){
-        this.domain.queryObject.supplierNumber = supplierRowData.supplierNumber
+    supplierFindFormGridClickOK(supplierRowData) {
+        if (supplierRowData && supplierRowData.supplierNumber) {
+            this.domain.queryObject.supplierNumber = supplierRowData.supplierNumber;
+            this.updateSiteCode();
+        }
     }
-    
-  
+
+    openManufacturerFindForm () {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK (selectedRow) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0] && selectedRow[0].manufacturer) {
+            this.domain.queryObject.manufacturer = selectedRow[0].manufacturer;
+        }
+    }
+
+    openLoginIdFindForm () {
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK (selectedRowData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowData && selectedRowData[0].loginId) {
+            this.domain.queryObject.revisedBy = selectedRowData[0].loginId;
+        }
+    }
+
+    updateSiteCode () {
+        if (this.domain.queryObject.supplierNumber) {
+            this.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes () {
+        if (this.domain.queryObject.supplierNumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.domain.queryObject.supplierNumber
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodeList && this.domain.queryObject.siteCode && this.siteCodeList.indexOf(this.domain.queryObject.siteCode) < 0) {
+                    this.domain.queryObject.siteCode = "";
+                }
+            });
+        }
+    }
 }
 
 export default RiSpecificCriteriaQueryController;

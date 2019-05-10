@@ -1,4 +1,4 @@
-// LINT_TAG 1736B9BCED9B6472D65BCEE1960F359BF22DE5912F13DBD471B6CAF59B9ADE95
+// LINT_TAG B53EB868918B2FB2EBBB698AFDC1B4FCC1F7A5AFFD10AE923870F8F6FF056348
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -15,6 +15,7 @@ class AppController extends ComponentController {
         super('app', dataService, $state, $q, $scope);
         REST.set(this, dataService);
         this.dataService = dataService;
+        this.timeout = $timeout;
         //alert(dataService.returnLanguage());
         this.domain = domain;
         this.$scope = $scope;
@@ -221,6 +222,7 @@ class AppController extends ComponentController {
         });
 
         Layout.init();
+
         this.dropdownSettings = {
             "scrollableHeight": '300px',
             "scrollable":       true,
@@ -978,13 +980,17 @@ class AppController extends ComponentController {
     openOperationFind() {
         let findFormParams = {};
         findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC' ];
-        openOperationFindForm(this, findFormParams);
-        angular.element('#operationQuery').modal('show');
+        angular.element('#OperationFind').modal('show');
+        this.timeout(() => {
+            openOperationFindForm(this, findFormParams);
+        }, 0);
     }
 
     selectOperationFind(rowData) {
-        angular.element('#operationQuery').modal('hide');
-        this.defaultOperationCode = rowData.operationCode;
+        angular.element('#OperationFind').modal('hide');
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
+            this.defaultOperationCode = rowData[0].operationCode;
+        }
     }
 
     userCanViewPage(menuItem) {
@@ -2080,12 +2086,13 @@ class AppController extends ComponentController {
                                 "name":       lang.SKIP_LOT,
                                 "url":        "app.riskiplotgeneral.riskiplotgeneralquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
-                            }
-                        ]
                     },
                     {
-                        "name": lang.CODE_MAINTENANCE,
-                        "li":   [
+                                "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
+                                "name":       lang.FAI_INSPECT,
+                                "url":        "app.rifai.rifaiquery",
+                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
+                            },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRICommCrit70'),
                                 "name":       lang.COMMON_CRITERIA,
@@ -2105,22 +2112,22 @@ class AppController extends ComponentController {
                                 "accessType": this.userData.menuAccessMap.RIfrmRiDefaultCriteria70 ? this.userData.menuAccessMap.RIfrmRiDefaultCriteria70.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmGClauseCode92'),
-                                "name":       lang.CLAUSE,
-                                "url":        "app.riclause.riclausequery",
-                                "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
-                            }, {
-                                "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
-                                "name":       lang.FAI_INSPECT,
-                                "url":        "app.rifai.rifaiquery",
-                                "accessType": this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
                                 "isVisible":  this.userCanViewPage('RIfrmRiMaster70'),
                                 "name":       lang.RI_MASTER_RELATION,
                                 "url":        "app.rimasterrelation.rimasterrelationquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRiMaster70 ? this.userData.menuAccessMap.RIfrmRiMaster70.accessType : "N"
                             }
+                        ]
+                    },
+                    {
+                        "name": lang.CODE_MAINTENANCE,
+                        "li":   [
+                            {
+                                "isVisible":  this.userCanViewPage('RIfrmGClauseCode92'),
+                                "name":       lang.CLAUSE,
+                                "url":        "app.riclause.riclausequery",
+                                "accessType": this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
+                            },
                         ]
                     } ]
                 } ]
@@ -3076,12 +3083,12 @@ class AppController extends ComponentController {
                                         "url":        "app.gtprocess.gtprocesslist", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
                                     },
-                                    /*{
-                                        "isVisible": this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
-                                        "name": lang.ASSET_INVENTORY,
-                                        "url": "app.assetinventory.assetinventoryquery",// app.gageandtool.gtprocess
+                                    {
+                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
+                                        "name":       lang.ASSET_INVENTORY,
+                                        "url":        "app.assetinventory.assetinventoryquery", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
-                                    },*/
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPageForGt('GTfrmGtRepair233'),
                                         "name":       lang.ASSET_REPAIR,
@@ -3405,6 +3412,12 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.MASS_DOCUMENT_REASSIGNMENT,
                                     "url":        "app.massdocreassignment.massdocreassignmentquery",
+                                    "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
+                                    "accessType": this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
+                                },
+                                {
+                                    "name":       lang.MOTD,
+                                    "url":        "app.motd.motdlist",
                                     "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
                                     "accessType": this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
                                 }
