@@ -218,9 +218,9 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%") || req.getCustomerName().contains(" ")) {
-                detachedCr.add(Restrictions.like("customerName", req.getCustomerName()));
+                detachedCr.add(Restrictions.like("customerName2", req.getCustomerName()));
             } else {
-                detachedCr.add(Restrictions.eq("customerName", req.getCustomerName()));
+                detachedCr.add(Restrictions.eq("customerName2", req.getCustomerName()));
             }
         }
 
