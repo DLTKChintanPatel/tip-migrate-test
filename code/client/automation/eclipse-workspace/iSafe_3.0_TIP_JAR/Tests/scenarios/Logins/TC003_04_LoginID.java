@@ -76,6 +76,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.03");
 		administration.verifyInputFieldisDisplayed("First Name");
 		administration.validateInputFieldContains("First Name", firstName);
+		
 		//WR-V-35484-0004.04
 		testStepInfo("WR-V-35484-0004.04");
 		administration.verifyInputFieldisDisplayed("Last Name");
@@ -139,10 +140,10 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.validateDivCheckboxDisplayed("Force Change Next Login");
 
 		//TODO: WR-V-35484-0004.22
-		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
 		//TODO: WR-V-35484-0004.24
 		//TODO: WR-V-35484-0004.25
 		//TODO: WR-V-35484-0004.26
+		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
 
 		//WR-V-35484-0004.27
 		testStepInfo("WR-V-35484-0004.27");
@@ -306,9 +307,6 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		clickOnConfigurationButton("Submit", "forcePassword");
 		administration.clickOnconformationButton("Password has been successfully changed.","Ok");
 
-
-
-
 		//-----------------------------------------------------------------------------------------------
 		//NOTE: The following group of requirements should all be run in order and require the user
 		//to login with an ID that will be forced to change its password on next login:
@@ -364,6 +362,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyReceivingDocumentCheckboxState("CH", "false");
 		//WR-V-35484-0004.57
 		testStepInfo("WR-V-35484-0004.57");
+		
 		administration.validateDivCheckboxDisplayed("DM");
 		administration.verifyReceivingDocumentCheckboxState("DM", "false");
 
