@@ -1,0 +1,25 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 05/09/2019
+   versions: WEB
+      issue: 
+       desc: Add G_PLAN_APPR_TYPE_APPR_GRP table. 
+ New Fields: 	
+*/
+
+CREATE TABLE G_PLAN_APPR_TYPE_APPR_GRP(
+  G_PLAN_APPR_TYPE_APPR_GRP_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
+  PLANNING_APPROVAL_TYPE nvarchar(50) NOT NULL,
+  APPROVAL_GROUP nvarchar(8) NOT NULL,
+  ASMNT_ORDER numeric(10, 0),
+  BUSINESS_UNIT nvarchar(3) NOT NULL,
+  ORIG_BUSINESS_UNIT nvarchar(3) NOT NULL,
+  WHO_MODIFIED nvarchar(8),
+  DATE_MODIFIED datetime
+);
+
+Alter Table G_PLAN_APPR_TYPE_APPR_GRP Add Constraint G_PLAN_APPR_TYPE_APPR_GRP_PK Primary Key (G_PLAN_APPR_TYPE_APPR_GRP_PK);
+
+CREATE UNIQUE INDEX G_PLAN_APPR_TYPE_APPR_GRP001 ON G_PLAN_APPR_TYPE_APPR_GRP (PLANNING_APPROVAL_TYPE,APPROVAL_GROUP,BUSINESS_UNIT);
