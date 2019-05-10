@@ -1,4 +1,4 @@
-// LINT_TAG 82494D93F3CBC785C30125E0DE788A0C307153D9AF5728E7FD9EA5630759A711
+// LINT_TAG 9B7CA448263ABB267EE7B279E697A7DB2DB7BA5776E0DEE8F55568BBA93BD9FC
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -14,7 +14,6 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 
-
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
         super('traceableElementTransactionsQuery', dataService, traceableelementtransactionsdomain, traceableElementTransactionsQueryService, $state, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain);
@@ -24,14 +23,14 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
 
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         $scope.checkBoxToggled = function (e) {
@@ -63,7 +62,6 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             }
         };
 
-
         $scope.$on( 'tip:logout', () => {
             $log.info("traceableElementTransactionsQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -81,20 +79,18 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         }, this);
-        
+
         if (!this.$state.previousState.name.includes('traceableelementtransactions')) {
             this.initializeVariables();
         }
 
         // this.domain.setCurrentGridResults(this.domain.internalCustSerialNumRelGridData);
-
     }
 
-
-    initializeVariables(){
+    initializeVariables() {
         this.domain.queryObject.rstatus = "T";
         this.domain.queryObject.serialNumber = "";
-        this.domain.queryObject.dateCode ="";
+        this.domain.queryObject.dateCode = "";
         this.domain.queryObject.lotCode = "";
         this.domain.queryObject.heatCode = "";
         this.domain.queryObject.traceCode = "";
@@ -139,66 +135,64 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.dateCompletionScheduledTo = null;
         this.domain.queryObject.workOrderStatus = "";
         this.domain.queryObject.priority = "";
-
     }
 
-    performQuery(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            rStatus : this.domain.queryObject.rstatus == "T"? "A": "I",
-            serialNumber :this.domain.queryObject.serialNumber ,
-            dateCode :this.domain.queryObject.dateCode,
-            lotCode :this.domain.queryObject.lotCode ,
-            heatCode :this.domain.queryObject.heatCode ,
-            traceCode :this.domain.queryObject.traceCode ,
-            partNumber :this.domain.queryObject.partNumber ,
-            workOrder :this.domain.queryObject.workOrder ,
-            prevWorkOrder :this.domain.queryObject.prevWorkOrder ,
-            workCenter :this.domain.queryObject.workCenter ,
-            factoryCode :this.domain.queryObject.factoryCode ,
-            locationCode :this.domain.queryObject.locationCode ,
-            toolNumber :this.domain.queryObject.toolNumber ,
-            sequenceNumber :this.domain.queryObject.sequenceNumber ,
-            operator :this.domain.queryObject.operator ,
-            queueHours :this.domain.queryObject.queueHours ,
-            partRevision :this.domain.queryObject.partRevision ,
-            inspectionPartRevision :this.domain.queryObject.inspectionPartRevision ,
-            operationCode :this.domain.queryObject.operationCode ,
-            stepOrder :this.domain.queryObject.stepOrder ,
-            subStepOrder :this.domain.queryObject.subStepOrder ,
-            inspection :this.domain.queryObject.inspection == true ? "T" :(this.domain.queryObject.inspection == false)? "F" : undefined,
-            manuf :this.domain.queryObject.manuf == true ? "T" :(this.domain.queryObject.manuf == false)? "F" : undefined ,
-            osp :this.domain.queryObject.osp == true ? "T" :(this.domain.queryObject.osp == false)? "F" : undefined ,
-            nextOperationCode :this.domain.queryObject.nextOperationCode ,
-            nextOperationStepOrder :this.domain.queryObject.nextOperationStepOrder ,
-            nextOperationSubStepOrder :this.domain.queryObject.nextOperationSubStepOrder ,
-            dateOfOperationFrom : this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
-            dateOfOperationTo : this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
-            ncNumber :this.domain.queryObject.ncNumber ,
-            operatorResponsible :this.domain.queryObject.operatorResponsible ,
-            defectCode :this.domain.queryObject.defectCode ,
-            referenceDesignator :this.domain.queryObject.referenceDesignator ,
-            defectQuantity :this.domain.queryObject.defectQuantity ,
-            component :this.domain.queryObject.component ,
-            supplier :this.domain.queryObject.supplier ,
-            siteCode :this.domain.queryObject.siteCode ,
-            project :this.domain.queryObject.project ,
-            routingTempUsed :this.domain.queryObject.routingTempUsed ,
-            routingTempRev :this.domain.queryObject.routingTempRev ,
-            planner :this.domain.queryObject.planner ,
-            dateReleasedFrom : this.domain.queryObject.dateReleasedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateReleasedFrom) : this.domain.queryObject.dateReleasedFrom,
-            dateReleasedTo : this.domain.queryObject.dateReleasedTo ? this.dateToFrmtDate(this.domain.queryObject.dateReleasedTo) : this.domain.queryObject.dateReleasedTo,
-            dateCompletionScheduledFrom : this.domain.queryObject.dateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledFrom) : this.domain.queryObject.dateCompletionScheduledFrom,
-            dateCompletionScheduledTo : this.domain.queryObject.dateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledTo) : this.domain.queryObject.dateCompletionScheduledTo,
-            workOrderStatus :this.domain.queryObject.workOrderStatus ,
-            priority :this.domain.queryObject.priority 
-        }
+    performQuery() {
+        let params = {
+            "businessUnit":                this.userData.businessUnit,
+            "rStatus":                     this.domain.queryObject.rstatus == "T" ? "A" : "I",
+            "serialNumber":                this.domain.queryObject.serialNumber,
+            "dateCode":                    this.domain.queryObject.dateCode,
+            "lotCode":                     this.domain.queryObject.lotCode,
+            "heatCode":                    this.domain.queryObject.heatCode,
+            "traceCode":                   this.domain.queryObject.traceCode,
+            "partNumber":                  this.domain.queryObject.partNumber,
+            "workOrder":                   this.domain.queryObject.workOrder,
+            "prevWorkOrder":               this.domain.queryObject.prevWorkOrder,
+            "workCenter":                  this.domain.queryObject.workCenter,
+            "factoryCode":                 this.domain.queryObject.factoryCode,
+            "locationCode":                this.domain.queryObject.locationCode,
+            "toolNumber":                  this.domain.queryObject.toolNumber,
+            "sequenceNumber":              this.domain.queryObject.sequenceNumber,
+            "operator":                    this.domain.queryObject.operator,
+            "queueHours":                  this.domain.queryObject.queueHours,
+            "partRevision":                this.domain.queryObject.partRevision,
+            "inspectionPartRevision":      this.domain.queryObject.inspectionPartRevision,
+            "operationCode":               this.domain.queryObject.operationCode,
+            "stepOrder":                   this.domain.queryObject.stepOrder,
+            "subStepOrder":                this.domain.queryObject.subStepOrder,
+            "inspection":                  this.domain.queryObject.inspection == true ? "T" : (this.domain.queryObject.inspection == false) ? "F" : undefined,
+            "manuf":                       this.domain.queryObject.manuf == true ? "T" : (this.domain.queryObject.manuf == false) ? "F" : undefined,
+            "osp":                         this.domain.queryObject.osp == true ? "T" : (this.domain.queryObject.osp == false) ? "F" : undefined,
+            "nextOperationCode":           this.domain.queryObject.nextOperationCode,
+            "nextOperationStepOrder":      this.domain.queryObject.nextOperationStepOrder,
+            "nextOperationSubStepOrder":   this.domain.queryObject.nextOperationSubStepOrder,
+            "dateOfOperationFrom":         this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
+            "dateOfOperationTo":           this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+            "ncNumber":                    this.domain.queryObject.ncNumber,
+            "operatorResponsible":         this.domain.queryObject.operatorResponsible,
+            "defectCode":                  this.domain.queryObject.defectCode,
+            "referenceDesignator":         this.domain.queryObject.referenceDesignator,
+            "defectQuantity":              this.domain.queryObject.defectQuantity,
+            "component":                   this.domain.queryObject.component,
+            "supplier":                    this.domain.queryObject.supplier,
+            "siteCode":                    this.domain.queryObject.siteCode,
+            "project":                     this.domain.queryObject.project,
+            "routingTempUsed":             this.domain.queryObject.routingTempUsed,
+            "routingTempRev":              this.domain.queryObject.routingTempRev,
+            "planner":                     this.domain.queryObject.planner,
+            "dateReleasedFrom":            this.domain.queryObject.dateReleasedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateReleasedFrom) : this.domain.queryObject.dateReleasedFrom,
+            "dateReleasedTo":              this.domain.queryObject.dateReleasedTo ? this.dateToFrmtDate(this.domain.queryObject.dateReleasedTo) : this.domain.queryObject.dateReleasedTo,
+            "dateCompletionScheduledFrom": this.domain.queryObject.dateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledFrom) : this.domain.queryObject.dateCompletionScheduledFrom,
+            "dateCompletionScheduledTo":   this.domain.queryObject.dateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledTo) : this.domain.queryObject.dateCompletionScheduledTo,
+            "workOrderStatus":             this.domain.queryObject.workOrderStatus,
+            "priority":                    this.domain.queryObject.priority
+        };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMessTraceEleTransactQueryModal").modal("show")
-            }
-            else{
+                angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
+            } else {
                 this.domain.clear();
                 this.domain.traceElementTransactionsListFromDb = data.traceElementTransactionsList || [];
                 this.domain.selectedGridRow = null;
@@ -209,172 +203,168 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
                 this.domain.dataChanged = false;
                 this.$state.go( 'app.traceableelementtransactions.traceableelementtransactionslist' );
             }
-        })
+        });
     }
 
-    clearScreen(){
+    clearScreen() {
         this.initializeVariables();
     }
 
-    openPartNumberFindFormModal(fldName){
+    openPartNumberFindFormModal(fldName) {
         this.fldName = fldName;
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(selectedRows && selectedRows.length > 0){
-            if(this.fldName == "PN"){
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.fldName == "PN") {
                 this.domain.queryObject.partNumber = selectedRows[0].partNumber;
                 this.fldName = "";
-            }
-            else if( this.fldName == "COMP"){
+            } else if ( this.fldName == "COMP") {
                 this.domain.queryObject.component = selectedRows[0].partNumber;
                 this.fldName = "";
             }
         }
     }
 
-    openWorkOrderFindFormModal(fldName){
+    openWorkOrderFindFormModal(fldName) {
         this.fldName = fldName;
-        angular.element("#WorkOrderFind").modal("show")
+        angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this, null, null);
     }
 
-    selectWorkOrderFind(selectedListRow){
-        angular.element("#WorkOrderFind").modal("hide")
-        if(selectedListRow){
-            if(this.fldName == "WO"){
+    selectWorkOrderFind(selectedListRow) {
+        angular.element("#WorkOrderFind").modal("hide");
+        if (selectedListRow) {
+            if (this.fldName == "WO") {
                 this.domain.queryObject.workOrder = selectedListRow.workOrder;
                 this.fldName = "";
-            }
-            else if( this.fldName == "PWO"){
+            } else if ( this.fldName == "PWO") {
                 this.domain.queryObject.prevWorkOrder = selectedListRow.workOrder;
                 this.fldName = "";
             }
-            
         }
     }
 
-    openOperationFindFormModal(fldName){
+    openOperationFindFormModal(fldName) {
         this.fldName = fldName;
-        angular.element("#OperationFind").modal("show")
-        let params ={
-            appliesTo:[]
-        }
+        angular.element("#OperationFind").modal("show");
+        let params = {
+            "appliesTo": []
+        };
         openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedListRows){
-        if(selectedListRows && selectedListRows.length > 0){
-            if(this.fldName == "OC"){
+    selectOperationFind(selectedListRows) {
+        if (selectedListRows && selectedListRows.length > 0) {
+            if (this.fldName == "OC") {
                 this.domain.queryObject.operationCode = selectedListRows[0].operationCode;
                 this.fldName = "";
-            }
-            else if( this.fldName == "NOC"){
+            } else if ( this.fldName == "NOC") {
                 this.domain.queryObject.nextOperationCode = selectedListRows[0].operationCode;
                 this.fldName = "";
             }
         }
     }
 
-    openLocationFindFormModal(){
+    openLocationFindFormModal() {
         angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+        openLocationFindForm(this, { "moduleType": "SN" }, false);
     }
 
-    locationFindFormGridClickOK(selectedRows){
-        angular.element('#locationQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.locationCode = selectedRows[0].locateCode;
         }
     }
 
-    openProjectFindFormModal(){
-        angular.element("#projectQuery").modal("show")
+    openProjectFindFormModal() {
+        angular.element("#projectQuery").modal("show");
         openProjectFindForm(this, {}, false, false);
     }
 
-    projectFindFormGridClickOK(selectedRows){
-        angular.element('#projectQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    projectFindFormGridClickOK(selectedRows) {
+        angular.element('#projectQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
         }
     }
 
-    openWorkCenterFindFormModal(){
+    openWorkCenterFindFormModal() {
         openWorkCenterFindForm(this);
     }
 
-    workCenterFindFormGridClickOK(selectedListRow){
+    workCenterFindFormGridClickOK(selectedListRow) {
         angular.element('#workCenterQuery').modal('hide');
-        if(selectedListRow){
+        if (selectedListRow) {
             this.domain.queryObject.workCenter = selectedListRow.workCenter;
         }
     }
 
-    openFactoryFindFormModal(){
+    openFactoryFindFormModal() {
         openFactoryFindForm(this, "SN", false);
     }
 
-    factoryFindFormGridClickOK(selectedRows){
-        angular.element('#factoryQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    factoryFindFormGridClickOK(selectedRows) {
+        angular.element('#factoryQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.factoryCode = selectedRows[0].factoryCode;
         }
     }
 
-    openRouteCodeFindFormModal(){
-        angular.element("#routeCodeQuery").modal("show")
+    openRouteCodeFindFormModal() {
+        angular.element("#routeCodeQuery").modal("show");
         openRouteCodeFindForm(this);
     }
 
-    routeCodeFindFormGridClickOK(selectedListRow){
+    routeCodeFindFormGridClickOK(selectedListRow) {
         angular.element('#routeCodeQuery').modal('hide');
-        if(selectedListRow){
+        if (selectedListRow) {
             this.domain.queryObject.routingTempUsed = selectedListRow.routeCode;
             this.domain.queryObject.routingTempRev = selectedListRow.routeRev;
         }
     }
 
-    openSupplierFindFormModal(){
+    openSupplierFindFormModal() {
         angular.element("#supplierQuery").modal("show");
         openSupplierFindForm(this);
     }
 
-    supplierFindFormGridClickOK(supplierRowData){
-        if(supplierRowData){
+    supplierFindFormGridClickOK(supplierRowData) {
+        if (supplierRowData) {
             this.domain.queryObject.supplier = supplierRowData.supplierNumber;
         }
     }
 
-    openPersonApprovalGroupModalScreen(){
-        openPersonApprovalGroupModal(this, "LOGIN_ID", false, false)
+    openPersonApprovalGroupModalScreen() {
+        openPersonApprovalGroupModal(this, "LOGIN_ID", false, false);
     }
 
-    approvalGroupClickOk(fldData){
-        if(fldData){
+    approvalGroupClickOk(fldData) {
+        if (fldData) {
             this.domain.queryObject.operator = fldData;
         }
     }
 
-    openDefectCodeFindFormModal(){
+    openDefectCodeFindFormModal() {
         openDefectCodeFindForm(this, null, false);
     }
 
-    defectCodeFindFormGridClickOK(selectedRows){
-        if(selectedRows && selectedRows.length > 0){
+    defectCodeFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.defectCode = selectedRows[0].defectCode;
         }
     }
 
-    openNonconformanceFindFormModal(){
+    openNonconformanceFindFormModal() {
         angular.element("#nonconformanceQuery").modal("show");
         openNonconformanceFindForm(this);
     }
 
-    nonconformanceFindFormGridClickOK(selectedListRow){
-        if(selectedListRow && selectedListRow.ncnumber){
+    nonconformanceFindFormGridClickOK(selectedListRow) {
+        if (selectedListRow && selectedListRow.ncnumber) {
             this.domain.queryObject.ncNumber = selectedListRow.ncnumber;
         }
     }
@@ -383,7 +373,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         if (this.domain.queryObject && this.domain.queryObject.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.domain.queryObject.supplier
+                "supplier":     this.domain.queryObject.supplier
             };
             this.traceableElementTransactionsQueryService.validateSupplier(params).then(data => {
                 this.domain.siteCodeList = data.siteCodeList || [];
@@ -402,7 +392,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedGridRow){
+                if (this.domain.selectedGridRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("traceableelementtransactions") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -422,9 +412,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
                 break;
         }
         return doLogout;
-     }
-
-
+    }
 }
 
 export default traceableElementTransactionsQueryController;

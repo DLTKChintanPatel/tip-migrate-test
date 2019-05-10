@@ -1,4 +1,4 @@
-// LINT_TAG E569DA6E6A5CB51E18A08D639535EF7F4FA9F5B492A373042B57EB22B14971A5
+// LINT_TAG A093CA8C224F576D695DE2AB0DCA9297BCC47C2397FA76FDC0B427C973DAC136
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -7,12 +7,12 @@ import { openPartCriticalityFindForm }  from '../../../common/partCriticalityFin
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class TraceableBOMQueryController extends TraceableBOMController {
-	constructor ( traceableBOMQueryService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+    constructor ( traceableBOMQueryService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
         super( 'traceableBOMQuery', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         let self = this;
         this.domain = traceablebomdomain;
         this.stateName = $state.current.name;
-        this.dataService = dataService
+        this.dataService = dataService;
         this.state = $state;
         this.stateParams = $stateParams;
         this.location = $location;
@@ -21,11 +21,11 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.userData = this.dataService.getUser().getUserData();
         this.softwareTypes = {};
         this.itemTypes = {};
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         this.domain.isScreenReadOnly = this.domain.accessType != 'E';
-        
+
         // $('#ulCommentsMemo').attr('contenteditable', this.domain.newRecord);
 
         $scope.$on( 'tip:logout', () => {
@@ -46,8 +46,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
     performQuery() {
         let params = {
             ...this.domain.query,
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.transformTraceCodeStates(params);
 
@@ -67,7 +67,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
                 this.$state.go('app.traceablebom.traceablebomupperlist');
                 this.loadTraceableConfiguration();
             }
-        })
+        });
     }
 
     transformTraceCodeStates(params) {
@@ -80,7 +80,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
             'llTraceByWorkOrder',
             'llTraceByLotCode',
             'llTraceByUid'
-        ]
+        ];
 
         traceCodeStates.forEach(traceCodeState => {
             if (params.hasOwnProperty(traceCodeState)) {
@@ -99,13 +99,13 @@ class TraceableBOMQueryController extends TraceableBOMController {
     }
 
     updateSoftwareTypes() {
-        const softwareTypeList = ['N', 'C', 'I'];
+        const softwareTypeList = [ 'N', 'C', 'I' ];
 
         this.domain.query.llSoftwareType = softwareTypeList.filter(type => this.softwareTypes[type]);
     }
 
     updateItemTypes() {
-        const itemTypeList = ['E', 'M', 'P'];
+        const itemTypeList = [ 'E', 'M', 'P' ];
 
         this.domain.query.llItemType = itemTypeList.filter(type => this.itemTypes[type]);
     }
@@ -125,7 +125,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK([row]) {
+    partNumberFindFormGridClickOK([ row ]) {
         this.domain.query[this.domain.queryPartNumberSelector] = row.partNumber;
         angular.element('#partNumberQuery').modal('hide');
     }
@@ -163,6 +163,5 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.itemTypes = {};
     }
 }
-
 
 export default TraceableBOMQueryController;
