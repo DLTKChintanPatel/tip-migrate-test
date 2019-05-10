@@ -56,14 +56,14 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyButtonisDisplayed("Modify Password");
 		waitTime(5);
 		accessControl.buttonIsDisabled("Modify Password");
-		
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Login ID", loginId, loginListResultsGridId);
 		administration.clickOnTabs("Logins");
-		
+
 		//WR-V-35484-0004.01
 		testStepInfo("WR-V-35484-0004.01");
 		administration.verifyInputFieldisDisplayed("Login ID");
@@ -85,7 +85,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyInputFieldisDisplayed("Middle Initial");
 		administration.validateInputFieldContains("Middle Initial", middleInitial);
 		//WR-V-35484-0004.06
-			testStepInfo("WR-V-35484-0004.06");
+		testStepInfo("WR-V-35484-0004.06");
 		administration.verifyInputFieldisDisplayed("Office Phone Number");
 		administration.validateInputFieldContains("Office Phone Number", officePhoneNumber);
 		//WR-V-35484-0004.07
@@ -112,17 +112,17 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.12");
 		administration.verifyInputFieldisDisplayed("Date Last Logged In");
 		administration.validatedateInputFieldContains("Date Last Logged In", dateLastLoggedIn);
-		
+
 		//TODO: WR-V-35484-0004.13 - Need to use function to ensure it is a date/time format in this field
 		testStepInfo("WR-V-35484-0004.13");
 		administration.verifyInputFieldisDisplayed("Date Last Logged In");
 		administration.verifyDateLastLoggedIn("Date Last Logged In");
-		
+
 		//TODO: WR-V-35484-0004.14 - This requirement seems identical to 0004.12. Not sure what the difference is.
 		testStepInfo("WR-V-35484-0004.14");
 		administration.verifyInputFieldisDisplayed("Date Last Logged In");
 		administration.validatedateInputFieldContains("Date Last Logged In", dateLastLoggedIn);
-		
+
 		//WR-V-35484-0004.15
 		testStepInfo("WR-V-35484-0004.15");
 		administration.validateLabelDisplayed("User Access Control");
@@ -133,11 +133,11 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.17
 		testStepInfo("WR-V-35484-0004.17");
 		administration.verifyButtonisDisplayed("Clear Failed Login Count");
-			
+
 		//WR-V-35484-0004.19
 		testStepInfo("WR-V-35484-0004.19");
 		administration.validateDivCheckboxDisplayed("Force Change Next Login");
-			
+
 		//TODO: WR-V-35484-0004.22
 		//WR-V-35484-0004.23 - Out of Scope: Requirement is only checking something visual.
 		//TODO: WR-V-35484-0004.24
@@ -168,7 +168,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.32");
 		administration.validateDivCheckboxDisplayed("Force Change Next Login");
 		administration.verifyDivCheckboxState("Force Change Next Login", "false");
-		
+
 		testStepInfo("WR-V-35484-0004.33");
 		//clickOnButton("Modify Password");
 		waitTime(2);
@@ -242,8 +242,8 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.clickOnForceChangeNextLoginCheckbox("Force Change Next Login");
 		administration.verifyDivCheckboxState("Force Change Next Login", "true");
 		//clickOnButton("Cancel");  
-		 
-			//WR-V-35484-0004.39
+
+		//WR-V-35484-0004.39
 		testStepInfo("WR-V-35484-0004.39");
 		//clickOnButton("Ok");
 		waitTime(2);
@@ -253,20 +253,20 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyDivCheckboxState("Force Change Next Login", "true");
 		administration.clickOnSetPasswordOkButton();
 		administration.clickOnconformationButton("Password has been successfully changed.","Ok");
-		 clickOnConfigurationButton("Save", "pageContent");
+		clickOnConfigurationButton("Save", "pageContent");
 		logout();
 		login_logout.Login(loginId2, incorrectPassword);  
 		login_logout.Login(loginId, password2);  
 		administration.verifyModelBox("Password Change Required");
-		
+
 		//WR-V-35484-0004.40
-		
+
 		testStepInfo("WR-V-35484-0004.40");
 		administration.verifyModelBox("Password Change Required");
-		
+
 		//WR-V-35484-0004.41
 		testStepInfo("WR-V-35484-0004.41");
-		
+
 		administration.verifyInputFieldisDisplayed("Username");
 		//WR-V-35484-0004.42
 		testStepInfo("WR-V-35484-0004.42");
@@ -277,7 +277,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.44
 		testStepInfo("WR-V-35484-0004.44");
 		administration.verifyInputFieldisDisplayed("Confirm Password");	
-		
+
 		//WR-V-35484-0004.45
 		testStepInfo("WR-V-35484-0004.45");
 		waitTime(2);
@@ -295,8 +295,8 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainPasswordChangeInputBox("Confirm Password", incorrectPassword);
 		clickOnConfigurationButton("Submit", "forcePassword");
 		administration.clickOnFailedLoginOkButton("Failed to change Password. Invalid Login id or Password");
-		
-		
+
+
 		//WR-V-35484-0004.47	
 		testStepInfo("WR-V-35484-0004.47");
 		waitTime(2);
@@ -305,10 +305,10 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.enterDatainPasswordChangeInputBox("Confirm Password", password1);
 		clickOnConfigurationButton("Submit", "forcePassword");
 		administration.clickOnconformationButton("Password has been successfully changed.","Ok");
-		
-		
-		
-		
+
+
+
+
 		//-----------------------------------------------------------------------------------------------
 		//NOTE: The following group of requirements should all be run in order and require the user
 		//to login with an ID that will be forced to change its password on next login:
@@ -327,7 +327,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.clickOnconformationButton("Clear Failed Login Count?","Yes");
 		administration.validateInputFieldvalue("Failed Login Count");
 
-	
+
 		//WR-V-35484-0004.49
 		testStepInfo("WR-V-35484-0004.49");
 		administration.validateLabelDisplayed("Item Master");
@@ -358,8 +358,16 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.55");
 		administration.validateDivCheckboxDisplayed("CA");
 		administration.verifyReceivingDocumentCheckboxState("CA", "false");
-		
-		
+		//WR-V-35484-0004.56
+		testStepInfo("WR-V-35484-0004.56");
+		administration.validateDivCheckboxDisplayed("CH");
+		administration.verifyReceivingDocumentCheckboxState("CH", "false");
+		//WR-V-35484-0004.57
+		testStepInfo("WR-V-35484-0004.57");
+		administration.validateDivCheckboxDisplayed("DM");
+		administration.verifyReceivingDocumentCheckboxState("DM", "false");
+
+
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
