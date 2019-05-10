@@ -1,4 +1,4 @@
-// LINT_TAG CE19667BEA1115AE9369EBA1215AFFA7A6460B5B934F0B080A43E18C832A3382
+// LINT_TAG BCD11AABADCD336A16699A29C75C0612D6DD97B0999CDC8C4AA41298AD7D59A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1735,10 +1735,11 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        for(String serialNumber: request.getSerialNumbers()){
+        for(int i = 0; i< request.getSerialNumbers().size(); i++){   
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
+            String serialNumber = request.getSerialNumbers().get(i);
             SnTransCurr snTransCurrRecord = null;
             snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
             if(!isNull(snTransCurrRecord)){
@@ -1756,7 +1757,8 @@ public class ShopFloorService {
                 SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
-                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
+                    boolean clearData = (i == request.getSerialNumbers().size() - 1);
+                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData);
                 }
             }
         }
@@ -1778,7 +1780,7 @@ public class ShopFloorService {
         Long snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "");
         //Update SnCustomData
         if(snTransHistSn != null) {
-            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate());
+            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), true);
         }
         response = performCompletionUpdates(request);
         return response;

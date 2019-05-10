@@ -1,4 +1,4 @@
-// LINT_TAG 609C7031D798374FA29DBC70BA1B5E3549E2B41D6A6B3D411B3105F016A5D22C
+// LINT_TAG 80E913D1CC300106BD63E3FC0368DCA575FE39572AF7280E533518CCDD50448D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1364,7 +1364,7 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now) {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, boolean clearData) {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum())) {
@@ -1378,20 +1378,22 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
                         customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
-                        //Clear all value to prepare for next transaction
-                        snCustomDataOld.setSnCustomDataPk(0);
-                        snCustomDataOld.setRevision(snCustomDataOld.getRevision() + 1);
-                        snCustomDataOld.setTextMtsn(0);
-                        snCustomDataOld.setTextValue(null);
-                        snCustomDataOld.setNumberValue(null);
-                        snCustomDataOld.setDateValue(null);
-                        snCustomDataOld.setAttachmentGrp(0);
-                        snCustomDataOld.setStartTime(null);
-                        snCustomDataOld.setEndTime(null);
-                        snCustomDataOld.setElapsedTime(null);
-                        snCustomDataOld.setWhoModified(loginId);
-                        snCustomDataOld.setDateModified(now); 
-                        customElementDao.saveOrUpdateCustomData(snCustomDataOld);
+                        if(clearData) {
+                            //Clear all value to prepare for next transaction
+                            snCustomDataOld.setSnCustomDataPk(0);
+                            snCustomDataOld.setRevision(snCustomDataOld.getRevision() + 1);
+                            snCustomDataOld.setTextMtsn(0);
+                            snCustomDataOld.setTextValue(null);
+                            snCustomDataOld.setNumberValue(null);
+                            snCustomDataOld.setDateValue(null);
+                            snCustomDataOld.setAttachmentGrp(0);
+                            snCustomDataOld.setStartTime(null);
+                            snCustomDataOld.setEndTime(null);
+                            snCustomDataOld.setElapsedTime(null);
+                            snCustomDataOld.setWhoModified(loginId);
+                            snCustomDataOld.setDateModified(now); 
+                            customElementDao.saveOrUpdateCustomData(snCustomDataOld);
+                        }
                     }
                 }
             }
