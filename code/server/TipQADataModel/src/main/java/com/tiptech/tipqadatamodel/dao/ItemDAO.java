@@ -1,4 +1,4 @@
-// LINT_TAG 37E53CEEE5431932455CC6AB7AB0F971BC78973C91BDB20D9711EA5C5AC810A5
+// LINT_TAG A44B17AF6E8E42F43D2358ACBBCB958CC2D973FB9B5BA51FF13D1948499BB54
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2807,9 +2807,10 @@ public class ItemDAO extends BaseDAO {
     }
     
     public long updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
+        Session session = sessionFactory.openSession();
         Transaction tx = null;
         long ulsnReturn = 0;
-        try(Session session = sessionFactory.openSession()) {
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(10000);
             if(snUpperLevel != null && snUpperLevel.getUlsn() == 0){
@@ -2843,9 +2844,11 @@ public class ItemDAO extends BaseDAO {
         } catch (Exception e) {
             if(tx != null) {
                 tx.rollback();
+                session.close();
             }
             throw e;
-        }  
+        }
+        session.close();
         return ulsnReturn;
     }
     

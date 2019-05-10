@@ -1,4 +1,4 @@
-// LINT_TAG E174767B08E5DFF5C9A6D0A0D193F8DD152AEDDCBD953438246F5DE9CEA34F90
+// LINT_TAG EEC377695FB7F46B92A3236E1FE598BD1347B4ACA3872F7507D2CAF45563EB84
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -580,10 +580,13 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN NC_TYPE_HIST ON NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
-            sql.append("WHERE NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) AND (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
+            sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append("AND (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
+            }
+            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS")) {
+                sql.append("AND NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) \n");
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);

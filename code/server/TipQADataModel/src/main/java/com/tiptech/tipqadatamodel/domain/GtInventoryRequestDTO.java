@@ -1,3 +1,4 @@
+// LINT_TAG F6A0120EDD125961E0DB843720A682A23598F4CCAB423403C8D55173A40FE098
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -32,8 +37,59 @@ public class GtInventoryRequestDTO extends BaseDTO{
      private long attachmentGrp;
      private BigDecimal cost;
      private BigDecimal extendedCost;
+     private String toolOptions;
+     private String outEmployee;
+     private String supplier;
+     private String siteCode;
+     private String stockRoomLocation;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateOfInventory;
      private boolean isNew;
 
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public Date getDateOfInventory() {
+        return dateOfInventory;
+    }
+
+    public void setDateOfInventory(Date dateOfInventory) {
+        this.dateOfInventory = dateOfInventory;
+    }
+
+    public String getOutEmployee() {
+        return outEmployee;
+    }
+
+    public String getToolOptions() {
+        return toolOptions;
+    }
+
+    public void setToolOptions(String toolOptions) {
+        this.toolOptions = toolOptions;
+    }
     /**
      * @return the gtInventoryPk
      */
