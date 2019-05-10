@@ -99,13 +99,12 @@ class CriteriaClassificationController extends ComponentController {
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            classCode: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
-            },
+            classCode: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit,
             isNew: false
         };
+
+        params.classCode.RStatus = rStatus;
 
         this.criteriaClassificationService.updateSaveClassCode(params).then(data => {
             if (data.message) {

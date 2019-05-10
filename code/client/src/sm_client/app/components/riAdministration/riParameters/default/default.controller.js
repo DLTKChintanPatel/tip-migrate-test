@@ -1,11 +1,11 @@
-// LINT_TAG 34F1FC57068CC980F7081D20B80AFE3A43D80F2E45372453969FADEF5B5ADC9E
+// LINT_TAG 1F9E7BEA85EE312A89CAAA598951CED0499E3879DC0895A2FDDD14530D8BC32
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 
 class DefaultController extends RiParametersController {
     constructor(defaultService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
-        super("default", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("default", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,33 +23,63 @@ class DefaultController extends RiParametersController {
     }
 
     loadOptions() {
-        this.inspTypeDfltOptions = ['F', 'L', 'P', 'E'];
-        this.recOrPartPriorOptions = ['R', 'P', 'N'];
-        this.sampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
+        this.inspTypeDfltOptions = [ 'F', 'L', 'P', 'E' ];
+        this.recOrPartPriorOptions = [ 'R', 'P', 'N' ];
+        this.sampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => {
+            return {
+                "label":  method.planCode + ' - ' + method.planName,
+                "method": method.planCode
+            };
+        }));
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
-            .map(level => level.inspectionLevel));
-        this.asSampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => method.planCode));
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
+        this.asSampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => {
+            return {
+                "label":  method.planCode + ' - ' + method.planName,
+                "method": method.planCode
+            };
+        }));
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
-            .map(level => level.inspectionLevel));
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
         this.getAqlSampleListByPlanCode();
         this.getAsAqlSampleListByPlanCode();
     }
 
-    changeSampleMethod(){
+    changeSampleMethod() {
         this.getAqlSampleListByPlanCode();
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
-            .map(level => level.inspectionLevel));
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
         this.valueChanged();
     }
 
-    changeAsSampleMethod(){
+    changeAsSampleMethod() {
         this.getAsAqlSampleListByPlanCode();
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
-            .map(level => level.inspectionLevel));
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
         this.valueChanged();
     }
 

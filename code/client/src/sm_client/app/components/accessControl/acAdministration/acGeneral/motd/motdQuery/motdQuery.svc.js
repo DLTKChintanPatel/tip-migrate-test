@@ -4,7 +4,7 @@ import $log from 'hlog';
 
 class fracasListService {
     constructor(dataService) {
-        $log.info("fracasListService");
+        $log.info("motdListService");
         this.dataService = dataService;
     }
 
@@ -17,7 +17,7 @@ class fracasListService {
             {
                 "alignment": "center",
                 "dataField": 'fracasIdentifier',
-                "caption":   lang.FRACAS_IDENTIFIER
+                "caption":   lang.MOTD_IDENTIFIER
             },
             {
                 "alignment": "center",

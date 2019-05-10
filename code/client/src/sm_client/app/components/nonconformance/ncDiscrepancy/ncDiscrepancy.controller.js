@@ -1,4 +1,4 @@
-// LINT_TAG 5451173CFE5D0A18BF1A11E2BCE75C78776C4FB7EFCB8F32DCDB60CE49470946
+// LINT_TAG 8E3699E6C448A64A96EA1C4719CAD21AA248C01198D53CC3C9250ECE471E41F2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -604,7 +604,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "attachmentSaveEventName": "saveDiscrepancyAttachments",
                 "ngChangeEventName":       "updateDiscrepancyText",
                 "drawRedBorder":           false,
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
             },
             {
                 "id":                      "ncInvestigation",
@@ -619,7 +624,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "attachmentSaveEventName": "saveInvestigationAttachments",
                 "ngChangeEventName":       "updateInvestigationText",
                 "drawRedBorder":           false,
-                "zoomMemoEventName":       "openZoomMemoForm"
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
             },
         ];
     }
