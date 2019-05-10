@@ -1,4 +1,4 @@
-// LINT_TAG 6C2AE9ABDCC4D2AA8297D3D8486899DC0F26A2B3C6BEB35F53769718200728C1
+// LINT_TAG D9BA75BCF95CF507E4D954E87C6A205E190456E3E0B6B7C99E832C73A57A5E73
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3371,7 +3371,8 @@ public class ReceivingInspectionService {
         riSetup.setRisetupSn(sn);
         //
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             // save riSetup
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -3409,10 +3410,12 @@ public class ReceivingInspectionService {
             }
 
             tx.commit();
+            session.close ();
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             if(tx != null) {
                 tx.rollback();
+                session.close();
             }
             throw e;
         }
@@ -4852,7 +4855,7 @@ public class ReceivingInspectionService {
         RiSpecCriteriaListResponseDTO response = new RiSpecCriteriaListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiCriteria> critList = new ArrayList<>();
-        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, "A", null, null, null, businessUnits);
+        critList = riCriteriaDAO.getRiSpecificCriteriaList(req.getCritCode(), null, null, req.getPartNumber(), req.getPartRevision(), req.getSupplier(), req.getSiteCode(), req.getManufacturer(), req.getPoNumber(), req.getPoLine(), null, req.getRStatus(), null, null, null, businessUnits);
         response.setRiCriteriaRecords(critList);
         return response;
     }

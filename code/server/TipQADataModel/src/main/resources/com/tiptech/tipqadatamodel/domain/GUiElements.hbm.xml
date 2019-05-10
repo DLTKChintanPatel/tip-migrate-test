@@ -70,5 +70,8 @@
         <property name="appliesToGT" type="string">
             <column name="APPLIES_TO_GT" length="1" not-null="true" />
         </property>
+        <property name="dataCaptureLevel" type="string">
+            <column name="DATA_CAPTURE_LEVEL" length="1"/>
+        </property>
     </class>
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 22EC778AEC47893B6F09E4C8EDB963DA3E7FED9D37F2DBE5A35C77E68E4FA813
+// LINT_TAG C46B4706FDC494BAFB7923B37DA5369DC0BA7270114E8B775A57F13AB7CB4718
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1670,6 +1670,7 @@ public class TraceableConfigurationListService {
                 requestDTO.getWorkOrder(),
                 requestDTO.getUlReceiverNumber(),
                 requestDTO.getUlTraceCode(),
+                requestDTO.getUlPartNumber(),
                 businessUnits);
 
         for (SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {
@@ -1943,10 +1944,21 @@ public class TraceableConfigurationListService {
                 req.getUpper().setUlsn(itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null));
                 
             } else {
+                List<SnBomLower> bomLowerList = new ArrayList<>();
+                for(SnBomLower temp : req.getLowerList()){
+                    temp.setUlRev(BigDecimal.ONE);
+                    bomLowerList.add(temp);
+                }
+                
+                boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
+                if(!lowerValid){
+                    response.setMessage("INVALID_PART_NUMBER");
+                    return response;
+                }
                 if (req.isUlMemoTextEdited()) {
                     req.getUpper().setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), req.getUpper().getUlBomMtsn()));
                 }
-                req.getUpper().setUlsn(itemDAO.updateTraceableBom(req.getUpper(), null, null));  
+                req.getUpper().setUlsn(itemDAO.updateTraceableBom(req.getUpper(), bomLowerList, null));  
             }
             
             if(isNullorEmpty(response.getMessage())){

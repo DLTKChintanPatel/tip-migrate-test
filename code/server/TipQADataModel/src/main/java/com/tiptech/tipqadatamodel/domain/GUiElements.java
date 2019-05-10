@@ -1,4 +1,4 @@
-// LINT_TAG 33AEE89581D592E5DB3E61438F5529CB00E1A8D9168084C092DFC52E7FD6C616
+// LINT_TAG B1FFCA4D34957AEB517BED0CBB293CF291885C2733D08469B98B378113E08ABC
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -46,6 +46,7 @@ public class GUiElements  extends DomainBase {
      private String appliesToAM;
      private String appliesToDM;
      private String appliesToGT;
+     private String dataCaptureLevel;
      
     public GUiElements() {
     }
@@ -210,5 +211,13 @@ public class GUiElements  extends DomainBase {
 
     public void setAppliesToGT(String appliesToGT) {
         this.appliesToGT = appliesToGT;
+    }
+
+    public String getDataCaptureLevel() {
+        return dataCaptureLevel;
+    }
+
+    public void setDataCaptureLevel(String dataCaptureLevel) {
+        this.dataCaptureLevel = dataCaptureLevel;
     }
 }

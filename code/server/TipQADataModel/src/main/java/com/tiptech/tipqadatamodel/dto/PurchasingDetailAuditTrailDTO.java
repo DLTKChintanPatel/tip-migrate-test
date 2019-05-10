@@ -1,4 +1,4 @@
-// LINT_TAG 92F317587A2B7DCB9C89C1BFB9CE977AC9FC7D8AC6375A05F98FEA91A9C4833A
+// LINT_TAG 39713AF1973A3D3B29D7740F2F563612FBF9F1278F70A0998D0EE4A3C7AA9EDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -16,6 +20,8 @@ import java.util.Date;
 public class PurchasingDetailAuditTrailDTO extends BaseDTO {
     private long revision;
     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private String routeCode;
     private String planningStatus;
