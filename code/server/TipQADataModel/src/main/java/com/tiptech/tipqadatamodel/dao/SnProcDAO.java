@@ -1,4 +1,4 @@
-// LINT_TAG FD91283C9E6094E4A93539A9E486EBC21B8A20661AFE1613A715FEEAEF664EDF
+// LINT_TAG 8AF56F9DD3763F6AB7436A85F67EF9693C2CA8119392069BF4B9946BBA54B336
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -789,6 +789,18 @@ public class SnProcDAO extends BaseDAO {
         cr.add( Restrictions.eq( "accepted", "T" ) );
 
         SnTransHist snTranHist = (SnTransHist) cr.uniqueResult();
+        return snTranHist;
+    }
+    
+    public List<SnTransHist> getSnTransHistForWoStep ( String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransHist.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
+        cr.add( Restrictions.eq( "opControlManufacturing", controlMfg ) );
+        List<SnTransHist> snTranHist = cr.list();
         return snTranHist;
     }
 
