@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].NUMBER_OF_GOOD_RECEIPTS_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="" ng-model="vm.domain.currentSelectedRevision.riGoodRcpts"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -16,14 +16,14 @@
                         <label>{{vm.vari[0].TIME_FRAME__IN_DAYS_IN_WHICH_RI_RECEIPTS_MUST_OCCUR_BLANK_FOR_DONT_CARE}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="" ng-model="vm.domain.currentSelectedRevision.riGoodDays"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_AUTOMATIC_LEVEL_INSERTED_FOR_RECORD_CREATED_BASED_ON_RI_ACTIVITY}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.riInitAutoLevel" class="form-control"
-                            ng-options="type for type in vm.riInitAutoLevelOptions"></select>
+                            ng-options="type.level as type.label for type in vm.riInitAutoLevelOptions" style="width: 50%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -31,7 +31,7 @@
                         <label>{{vm.vari[0].NUMBER_OF_NONCONFORMANCE_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="" ng-model="vm.domain.currentSelectedRevision.ncBadQty"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -39,7 +39,7 @@
                         <label>{{vm.vari[0].TIMEFRAME__IN_DAYS_IN_WHICH_NCS_MUST_OCCUR_BLANK_FOR_DONT_CARE}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="" ng-model="vm.domain.currentSelectedRevision.ncBadDays"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -47,14 +47,14 @@
                         <label>{{vm.vari[0].NUMBER_OF_DAYS_AFTER_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="" ng-model="vm.domain.currentSelectedRevision.dayOverrideTight"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].WHEN_SAMPLING_MANUFACTURER_ONLY_EXCLUDE_PART_NUMBERS_ENDING_WITH}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            max-length="" ng-model="vm.domain.currentSelectedRevision.excludePn" ng-change="vm.valueChanged()" />
+                            max-length="" ng-model="vm.domain.currentSelectedRevision.excludePn" ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
             </fieldset>
@@ -76,14 +76,14 @@
                         <label>{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z14T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="3" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.z14NumStopSamp"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;" />
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.z14InitSampLvl" class="form-control"
-                            ng-options="type for type in vm.z14InitSampLvlOptions"></select>
+                            ng-options="type.level as type.label for type in vm.z14InitSampLvlOptions" style="width: 50%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -113,14 +113,14 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
-                            ng-options="type for type in vm.initMinorSampLvl1916Options"></select>
+                            ng-options="type.level as type.label for type in vm.initMinorSampLvl1916Options" style="width: 50%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
-                            ng-options="type for type in vm.initMajorSampLvl1916Options"></select>
+                            ng-options="type.level as type.label for type in vm.initMajorSampLvl1916Options" style="width: 50%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -128,7 +128,7 @@
                         <label>{{vm.vari[0].TIMEFRAME__IN_DAYS_NORMAL_TO_REDUCED_STEADY_PRODUCTION_BLANK_FOR_DONT_CARE}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="3" ng-model="vm.domain.currentSelectedRevision.riGoodDays1916"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -136,7 +136,7 @@
                         <label>{{vm.vari[0].TIMEFRAME__IN_DAYS_REDUCED_TO_NORMAL__IRREGULAR_PRODUCTION_BLANK_FOR_DONT_CARE}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             class="form-control" max-length="3" ng-model="vm.domain.currentSelectedRevision.riBadDays1916"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" style="width: 20%;"/>
                     </div>
                 </div>
             </fieldset>
