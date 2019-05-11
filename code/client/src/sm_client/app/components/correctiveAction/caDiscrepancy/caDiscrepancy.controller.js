@@ -1,4 +1,4 @@
-// LINT_TAG AE8556ECCB0045FC6DF52F0142204748655C52EA11CAD5D025606173BAED2B41
+// LINT_TAG BE92A590AF23CAFA1D5A58A650D2DBDBE3C76BC544D866342F885D718F312712
 
 'use strict';
 import $log from 'hlog';
@@ -42,7 +42,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
-            
+
             $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
@@ -64,6 +64,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         } );
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
+            self.domain.clearMemoText();
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             self.activate();
         } );
@@ -84,7 +85,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         };
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("CADiscrepancyParentId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CADiscrepancyParentId", displayAdminPane);
     }
 
     activate () {
@@ -252,14 +253,14 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.adminDrawerView = [];
         this.generalView = [
             {
-                "id":             "caLetter",
-                "elementType":    "input",
-                "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-2',
-                "dataSourceName": "caLineItem",
-                "bindValue":      "caLetter",
+                "id":                      "caLetter",
+                "elementType":             "input",
+                "displayLabelID":          "LETTER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-2',
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "caLetter",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -267,14 +268,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
-                "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-2',
-                "dataSourceName": "scope",
-                "bindValue":      "letterHighest",
+                "id":                      "letterHighest",
+                "elementType":             "input",
+                "displayLabelID":          "HIGHEST_LETTER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-2',
+                "dataSourceName":          "scope",
+                "bindValue":               "letterHighest",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -298,13 +299,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "revisedDate",
-                "elementType":    "input",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "revisedDate",
+                "id":                      "revisedDate",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "revisedDate",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -312,37 +313,37 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "caCategory",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "CATEGORY_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "caCategoryCode",
-                "bindValue":         "caCategory",
-                "codePropertyName":  "caCategory",
-                "descriptionPropertyName":  "caCategoryDesc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caCategory",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "CATEGORY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "caCategoryCode",
+                "bindValue":               "caCategory",
+                "codePropertyName":        "caCategory",
+                "descriptionPropertyName": "caCategoryDesc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "drawRedBorder":     false
+                "drawRedBorder":           false
             },
             {
-                "id":                "processCode",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "PROCESS_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "caProcessCode",
-                "bindValue":         "processCode",
-                "codePropertyName":  "processCode",
-                "descriptionPropertyName":  "processDesc",
-                "drawRedBorder":     false,
-                "ngChangeEventName": "dataModified",
+                "id":                      "processCode",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "PROCESS_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "caProcessCode",
+                "bindValue":               "processCode",
+                "codePropertyName":        "processCode",
+                "descriptionPropertyName": "processDesc",
+                "drawRedBorder":           false,
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
@@ -350,17 +351,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": true
             },
             {
-                "id":                "defectLocation",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "DEFECT_LOCATION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "defectLocation",
-                "dropdownselection": "caLocationCode",
-                "codePropertyName":  "defectLocation",
-                "descriptionPropertyName":  "defectLocation",
-                "ngChangeEventName": "dataModified",
+                "id":                      "defectLocation",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "DEFECT_LOCATION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "defectLocation",
+                "dropdownselection":       "caLocationCode",
+                "codePropertyName":        "defectLocation",
+                "descriptionPropertyName": "defectLocation",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -368,13 +369,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": true
             },
             {
-                "id":             "d2ProblemDefined",
-                "elementType":    "checkbox",
-                "displayLabelID": "DISCREPANCY_DEFINED",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "d2ProblemDefined",
+                "id":                      "d2ProblemDefined",
+                "elementType":             "checkbox",
+                "displayLabelID":          "DISCREPANCY_DEFINED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "d2ProblemDefined",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -422,13 +423,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateEraComplete",
-                "elementType":    "input",
-                "displayLabelID": "DATA_ERA_COMPLETE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "dateEraComplete",
+                "id":                      "dateEraComplete",
+                "elementType":             "input",
+                "displayLabelID":          "DATA_ERA_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "dateEraComplete",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -436,14 +437,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "eraImplemented",
-                "elementType":       "checkbox",
-                "displayLabelID":    "ERA_IMPLEMENTED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "eraImplemented",
-                "ngChangeEventName": "setResetEra",
+                "id":                      "eraImplemented",
+                "elementType":             "checkbox",
+                "displayLabelID":          "ERA_IMPLEMENTED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "eraImplemented",
+                "ngChangeEventName":       "setResetEra",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -487,13 +488,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateContainmentDue",
-                "elementType":    "date",
-                "displayLabelID": "DATA_CONTAINMENT_DUE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "dateContainmentDue",
+                "id":                      "dateContainmentDue",
+                "elementType":             "date",
+                "displayLabelID":          "DATA_CONTAINMENT_DUE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "dateContainmentDue",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -517,13 +518,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateContainComplete",
-                "elementType":    "input",
-                "displayLabelID": "DATA_CONTAINMENT_COMPLETE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "dateContainComplete",
+                "id":                      "dateContainComplete",
+                "elementType":             "input",
+                "displayLabelID":          "DATA_CONTAINMENT_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "dateContainComplete",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -531,14 +532,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "containImplemented",
-                "elementType":       "checkbox",
-                "displayLabelID":    "CONTAINMENT_IMPLEMENTED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "containImplemented",
-                "ngChangeEventName": "setResetContainment",
+                "id":                      "containImplemented",
+                "elementType":             "checkbox",
+                "displayLabelID":          "CONTAINMENT_IMPLEMENTED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "containImplemented",
+                "ngChangeEventName":       "setResetContainment",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -583,14 +584,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "riskAssessmentLevel",
-                "elementType":       "dropdown",
-                "displayLabelID":    "RISK_ASSESSMENT_LEVEL",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "riskAssessmentList",
-                "bindValue":         "riskAssessmentLevel",
+                "id":                      "riskAssessmentLevel",
+                "elementType":             "dropdown",
+                "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "riskAssessmentList",
+                "bindValue":               "riskAssessmentLevel",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -598,13 +599,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateRiskCompleted",
-                "elementType":    "input",
-                "displayLabelID": "DATA_RISK_ASSESSMENT_COMPLETED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "dateRiskCompleted",
+                "id":                      "dateRiskCompleted",
+                "elementType":             "input",
+                "displayLabelID":          "DATA_RISK_ASSESSMENT_COMPLETED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "dateRiskCompleted",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -612,14 +613,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "riskCompleted",
-                "elementType":       "checkbox",
-                "displayLabelID":    "RISK_ASSESSMENT_COMPLETED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "riskCompleted",
-                "ngChangeEventName": "setResetRiskAssessment",
+                "id":                      "riskCompleted",
+                "elementType":             "checkbox",
+                "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "riskCompleted",
+                "ngChangeEventName":       "setResetRiskAssessment",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -710,10 +711,18 @@ class caDiscrepancyController extends CorrectiveActionController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter(function (el) { return el.id != element; });
-                this.responseActionView = this.responseActionView.filter(function (el) { return el.id != element; });
-                this.containmentActionView = this.containmentActionView.filter(function (el) { return el.id != element; });
-                this.riskAssessmentView = this.riskAssessmentView.filter(function (el) { return el.id != element; });
+                this.generalView = this.generalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.responseActionView = this.responseActionView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.containmentActionView = this.containmentActionView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.riskAssessmentView = this.riskAssessmentView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -1157,7 +1166,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.isRiskAttachmentRevised = 'T';
     }
 
-    
     setResetEra () {
         let today = new Date();
         this.caLineItem.eraImplemented === 'T' ? this.caLineItem.dateEraComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateEraComplete = null;
@@ -1348,7 +1356,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             } );
 
             return deferred.promise;
-            
         } );
     }
 
@@ -1391,21 +1398,20 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
             return false;
-        }
-        else if(this.warningYesNoMessage){
+        } else if (this.warningYesNoMessage) {
             angular.element( '#warningMessCaDisYesNo' ).modal( 'show' );
             return false;
         }
         return true;
     }
 
-    clickWarningYes(){
-        switch(this.warningYesNoMessage){
+    clickWarningYes() {
+        switch (this.warningYesNoMessage) {
             case this.vari[0].CA_DESC_EMPTY_YES_NO.replace("%1%", this.descValidFailedLetter):
-                if( !(this.acceptedDescFailLetterList instanceof Array)){
+                if ( !(this.acceptedDescFailLetterList instanceof Array)) {
                     this.acceptedDescFailLetterList = [];
                 }
-                this.acceptedDescFailLetterList.push(this.descValidFailedLetter)
+                this.acceptedDescFailLetterList.push(this.descValidFailedLetter);
                 this.process();
                 break;
             default:
@@ -1445,14 +1451,14 @@ class caDiscrepancyController extends CorrectiveActionController {
     loadUILayout() {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
-                "typeCode": caType,
-                "typeRev": caTypeRev,
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     caType,
+                "typeRev":      caTypeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1460,8 +1466,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -1488,7 +1494,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
                 this.applyMenuItemAccess();
                 this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -1510,7 +1516,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         });
     }
 
-        /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
@@ -1531,13 +1537,13 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -1558,10 +1564,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": caType,
-                    "typeRev": typeRev,
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     caType,
+                    "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };
@@ -1591,25 +1597,25 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
-                        standardText: {
-                            businessUnit: this.userData.businessUnit,
-                            RStatus: 'A'
+                        "standardText": {
+                            "businessUnit": this.userData.businessUnit,
+                            "RStatus":      'A'
                         },
-                        businessUnit: this.userData.businessUnit,
-                        rStatus: 'A'
+                        "businessUnit": this.userData.businessUnit,
+                        "rStatus":      'A'
                     };
                     this.caDiscrepancyService.getStandardTextList(params1).then(data1 => {
                         if ( data1.message ) {
                             this.$state.go( 'error', { "data": data1.message } );
                         } else {
-                            for(let standardText of data1.standardTextList) {
+                            for (let standardText of data1.standardTextList) {
                                 if (standardText.appliesToCaDiscrepancy == 'T') {
                                     this.standardTextGridData.push({
-                                        messagenum: standardText.shortDesc,
-                                        standMessMtsn: standardText.standardTextMtsn,
-                                        attachmentGrp: standardText.attachmentGrp,
-                                        attachmentGrpTemmplate: standardText.attachmentGrpTemplate,
-                                        businessUnit: standardText.businessUnit
+                                        "messagenum":             standardText.shortDesc,
+                                        "standMessMtsn":          standardText.standardTextMtsn,
+                                        "attachmentGrp":          standardText.attachmentGrp,
+                                        "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                        "businessUnit":           standardText.businessUnit
                                     });
                                 }
                             }

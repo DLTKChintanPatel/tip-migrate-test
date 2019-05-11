@@ -38,6 +38,11 @@ class CriteriaClassificationListService {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'RStatus',
+                caption: lang.CRITERIA_STATUS
             }
         ]
         return columns;

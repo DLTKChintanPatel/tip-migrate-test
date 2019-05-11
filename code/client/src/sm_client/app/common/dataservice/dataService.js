@@ -1,4 +1,4 @@
-// LINT_TAG 579522F1F37D44AD19BF3F97855A06BC029188026D171F4C4BCAF19DC3C43B5E
+// LINT_TAG 9278F603727B0FE440D34B553C22995014887DC2F74B85BE8895941F009E97DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3723,6 +3723,10 @@ class DataService {
         return this.doPut('sf/woOperationStepCompletionQtyUpdate', params);
     }
 
+    getSnTransHistForWoStep(params) {
+        return this.doPut('getSnTransHistForWoStep', params);
+    }
+    
     completeWorkOrderAfterCompeteAllWoSteps(params) {
         return this.doPut('sf/completeWorkOrderAfterCompeteAllWoSteps', params);
     }
@@ -5957,6 +5961,9 @@ class DataService {
     }
     listAssetInventory(params) {
         return this.doPut("gt/getInventory", params);
+    }
+    saveUpdateAssetinventory(params) {
+        return this.doPut("gt/saveOrUpdateInventory", params);
     }
     listAssetTransaction(params) {
         return this.doPut("cm/getGtCustTransList", params);

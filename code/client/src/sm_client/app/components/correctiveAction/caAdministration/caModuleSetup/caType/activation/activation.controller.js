@@ -1,12 +1,13 @@
-// LINT_TAG 442664C693DB0D7A011D58EFDA6CDC127313D03E6BBDA859085B20EE20F95FE5
+// LINT_TAG B9E51CBF62D57D53AB45AAD0E4F8083A013D34B5C2E9AEAB910C9FA36F4751FE
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class ActivationController extends CaTypeController {
     constructor(activationService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
-        super("activation", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("activation", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,7 +17,8 @@ class ActivationController extends CaTypeController {
         let self = this;
 
         this.scope.$on('CA_TYPE_RECORD_CHANGED', (event, arg) => {
-            this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
+            $log.info("CA_TYPE_RECORD_CHANGED: ", event, arg);
+            self.isTypeStyleStandard = self.domain.currentSelectedRecord.typeStyle == 'S';
         });
     }
 
@@ -28,22 +30,32 @@ class ActivationController extends CaTypeController {
 
     loginIdFindFormGridClickOK(selectedRows) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRows && selectedRows[0] && selectedRows[0].loginId){
+        if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
             this.domain.currentSelectedRecord[this.loginIdFindFormFor] = selectedRows[0].loginId;
             this.dataModified();
         }
     }
 
+    openAssigneeFind(assignFor) {
+        this.assigneeFindFor = assignFor;
+        openPersonApprovalGroupModal(this, "CA_TYPE", false, false);
+    }
+
+    approvalGroupFindFormGridClickOK(newAssignee) {
+        this.domain.currentSelectedRecord[this.assigneeFindFor] = newAssignee;
+        this.dataModified();
+    }
+
     changedTypeStyle() {
         this.isTypeStyleStandard = this.domain.currentSelectedRecord.typeStyle == 'S';
-        if(this.isTypeStyleStandard){
+        if (this.isTypeStyleStandard) {
             this.domain.currentSelectedRecord.emergencyResponseValue = false;
             this.domain.currentSelectedRecord.containmentValue = false;
             this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
             this.domain.currentSelectedRecord.effectivenessValue = false;
             this.domain.currentSelectedRecord.mustEnterContainmentTextValue = false;
             this.domain.currentSelectedRecord.mustEnterEffectivenessTextValue = false;
-        }else {
+        } else {
             this.domain.currentSelectedRecord.emergencyResponseValue = true;
             this.domain.currentSelectedRecord.containmentValue = true;
             this.domain.currentSelectedRecord.useRiskAssessmentValue = false;
