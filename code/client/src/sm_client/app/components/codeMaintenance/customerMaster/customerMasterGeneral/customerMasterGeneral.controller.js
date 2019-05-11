@@ -1,7 +1,7 @@
 // LINT_TAG 508AD7736CACED5C9DE5CF259CC8318AA750775BCDB0EB2A326BC882FA65CAD2
 'use strict';
-import $log from 'hlog';
-import CustomerMasterController from '../customerMaster.controller'
+// import $log from 'hlog';
+import CustomerMasterController from '../customerMaster.controller';
 import {openCustomerFindForm} from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CustomerMasterFormViewController extends CustomerMasterController {
@@ -34,6 +34,13 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     //         this.record.businessUnit = this.userData.businessUnit;
     //     }
 
+        if (self.domain.newRecord) {
+            self.gerenarlDataObj = {};
+            self.gerenarlDataObj = {
+                    businessUnit: self.userData.businessUnit,
+                }
+        }
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             if(self.gerenarlDataObj.customerNumber && self.gerenarlDataObj.customerName != ""){
                 self.saveData(self.gerenarlDataObj);
@@ -51,8 +58,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             self.copyGeneralData  = angular.copy(self.gerenarlDataObj);
             self.gerenarlDataObj = {};
             self.gerenarlDataObj = {
-                businessUnit: self.userData.businessUnit,
-            }
+                    businessUnit: self.userData.businessUnit,
+                }
         } );
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
@@ -62,7 +69,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
     //         self.record = angular.copy(self.domain.currentSelectedRecord);
     //     } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -92,7 +99,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.domain.saveDataDisable = false;
     }
 
-    
     saveData(record){
         if(record.customerNumber && record.customerName != null){
             if(!record.GCustomerPk){
@@ -103,7 +109,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             let params = {
                 gCustomer: record
             }
-    
+
             this.dataService.saveUpdateGeneralCustomerData( params )
                 .then( data => {
                     $log.info( 'saveUpdateCustomerMaster: ', data );
@@ -131,7 +137,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             this.scope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             angular.element('#warningMess').modal('show');
         }
-        
+
     }
 
     //Find Form Start
@@ -148,7 +154,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     }
 
     //Find Form End
-    
+
 }
 
 export default CustomerMasterFormViewController;

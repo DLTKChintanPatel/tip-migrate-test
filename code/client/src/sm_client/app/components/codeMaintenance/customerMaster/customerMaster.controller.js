@@ -66,8 +66,10 @@ class CustomerMasterController extends CodeMaintenanceController {
 
     createNewCustomer() {
         this.domain.createRecord();
+        // let self = this;
+        // setTimeout(function(){self.customerScope.$broadcast('CREATE_DATA')},150);
+        this.customerScope.$broadcast('CREATE_DATA')
         this.navToGeneralTab();
-        this.customerScope.$broadcast('CREATE_DATA');
     }
 
     triggerDelete() {
