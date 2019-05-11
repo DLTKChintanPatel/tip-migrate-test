@@ -1,4 +1,4 @@
-// LINT_TAG A0C73DFBC53F86AAD846B96B7CB615059475F606138FE6657C9701BB387034F
+// LINT_TAG D60A009C48D53FA29C9B32AF0EB46817CD42AC8AAA1A4372226BAD9615B2A4CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1019,9 +1019,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 }
                             }
                         }
-                        for (let i = 0; i < rowData.length; i++) {
-                            lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
-                        }
+                        // for (let i = 0; i < rowData.length; i++) {
+                        //     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
+                        // }
                         this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
                     }
                 }

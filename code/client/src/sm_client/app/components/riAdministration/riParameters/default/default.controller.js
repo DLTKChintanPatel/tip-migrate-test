@@ -1,4 +1,4 @@
-// LINT_TAG 1F9E7BEA85EE312A89CAAA598951CED0499E3879DC0895A2FDDD14530D8BC32
+// LINT_TAG 5B3298A7CADDC3C884FF2C98445D8A1CAA21458C462962098B5650927DCA1B00
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -23,8 +23,17 @@ class DefaultController extends RiParametersController {
     }
 
     loadOptions() {
-        this.inspTypeDfltOptions = [ 'F', 'L', 'P', 'E' ];
-        this.recOrPartPriorOptions = [ 'R', 'P', 'N' ];
+        this.inspTypeDfltOptions = [
+            { "type": 'F', "label": this.vari[0].INSP_FIRST_ARTICLE },
+            { "type": 'L', "label": this.vari[0].INSP_LOT_BY_LOT },
+            { "type": 'P', "label": this.vari[0].INSP_PERIODIC },
+            { "type": 'E', "label": this.vari[0].INSP_ENGINEERING }
+        ];
+        this.recOrPartPriorOptions = [
+            { "type": 'R', "label": this.vari[0].PRIORITY_RECEIVER },
+            { "type": 'P', "label": this.vari[0].PRIORITY_PART_NUMBER },
+            { "type": 'N', "label": this.vari[0].PRIORITY_NONE }
+        ];
         this.sampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => {
             return {
                 "label":  method.planCode + ' - ' + method.planName,
@@ -94,7 +103,12 @@ class DefaultController extends RiParametersController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
                     this.aqlArrayList = [];
                 } else {
-                    this.aqlArrayList = data.aqlSampleList;
+                    this.aqlArrayList = [];
+                    for (let item of data.aqlSampleList) {
+                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
+                            this.aqlArrayList.push(item.aql);
+                        }
+                    }
                 }
             } );
         } else {
@@ -113,7 +127,12 @@ class DefaultController extends RiParametersController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
                     this.asAqlArrayList = [];
                 } else {
-                    this.asAqlArrayList = data.aqlSampleList;
+                    this.asAqlArrayList = [];
+                    for (let item of data.aqlSampleList) {
+                        if (this.asAqlArrayList.indexOf(item.aql) == -1) {
+                            this.asAqlArrayList.push(item.aql);
+                        }
+                    }
                 }
             } );
         } else {

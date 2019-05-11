@@ -1,11 +1,11 @@
-// LINT_TAG D6631740F626B701943D6F554E27D33FD2FCC5A708E83C17FDA36C78BE6CFEB4
+// LINT_TAG A039DF9D7DD013C02E1FB31C5C08AA1DD308F6CA1C0E99FB69F1F77849D8474B
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
 
 class AutomaticSamplingController extends RiParametersController {
     constructor(automaticSamplingService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
-        super("automaticSampling", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("automaticSampling", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,13 +29,41 @@ class AutomaticSamplingController extends RiParametersController {
     }
 
     loadOptions() {
-        this.riInitAutoLevelOptions = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == 'AUTO').map(level => level.inspectionLevel));
-        this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
+        this.riInitAutoLevelOptions = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == 'AUTO')
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
+        // this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
+        this.z14InitSampLvlOptions = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == 'Z14')
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
-        this.initMinorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == '1916').map(level => level.inspectionLevel));
-        this.initMajorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList.filter(level => level.planCode == '1916').map(level => level.inspectionLevel));
+        this.initMinorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == '1916')
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
+        this.initMajorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList
+            .filter(level => level.planCode == '1916')
+            .map(level => {
+                return {
+                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+                    "level": level.inspectionLevel
+                };
+            }));
     }
-
 }
 
 export default AutomaticSamplingController;

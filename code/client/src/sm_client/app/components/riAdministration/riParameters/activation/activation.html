@@ -21,9 +21,9 @@
         </div>
 
         <div class="row" style="">
-            <div class="col-md-7">
+            <div class="col-md-12">
                 <label>{{vm.vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS}}</label>
-                <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst" class="form-control" ng-options="type for type in vm.dispRiNcBthHstOptions"></select>
+                <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst" class="form-control" style="width: 15%;" ng-options="type.option as type.label for type in vm.dispRiNcBthHstOptions"></select>
             </div>
         </div>
         <div class="row" style="">
@@ -124,7 +124,7 @@
                 <div class="col-md-7">
                     <label>{{vm.vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                        max-length="3" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.newFaiMonthsNoReceipts" ng-change="vm.valueChanged()" />
+                        max-length="3" style="width: 10%;" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.newFaiMonthsNoReceipts" ng-change="vm.valueChanged()" />
                 </div>
             </div>
         </fieldset>
@@ -147,21 +147,21 @@
             </div>
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify" ng-disabled="vm.isFieldDisabled()"
-                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
+                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify2" ng-disabled="vm.isFieldDisabled()"
-                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
+                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify3" ng-disabled="vm.isFieldDisabled()"
-                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
+                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"></select>
             </div>
         </div>
 
@@ -171,21 +171,21 @@
             </div>
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent" ng-disabled="vm.isFieldDisabled()"
-                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
+                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent2" ng-disabled="vm.isFieldDisabled()"
-                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
+                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
             </div>
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent3" ng-disabled="vm.isFieldDisabled()"
-                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type for type in vm.srStatusNotifyOptions"></select>
+                    ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"></select>
             </div>
         </div>
         <div class="row" style="">

@@ -1,4 +1,4 @@
-// LINT_TAG 35E55C75CCE7420D68EA88F7617C49ED328B1207BCEA1E3A2359BEC7094F2DB6
+// LINT_TAG 4D494C3937A435CB70BF634B17DD0BAF7DC30A163F9DD3A0AFE819A98740EDB8
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -17,7 +17,7 @@ class caEscalationQueryController extends caEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.queryData = [];
-        this.queryData.selectedStatus = ["NEW","WCA","WA","WFL","WCL"];
+        this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         var self = this;
@@ -56,8 +56,8 @@ class caEscalationQueryController extends caEscalationController {
             });
     }
 
-    NcTypeModified(type) {
-        this.selectedCaType = this.caTypeList.find(t => t.typeCode === type);
+    caTypeModified(type) {
+        this.selectedCaType = this.caTypeList.find(t => t.type === type);
         this.queryData.typeDesc = this.selectedCaType.typeDesc;
     }
 
@@ -65,30 +65,28 @@ class caEscalationQueryController extends caEscalationController {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                caType: this.queryData.caType ? this.queryData.caType : null,
-                canumber: this.queryData.canumber ? this.queryData.canumber : null,
-                nextEscDate: this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
-                businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.queryData.selectedStatus
-            }
+                "caType":           this.queryData.caType ? this.queryData.caType : null,
+                "canumber":         this.queryData.canumber ? this.queryData.canumber : null,
+                "nextEscDate":      this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
+                "businessUnit":     this.userData.businessUnit,
+                "selectedNcStatus": this.queryData.selectedStatus
+            };
             this.dataService.getCaListForEsca(params)
                 .then(data => {
                     $log.info('CaList: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#caEscalationQueryWarningModal').modal('show');
-                    }
-                    else {
+                    } else {
                         this.domain.EscalationList = data.data.caList;
                         this.domain.selectedEscalation = null;
                         this.navigateToListTab();
                     }
                 });
-        }else{
+        } else {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             angular.element('#caEscalationQueryWarningModal').modal('show');
         }
-
     }
 
     navigateToListTab() {
@@ -112,20 +110,18 @@ class caEscalationQueryController extends caEscalationController {
         }
     }
 
-
     //Find Form End
 
-    selectAllOpenStatus(){
-        if(!this.allOpenStatusSelected){
-            this.queryData.selectedStatus = ["NEW","WCA","WA","WFL","WCL"];
+    selectAllOpenStatus() {
+        if (!this.allOpenStatusSelected) {
+            this.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
-        }else{
+        } else {
             this.queryData.selectedStatus = "";
             this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
-
     }
 
     clearQueryData() {

@@ -1,7 +1,7 @@
 
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-3">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].INITIAL_CRITERIA_CREATION_DEFAULTS}}</legend>
                 <div class="row has-feedback" style="">
@@ -27,31 +27,7 @@
                 </div>
             </fieldset>
         </div>
-        <div class="col-md-6">
-            <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].FIRST_RECEIPT__FIRST_ARTICLE_RELATION__FROM_SKIP_LOT}}</legend>
-                <div class="row equal-margin">
-                    <div class="col-sm-12">
-                        <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="S"
-                                ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                            vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
-                    </div>
-                    <div class="col-sm-12">
-                        <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="M"
-                                ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                            vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
-                    </div>
-                    <div class="col-sm-12">
-                        <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="B"
-                                ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                            vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
-                    </div>
-                </div>
-            </fieldset>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-3">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{vm.vari[0].AUTOMATIC_SAMPLING_DEFAULTS}}</legend>
                 <div class="row has-feedback" style="">
@@ -86,17 +62,35 @@
         </div>
         <div class="col-md-6">
             <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vm.vari[0].FIRST_RECEIPT__FIRST_ARTICLE_RELATION__FROM_SKIP_LOT}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="S"
+                                ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                            vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="M"
+                                ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                            vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstRcptKeyRel" value="B"
+                                ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                            vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
                 <div class="row" style="">
-                    <div class="col-md-8">
+                    <div class="col-md-6">
                         <label>{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.inspTypeDflt" class="form-control"
-                            ng-options="type for type in vm.inspTypeDfltOptions"></select>
-                    </div>
-                    <div class="col-md-4">
-                        <div><label>{{vm.vari[0].INSP_TYPE_FIRST_ARTICLE}}</label></div>
-                        <div><label>{{vm.vari[0].INSP_TYPE_LOT_BY_LOT}}</label></div>
-                        <div><label>{{vm.vari[0].INSP_TYPE_PERIODIC}}</label></div>
-                        <div><label>{{vm.vari[0].INSP_TYPE_ENGINEERING}}</label></div>
+                            ng-options="type.type as type.label for type in vm.inspTypeDfltOptions"></select>
                     </div>
                 </div>
             </fieldset>
@@ -108,14 +102,14 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].MAINTAIN_PRIORITY_BY_RECEIVER_OR_PART_NUMBER}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.recOrPartPrior" class="form-control"
-                            ng-options="type for type in vm.recOrPartPriorOptions"></select>
+                            ng-options="type.type as type.label for type in vm.recOrPartPriorOptions" style="width: 33%;"></select>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DEFAULT_NUMBER_OF_DAYS_PRIORITY_DATA_CAN_BE_CLEANED}}</label>
                         <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.dfltClearDay" ng-change="vm.valueChanged()" />
+                            ng-model="vm.domain.currentSelectedRevision.dfltClearDay" ng-change="vm.valueChanged()" style="width: 33%;"/>
                     </div>
                 </div>
             </fieldset>
@@ -129,11 +123,11 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].UNIT_OF_MEASURE}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.defUnits" ng-change="vm.valueChanged()" />
+                            ng-model="vm.domain.currentSelectedRevision.defUnits" ng-change="vm.valueChanged()" style="width: 17%;"/>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
-                    <div class="col-md-6">
+                    <div class="col-md-2">
                         <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.country" ng-change="vm.valueChanged()" />
@@ -146,7 +140,7 @@
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
-                    <div class="col-md-6">
+                    <div class="col-md-2">
                         <label>{{vm.vari[0].COUNTRY_OF_MELT}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.countryOfMelt" ng-change="vm.valueChanged()" />
@@ -162,7 +156,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_SUPPLIER_MANUFACTURER_PART_NUMBER_OR_PART_FAMILY_IS_NOT_USED_IN_A_RELATION_OR_EITHER_IS_NULL}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.dfltKeyRelVal" ng-change="vm.valueChanged()" />
+                            ng-model="vm.domain.currentSelectedRevision.dfltKeyRelVal" ng-change="vm.valueChanged()" style="width: 17%;" />
                     </div>
                 </div>
                 <div class="row" style="">
@@ -178,7 +172,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.substPartRev" ng-change="vm.valueChanged()" />
+                            ng-model="vm.domain.currentSelectedRevision.substPartRev" ng-change="vm.valueChanged()" style="width: 17%;" />
                     </div>
                 </div>
                 <div class="row" style="">

@@ -45,8 +45,10 @@
         </div>
     </div>
     <div>
+        <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
+        <hr style="margin-top: 0px;"/>
         <div ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-repeat="element in vm.customDataCaptureView">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="checkbox" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
@@ -62,6 +64,21 @@
             </div>
             <div style="clear: both;"></div>
         </div>
+        <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
+        <hr style="margin-top: 0px;"/>
+        <tipgrid 
+            gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
+            gridconfig= "vm.pieceLevelElementsGridConfig" 
+            results= "vm.pieceLevelElementsGridData" 
+            gridcanedit= "vm.pieceLevelElementsGridCanEdit"
+            stategenericname= "vm.pieceLevelElementsConfigGenericName"
+            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.pieceLevelDataCaptureGridContainer]" 
+            lang= "vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate= "vm.saveGridConfigOkClick"
+            deletestate= "vm.onGridConfigDeleteClick"
+            pagescope= "vm">
+        </tipgrid>
     </div>
 </div>
 
@@ -163,7 +180,19 @@
         </div>
     </div>
 </div>
-
+<!-- Piece level element require checkbox modal -->
+<div class="modal" id="askForRequireModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                <input type="checkbox" ng-model="vm.clickedElement.isRequired" ng-change="vm.dataModified()"/> {{vm.vari[0].REQUIRED}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 <!--Custom Element Delete Conformation -->
 <div class="modal" id="customElementDeleteConfirm" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
