@@ -49,9 +49,12 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		String loginId2 = retrieve("LoginId2");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, "indium2");
+		clickOnButton("Ok");
+		administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
 		administration.clickOnTabs("Logins");
 
-		//WR-V-35484-0004.18
+/*		//WR-V-35484-0004.18
 		testStepInfo("WR-V-35484-0004.18");
 		administration.verifyButtonisDisplayed("Modify Password");
 		waitTime(5);
@@ -76,7 +79,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.03");
 		administration.verifyInputFieldisDisplayed("First Name");
 		administration.validateInputFieldContains("First Name", firstName);
-		
+
 		//WR-V-35484-0004.04
 		testStepInfo("WR-V-35484-0004.04");
 		administration.verifyInputFieldisDisplayed("Last Name");
@@ -361,11 +364,25 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.validateDivCheckboxDisplayed("CH");
 		administration.verifyReceivingDocumentCheckboxState("CH", "false");
 		//WR-V-35484-0004.57
-		testStepInfo("WR-V-35484-0004.57");
-		
+		testStepInfo("WR-V-35484-0004.57");		
 		administration.validateDivCheckboxDisplayed("DM");
-		administration.verifyReceivingDocumentCheckboxState("DM", "false");
-
+		administration.verifyReceivingDocumentCheckboxState("DM", "false");*/
+		//WR-V-35484-0004.58
+		testStepInfo("WR-V-35484-0004.58");
+		administration.validateDivCheckboxDisplayed("NC");
+		administration.verifyReceivingDocumentCheckboxState("NC", "false");
+		//WR-V-35484-0004.59
+		testStepInfo("WR-V-35484-0004.59");
+		administration.validateDivCheckboxDisplayed("RI");
+		administration.verifyReceivingDocumentCheckboxState("RI", "false");
+		//WR-V-35484-0004.60
+		testStepInfo("WR-V-35484-0004.60");
+		administration.validateDivCheckboxDisplayed("TM");
+		administration.verifyReceivingDocumentCheckboxState("TM", "false");
+		//WR-V-35484-0004.61
+		testStepInfo("WR-V-35484-0004.61");
+		administration.validateDivCheckboxDisplayed("GT");
+		administration.verifyReceivingDocumentCheckboxState("GT", "false");
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
