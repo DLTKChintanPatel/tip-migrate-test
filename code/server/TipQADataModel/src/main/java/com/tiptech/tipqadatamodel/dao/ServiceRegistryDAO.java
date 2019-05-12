@@ -1,20 +1,21 @@
-// LINT_TAG 7E5646CA19B2B225F49AA0FC08AC9443269E101E421A2DB0BEC1BEB410D74453
+// LINT_TAG 8F9C2CCD0869B0496A3F9FBD6906542790836AE417BA4213BA9DDF59AFC74792
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
+import com.tiptech.tipqadatamodel.util.NodeStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -24,32 +25,31 @@ import java.util.Objects;
  */
 @Service
 @Transactional
+@ComponentScan({"com.tiptech.tipqaweb.config"})
 public class ServiceRegistryDAO {
     private final static Logger logger = LogManager.getLogger(ServiceRegistryDAO.class);
-    private static long contextStartsAt;
     private final SessionFactory sessionFactory;
 
     @Autowired
-    public ServiceRegistryDAO(SessionFactory sessionFactory) {
-        contextStartsAt = new Date().getTime();
+    public ServiceRegistryDAO(
+            SessionFactory sessionFactory
+    ) {
         this.sessionFactory = sessionFactory;
     }
 
     public long registerNode(String ip, int port) {
-        long time;
         long generatedId;
         ServiceRegistry entity;
         Session session;
 
-        time = contextStartsAt;
-        generatedId = new BigDecimal(time + ip.replaceAll("[.]", "") + port).longValue();
+        generatedId = NodeStatus.getNodeId();
 
         entity = new ServiceRegistry();
         entity.setId(generatedId);
         entity.setIpAddress(ip);
         entity.setPortAddress(port);
-        entity.setCreatedAt(time);
-        entity.setUpdatedAt(time);
+        entity.setCreatedAt(NodeStatus.isAliveSince());
+        entity.setUpdatedAt(NodeStatus.isAliveSince());
 
         session = sessionFactory.getCurrentSession();
         session.save(entity);
@@ -94,6 +94,28 @@ public class ServiceRegistryDAO {
         query = session.createQuery(
                 criteriaQuery.select(root).where(
                         criteriaBuilder.lessThan(root.get("updatedAt"), lowerBound)
+                )
+        );
+
+        logger.debug(query.getQueryString());
+        return query.getResultList();
+    }
+
+    public List<ServiceRegistry> getSiblings(long nodeId) {
+        CriteriaBuilder criteriaBuilder;
+        CriteriaQuery<ServiceRegistry> criteriaQuery;
+        Root<ServiceRegistry> root;
+        Query<ServiceRegistry> query;
+        Session session;
+
+        criteriaBuilder = sessionFactory.getCriteriaBuilder();
+        criteriaQuery = criteriaBuilder.createQuery(ServiceRegistry.class);
+        root = criteriaQuery.from(ServiceRegistry.class);
+
+        session = sessionFactory.getCurrentSession();
+        query = session.createQuery(
+                criteriaQuery.select(root).where(
+                        criteriaBuilder.notEqual(root.get("id"), nodeId)
                 )
         );
 

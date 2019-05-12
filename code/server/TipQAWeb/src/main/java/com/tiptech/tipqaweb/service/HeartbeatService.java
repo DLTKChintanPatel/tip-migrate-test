@@ -1,7 +1,8 @@
-// LINT_TAG 2F8E91DF8F17780D31DE8306BCA7B6F6DD437F7B2AEDC5D8482812F692145062
+// LINT_TAG 3462D85C8DF6957D8997044C71B3C58AD6159D9EDD480CAA1E99D471AC421418
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
+import com.tiptech.tipqadatamodel.util.NodeStatus;
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -10,19 +11,15 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.net.InetAddress;
-import java.net.UnknownHostException;
-
 /**
  * @author touhid
  */
 @Service
 @EnableScheduling
 public class HeartbeatService implements Runnable {
+    private final static Logger logger = LogManager.getLogger(HeartbeatService.class);
     @Getter
     public static long generatedId;
-
-    private final static Logger logger = LogManager.getLogger(HeartbeatService.class);
     private final ServiceRegistryDAO serviceRegistryDAO;
 
     @Autowired
@@ -34,16 +31,10 @@ public class HeartbeatService implements Runnable {
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
         long updatedAt;
-        String privateHostAddress;
-        int port = 8080;
 
         if (Long.valueOf(0L).equals(generatedId)) {
-            try {
-                privateHostAddress = InetAddress.getLocalHost().getHostAddress();
-                generatedId = serviceRegistryDAO.registerNode(privateHostAddress, port);
-            } catch (UnknownHostException e) {
-                logger.error(e);
-            }
+            generatedId = serviceRegistryDAO.registerNode(NodeStatus.getIP(), NodeStatus.getPort());
+
         } else {
             updatedAt = serviceRegistryDAO.renewNode(generatedId);
             logger.info(updatedAt);
