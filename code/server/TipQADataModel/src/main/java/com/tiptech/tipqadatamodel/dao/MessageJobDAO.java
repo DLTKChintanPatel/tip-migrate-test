@@ -1,4 +1,4 @@
-// LINT_TAG 5EFC21CE2BF206DCCFC117BE8C5CE4F4BAC777DC8030B16A9CFC1494717529D5
+// LINT_TAG AA818FC9D152BAC42ED9DC2CC15DF582972C4291B828BC00CEB039E86446EE29
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.MessageJob;
@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,6 +61,7 @@ public class MessageJobDAO {
         Session session;
 
         job.setId(UUID.randomUUID().toString());
+        job.setCreatedAt(new Date().getTime());
 
         session = sessionFactory.getCurrentSession();
         session.save(job);
@@ -70,7 +72,7 @@ public class MessageJobDAO {
         Session session;
         MessageJob job;
 
-        job = MessageJob.withID(id);
+        job = new MessageJob(id);
         session = sessionFactory.getCurrentSession();
 
         session.delete(job);

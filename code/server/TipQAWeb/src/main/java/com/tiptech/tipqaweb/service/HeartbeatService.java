@@ -1,4 +1,4 @@
-// LINT_TAG 3462D85C8DF6957D8997044C71B3C58AD6159D9EDD480CAA1E99D471AC421418
+// LINT_TAG 902886E608FD31D7D0F2712FCB8307214DF08F96277A538F40383DFBFC5AC4B4
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
@@ -25,6 +25,8 @@ public class HeartbeatService implements Runnable {
     @Autowired
     public HeartbeatService(ServiceRegistryDAO serviceRegistryDAO) {
         this.serviceRegistryDAO = serviceRegistryDAO;
+        generatedId = serviceRegistryDAO.registerNode(NodeStatus.getIP(), NodeStatus.getPort());
+        logger.info(generatedId);
     }
 
     @Override
@@ -32,12 +34,7 @@ public class HeartbeatService implements Runnable {
     public void run() {
         long updatedAt;
 
-        if (Long.valueOf(0L).equals(generatedId)) {
-            generatedId = serviceRegistryDAO.registerNode(NodeStatus.getIP(), NodeStatus.getPort());
-
-        } else {
-            updatedAt = serviceRegistryDAO.renewNode(generatedId);
-            logger.info(updatedAt);
-        }
+        updatedAt = serviceRegistryDAO.renewNode(generatedId);
+        logger.info(updatedAt);
     }
 }

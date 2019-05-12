@@ -1,4 +1,4 @@
-// LINT_TAG 392ACD8A2E25D14EB68775ABBCFDB9D26DD24494532B52BE891A3C66F14FEB7E
+// LINT_TAG 4C76CB30FFF9BBE3D6F08589BF50A5C92D755A16C4CE425F9D8A596B2F520402
 package com.tiptech.tipqadatamodel.util;
 
 import java.math.BigDecimal;
@@ -14,21 +14,25 @@ public class NodeStatus {
     private static int port;
     private static long aliveSince;
 
-    public NodeStatus() throws UnknownHostException {
-        NodeStatus.ip = InetAddress.getLocalHost().getHostAddress();
+    static {
+        try {
+            ip = InetAddress.getLocalHost().getHostAddress();
+        } catch (UnknownHostException ignored) {
+
+        }
         NodeStatus.port = 8080;
         NodeStatus.aliveSince = new Date().getTime();
     }
 
     public static long getNodeId() {
-        return new BigDecimal(aliveSince + ip.replaceAll("[.]", "") + port).longValue();
+        return new BigDecimal(NodeStatus.aliveSince + NodeStatus.ip.replaceAll("[.]", "") + NodeStatus.port).longValue();
     }
 
-    public static String getIP(){
+    public static String getIP() {
         return NodeStatus.ip;
     }
 
-    public static int getPort(){
+    public static int getPort() {
         return NodeStatus.port;
     }
 

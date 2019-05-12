@@ -1,4 +1,4 @@
-// LINT_TAG 17E87FF6301291EF6B072940250257FB898092B12ECF40591E6E731D1438A7F0
+// LINT_TAG 16A06F14FFEAA2437969B5F9F89905AC4399EC7E29282933EAB3252E26667C0A
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
@@ -18,13 +18,15 @@ public class MessageJob {
     private long nodeId;
     private String topic;
     private String message;
+    private long createdAt;
 
-    public static MessageJob withID(String id) {
-        MessageJob job;
+    public MessageJob(String id) {
+        this.setId(id);
+    }
 
-        job = new MessageJob();
-        job.setId(id);
-
-        return job;
+    public MessageJob(long nodeId, String topic, String message) {
+        this.setNodeId(nodeId);
+        this.setTopic(topic);
+        this.setMessage(message);
     }
 }

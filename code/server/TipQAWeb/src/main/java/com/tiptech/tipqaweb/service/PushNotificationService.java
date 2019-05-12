@@ -1,4 +1,4 @@
-// LINT_TAG CEE5AA0CB8500D227AC4B0C7FF59DC56F59EE8AC25E58526880195CE8F8E53B5
+// LINT_TAG 80B99CCFCA118CF614AC8AD384E929F7B49EDA4CA662E066EF5D222D5B4FF3F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
 import com.tiptech.tipqadatamodel.domain.MessageJob;
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
 import com.tiptech.tipqadatamodel.util.NodeStatus;
-import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -55,7 +54,7 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
         for (ServiceRegistry node : nodes) {
             MessageJob job;
 
-            job = new MessageJob(Strings.EMPTY, node.getId(), topic, message);
+            job = new MessageJob(node.getId(), topic, message);
             messageJobDAO.enqueue(job);
         }
     }
@@ -66,6 +65,6 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
 
     public void publish(String topic, Object message) throws JsonProcessingException {
         ObjectMapper mapper = new ObjectMapper();
-        this.messagingTemplate.convertAndSend(String.format("/topics/%s", topic), mapper.writeValueAsString(message));
+        publish(topic, mapper.writeValueAsString(message));
     }
 }

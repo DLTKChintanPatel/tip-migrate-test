@@ -15,5 +15,8 @@
         <property name="message" type="string">
             <column length="200" name="MSG" not-null="true"/>
         </property>
+        <property name="createdAt" type="long">
+            <column length="200" name="CREATED" precision="10" scale="0" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>
