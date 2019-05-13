@@ -64,6 +64,19 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
             } );
     }
 
+    clearFields() {
+        this.record = {};
+        this.record.waitingAudit = true;
+        this.record.startedAudit = false;
+        this.record.completedAudit = false;
+        this.record.groupBy = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 365);
+        this.record.dateCreatedFrom = fromDate;
+    }
+
     monthDiff(d1, d2) {
         var months;
         months = (d2.getFullYear() - d1.getFullYear()) * 12;
