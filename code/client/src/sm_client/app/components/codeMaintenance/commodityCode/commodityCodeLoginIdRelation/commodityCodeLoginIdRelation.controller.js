@@ -300,6 +300,11 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         }
     }
 
+    triggerDelete(){
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#cmLogIdWarningDelete').modal('show');
+    }
+
     triggerDeleteRelation () {
         let dataGrid = getGridInstance( this.commodityCodeLoginIdRelationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
