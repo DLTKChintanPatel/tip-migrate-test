@@ -24,7 +24,10 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEFECT_LOCATION }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.defectLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <div class="input-group" style="width: 100%;">
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.defectLocation" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            
+                </div>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
@@ -135,6 +138,8 @@
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
+
+<tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipdefectlocationfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
