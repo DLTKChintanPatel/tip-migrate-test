@@ -6,16 +6,27 @@ export class NotificationService {
 
     constructor() {
         const s = new WebSocket(`${protocol}://${baseURL}`);
+        s.onerror = () =>         {
+            this.connect();
+        }
+        s.onclose = () => {
+            this.connect()
+
+        };
         this.ws = Stomp.over(s);
         this.connected = false;
         this.TopicSubscibers = [];
 
+        this.connect();
+    }
+
+    connect() {
         this.ws.connect({}, () => {
             this.connected = true;
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
                 this.topicSubscribe(
-                    this.TopicSubscibers[i].topic, 
+                    this.TopicSubscibers[i].topic,
                     this.TopicSubscibers[i].scope)
             }
         });
