@@ -27,6 +27,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		setup = new Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String loginListResultsGridId = "accessControlLoginIdListGridContainer";
@@ -47,14 +48,18 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		String countryCode = retrieve("CountryCode");
 		String incorrectPassword = retrieve("IncorrectPassword");
 		String loginId2 = retrieve("LoginId2");
+		String countryCodeName= retrieve("CountryCodeName");
+		String auditTrialButtoName= retrieve("AuditTrialButtoName");
+		String recordStatus= retrieve("RecordStatus");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
 		accessControl.enterQueryDetails(loginIdFieldName, "indium2");
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
 		administration.clickOnTabs("Logins");
+		
 
-/*		//WR-V-35484-0004.18
+		/*		//WR-V-35484-0004.18
 		testStepInfo("WR-V-35484-0004.18");
 		administration.verifyButtonisDisplayed("Modify Password");
 		waitTime(5);
@@ -368,7 +373,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.validateDivCheckboxDisplayed("DM");
 		administration.verifyReceivingDocumentCheckboxState("DM", "false");*/
 		//WR-V-35484-0004.58
-		testStepInfo("WR-V-35484-0004.58");
+/*		testStepInfo("WR-V-35484-0004.58");
 		administration.validateDivCheckboxDisplayed("NC");
 		administration.verifyReceivingDocumentCheckboxState("NC", "false");
 		//WR-V-35484-0004.59
@@ -384,7 +389,107 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.validateDivCheckboxDisplayed("GT");
 		administration.verifyReceivingDocumentCheckboxState("GT", "false");
 
-		if(accessControl.testFailure || administration.testFailure) {
+		//WR-V-35484-0004.62 - Out of Scope since this requires checking for an email to be received 
+		//(or checking a database/backend system for the trigger to send the email being triggered/not triggered). */
+
+		//WR-V-35484-0004.64
+		testStepInfo("WR-V-35484-0004.64");
+		accessControl.clickOnUploadAttachment();
+		administration.validateInputFieldDisplayedI2("Insert File");
+		//WR-V-35484-0004.65 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
+		//WR-V-35484-0004.66 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
+		//WR-V-35484-0004.67 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
+		//WR-V-35484-0004.68 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
+		//WR-V-35484-0004.69 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
+		//WR-V-35484-0004.70 - Out of scope: Requires picking specific valid/invalid files from web browsers file picker dialog.
+
+		//WR-V-35484-0004.71
+		testStepInfo("WR-V-35484-0004.71");
+		administration.validateInputFieldDisplayedI2("Remove Attachment");
+		
+	/*	//WR-V-35484-0004.72
+		testStepInfo("WR-V-35484-0004.72");
+		accessControl.RemoveImage("indium_software.png", "Remove Attachment");
+
+		//WR-V-35484-0004.73
+		testStepInfo("WR-V-35484-0004.73");
+		administration.enterDatainLoginsInputBox("First Name", "test");
+		administration.verifyHeaderButtoninEditMode("Save");
+		administration.verifyHeaderButtoninEditMode("Cancel");
+		clickOnConfigurationButton("Cancel", "pageContent");
+
+		//WR-V-35484-0004.74
+		testStepInfo("WR-V-35484-0004.74");
+		//TODO: Create method to verify a button/field is "inside" a specific grouping like the "Revision" label below
+		administration.validateLabelDisplayed("Revision");
+		administration.verifyButtonisDisplayed("Audit Trail");*/
+		
+		//WR-V-35484-0004.75
+/*		testStepInfo("WR-V-35484-0004.75");
+		setup.verifyInputFieldisReadonly("Date Revised", "vm.domain.currentSelectedLoginIdDetail.dateModifiedText");
+		setup.verifyInputFieldisReadonly("Revised By", "vm.domain.currentSelectedLoginIdDetail.whoModified");
+
+
+		//WR-V-35484-0004.76
+		testStepInfo("WR-V-35484-0004.76");
+		//TODO: Note - Must ensure that one of the steps somewhere above makes a change to the login ID and saves so this test will be accurate!
+		administration.validateInputFieldDisplayed("Revised By");
+		administration.validateInputFieldContains("Revised By", loginId);*/
+
+		//WR-V-35484-0004.79
+		testStepInfo("WR-V-35484-0004.79");
+		accessControl.validateLoginIDLabelisDisplayed(countryCodeName);
+
+		//WR-V-35484-0004.80
+		testStepInfo("WR-V-35484-0004.80");
+		administration.verifyGridMayPresent(countryCodeGridId);
+		
+		//WR-V-35484-0004.81
+		testStepInfo("WR-V-35484-0004.81");
+		administration.verifyColumnHeader(countryCodeName, countryCodeGridId);
+		
+		//WR-V-35484-0004.82
+		testStepInfo("WR-V-35484-0004.82");
+		administration.verifyColumnHeader("Country Name", countryCodeGridId);
+		
+	/*	testStepInfo("WR-V-35484-0004.83");
+		administration.clickOnButtonInCountryCodeGroup("Country Code","New");
+		
+		testStepInfo("WR-V-35484-0004.84");
+		clickOnConfigurationButton("Query", "findCountryCodeQuery");
+		administration.clickOnExistingRow(countryCodeName, countryCode, "findCountryCodeQueryResult");
+		accessControl.clickOnOkButtonForFindProject("countryCodeQuery","Ok");
+		
+		testStepInfo("WR-V-35484-0004.85");
+		clickOnConfigurationButton("Save","pageContent");
+		administration.verifyTableContains(countryCodeName, countryCode, countryCodeGridId);
+		
+		testStepInfo("WR-V-35484-0004.86");
+		administration.clickOnButtonInCountryCodeGroup(countryCodeName,"Delete");
+		clickOnConfigurationButton("Save","pageContent");
+		administration.verifyTableDoesNotContain(countryCodeName, countryCode, countryCodeGridId);
+		
+		testStepInfo("WR-V-35484-0004.87");
+		administration.verifyAuditButtonInCountryCodeGroup("Audit Trail");
+		
+		testStepInfo("WR-V-35484-0004.13");
+		administration.getReadOnlyText("vm.domain.currentSelectedLoginIdDetail.lastLoggedInDateText");
+		
+		testStepInfo("WR-V-35484-0004.63");
+		accessControl.validateLoginIDLabelisDisplayed("User Signature Image");
+		accessControl.verifyUserSignatureImageRelationshipWithButton("Maintain Attachments");
+		accessControl.verifyUserSignatureImageRelationshipWithButton("Capture Image");
+		accessControl.verifyUserSignatureImageRelationshipWithButton("List Attachments");*/
+		
+	/*	testStepInfo("WR-V-35484-0004.88");
+		accessControl.clickOnCountryCodeAuditTrailButton(countryCodeName, auditTrialButtoName);
+		accessControl.enterDatainSearchBox("Revised By", "loginIdCountryCodeAuditTrailModal", "admin");
+		accessControl.enterDatainDateSearchBox("Date Revised", "loginIdCountryCodeAuditTrailModal");
+		accessControl.enterDatainSearchBox("Country Code", "loginIdCountryCodeAuditTrailModal", countryCode);
+		accessControl.enterDatainSearchBox("Record Status", "loginIdCountryCodeAuditTrailModal", recordStatus);*/
+
+		
+		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
 

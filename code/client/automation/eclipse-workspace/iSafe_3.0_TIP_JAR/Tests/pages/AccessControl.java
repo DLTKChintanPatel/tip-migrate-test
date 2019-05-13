@@ -4555,5 +4555,113 @@ public class AccessControl extends ApplicationKeywords {
 			testStepFailed(e.getMessage());
 		}
 	}
+	
+	public void clickOnUploadAttachment() {
+		try {
+			String uploadAttachmentButton = "Upload Button #xpath=//div[@id='reporting']//button[@id='attachment-management']";
+			clickOnSpecialElement(uploadAttachmentButton);
+		} catch (Exception e) {
+			testStepFailed("Button is not visible");
+		}
+	}
 
+	public void RemoveImage(String imageName, String radioButtons) {
+		try {
+			String image = "Image #xpath= //button[@title='"+imageName+"']";
+			String radioButton = radioButtons+" radio button#xpath=//label[normalize-space()='"+radioButtons+"']/../input[@type='radio']";
+			String OkButton = "Ok Button#xpath=//label[text()='User Signature Image']/parent::div//fieldset//button[normalize-space()='Ok']" ;
+			String ConformOkButton  = "Ok Button#xpath=//label[text()='User Signature Image']/parent::div//div[@aria-labelledby='attachment-management']//button[normalize-space()='Ok']";
+			
+			if(isElementPresent(image)) {
+			clickOnSpecialElement(radioButton);
+			clickOnSpecialElement(OkButton);
+			waitTime(2);
+			clickOnSpecialElement(ConformOkButton);
+			}
+			else {
+				testStepFailed("No any Image is Present");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void validateLoginIDLabelisDisplayed(String labelName) {
+		try {
+			String label = "Input field#xpath=//div[@id='reporting']//label[normalize-space(text()) ='" + labelName + "']";
+
+			if (isElementDisplayed(label)) {
+				moveToElement(label);
+				testStepPassed(labelName + "  is displayed.");
+			} else {
+				testStepFailed(labelName + " is not displayed.");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void verifyUserSignatureImageRelationshipWithButton(String buttonName) {
+
+		String buttonNameXpath = "" + buttonName
+				+ " Button#xpath=//label[normalize-space(text()) ='User Signature Image']/parent::div//button[@title='"+buttonName+"']";
+		String buttonTitleXpath = "" + buttonName
+				+ " Button#xpath=//label[normalize-space(text()) ='User Signature Image']/parent::div//button[@title='"+buttonName+"']";
+		if (isElementDisplayed(buttonNameXpath) || isElementDisplayed(buttonTitleXpath)) {
+			testStepPassed("[" + buttonName + "] button is available in User Signature Image");
+		} else {
+			testStepFailed("[" + buttonName + "] button is not available in User Signature Image");
+		}
+	}
+
+	public void clickOnCountryCodeAuditTrailButton(String fieldLabel,String buttonName) {
+		try {
+		String button = buttonName+" button#xpath=//label[text()='"+fieldLabel+"']/parent::div//button[text()='"+buttonName+"']";
+		clickOnSpecialElement(button);
+		} catch (Exception e) {
+			testStepFailed(buttonName+" is not displayed.");
+		}
+	}
+	
+	public void enterDatainSearchBox(String headerName, String id, String inputValue) {
+		try {
+			String table = "table#xpath=//div[@id='"+id+"']";
+			int coloumnDataIndex = getTableColumnIndexs(id,table, tableHeader,headerName);
+			String searchBox = headerName+" Search box#xpath=//div[@id='"+id+"']//td["+coloumnDataIndex+"]//input[@type='text']";
+			if(isElementDisplayed(searchBox)) {
+				typeIn(searchBox, inputValue);
+			}
+			else {
+				testStepFailed(searchBox+" : "+inputValue+" fieldvalue is not typed ");
+			}
+		} catch (Exception e) {
+			testStepFailed(headerName+" searchbox is not displayed");
+		}
+		
+	}
+	
+	public void enterDatainDateSearchBox(String headerName, String id) {
+		String currentDate = null;
+		try {
+			String table = "table#xpath=//div[@id='"+id+"']";
+			int coloumnDataIndex = getTableColumnIndexs(id,table, tableHeader,headerName);
+			String searchBox = headerName+" Search box#xpath=//div[@id='"+id+"']//td["+coloumnDataIndex+"]//input[@type='text']";
+			if(isElementDisplayed(searchBox)) {
+				 Date date = new Date();
+				   String strDateFormat = "M/d/yyyy";
+				    DateFormat dateFormat = new SimpleDateFormat(strDateFormat);
+				     currentDate= dateFormat.format(date);
+				typeIn(searchBox, currentDate);
+			}
+			else {
+				testStepFailed(searchBox+" : "+currentDate+" fieldvalue is not typed ");
+			}
+		} catch (Exception e) {
+			testStepFailed(headerName+" searchbox is not displayed");
+		}
+		
+	}
+	
 }

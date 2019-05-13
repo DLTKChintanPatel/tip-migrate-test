@@ -1181,14 +1181,19 @@ public class Setup extends ApplicationKeywords {
 	public void verifyInputFieldisReadonly(String fieldName, String model) {
 		String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/../..//input[@ng-model='" + model
 				+ "']";
+		try {
+			String fieldReadonly = findWebElement(fieldPath).getAttribute("readonly");
+			if (fieldReadonly.equalsIgnoreCase("true")) {
+				testStepPassed(fieldName + " Label is readonly textbox");
+			} else {
+				testStepFailed(fieldName + " Label is not readonly textbox");
 
-		String fieldReadonly = findWebElement(fieldPath).getAttribute("readonly");
-		if (fieldReadonly.equalsIgnoreCase("true")) {
-			testStepPassed(fieldName + " Label is readonly textbox");
-		} else {
-			testStepFailed(fieldName + " Label is not readonly textbox");
-
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(fieldName+" field is not present."+e.getMessage());
 		}
+		
 
 	}
 

@@ -3388,11 +3388,11 @@ public class Administration extends ApplicationKeywords {
 
 	public void validateInputFieldDisplayed(String fieldName) {
 
-		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input | (//label[text()='"+fieldName+"']/parent::div/following-sibling::div/input)[1]";
+		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input | (//label[text()='"+fieldName+"']/parent::div/following-sibling::div//input)[1]";
 		try {
+			moveToElement(inputField);
 			if (isElementDisplayed(inputField)) {
 				testStepPassed(fieldName + " input field is displayed.");
-				moveToElement(inputField);
 			} else {
 				testStepFailed(fieldName + " input field is not displayed.");
 			}
@@ -3804,7 +3804,7 @@ public class Administration extends ApplicationKeywords {
 					headerName);
 			int coloumnDataIndex = getTableColumnIndex("Table#xpath=//div[@id='" + id + "']", tableColumnData,
 					expectedResult);
-			List<WebElement> tableRows = getTableRows("Table#xpath=//div[@id='" + id + "']", tableHeader);
+			List<WebElement> tableRows = getTableRows("Table#xpath=//div[@id='" + id + "']", tableRow);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
 					actualResult = tableRow
@@ -3818,10 +3818,10 @@ public class Administration extends ApplicationKeywords {
 					}
 				}
 			} else {
-				testStepPassed("No data present in the column.");
+				testStepPassed("" + headerName + " : " + expectedResult + " is not displayed in the list table.  Login ID tab "+headerName+" group shall allow a user to remove a "+headerName+"");
 			}
 			if (flag) {
-				testStepPassed("" + headerName + " : " + expectedResult + " is not displayed in the list table.");
+				testStepPassed("" + headerName + " : " + expectedResult + " is not displayed in the list table.  Login ID tab "+headerName+" group shall allow a user to remove a "+headerName+"");
 			}
 
 		} catch (Exception e) {
@@ -4716,19 +4716,22 @@ public class Administration extends ApplicationKeywords {
 
 		String buttonXpath = "Button#xpath=//label[@title='" + groupName + "']/../div//button[@title='" + buttonName
 				+ "']";
-
-		clickOn(buttonXpath);
+		try {
+			moveToElement(buttonXpath);
+			clickOnSpecialElement(buttonXpath);
+			
+		} catch (Exception e) {
+			testStepFailed(buttonName+" button is not displayed");
+		}
 
 	}
 
 	public void verifyAuditButtonInCountryCodeGroup(String buttonName) {
 
 		String buttonNameXpath = "" + buttonName
-				+ " Button#xpath=//label[normalize-space(text()) ='Country Code']/../div/div/div/button[contains(text(),'"
-				+ buttonName + "')]";
+				+ " Button#xpath=//label[normalize-space(text()) ='Country Code']/parent::Div//button[normalize-space()='"+buttonName+"']";
 		String buttonTitleXpath = "" + buttonName
-				+ " Button#xpath=//label[normalize-space(text()) ='Country Code']/../div/div/div/button[contains(@title,'"
-				+ buttonName + "')]";
+				+ " Button#xpath=//label[normalize-space(text()) ='Country Code']/parent::Div//button[@title='"+buttonName+"']";
 		if (isElementDisplayed(buttonNameXpath) || isElementDisplayed(buttonTitleXpath)) {
 			testStepPassed("[" + buttonName + "] button is available");
 		} else {
