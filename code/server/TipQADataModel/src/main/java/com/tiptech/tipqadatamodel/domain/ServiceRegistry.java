@@ -1,4 +1,4 @@
-// LINT_TAG 49BB2B3C7D9D5E36E5291F1331BDE399043B8E4A8F2F00DE2504F5F0DFED20A9
+// LINT_TAG 5311D66D0DFEDD6AD7559126DD94DB56DEDCC4FD2147C0858AECFA5F486A1FAB
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
@@ -11,9 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ServiceRegistry {
-    private long id;
-    private String ipAddress;
-    private int portAddress;
+    private String id;
     private long createdAt;
     private long updatedAt;
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9B21BA8A276B89C66F139CDCBC3AF0CBAC41AD9872AB131250A413EAF4A9B9C8
+// LINT_TAG F1C54AC315DFEDB0D16F59EC12B6B09EEF2DC4AEAB8613A5F14AC7E9CDEDA2B1
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * @author touhid
  */
-@Service
+@Service(value = "SweepService")
 @EnableScheduling
 public class SweepService implements Runnable {
     private final static Logger logger = LogManager.getLogger(HeartbeatService.class);

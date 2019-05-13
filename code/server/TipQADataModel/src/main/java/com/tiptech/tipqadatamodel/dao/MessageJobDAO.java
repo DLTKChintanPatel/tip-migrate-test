@@ -1,4 +1,4 @@
-// LINT_TAG AA818FC9D152BAC42ED9DC2CC15DF582972C4291B828BC00CEB039E86446EE29
+// LINT_TAG FF9C4683614A4C7F56C7C24DA5E85D86928B923837EBD582D6900CB23459280F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.MessageJob;
@@ -21,7 +21,7 @@ import java.util.UUID;
 /**
  * @author touhid
  */
-@Repository
+@Repository(value = "MessageJobDAO")
 @Transactional
 public class MessageJobDAO {
     private final static Logger logger = LogManager.getLogger(MessageJobDAO.class);
@@ -35,7 +35,7 @@ public class MessageJobDAO {
         this.sessionFactory = sessionFactory;
     }
 
-    public List<MessageJob> getPendingJobs(long nodeId) {
+    public List<MessageJob> getPendingJobs(String nodeId) {
         CriteriaBuilder criteriaBuilder;
         CriteriaQuery<MessageJob> criteriaQuery;
         Root<MessageJob> root;

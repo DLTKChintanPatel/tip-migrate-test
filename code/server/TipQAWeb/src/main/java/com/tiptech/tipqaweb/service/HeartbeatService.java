@@ -1,8 +1,7 @@
-// LINT_TAG 902886E608FD31D7D0F2712FCB8307214DF08F96277A538F40383DFBFC5AC4B4
+// LINT_TAG 8A8DDBEC7384599B81A09D42DC6CF2365BC85D1AA33FE044E46C1BD306A4616C
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
-import com.tiptech.tipqadatamodel.util.NodeStatus;
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -14,18 +13,18 @@ import org.springframework.stereotype.Service;
 /**
  * @author touhid
  */
-@Service
+@Service(value = "HeartbeatService")
 @EnableScheduling
 public class HeartbeatService implements Runnable {
     private final static Logger logger = LogManager.getLogger(HeartbeatService.class);
     @Getter
-    public static long generatedId;
+    public static String generatedId;
     private final ServiceRegistryDAO serviceRegistryDAO;
 
     @Autowired
     public HeartbeatService(ServiceRegistryDAO serviceRegistryDAO) {
         this.serviceRegistryDAO = serviceRegistryDAO;
-        generatedId = serviceRegistryDAO.registerNode(NodeStatus.getIP(), NodeStatus.getPort());
+        generatedId = serviceRegistryDAO.registerNode();
         logger.info(generatedId);
     }
 

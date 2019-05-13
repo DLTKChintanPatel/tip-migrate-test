@@ -1,4 +1,4 @@
-// LINT_TAG 8F9C2CCD0869B0496A3F9FBD6906542790836AE417BA4213BA9DDF59AFC74792
+// LINT_TAG FBF775F173C13734451AA2AD57023250318C3E8F3A6A45590E5C1696955D1FA2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
@@ -9,8 +9,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -23,9 +22,8 @@ import java.util.Objects;
 /**
  * @author touhid
  */
-@Service
+@Repository(value = "ServiceRegistryDAO")
 @Transactional
-@ComponentScan({"com.tiptech.tipqaweb.config"})
 public class ServiceRegistryDAO {
     private final static Logger logger = LogManager.getLogger(ServiceRegistryDAO.class);
     private final SessionFactory sessionFactory;
@@ -37,8 +35,8 @@ public class ServiceRegistryDAO {
         this.sessionFactory = sessionFactory;
     }
 
-    public long registerNode(String ip, int port) {
-        long generatedId;
+    public String registerNode() {
+        String generatedId;
         ServiceRegistry entity;
         Session session;
 
@@ -46,8 +44,6 @@ public class ServiceRegistryDAO {
 
         entity = new ServiceRegistry();
         entity.setId(generatedId);
-        entity.setIpAddress(ip);
-        entity.setPortAddress(port);
         entity.setCreatedAt(NodeStatus.isAliveSince());
         entity.setUpdatedAt(NodeStatus.isAliveSince());
 
@@ -57,7 +53,7 @@ public class ServiceRegistryDAO {
         return entity.getId();
     }
 
-    public long renewNode(long id) {
+    public long renewNode(String id) {
         Session session;
         ServiceRegistry entity;
         long time;
@@ -101,7 +97,7 @@ public class ServiceRegistryDAO {
         return query.getResultList();
     }
 
-    public List<ServiceRegistry> getSiblings(long nodeId) {
+    public List<ServiceRegistry> getSiblings(String nodeId) {
         CriteriaBuilder criteriaBuilder;
         CriteriaQuery<ServiceRegistry> criteriaQuery;
         Root<ServiceRegistry> root;

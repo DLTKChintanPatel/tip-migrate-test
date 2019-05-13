@@ -6,8 +6,8 @@
         <id name="id" type="string">
             <column name="JID" length="50" not-null="true"/>
         </id>
-        <property name="nodeId" type="long">
-            <column name="NID" precision="10" scale="0" not-null="true"/>
+        <property name="nodeId" type="string">
+            <column name="NID" length="50" not-null="true"/>
         </property>
         <property name="topic" type="string">
             <column length="20" name="TOPIC" not-null="true"/>

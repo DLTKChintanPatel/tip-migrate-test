@@ -1,4 +1,4 @@
-// LINT_TAG 1CDF2F58E3D4BF23E094581AA1A637E681929C3F3DE89D2899BCB1804CB711F4
+// LINT_TAG 78FA39BA491ECDA46F98E0ED411272EB635F5EFC4997537E8DB365B17261E9B0
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.MessageJobDAO;
@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * @author touhid
  */
-@Service
+@Service(value = "MessageJobLookupService")
 @EnableScheduling
 public class MessageJobLookupService implements Runnable {
     private final MessageJobDAO messageJobDAO;
