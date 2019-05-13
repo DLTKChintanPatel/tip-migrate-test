@@ -236,7 +236,7 @@ class WorkOrderController extends MasterDataController {
                                 self.domain.selectedListRow = data1.workOrder;
                             }
                             this.workOrderData = angular.copy(this.domain.selectedListRow);
-                            this.convertDates(this.workOrderData);
+                            this.convertDate(this.workOrderData);
                             this.opStepListGridData = data.data.woOperationStepsList
                             self.domain.newRecord = false;
                             self.domain.recordEdited = false;
