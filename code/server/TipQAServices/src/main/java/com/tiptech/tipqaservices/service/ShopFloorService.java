@@ -1,4 +1,4 @@
-// LINT_TAG BCD11AABADCD336A16699A29C75C0612D6DD97B0999CDC8C4AA41298AD7D59A7
+// LINT_TAG A75D5358686EE189C74A72A7233542B5D978F78ACEB5BE31FAEA20B53D7BC1FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -2064,7 +2065,10 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        if(toolRecord != null) {
+            req.setToolNumDesc(toolRecord.getToolNumDesc());
+        }
         resp.setSfeToolUsageDTO(req);  //return new values to caller.
         return resp;
     }
@@ -2076,14 +2080,15 @@ public class ShopFloorService {
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
 
-    public void updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
 
         req.setModule("SN");
         req.setDateUsed(dateUtils.getCurrentDBDate());
-        toolUsageService.update(ToolUpdateType.Tool, req);
+        GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req);
+        return toolRecord;
     }
 
 
