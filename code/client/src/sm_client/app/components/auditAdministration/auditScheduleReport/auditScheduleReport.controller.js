@@ -253,6 +253,10 @@ class auditScheduleReportController extends auditAdministrationController {
         this.record.programCode = selectedRow[0].programCode;
     }
 
+    clearFields() {
+        this.record = {};
+    }
+
 }
 
 export default auditScheduleReportController;

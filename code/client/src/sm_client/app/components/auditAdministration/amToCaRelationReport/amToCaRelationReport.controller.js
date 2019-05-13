@@ -230,6 +230,9 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.record.programCode = selectedRow[0].programCode;
     }
 
+    clearFields() {
+        this.record = {};
+    }
 }
 
 export default amToCaRelationReportController;

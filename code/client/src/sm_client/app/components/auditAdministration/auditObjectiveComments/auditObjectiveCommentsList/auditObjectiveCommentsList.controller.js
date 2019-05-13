@@ -141,6 +141,11 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         });
     }
 
+    clearFields() {
+        this.domain.activeQuery = true;
+        this.domain.descQuery = '';
+    }
+
 }
 
 export default AuditObjectiveCommentsListController;
