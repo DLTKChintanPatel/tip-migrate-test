@@ -1,6 +1,6 @@
 // LINT_TAG 508AD7736CACED5C9DE5CF259CC8318AA750775BCDB0EB2A326BC882FA65CAD2
 'use strict';
-// import $log from 'hlog';
+import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
 import {openCustomerFindForm} from '../../../common/customerFindForm/customerFindForm.controller';
 
