@@ -164,6 +164,10 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.headerData.processCode = selectedRow[0].processCode;
     }
 
+    openDefectLocationFindForm() {
+        openDefectLocationFindForm()
+    }
+
     openPartFind () {
         openPartNumberFindForm( this, true );
     }

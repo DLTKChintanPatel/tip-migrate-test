@@ -9,6 +9,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openDefectLocationFindForm } from '../../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaQueryController extends SpecificCriteriaController {
@@ -185,6 +186,11 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         angular.element('#defectLocationQuery').modal('show');
         openDefectLocationFindForm(this);
     }   
+
+    openSkillLevelFindFormModal(){
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this);
+    }
 
     loginIdFindFormGridClickOK(selectedRowData){
         angular.element("#loginIdQuery").modal("hide");
