@@ -1,13 +1,13 @@
-// LINT_TAG CC6DA47833254D1DEEBF091B112C6C389FBE5CE735DEE1C1139B1177D4BA030
+// LINT_TAG 49087B1312AAE104EEC3C878268B1D049CF1505E7290829A1214F784421C3853
 'use strict';
 import $log from 'hlog';
-import CommodityCodeController from '../commodityCode.controller'
+import CommodityCodeController from '../commodityCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class CommodityCodeListController extends CommodityCodeController {
     constructor(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile)
+        super(commodityCodeListService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class CommodityCodeListController extends CommodityCodeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class CommodityCodeListController extends CommodityCodeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,33 +49,45 @@ class CommodityCodeListController extends CommodityCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            'mode': 'infinite'
+        };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            let grid = getGridInstance(self.gridListContainer);
+            grid.getDataSource().paginate(false);
+            self.domain.visibleItems = grid.getDataSource().items();
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
+                    // e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    e.component.selectRowsByIndexes(self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord));
+                    // self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentRecordIndex = self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord);
+                    // self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.domain.currentSelectedRecord = self.domain.visibleItems[self.domain.visibleItems.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            $log.info( 'onSelectionChanged', e );
+            // self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
+            self.domain.currentRecordIndex = self.domain.visibleItems.indexOf(e.selectedRowsData[0]);
+            // self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentSelectedRecord = self.domain.visibleItems[self.domain.visibleItems.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                // this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.visibleItems.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -86,22 +97,21 @@ class CommodityCodeListController extends CommodityCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'commDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'commDesc',
+                "caption":   lang.DESCRIPTION
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default CommodityCodeListController;
