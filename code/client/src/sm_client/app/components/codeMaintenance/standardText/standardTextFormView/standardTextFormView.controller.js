@@ -1,33 +1,35 @@
-// LINT_TAG C585EB3975BB359455D222E2E5CBFE6F2E36767A555FBF9BDB32070EC7D77FE7
+// LINT_TAG BA0F82E284AE6EF2A4B487A14721A8ED9D866300624C131CC9865637C1525338
 'use strict';
 import $log from 'hlog';
-import StandardTextController from '../standardText.controller'
+import StandardTextController from '../standardText.controller';
 
 class StandardTextFormViewController extends StandardTextController {
     constructor(standardTextFormViewService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $location, $timeout, standardTextService, messageDialogBoxService) {
-        super("standardTextFormView", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("standardTextFormView", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.standardTextFormViewService = standardTextFormViewService;
         let self = this;
         this.loading = false;
         let editable = document.getElementById('commentsMemo');
-        editable.addEventListener('input', () => { this.updateStandardTextCommentsText(); });
+        editable.addEventListener('input', () => {
+            this.updateStandardTextCommentsText();
+        });
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewStandardTextRecord())
+            this.changeRecordTo(this.getNewStandardTextRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('STANDARD_TEXT_RECORD_CHANGED', function (event, arg) {
             if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewStandardTextRecord())
+                self.changeRecordTo(self.getNewStandardTextRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_STANDARD_TEXT_CHANGES', (event) => {
             this.saveData();
         });
@@ -55,11 +57,13 @@ class StandardTextFormViewController extends StandardTextController {
     }
 
     updateStandardTextCommentsText() {
-        if(!this.loading && $('#commentsMemo').html() != this.standardTextComments) {
+        if (!this.loading && $('#commentsMemo').html() != this.standardTextComments) {
             this.standardTextUpdated = true;
             this.standardTextComments = $('#commentsMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
-        } 
+            setTimeout(() => {
+                this.dataModified();
+            }, 0);
+        }
     }
 
     loadStandardTextComments() {
@@ -73,7 +77,7 @@ class StandardTextFormViewController extends StandardTextController {
             };
             if (standardTextCommentsRequestDto.mtsn != null && standardTextCommentsRequestDto.mtsn != 0) {
                 this.standardTextFormViewService.getMemoText( standardTextCommentsRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -81,7 +85,9 @@ class StandardTextFormViewController extends StandardTextController {
                         this.standardTextUpdated = false;
                         this.standardTextComments = data.memoHtml;
                         $('#commentsMemo').html(data.memoHtml);
-                        setTimeout(() => { this.loading = false; }, 300);
+                        setTimeout(() => {
+                            this.loading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -91,46 +97,48 @@ class StandardTextFormViewController extends StandardTextController {
             }
         }
     }
-        
+
     getNewStandardTextRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            appliesToAmCriteriaValue: false,
-            appliesToAmResultValue: false,
-            appliesToChProductValue: false,
-            appliesToChComplaintValue: false,
-            appliesToChEvalValue: false,
-            appliesToChCauseValue: false,
-            appliesToChCloseValue: false,
-            appliesToGtCriteriaValue: false,
-            appliesToGtResultValue: false,
-            appliesToSnTestInspValue: false,
-            appliesToIpCriteriaValue: false,
-            appliesToIpResultValue: false,
-            appliesToIpFaiScopeValue: false,
-            appliesToRiCriteriaValue: false,
-            appliesToRiResultValue: false,
-            appliesToCaDiscrepancyValue: false,
-            appliesToCaCauseValue: false
-        }
+            "businessUnit":                this.userData.businessUnit,
+            "appliesToAmCriteriaValue":    false,
+            "appliesToAmResultValue":      false,
+            "appliesToChProductValue":     false,
+            "appliesToChComplaintValue":   false,
+            "appliesToChEvalValue":        false,
+            "appliesToChCauseValue":       false,
+            "appliesToChCloseValue":       false,
+            "appliesToGtCriteriaValue":    false,
+            "appliesToGtResultValue":      false,
+            "appliesToSnTestInspValue":    false,
+            "appliesToIpCriteriaValue":    false,
+            "appliesToIpResultValue":      false,
+            "appliesToIpFaiScopeValue":    false,
+            "appliesToRiCriteriaValue":    false,
+            "appliesToRiResultValue":      false,
+            "appliesToCaDiscrepancyValue": false,
+            "appliesToCaCauseValue":       false,
+            "standardTextComments":        ''
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
             }
+            this.standardTextUpdated = false;
             this.loadStandardTextComments();
             this.initializeAttachmentBar();
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let isValid = true;
-        if(!this.record.shortDesc) {
+        if (!this.record.shortDesc) {
             let warningMessage = this.vari[0].DESCRIPTION_CAN_NOT_BE_NULL ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'DESCRIPTION_CAN_NOT_BE_NULL';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
@@ -138,37 +146,37 @@ class StandardTextFormViewController extends StandardTextController {
         return isValid;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         this.convertDataForServer(this.record);
         let params = {
-            standardText: {
+            "standardText": {
                 ...this.record,
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.newRecord,
-            textUpdated: this.standardTextUpdated,
-            memoText: this.standardTextComments
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.newRecord,
+            "textUpdated":  this.standardTextUpdated,
+            "memoText":     this.standardTextComments
         };
 
         this.standardTextService.updateSaveStandardText(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.standardText){
+            } else if (data.standardText) {
                 this.domain.currentSelectedRecord = data.standardText;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.shortDesc == this.domain.currentSelectedRecord.shortDesc);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.shortDesc == this.domain.currentSelectedRecord.shortDesc);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -177,7 +185,7 @@ class StandardTextFormViewController extends StandardTextController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -187,7 +195,7 @@ class StandardTextFormViewController extends StandardTextController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited) {
+                if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
