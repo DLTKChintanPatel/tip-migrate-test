@@ -1,4 +1,4 @@
-// LINT_TAG ABE7F9446505B3E61DBA0441539BC149E61DC8F828AC89799B158CFBB36A8C12
+// LINT_TAG 618AE6B06A8C8884D4F08DAB5AA300452A0C844B24B89DE16753F2325ACA51DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +97,7 @@ public class GtInventoryDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public List<assetInventoryDTO> getAssetInventoryList(List<String> businessUnit, GtInventoryRequestDTO req){
         StringBuilder sql = new StringBuilder(4096);
         List<assetInventoryDTO> response = new ArrayList<>();
@@ -142,11 +142,11 @@ public class GtInventoryDAO extends BaseDAO {
                 + " AND M.STOCK_ROOM = :stockRoom \n"
                 + " AND M.BUSINESS_UNIT IN (:businessUnit) \n"
                 + " AND M.R_STATUS = 'A' \n");
-        
+
         if(("S").equals(req.getToolOptions()) || ("E").equals(req.getToolOptions())){
             sql.append(" AND T.TOOL_NUM_STATUS = 'O' \n");
         }
-                
+
         if(!isNullorEmpty(req.getOutEmployee())){
             if(req.getOutEmployee().contains("%") || req.getOutEmployee().contains("_")){
                 sql.append("  AND T.OUT_EMPLOYEE like :outEmployee \n" );
@@ -155,7 +155,7 @@ public class GtInventoryDAO extends BaseDAO {
                 sql.append(" AND T.OUT_EMPLOYEE = :outEmployee \n" );
             }
         }
-        
+
         if(!isNullorEmpty(req.getItemNumber())){
             if(req.getItemNumber().contains("%") || req.getItemNumber().contains("_")){
                 sql.append("  AND M.TOOL_NUM like :itemNumber \n" );
@@ -164,11 +164,11 @@ public class GtInventoryDAO extends BaseDAO {
                 sql.append(" AND M.TOOL_NUM = :itemNumber \n" );
             }
         }
-        
+
         if(req.getDateOfInventory() != null){
             sql.append(" AND M.INV_DATE = :dateOfInventory \n" );
         }
-        
+
         if(!isNullorEmpty(req.getSupplier())){
             if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
                 sql.append("  AND T.V_NUMBER like :supplier \n" );
@@ -177,31 +177,31 @@ public class GtInventoryDAO extends BaseDAO {
                 sql.append(" AND T.V_NUMBER = :supplier \n" );
             }
         }
-                
+
         sql.append(" ORDER BY M.TOOL_NUM ");
-        
+
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());        
+        SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("gtype", req.getGtype());
         query.setParameter("stockRoom", req.getStockRoom());
         query.setParameterList("businessUnit", businessUnit);
-        
+
         if(!isNullorEmpty(req.getOutEmployee())){
             query.setParameter("outEmployee", req.getOutEmployee());
         }
-        
+
         if(!isNullorEmpty(req.getItemNumber())){
             query.setParameter("itemNumber", req.getItemNumber());
         }
-        
+
         if(req.getDateOfInventory() != null){
             query.setParameter("dateOfInventory", req.getDateOfInventory());
         }
-        
+
         if(!isNullorEmpty(req.getSupplier())){
             query.setParameter("supplier", req.getSupplier());
         }
-        
+
         List<Object[]> queryResponse = query.list();
         for (Object item[] : queryResponse) {
             assetInventoryDTO asset = new assetInventoryDTO(item, req.getToolOptions());

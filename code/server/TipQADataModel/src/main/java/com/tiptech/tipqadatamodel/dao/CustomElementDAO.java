@@ -285,7 +285,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit\n");  
+                        "AND A.BUSINESS_UNIT = :businessUnit\n");
         if(snTransHistSn != 0) {
 //            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
 //            sql.append("AND A.SNSN = 0 \n");
@@ -302,7 +302,7 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("snTransHistSnsn", snTransHistSn);
         }
         query.setParameter("snsn", snsn);
-        
+
         List<SnCustomData> result = query.list();
         return result;
     }

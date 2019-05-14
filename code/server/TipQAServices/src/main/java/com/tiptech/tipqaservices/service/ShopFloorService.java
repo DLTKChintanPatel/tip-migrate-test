@@ -1,4 +1,4 @@
-// LINT_TAG BCD11AABADCD336A16699A29C75C0612D6DD97B0999CDC8C4AA41298AD7D59A7
+// LINT_TAG E0495EC50877D406BC026048642DA5029FCADAC68FC683713EEAB680ACA806F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -221,7 +222,7 @@ public class ShopFloorService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private InspectionDAO inspectionDAO;
 
@@ -365,7 +366,7 @@ public class ShopFloorService {
                     customElementsMap.put(elementDto.getElementId(), elementDto);
                 }
             }
-            for(CustomElementDTO elementDto : customElementResponse.getElements()){   
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){
                 if("O".equals(elementDto.getDataCaptureLevel())) {  //No need to display piece level elements in work order list screen
                     OperationCustomElement operationCustomElement = new OperationCustomElement();
                     operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
@@ -384,21 +385,21 @@ public class ShopFloorService {
                             //if timeControlled
                             timeControlledElements.add(elementDto.getElementId());
                             CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
-                            customDataFields.put("timeDuration", timeDuration); 
+                            customDataFields.put("timeDuration", timeDuration);
                             CustomDataFieldDTO startTime = new CustomDataFieldDTO("startTime", "Start Time");
-                            customDataFields.put("startTime", startTime); 
+                            customDataFields.put("startTime", startTime);
                             CustomDataFieldDTO endTime = new CustomDataFieldDTO("endTime", "End Time");
-                            customDataFields.put("endTime", endTime); 
+                            customDataFields.put("endTime", endTime);
                             CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
-                            customDataFields.put("elapsedTime", elapsedTime); 
+                            customDataFields.put("elapsedTime", elapsedTime);
                             CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
-                            customDataFields.put("remainingTime", remainingTime); 
+                            customDataFields.put("remainingTime", remainingTime);
                             CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
-                            customDataFields.put("duration", duration);   
+                            customDataFields.put("duration", duration);
                         }
                     } else {
                         if(elementDto.getElementType().equals("timeControlled")) {
-                            timeControlledElements.add(elementDto.getElementId());   
+                            timeControlledElements.add(elementDto.getElementId());
                         }
                     }
                 }
@@ -1735,7 +1736,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        for(int i = 0; i< request.getSerialNumbers().size(); i++){   
+        for(int i = 0; i< request.getSerialNumbers().size(); i++){
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
@@ -1766,7 +1767,7 @@ public class ShopFloorService {
         response = performCompletionUpdates(request);
         return response;
     }
-    
+
     public SnTransHistReponseDTO getSnTransHistForWoStep(GetGSerialAssignRecordsRequestDTO request) {
         SnTransHistReponseDTO response = new SnTransHistReponseDTO();
         List<SnTransHist> snTransRecords = snProcDAO.getSnTransHistForWoStep(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
@@ -2064,7 +2065,10 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        if(toolRecord != null) {
+            req.setToolNumDesc(toolRecord.getToolNumDesc());
+        }
         resp.setSfeToolUsageDTO(req);  //return new values to caller.
         return resp;
     }
@@ -2076,14 +2080,15 @@ public class ShopFloorService {
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
 
-    public void updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
 
         req.setModule("SN");
         req.setDateUsed(dateUtils.getCurrentDBDate());
-        toolUsageService.update(ToolUpdateType.Tool, req);
+        GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req);
+        return toolRecord;
     }
 
 
@@ -2553,6 +2558,7 @@ public class ShopFloorService {
         stepsRequestDTO.setAlternate(routeCode.getAlternate());
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
         stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
+        stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
         stepsRequestDTO.setrStatus("A");
         List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
         for (GWorkOrders workOrder : workOrderList) {

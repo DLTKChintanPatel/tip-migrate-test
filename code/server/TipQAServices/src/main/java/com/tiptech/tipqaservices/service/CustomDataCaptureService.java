@@ -628,7 +628,7 @@ public class CustomDataCaptureService {
         }
         Map<Long, GUiElements> elementsMap = new HashMap<>();
         for(GUiElements gUiElement : uiElements) {
-            elementsMap.put(gUiElement.getElementId(), gUiElement);  
+            elementsMap.put(gUiElement.getElementId(), gUiElement);
         }
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiRecordsToElements recordToElementRel : recordsToElementsRel){
@@ -1391,7 +1391,7 @@ public class CustomDataCaptureService {
                             snCustomDataOld.setEndTime(null);
                             snCustomDataOld.setElapsedTime(null);
                             snCustomDataOld.setWhoModified(loginId);
-                            snCustomDataOld.setDateModified(now); 
+                            snCustomDataOld.setDateModified(now);
                             customElementDao.saveOrUpdateCustomData(snCustomDataOld);
                         }
                     }
@@ -1399,7 +1399,7 @@ public class CustomDataCaptureService {
             }
         }
     }
-    
+
     public boolean saveNcCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long ncSn, String ncLetter, long ncLine, String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
