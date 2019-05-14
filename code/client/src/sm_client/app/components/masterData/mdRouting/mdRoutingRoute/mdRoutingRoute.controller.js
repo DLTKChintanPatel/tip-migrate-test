@@ -1,4 +1,4 @@
-// LINT_TAG A1AFD4B40A6130D744612DD9390B318719B7466FA2727B699367B1CB8B1C6DAB
+// LINT_TAG 9002240C46A7F15A7B21BA554ACF74C4A1FE9CAB7CE530BA43ADE6DCA541DD49
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -49,10 +49,10 @@ class mdRoutingRouteController extends mdRoutingController {
             // a 'transition prevented' error
         } );
 
-        this.appyMenuAccess()
+        this.appyMenuAccess();
     }
 
-    appyMenuAccess(){
+    appyMenuAccess() {
         // if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
         //     this.domain.screenIsViewOnly = true;
         //     // this.domain.deleteDisable = true;
@@ -87,7 +87,7 @@ class mdRoutingRouteController extends mdRoutingController {
     }
 
     doFocus () {
-        if ( this.focusId ) { 
+        if ( this.focusId ) {
             $( '#' + this.focusId ).focus();
             this.focusId = "";
         }

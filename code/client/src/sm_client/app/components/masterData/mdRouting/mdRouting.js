@@ -1,3 +1,4 @@
+// LINT_TAG 697CB9E15E77E446C650E09FCE536FBA02D3AF19D61C21C8B47C0E11EC048AA2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -32,11 +33,11 @@ let mdRouting = angular.module('mdrouting', [
         $stateProvider
             .state('app.masterdata.mdrouting', {
                 //abstract: true,
-                url: '/mdrouting',
-                template: '<mdrouting></mdrouting>'
+                "url":      '/mdrouting',
+                "template": '<mdrouting></mdrouting>'
             });
     })
-.directive('mdrouting', mdRoutingComponent)
-.factory('mdroutingdomain', mdRoutingDomain.factory)
-.factory('mdroutingservice', mdRoutingService.factory);
+    .directive('mdrouting', mdRoutingComponent)
+    .factory('mdroutingdomain', mdRoutingDomain.factory)
+    .factory('mdroutingservice', mdRoutingService.factory);
 export default mdRouting;
