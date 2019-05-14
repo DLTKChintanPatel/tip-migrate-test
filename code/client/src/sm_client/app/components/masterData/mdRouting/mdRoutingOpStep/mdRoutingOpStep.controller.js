@@ -265,10 +265,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                     }
 
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                    this.newRec = this.selectedStepIndex;
-                    this.warningMessage = this.vari[0].DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE;
-                    this.continueModel = this.openMassUpdate;
-                    angular.element('#yesRoutingOpWarningModal').modal('show');
+                    this.openMassUpdate();
                 }
             });
         }
@@ -719,9 +716,9 @@ class mdRoutingOpStepController extends mdRoutingController {
        return columns;
    }
 
-   openMassUpdate() {
-        openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev);
-}
+    openMassUpdate() {
+        openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
+    }
 
 }
 

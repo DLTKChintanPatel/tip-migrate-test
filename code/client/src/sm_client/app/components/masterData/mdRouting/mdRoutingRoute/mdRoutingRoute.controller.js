@@ -2,6 +2,7 @@
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
+import { openMassUpdateWorkOrder } from '../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class mdRoutingRouteController extends mdRoutingController {
     constructor ( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -109,6 +110,7 @@ class mdRoutingRouteController extends mdRoutingController {
             "routeCode":      this.routeCode,
             "operationSteps": this.domain.routingData.operationSteps,
         };
+        this.oldRouteCode = angular.copy(this.domain.routingData.routeCode); // for mass update
         this.dataService.saveUpdateRouting( params )
             .then( data => {
                 $log.info( 'routingList: ', data );
@@ -139,6 +141,7 @@ class mdRoutingRouteController extends mdRoutingController {
                     this.routeCode = data.data.routeCode;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
+                    this.openMassUpdate();
                 }
             } );
     }
@@ -167,6 +170,10 @@ class mdRoutingRouteController extends mdRoutingController {
                     this.domain.recordEdited = false;
                 }
             } );
+    }
+
+    openMassUpdate() {
+        openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
     }
 }
 

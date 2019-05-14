@@ -13,6 +13,7 @@ import mdRoutingList from './mdRoutingList/mdRoutingList';
 import mdRoutingQuery from './mdRoutingQuery/mdRoutingQuery';
 import mdRoutingRoute from './mdRoutingRoute/mdRoutingRoute';
 import mdRoutingOpStep from './mdRoutingOpStep/mdRoutingOpStep';
+import massUpdateWorkOrder from './mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder';
 
 import 'angular-ui-sortable';
 
@@ -23,6 +24,7 @@ let mdRouting = angular.module('mdrouting', [
     mdRoutingQuery.name,
     mdRoutingRoute.name,
     mdRoutingOpStep.name,
+    massUpdateWorkOrder.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

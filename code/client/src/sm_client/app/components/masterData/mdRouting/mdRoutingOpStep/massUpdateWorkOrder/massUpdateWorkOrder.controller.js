@@ -9,7 +9,7 @@ let childScope = {};
 let parentScope = {};
 class MassUpdateWorkOrderController {
     constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
-        this.dataService = dataService
+        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
@@ -20,6 +20,7 @@ class MassUpdateWorkOrderController {
         childScope = this;
         this.specificInstruction = {};
         this.routeCode = {};
+        this.showWarningMessageFirst = false;
     }
 
     getSpecificInstructions() {
@@ -156,7 +157,17 @@ class MassUpdateWorkOrderController {
                     }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
                     this.lowerGridData = [];
                     this.upperToLowerMap = {};
-                    angular.element('#massUpdateWorkOrderRoutingScreen').modal('show');
+                    if (this.showWarningMessageFirst) {
+                        this.messageDialogBoxService.show(this.getVariMessage("DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resKey => {
+                            if (resKey == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.timeout(() => {
+                                    angular.element('#massUpdateWorkOrderRoutingScreen').modal('show');
+                                }, 300);
+                            }
+                        });
+                    } else {
+                        angular.element('#massUpdateWorkOrderRoutingScreen').modal('show');
+                    }
                 }
             });
     }
@@ -525,11 +536,12 @@ class MassUpdateWorkOrderController {
 
 }
 
-export function openMassUpdateWorkOrder(pageScope, routeCode, newRouteCodeRev) {
+export function openMassUpdateWorkOrder(pageScope, routeCode, newRouteCodeRev, showWarningMessageFirst) {
     parentScope = pageScope;
     childScope.specificInstruction = {};
     childScope.routeCode = routeCode;
     childScope.newRouteCodeRev = newRouteCodeRev;
+    childScope.showWarningMessageFirst = showWarningMessageFirst ? showWarningMessageFirst : false;
     childScope.initialize();
     childScope.refreshDataGrids();
 }
