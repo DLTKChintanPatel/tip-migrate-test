@@ -1,9 +1,10 @@
-// LINT_TAG 578EAD8BF230C3FDBDB7D5DAF932D4C270E939CCA4BC8D0D5B61A766031E4E46
+// LINT_TAG B847D9EC22E83C93112EA6D9C2E10C745B10F6681F6622148A3BFFED324733A5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import {openSupplierFindForm} from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class RiFaiController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -77,10 +78,10 @@ class RiFaiController extends ComponentController {
 
         //Get RiFAITransact
         let param1 = {
-            riFirstArticleId  : this.domain.currentRecord.riFirstArticleId,
-            revision : this.domain.currentRecord.revision,
-            businessUnit : this.domain.currentRecord.businessUnit
-        }
+            "riFirstArticleId": this.domain.currentRecord.riFirstArticleId,
+            "revision":         this.domain.currentRecord.revision,
+            "businessUnit":     this.domain.currentRecord.businessUnit
+        };
         this.dataService.getRiFaiTransact(param1).then( data => {
             $log.info( "getRiFaiTransact: ", data.data );
             if ( data.data.message ) {
@@ -221,10 +222,10 @@ class RiFaiController extends ComponentController {
     deleteRecord () {
         $log.info( "deleteRecord" );
         var self = this;
-            self.domain.selectedRow.dateCompleted = self.dateToFrmtDate( self.domain.selectedRow.dateCompleted );
-            self.domain.selectedRow.dateModified = self.dateToFrmtDate( self.domain.selectedRow.dateModified );
-            self.domain.selectedRow.firstDate = self.dateToFrmtDate( self.domain.selectedRow.firstDate );
-            self.domain.selectedRow.reviewDate = self.dateToFrmtDate( self.domain.selectedRow.reviewDate );
+        self.domain.selectedRow.dateCompleted = self.dateToFrmtDate( self.domain.selectedRow.dateCompleted );
+        self.domain.selectedRow.dateModified = self.dateToFrmtDate( self.domain.selectedRow.dateModified );
+        self.domain.selectedRow.firstDate = self.dateToFrmtDate( self.domain.selectedRow.firstDate );
+        self.domain.selectedRow.reviewDate = self.dateToFrmtDate( self.domain.selectedRow.reviewDate );
 
         self.dataService.deleteRiFAI( self.domain.selectedRow ).then( result => {
             $log.info( "deleteRecord", result );
@@ -303,7 +304,9 @@ class RiFaiController extends ComponentController {
     }
     partNumberFindFormGridClickOK ( selectedRows ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.domain.selectedRow.partNumber = selectedRows[0].partNumber;
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].partNumber) {
+            this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
+        }
     }
     partNumberFindFormClickCancel () {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
@@ -315,13 +318,24 @@ class RiFaiController extends ComponentController {
     }
 
     supplierFindFormGridClickOK(selectedRow) {
-        if (selectedRow != null) {
-            this.domain.selectedRow.supplier = selectedRow.supplierNumber;
+        if (selectedRow && selectedRow.supplierNumber) {
+            this.domain.currentRecord.vnumber = selectedRow.supplierNumber;
         }
         angular.element('#supplierQuery').modal('hide');
     }
 
     validateSupplierAndGetSiteCodes () {
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.domain.currentRecord.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
+        }
     }
 }
 

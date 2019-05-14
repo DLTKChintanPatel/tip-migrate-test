@@ -9,8 +9,8 @@ import { openDesignAuthorityFindForm } from '../../../common/designAuthorityFind
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterIntegration extends ItemMasterController {
-    constructor ( itemMasterIntegrationService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterIntegrationService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterIntegrationService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'itemMasterIntegration', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

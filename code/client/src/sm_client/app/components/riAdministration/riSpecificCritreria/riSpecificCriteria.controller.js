@@ -1,4 +1,4 @@
-// LINT_TAG 8C4AA34B066A28FE22B13C007634BD23DAB6F3FBB0A061D87BEF751AD4574D17
+// LINT_TAG B431B986EB6C44120500AC8630EB998627BEA81A05B3E51E5151B2F7A1D98808
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -18,6 +18,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
 
         if ( !this.vari ) {

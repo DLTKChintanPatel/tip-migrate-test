@@ -591,7 +591,7 @@
                             </div>
                         </div>
                     </div>
-                    <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0">
+                    <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
                         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
                         <div class="col-xs-12 col-sm-12 col-md-12">
@@ -1154,6 +1154,20 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNo()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYes()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Yes No warning model for serial validation -->
+<div class="modal3" id="serialValidationYesNoModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.serialValidateYesClick()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

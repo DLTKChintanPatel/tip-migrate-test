@@ -8,8 +8,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterSnControl extends ItemMasterController {
-    constructor ( itemMasterSnControlService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterSnControl', dataService, itemmasterdomain, itemMasterSnControlService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterSnControlService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'itemMasterSnControl', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

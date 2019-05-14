@@ -11,27 +11,21 @@
         <div class="col-md-3">
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
-                <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.classCodeElementArrayList"
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
                        >
                         <option value=""></option>
                     </select>
-                </div>
-                <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                    <input type="text" class="form-control"ng-model="vm.classificationCodeDesc" ng-disabled="true"/>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <label>{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
-                <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                    <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.skillLevelElementArrayList"
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
                     ng-disabled="vm.isScreenReadOnly"></select>
                     <option value=""></option>
-                </div>
-                <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                    <input type="text" class="form-control" ng-model="vm.skillLevelDesc" ng-disabled="true"/>
                 </div>
             </div>
         </div>
@@ -43,9 +37,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
-            <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
-                <option ng-repeat="select in vm.defectLocationElementArrayList"  value="{{select}}">{{select}}</option>
-            </select> 
+            <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"></select>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
@@ -64,7 +56,7 @@
         <div class="col-md-3">
             <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
             <select class="form-control" ng-model="vm.critRecord.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                ng-options="key for (key, value) in vm.accountabilityValues"></select>             
+                ng-options="temp.value as temp.label for temp in vm.accountabilityValues"></select>             
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
@@ -154,12 +146,9 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vm.vari[0].METHOD }}</label><span ng-show="vm.isRequired" class="required">*</span>
                         <div class="row no-gutters">
-                            <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                                <select   ng-change="vm.methodChanged()" ng-model="vm.critRecord.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.methodElementArrayList"
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select   ng-change="vm.methodChanged()" ng-model="vm.critRecord.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.methodElementArrayList"
                                 ng-disabled="vm.isScreenReadOnly"></select>
-                            </div>
-                            <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true"/>
                             </div>
                         </div>
                     </div>
@@ -177,12 +166,9 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
                         <div class="row no-gutters">
-                            <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                                <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.inspectionLevelList"
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.inspectionLevelList"
                                 ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
-                            </div>
-                            <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                                <input type="text" class="form-control" ng-model="vm.inspectionLevelDesc" ng-disabled="true"/>
                             </div>
                         </div>
                     </div>
@@ -376,9 +362,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
-                                <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
-                                    <option ng-repeat="select in vm.gdtPrimaryList"value="{{select}}">{{select}}</option>
-                                </select>
+                                <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-options="temp for temp in vm.gdtPrimaryList"></select>
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
