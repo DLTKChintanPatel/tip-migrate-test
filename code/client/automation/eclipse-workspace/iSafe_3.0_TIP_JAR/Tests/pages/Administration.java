@@ -256,7 +256,7 @@ public class Administration extends ApplicationKeywords {
 		}
 	}
 
-	public void clickOnExistingColumn(String id,String headerName, String expectedResult) {
+	public String clickOnExistingColumn(String id,String headerName, String expectedResult) {
 		String ColumnField = null;
 		String actualResult = null;
 		try {
@@ -281,7 +281,7 @@ public class Administration extends ApplicationKeywords {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+return actualResult;
 	}
 	public void verifyActiveCheckboxisActive(String fieldName) {
 
@@ -1577,7 +1577,7 @@ public class Administration extends ApplicationKeywords {
 				if (isElementDisplayed(rightScope)) {
 					WebElement rightScopeIcon = findWebElement(rightScope);
 					rightScopeIcon.click();
-					testStepPassed("Dropdown icon is clicked");
+					testStepPassed("RightScope icon is clicked");
 				} else {
 					testStepFailed("The field is already contains some data");
 				}
@@ -4796,7 +4796,7 @@ public class Administration extends ApplicationKeywords {
 	public void clickonDeletePopupButtoninApprovalGroup(String popupText, String value) {
 
 		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText
-				+ "')]/parent::div//following-sibling::div/button[text()='" + value + "']";
+				+ "')]/parent::div//following-sibling::div/button[@title='" + value + "']";
 
 		if (isElementDisplayed(button)) {
 			clickOn(button);
@@ -7138,7 +7138,7 @@ public void enterDatainPasswordChangeInputBox(String fieldName, String inputValu
 	}
 }
 
-public void clickOnApprovalGroupFindFormRow(String headerName, String desiredCell) {
+public String clickOnApprovalGroupFindFormRow(String headerName, String desiredCell) {
 	String desiredColumn = null;
 	String actualResult = null;
 	try {
@@ -7169,7 +7169,7 @@ public void clickOnApprovalGroupFindFormRow(String headerName, String desiredCel
 		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 		e.printStackTrace();
 	}
-
+return actualResult;
 }
 
 public void validateInputFieldvalue(String fieldName) {
@@ -7197,7 +7197,7 @@ public void verifySecurityGroupApprovalGroupData(String headerName, String expec
 	String actualResult = null;
 	try {
 		int coloumnheaderIndex = getTableColumnIndex(securityGrouptable, tableHeader, headerName);
-		int coloumnDataIndex = getTableColumnIndex(securityGrouptable, tableColumnData, expectedResult);
+		int coloumnDataIndex = getTableRowIndex(expectedResult);
 		List<WebElement> tableRows = getTableRows(securityGrouptable, tableHeader);
 		if (!tableRows.isEmpty()) {
 			for (WebElement tableRow : tableRows) {

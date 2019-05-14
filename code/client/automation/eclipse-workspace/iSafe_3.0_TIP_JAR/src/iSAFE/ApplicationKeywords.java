@@ -10,8 +10,11 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Properties;
+import java.util.Set;
 
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -25,6 +28,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import com.sun.xml.bind.v2.runtime.unmarshaller.XsiNilLoader.Array;
 
 import automationFramework.GenericKeywords;
 import baseClass.BaseClass;
@@ -1041,6 +1046,64 @@ public void explicitWait(String objectLocator) {
 	}
 	
 }
+public String getandreturnlistValueByIndex(String id,int columnIndex,int indexofListtobereturn)
+{
+	List<WebElement> list = new ArrayList<WebElement>();
+	try {
+	list = driver.findElements(By.xpath("//div[@id="+id+"]//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
+	Set<WebElement> set = new HashSet<>(list);
+	set.clear();
+	list.addAll(set);
+	}
+	catch (Exception e) {
+		testStepInfo("Failed to Get and Return List Value with Index : "+e);
+	}	return list.get(indexofListtobereturn).getText();
+}
 
 
+public void clickTableValueforApprovalGroup(int columnIndex,String ApprovalName)
+{
+	int k=0;
+	List<WebElement> list = new ArrayList<WebElement>();
+	ArrayList<String> eL = new ArrayList<>();
+	try {
+	list = driver.findElements(By.xpath("//div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
+	int columnValuesize = list.size();
+	for(int i=0;i<columnValuesize;i++)
+	{
+		eL.add(list.get(i).getText());
+	}
+	for(int j =0;j<columnValuesize;j++)
+	{
+		if(eL.get(j).equals(ApprovalName))
+		{
+		list.get(k).click();
+		break;	
+		}
+		k++;
+		
+	}
+	
+	
+	}
+	catch (Exception e) {
+		testStepInfo("Failed to Get and Return List Value with Index : "+e);
+	}	
+}
+
+public boolean checkHeaderValueisPresent(String id,int columnIndex,String headerContentValue)
+{
+	boolean valuestatus = false;
+	List<WebElement> list = new ArrayList<WebElement>();
+	try {
+	list = driver.findElements(By.xpath("//div[@id="+id+"]//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
+	Set<WebElement> set = new HashSet<>(list);
+	set.clear();
+	list.addAll(set);
+	valuestatus = list.contains(headerContentValue);
+	}
+	catch (Exception e) {
+		testStepInfo("Failed to Get and Return List Value with Index : "+e);
+	}	return valuestatus;
+}
 }
