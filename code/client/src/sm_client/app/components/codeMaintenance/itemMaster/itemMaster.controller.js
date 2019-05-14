@@ -45,14 +45,14 @@ class ItemMasterController extends ComponentController {
         // set option values for Planning Approval Type
         if (!this.domain.headerData.planningApprovalTypeList) {
             let params = {
-                rStatus: "A",
+                active: true,
                 businessUnit: this.userData.businessUnit
             }
             this.itemMasterService.getPlanningApprovalTypes(params)
                 .then(data => {
                     if (data.message === null) {
-                        if (data.programCodes.length > 0) {
-                            let approvalTypes = data.programCodes.map(obj => obj.programCode);
+                        if (data.approvalList.length > 0) {
+                            let approvalTypes = data.approvalList.map(obj => obj.planningApprovalType);
                             this.domain.headerData.planningApprovalTypeList = approvalTypes;
                         }
                     }

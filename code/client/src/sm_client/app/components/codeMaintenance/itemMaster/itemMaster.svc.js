@@ -1,4 +1,4 @@
-// LINT_TAG CBD53F4E2DB832E4665A8890AE851E26961AAE5140BC6BE9A6D21CAFE20F3127
+// LINT_TAG EE25202041C8993AD8A0AA6B0B794173452F4EE6A5F2956F9582E357FDBBCEFC
 'use strict';
 
 class ItemMasterService {
@@ -7,7 +7,7 @@ class ItemMasterService {
     }
 
     getPlanningApprovalTypes(params) {
-        return this.dataService.getProgramCodeList(params).then(result => result.data);
+        return this.dataService.getPlanningApprovalTypeList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
