@@ -1,4 +1,4 @@
-// LINT_TAG CCD2B65960EF9BDECA68779680692BCEAAA102973A7A8139627ABE49C74FC249
+// LINT_TAG A38AAC01BE9D406C40BB5EDF80A26566B9A1FF96C34F821DB55F55167D936D64
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -341,6 +341,7 @@ class GridController {
             },
             "height":          500,
             "wordWrapEnabled": true,
+            "cacheEnabled":    false,
             "onContentReady":  ( e ) => {
                 console.info( 'onContentReady super' );
                 let gridInstance = e.component;

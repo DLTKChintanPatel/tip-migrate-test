@@ -10,8 +10,8 @@ import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/cou
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 
 class ItemMasterListController extends ItemMasterController {
-    constructor(itemMasterListService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterList', dataService, itemmasterdomain,itemMasterListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterListService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
+        super('itemMasterList', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
