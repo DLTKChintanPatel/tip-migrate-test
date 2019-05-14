@@ -1,4 +1,4 @@
-// LINT_TAG A75D5358686EE189C74A72A7233542B5D978F78ACEB5BE31FAEA20B53D7BC1FC
+// LINT_TAG E0495EC50877D406BC026048642DA5029FCADAC68FC683713EEAB680ACA806F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2558,6 +2558,7 @@ public class ShopFloorService {
         stepsRequestDTO.setAlternate(routeCode.getAlternate());
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
         stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
+        stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
         stepsRequestDTO.setrStatus("A");
         List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
         for (GWorkOrders workOrder : workOrderList) {
