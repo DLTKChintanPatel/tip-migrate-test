@@ -1,9 +1,9 @@
-// LINT_TAG EFF0E71FBE45E9E918DE89BFF2CDF1FCB42E809A665D5C8E237331C9B1ABDAB
+// LINT_TAG 3F4DB3BD686305F68FFEF0D9CA4240C496DC2EE41B2A01DB5BF8C9F1A1938EDD
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from './receivingInspection.controller'
-import {openRIInitiationModal} from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
-import {openRISkipLotModal} from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
+import ReceivingInspectionController from './receivingInspection.controller';
+import { openRIInitiationModal } from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
+import { openRISkipLotModal } from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
 import { openRiNcHistoryModal } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
 import {
     openPartNumberFindForm
@@ -28,14 +28,14 @@ import {
 } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import {
     openPartFamilyFindForm
-} from '../common/partFamilyFindForm/partFamilyFindForm.controller'; 
+} from '../common/partFamilyFindForm/partFamilyFindForm.controller';
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import GridController from '../grid/grid.controller';
 import {
     getGridInstance
 } from '../grid/grid.controller';
 
-import {openRIInventoryMasterModal} from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
+import { openRIInventoryMasterModal } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
 import moment from 'moment';
 import _ from 'lodash';
 
@@ -46,9 +46,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.timeout = $timeout;
         this.$compile = $compile;
         this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
-        this.inspectionTypeList = ['F', 'L', 'P', 'E'];
+        this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
         this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
-        
+
         this.currentKeyDataResults = [];
         this.currentSelectedKeyDataIndex = 0;
         this.currentSelectedKeyData = 0;
@@ -58,12 +58,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.activate();
     }
 
-    activate(){
+    activate() {
         super.activate();
     }
 
     prevRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal(); return;
+        }
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex > 0) {
             this.domain.currentRIIndex--;
@@ -72,7 +74,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     nextRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal(); return;
+        }
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentReceivingInspectionGridResults.length - 1) {
             this.domain.currentRIIndex++;
@@ -81,7 +85,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     firstRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal(); return;
+        }
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
             this.domain.currentRIIndex = 0;
@@ -90,7 +96,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     lastRecord() {
-        if (this.checkNavigationValidity()){ this.openSaveCancelWarningModal(); return;}
+        if (this.checkNavigationValidity()) {
+            this.openSaveCancelWarningModal(); return;
+        }
 
         if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
             this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.length - 1;
@@ -103,20 +111,20 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.segmentScope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
     }
 
-    allowFirst(){
+    allowFirst() {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
-    
-    allowPrev(){
+
+    allowPrev() {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
-    
-    allowNext(){
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+
+    allowNext() {
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     allowLast() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length-1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     canSave() {
@@ -127,14 +135,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited;
     }
 
-    canDownload(){
+    canDownload() {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
-    
+
     downloadReport () {
-    
+
     }
-    
+
     showPreviewCriteria() {
         return !this.objectIsEmpty(this.domain.currentSelectedRI);
     }
@@ -151,13 +159,20 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
-            let promise = this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
-                if(data.message) {
-                    this.handleValidationErrors(data.message);
-                } else {
-                    this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                    this.domain.clearIdentificationTab();
-                }
+            let promise = this.$q((resolve, reject) => {
+                this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+                    if (data.message) {
+                        this.handleValidationErrors(data.message);
+                        resolve([]);
+                    } else {
+                        this.saveCustomElementsData().then(() => {
+                            this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                            this.domain.recordIsEdited = false;
+                            this.domain.clearIdentificationTab();
+                            resolve([]);
+                        });
+                    }
+                });
             });
             Promises.push(promise);
         }
@@ -165,7 +180,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             if (this.domain.checkEditStatusForAllTab()) {
                 this.timeout(()=>{
                     this.domain.cancelChanges();
-                },0);
+                }, 0);
             }
             this.segmentScope.$broadcast('SAVE_RECEIVING_INSPECTION_CHANGES');
         });
@@ -175,12 +190,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         openRISkipLotModal();
     }
 
-    openInitiationModal(){
+    openInitiationModal() {
         openRIInitiationModal(this);
     }
 
     openRiNcHistoryModal() {
-        if(this.domain.riSetup.dispRiNcBthHst != 'N') {
+        if (this.domain.riSetup.dispRiNcBthHst != 'N') {
             openRiNcHistoryModal();
         }
     }
@@ -212,27 +227,27 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
         let qtySnError = false;
         let lessInventoryWarning = false;
-        
+
         transactList.forEach(transact => {
             let currentTransact = transact;
-            const firstIndex = _.findIndex(sortedInventories, ['lotCode', transact.lotCode]);
-            const lastIndex = _.findLastIndex(sortedInventories, ['lotCode', transact.lotCode]);
+            const firstIndex = _.findIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
+            const lastIndex = _.findLastIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
             const inventoriesToTake = lastIndex - firstIndex + 1;
-            if(transact.qtySn < inventoriesToTake) {
+            if (transact.qtySn < inventoriesToTake) {
                 qtySnError = true;
             }
-            if(transact.qtySn > inventoriesToTake) {
+            if (transact.qtySn > inventoriesToTake) {
                 lessInventoryWarning = true;
             }
             const currentInventoryList = firstIndex === -1 ? [] : sortedInventories.splice(firstIndex, inventoriesToTake)
                 .map(inventory => inventory.inventoryItemNumber);
-            groupedInventories.push({transact: currentTransact, inventoryList: currentInventoryList});
+            groupedInventories.push({ "transact": currentTransact, "inventoryList": currentInventoryList });
         });
-        
+
         const invalidRows = selectedRows
             ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
             : [];
-        
+
         return new Promise((resolve, reject) => {
             if (qtySnError) {
                 this.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -240,10 +255,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 self.invalidInventories = invalidRows;
                 self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
                 angular.element('#riinvalidinventories').modal('show');
-            } else if(lessInventoryWarning) {
+            } else if (lessInventoryWarning) {
                 self.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
-                        if(response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve(groupedInventories);
                         }
                     });
@@ -252,24 +267,24 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
         });
     }
-    
+
     riInventoryMasterClickOk(selectedRows) {
         const self = this;
-        if(!selectedRows || (selectedRows && selectedRows.length === 0)) {
+        if (!selectedRows || (selectedRows && selectedRows.length === 0)) {
             self.resolveInventoryPromise();
         }
         self.validateAndGroupInventories(selectedRows)
             .then(groupedInventories => {
                 const params = {
-                    transactList: groupedInventories,
-                    businessUnit: self.userData.businessUnit,
-                    certNum: self.domain.currentSelectedRI.certNum,
-                    inspectedBy: self.domain.currentSelectedRI.inspBy
+                    "transactList": groupedInventories,
+                    "businessUnit": self.userData.businessUnit,
+                    "certNum":      self.domain.currentSelectedRI.certNum,
+                    "inspectedBy":  self.domain.currentSelectedRI.inspBy
                 };
                 self.dataService.updateAssociatedInventories(params);
                 angular.element('#riinventorymastermodal').modal('hide');
-                self.resolveInventoryPromise(); 
-            })
+                self.resolveInventoryPromise();
+            });
     }
 
     riInventoryMasterClickCancel() {
@@ -288,7 +303,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
                     let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
                     if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
-                        // show skip lot screen 
+                        // show skip lot screen
                         this.openSkipLotModal();
                     } else if (qlotComplete < qlotReq) {
                         // increment qualLotsCompl then initiate
@@ -316,11 +331,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
             ...this.domain.initiationData,
-            serialList: this.domain.modifiedRiIdentRec.transactList,
-            initialize: true,
-            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-            userAcceptedWarnings: this.domain.modifiedRiIdentRec.userAcceptedWarnings
+            "serialList":           this.domain.modifiedRiIdentRec.transactList,
+            "initialize":           true,
+            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings": this.domain.modifiedRiIdentRec.userAcceptedWarnings
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
@@ -346,12 +361,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         params.transactList = this.domain.modifiedRiIdentRec.transactList;
 
         $log.info("doSkipLot params: ", params);
-        
+
         this.dataService.skipRiInspect(params).then(result => {
             $log.info("skipRiInspect result: ", result);
             let data = result.data;
-            
-            if(data.message) {
+
+            if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
@@ -399,7 +414,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    if(str) {
+                    if (str) {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     } else {
                         errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
@@ -409,7 +424,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     }
                 } else {
                     ekey = errors[key][1];
-                    let pair = [key, ekey];
+                    let pair = [ key, ekey ];
                     self.domain.savedDataConfirmMsgs.push(pair);
                 }
             });
@@ -437,7 +452,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
             this.domain.focusId = key;
             let createWarningMessage;
-            if(this.vari[0][ekey]) {
+            if (this.vari[0][ekey]) {
                 createWarningMessage = this.vari[0][ekey];
             } else {
                 createWarningMessage = ekey ? ekey : 'undefined';
@@ -490,18 +505,18 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
         params.preview = true;
-        
+
         this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             $log.info("previewCriteria results: ", data);
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
-                if(data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
+                if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = true;
                     this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
-                    if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria"){
+                    if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
                         this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                     } else {
                         this.$state.go('app.receivinginspection.receivinginspectioncriteria');
@@ -527,8 +542,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.loadKeyDataGrid();
         } else {
             let params = {
-                risn: this.domain.currentSelectedRI.risn,
-                businessUnit: this.userData.businessUnit
+                "risn":         this.domain.currentSelectedRI.risn,
+                "businessUnit": this.userData.businessUnit
             };
             this.receivingInspectionService.getRIIdent(params).then(data => {
                 if (data.message) {
@@ -548,8 +563,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.keyDataModified = false;
         this.keyDataGridData = data;
         this.keyDataMapSource = new DevExpress.data.DataSource({
-            store: self.keyDataGridData.slice(),
-            paginate: false
+            "store":    self.keyDataGridData.slice(),
+            "paginate": false
         });
         this.keyDataGridConfig = this.getKeyDataGridConfig();
         angular.element('#modifyKeyDataModal').modal('show');
@@ -562,12 +577,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 fromHost = true;
             }
         }
-        if(fromHost) {
+        if (fromHost) {
             this.warningMessage = this.vari[0].FROM_HOST_WARNING;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
-                        if(res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        if (res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             this.saveKeyDataToDb();
                             angular.element('#modifyKeyDataModal').modal('hide');
                         }
@@ -587,12 +602,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     getKeyDataGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         let self = this;
-        gridConfig.columns = this.receivingInspectionService.getModifyKeyDataColumns(this.vari[0],this.$compile,this.scope);
+        gridConfig.columns = this.receivingInspectionService.getModifyKeyDataColumns(this.vari[0], this.$compile, this.scope);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: true
+            "mode":          'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -611,7 +626,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     e.component.selectRowsByIndexes(0);
                     self.receivingInspectionModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.receivingInspectionModifyKeyResultRowData) {
-                        this.currentSelectedKeyData = self.receivingInspectionModifyKeyResultRowData
+                        this.currentSelectedKeyData = self.receivingInspectionModifyKeyResultRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedKeyData();
@@ -658,7 +673,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             });
         };
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedKeyData = e.data
+            this.currentSelectedKeyData = e.data;
             this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
             this.changeSelectedKeyData();
         };
@@ -666,7 +681,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.keyDataModified = true;
         };
         gridConfig.onEditorPreparing = (e) => {
-            this.currentSelectedKeyData = e.row.data
+            this.currentSelectedKeyData = e.row.data;
             this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
             this.changeSelectedKeyData();
         };
@@ -687,11 +702,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     allowKeyDataNext() {
-        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length-1 && this.currentKeyDataResults.length;
+        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length - 1 && this.currentKeyDataResults.length;
     }
 
     allowKeyDataLast() {
-        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length-1 && this.currentKeyDataResults.length;
+        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length - 1 && this.currentKeyDataResults.length;
     }
 
     canSaveKeyData() {
@@ -736,14 +751,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     saveKeyDataToDb() {
         let params = {
-            risn: this.domain.currentSelectedRI.risn,
-            businessUnit: this.userData.businessUnit,
-            transactList: this.keyDataCurrentData,
-            serialOnly: false
+            "risn":         this.domain.currentSelectedRI.risn,
+            "businessUnit": this.userData.businessUnit,
+            "transactList": this.keyDataCurrentData,
+            "serialOnly":   false
         };
         this.receivingInspectionService.saveRITransactList(params).then(data => {
-            if(data.message) {
-            } else {
+            if (!data.message) {
                 this.keyDataOriginalData = data.transactList;
                 this.cancelKeyDataChanges();
                 this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
@@ -844,15 +858,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     // Purchasing Details
-    
+
     canViewPurchasingDetails() {
         return this.domain.currentSelectedRI && this.getInspStatus() && this.getInspStatus() != 'W' && this.domain.riSetup.activatePurchDetail != 'D';
     }
 
     openPurchasingDetail() {
         let params = {
-            risn: this.domain.currentSelectedRI.risn,
-            businessUnit: this.userData.businessUnit
+            "risn":         this.domain.currentSelectedRI.risn,
+            "businessUnit": this.userData.businessUnit
         };
         this.receivingInspectionService.riGetPurchasingDetail(params).then(data => {
             if (data.message) {
@@ -873,15 +887,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
 
         this.disableAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "RI",
+            "isViewOnly":          true,
+            "moduleType":          "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
         };
     }
 
@@ -892,10 +906,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         gridConfig.onContentReady = (e) => {
             let dataGrid = getGridInstance(this.RIPurchasingDetailsGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0) {
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             this.loadClauseIdNotes(e.data);
         };
@@ -907,35 +921,35 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         if (clause) {
             this.getMemoText(clause.clauseMtsn).then(data => {
                 this.timeout(() => {
-                    this.clauseIdNotesText = data
+                    this.clauseIdNotesText = data;
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.clauseIdNotesText = '';
             });
             this.clauseAttachSettings = {
-                "isViewOnly": true,
-                "moduleType": "RI",
+                "isViewOnly":          true,
+                "moduleType":          "RI",
                 "canInsertAttachment": false,
-                "maxAttachmentSize": 0,
-                "allowProprietary": false,
-                "canShowProprietary": false,
-                "businessUnit": clause.businessUnit,
-                "attachmentGrp": clause.attachmentGrp,
-                "viewingDoc": false
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        clause.businessUnit,
+                "attachmentGrp":       clause.attachmentGrp,
+                "viewingDoc":          false
             };
         } else {
             this.clauseIdNotesText = '';
             this.clauseAttachSettings = {
-                "isViewOnly": true,
-                "moduleType": "RI",
+                "isViewOnly":          true,
+                "moduleType":          "RI",
                 "canInsertAttachment": false,
-                "maxAttachmentSize": 0,
-                "allowProprietary": false,
-                "canShowProprietary": false,
-                "businessUnit": this.userData.businessUnit,
-                "attachmentGrp": 0,
-                "viewingDoc": false
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        this.userData.businessUnit,
+                "attachmentGrp":       0,
+                "viewingDoc":          false
             };
         }
         this.setupAttachBars(this.clauseAttachSettings);
@@ -945,35 +959,35 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         if (this.riPoLineItem) {
             this.getMemoText(this.riPoLineItem.purchNotesMtsn).then(data => {
                 this.timeout(() => {
-                    this.poLineText = data
+                    this.poLineText = data;
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.poLineText = '';
-            })
+            });
             this.poLineAttachSettings = {
-                "isViewOnly": true,
-                "moduleType": "RI",
+                "isViewOnly":          true,
+                "moduleType":          "RI",
                 "canInsertAttachment": false,
-                "maxAttachmentSize": 0,
-                "allowProprietary": false,
-                "canShowProprietary": false,
-                "businessUnit": this.riPoLineItem.businessUnit,
-                "attachmentGrp": this.riPoLineItem.attachmentGrp,
-                "viewingDoc": false
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        this.riPoLineItem.businessUnit,
+                "attachmentGrp":       this.riPoLineItem.attachmentGrp,
+                "viewingDoc":          false
             };
         } else {
             this.poLineText = '';
             this.poLineAttachSettings = {
-                "isViewOnly": true,
-                "moduleType": "RI",
+                "isViewOnly":          true,
+                "moduleType":          "RI",
                 "canInsertAttachment": false,
-                "maxAttachmentSize": 0,
-                "allowProprietary": false,
-                "canShowProprietary": false,
-                "businessUnit": this.userData.businessUnit,
-                "attachmentGrp": 0,
-                "viewingDoc": false
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        this.userData.businessUnit,
+                "attachmentGrp":       0,
+                "viewingDoc":          false
             };
         }
         this.setupAttachBars(this.poLineAttachSettings);
@@ -983,12 +997,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         if (this.riPoLineItem) {
             this.getMemoText(this.riPoLineItem.purchHeaderNotesMtsn).then(data => {
                 this.timeout(() => {
-                    this.poLineHeaderText = data
+                    this.poLineHeaderText = data;
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.poLineHeaderText = '';
-            })
+            });
         } else {
             this.poLineHeaderText = '';
         }
@@ -1003,9 +1017,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         return new Promise((res, rej) => {
             if (this.userData) {
                 let riMemoTextRequestDTO = {
-                    "moduleType": "RI",
-                    "rStatus": "A",
-                    "mtsn": mtsn,
+                    "moduleType":   "RI",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
@@ -1033,8 +1047,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     clickReverseButton() {
         if (this.getInspStatus() == 'C') {
-            this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'),this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if(this.enums.MESSAGE_DIALOG_BOX.YES) {
+            this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
             });
@@ -1043,7 +1057,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if(this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.reverseInspection();
                     }
                 });
@@ -1053,12 +1067,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     reverseInspection() {
         let params = {
-            risn: this.domain.currentSelectedRI.risn,
-            businessUnit: this.userData.businessUnit
+            "risn":         this.domain.currentSelectedRI.risn,
+            "businessUnit": this.userData.businessUnit
         };
         this.receivingInspectionService.riReverseRiRecord(params).then(data => {
-            if(data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message),this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
             }

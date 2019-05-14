@@ -1,4 +1,4 @@
-// LINT_TAG F4E0B1B4CB99077AE2473CBC5FAE30DE17B349A557C8E78C4A224AAE5C170728
+// LINT_TAG 8B79BF2C6A62EA2A24F020CF9275064F73E4E72E32DA81C60BB0D36843A251CD
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -13,6 +13,7 @@ class AssetInventoryQueryController extends AssetInventoryController {
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetInventoryService = assetinventoryservice;
+        $scope.$emit('AssetStateChange', $state.current.name);
         this.domain = assetinventorydomain;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );

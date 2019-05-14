@@ -1,4 +1,4 @@
-// LINT_TAG 1D5F9AC9A3ACAEE7BE52F75AEF85FC7E9C29DFAADEC2CC12D7CEFEAE4393DBB5
+// LINT_TAG A623A239D53BB8E180EFE96CA7E67729BD241F39294D34535B7C77AABA1A5EC4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -7,6 +7,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 class AssetInventoryController extends CodeMaintenanceController {
     constructor(assetinventoryservice, dataService, $state, assetinventorydomain, $stateParams, $q, $scope) {
         super('assetsStatus', dataService, assetinventorydomain, $state, $stateParams, $q, $scope);
+        this.stateName = $state.current.name;
         this.domain = assetinventorydomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -42,71 +43,54 @@ class AssetInventoryController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
+        $scope.$on('AssetStateChange', function( event, data ) {
+            self.stateName = data;
+        });
     }
 
-    triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
-    }
-
-    saveData() {
-        //save record
-    }
-
-    deleteSegment() {
-        //delete record
-    }
-
-    cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
-            } else {
-                this.domain.saveCancel();
-                this.navToQueryTab();
-            }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
+    inputToolOption() {
+        this.segmentScope.$broadcast('TOOL_ENTERED');
     }
 
     createNewSegment() {
-        this.domain.createRecord();
-        this.navToFormViewTab();
+        this.domain.newRecord = true;
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+    deleteSegment() {
+        this.segmentScope.$broadcast('DELETE_DATA');
+    }
+
+    cancelData() {
+        this.domain.newRecord = false;
+        this.segmentScope.$broadcast('CANCEL_DATA');
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.assetListGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
@@ -116,11 +100,11 @@ class AssetInventoryController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.assetListGridData && !this.domain.newRecord && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.assetListGridData && !this.domain.newRecord && this.domain.currentRecordIndex < ( this.domain.assetListGridData.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {
@@ -174,7 +158,7 @@ class AssetInventoryController extends CodeMaintenanceController {
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
         angular.element( '#productTabId' ).trigger( 'click' );
-        this.partNumber = selectedRow[0].partNumber;
+        this.domain.partNumber = selectedRow[0].partNumber;
     }
 }
 

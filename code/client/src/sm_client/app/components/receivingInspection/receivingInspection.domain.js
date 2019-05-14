@@ -1,4 +1,4 @@
-// LINT_TAG FE7EA4D7DC26F9B6EC08388E6EAF2D0594C3BADD2C3483A70350F5AE98F23286
+// LINT_TAG 92912E5C5EEE0A3B1B8564FCC8E39D625758390566AEE27B0AC772CB70116704
 'use strict';
 import $log from 'hlog';
 
@@ -21,7 +21,7 @@ class ReceivingInspectionDomain {
     }
 
     clear() {
-        // General 
+        // General
         this.recordIsEdited = false;
 
         // List Tab
@@ -37,24 +37,26 @@ class ReceivingInspectionDomain {
         this.modifiedRiIdentRec = {};
         this.isIdentificationTabEdited = false;
         this.drawRedBorderRiIdent = {};
+        this.customElementData = {};
+        this.lookUpUIElementById = {};
         this.displayLabelID = {
-            supplier: 'SUPPLIER',
-            siteCode: 'SITE_CODE',
-            manufacturer: 'MANUFACTURER',
-            location: 'LOCATION_CODE',
-            factoryCode: 'FACTORY_CODE',
-            programCode: 'PROGRAM_CODE',
-            wdsProject: 'PROJECT',
-            contract: 'CONTRACT',
-            poNumber: 'PO_NUMBER',
-            partFamily: 'PART_FAMILY',
-            partRevision: 'PART_REVISION',
-            lotResult: 'INSPECTORS_REMARKS'
+            "supplier":     'SUPPLIER',
+            "siteCode":     'SITE_CODE',
+            "manufacturer": 'MANUFACTURER',
+            "location":     'LOCATION_CODE',
+            "factoryCode":  'FACTORY_CODE',
+            "programCode":  'PROGRAM_CODE',
+            "wdsProject":   'PROJECT',
+            "contract":     'CONTRACT',
+            "poNumber":     'PO_NUMBER',
+            "partFamily":   'PART_FAMILY',
+            "partRevision": 'PART_REVISION',
+            "lotResult":    'INSPECTORS_REMARKS'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';
         this.uiLayout = {
-            typeRev: 0 // Default for new configuration
+            "typeRev": 0 // Default for new configuration
         };
 
         // Criteria Tab
@@ -128,11 +130,11 @@ class ReceivingInspectionDomain {
         this.psPwAdmin = psPwAdmin;
     }
 
-    getFlagChange(){
+    getFlagChange() {
         return this.recordIsEdited;
     }
 
-    setFlagChange(value){
+    setFlagChange(value) {
         this.recordIsEdited = value;
     }
 

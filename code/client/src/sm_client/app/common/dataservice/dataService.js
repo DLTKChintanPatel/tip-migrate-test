@@ -1,4 +1,4 @@
-// LINT_TAG 9278F603727B0FE440D34B553C22995014887DC2F74B85BE8895941F009E97DB
+// LINT_TAG 630FBD1886E4AF0645866F4DF76F237F05F36775ECE10C4BA85725B9895D3905
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3726,7 +3726,7 @@ class DataService {
     getSnTransHistForWoStep(params) {
         return this.doPut('getSnTransHistForWoStep', params);
     }
-    
+
     completeWorkOrderAfterCompeteAllWoSteps(params) {
         return this.doPut('sf/completeWorkOrderAfterCompeteAllWoSteps', params);
     }
@@ -4229,6 +4229,14 @@ class DataService {
         return this.doPut('ca/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForRi(params) {
+        return this.doPut('ri/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRi(params) {
+        return this.doPut('ri/dataCapture/saveData', params);
+    }
+
     //Data segments
     findCustomElement(params) {
         return this.doPut('dataCapture/findElements', params);
@@ -4415,9 +4423,9 @@ class DataService {
         return this.doPut('ri/queryRiFai', params);
     }
 
-    getIpSetup() {
-        return this.doPut('ip/ipSetup');
-    }
+    // getIpSetup() {
+    //     return this.doPut('ip/ipSetup');
+    // }
 
     saveFirstReceipt(params) {
         return this.doPut('fai/saveFirstReceipt', params);
