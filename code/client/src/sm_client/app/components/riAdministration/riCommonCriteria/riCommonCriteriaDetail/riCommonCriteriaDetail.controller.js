@@ -1,4 +1,4 @@
-// LINT_TAG 243E0C22B9E19D2D6BE0F5B2A131721C33DB4E34B86EC0585A38140EA85919F6
+// LINT_TAG EF86350982B9B6C9D1F2D18C4812760BEBC29AC4FDB813396540AF8D9E03FA19
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -19,7 +19,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
+        this.$state = $state;
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
 
@@ -60,11 +61,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.isDataModified = false;
             this.loadDataOnScreen();
         } );
-        if(!this.domain.recordCreationInProcess){
-            this.domain.createNewDisable = false
-            this.domain.deleteDisable = false
+        if (!this.domain.recordCreationInProcess) {
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
         }
-
 
         // $('#instructionsMemo').on("DOMSubtreeModified",function(){
         //     console.log("DOMSubtreeModified: instructionsMemo")
@@ -99,9 +99,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             }
         });
 
-        this.riCommonCriteriaHistoryListGridContainer = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER
-        this.riCommonCriteriaHistoryListGenericName = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME
-        this.riCommonCriteriaHistoryList = []
+        this.riCommonCriteriaHistoryListGridContainer = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.riCommonCriteriaHistoryListGenericName = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.riCommonCriteriaHistoryList = [];
         this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig(this);
     }
 
@@ -119,19 +119,19 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "useDmTemplate":       true
         };
 
-        this.visibleAttachmentSettings ={
-            "isViewOnly":          false,
-            "moduleType":          "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+        this.visibleAttachmentSettings = {
+            "isViewOnly":             false,
+            "moduleType":             "RI",
+            "canInsertAttachment":    false,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           "",
+            "attachmentGrp":          0,
+            "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff","PNG","bmp"]
-        }
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
+        };
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
@@ -143,7 +143,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff","PNG","bmp"]
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -154,8 +154,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.accountabilityValues = {"": "", "C - Characteristic": "C", "P - Product": "P"};
-        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
+        this.accountabilityValues = [
+            { "label": "", "value": "" },
+            { "label": "C - Characteristic", "value": "C" },
+            { "label": "P - Product", "value": "P" }
+        ];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {
             this.critDate = this.frmtDateToDate( this.domain.selectedListRow.critDate );
@@ -167,30 +170,28 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
-            this.visibleAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpViewable
+            this.visibleAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrpViewable;
             this.classCodeChanged();
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
-            if(!this.domain.recordCreationInProcess) {
-                if(!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F"){
+            if (!this.domain.recordCreationInProcess) {
+                if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
-                }
-                else{
+                } else {
                     $("#instructionsMemo").html(this.domain.selectedListRow.instText);
                 }
             }
             // this.updateHeaderInfo(this.critRecord)
         }
-        if(!this.domain.recordCreationInProcess){
+        if (!this.domain.recordCreationInProcess) {
             this.manageScreenAccess();
             setTimeout( function () {
                 self.dataLoading = false;
             }, 300 );
-        }
-        else{
+        } else {
             this.dataLoading = false;
             this.createNewCrit();
         }
@@ -202,19 +203,18 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         if ( !this.domain.selectedListRow || (this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit))) {
             this.isScreenReadOnly = true;
-            $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
+            $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
-            this.domain.deleteDisable = true
-            if(this.domain.accessType != "E"){
-                this.domain.createNewDisable = true
-                this.domain.deleteDisable = true
+            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+            this.domain.deleteDisable = true;
+            if (this.domain.accessType != "E") {
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
             }
-        }
-        else if(this.domain.recordCreationInProcess){
-            this.domain.createNewDisable = true
-            this.domain.deleteDisable = true
+        } else if (this.domain.recordCreationInProcess) {
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
         }
     }
 
@@ -258,10 +258,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.defectLocationList = data.defectLocationList;
                 this.methodList = data.methodList;
                 this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
+                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
+                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
                 // if(this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
                 //     this.getInspectionLevelListByPlanCode();
                 // }
@@ -282,7 +282,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     // }
 
     classCodeChanged () {
-        this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+        // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             this.dependentListPopulateDefault();
         }
@@ -290,7 +290,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     skillLevelChanged () {
-        this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
+        // this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
     }
 
@@ -303,7 +303,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 return;
             }
         }
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
         // this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
@@ -315,12 +315,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         let sampMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
         $log.info( "resetMethod: ", sampMethod );
         this.domain.selectedListRow.planCode = sampMethod;
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
     inspectLevelChanged () {
         $log.info( "inspectLevelChanged" );
-        this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+        // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
         this.dataChanged();
     }
 
@@ -331,11 +331,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         let pcode = this.domain.selectedListRow.planCode;
         let tarr;
         switch ( pcode ) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
 
                 switch ( level ) {
                     case 'Minor':
@@ -346,20 +346,21 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
                         this.domain.selectedListRow.inspectionLevel = "1916-VII";
                         break;
                     default:
                         break;
                 }
 
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+                // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
+            }
             case "Z14":
             default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
                 break;
         }
     }
@@ -372,7 +373,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
             this.percentQtyDisable = false;
-            this.aql= null;
+            this.aql = null;
         } else if ( this.domain.selectedListRow.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -404,7 +405,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     defaultPreloadDataCaptureInfo () {
-        if(!this.dataLoading){
+        if (!this.dataLoading) {
             if ( this.domain.selectedListRow.measurementType == "A" ) {
                 this.domain.selectedListRow.preloadQtyType = "1";
             } else if ( this.domain.selectedListRow.measurementType == "V" ) {
@@ -434,27 +435,25 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "businessUnit": this.domain.selectedListRow.businessUnit
         };
 
-            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
-                    .then(data => {
-                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                            this.instructionMemoText = data.memoHtml;
-                            this.dataLoading = true;
-                            $("#instructionsMemo").html(this.instructionMemoText);
-                            this.domain.selectedListRow.instText = this.instructionMemoText
-                        }
-                        else{
-                            $("#instructionsMemo").html("");
-                        }
-                        this.dataLoading = false;
-                        deferred.resolve();
-                    });
-            }
-            else{
-                this.instructionMemoText = "";
-                $("#instructionsMemo").html("");
-                deferred.resolve();
-            }
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                        this.instructionMemoText = data.memoHtml;
+                        this.dataLoading = true;
+                        $("#instructionsMemo").html(this.instructionMemoText);
+                        this.domain.selectedListRow.instText = this.instructionMemoText;
+                    } else {
+                        $("#instructionsMemo").html("");
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                });
+        } else {
+            this.instructionMemoText = "";
+            $("#instructionsMemo").html("");
+            deferred.resolve();
+        }
 
         return deferred.promise;
     }
@@ -473,8 +472,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    for(let item of data.aqlSampleList) {
-                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                    for (let item of data.aqlSampleList) {
+                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
@@ -485,12 +484,23 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc ) {
         if ( objectArrayToBeConverted ) {
-            resultElementArrayList.length = 0;
-            resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
-                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+            if (fieldDesc) {
+                resultElementArrayList.length = 0;
+                resultElementArrayList.push({ "value": '', "label": '' });
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
+                        "value": objectArrayToBeConverted[i][fieldName],
+                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                    } );
+                }
+            } else {
+                resultElementArrayList.length = 0;
+                resultElementArrayList.push( "" );
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+                }
             }
         }
     }
@@ -516,10 +526,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this[descToBeSet] = value;
         this.dataChanged();
     }
-    
-    visibleAttachmentSaveEvent(attachmentGrp){
-        this.domain.selectedListRow.attachmentGrpViewable = attachmentGrp
-        this.domain.selectedListRow.isVisibleAttachmentRevised = "T"
+
+    visibleAttachmentSaveEvent(attachmentGrp) {
+        this.domain.selectedListRow.attachmentGrpViewable = attachmentGrp;
+        this.domain.selectedListRow.isVisibleAttachmentRevised = "T";
         this.dataChanged();
     }
 
@@ -563,7 +573,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     //     return property == true ? "T" : "F";
     // }
 
-    instructionsModified(){
+    instructionsModified() {
         this.domain.selectedListRow.isInstTextRevised = 'T';
         this.domain.selectedListRow.instText = $( "#instructionsMemo" ).html();
         this.dataChanged();
@@ -575,7 +585,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.domain.recordModified = true;
             this.domain.saveDataDisable = false;
             this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true
+            this.domain.deleteDisable = true;
         }
     }
 
@@ -635,14 +645,14 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.handleTolearenceTypeSelection();
         // this.updateHeaderInfo( this.critRecord );
         if ( this.domain.selectedListRow.planCode ) {
-            this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+            // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
             // this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }
         if ( this.domain.selectedListRow.classification ) {
-            this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+            // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
         this.manageScreenAccess();
         this.dataChanged();
@@ -718,9 +728,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
-    calculateToleranceFieldValues(){
-        if(!this.dataLoading){
-            if(this.domain.selectedListRow.toleranceType == "B" && this.domain.selectedListRow.target != null){
+    calculateToleranceFieldValues() {
+        if (!this.dataLoading) {
+            if (this.domain.selectedListRow.toleranceType == "B" && this.domain.selectedListRow.target != null) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
@@ -729,7 +739,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
-            if(this.domain.selectedListRow.toleranceType == "U" && this.domain.selectedListRow.target != null){
+            if (this.domain.selectedListRow.toleranceType == "U" && this.domain.selectedListRow.target != null) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.negativeTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
@@ -741,8 +751,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    emptyCharecteristicFields(){
-        if(!this.dataLoading){
+    emptyCharecteristicFields() {
+        if (!this.dataLoading) {
             this.domain.selectedListRow.specMin = null;
             this.domain.selectedListRow.specMax = null;
             this.domain.selectedListRow.negativeTolerance = null;
@@ -752,14 +762,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    convertToDecimalPlaces(fieldValue){
-        if(fieldValue && this.domain.selectedListRow.minimumDecimalPrecision != null && this.domain.selectedListRow.minimumDecimalPrecision > 0){
-            return parseFloat(fieldValue).toFixed(this.domain.selectedListRow.minimumDecimalPrecision)
+    convertToDecimalPlaces(fieldValue) {
+        if (fieldValue && this.domain.selectedListRow.minimumDecimalPrecision != null && this.domain.selectedListRow.minimumDecimalPrecision > 0) {
+            return parseFloat(fieldValue).toFixed(this.domain.selectedListRow.minimumDecimalPrecision);
         }
-        return fieldValue
+        return fieldValue;
     }
 
-    
     listGetHistoryGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
@@ -769,7 +778,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            enabled: false
+            "enabled": false
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -778,10 +787,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "visible": false
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
+            'dataSource': 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -789,10 +798,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.riCommonCriteriaHistoryListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
-            if(!selectedRows || selectedRows.length == 0) {
+            if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.riCommonCriteriaHistoryList[0], false);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
@@ -802,35 +811,32 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         return gridConfig;
     }
 
-    openRiCommonCriteriaHistory(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk > 0)
-        {
+    openRiCommonCriteriaHistory() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk > 0) {
             let params = {
-                critCode: this.domain.selectedListRow.critCode,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
+                "critCode":     this.domain.selectedListRow.critCode,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
             this.riCommonCriteriaDetailService.getRiCommCritHistory(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
-                }
-                else{
+                } else {
                     angular.element("#riCommonCriteriaAuditTrailModal").modal("show");
                     this.riCommonCriteriaHistoryList = [];
-                    if(data.riCommCritHistList){
-                        this.riCommonCriteriaHistoryList = data.riCommCritHistList
+                    if (data.riCommCritHistList) {
+                        this.riCommonCriteriaHistoryList = data.riCommCritHistList;
                     }
                     getGridInstance(this.riCommonCriteriaHistoryListGridContainer).refresh();
                     getGridInstance(this.riCommonCriteriaHistoryListGridContainer).repaint();
                 }
-            })
+            });
         }
     }
 
     closeRiCommonCriteriaHistory() {
         getGridInstance(this.riCommonCriteriaHistoryListGridContainer).hideColumnChooser();
     }
-    
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -869,18 +875,18 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     //     this.okExecute = null;
     // }
 
-    emptyDescriptionFields(){
-        this.methodDesc = ""
-        this.classificationCodeDesc =""
-        this.skillLevelDesc=""
-        this.inspectionLevelDesc = ""
+    emptyDescriptionFields() {
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc = "";
     }
 
-    toggleSpcCriteria(){
+    toggleSpcCriteria() {
         angular.element("#commonCriteriaSpcCritModal").modal("show");
     }
 
-    createSpcCriteria(){
+    createSpcCriteria() {
         this.domain.selectedListRow.spcCritSn = -1;
         this.dataChanged();
     }
@@ -888,15 +894,14 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownSn": fieldData,
+                "drilldownSn":    fieldData,
                 "drilldownValue": "COM",
-                "businessUnit": this.userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export default RiCommonCriteriaDetailController;

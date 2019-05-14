@@ -1,4 +1,4 @@
-// LINT_TAG 84783482EAE6FBA76A4AF1E2BAFD1AEDA0E789E2C165C5C523D9B5BEE3621CBD
+// LINT_TAG 70A88D4575776413D3961CF73EE9E51311D20D623B19F01C8E8207EF269BDEF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,7 @@ class RiDefaultCriteriaController extends ComponentController {
         this.riDefaultCriteriaHistoryListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.riDefaultCriteriaHistoryListGenericName = this.enums.RI_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         this.critRecord = {};
 
@@ -31,13 +32,13 @@ class RiDefaultCriteriaController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            if(this.userData.masterBusinessUnit && this.userData.masterBusinessUnit != this.userData.businessUnit){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            if (this.userData.masterBusinessUnit && this.userData.masterBusinessUnit != this.userData.businessUnit) {
                 this.isScreenReadOnly = true;
             } else {
                 this.isScreenReadOnly = false;
-            } 
-        }else{
+            }
+        } else {
             this.isScreenReadOnly = true;
         }
 
@@ -57,10 +58,9 @@ class RiDefaultCriteriaController extends ComponentController {
 
         this.initAttachmentBars();
         this.activate();
-
     }
 
-    activate(){
+    activate() {
         this.getRiSetup();
         this.getDefaultCriteria();
     }
@@ -68,8 +68,8 @@ class RiDefaultCriteriaController extends ComponentController {
     getRiSetup () {
         if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.dataService.getRiSetup( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -81,20 +81,19 @@ class RiDefaultCriteriaController extends ComponentController {
         }
     }
 
-    getDefaultCriteria(){
-        let params ={
-            critSn: 1,
-            parentBu: this.userData.masterBusinessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+    getDefaultCriteria() {
+        let params = {
+            "critSn":       1,
+            "parentBu":     this.userData.masterBusinessUnit,
+            "businessUnit": this.userData.businessUnit
+        };
         this.defaultCriteriaService.getRiDefaultCriteria(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
                 angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
                 this.isScreenReadOnly = true;
                 this.menuAccess();
-            }
-            else{
+            } else {
                 //this.critRecord = data.criteria;
                 this.domain.critRecord = angular.copy(this.critRecord);
                 this.loadDescriptionListsData().then( ()=>{
@@ -103,14 +102,14 @@ class RiDefaultCriteriaController extends ComponentController {
                     this.loadDataOnScreen();
                 } );
             }
-        })
+        });
     }
 
-    menuAccess(){
-        $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
-        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
+    menuAccess() {
+        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
+        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
     }
 
     initAttachmentBars () {
@@ -127,19 +126,19 @@ class RiDefaultCriteriaController extends ComponentController {
             "useDmTemplate":       true
         };
 
-        this.visibleAttachmentSettings ={
-            "isViewOnly":          false,
-            "moduleType":          "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+        this.visibleAttachmentSettings = {
+            "isViewOnly":             false,
+            "moduleType":             "RI",
+            "canInsertAttachment":    false,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp":          0,
+            "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff","PNG"]
-        }
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+        };
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
@@ -151,7 +150,7 @@ class RiDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff","PNG"]
+            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -163,7 +162,11 @@ class RiDefaultCriteriaController extends ComponentController {
         let self = this;
         this.dataLoading = true;
         if ( this.critRecord ) {
-            this.accountabilityValues = {"": "", "Characteristic": "C", "Process": "P"};
+            this.accountabilityValues = [
+                { "label": "", "value": "" },
+                { "label": "C - Characteristic", "value": "C" },
+                { "label": "P - Product", "value": "P" }
+            ];
             this.critRecord.isInstTextRevised = "F";
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
@@ -178,7 +181,7 @@ class RiDefaultCriteriaController extends ComponentController {
             // this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
-            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable
+            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
             this.classCodeChanged();
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
@@ -195,7 +198,7 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     classCodeChanged () {
-        this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+        // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         if ( this.critRecord.planCode == "1916" ) {
             this.dependentListPopulateDefault();
         }
@@ -203,11 +206,11 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     skillLevelChanged () {
-        this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
+        // this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
     }
 
-    dataChanged(){
+    dataChanged() {
         this.recordEdited = true;
     }
 
@@ -221,46 +224,44 @@ class RiDefaultCriteriaController extends ComponentController {
             "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit
         };
 
-            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.defaultCriteriaService.getMemoText(memoTextReqDto)
-                    .then(data => {
-                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                            this.instructionMemoText = data.memoHtml;
-                            this.dataLoading = true;
-                            //$("#instructionsMemo").html(this.instructionMemoText);
-                            this.critRecord.instText = this.instructionMemoText
-                        }
-                        else{
-                            //$("#instructionsMemo").html("");
-                            this.critRecord.instText = "";
-                        }
-                        this.dataLoading = false;
-                        deferred.resolve();
-                    });
-            }
-            else{
-                //$("#instructionsMemo").html("");
-                this.critRecord.instText = "";
-                deferred.resolve();
-            }
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            return this.defaultCriteriaService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                        this.instructionMemoText = data.memoHtml;
+                        this.dataLoading = true;
+                        //$("#instructionsMemo").html(this.instructionMemoText);
+                        this.critRecord.instText = this.instructionMemoText;
+                    } else {
+                        //$("#instructionsMemo").html("");
+                        this.critRecord.instText = "";
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                });
+        } else {
+            //$("#instructionsMemo").html("");
+            this.critRecord.instText = "";
+            deferred.resolve();
+        }
 
         return deferred.promise;
     }
 
     saveRecord () {
-            this.critRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.critRecord.instText );
-            if ( this.domain.recordCreationInProcess ) {
-                if ( !this.critRecord.critCode || this.critRecord.critCode.trim() == '' ) {
-                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
-                    return;
-                }
-            }
-            if ( !this.validateCriteriaBeforeSaving() ) {
+        this.critRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.critRecord.instText );
+        if ( this.domain.recordCreationInProcess ) {
+            if ( !this.critRecord.critCode || this.critRecord.critCode.trim() == '' ) {
+                this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
                 return;
             }
-            // this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
+        }
+        if ( !this.validateCriteriaBeforeSaving() ) {
+            return;
+        }
+        // this.domain.userAcceptedWarnings = [];
+        this.saveDataToDb();
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -282,17 +283,16 @@ class RiDefaultCriteriaController extends ComponentController {
         this.critRecord.dateExpires = this.critRecord.dateExpires ? this.dateToFrmtDate( this.critRecord.dateExpires ) : null;
         $log.info( "saveDataToDb" );
         let params = {
-            "critRecord":           this.critRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "parentBu":             this.userData.masterBusinessUnit
+            "critRecord":   this.critRecord,
+            "businessUnit": this.userData.businessUnit,
+            "parentBu":     this.userData.masterBusinessUnit
         };
         this.dataService.updateRiDefaultCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
-            } 
-            else {
+                this.warningMessage = data.data.message;
+                angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+            } else {
                 this.activate();
             }
         } );
@@ -304,7 +304,7 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     requiredToolChanged() {
-        if( this.critRecord.toolNumbersRequired == "T") {
+        if ( this.critRecord.toolNumbersRequired == "T") {
             this.critRecord.minimumNumberToolsRequired = 1;
         } else {
             this.critRecord.minimumNumberToolsRequired = 0;
@@ -335,22 +335,33 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.defectLocationList = data.defectLocationList;
                 this.methodList = data.methodList;
                 this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
+                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
+                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
                 deferred.resolve();
             }
         } );
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc ) {
         if ( objectArrayToBeConverted ) {
-            resultElementArrayList.length = 0;
-            resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
-                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+            if (fieldDesc) {
+                resultElementArrayList.length = 0;
+                resultElementArrayList.push({ "value": '', "label": '' });
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
+                        "value": objectArrayToBeConverted[i][fieldName],
+                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                    } );
+                }
+            } else {
+                resultElementArrayList.length = 0;
+                resultElementArrayList.push( "" );
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+                }
             }
         }
     }
@@ -364,7 +375,7 @@ class RiDefaultCriteriaController extends ComponentController {
                 return;
             }
         }
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
@@ -392,8 +403,8 @@ class RiDefaultCriteriaController extends ComponentController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    for(let item of data.aqlSampleList) {
-                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                    for (let item of data.aqlSampleList) {
+                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
@@ -412,7 +423,7 @@ class RiDefaultCriteriaController extends ComponentController {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
             this.percentageQtyDisable = false;
-            this.aql= null;
+            this.aql = null;
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.domain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -450,11 +461,11 @@ class RiDefaultCriteriaController extends ComponentController {
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
 
                 switch ( level ) {
                     case 'Minor':
@@ -465,20 +476,21 @@ class RiDefaultCriteriaController extends ComponentController {
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
                     default:
                         break;
                 }
 
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+                // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
+            }
             case "Z14":
             default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
                 break;
         }
     }
@@ -499,8 +511,8 @@ class RiDefaultCriteriaController extends ComponentController {
         this.dataChanged();
     }
 
-    emptyCharecteristicFields(){
-        if(!this.dataLoading){
+    emptyCharecteristicFields() {
+        if (!this.dataLoading) {
             this.critRecord.specMin = null;
             this.critRecord.specMax = null;
             this.critRecord.negativeTolerance = null;
@@ -511,7 +523,7 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     defaultPreloadDataCaptureInfo () {
-        if(!this.dataLoading){
+        if (!this.dataLoading) {
             if ( this.critRecord.measurementType == "A" ) {
                 this.critRecord.preloadQtyType = "1";
             } else if ( this.critRecord.measurementType == "V" ) {
@@ -589,11 +601,11 @@ class RiDefaultCriteriaController extends ComponentController {
         return val;
     }
 
-    emptyDescriptionFields(){
-        this.methodDesc = ""
-        this.classificationCodeDesc =""
-        this.skillLevelDesc=""
-        this.inspectionLevelDesc = ""
+    emptyDescriptionFields() {
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc = "";
     }
 
     instTextEdited() {
@@ -601,20 +613,18 @@ class RiDefaultCriteriaController extends ComponentController {
         this.dataChanged();
     }
 
-    validateCriteriaBeforeSaving(){
+    validateCriteriaBeforeSaving() {
         let isValid = true;
-        if(this.critRecord.planCode == '1916' && !this.critRecord.classification){
+        if (this.critRecord.planCode == '1916' && !this.critRecord.classification) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
             angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-
-        }
-        else if(this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel){
+        } else if (this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
         }
-        return isValid
+        return isValid;
     }
 
     visibleAttachmentSaveEvent(attachmentGrp) {
@@ -634,32 +644,29 @@ class RiDefaultCriteriaController extends ComponentController {
         this.critRecord.isInstAttachmentRevised = "T";
     }
 
-    openRiCriteriaHistory(){
-        if(this.critRecord && this.critRecord.critSn > 0){
-            let params ={
-                critSn: 1,
-                businessUnit: this.critRecord.businessUnit
-            }
+    openRiCriteriaHistory() {
+        if (this.critRecord && this.critRecord.critSn > 0) {
+            let params = {
+                "critSn":       1,
+                "businessUnit": this.critRecord.businessUnit
+            };
             this.defaultCriteriaService.getRiSpecificCriteriaHistory(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#riCommCriteriaParentWarningModal").modal("show");
-                }
-                else{
+                } else {
                     angular.element("#criteriaAuditTrailModal").modal("show");
                     this.riDefaultCriteriaHistoryList = [];
-                    if(data.riCriteriaRecords){
+                    if (data.riCriteriaRecords) {
                         this.riDefaultCriteriaHistoryList = data.riCriteriaRecords;
                         getGridInstance(this.riDefaultCriteriaHistoryListGridContainer).refresh();
                         getGridInstance(this.riDefaultCriteriaHistoryListGridContainer).repaint();
                     }
                 }
-            })
+            });
         }
-
     }
 
-    
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.defaultCriteriaService.getListGridColumns( this.vari[0] );
@@ -669,7 +676,7 @@ class RiDefaultCriteriaController extends ComponentController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            enabled: false
+            "enabled": false
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -678,10 +685,10 @@ class RiDefaultCriteriaController extends ComponentController {
             "visible": false
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
+            'dataSource': 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -689,10 +696,10 @@ class RiDefaultCriteriaController extends ComponentController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.riDefaultCriteriaHistoryListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
-            if(!selectedRows || selectedRows.length == 0) {
+            if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.riDefaultCriteriaHistoryList[0], false);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.riDefaultCriteriaHistoryListGridContainer, self.riDefaultCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riDefaultCriteriaHistoryListGridContainer, self.riDefaultCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
