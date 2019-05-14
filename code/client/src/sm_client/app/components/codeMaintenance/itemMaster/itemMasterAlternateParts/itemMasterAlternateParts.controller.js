@@ -7,8 +7,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterAlternateParts extends ItemMasterController {
-    constructor ( itemMasterAlternatePartsService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'itemMasterAlternateParts', dataService, itemmasterdomain, itemMasterAlternatePartsService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterAlternatePartsService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'itemMasterAlternateParts', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;

@@ -10,8 +10,8 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class ItemMasterOpportunityCount extends ItemMasterController {
-    constructor ( itemMasterOpportunityCountService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
-        super( 'itemMasterOpportunityCount', dataService, itemmasterdomain, itemMasterOpportunityCountService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( itemMasterOpportunityCountService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout, $compile ) {
+        super( 'itemMasterOpportunityCount', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
