@@ -1,4 +1,4 @@
-// LINT_TAG 6C6215097419F3369CFC51B9F92A15D9F6C59247E06A6DC2EFECBE79629ABBDF
+// LINT_TAG 3DB875A0FD67C3D51C5DA8EC3902262704D6847795C3DCA39DEFD777221A1680
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -19,7 +19,7 @@ import { openProcessCodeFindForm } from '../../common/processCodeFindForm/proces
 class WorkInstructionQueryController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $location, $timeout ) {
         super(dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout);
-        
+
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -27,16 +27,16 @@ class WorkInstructionQueryController extends WorkInstructionController {
             this.initLanguage( $timeout );
         }
 
-        if(!this.domain.workInstructions || !this.domain.workInstructions.queryType){
-            this.domain.workInstructions.queryType = "routing"; 
+        if (!this.domain.workInstructions || !this.domain.workInstructions.queryType) {
+            this.domain.workInstructions.queryType = "routing";
         }
 
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
-        this.loadDropDownInfo()
+        this.loadDropDownInfo();
 
-        let self = this
+        let self = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( " tip:logout" );
@@ -53,13 +53,13 @@ class WorkInstructionQueryController extends WorkInstructionController {
         } );
     }
 
-    loadDropDownInfo(){
+    loadDropDownInfo() {
         this.loadFracasIdentifierList();
         this.loadWarehouseList();
         this.loadWoStatusList();
     }
 
-    updateQueryData(type){
+    updateQueryData(type) {
         this.domain.queryData = {};
         this.domain.dataObject = {};
         this.domain.workInstructions = {};
@@ -67,98 +67,97 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions.queryType = type;
     }
 
-    queryRouting(){
+    queryRouting() {
         this.domain.workInstructions = {};
         this.domain.workInstructions.header = {};
-        this.domain.workInstructions.queryType = "routing"; 
+        this.domain.workInstructions.queryType = "routing";
 
         this.domain.selectedRouting = null;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            routeCode: this.domain.queryData.routeCode? this.domain.queryData.routeCode.toUpperCase():"",
-            description: this.domain.queryData.description ,
-            routingNumber: this.domain.queryData.routingNumber ,
-            routingReleased: this.domain.queryData.routingReleased ,
-            routeRev: this.domain.queryData.routeRev ,
-            mrpRevision: this.domain.queryData.mrpRevision ,
-            alternate: this.domain.queryData.alternate ,
-            hostOrganization: this.domain.queryData.hostOrganization ,
-            orgRouteCode: this.domain.queryData.orgRouteCode ,
-            ncNumber: this.domain.queryData.ncNumber ,
-            dateRevisedFrom: this.domain.queryData.dateRevisedFrom? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null ,
-            dateRevisedTo: this.domain.queryData.dateRevisedTo? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null ,
-            whoModified: this.domain.queryData.whoModifiedwhoModified ,
-            routingType: this.domain.queryData.routingType , //routeType
-            operationCode: this.domain.queryData.operationCode ,
-            workCenter: this.domain.queryData.workCenter ,
-            departmentCode: this.domain.queryData.departmentCode ,
-            processCode: this.domain.queryData.processCode ,
-            toolNumber: this.domain.queryData.toolNumber ,
-            skillLevel: this.domain.queryData.skillLevel ,
-            rStatus: "A" ,
-        }
+            "businessUnit":     this.userData.businessUnit,
+            "routeCode":        this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
+            "description":      this.domain.queryData.description,
+            "routingNumber":    this.domain.queryData.routingNumber,
+            "routingReleased":  this.domain.queryData.routingReleased,
+            "routeRev":         this.domain.queryData.routeRev,
+            "mrpRevision":      this.domain.queryData.mrpRevision,
+            "alternate":        this.domain.queryData.alternate,
+            "hostOrganization": this.domain.queryData.hostOrganization,
+            "orgRouteCode":     this.domain.queryData.orgRouteCode,
+            "ncNumber":         this.domain.queryData.ncNumber,
+            "dateRevisedFrom":  this.domain.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
+            "dateRevisedTo":    this.domain.queryData.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
+            "whoModified":      this.domain.queryData.whoModifiedwhoModified,
+            "routingType":      this.domain.queryData.routingType, //routeType
+            "operationCode":    this.domain.queryData.operationCode,
+            "workCenter":       this.domain.queryData.workCenter,
+            "departmentCode":   this.domain.queryData.departmentCode,
+            "processCode":      this.domain.queryData.processCode,
+            "toolNumber":       this.domain.queryData.toolNumber,
+            "skillLevel":       this.domain.queryData.skillLevel,
+            "rStatus":          "A",
+        };
         this.dataService.getRoutingList(params)
             .then(data => {
                 $log.info('routingList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkInstructionQueryWarningModal').modal('show');
-                }
-                else{
+                } else {
                     this.domain.workInstructions.routingList = data.data.routeList;
                     this.navigateToListTab();
                 }
             });
     }
 
-    clearRouting(){
+    clearRouting() {
         this.domain.queryData = {};
         this.queryRouteType = {};
     }
 
-    queryRouteTypeChange(type){
-        if(type == 'primary'){
+    queryRouteTypeChange(type) {
+        if (type == 'primary') {
             this.queryRouteType.standard = false;
             this.queryRouteType.rework = false;
             this.queryRouteType.other = false;
-            if(this.queryRouteType.primary == true){
-              this.domain.queryData.routeType = "P";  
-            }else{
+            if (this.queryRouteType.primary == true) {
+                this.domain.queryData.routeType = "P";
+            } else {
                 this.queryRouteType.primary = null;
                 this.queryRouteType = null;
                 this.domain.queryData.routeType = null;
-            }   
-        }else if(type == 'standard'){
+            }
+        } else if (type == 'standard') {
             this.queryRouteType.primary = false;
             this.queryRouteType.rework = false;
             this.queryRouteType.other = false;
-            if(this.queryRouteType.standard == true){
-                this.domain.queryData.routeType = "S";  
-            }else{
+            if (this.queryRouteType.standard == true) {
+                this.domain.queryData.routeType = "S";
+            } else {
                 this.queryRouteType = null;
                 this.domain.queryData.routeType = null;
-            }  
-        }else if(type == 'rework'){
+            }
+        } else if (type == 'rework') {
             this.queryRouteType.primary = false;
             this.queryRouteType.standard = false;
             this.queryRouteType.other = false;
-            if(this.queryRouteType.rework == true){
-                this.domain.queryData.routeType = "R";  
-            }else{
+            if (this.queryRouteType.rework == true) {
+                this.domain.queryData.routeType = "R";
+            } else {
                 this.queryRouteType = null;
                 this.domain.queryData.routeType = null;
-            }  
-        }else if(type == 'other'){
+            }
+        } else if (type == 'other') {
             this.queryRouteType.primary = false;
             this.queryRouteType.rework = false;
             this.queryRouteType.standard = false;
-            if(this.queryRouteType.other == true){
-                this.domain.queryData.routeType = "O";  
-            }else{
+            if (this.queryRouteType.other == true) {
+                this.domain.queryData.routeType = "O";
+            } else {
                 this.queryRouteType = null;
                 this.domain.queryData.routeType = null;
-            }  
-        }else{
+            }
+        } else {
             this.queryRouteType = null;
             this.domain.queryData.routeType = null;
         }
@@ -211,13 +210,12 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.dataObject.mdCurrentSNAssignment = undefined;
         this.domain.dataObject.routingReleased = undefined;
         this.domain.dataObject.fromHost = undefined;
-
     }
 
     queryApply() {
         this.domain.workInstructions = {};
         this.domain.workInstructions.header = {};
-        this.domain.workInstructions.queryType = "workOrder"; 
+        this.domain.workInstructions.queryType = "workOrder";
         this.domain.selectedRouting = null;
         let params = this.setBaseParams();
         this.dataService.getWOQueryResult( params ).then( data => {
@@ -234,57 +232,57 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
     setBaseParams() {
         return {
-            "loginId": this.userData.loginId ? this.userData.loginId : null,
-            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
-            "rStatus": this.domain.dataObject.mdActive ? "A" : "I",
-            "workOrder": this.domain.dataObject.mdWorkOrder ? this.domain.dataObject.mdWorkOrder.toUpperCase() : null,
-            "workOrderStatus": this.domain.dataObject.mdWOStatus ? this.domain.dataObject.mdWOStatus : null,
-            "workOrderType": this.domain.dataObject.mdWOType ? this.domain.dataObject.mdWOType : null,
-            "partNumber": this.domain.dataObject.mdPartNumber ? this.domain.dataObject.mdPartNumber : null,
-            "partRevision": this.domain.dataObject.mdPartRevision ? this.domain.dataObject.mdPartRevision : null,
-            "snPattern": this.domain.dataObject.mdSNPatternFormat ? this.domain.dataObject.mdSNPatternFormat : null,
-            "adddateFrom": this.domain.dataObject.mdDateAddedToSystemFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateAddedToSystemFrom) : null,
-            "adddateTo": this.domain.dataObject.mdDateAddedToSystemTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateAddedToSystemTo) : null,
-            "subjobNum": this.domain.dataObject.mdSubJobNumber ? this.domain.dataObject.mdSubJobNumber : null,
-            "customerId": this.domain.dataObject.mdCustomerNumber ? this.domain.dataObject.mdCustomerNumber : null,
-            "orderQty": this.domain.dataObject.mdOrderQty ? this.domain.dataObject.mdOrderQty : null,
+            "loginId":                 this.userData.loginId ? this.userData.loginId : null,
+            "businessUnit":            this.userData.businessUnit ? this.userData.businessUnit : null,
+            "rStatus":                 this.domain.dataObject.mdActive ? "A" : "I",
+            "workOrder":               this.domain.dataObject.mdWorkOrder ? this.domain.dataObject.mdWorkOrder.toUpperCase() : null,
+            "workOrderStatus":         this.domain.dataObject.mdWOStatus ? this.domain.dataObject.mdWOStatus : null,
+            "workOrderType":           this.domain.dataObject.mdWOType ? this.domain.dataObject.mdWOType : null,
+            "partNumber":              this.domain.dataObject.mdPartNumber ? this.domain.dataObject.mdPartNumber : null,
+            "partRevision":            this.domain.dataObject.mdPartRevision ? this.domain.dataObject.mdPartRevision : null,
+            "snPattern":               this.domain.dataObject.mdSNPatternFormat ? this.domain.dataObject.mdSNPatternFormat : null,
+            "adddateFrom":             this.domain.dataObject.mdDateAddedToSystemFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateAddedToSystemFrom) : null,
+            "adddateTo":               this.domain.dataObject.mdDateAddedToSystemTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateAddedToSystemTo) : null,
+            "subjobNum":               this.domain.dataObject.mdSubJobNumber ? this.domain.dataObject.mdSubJobNumber : null,
+            "customerId":              this.domain.dataObject.mdCustomerNumber ? this.domain.dataObject.mdCustomerNumber : null,
+            "orderQty":                this.domain.dataObject.mdOrderQty ? this.domain.dataObject.mdOrderQty : null,
             // date released
-            "dateReleasedFrom": this.domain.dataObject.mdDateReleasedFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedFrom) : null,
-            "dateReleasedTo": this.domain.dataObject.mdDateReleasedTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedTo) : null,
-            "schCompleteDateFrom": this.domain.dataObject.mdDateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledFrom) : null,
-            "schCompleteDateTo": this.domain.dataObject.mdDateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledTo) : null,
-            "contract": this.domain.dataObject.mdContract ? this.domain.dataObject.mdContract : null,
-            "woPriority": this.domain.dataObject.mdWOPriority ? this.domain.dataObject.mdWOPriority : null,
-            "woOffset": this.domain.dataObject.mdWOOffset ? this.domain.dataObject.mdWOOffset : null,
-            "planner": this.domain.dataObject.mdPlanner ? this.domain.dataObject.mdPlanner : null,
-            "project": this.domain.dataObject.mdProject ? this.domain.dataObject.mdProject : null,
-            "bomConfigId": this.domain.dataObject.mdBOMConfigID ? this.domain.dataObject.mdBOMConfigID : null,
-            "productGroup": this.domain.dataObject.mdProductGroup ? this.domain.dataObject.mdProductGroup : null,
-            "productSubgroup": this.domain.dataObject.mdProdSubGroup ? this.domain.dataObject.mdProdSubGroup : null,
-            "acctClassCode": this.domain.dataObject.mdAcctClassCode ? this.domain.dataObject.mdAcctClassCode : null,
-            "repairNumber": this.domain.dataObject.mdRepairNum ? this.domain.dataObject.mdRepairNum : null,
-            "workSupervisor": this.domain.dataObject.mdWorkSupervisor ? this.domain.dataObject.mdWorkSupervisor : null,
-            "fracasIdentifier": this.domain.dataObject.mdFracasIdentifier ? this.domain.dataObject.mdFracasIdentifier : null,
-            "warehouse": this.domain.dataObject.mdWareHouse ? this.domain.dataObject.mdWareHouse : null,
-            "serialNmber": this.domain.dataObject.mdSerialNumber ? this.domain.dataObject.mdSerialNumber : null,
-            "mdCurrentSNAssignment": this.domain.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.domain.dataObject.mdCurrentSNAssignment == false ? 'F' : this.domain.dataObject.mdCurrentSNAssignment),
-            "partStdCost": this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
-            "actualCost": this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
-            "totalIncurredCost": this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
-            "templateRouteCodeUsed": this.domain.dataObject.mdRoutingTemplateUsed ? this.domain.dataObject.mdRoutingTemplateUsed : null,
-            "templateRouteRevUsed": this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
+            "dateReleasedFrom":        this.domain.dataObject.mdDateReleasedFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedFrom) : null,
+            "dateReleasedTo":          this.domain.dataObject.mdDateReleasedTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedTo) : null,
+            "schCompleteDateFrom":     this.domain.dataObject.mdDateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledFrom) : null,
+            "schCompleteDateTo":       this.domain.dataObject.mdDateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledTo) : null,
+            "contract":                this.domain.dataObject.mdContract ? this.domain.dataObject.mdContract : null,
+            "woPriority":              this.domain.dataObject.mdWOPriority ? this.domain.dataObject.mdWOPriority : null,
+            "woOffset":                this.domain.dataObject.mdWOOffset ? this.domain.dataObject.mdWOOffset : null,
+            "planner":                 this.domain.dataObject.mdPlanner ? this.domain.dataObject.mdPlanner : null,
+            "project":                 this.domain.dataObject.mdProject ? this.domain.dataObject.mdProject : null,
+            "bomConfigId":             this.domain.dataObject.mdBOMConfigID ? this.domain.dataObject.mdBOMConfigID : null,
+            "productGroup":            this.domain.dataObject.mdProductGroup ? this.domain.dataObject.mdProductGroup : null,
+            "productSubgroup":         this.domain.dataObject.mdProdSubGroup ? this.domain.dataObject.mdProdSubGroup : null,
+            "acctClassCode":           this.domain.dataObject.mdAcctClassCode ? this.domain.dataObject.mdAcctClassCode : null,
+            "repairNumber":            this.domain.dataObject.mdRepairNum ? this.domain.dataObject.mdRepairNum : null,
+            "workSupervisor":          this.domain.dataObject.mdWorkSupervisor ? this.domain.dataObject.mdWorkSupervisor : null,
+            "fracasIdentifier":        this.domain.dataObject.mdFracasIdentifier ? this.domain.dataObject.mdFracasIdentifier : null,
+            "warehouse":               this.domain.dataObject.mdWareHouse ? this.domain.dataObject.mdWareHouse : null,
+            "serialNmber":             this.domain.dataObject.mdSerialNumber ? this.domain.dataObject.mdSerialNumber : null,
+            "mdCurrentSNAssignment":   this.domain.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.domain.dataObject.mdCurrentSNAssignment == false ? 'F' : this.domain.dataObject.mdCurrentSNAssignment),
+            "partStdCost":             this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
+            "actualCost":              this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
+            "totalIncurredCost":       this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
+            "templateRouteCodeUsed":   this.domain.dataObject.mdRoutingTemplateUsed ? this.domain.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteRevUsed":    this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.domain.dataObject.mdRoutingNum ? this.domain.dataObject.mdRoutingNum : null,
-            "mrpRouteRev": this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
-            "routeReleased": this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
-            "routingFromHost": this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
-            "woRoutingTemplate": this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
-            "woRoutingTemplateRev": this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
-            "routeType": this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
-        }
+            "mrpRouteRev":             this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
+            "routeReleased":           this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
+            "routingFromHost":         this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
+            "woRoutingTemplate":       this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
+            "woRoutingTemplateRev":    this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
+            "routeType":               this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
+        };
     }
 
     queryWorkOrder() {
-        this.isFromWo = true
+        this.isFromWo = true;
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
@@ -375,21 +373,21 @@ class WorkInstructionQueryController extends WorkInstructionController {
         openNonconformanceFindForm(this);
     }
 
-    nonconformanceFindFormGridClickOK(rowData){
+    nonconformanceFindFormGridClickOK(rowData) {
         angular.element('#nonconformanceQuery').modal('hide');
         this.domain.queryData.ncNumber = rowData.ncnumber;
     }
 
-    openOperation(){
+    openOperation() {
         var params = {
-            appliesTo: ["APPLIES_TO_ROUTING"] ,
-        }
-        angular.element('#operationQuery').modal('show');
-        openOperationFindForm(this,params);
+            "appliesTo": [ "APPLIES_TO_ROUTING" ],
+        };
+        angular.element('#OperationFind').modal('show');
+        openOperationFindForm(this, params);
     }
 
-    selectOperationFind(rowData){
-        angular.element('#operationQuery').modal('hide');
+    selectOperationFind(rowData) {
+        angular.element('#OperationFind').modal('hide');
         this.domain.queryData.operationCode = rowData[0].operationCode;
     }
 
@@ -398,7 +396,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         openWorkCenterFindForm(this);
     }
 
-    workCenterFindFormGridClickOK(rowData){
+    workCenterFindFormGridClickOK(rowData) {
         angular.element('#workCenterQuery').modal('hide');
         this.domain.queryData.workCenter = rowData.workCenter;
     }
@@ -408,7 +406,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         openDepartmentFindForm(this);
     }
 
-    departmentFindFormGridClickOK(rowData){
+    departmentFindFormGridClickOK(rowData) {
         angular.element('#departmentQuery').modal('hide');
         this.domain.queryData.departmentCode = rowData[0].deptCode;
     }
@@ -418,56 +416,53 @@ class WorkInstructionQueryController extends WorkInstructionController {
         openProcessCodeFindForm(this);
     }
 
-    processCodeFindFormGridClickOK(rowData){
+    processCodeFindFormGridClickOK(rowData) {
         angular.element('#processCodeQuery').modal('hide');
         this.domain.queryData.processCode = rowData[0].processCode;
     }
 
     selectWorkOrderFind ( row ) {
         super.selectWorkOrderFind ( row );
-        if(row){
-            if(this.isFromWo){
-                this.domain.dataObject.mdWorkOrder = row.workOrder
-                this.isFromWo = false
-            }
-            else{
+        if (row) {
+            if (this.isFromWo) {
+                this.domain.dataObject.mdWorkOrder = row.workOrder;
+                this.isFromWo = false;
+            } else {
                 this.domain.dataObject.mdWOTemplateUsed = row.workOrder;
             }
         }
     }
 
-    loadFracasIdentifierList(){
+    loadFracasIdentifierList() {
         let params = {
-            rStatus: "A",
-            businessUnit: this.userData.businessUnit
-        }
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getFracasIdentifierList(params).then(data =>{
-            if(data.data.message){
-                this.warningMessage = data.data.message
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
                 angular.element("#generalWorkInstructionQueryWarningModal").modal("show");
+            } else {
+                this.fracasIdentifierList = data.data.fracasIdentifierStringList;
             }
-            else{
-                this.fracasIdentifierList = data.data.fracasIdentifierStringList
-            }
-        })
+        });
     }
 
-    loadWarehouseList(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-        }
+    loadWarehouseList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+        };
         this.dataService.findWarehouseList(params).then(data => {
-            if(data.data.message){
-                this.warningMessage = data.data.message
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
                 angular.element("#generalWorkInstructionQueryWarningModal").modal("show");
+            } else {
+                this.gWarehouseList = data.data.warehouseNameList;
             }
-            else{
-                this.gWarehouseList = data.data.warehouseNameList
-            }
-        })
+        });
     }
 
-    loadWoStatusList(){
+    loadWoStatusList() {
         this.workOrderStatusList = [
             {
                 "name": "REL Released",
@@ -487,8 +482,6 @@ class WorkInstructionQueryController extends WorkInstructionController {
             }
         ];
     }
-
-
 }
 
 export default WorkInstructionQueryController;

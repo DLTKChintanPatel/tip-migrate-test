@@ -1,4 +1,4 @@
-// LINT_TAG DD2A02DC3C13F226E7A7D4075CCC9B74EE474CD6B24932A1B4D6536C345AF6CB
+// LINT_TAG A938D7F002C415AE198854A51A33D2C589EC138076BF1065F79FBA564C7898C9
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -14,15 +14,15 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SpecificCriteriaQueryController extends SpecificCriteriaController {
     constructor(specificCriteriaQueryService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('specificCriteriaQuery', dataService, specificcriteriadomain,specificCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+        super('specificCriteriaQuery', dataService, specificcriteriadomain, specificCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.specificcriteriadomain = specificcriteriadomain;
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.specificcriteriadomain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.specificcriteriadomain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
@@ -50,25 +50,24 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         }
 
         this.specificcriteriadomain.setCurrentGridResults(this.specificcriteriadomain.criteriaGridData);
-
     }
 
-    initializeVariables(){
+    initializeVariables() {
         // this.operationMethodList ={
         //     "": this.vari[0].BLANK,
         //     "I": this.vari[0].IN_PROCESS_INSPECTION,
         //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
         //     "N": this.vari[0].NORMAL_MANUFACTURING,
         // };
-        this.critStatusArray =['','A','W','N'];
+        this.critStatusArray = [ '', 'A', 'W', 'N' ];
         this.activeDeactive = true;
         this.specificcriteriadomain.queryObject.revisionRequired = undefined;
 
-        this.specificcriteriadomain.queryObject.critCode ="";
+        this.specificcriteriadomain.queryObject.critCode = "";
         this.specificcriteriadomain.queryObject.operationCode = "";
         this.specificcriteriadomain.queryObject.stepOrderSub = undefined;
         this.specificcriteriadomain.queryObject.partNumber = "";
-        this.specificcriteriadomain.queryObject.defectLocation="";
+        this.specificcriteriadomain.queryObject.defectLocation = "";
         this.specificcriteriadomain.queryObject.customer = "";
         this.specificcriteriadomain.queryObject.revisedBy = "";
         this.specificcriteriadomain.queryObject.skillLevel = "";
@@ -76,7 +75,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.processCode = "";
         this.specificcriteriadomain.queryObject.partRevision = "";
         this.specificcriteriadomain.queryObject.refrenceLocation = "";
-        this.specificcriteriadomain.queryObject.approvedBy ="";
+        this.specificcriteriadomain.queryObject.approvedBy = "";
         this.specificcriteriadomain.queryObject.completedBy = "";
         this.specificcriteriadomain.queryObject.critStatus = '';
         this.specificcriteriadomain.queryObject.dateRevised = null;
@@ -88,48 +87,47 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.saveDataDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            critCode: this.specificcriteriadomain.queryObject.critCode,
-            operationCode: this.specificcriteriadomain.queryObject.operationCode,
-            stepOrderSub: this.specificcriteriadomain.queryObject.stepOrderSub,
-            partNumber: this.specificcriteriadomain.queryObject.partNumber,
-            defectLocation: this.specificcriteriadomain.queryObject.defectLocation,
-            customer: this.specificcriteriadomain.queryObject.customer,
-            revisedBy: this.specificcriteriadomain.queryObject.revisedBy,
-            skillLevel : this.specificcriteriadomain.queryObject.skillLevel,
-            stepOrder: this.specificcriteriadomain.queryObject.stepOrder,
-            processCode: this.specificcriteriadomain.queryObject.processCode,
-            partRevision: this.specificcriteriadomain.queryObject.partRevision,
-            refrenceLocation: this.specificcriteriadomain.queryObject.refrenceLocation,
-            revisionRequired: (this.specificcriteriadomain.queryObject.revisionRequired == true || this.specificcriteriadomain.queryObject.revisionRequired == false) ? ((this.specificcriteriadomain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
-            criteriaStatus: this.specificcriteriadomain.queryObject.criteriaStatus,
-            approvedBy: this.specificcriteriadomain.queryObject.approvedBy,
-            completedBy: this.specificcriteriadomain.queryObject.completedBy,
-            activeDeactive: this.specificcriteriadomain.queryObject.activeDeactive? "A":"I",
-            businessUnit: this.userData.businessUnit,
-            critStatus: this.specificcriteriadomain.queryObject.critStatus,
-            dateRevised: this.specificcriteriadomain.queryObject.dateRevised? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
-            dateApproved: this.specificcriteriadomain.queryObject.dateApproved? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
-            dateCompleted: this.specificcriteriadomain.queryObject.dateCompleted? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted
-        }
+    performQuery() {
+        let params = {
+            "critCode":         this.specificcriteriadomain.queryObject.critCode,
+            "operationCode":    this.specificcriteriadomain.queryObject.operationCode,
+            "stepOrderSub":     this.specificcriteriadomain.queryObject.stepOrderSub,
+            "partNumber":       this.specificcriteriadomain.queryObject.partNumber,
+            "defectLocation":   this.specificcriteriadomain.queryObject.defectLocation,
+            "customer":         this.specificcriteriadomain.queryObject.customer,
+            "revisedBy":        this.specificcriteriadomain.queryObject.revisedBy,
+            "skillLevel":       this.specificcriteriadomain.queryObject.skillLevel,
+            "stepOrder":        this.specificcriteriadomain.queryObject.stepOrder,
+            "processCode":      this.specificcriteriadomain.queryObject.processCode,
+            "partRevision":     this.specificcriteriadomain.queryObject.partRevision,
+            "refrenceLocation": this.specificcriteriadomain.queryObject.refrenceLocation,
+            "revisionRequired": (this.specificcriteriadomain.queryObject.revisionRequired == true || this.specificcriteriadomain.queryObject.revisionRequired == false) ? ((this.specificcriteriadomain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
+            "criteriaStatus":   this.specificcriteriadomain.queryObject.criteriaStatus,
+            "approvedBy":       this.specificcriteriadomain.queryObject.approvedBy,
+            "completedBy":      this.specificcriteriadomain.queryObject.completedBy,
+            "activeDeactive":   this.specificcriteriadomain.queryObject.activeDeactive ? "A" : "I",
+            "businessUnit":     this.userData.businessUnit,
+            "critStatus":       this.specificcriteriadomain.queryObject.critStatus,
+            "dateRevised":      this.specificcriteriadomain.queryObject.dateRevised ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
+            "dateApproved":     this.specificcriteriadomain.queryObject.dateApproved ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
+            "dateCompleted":    this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted
+        };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#specCriteriaQueryWarningModal").modal("show")
-            }
-            else{
+                angular.element("#specCriteriaQueryWarningModal").modal("show");
+            } else {
                 this.specificcriteriadomain.clear();
                 this.specificcriteriadomain.criteriaGridData = data.ipCriteriaList;
-                this.specificcriteriadomain.newQueryExecuted = true
+                this.specificcriteriadomain.newQueryExecuted = true;
                 this.specificcriteriadomain.modifiedCritRecord = null;
                 // this.specificcriteriadomain.clear();
                 this.$state.go( 'app.specificcriteria.specificcriterialist' );
             }
-        })
+        });
     }
 
-    clear(){
+    clear() {
         this.initializeVariables();
     }
 
@@ -138,11 +136,11 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
         openOperationFindForm( this, findFormParams );
-        angular.element( '#operationQuery' ).modal( 'show' );
+        angular.element( '#OperationFind' ).modal( 'show' );
     }
 
     selectOperationFind ( rowData ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
+        angular.element( '#OperationFind' ).modal( 'hide' );
         this.specificcriteriadomain.queryObject.operationCode = rowData[0].operationCode;
     }
 
@@ -174,27 +172,27 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         angular.element( '#customerQuery' ).modal( 'hide' );
         this.specificcriteriadomain.queryObject.customer = selectedRow[0].customer;
     }
-    
-    openLoginIdFindForm(field){
+
+    openLoginIdFindForm(field) {
         this.selectedField = field;
         angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this, false);
     }
 
-     //Find Form
-     openDefectLocationFindForm() {
+    //Find Form
+    openDefectLocationFindForm() {
         angular.element('#defectLocationQuery').modal('show');
         openDefectLocationFindForm(this);
-    }   
+    }
 
-    openSkillLevelFindFormModal(){
+    openSkillLevelFindFormModal() {
         angular.element("#skillLevelQuery").modal("show");
         openSkillLevelFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(selectedRowData){
+    loginIdFindFormGridClickOK(selectedRowData) {
         angular.element("#loginIdQuery").modal("hide");
-        if(selectedRowData && selectedRowData[0].loginId){
+        if (selectedRowData && selectedRowData[0].loginId) {
             this.specificcriteriadomain.queryObject[this.selectedField] = selectedRowData[0].loginId;
         }
     }

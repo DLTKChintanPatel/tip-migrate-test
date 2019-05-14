@@ -1,4 +1,4 @@
-// LINT_TAG 5A6C1BBC72102F76DC853C465371F499F6A7358A0A4754A24A73C4504DB1F716
+// LINT_TAG 87E017973C831C279A31CCEDE34EC6731A338EE97AFCAEC8568CD34FA2545ADB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -242,7 +242,9 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.setup();
     // ffo.appliesTo = applyModules;
     // angular.element( '#OperationFind' ).modal( 'show' );
+    // ffo.timeout(() => {
     angular.element('#ffoQueryTab').trigger('click');
+    // });
 }
 
 export default OperationFindFormController;
