@@ -1,4 +1,4 @@
-// LINT_TAG 4C870A8F00D693115D35C5522A0A3ADAA6A7A268C050A43BDA3F5A5FB30D5030
+// LINT_TAG F5A7E86D93E84C3691A0B1E3F330A8137E9F485244B1D46B0034BB34BA3B3D31
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -10,6 +10,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.scope = $scope;
+        this.$timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
@@ -23,6 +24,13 @@ class MdManufacturingPlanController extends masterDataController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        $scope.$on('LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        });
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
 
         if (this.objectIsEmpty(this.domain.mdSetup)) {
             this.getMdSetup();

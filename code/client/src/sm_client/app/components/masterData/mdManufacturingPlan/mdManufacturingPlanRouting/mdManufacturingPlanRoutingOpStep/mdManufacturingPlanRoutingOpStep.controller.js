@@ -6,36 +6,22 @@ import {gridAddRow, getGridInstance } from '../../../../grid/grid.controller';
 import $log from 'hlog';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
-    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingOpStepService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super("MdManufacturingPlanRoutingOpStep", dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingOpStepService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.domain = mdManufacturingPlanDomain;
+    constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, mdManufacturingPlanRoutingOpStepService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super("MdManufacturingPlanRoutingOpStep", dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.Scope = $scope;
-        // this.$stateParams = $stateParams;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
-        this.vari = this.dataService.returnLanguage();
-
         this.operationCodes = [];
         this.getOperationCodeDetailsListForMfg();
-
         this.opStepListGridData = [];
         this.gridListContainer = 'mfgRoutingStepGridListContainer';
         this.opStepListGenericName = 'mfgRoutingStepGridListGenericName';
-       
-
         if(this.domain.routingData && this.domain.routingData.operationSteps){
            this.opStepListGridData = this.domain.routingData.operationSteps; 
         }
-        
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
         this.continueModel = [];
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
 
         var self = this;
 
@@ -62,21 +48,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 angular.element('#generalRoutingOpWarningModal').modal('show');   
             }
          })
-
-         $scope.$on( 'tip:logout', () => {
-            $log.info("mdManufacturingPlanRoutingOpStep tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
-
     }
 
     calculateGOperationPks() {
@@ -318,7 +289,8 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     getListGridConfigs () {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanRoutingOpStepService.getListGridColumns(this.vari[0]);
+        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.mdManufacturingPlanRoutingOpStepService.getListGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

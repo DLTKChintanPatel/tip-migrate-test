@@ -1,12 +1,11 @@
-// LINT_TAG 4F63FFAD1536AEF8EA2207E395F6EC16D12453D0D82093AFC0111CAD5D3487BD
+// LINT_TAG 6419D6F0AD56D13403A785606AE376F2D88D1F9715DB1A26FAE2FDFB51956330
 'use strict';
 import MdManufacturingPlanRoutingController from './mdManufacturingPlanRouting.controller';
 
 class MdManufacturingPlanRoutingStateController extends MdManufacturingPlanRoutingController {
-    constructor ( dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout , messageDialogBoxService) {
-        super( 'mdManufacturingPlanRouting', dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingService ,$state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
+    constructor ( dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super( 'mdManufacturingPlanRouting', dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
     }
-
 }
 
 export default MdManufacturingPlanRoutingStateController;

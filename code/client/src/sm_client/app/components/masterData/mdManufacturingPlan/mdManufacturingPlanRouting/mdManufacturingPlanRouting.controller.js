@@ -1,4 +1,4 @@
-// LINT_TAG 325EE6B8E8FCFAF1CDECFE1D6F565676B4140070B6FE25363C9BBE4D793B9829
+// LINT_TAG CF2B8E636D5CF2AC9643761896972FD6ACF458C9C106244BA6E614F3AE751276
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -7,37 +7,13 @@ import { openMassUpdateWorkOrder } from '../../mdRouting/mdRoutingOpStep/massUpd
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class MdManufacturingPlanRoutingController extends MdManufacturingPlanController {
-    constructor ( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
-        this.domain = mdManufacturingPlanDomain;
+    constructor ( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super( name, dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
-        // this.$stateParams = $stateParams;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.returnLanguage();
         this.continueModelGen = [];
         this.selectRouteStepsGridContainer = "selectRouteStepsGridContainer";
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
-
         var self = this;
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "mdManufacturingPlanRouting tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                self.logout( true );
-            } else {
-                self.springlogout();
-            }
-        } );
         this.domain.routeScreenReadOnly = false;
         if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834 ) {
             this.domain.routeScreenReadOnly = true;
@@ -81,20 +57,22 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
-            console.log(data);
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (!data.data) {
-                    data.data = {};
+        if (params.planNumber && params.planRevision && params.businessUnit) {
+            this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                console.log(data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!data.data) {
+                        data.data = {};
+                    }
+                    this.domain.clonedRoutingData = angular.copy(data.data);
+                    this.domain.routingData = data.data;
+                    this.scope.$broadcast('ROUTING_CHANGED');
                 }
-                this.domain.clonedRoutingData = angular.copy(data.data);
-                this.domain.routingData = data.data;
-                this.scope.$broadcast('ROUTING_CHANGED');
-            }
-        });
+            });
+        }
     }
 
     getRouteCodeData(routeData) {

@@ -1,4 +1,4 @@
-// LINT_TAG 33AEF5364F3B3FA22D9219EF464DE8278E990A62076B50AE01230C11D366BE07
+// LINT_TAG A68718CE364397E1561E089F88D6EC76658E4D5A491DAADBBE52EEE2667356C
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -197,7 +197,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
 
     getListGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getListGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 200;
         gridConfig.wordWrapEnabled = true;

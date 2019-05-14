@@ -1,4 +1,4 @@
-// LINT_TAG 49717292F3DD2E01EC1569C55CF1A008721E11B0FDC6883206C579490E802753
+// LINT_TAG 53BA67CDC64051859452957774DA31764A8DB91323BD1BB3E6B258E096BC385A
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -14,50 +14,17 @@ import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm
 class MdManufacturingPlanApprovalController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanApprovalService, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
         super('mdManufacturingPlanApprovals', dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.domain = mdManufacturingPlanDomain;
         let self = this;
-
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-        this.vari = this.dataService.returnLanguage();
-        this.dataService = dataService;
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
         this.$scope = $scope;
         this.$compile = $compile;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
-        this.$timeout = $timeout;
-        this.messageDialogBoxService = messageDialogBoxService;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
-        });
-
-        $scope.$on('LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        if (this.vari[0]) {
-            this.vari[0] = this.vari[0];
-        } else {
-            this.vari = this.dataService.returnLanguage();
-        }
-        $scope.$on('tip:logout', () => {
-            $log.info("gaApprovals tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
         });
 
         this.getMdSetup();
@@ -163,16 +130,19 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             "authorizedOnly": this.authorizedOnly,
             "businessUnit":   this.businessUnit
         };
-        this.gaApprovalsGridData = this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
-                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
-                }
-            });
+
+        if (param.planNumber && param.planRevision) {
+            this.gaApprovalsGridData = this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                    }
+                });
+        }
     }
 
     getApprovalsGridConfig(vari) {

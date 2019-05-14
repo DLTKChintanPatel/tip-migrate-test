@@ -1,4 +1,4 @@
-// LINT_TAG 640DD79B92C157A14112518490589DF8092EEF2EAEEA9FD4FA2C4484B2E286E3
+// LINT_TAG 6FF2D1CB479E7155A35387667B2E6C772597F6872E359FDC6EBA70BA3923285
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -24,6 +24,7 @@ class GaApprovalsController extends ComponentController {
         this.moduleInfo = this.parentVm.moduleInfo;
         this.$timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
+        let self = this;
 
         this.$onInit = ()=>{
             this.activate();
@@ -32,16 +33,17 @@ class GaApprovalsController extends ComponentController {
             this.activate();
         });
 
-        let self = this;
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
 
-        if ( this.vari[0] ) {
-            this.vari[0] = this.vari[0];
-        } else {
-            this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "gaApprovals tip:logout" );
             this.removeOrAddListeners( false );
@@ -142,7 +144,8 @@ class GaApprovalsController extends ComponentController {
                 } else {
                     this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                     this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
-                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                    //When user reload the page then vari is null that's why we are passing empty object to prevent exception
+                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
                 }
             } );
     }

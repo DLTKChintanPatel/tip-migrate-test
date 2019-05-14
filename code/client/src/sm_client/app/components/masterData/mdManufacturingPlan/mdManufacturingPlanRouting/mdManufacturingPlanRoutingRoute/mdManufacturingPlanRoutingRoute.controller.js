@@ -4,15 +4,10 @@ import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.
 import $log from 'hlog';
 
 class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRoutingController {
-    constructor ( dataService, mdManufacturingPlanDomain,  mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super("MdManufacturingPlanRoutingRoute", dataService, mdManufacturingPlanDomain, mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
-        this.domain = mdManufacturingPlanDomain;
+    constructor ( dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService,  mdManufacturingPlanRoutingRouteService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
+        super("MdManufacturingPlanRoutingRoute", dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.Scope = $scope.vm;
-        // this.$stateParams = $stateParams;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
-        this.vari = this.dataService.returnLanguage();
         if ( this.domain.routingData ) {
             this.gRouteCode = this.domain.routingData.gRouteCode;
         } else {
@@ -20,10 +15,6 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
         }
 
         this.historyRecord = [];
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
-        }
         if(this.domain.newRouteRecord) {
             this.domain.routeRecordEdited = true;
         }
