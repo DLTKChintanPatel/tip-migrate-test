@@ -1,4 +1,4 @@
-// LINT_TAG 6B57C493DB1ADA070CE946D2DEDD7E530419181CE5960BF05F74BB800C05217E
+// LINT_TAG D854CA74D3CDB3A7DF2C3A0D539316DC22F9ACED0D550B82DF0A1061334B6D02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
@@ -729,6 +731,22 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getSnTransHistForWoStep", method = RequestMethod.PUT)
+    public SnTransHistReponseDTO getSnTransHistForWoStep(@RequestBody GetGSerialAssignRecordsRequestDTO req) {
+        SnTransHistReponseDTO response = null;
+        try {
+            if (req != null) {
+                response = shopFloorService.getSnTransHistForWoStep(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SnTransHistReponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

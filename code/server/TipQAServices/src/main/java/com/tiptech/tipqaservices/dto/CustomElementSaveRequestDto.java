@@ -1,4 +1,4 @@
-// LINT_TAG AF599711458C0C9C8182BE3F726EC735B27F5356DA062F67723461FAE161F772
+// LINT_TAG B592082929321317568426DF307DCFB68DC59D76DEC91AE1C1141545E18E9BE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ import java.util.List;
 
 public class CustomElementSaveRequestDto extends BaseDTO {
     
-    private List<CustomElementDataDTO> customElementsData;
+    private List<SnCustomElementDataDTO> customElementsData;
     private String loginId;
     private long moduleSn;
     private String workOrder;
@@ -28,11 +28,11 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private long moduleFk;
     private long moduleRev;
 
-    public List<CustomElementDataDTO> getCustomElementsData() {
+    public List<SnCustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
     }
 
-    public void setCustomElementsData(List<CustomElementDataDTO> customElementsData) {
+    public void setCustomElementsData(List<SnCustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
     }
 

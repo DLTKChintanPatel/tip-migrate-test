@@ -1,4 +1,4 @@
-// LINT_TAG FA0991D19762D1D2707576C0EE0FC27B6CF356292C7E5BCB8CADA42BA60104BE
+// LINT_TAG E0495EC50877D406BC026048642DA5029FCADAC68FC683713EEAB680ACA806F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -92,6 +93,8 @@ import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
@@ -108,6 +111,7 @@ import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
@@ -358,41 +362,45 @@ public class ShopFloorService {
             //Contains all custom elements for current row
             Map<Long, CustomElementDTO> customElementsMap = new HashMap<>();
             for(CustomElementDTO elementDto : customElementResponse.getElements()){
-                customElementsMap.put(elementDto.getElementId(), elementDto);
+                if("O".equals(elementDto.getDataCaptureLevel())) {  //No need to display piece level elements in work order list screen
+                    customElementsMap.put(elementDto.getElementId(), elementDto);
+                }
             }
-            for(CustomElementDTO elementDto : customElementResponse.getElements()){                    
-                OperationCustomElement operationCustomElement = new OperationCustomElement();
-                operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
-                operationCustomElement.setElementType(String.valueOf(elementDto.getElementType()));
-                operationCustomElement.setDisplayName(String.valueOf(elementDto.getLabel()));
-                customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
-                //Create columns for custom elements
-                if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
-                    //if not timeControlled
-                    if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader")) {
-                        CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
-                        customDataField.setElementId(String.valueOf(elementDto.getElementId()));
-                        customDataField.setDisplayName(elementDto.getLabel());
-                        customDataFields.put(String.valueOf(elementDto.getElementId()), customDataField);
-                    } else if (elementDto.getElementType().equals("timeControlled")) {
-                        //if timeControlled
-                        timeControlledElements.add(elementDto.getElementId());
-                        CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
-                        customDataFields.put("timeDuration", timeDuration); 
-                        CustomDataFieldDTO startTime = new CustomDataFieldDTO("startTime", "Start Time");
-                        customDataFields.put("startTime", startTime); 
-                        CustomDataFieldDTO endTime = new CustomDataFieldDTO("endTime", "End Time");
-                        customDataFields.put("endTime", endTime); 
-                        CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
-                        customDataFields.put("elapsedTime", elapsedTime); 
-                        CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
-                        customDataFields.put("remainingTime", remainingTime); 
-                        CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
-                        customDataFields.put("duration", duration);   
-                    }
-                } else {
-                    if(elementDto.getElementType().equals("timeControlled")) {
-                        timeControlledElements.add(elementDto.getElementId());   
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){
+                if("O".equals(elementDto.getDataCaptureLevel())) {  //No need to display piece level elements in work order list screen
+                    OperationCustomElement operationCustomElement = new OperationCustomElement();
+                    operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
+                    operationCustomElement.setElementType(String.valueOf(elementDto.getElementType()));
+                    operationCustomElement.setDisplayName(String.valueOf(elementDto.getLabel()));
+                    customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
+                    //Create columns for custom elements
+                    if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
+                        //if not timeControlled
+                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader")) {
+                            CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
+                            customDataField.setElementId(String.valueOf(elementDto.getElementId()));
+                            customDataField.setDisplayName(elementDto.getLabel());
+                            customDataFields.put(String.valueOf(elementDto.getElementId()), customDataField);
+                        } else if (elementDto.getElementType().equals("timeControlled")) {
+                            //if timeControlled
+                            timeControlledElements.add(elementDto.getElementId());
+                            CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
+                            customDataFields.put("timeDuration", timeDuration);
+                            CustomDataFieldDTO startTime = new CustomDataFieldDTO("startTime", "Start Time");
+                            customDataFields.put("startTime", startTime);
+                            CustomDataFieldDTO endTime = new CustomDataFieldDTO("endTime", "End Time");
+                            customDataFields.put("endTime", endTime);
+                            CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
+                            customDataFields.put("elapsedTime", elapsedTime);
+                            CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
+                            customDataFields.put("remainingTime", remainingTime);
+                            CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
+                            customDataFields.put("duration", duration);
+                        }
+                    } else {
+                        if(elementDto.getElementType().equals("timeControlled")) {
+                            timeControlledElements.add(elementDto.getElementId());
+                        }
                     }
                 }
             }
@@ -401,7 +409,7 @@ public class ShopFloorService {
             allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
             customDataSegmentsResponse = new HashMap<>(customDataSegments);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
-                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, allElementsByWo, row.getBusinessUnit());
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit());
                 Map<String, SnCustomData> savedDataMap = new HashMap<>();
                 for (SnCustomData dataByElement : savedData) {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
@@ -1728,10 +1736,11 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        for(String serialNumber: request.getSerialNumbers()){
+        for(int i = 0; i< request.getSerialNumbers().size(); i++){
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
+            String serialNumber = request.getSerialNumbers().get(i);
             SnTransCurr snTransCurrRecord = null;
             snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
             if(!isNull(snTransCurrRecord)){
@@ -1746,7 +1755,12 @@ public class ShopFloorService {
                 snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
                 snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
                 snTransCurrRecord.setDateCodeQuantity(1L);
-                snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
+                SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
+                //Update SnCustomData
+                if(transactionRecord.getSnTransHistSn() != null) {
+                    boolean clearData = (i == request.getSerialNumbers().size() - 1);
+                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData);
+                }
             }
         }
         this.updateSnTransToSpecificInstructionRelation(request);
@@ -1754,10 +1768,21 @@ public class ShopFloorService {
         return response;
     }
 
+    public SnTransHistReponseDTO getSnTransHistForWoStep(GetGSerialAssignRecordsRequestDTO request) {
+        SnTransHistReponseDTO response = new SnTransHistReponseDTO();
+        List<SnTransHist> snTransRecords = snProcDAO.getSnTransHistForWoStep(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
+        response.setSnTransHist(snTransRecords);
+        return response;
+    }
+
     private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = null;
         SnTransHist  snTransHistRecord = new SnTransHist();
-        saveSnTransHistRecordForWo(snTransHistRecord, request, "");
+        Long snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "");
+        //Update SnCustomData
+        if(snTransHistSn != null) {
+            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), true);
+        }
         response = performCompletionUpdates(request);
         return response;
     }
@@ -1866,7 +1891,7 @@ public class ShopFloorService {
         }
     }
 
-    private void saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
+    private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
         snTransHistRecord.setAccepted("F");
         snTransHistRecord.setAttachmentGrp(0);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
@@ -1956,7 +1981,7 @@ public class ShopFloorService {
         snTransHistRecord.setWhoUidConfirmed(null);
         snTransHistRecord.setWorkCenter(request.getCurrentWoOperationStep().getWorkCenter());
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
-        snProcDAO.saveSnTransHist(snTransHistRecord);
+        return snProcDAO.saveSnTransHist(snTransHistRecord);
     }
     
     private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
@@ -2040,7 +2065,10 @@ public class ShopFloorService {
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
 
         BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
-        updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
+        if(toolRecord != null) {
+            req.setToolNumDesc(toolRecord.getToolNumDesc());
+        }
         resp.setSfeToolUsageDTO(req);  //return new values to caller.
         return resp;
     }
@@ -2052,14 +2080,15 @@ public class ShopFloorService {
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
 
-    public void updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+    public GtMaster updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
 
         req.setModule("SN");
         req.setDateUsed(dateUtils.getCurrentDBDate());
-        toolUsageService.update(ToolUpdateType.Tool, req);
+        GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req);
+        return toolRecord;
     }
 
 
@@ -2529,6 +2558,7 @@ public class ShopFloorService {
         stepsRequestDTO.setAlternate(routeCode.getAlternate());
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
         stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
+        stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
         stepsRequestDTO.setrStatus("A");
         List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
         for (GWorkOrders workOrder : workOrderList) {

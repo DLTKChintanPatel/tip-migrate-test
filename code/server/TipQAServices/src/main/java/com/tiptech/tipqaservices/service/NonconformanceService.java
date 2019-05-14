@@ -2374,7 +2374,7 @@ public class NonconformanceService {
 
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     createNcFromAnyModule(req,ncRecord);
-                    
+
                     //Save childNcsn in ncLine/ncLineD items on creation of child NC
                     if(req.isCreateFromDiscrepancy()){
                         Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
@@ -2402,7 +2402,7 @@ public class NonconformanceService {
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, ((userInfo != null && userInfo.getLoginId() != null) ? userInfo.getLoginId() : req.getLoginId()), 
                             ((userInfo != null && userInfo.getBusinessUnit() != null)? userInfo.getBusinessUnit() : req.getBusinessUnit()));
-                    
+
                 }
                 else if(req.isIsNcUpdating()){
                     if(req.isIsPaCommentsUpdating()){

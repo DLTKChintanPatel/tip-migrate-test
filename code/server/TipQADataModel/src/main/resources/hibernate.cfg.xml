@@ -644,5 +644,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SpcMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostSerialAssignments.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/ServiceRegistry.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/MessageJob.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

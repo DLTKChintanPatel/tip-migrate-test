@@ -1,4 +1,4 @@
-// LINT_TAG 5F55CA0FB227AAF00742D16C7708252D3F2B37C5BDBF5869B48D42DDA362E2DD
+// LINT_TAG AAF058DAC41F836B573C020C58E62111D3AEE88FA0201FFCC31FAD2441D9463D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.util.List;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -58,19 +59,28 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String businessUnit) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("snsn", snsn));
+        if(!StringHelper.isNullorEmpty(serialNum)) {
+            maxRevisionQuery.add(Restrictions.eq("serialNum", serialNum));
+        }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("snsn", snsn));
+        if(!StringHelper.isNullorEmpty(serialNum)) {
+            cr.add(Restrictions.eq("serialNum", serialNum));
+        }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
+        if(!isNull(result)) {
+           session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
+        }
         return result;
     }
     
@@ -263,25 +273,36 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-     public List<SnCustomData> getSnCustomElementsData(long snsn, List<Long> elementIdList, String businessUnit) {
+     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
                         "LEFT JOIN SN_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
-                        "AND A.SNSN        = B.SNSN\n");
+                        "AND A.SNSN        = B.SNSN\n" +
+                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.SNSN = :snsn \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit\n");          
+                        "AND A.BUSINESS_UNIT = :businessUnit\n");
+        if(snTransHistSn != 0) {
+//            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
+//            sql.append("AND A.SNSN = 0 \n");
+              sql.append("AND (A.SNSN = :snsn AND A.SN_TRANS_HIST_SNSN = 0 AND A.SERIAL_NUM IS NOT NULL) OR (A.SNSN = 0 AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn) \n");
+        } else {
+            sql.append("AND A.SNSN = :snsn \n");
+        }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnCustomData.class);
-        query.setParameter("snsn", snsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("elementIdList", elementIdList);
+        if(snTransHistSn != 0) {
+            query.setParameter("snTransHistSnsn", snTransHistSn);
+        }
+        query.setParameter("snsn", snsn);
+
         List<SnCustomData> result = query.list();
         return result;
     }

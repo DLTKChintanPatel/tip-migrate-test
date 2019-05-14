@@ -1,3 +1,4 @@
+// LINT_TAG 61522ABC4AE07B7BC2ED9F43B7B1ADE5136D261EE87AAB8047ADB91CD7EC8735
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
@@ -7,7 +8,6 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -108,11 +108,10 @@ public class ToolUsageService {
         update(ToolUpdateType.Inspection, req);            
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
-        
         return resp;
     }    
 
-    public void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception {
+    public GtMaster update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
@@ -139,6 +138,7 @@ public class ToolUsageService {
                 updateGtPM(gtPM, req);
             }        
         }
+        return gtMaster;
     }
     
     private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
@@ -199,7 +199,7 @@ public class ToolUsageService {
             long totalNumUses = gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() : 0L;
             gtMaster.setTotalNumUses(totalNumUses + 1L);
             if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && gtMaster.getCalUses() != null && gtMaster.getFrequency() != null){
-                if(gtMaster.getCalUses() >= gtMaster.getFrequency()){
+                if(gtMaster.getCalUses() >= gtMaster.getFrequency()){   //NOPMD
                     gtMaster.setCalDueDate(currentDBDate);
                 }
             }

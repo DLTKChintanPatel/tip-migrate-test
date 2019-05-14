@@ -1,4 +1,4 @@
-// LINT_TAG A90D7F3298C9D741222A9CD5654454EFEC9CC42F9A8544EB4AFAF13D332846C1
+// LINT_TAG DFF3776C1B605ABB13811B2E4CC9FE5D1198AF2FB2279F93D3685A762C4C86C6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -769,8 +769,13 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<String> caTypesToCreate = securityDAO.getUserCATypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("CATypesCreate", caTypesToCreate);
+            
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, module);
 
         response.setCaTypes(caTypes);
