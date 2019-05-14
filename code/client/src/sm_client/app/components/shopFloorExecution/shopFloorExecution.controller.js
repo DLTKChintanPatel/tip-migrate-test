@@ -1,4 +1,4 @@
-// LINT_TAG 807C1BCD58FC7F73FC28A329FE53CFD3EBFF4C872889B8C29E4F7DAA49F7D535
+// LINT_TAG C378C37AEF76B3FA25815064C11D5714EAE23982A6EEBE93634A3051FAF6A947
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1810,7 +1810,7 @@ class ShopFloorExecutionController extends ComponentController {
                         //Don't do anything
                     } else {
                         //If there is 5 piece non serilized work order and 3 qty are completed then don't aloow editing of row 1, 2 and 3. Only row 4 and 5 should be editable
-                        e.cancel = true; 
+                        e.cancel = true;
                     }
                 }
             }
@@ -2503,18 +2503,21 @@ class ShopFloorExecutionController extends ComponentController {
                             if (completeAll) {
                                 if (this.serialNumbers.length > 0) {
                                     this.completionQty = this.serialNumbers.length;
-                                    this.checkForDispositions(this.serialNumbers);
+                                    this.completionSerialNumbersValidation(this.serialNumbers);
                                 }
                             } else {
                                 angular.element("#serialCompletionModal").modal("show");
                             }
                         } else {
                             // Nonserializes WO
-                            if (completeAll) {
-                                this.getCompletionQty(completeAll);
-                                this.nonSerializedCompleteClickOk();
-                            } else {
-                                this.nonSerializedCompletionModalOpen();
+                            if (!this.priorStepOrdersIncomplete()) {
+                                //Proceed
+                                if (completeAll) {
+                                    this.getCompletionQty(completeAll);
+                                    this.nonSerializedCompleteClickOk();
+                                } else {
+                                    this.nonSerializedCompletionModalOpen();
+                                }
                             }
                         }
                     }
@@ -2570,7 +2573,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if (serialNumberList.length > 0) {
             this.completionQty = serialNumberList.length;
-            this.checkForDispositions(serialNumberList);
+            this.completionSerialNumbersValidation(serialNumberList);
         }
     }
 
@@ -2847,6 +2850,57 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.resolve();
         }
         return deferred.promise;
+    }
+
+    completionSerialNumbersValidation(serialNumberList) {
+        $log.info("clockOnValidateSerialNumbers");
+        let currentOp = this.domain.currentOperationInfo;
+        var params = {
+            "workOrder":     this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit":  this.userData.businessUnit,
+            "operation":     currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
+            "subStepOrder":  currentOp.woOperationStepRecord.stepOrderSub,
+            "serialNumbers": serialNumberList,
+        };
+        let nextIdx = 1 + this.domain.opGridResults.indexOf(currentOp.woOperationStepRecord);
+        let nextOp = this.domain.opGridResults[nextIdx];
+        if (nextOp) {
+            params.nextOperation = nextOp.operationCode;
+            params.nextStepOrder = nextOp.stepOrder;
+            params.nextStepOrderSub = nextOp.stepOrderSub;
+        }
+        var self = this;
+        this.dataService.clockOnValidation(params).then(data => {
+            if (data.data.message) {
+                self.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#warningModalParent').modal('show');
+            } else {
+                self.domain.currentOperationInfo.operation.serialValidate = data.data;
+                if (self.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0) {
+                    self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
+                    angular.element('#warningModalParent').modal('show');
+                } else {
+                    if (self.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
+                        self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
+                        this.serialsForExtendCheck = serialNumberList;
+                        angular.element("#serialValidationYesNoModal").modal("show");
+                    } else if (self.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (data.data.openNcList.length > 0)) {
+                        self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.data.openNcList.toString());
+                        angular.element("#warningModalParent").modal("show");
+                    } else {
+                        //Proceed
+                        this.checkForDispositions(serialNumberList);
+                    }
+                }
+            }
+        });
+    }
+
+    serialValidateYesClick() {
+        //Proceed
+        angular.element("#serialValidationYesNoModal").modal("hide");
+        this.checkForDispositions(this.serialsForExtendCheck);
     }
 
     checkForToolUsage() {

@@ -554,9 +554,9 @@ class DataService {
         return this.doPut('ip/inspectDetail', qryParms);
     }
 
-    // getIpSetup(qryParms) {
-    //     return this.doPut('ip/setup', qryParms);
-    // }
+    getIpSetup(qryParms) {
+        return this.doPut('ip/setup', qryParms);
+    }
 
     createIpRecord(params) {
         return this.doPut('ip/create', params);
@@ -4415,9 +4415,9 @@ class DataService {
         return this.doPut('ri/queryRiFai', params);
     }
 
-    // getIpSetup() {
-    //     return this.doPut('ip/ipSetup');
-    // }
+    getIpSetup() {
+        return this.doPut('ip/ipSetup');
+    }
 
     saveFirstReceipt(params) {
         return this.doPut('fai/saveFirstReceipt', params);
