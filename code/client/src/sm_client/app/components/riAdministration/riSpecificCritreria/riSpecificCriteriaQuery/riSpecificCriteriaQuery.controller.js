@@ -1,4 +1,4 @@
-// LINT_TAG D3C9DD0EB686CE2BCA9DB57C53661CBD5E0CE0EA2653A1807DCD7C284B5E6191
+// LINT_TAG 4F475BC68F6A9F91EF4FF483D6AEFB0667CFD55C4BCA1EDB14179E2150625E35
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -141,11 +141,11 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
         openOperationFindForm( this, findFormParams );
-        angular.element( '#operationQuery' ).modal( 'show' );
+        angular.element( '#OperationFind' ).modal( 'show' );
     }
 
     selectOperationFind ( rowData ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
+        angular.element( '#OperationFind' ).modal( 'hide' );
         this.domain.queryObject.operationCode = rowData[0].operationCode;
     }
 

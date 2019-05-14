@@ -1,4 +1,4 @@
-// LINT_TAG 64DA18AE221F087CBE21FCF7A3775A4ACC4FE8C61EB27866FE1DFD05260457B6
+// LINT_TAG CE4322C85A1440A84B609F53D204287DFDA4C6D1C04E8122CD96554253C983BC
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -341,7 +341,7 @@ class ncReportsParetoController extends ncReportsController {
     }
 
     openOperationFindForm () {
-        angular.element( '#operationQuery' ).modal( 'show' );
+        angular.element( '#OperationFind' ).modal( 'show' );
         let params = {
             "appliesTo": "NC"
         };
@@ -349,7 +349,7 @@ class ncReportsParetoController extends ncReportsController {
     }
 
     operationFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
+        angular.element( '#OperationFind' ).modal( 'hide' );
         this.record.operationCode = selectedRow[0].operationCode;
     }
 
