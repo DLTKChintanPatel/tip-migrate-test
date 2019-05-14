@@ -1,4 +1,4 @@
-// LINT_TAG 7B9934C557E5AC33E0B73248407D18AF31EFBE6BCBD264D3ED0C27953843186A
+// LINT_TAG C74FF47FD3A7A156AE3989C70B6F26C611A7E200365A7E3EA36D85FB43FA851F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import java.util.List;
 
 /**
@@ -14,7 +15,16 @@ import java.util.List;
  */
 public class GtAssetinventoryResponseDTO extends BaseDTO{
     private List<assetInventoryDTO> inventoryList;
+    private List<GtMaster> gtMasterList;
 
+    public List<GtMaster> getGtMasterList() {
+        return gtMasterList;
+    }
+
+    public void setGtMasterList(List<GtMaster> gtMasterList) {
+        this.gtMasterList = gtMasterList;
+    }
+    
     public List<assetInventoryDTO> getInventoryList() {
         return inventoryList;
     }

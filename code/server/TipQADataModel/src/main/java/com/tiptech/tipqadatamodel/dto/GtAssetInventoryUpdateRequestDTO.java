@@ -1,4 +1,4 @@
-// LINT_TAG 96495986F2AD5832A38181370CCE3A521C3F24868AB77EC7F02D8549D4438E55
+// LINT_TAG 65B1FF6EE525EAB9D661E838E2BD1A152B834A248275C7FB8AA53F1E834CA950
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,15 @@ public class GtAssetInventoryUpdateRequestDTO extends BaseRequestDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date invRefDocDate;
+    private String toolOptions;
+
+    public String getToolOptions() {
+        return toolOptions;
+    }
+
+    public void setToolOptions(String toolOptions) {
+        this.toolOptions = toolOptions;
+    }
 
     public String getInvRefDoc() {
         return invRefDoc;
