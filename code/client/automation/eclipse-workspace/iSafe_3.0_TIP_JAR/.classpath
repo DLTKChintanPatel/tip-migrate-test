@@ -35,7 +35,6 @@
 	<classpathentry kind="lib" path="ext/POI/poi-ooxml-schemas-4.0.1.jar"/>
 	<classpathentry kind="lib" path="ext/POI/poi-scratchpad-4.0.1.jar"/>
 	<classpathentry kind="lib" path="ext/POI/xmlbeans-3.0.2.jar"/>
-	<classpathentry kind="lib" path="ext/iSAFE_3.0_TIP_02132019.jar"/>
 	<classpathentry kind="lib" path="ext/har-reader-2.1.3.jar"/>
 	<classpathentry kind="lib" path="ext/json-lib-2.0-jdk15.jar"/>
 	<classpathentry kind="lib" path="ext/com.fasterxml.jackson.databind.jar"/>

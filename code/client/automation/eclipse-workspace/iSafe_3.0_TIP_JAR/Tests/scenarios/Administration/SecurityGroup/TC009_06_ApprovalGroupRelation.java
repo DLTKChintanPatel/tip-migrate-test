@@ -130,13 +130,15 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 
 		//WR-V-35484-0140.08
 		testStepInfo("WR-V-35484-0140.08");
+		//Gnanasekar 
+		administration.clickOnApprovalGroupFindFormRow("Appr Grp", "PURCH");
 		administration.clickOnRow("Appr Grp", "PURCH");
 		clickOnConfigurationButton("tab_secGrpToApproval","Delete");
 		clickOnButton("Yes");
 
 
 		//WR-V-35484-0140.09
-		testStepInfo("WR-V-35484-0140.09");
+		/*	testStepInfo("WR-V-35484-0140.09");
 		clickOnConfigurationButton( "tab_secGrpToApproval","New");
 		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Save");
 		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Cancel");
@@ -160,7 +162,7 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		administration.verifyFindFormDataNotPresent();
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
-
+*/
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

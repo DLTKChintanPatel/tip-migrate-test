@@ -4891,10 +4891,10 @@ public void ncTypemenus(String value) {
 			String btn_Ok = "Button#xpath=//button[@id='ok']";
 
 			if (isElementPresent(popup)) {
-				testStepPassed(fileName + " Pop up displayed");
+				//testStepPassed(fileName + " Pop up displayed");
 				clickOn(btn_Ok);
 			} else {
-				testStepFailed(fileName + " Popup not displayed");
+				//testStepFailed(fileName + " Popup not displayed");
 			}
 		}
         	catch(Exception e) {
@@ -5193,7 +5193,7 @@ public void relaseNumber() {
 			{
 				attachementLinkbutton();
 				uploadAttachment(option, fieldValue);
-				verifyFileMayInsert(fileName);
+				//verifyFileMayInsert(fileName);
 			}
 
 		} catch (Exception e) {

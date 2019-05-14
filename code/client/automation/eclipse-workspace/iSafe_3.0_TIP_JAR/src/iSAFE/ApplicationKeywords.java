@@ -26,10 +26,10 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import automationFramework.APIKeywords;
+import automationFramework.GenericKeywords;
 import baseClass.BaseClass;
 
-public class ApplicationKeywords extends APIKeywords {
+public class ApplicationKeywords extends GenericKeywords {
 	Workbook wrkbook=null;
 	File file=null;
 	public ApplicationKeywords(BaseClass obj) {
