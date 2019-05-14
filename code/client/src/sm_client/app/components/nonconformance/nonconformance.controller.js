@@ -1,4 +1,4 @@
-// LINT_TAG 62D37BD96CD7D5DDA7672ED5DBEB575647DC5BE28CCB5AE82C7D99CA9343DD11
+// LINT_TAG 33E309C25410816522A77797A20831C8613883469FEB0D7473A09F62E716F116
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,10 +497,6 @@ class NonconformanceController extends ComponentController {
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
             this.ncscope.$broadcast('NC_RECORD_CHANGED');
         } else {
-            this.domain.clear();
-            this.domain.isNcUpdating = false;
-            this.domain.isNcCreating = false;
-            this.domain.isNcCreateInit = false;
             this.navigateToPage('nclist');
         }
     }
