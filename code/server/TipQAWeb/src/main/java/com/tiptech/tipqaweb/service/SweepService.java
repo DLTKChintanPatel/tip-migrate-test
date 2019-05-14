@@ -1,10 +1,8 @@
-// LINT_TAG F1C54AC315DFEDB0D16F59EC12B6B09EEF2DC4AEAB8613A5F14AC7E9CDEDA2B1
+// LINT_TAG B30F41AAEC0F54DC6CB2EFA21B04EB02C92641B9124539BFCA9012BE14460B12
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -18,7 +16,6 @@ import java.util.List;
 @Service(value = "SweepService")
 @EnableScheduling
 public class SweepService implements Runnable {
-    private final static Logger logger = LogManager.getLogger(HeartbeatService.class);
     private final ServiceRegistryDAO serviceRegistryDAO;
 
     @Autowired
@@ -31,10 +28,11 @@ public class SweepService implements Runnable {
     public void run() {
         List<ServiceRegistry> nodes;
         nodes = serviceRegistryDAO.getOrphanNodes(60);
-        try {
-            serviceRegistryDAO.removeNodes(nodes);
-        } catch (Throwable e) {
-            logger.error(e);
+
+        if (nodes.isEmpty()) {
+            return;
         }
+
+        serviceRegistryDAO.removeNodes(nodes);
     }
 }

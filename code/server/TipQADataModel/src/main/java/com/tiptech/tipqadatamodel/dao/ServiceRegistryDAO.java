@@ -1,4 +1,4 @@
-// LINT_TAG FBF775F173C13734451AA2AD57023250318C3E8F3A6A45590E5C1696955D1FA2
+// LINT_TAG 307991D81370A88A137C6527C317478710F986EEAF5D4BA44D48F27E2C42A35F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
@@ -53,19 +53,19 @@ public class ServiceRegistryDAO {
         return entity.getId();
     }
 
-    public long renewNode(String id) {
+    public Date renewNode(String id) {
         Session session;
         ServiceRegistry entity;
-        long time;
+        Date time;
 
         session = sessionFactory.getCurrentSession();
         entity = session.get(ServiceRegistry.class, id);
 
         if (Objects.isNull(entity)) {
-            return 0L;
+            throw new IllegalArgumentException();
         }
 
-        time = new Date().getTime();
+        time = new Date();
         entity.setUpdatedAt(time);
         session.update(entity);
 
@@ -89,7 +89,7 @@ public class ServiceRegistryDAO {
         session = sessionFactory.getCurrentSession();
         query = session.createQuery(
                 criteriaQuery.select(root).where(
-                        criteriaBuilder.lessThan(root.get("updatedAt"), lowerBound)
+                        criteriaBuilder.lessThan(root.get("updatedAt"), new Date(lowerBound))
                 )
         );
 

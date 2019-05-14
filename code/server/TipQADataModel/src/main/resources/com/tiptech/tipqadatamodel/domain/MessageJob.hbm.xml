@@ -13,10 +13,10 @@
             <column length="20" name="TOPIC" not-null="true"/>
         </property>
         <property name="message" type="string">
-            <column length="200" name="MSG" not-null="true"/>
+            <column length="100" name="MSG" not-null="true"/>
         </property>
-        <property name="createdAt" type="long">
-            <column length="200" name="CREATED" precision="10" scale="0" not-null="true"/>
+        <property name="createdAt" type="timestamp">
+            <column name="CREATED" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

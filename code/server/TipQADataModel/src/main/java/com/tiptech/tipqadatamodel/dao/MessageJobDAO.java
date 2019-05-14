@@ -1,4 +1,4 @@
-// LINT_TAG FF9C4683614A4C7F56C7C24DA5E85D86928B923837EBD582D6900CB23459280F
+// LINT_TAG 5A5E98F21EBA2048A66AD5030F55EC1EAFA0604C4E05C659D07EE98BFB1DBBB4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.MessageJob;
@@ -61,7 +61,7 @@ public class MessageJobDAO {
         Session session;
 
         job.setId(UUID.randomUUID().toString());
-        job.setCreatedAt(new Date().getTime());
+        job.setCreatedAt(new Date());
 
         session = sessionFactory.getCurrentSession();
         session.save(job);

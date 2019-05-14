@@ -1,10 +1,12 @@
-// LINT_TAG CB7E0E13951603C6947911C587C6F154CA96B8A46A34D0C2DC898F02D275797B
+// LINT_TAG 8E4CDA23030404D78841626C0B938CB5A752B0BEDDAA626B09BC84F3DC9E516E
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.Date;
 
 /**
  * @author touhid
@@ -18,7 +20,7 @@ public class MessageJob {
     private String nodeId;
     private String topic;
     private String message;
-    private long createdAt;
+    private Date createdAt;
 
     public MessageJob(String id) {
         this.setId(id);

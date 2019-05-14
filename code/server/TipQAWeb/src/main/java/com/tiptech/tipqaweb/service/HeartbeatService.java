@@ -1,4 +1,4 @@
-// LINT_TAG 8A8DDBEC7384599B81A09D42DC6CF2365BC85D1AA33FE044E46C1BD306A4616C
+// LINT_TAG 7FE13987EE9498532ED7D0AB496E2826CEAA7A065AF9F6A84AB9F3087CD57DBA
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+
+import java.util.Date;
 
 /**
  * @author touhid
@@ -31,7 +33,7 @@ public class HeartbeatService implements Runnable {
     @Override
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
-        long updatedAt;
+        Date updatedAt;
 
         updatedAt = serviceRegistryDAO.renewNode(generatedId);
         logger.info(updatedAt);

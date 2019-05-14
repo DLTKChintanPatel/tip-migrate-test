@@ -6,11 +6,11 @@
         <id name="id" type="string">
             <column name="ID" length="50" not-null="true"/>
         </id>
-        <property name="createdAt" type="long">
-            <column precision="10" scale="0" name="CREATED"/>
+        <property name="createdAt" type="timestamp">
+            <column name="CREATED"/>
         </property>
-        <property name="updatedAt" type="long">
-            <column precision="10" scale="0" name="UPDATED"/>
+        <property name="updatedAt" type="timestamp">
+            <column name="UPDATED"/>
         </property>
     </class>
 </hibernate-mapping>

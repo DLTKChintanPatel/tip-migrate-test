@@ -1,8 +1,10 @@
-// LINT_TAG 5311D66D0DFEDD6AD7559126DD94DB56DEDCC4FD2147C0858AECFA5F486A1FAB
+// LINT_TAG 7753889E6A2BE0AAFCE9F258BE1B07403CE95F9686F98560D26019D7D709C4FC
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.Date;
 
 
 /**
@@ -12,6 +14,6 @@ import lombok.Setter;
 @Setter
 public class ServiceRegistry {
     private String id;
-    private long createdAt;
-    private long updatedAt;
+    private Date createdAt;
+    private Date updatedAt;
 }
