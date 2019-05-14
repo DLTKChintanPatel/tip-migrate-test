@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import java.util.List;
 
 /**
@@ -14,7 +15,16 @@ import java.util.List;
  */
 public class GtAssetinventoryResponseDTO extends BaseDTO{
     private List<assetInventoryDTO> inventoryList;
+    private List<GtMaster> gtMasterList;
 
+    public List<GtMaster> getGtMasterList() {
+        return gtMasterList;
+    }
+
+    public void setGtMasterList(List<GtMaster> gtMasterList) {
+        this.gtMasterList = gtMasterList;
+    }
+    
     public List<assetInventoryDTO> getInventoryList() {
         return inventoryList;
     }

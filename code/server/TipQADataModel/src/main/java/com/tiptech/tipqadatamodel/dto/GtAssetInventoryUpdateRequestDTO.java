@@ -26,6 +26,15 @@ public class GtAssetInventoryUpdateRequestDTO extends BaseRequestDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date invRefDocDate;
+    private String toolOptions;
+
+    public String getToolOptions() {
+        return toolOptions;
+    }
+
+    public void setToolOptions(String toolOptions) {
+        this.toolOptions = toolOptions;
+    }
 
     public String getInvRefDoc() {
         return invRefDoc;

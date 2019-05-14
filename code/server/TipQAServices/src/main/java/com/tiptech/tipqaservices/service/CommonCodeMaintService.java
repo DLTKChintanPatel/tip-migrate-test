@@ -3947,6 +3947,7 @@ public class CommonCodeMaintService {
 
     public GtAssetinventoryResponseDTO saveOrUpdateInventory(GtAssetInventoryUpdateRequestDTO req) throws Exception {
         GtAssetinventoryResponseDTO response = new GtAssetinventoryResponseDTO();
+        List<GtMaster> masterList = new ArrayList<>();
         for(assetInventoryDTO inv : req.getInventoryList()){
             GtMaster gtMaster = gtMasterDAO.getGtMaster(inv.getBusinessUnit(), inv.getToolNum());
             if(gtMaster == null){
@@ -3954,7 +3955,7 @@ public class CommonCodeMaintService {
                 return response;
             }
             gtMaster.setInvDate(req.getInvDate());
-            if(isNullorEmpty(req.getInvRefDoc())){
+            if(!isNullorEmpty(req.getInvRefDoc())){
                 gtMaster.setInvRefDoc(req.getInvRefDoc());
             }
             if(req.getInvRefDocDate() != null){
@@ -3962,6 +3963,7 @@ public class CommonCodeMaintService {
             }
             gtMaster.setInvPostDate(dateUtils.getCurrentDBDate());
             gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev()+1);
             gtMaster.setDateModified(dateUtils.getCurrentDBDate());
             gtMaster.setLastActivityDate(dateUtils.getCurrentDBDate());
             gtMaster.setInvLastAccounted(inv.getUpdatedRecord());
@@ -3969,7 +3971,9 @@ public class CommonCodeMaintService {
             GtMasterHist hist = new GtMasterHist();
             copyProperties(gtMaster, hist);
             gtMasterDAO.saveOrUpdate(hist);
+            masterList.add(gtMaster);
         }
+        response.setGtMasterList(masterList);
         return response;
     }
     

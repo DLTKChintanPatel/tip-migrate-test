@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -46,6 +47,23 @@ public class GtInventoryRequestDTO extends BaseDTO{
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateOfInventory;
      private boolean isNew;
+     private List<String> itemNumbers;
+
+    public GtInventoryRequestDTO() {
+    }
+
+    public GtInventoryRequestDTO(String toolOptions, List<String> itemNumbers) {
+        this.toolOptions = toolOptions;
+        this.itemNumbers = itemNumbers;
+    }
+
+    public List<String> getItemNumbers() {
+        return itemNumbers;
+    }
+
+    public void setItemNumbers(List<String> itemNumbers) {
+        this.itemNumbers = itemNumbers;
+    }
 
     public String getSupplier() {
         return supplier;
