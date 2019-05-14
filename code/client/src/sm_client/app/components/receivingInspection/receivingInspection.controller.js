@@ -1,4 +1,4 @@
-// LINT_TAG 3148DDC8DD586DAE8327C03777F69A16170424DEB4580695663D75844E8A04CF
+// LINT_TAG 2822FEF34BE4ED2878EF747B226451C1337D432AF6B67683AB1CFB7EBBB54C54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -54,14 +54,13 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             this.canCreateSiModule = this.domain.psPwAdmin.allowCreateSi == 'T';
         }
-
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
         let findFormParams = {
-            appliesTo: "RI"
-        }
+            "appliesTo": "RI"
+        };
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
@@ -70,7 +69,7 @@ class ReceivingInspectionController extends ComponentController {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                let duplicateElement = this.domain.lookUpUIElementById[selectedElements[i].elementId];
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -78,14 +77,14 @@ class ReceivingInspectionController extends ComponentController {
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd);
                     this.RIDrawerView.push(newElementToAdd);
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                 }
             }
         }
     }
-    
+
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
@@ -105,17 +104,17 @@ class ReceivingInspectionController extends ComponentController {
                 elementToView[key] = lData[key];
             }
         }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
+        elementToView.dataSourceName = 'domain.customElementData';
+        elementToView.ngChangeEventName = "valueChanged";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
-            //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+            //this.domain.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
@@ -125,20 +124,36 @@ class ReceivingInspectionController extends ComponentController {
         }
     }
 
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params = {
-            "moduleFk":  this.domain.getRiSetup().riSetupPk,
-            "moduleRev": this.domain.getRiSetup().risetupSn,
-            "moduleSn": this.domain.getRiSetup().risetupSn,
+            "moduleFk":     this.domain.riSetup.riSetupPk,
+            "moduleRev":    this.domain.riSetup.risetupSn,
+            "moduleSn":     this.domain.riSetup.risetupSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName": "RI",
-            "screenName": this.name
+            "moduleName":   "RI",
+            "screenName":   this.name
         };
         // this.customDataCaptureView = [];
-        this.customElementData = {};
+        this.domain.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return this.complainthandlingservice.getAllCustomElements(params).then(data => {
+            return this.receivingInspectionService.getAllCustomElements(params).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -147,10 +162,10 @@ class ReceivingInspectionController extends ComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for(let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.CHDrawerView.push(data.elements[i]);
+                            this.RIDrawerView.push(data.elements[i]);
                         }
                     }
                 }
@@ -159,26 +174,34 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData ( chLetter, chLine ) {
+    loadCustomElementsData () {
         let elementIdList = [];
-        if ( this.lookUpUIElementById ) {
-            for ( var key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+        if ( this.domain.lookUpUIElementById ) {
+            for ( var key in this.domain.lookUpUIElementById ) {
+                if ( this.domain.lookUpUIElementById[key] && this.domain.lookUpUIElementById[key].isCustomElement ) {
+                    elementIdList.push( this.domain.lookUpUIElementById[key].elementId );
                 }
             }
         }
 
-        if ( this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
+        let risn = null;
+        let businessUnit = null;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
+            risn = this.domain.modifiedRiIdentRec.riRecord.risn;
+            businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
+        } else if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.risn) {
+            risn = this.domain.riIdentRec.riRecord.risn;
+            businessUnit = this.domain.riIdentRec.riRecord.businessUnit;
+        }
+
+        if (risn != null && elementIdList.length > 0) {
             let params = {
-                "elementId": elementIdList,
-                "chsn":  this.chRecord.chsn,
-                "screenName": this.name,
-                "chLetter": chLetter,
-                "chLine": chLine,
-                "businessUnit": this.chRecord.businessUnit
+                "elementId":    elementIdList,
+                "risn":         risn,
+                "screenName":   this.name,
+                "businessUnit": businessUnit
             };
-            return this.complainthandlingservice.getSavedCustomElementDataForCh( params ).then( data => {
+            return this.receivingInspectionService.getSavedCustomElementDataForRi( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -196,40 +219,40 @@ class ReceivingInspectionController extends ComponentController {
     assignCustomDataToElement ( dataFromDb ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch( this.lookUpUIElementById[key].elementType ) {
+                for ( let key in this.domain.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.domain.lookUpUIElementById[key].elementId ) {
+                        switch ( this.domain.lookUpUIElementById[key].elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-                                if( dataFromDb[i].textMtsn ) {
+                                if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.domain.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.domain.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    this.domain.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                if ( dataFromDb[i].attachmentGrp ) {
+                                    this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                this.domain.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
@@ -242,89 +265,93 @@ class ReceivingInspectionController extends ComponentController {
 
     /**Return memotext for mtsn*/
     getMemoTextByMtsn( mtsn ) {
-        let chParams = {
+        let riParams = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'RI',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText( chParams ).then( data => {
+        return this.dataService.getMemoText( riParams ).then( data => {
             if ( data.data ) {
                 return data.data;
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
-    saveCustomElementsData ( chLetter ) {
+    saveCustomElementsData () {
         let dataToSave = this.createCustomElemenetDataDto();
-        if(this.chRecord.chsn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "chsn":               this.chRecord.chsn,
-                "screenName":         this.name,
-                "chLetter": chLetter
-            };
-            this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } );
-        }
+        return this.$q((resolve, reject) => {
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "risn":               this.domain.modifiedRiIdentRec.riRecord.risn,
+                    "screenName":         this.name
+                };
+                this.receivingInspectionService.saveCustomElementDataForRi(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                    resolve([]);
+                });
+            } else {
+                resolve([]);
+            }
+        });
     }
 
     /**Creat custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
-        if ( this.customElementData ) {
-            //TODO: Time duration element for CH
-            for ( var key in this.customElementData ) {
-                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
-                    let newKey = key.replace('ev2','');
-                    this.customElementData[newKey] = "";
+        if ( this.domain.customElementData ) {
+            //TODO: Time duration element for RI
+            for ( let key in this.domain.customElementData ) {
+                if ( key.includes('ev2') && !this.domain.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.domain.customElementData[newKey] = "";
                 }
-                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
-                    let newKey = key.replace('ev3','');
-                    this.customElementData[newKey] = "";
+                if ( key.includes('ev3') && !this.domain.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.domain.customElementData[newKey] = "";
                 }
             }
-            for ( var key in this.customElementData ) {
-                if(!key.includes('ev2') && !key.includes('ev3')) {
+            for ( let key in this.domain.customElementData ) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch( this.lookUpUIElementById[key].elementType ) {
+                    data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
+                    switch ( this.domain.lookUpUIElementById[key].elementType ) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = this.domain.customElementData[key];
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
-                            if(data.memoText != this.lookUpUIElementById[key].memoTextOriginal){
+                            data.memoText = this.domain.customElementData[key];
+                            if (data.memoText != this.domain.lookUpUIElementById[key].memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ){
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                            if ( this.domain.lookUpUIElementById[key].attachmentSettings && this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number( this.domain.customElementData[key] );
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            data.dateValue = this.domain.customElementData[key] ? this.frmtDateDetailedToDate( this.domain.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.startTime = this.domain.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
+                            // data.endTime = this.domain.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = this.domain.customElementData[key]? this.frmtDateDetailedToDate( this.domain.customElementData[key], true ) : null;
                             break;
                         default:
                             break;
@@ -336,56 +363,55 @@ class ReceivingInspectionController extends ComponentController {
         return customElementDataDTO;
     }
 
-
     /**Save screen to custom elements relation in database */
-    updateRecordsToElementsRelation ( ) {
-        let elementIds = {};
-        for ( let element in this.lookUpUIElementById) {
-            if( this.lookUpUIElementById[element].isCustomElement ) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-            }
-        }
-        if ( this.hasCustomElement && this.isCustomElementUpdated ) {
-            let params = {
-                "enableDataCapture": true,
-                "moduleFk":          this.domain.getRiSetup().riSetupPk,
-                "moduleRev":         this.domain.getRiSetup().risetupSn,
-                "moduleName":        "RI",
-                "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
-            };
-            this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage( this.warningMessage );
-                } else {
-                    //
-                    this.isCustomElementUpdated = false;
-                }
-            } );
-        }
-    }
+    // updateRecordsToElementsRelation ( ) {
+    //     let elementIds = {};
+    //     for ( let element in this.domain.lookUpUIElementById) {
+    //         if( this.domain.lookUpUIElementById[element].isCustomElement ) {
+    //             elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+    //         }
+    //     }
+    //     if ( this.hasCustomElement && this.isCustomElementUpdated ) {
+    //         let params = {
+    //             "enableDataCapture": true,
+    //             "moduleFk":          this.domain.riSetup.riSetupPk,
+    //             "moduleRev":         this.domain.riSetup.risetupSn,
+    //             "moduleName":        "RI",
+    //             "loginId":           this.userData.loginId,
+    //             "elementIds":        elementIds,
+    //             "screenName":        this.name,
+    //             "businessUnit":      this.userData.businessUnit
+    //         };
+    //         this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
+    //             let message = data.message;
+    //             if ( message ) {
+    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //                 this.displayErrorMessage( this.warningMessage );
+    //             } else {
+    //                 //
+    //                 this.isCustomElementUpdated = false;
+    //             }
+    //         } );
+    //     }
+    // }
 
     updateRecordsToElementsRelation() {
         let elementIds = {};
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+        for (let element in this.domain.lookUpUIElementById) {
+            if (this.domain.lookUpUIElementById[element].isCustomElement) {
+                elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk": this.domain.riSetup.riSetupPk,
-                "moduleRev": this.domain.riSetup.risetupSn,
-                "moduleName": "RI",
-                "loginId": this.userData.loginId,
-                "elementIds": elementIds,
-                "screenName": this.name,
-                "businessUnit": this.userData.businessUnit
+                "moduleFk":          this.domain.riSetup.riSetupPk,
+                "moduleRev":         this.domain.riSetup.risetupSn,
+                "moduleName":        "RI",
+                "loginId":           this.userData.loginId,
+                "elementIds":        elementIds,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
             };
             this.receivingInspectionService.updateRecordsToElementsRelation(params).then(data => {
                 let message = data.message;
@@ -399,17 +425,15 @@ class ReceivingInspectionController extends ComponentController {
         }
     }
 
-    
-
     riSetupData() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getSIConfig(params)
             .then(result => {
                 if (result.data.message) {
                     this.$state.go('error', {
-                        data: result.data.message
+                        "data": result.data.message
                     });
                 } else {
                     this.domain.setRiSetup(result.data.riSetup);
@@ -418,19 +442,18 @@ class ReceivingInspectionController extends ComponentController {
             });
     }
 
-
     getPwAdmin() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
 
         return this.dataService.getSiPwAdmin(params)
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.data.message) {
                     this.$state.go('error', {
-                        data: this.getVariMessage(data.message)
+                        "data": this.getVariMessage(data.message)
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
@@ -441,9 +464,9 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     getInspStatus() {
-        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             return this.domain.modifiedRiIdentRec.riRecord.inspStatus;
-        } else if(this.domain.currentSelectedRI) {
+        } else if (this.domain.currentSelectedRI) {
             return this.domain.currentSelectedRI.inspStatus;
         } else {
             return null;
@@ -451,7 +474,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResultRI", "traceableResultRI"];
+        let tabs = [ "receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResultRI", "traceableResultRI" ];
         if (tabs.indexOf(this.name) > -1) {
             return this.domain.recordIsEdited;
         }
@@ -464,7 +487,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     valueChanged() {
-        if(!this.loading) {
+        if (!this.loading) {
             this.domain.recordIsEdited = true;
         }
     }
@@ -520,27 +543,27 @@ class ReceivingInspectionController extends ComponentController {
     isTraceable() {
         return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
     }
-    
+
     saveRITransactList(serialOnly = false) {
         return new Promise((resolve, reject) => {
-          let params = {
-              serialOnly: !!serialOnly,
-              businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-              risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-              transactList: this.transactList,
-              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : []
-          };
-          this.receivingInspectionService.saveRITransactList(params).then(data => {
-              if (data.message) {
-                  return this.handleTransactListValidation(data.message).then(res => {
-                      res.yes = true;
-                      resolve(res);
+            let params = {
+                "serialOnly":           !!serialOnly,
+                "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
+                "transactList":         this.transactList,
+                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+            };
+            this.receivingInspectionService.saveRITransactList(params).then(data => {
+                if (data.message) {
+                    return this.handleTransactListValidation(data.message).then(res => {
+                        res.yes = true;
+                        resolve(res);
                     }).catch(err => reject(err));
-              } else {
-                  this.domain.modifiedRiIdentRec.transactList = data.transactList;
-                  resolve(data);
-              }
-          });
+                } else {
+                    this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                    resolve(data);
+                }
+            });
         });
     }
 
@@ -587,7 +610,7 @@ class ReceivingInspectionController extends ComponentController {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     } else {
                         ekey = errors[key][1];
-                        let pair = [key, ekey];
+                        let pair = [ key, ekey ];
                         self.domain.savedDataConfirmMsgs.push(pair);
                     }
                 });
@@ -615,35 +638,35 @@ class ReceivingInspectionController extends ComponentController {
 
     showNextTransactionWarningMessage(serialOnly) {
         return new Promise((resolve, reject) => {
-          if (this.domain.savedDataConfirmMsgs.length) {
-              let key = this.domain.savedDataConfirmMsgs[0][0];
-              let ekey = this.domain.savedDataConfirmMsgs[0][1];
-              let dkey = key;
+            if (this.domain.savedDataConfirmMsgs.length) {
+                let key = this.domain.savedDataConfirmMsgs[0][0];
+                let ekey = this.domain.savedDataConfirmMsgs[0][1];
+                let dkey = key;
 
-              this.domain.focusId = key;
-              let createWarningMessage = this.vari[0][ekey];
-              createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-              this.confirmMessage = createWarningMessage;
-              this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                  if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                      reject(response);
-                  } else {
-                      this.userAcceptedWarnings.push(this.domain.focusId);
-                      this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
-                  }
-              });
-          } else {
-              this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
-          }
+                this.domain.focusId = key;
+                let createWarningMessage = this.vari[0][ekey];
+                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                this.confirmMessage = createWarningMessage;
+                this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        reject(response);
+                    } else {
+                        this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                    }
+                });
+            } else {
+                this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+            }
         });
     }
 
     isTraceControlled() {
-        if(!this.domain.currentSelectedRI) return false;
+        if (!this.domain.currentSelectedRI) return false;
         return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
 
-    processReport(){
+    processReport() {
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild( form );
@@ -685,7 +708,6 @@ class ReceivingInspectionController extends ComponentController {
         params.risn = this.domain.currentSelectedRI.risn;
         return params;
     }
-
 }
 
 export default ReceivingInspectionController;
