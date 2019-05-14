@@ -1,4 +1,4 @@
-// LINT_TAG FCCA9D281FA8DEFFC8C40A2B2B31D52EFF70C81B38DF927BB18643BC6E294A3D
+// LINT_TAG A69AE8E57945BA71D3E8E12D2A76F191A9BBDEEE6C9D5AFCA40D38B7BA7636CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -335,7 +335,7 @@ public class WorkOrderService {
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnits);
         if (!isNull(workOrder)) {
             response.setWorkOrder(workOrder);
-            GWorkOrderType woType = workOrderDAO.getGWorkOrderType(workOrder.getWorkOrderType(), workOrder.getBusinessUnit());
+            GWorkOrderType woType = workOrderDAO.getGWorkOrderType(workOrder.getWorkOrderType(), businessUnits);
             if (!isNull(workOrder)) {
                 response.setWorkOrderType(woType);
             }
