@@ -1,4 +1,4 @@
-// LINT_TAG E6E6396D565B3D2200E30581BCBE2589189C9DA3D1F064DBBD9863D000C4DDCB
+// LINT_TAG 49D1B2F06CC10A170CCA0EBA64AE0A17BD904911344654E6C581AD05CE6B0B2C
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -17,8 +17,8 @@ function ConfigureHttpProvider ( $httpProvider ) {
     $httpProvider.defaults.headers.common.Accept = 'application/json';
     $httpProvider.defaults.headers.common['Content-Type'] = 'application/json';
     //extra
-    $httpProvider.defaults.headers.get['Cache-Control'] = 'no-cache';
-    $httpProvider.defaults.headers.get['Pragma'] = 'no-cache';
+    // $httpProvider.defaults.headers.get['Cache-Control'] = 'no-cache';
+    // $httpProvider.defaults.headers.get['Pragma'] = 'no-cache';
 }
 
 let appModule = angular.module( 'app', [
