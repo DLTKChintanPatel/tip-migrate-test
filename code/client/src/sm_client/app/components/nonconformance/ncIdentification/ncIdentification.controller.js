@@ -1,4 +1,4 @@
-// LINT_TAG DA14EAA846D577AD95FBBC51786CB39CFFA4AC2703CB7917FF2BA318E4977A20
+// LINT_TAG B4E0DD8F180BB2963702B1B5A831B9BB222BD0B45498CB5D167608E224309A90
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3720,6 +3720,10 @@ class NcIdentificationController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
+            this.domain.clear();
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
+            this.domain.isNcCreateInit = false;
             this.$state.go(this.goingToStateWithoutSaving, {});
         }
     }
