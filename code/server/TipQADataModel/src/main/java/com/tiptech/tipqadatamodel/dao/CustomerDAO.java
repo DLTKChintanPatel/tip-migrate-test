@@ -167,7 +167,9 @@ public class CustomerDAO {
 
     public GCustomer getCustomerRecord(String customerNumber, List<String> buList, Session session) {
         Criteria ca = session.createCriteria(GCustomer.class);
-        ca.add(Restrictions.in("businessUnit", buList));
+        if(!buList.isEmpty()) {
+            ca.add(Restrictions.in("businessUnit", buList));
+        }
         ca.add(Restrictions.eq("customerNumber", customerNumber));
         GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;
