@@ -14,8 +14,8 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
-    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('itemMasterQuery', dataService, itemmasterdomain,itemMasterQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(itemMasterQueryService, dataService, $state, itemmasterdomain, itemMasterService, $stateParams, $q, $scope, $location, $timeout) {
+        super('itemMasterQuery', dataService, itemmasterdomain, itemMasterService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -67,10 +67,6 @@ class ItemMasterQueryController extends ItemMasterController {
                 self.springlogout();
             }
         });
-
-        $scope.$on('LANGUAGE_READY', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
-        }, this);
 
         if($stateParams && $stateParams.accessType){
             this.itemmasterdomain.accessType = $stateParams.accessType
