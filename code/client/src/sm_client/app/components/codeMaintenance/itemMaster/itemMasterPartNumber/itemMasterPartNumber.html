@@ -283,6 +283,9 @@
                     <div class="col-md-6 col-sm-6">
                         <label>{{vm.vari[0].SHELF_LIFE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" ></span>
                     </div>
+                    <div class="col-md-12 col-sm-12">
+                        <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByInventoryItemNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                    </div>
                 </div>
             </div>
         </div>
