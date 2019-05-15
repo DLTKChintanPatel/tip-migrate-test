@@ -1,4 +1,4 @@
-// LINT_TAG 335C4BCACE5DCAA2F398245E3EC1EFBA3493724CBCBEF6E4B3BC23DEE640CDEB
+// LINT_TAG C5A593C05CF473D4AEDFD0EA6F3E78E967C2E622B1A6220F9CAC1FA91484996D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -150,7 +150,9 @@ public class OperationDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getUseForFaiProcessing())){
             cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
         }
-        
+        if(!StringHelper.isNullorEmpty(request.getUseAsDevhistRec())){
+            cr.add(Restrictions.eq("useAsDevhistRec", request.getUseAsDevhistRec()));
+        }
         Disjunction appliesToOr = Restrictions.disjunction();
         int cnt = 0;
           
