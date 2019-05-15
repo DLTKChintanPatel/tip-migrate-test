@@ -1,7 +1,7 @@
-// LINT_TAG CCAB85D259DA454AB8389D6E25547CA2E7958C9ABAABECBF1EC254F3531DFD0
+// LINT_TAG 45087256D557ADBD5C2312208A029BF58DE7818B30815B1D69563A74DF167FD2
 'use strict';
 import $log from 'hlog';
-import FederalSupplyCodeController from '../federalSupplyCode.controller'
+import FederalSupplyCodeController from '../federalSupplyCode.controller';
 
 class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
     constructor(federalSupplyCodeQueryService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
@@ -17,23 +17,22 @@ class FederalSupplyCodeQueryController extends FederalSupplyCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            fedSupplyCode: this.domain.queryData.fedSupplyCode,
-            fedSupplyCodeDesc: this.domain.queryData.fedSupplyCodeDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "fedSupplyCode":     this.domain.queryData.fedSupplyCode,
+            "fedSupplyCodeDesc": this.domain.queryData.fedSupplyCodeDesc,
+            "status":            this.domain.active == true ? "A" : "I",
+            "businessUnit":      this.userData.businessUnit
         };
         this.listFederalSupplyCode( params )
             .then( data => {
-                debugger;
                 $log.info( 'listFederalSupplyCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

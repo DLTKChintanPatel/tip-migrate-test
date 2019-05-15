@@ -1,4 +1,4 @@
-// LINT_TAG 85952943B5E1BE6A4780AAF1AECBB945EB9E4A8CFD8ECC2B4A4BFBA2E009E8B8
+// LINT_TAG 9772523B233592E69CF1B5C4EC9EBBBDD8553E72ABB1B84CD0CFC4BEEB862214
 'use strict';
 
 class AssetRepairService {
@@ -9,10 +9,7 @@ class AssetRepairService {
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new AssetRepairService( dataService );
-    
-    
     }
-    
 }
 
 AssetRepairService.factory.$inject = [ 'dataService' ];

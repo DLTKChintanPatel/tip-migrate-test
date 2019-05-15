@@ -1,16 +1,18 @@
-// LINT_TAG 5A47F410D095E68BB4106431691F6345AD70E7621DE15B079F2C73B0435A8626
+// LINT_TAG C55B4F008F0A8F96B72B67559AE2E0C72AC47B725972C9341FC1324578350186
 'use strict';
-import GTMasterController from '../gtMaster.controller'
+import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice, gttypedomain) {
-        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
+        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -25,7 +27,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.creationInitiated = $stateParams.creationInitiated;
         let self = this;
 
-        if(this.$state.current.name.includes('gttypeuiconfig')){
+        if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
@@ -53,10 +55,10 @@ class GTMasterIdentificationController extends GTMasterController {
             if ( self.domain.recordEdited ) {
                 self.goingToStateWithoutSaving = self.getGoingToState();
                 $log.info("goingtostate=", self.getGoingToState());
-                if ((self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord") || 
+                if ((self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord") ||
                     (self.getGoingToState() == "app.gtmaster.gtmastercalibration") ||
                     (self.getGoingToState() == "app.gtmaster.gtmasteridentification")) {
-                    //Allos user to navigate                    
+                    //Allos user to navigate
                 } else {
                     event.preventDefault();
                     self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
@@ -71,11 +73,11 @@ class GTMasterIdentificationController extends GTMasterController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
-    
+
     activate() {
         super.activate();
         // if (this.domain.getGtType().gtType) {
@@ -85,14 +87,14 @@ class GTMasterIdentificationController extends GTMasterController {
         //     this.isTraceBySerial = false;
         //     super.emptyHeaderInfo(this.parentScope);
         // }
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
-        } else if(this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
+        } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
-        } else if(this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
-            //Do nothing 
+        } else if (this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
+            //Do nothing
         }
-        
+
         this.initAttachmentBars();
         let self = this;
         this.getGtType().then(() => {
@@ -107,8 +109,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsGTDrawer = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "stop": (e, ui) => {
+            "helper":      'clone',
+            "stop":        (e, ui) => {
                 var logEntry = this.GTDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -124,8 +126,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -136,7 +138,7 @@ class GTMasterIdentificationController extends GTMasterController {
                             self.updateGtType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -144,8 +146,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsPoDetailView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -156,7 +158,7 @@ class GTMasterIdentificationController extends GTMasterController {
                             self.updateGtType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -164,8 +166,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsContractView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -176,7 +178,7 @@ class GTMasterIdentificationController extends GTMasterController {
                             self.updateGtType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -184,8 +186,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsInventoryView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -196,7 +198,7 @@ class GTMasterIdentificationController extends GTMasterController {
                             self.updateGtType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -205,8 +207,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsCommentsView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -217,7 +219,7 @@ class GTMasterIdentificationController extends GTMasterController {
                             self.updateGtType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -226,8 +228,8 @@ class GTMasterIdentificationController extends GTMasterController {
         this.sortableOptionsRevisionHistoryView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -238,7 +240,7 @@ class GTMasterIdentificationController extends GTMasterController {
                             self.updateGtType(self);
                         }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
                 }
             }
@@ -283,7 +285,6 @@ class GTMasterIdentificationController extends GTMasterController {
         };
         this.setupAttachBars( this.commentAttachSettings );
     }
-
 
     saveData() {
         if (this.validateRequiredFields()) {
@@ -376,7 +377,7 @@ class GTMasterIdentificationController extends GTMasterController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.domain.gtMaster.message) {
             this.warningMessage = this.domain.gtMaster.message;
@@ -416,7 +417,6 @@ class GTMasterIdentificationController extends GTMasterController {
                         ((element.minimum == null || element.minimum == undefined) && (this.domain.gtMaster[element.bindValue] == undefined || this.domain.gtMaster[element.bindValue] <= 0)) ||
                         (typeof element.minimum === 'number' && this.domain.gtMaster[element.bindValue] < element.minimum)
                     )))) {
-
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -484,9 +484,9 @@ class GTMasterIdentificationController extends GTMasterController {
     loadCommentData() {
         if ( this.domain.gtMaster && this.domain.gtMaster.gtMasterMtsn > 0 && this.domain.gtMaster.gtMasterMtsn != this.domain.gtMaster.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
-                "moduleType": "GT",
-                "rStatus": "A",
-                "mtsn": this.domain.gtMaster.gtMasterMtsn,
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         this.domain.gtMaster.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -501,9 +501,9 @@ class GTMasterIdentificationController extends GTMasterController {
         }
         if ( this.domain.gtMaster && this.domain.gtMaster.catalogMtsn > 0 && this.domain.gtMaster.catalogMtsn != this.domain.gtMaster.catalogMtsnLoaded ) {
             let memoRequestDto = {
-                "moduleType": "GT",
-                "rStatus": "A",
-                "mtsn": this.domain.gtMaster.catalogMtsn,
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         this.domain.gtMaster.catalogMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -524,66 +524,66 @@ class GTMasterIdentificationController extends GTMasterController {
         //TODO - Implement custom elements if needed
         // let loadCustomElementPromise = self.loadCustomElements();
         // Promise.all([loadCustomElementPromise]).then(() => {
-            let params = {
-                "loginId": self.userData.loginId,
-                "screenName": self.name,
-                //"typeCode": self.gtType.gtType,
-                "typeCode": self.domain.gtMaster.gtype,
-                "typeRev": 1,
-                "businessUnit": self.userData.businessUnit
-            };
-            super.loadUILayout(params).then(result => {
-                if (result && angular.isString(result.layoutObject)) {
-                    let uiLayoutObj = angular.fromJson(result.layoutObject);
-                    if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.poDetailView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView, uiLayoutObj.commentsView, uiLayoutObj.revisionHistoryView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView]);
-                        if (uiLayoutObj.criticalView) {
-                            self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.poDetailView) {
-                            self.poDetailView = self.mergeUiLayout(uiLayoutObj.poDetailView, self.poDetailView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.contractView) {
-                            self.contractView = self.mergeUiLayout(uiLayoutObj.contractView, self.contractView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.inventoryView) {
-                            self.inventoryView = self.mergeUiLayout(uiLayoutObj.inventoryView, self.inventoryView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.adminDrawerView) {
-                            self.GTDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.GTDrawerView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.commentsView) {
-                            self.commentsView = self.mergeUiLayout(uiLayoutObj.commentsView, self.commentsView, allSavedElements, allDefaultElements);
-                        }
-                        if (uiLayoutObj.revisionHistoryView) {
-                            self.revisionHistoryView = self.mergeUiLayout(uiLayoutObj.revisionHistoryView, self.revisionHistoryView, allSavedElements, allDefaultElements);
-                        }
+        let params = {
+            "loginId":      self.userData.loginId,
+            "screenName":   self.name,
+            //"typeCode": self.gtType.gtType,
+            "typeCode":     self.domain.gtMaster.gtype,
+            "typeRev":      1,
+            "businessUnit": self.userData.businessUnit
+        };
+        super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.poDetailView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView, uiLayoutObj.commentsView, uiLayoutObj.revisionHistoryView ]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([ self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView ]);
+                    if (uiLayoutObj.criticalView) {
+                        self.criticalView = self.mergeUiLayout(uiLayoutObj.criticalView, self.criticalView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + self.gtType.gtType);
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                    if (uiLayoutObj.poDetailView) {
+                        self.poDetailView = self.mergeUiLayout(uiLayoutObj.poDetailView, self.poDetailView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.contractView) {
+                        self.contractView = self.mergeUiLayout(uiLayoutObj.contractView, self.contractView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.inventoryView) {
+                        self.inventoryView = self.mergeUiLayout(uiLayoutObj.inventoryView, self.inventoryView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.adminDrawerView) {
+                        self.GTDrawerView = self.mergeUiLayout(uiLayoutObj.adminDrawerView, self.GTDrawerView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.commentsView) {
+                        self.commentsView = self.mergeUiLayout(uiLayoutObj.commentsView, self.commentsView, allSavedElements, allDefaultElements);
+                    }
+                    if (uiLayoutObj.revisionHistoryView) {
+                        self.revisionHistoryView = self.mergeUiLayout(uiLayoutObj.revisionHistoryView, self.revisionHistoryView, allSavedElements, allDefaultElements);
                     }
                 }
-                self.assignViewDataSources(self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView);
-                let combinedArrayOfAllSection = [self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView];
-                self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-                self.setAccess();
-                self.enableDisableFields();
-                if (self.domain.gtMaster && self.domain.gtMaster.toolNum) {
-                    if (!self.getIsStatusViewOnly()) {
-                        // super.lockCh(this.domain.gtMaster.toolNum); //TODO
-                    }
+            } else {
+                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + self.gtType.gtType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
                 }
-                if (self.isFromGtMasterUIConfig) {
-                    self.uiConfigSetup(); //Only for GtType maintenance
+            }
+            self.assignViewDataSources(self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView);
+            let combinedArrayOfAllSection = [ self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView ];
+            self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            self.setAccess();
+            self.enableDisableFields();
+            if (self.domain.gtMaster && self.domain.gtMaster.toolNum) {
+                if (!self.getIsStatusViewOnly()) {
+                    // super.lockCh(this.domain.gtMaster.toolNum); //TODO
                 }
-                //TODO - Implement custom element data
-                // this.loadCustomElementsData();
-                self.updateViews(self);
-            });
+            }
+            if (self.isFromGtMasterUIConfig) {
+                self.uiConfigSetup(); //Only for GtType maintenance
+            }
+            //TODO - Implement custom element data
+            // this.loadCustomElementsData();
+            self.updateViews(self);
+        });
         // });
     }
 
@@ -627,21 +627,33 @@ class GTMasterIdentificationController extends GTMasterController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.poDetailView = this.poDetailView.filter(function (el) { return el.id != element; });
-                this.contractView = this.contractView.filter(function (el) { return el.id != element; });
-                this.inventoryView = this.inventoryView.filter(function (el) { return el.id != element; });
+                this.criticalView = this.criticalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.poDetailView = this.poDetailView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.contractView = this.contractView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.inventoryView = this.inventoryView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.GTDrawerView.push(elmentToMove);
-                this.commentsView = this.commentsView.filter(function (el) { return el.id != element; });
-                this.revisionHistoryView = this.revisionHistoryView.filter(function (el) { return el.id != element; });
+                this.commentsView = this.commentsView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.revisionHistoryView = this.revisionHistoryView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
     }
 
     enableDisableFields() {
-        if(this.domain.newRecord) {
-            let isToolReadyOnly = (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T")? "T" : "F";
+        if (this.domain.newRecord) {
+            let isToolReadyOnly = (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") ? "T" : "F";
             this.setElementState("toolNum", isToolReadyOnly, "O", "T");
         } else {
             this.setElementState("toolNum", "T", "O", "T");
@@ -675,16 +687,15 @@ class GTMasterIdentificationController extends GTMasterController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
     }
-
 
     assignViewDataSources(criticalView, poDetailView, contractView, inventoryView, GTDrawerView, commentsView, revisionHistoryView) {
         this.assignUILayoutDataSources(criticalView);
@@ -709,16 +720,16 @@ class GTMasterIdentificationController extends GTMasterController {
 
         this.criticalView = [
             {
-                "id": "gtype",
-                "elementType": "input",
-                "displayLabelID": "ASSET_TYPE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "isRequired": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "gtype",
-                "ngChangeEventName": "dataModified",
+                "id":                      "gtype",
+                "elementType":             "input",
+                "displayLabelID":          "ASSET_TYPE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "isRequired":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "gtype",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -726,16 +737,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "stockRoom",
-                "elementType": "input",
-                "displayLabelID": "STOCK_ROOM",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "isRequired": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "stockRoom",
-                "ngChangeEventName": "dataModified",
+                "id":                      "stockRoom",
+                "elementType":             "input",
+                "displayLabelID":          "STOCK_ROOM",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "isRequired":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "stockRoom",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -743,15 +754,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "customdian",
-                "elementType": "input",
-                "displayLabelID": "CUSTODIAN",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "customdian",
-                "ngChangeEventName": "dataModified",
+                "id":                      "customdian",
+                "elementType":             "input",
+                "displayLabelID":          "CUSTODIAN",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "customdian",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -759,16 +770,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "toolNum",
-                "elementType": "input",
-                "displayLabelID": "ASSET_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "isRequired": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "toolNum",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolNum",
+                "elementType":             "input",
+                "displayLabelID":          "ASSET_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "isRequired":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "toolNum",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -776,15 +787,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "toolNumDesc",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "DESCRIPTION",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "toolNumDesc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolNumDesc",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "DESCRIPTION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "toolNumDesc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -792,15 +803,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "gaugeIdentity",
-                "elementType": "input",
-                "displayLabelID": "TOOL_IDENTITY",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "gaugeIdentity",
-                "ngChangeEventName": "dataModified",
+                "id":                      "gaugeIdentity",
+                "elementType":             "input",
+                "displayLabelID":          "TOOL_IDENTITY",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "gaugeIdentity",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -808,15 +819,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "cmsNumber",
-                "elementType": "input",
-                "displayLabelID": "CMS_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "cmsNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "cmsNumber",
+                "elementType":             "input",
+                "displayLabelID":          "CMS_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "cmsNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -824,15 +835,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "testStationNum",
-                "elementType": "input",
-                "displayLabelID": "TEST_STATION_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "testStationNum",
-                "ngChangeEventName": "dataModified",
+                "id":                      "testStationNum",
+                "elementType":             "input",
+                "displayLabelID":          "TEST_STATION_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "testStationNum",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -840,15 +851,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "natoStockroomNumber",
-                "elementType": "input",
-                "displayLabelID": "NATO_STOCK_NUMBER",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "natoStockroomNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "natoStockroomNumber",
+                "elementType":             "input",
+                "displayLabelID":          "NATO_STOCK_NUMBER",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "natoStockroomNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -856,15 +867,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "nationalStockroomNumber",
-                "elementType": "input",
-                "displayLabelID": "NATIONAL_STOCK_NUMBER",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "nationalStockroomNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "nationalStockroomNumber",
+                "elementType":             "input",
+                "displayLabelID":          "NATIONAL_STOCK_NUMBER",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "nationalStockroomNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -872,15 +883,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "otherStockroomNumber",
-                "elementType": "input",
-                "displayLabelID": "OTHER_STOCK_NUMBER",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "otherStockroomNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "otherStockroomNumber",
+                "elementType":             "input",
+                "displayLabelID":          "OTHER_STOCK_NUMBER",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "otherStockroomNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -888,18 +899,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "location",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "STOCK_ROOM_LOCATION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "domain.gtMaster",
-                "dropdownselection": "gtLocations",
-                "bindValue":         "location",
-                "codePropertyName":  "location",
-                "descriptionPropertyName":  "locationDesc",
-                "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false,
+                "id":                      "location",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "STOCK_ROOM_LOCATION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "gtLocations",
+                "bindValue":               "location",
+                "codePropertyName":        "location",
+                "descriptionPropertyName": "locationDesc",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -907,15 +918,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "locationCmnts",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "LOCATION_COMMENTS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "domain.gtMaster",
-                "bindValue":         "locationCmnts",
-                "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false,
+                "id":                      "locationCmnts",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "LOCATION_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "locationCmnts",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -923,18 +934,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "category",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "CATEGORY_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "domain.gtMaster",
-                "dropdownselection": "gtCategoryList",
-                "bindValue":         "category",
-                "codePropertyName":  "category",
-                "descriptionPropertyName":  "categoryDesc",
-                "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false,
+                "id":                      "category",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "CATEGORY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "gtCategoryList",
+                "bindValue":               "category",
+                "codePropertyName":        "category",
+                "descriptionPropertyName": "categoryDesc",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -942,16 +953,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "partNumber",
-                "elementType": "searchableinput",
-                "displayLabelID": "PART_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "partNumber",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openPartNumberFindForm",
+                "id":                      "partNumber",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PART_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "partNumber",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openPartNumberFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -959,15 +970,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "modelNum",
-                "elementType": "input",
-                "displayLabelID": "MODEL_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "modelNum",
-                "ngChangeEventName": "dataModified",
+                "id":                      "modelNum",
+                "elementType":             "input",
+                "displayLabelID":          "MODEL_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "modelNum",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -975,15 +986,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "rangeNum",
-                "elementType": "input",
-                "displayLabelID": "RANGE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "rangeNum",
-                "ngChangeEventName": "dataModified",
+                "id":                      "rangeNum",
+                "elementType":             "input",
+                "displayLabelID":          "RANGE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "rangeNum",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -991,15 +1002,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "subdivided",
-                "elementType": "input",
-                "displayLabelID": "SUBDIVIDED",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "subdivided",
-                "ngChangeEventName": "dataModified",
+                "id":                      "subdivided",
+                "elementType":             "input",
+                "displayLabelID":          "SUBDIVIDED",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "subdivided",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1007,15 +1018,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "accuracy",
-                "elementType": "input",
-                "displayLabelID": "ACCURACY",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "accuracy",
-                "ngChangeEventName": "dataModified",
+                "id":                      "accuracy",
+                "elementType":             "input",
+                "displayLabelID":          "ACCURACY",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "accuracy",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1023,15 +1034,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "wearTolerrance",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "WEAR_TOLERANCE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "wearTolerrance",
-                "ngChangeEventName": "dataModified",
+                "id":                      "wearTolerrance",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "WEAR_TOLERANCE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "wearTolerrance",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1039,15 +1050,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "fixedAssetNumber",
-                "elementType": "input",
-                "displayLabelID": "FIXED_ASSET_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "fixedAssetNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "fixedAssetNumber",
+                "elementType":             "input",
+                "displayLabelID":          "FIXED_ASSET_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "fixedAssetNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1055,15 +1066,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "firmwareRevision",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "FIRMWARE_REVISION",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "firmwareRevision",
-                "ngChangeEventName": "dataModified",
+                "id":                      "firmwareRevision",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "FIRMWARE_REVISION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "firmwareRevision",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1071,18 +1082,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "gtStatusCode",
-                "elementType": "codeWithDescription",
-                "displayLabelID": "ASSET_STATUS",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "dropdownselection": "assetStatusList",
-                "bindValue": "gtStatusCode",
-                "codePropertyName":  "gtStatusCode",
-                "descriptionPropertyName":  "statusDesc",
-                "ngChangeEventName": "gtStatusCodeUpdated",
+                "id":                      "gtStatusCode",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "ASSET_STATUS",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "assetStatusList",
+                "bindValue":               "gtStatusCode",
+                "codePropertyName":        "gtStatusCode",
+                "descriptionPropertyName": "statusDesc",
+                "ngChangeEventName":       "gtStatusCodeUpdated",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1090,16 +1101,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "locationCode",
-                "elementType": "searchableinput",
-                "displayLabelID": "LOCATION_CODE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "locationCode",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openPartNumberFindForm",
+                "id":                      "locationCode",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "LOCATION_CODE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "locationCode",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openLocationCodeFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1107,15 +1118,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateService",
-                "elementType": "date",
-                "displayLabelID": "PLACED_IN_SERVICE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "dateService",
-                "ngChangeEventName": "dataModified",
+                "id":                      "dateService",
+                "elementType":             "date",
+                "displayLabelID":          "PLACED_IN_SERVICE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "dateService",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1123,17 +1134,17 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "technician",
-                "elementType": "searchableinput",
-                "displayLabelID": "GT_TECHNICIAN",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "technician",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openPartNumberFindForm",
-                "isDrilldown": true,
+                "id":                      "technician",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "GT_TECHNICIAN",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "technician",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openPartNumberFindForm",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownTechnician",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1142,16 +1153,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "skillLevel",
-                "elementType": "searchableinput",
-                "displayLabelID": "SKILL_LEVEL",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "skillLevel",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openSkillLevelFindForm",
+                "id":                      "skillLevel",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "SKILL_LEVEL",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "skillLevel",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openSkillFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1159,15 +1170,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "toolNumCost",
-                "elementType": "input",
-                "displayLabelID": "ASSET_NUMBER_COST",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "toolNumCost",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolNumCost",
+                "elementType":             "input",
+                "displayLabelID":          "ASSET_NUMBER_COST",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "toolNumCost",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1175,18 +1186,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "fedSupplyCode",
-                "elementType": "codeWithDescription",
-                "displayLabelID": "FEDERAL_SUPPLY_CODE",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "dropdownselection": "fedSupplyCodeList",
-                "bindValue":         "fedSupplyCode",
-                "codePropertyName":  "fedSupplyCode",
-                "descriptionPropertyName":  "fedSupplyCodeDesc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "fedSupplyCode",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "FEDERAL_SUPPLY_CODE",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "fedSupplyCodeList",
+                "bindValue":               "fedSupplyCode",
+                "codePropertyName":        "fedSupplyCode",
+                "descriptionPropertyName": "fedSupplyCodeDesc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1194,18 +1205,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "fedSupplyClass",
-                "elementType": "codeWithDescription",
-                "displayLabelID": "FEDERAL_SUPPLY_CLASSIFICATION",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "dropdownselection": "fedSupplyClassificationList",
-                "bindValue":         "fedSupplyClass",
-                "codePropertyName":  "fedSupplyClass",
-                "descriptionPropertyName":  "fedSupplyClassDesc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "fedSupplyClass",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "FEDERAL_SUPPLY_CLASSIFICATION",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "fedSupplyClassificationList",
+                "bindValue":               "fedSupplyClass",
+                "codePropertyName":        "fedSupplyClass",
+                "descriptionPropertyName": "fedSupplyClassDesc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1213,16 +1224,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "manufacturer",
-                "elementType": "searchableinput",
-                "displayLabelID": "MANUFACTURER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "manufacturer",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openManufacturerFindForm",
+                "id":                      "manufacturer",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "MANUFACTURER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "manufacturer",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openManufacturerFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1230,15 +1241,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "manufacturerSn",
-                "elementType": "input",
-                "displayLabelID": "MANUFACTURER_SERIAL_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "manufacturerSn",
-                "ngChangeEventName": "dataModified",
+                "id":                      "manufacturerSn",
+                "elementType":             "input",
+                "displayLabelID":          "MANUFACTURER_SERIAL_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "manufacturerSn",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1246,15 +1257,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "environmentNum",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "ENVIRONMENT_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "environmentNum",
-                "ngChangeEventName": "dataModified",
+                "id":                      "environmentNum",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "ENVIRONMENT_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "environmentNum",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1262,15 +1273,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "associatedTo",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "USED_ON",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "associatedTo",
-                "ngChangeEventName": "dataModified",
+                "id":                      "associatedTo",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "USED_ON",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "associatedTo",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1278,15 +1289,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "lastActivityDate",
-                "elementType": "date",
-                "displayLabelID": "DATE_LAST_ACTIVE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "lastActivityDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "lastActivityDate",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_LAST_ACTIVE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "lastActivityDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1294,15 +1305,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "toolQuantity",
-                "elementType": "number",
-                "displayLabelID": "QUANTITY",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "toolQuantity",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolQuantity",
+                "elementType":             "number",
+                "displayLabelID":          "QUANTITY",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "toolQuantity",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1310,15 +1321,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "cost",
-                "elementType": "number",
-                "displayLabelID": "COST",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "cost",
-                "ngChangeEventName": "dataModified",
+                "id":                      "cost",
+                "elementType":             "number",
+                "displayLabelID":          "COST",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "cost",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1326,15 +1337,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "delinqNoticeDate",
-                "elementType": "date",
-                "displayLabelID": "DATE_DELINQUENCY_NOTICE_SENT",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "delinqNoticeDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "delinqNoticeDate",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_DELINQUENCY_NOTICE_SENT",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "delinqNoticeDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1342,15 +1353,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "delinqNoticeSent",
-                "elementType": "checkbox",
-                "displayLabelID": "DELINQUENCY_NOTICE_SENT",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "delinqNoticeSent",
-                "ngChangeEventName": "dataModified",
+                "id":                      "delinqNoticeSent",
+                "elementType":             "checkbox",
+                "displayLabelID":          "DELINQUENCY_NOTICE_SENT",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "delinqNoticeSent",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1358,15 +1369,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "extendedCost",
-                "elementType": "number",
-                "displayLabelID": "EXTENDED_COST",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "extendedCost",
-                "ngChangeEventName": "dataModified",
+                "id":                      "extendedCost",
+                "elementType":             "number",
+                "displayLabelID":          "EXTENDED_COST",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "extendedCost",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1374,15 +1385,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "unitOfMeasure",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "UNIT_OF_MEASURE",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "unitOfMeasure",
-                "ngChangeEventName": "dataModified",
+                "id":                      "unitOfMeasure",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "UNIT_OF_MEASURE",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "unitOfMeasure",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1390,15 +1401,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "weight",
-                "elementType": "input",
-                "displayLabelID": "WEIGHT",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "weight",
-                "ngChangeEventName": "dataModified",
+                "id":                      "weight",
+                "elementType":             "input",
+                "displayLabelID":          "WEIGHT",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "weight",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1406,18 +1417,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "toolClass",
-                "elementType": "codeWithDescription",
-                "displayLabelID": "ASSET_CLASSIFICATION",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "dropdownselection": "assetClassificationList",
-                "bindValue":         "toolClass",
-                "codePropertyName":  "toolClass",
-                "descriptionPropertyName":  "toolClassDesc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolClass",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "ASSET_CLASSIFICATION",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "assetClassificationList",
+                "bindValue":               "toolClass",
+                "codePropertyName":        "toolClass",
+                "descriptionPropertyName": "toolClassDesc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1425,15 +1436,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "loantype",
-                "elementType": "input",
-                "displayLabelID": "UK_MD_LOAN_TYPE",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "loantype",
-                "ngChangeEventName": "dataModified",
+                "id":                      "loantype",
+                "elementType":             "input",
+                "displayLabelID":          "UK_MD_LOAN_TYPE",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "loantype",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1441,18 +1452,18 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "toolClass",
-                "elementType": "codeWithDescription",
-                "displayLabelID": "INDUSTRIAL_SECURITY_CLASSIFICATION",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "dropdownselection": "securityClassificationList",
-                "bindValue":         "industrialSecClass",
-                "codePropertyName":  "industrialSecClass",
-                "descriptionPropertyName":  "industrialSecClassDesc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolClass",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "INDUSTRIAL_SECURITY_CLASSIFICATION",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "securityClassificationList",
+                "bindValue":               "industrialSecClass",
+                "codePropertyName":        "industrialSecClass",
+                "descriptionPropertyName": "industrialSecClassDesc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1463,15 +1474,15 @@ class GTMasterIdentificationController extends GTMasterController {
 
         this.poDetailView = [
             {
-                "id": "poNumber",
-                "elementType": "input",
-                "displayLabelID": "PO_NUMBER",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "poNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "poNumber",
+                "elementType":             "input",
+                "displayLabelID":          "PO_NUMBER",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "poNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1479,15 +1490,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id": "lineNumber",
-                "elementType": "input",
-                "displayLabelID": "PO_LINE",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "lineNumber",
-                "ngChangeEventName": "dataModified",
+                "id":                      "lineNumber",
+                "elementType":             "input",
+                "displayLabelID":          "PO_LINE",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "lineNumber",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1495,15 +1506,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "purchaseDate",
-                "elementType": "date",
-                "displayLabelID": "DATE_OF_PO",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "purchaseDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "purchaseDate",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_OF_PO",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "purchaseDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1514,16 +1525,16 @@ class GTMasterIdentificationController extends GTMasterController {
 
         this.contractView = [
             {
-                "id": "owningContract",
-                "elementType": "searchableinput",
-                "displayLabelID": "OWNING_CONTRACT",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "owningContract",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName" : "openContractFindForm",
+                "id":                      "owningContract",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "OWNING_CONTRACT",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "owningContract",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openContractFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1531,32 +1542,16 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "owningDepartment",
-                "elementType": "searchableinput",
-                "displayLabelID": "OWNING_DEPARTMENT",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "owningDepartment",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName" : "openDepartmentFindForm",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            }, 
-            {
-                "id": "contractAuthDoc",
-                "elementType": "input",
-                "displayLabelID": "AUTHORIZING_DOCUMENT_NUMBER",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "contractAuthDoc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "owningDepartment",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "OWNING_DEPARTMENT",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "owningDepartment",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openDepartmentFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1564,32 +1559,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "owningOrganization",
-                "elementType": "searchableinput",
-                "displayLabelID": "CUSTOMER",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "owningOrganization",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName" : "openCustomerFindForm",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            }, 
-            {
-                "id": "contractPostDate",
-                "elementType": "date",
-                "displayLabelID": "CONTRACT_POST_DATE",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "contractPostDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "contractAuthDoc",
+                "elementType":             "input",
+                "displayLabelID":          "AUTHORIZING_DOCUMENT_NUMBER",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "contractAuthDoc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1597,15 +1575,48 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "contractAuthDate",
-                "elementType": "date",
-                "displayLabelID": "CONTRACT_AUTH_DATE",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "contractAuthDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "owningOrganization",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "CUSTOMER",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "owningOrganization",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openCustomerFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "contractPostDate",
+                "elementType":             "date",
+                "displayLabelID":          "CONTRACT_POST_DATE",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "contractPostDate",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "contractAuthDate",
+                "elementType":             "date",
+                "displayLabelID":          "CONTRACT_AUTH_DATE",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "contractAuthDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1616,15 +1627,15 @@ class GTMasterIdentificationController extends GTMasterController {
 
         this.inventoryView = [
             {
-                "id": "invDate",
-                "elementType": "datetime",
-                "displayLabelID": "DATE_OF_INVENTORY",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "invDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "invDate",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_OF_INVENTORY",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "invDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1632,15 +1643,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "invPostDate",
-                "elementType": "datetime",
-                "displayLabelID": "DATE_INVENTORY_POSTED",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "invPostDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "invPostDate",
+                "elementType":             "datetime",
+                "displayLabelID":          "DATE_INVENTORY_POSTED",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "invPostDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1648,15 +1659,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "invRefDoc",
-                "elementType": "input",
-                "displayLabelID": "INVENTORY_AUTHORIZING_DOCUMENT",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "invRefDoc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "invRefDoc",
+                "elementType":             "input",
+                "displayLabelID":          "INVENTORY_AUTHORIZING_DOCUMENT",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "invRefDoc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1664,31 +1675,31 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "invRefDocDate",
-                "elementType": "date",
-                "displayLabelID": "DATE_OF_AUTHORIZING_DOCUMENT",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "invRefDocDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "invRefDocDate",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_OF_AUTHORIZING_DOCUMENT",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "invRefDocDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
-            }, 
+            },
             {
-                "id": "invLastAccounted",
-                "elementType": "checkbox",
-                "displayLabelID": "ACCOUNT_DURING_LAST_INV",
-                "isVisible": this.gtType.maintScreen == 5,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "invLastAccounted",
-                "ngChangeEventName": "dataModified",
+                "id":                      "invLastAccounted",
+                "elementType":             "checkbox",
+                "displayLabelID":          "ACCOUNT_DURING_LAST_INV",
+                "isVisible":               this.gtType.maintScreen == 5,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "invLastAccounted",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1742,16 +1753,16 @@ class GTMasterIdentificationController extends GTMasterController {
 
         this.revisionHistoryView = [
             {
-                "id": "whoModified",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "REVISED_BY",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "whoModified",
-                "ngChangeEventName": "dataModified",
-                "isDrilldown": true,
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "whoModified",
+                "ngChangeEventName":       "dataModified",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownUser",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1760,15 +1771,15 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateModified",
-                "elementType": "input",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "dateModified",
-                "ngChangeEventName": "dataModified",
+                "id":                      "dateModified",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "dateModified",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1776,22 +1787,22 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id": "toolNumRev",
-                "elementType": "input",
-                "displayLabelID": "REVISION",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "domain.gtMaster",
-                "bindValue": "toolNumRev",
-                "ngChangeEventName": "dataModified",
+                "id":                      "toolNumRev",
+                "elementType":             "input",
+                "displayLabelID":          "REVISION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "toolNumRev",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
-        ]
+        ];
     }
 
     loadGtMasterIdentificationData(self) {
@@ -1809,19 +1820,19 @@ class GTMasterIdentificationController extends GTMasterController {
         if (self.domain.newRecord && self.creationInitiated) {
             self.domain.gtMaster = {};
             self.domain.gtMaster.businessUnit = self.userData.businessUnit;
-            if(self.domain.gtMaster && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "T") {
+            if (self.domain.gtMaster && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "T") {
                 self.isToolNumDisabled = true;
-                if(self.gtType.toolNumPrefix) {
+                if (self.gtType.toolNumPrefix) {
                     self.domain.gtMaster.toolNum = self.gtType.toolNumPrefix + '-';
-                } 
+                }
                 self.domain.gtMaster.toolNum = self.domain.gtMaster.toolNum + 'NEW';
-            } else if(self.gtType && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "F") {
+            } else if (self.gtType && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "F") {
                 self.isToolNumDisabled = false;
             }
             self.domain.gtMaster.gtype = self.userData.gtData.gtype;
             self.domain.gtMaster.stockRoom = self.userData.gtData.stockRoom;
             self.domain.gtMaster.toolNumCost = 0;
-            self.domain.gtMaster.calIntOrExt = 'I'
+            self.domain.gtMaster.calIntOrExt = 'I';
             self.domain.gtMaster.calUses = 0;
             self.domain.gtMaster.totalNumUses = 0;
             self.domain.gtMaster.useAsFreqAdj = 'F';
@@ -1856,21 +1867,20 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     populateCodes() {
-        if(!this.domain.gtMaster) {
+        if (!this.domain.gtMaster) {
             return;
         }
         let self = this;
-        if(!this.domain.gtLocations) {
+        if (!this.domain.gtLocations) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                status: "A"
-            }
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A"
+            };
             this.dataService.listStockRoomLocation(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessGTMasterIdentification').modal('show');
-                }
-                else {
+                } else {
                     this.domain.gtLocations = data.data.gtLocationList;
                     this.domain.gtMaster.gtLocations = data.data.gtLocationList;
                 }
@@ -1879,10 +1889,10 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.gtLocations = this.domain.gtLocations;
         }
 
-        if(!this.domain.gtCategoryList) {
+        if (!this.domain.gtCategoryList) {
             let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.listAssetCategory( params )
                 .then( data => {
@@ -1892,13 +1902,13 @@ class GTMasterIdentificationController extends GTMasterController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.gtCategoryList = data.gtCategoryList;
-                        this.domain.gtMaster.gtCategoryList = data.gtCategoryList
+                        this.domain.gtMaster.gtCategoryList = data.gtCategoryList;
                     }
                 } );
         } else {
             this.domain.gtMaster.gtCategoryList = this.domain.gtCategoryList;
         }
-        
+
         this.getAssetClassificationList();
         this.getSecurityClassificationList();
         this.getFedSupplyCodeList();
@@ -1923,33 +1933,33 @@ class GTMasterIdentificationController extends GTMasterController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveGtType().then(success => {
         //     if (success) {
-                //this.updateRecordsToElementsRelation();
-                let gtType = this.gtType.gtype;
-                let typeRev = this.gtType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let poDetailView = this.getViewWithoutDataSources(this.poDetailView);
-                let contractView = this.getViewWithoutDataSources(this.contractView);
-                let inventoryView = this.getViewWithoutDataSources(this.inventoryView);
-                let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
+        //this.updateRecordsToElementsRelation();
+        let gtType = this.gtType.gtype;
+        let typeRev = this.gtType.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let poDetailView = this.getViewWithoutDataSources(this.poDetailView);
+        let contractView = this.getViewWithoutDataSources(this.contractView);
+        let inventoryView = this.getViewWithoutDataSources(this.inventoryView);
+        let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "poDetailView": poDetailView, "contractView": contractView, "inventoryView": inventoryView, "adminDrawerView": GTDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView, "poDetailView": poDetailView, "contractView": contractView, "inventoryView": inventoryView, "adminDrawerView": GTDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": gtType,
-                    "typeRev": 1,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     gtType,
+            "typeRev":      1,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessGTMasterIdentification').modal('show');
+            }
+        });
         //     }
         // });
     }
@@ -1986,7 +1996,7 @@ class GTMasterIdentificationController extends GTMasterController {
             switch (eventType) {
                 case "stateChange":
                     // if (event) {
-                        //Need to show warning when user wants to navigate to different screen without creating a CH
+                    //Need to show warning when user wants to navigate to different screen without creating a CH
                     //     if (!this.isFromGtMasterUIConfig && !this.domain.gtMaster.toolNum && !this.continueWithoutSaving) {
                     //         this.goingToStateWithoutSaving = super.getGoingToState();
                     //         event.preventDefault();
@@ -2000,7 +2010,7 @@ class GTMasterIdentificationController extends GTMasterController {
                     // $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
                     // if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                        // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
+                    // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
                     // }
                     doLogout = false;
                     break;
@@ -2063,7 +2073,7 @@ class GTMasterIdentificationController extends GTMasterController {
         angular.element('#contractQuery').modal('show');
         openContractFindForm(this);
     }
-    
+
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.domain.gtMaster.owningContract = selectedRow[0].contract;
@@ -2092,6 +2102,32 @@ class GTMasterIdentificationController extends GTMasterController {
         angular.element('#departmentQuery').modal('hide');
     }
 
+    openLocationCodeFindForm() {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        let lookupParams = {
+            "moduleType": "GT"
+        };
+        openLocationFindForm(this, lookupParams, false);
+    }
+
+    locationFindFormGridClickOK ( row ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if (row && row[0].locateCode) {
+            this.dataModified();
+            this.domain.gtMaster.locationCode = row[0].locateCode;
+        }
+    }
+
+    openSkillFindForm() {
+        angular.element( '#skillLevelQuery' ).modal( 'show' );
+        openSkillLevelFindForm(this, "GT");
+    }
+
+    skillLevelFindFormGridClickOK(row) {
+        angular.element( '#skillLevelQuery' ).modal( 'hide' );
+        this.domain.gtMaster.skillLevel = row.skillLevel;
+        this.dataModified();
+    }
 }
 
 export default GTMasterIdentificationController;

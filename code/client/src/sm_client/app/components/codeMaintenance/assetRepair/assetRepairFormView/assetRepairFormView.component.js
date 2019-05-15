@@ -1,17 +1,17 @@
-// LINT_TAG 2E7AE12F6B483908987B2C3368159CE4D0FC4371B5B53CA0AE9CE3D0DCAD9B7C
+// LINT_TAG 2A9275D46D924510DFBEB9C4C622658D9023D12E07B7BD4B589632002DBF4395
 'use strict';
 import template from './assetRepairFormView.html!text';
 import controller from './assetRepairFormView.controller';
 
-let assetRepairFormViewComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let assetRepairFormViewComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default assetRepairFormViewComponent;
