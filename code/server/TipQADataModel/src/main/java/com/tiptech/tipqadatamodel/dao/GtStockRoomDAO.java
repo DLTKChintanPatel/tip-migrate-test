@@ -1,4 +1,4 @@
-// LINT_TAG 6A33065AD7C8981FCF9CAEB42880A316E166D95BADC5CF961F34D643FA755F55
+// LINT_TAG F92B0F019ED8F8FCFBDEDE1FFA0F624ED73CA0A0809644A7CC9D70D91EEB85D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -74,13 +75,17 @@ public class GtStockRoomDAO extends BaseDAO {
     }
     
     public List<AcGtAccess> getToolTypeToStockRoomRel(List<String> securityGroups, String busUnit, List<String> gtypeList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcGtAccess.class);
-        cr.add(Restrictions.in("securityGroup", securityGroups));
-        cr.add(Restrictions.eq("businessUnit", busUnit));
-        cr.add(Restrictions.in("gtype", gtypeList));
-        List<AcGtAccess> response = cr.list();
-        return response;
+        if (!gtypeList.isEmpty()) {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AcGtAccess.class);
+            cr.add(Restrictions.in("securityGroup", securityGroups));
+            cr.add(Restrictions.eq("businessUnit", busUnit));
+            cr.add(Restrictions.in("gtype", gtypeList));
+            List<AcGtAccess> response = cr.list();
+            return response;
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     public GtStockRoom getStockRoom(String stockRoom, String rstatus, List<String> businessUnits) {

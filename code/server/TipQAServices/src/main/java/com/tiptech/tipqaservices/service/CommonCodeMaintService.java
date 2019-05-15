@@ -1,4 +1,4 @@
-// LINT_TAG 19F909C6166C029D4ADE83364D891B53CE29C2E0948AC5CC219A5A5FF446F1FB
+// LINT_TAG 76ECB4C02E3B7A56B9356B5D7838879488F93C06FF204E94D1D92913D5B54A45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3909,6 +3909,7 @@ public class CommonCodeMaintService {
         GtPreventMaintenance newgtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(req.getBusinessUnit(),req.getToolNum(), req.getPmType(), req.getGtPmSn()); //new GtPreventMaintenance();
         if (newgtPreventMaintenance == null) {
             newgtPreventMaintenance = new GtPreventMaintenance();
+            req.setIsNew(true);
         }
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         if (req.isIsDeleted()) {
@@ -3918,14 +3919,15 @@ public class CommonCodeMaintService {
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(newgtPreventMaintenance, req.isIsNew());
         }
 
-        gtMaster.setCommRefNum(req.getCommRefNum());
-        gtMaster.setPmStatus(req.getPmStatus());
-        gtMaster.setFrequency(req.getPmFrequency());
-        gtMaster.setCalUses(req.getPmCalUses());
-        gtMaster.setTotalNumUses(req.getPmTotalNumUses());
-        gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-
-        gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+        if (!req.isIsDeleted()) {
+//            gtMaster.setCommRefNum(req.getCommRefNum());
+            gtMaster.setPmStatus(req.getPmStatus());
+            gtMaster.setFrequency(req.getPmFrequency());
+            gtMaster.setCalUses(req.getPmCalUses());
+            gtMaster.setTotalNumUses(req.getPmTotalNumUses());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+        }    
 
         //PropertyHelper.copyProperties(req, response);
         GtPreventMaintenanceRequestDTO request = new GtPreventMaintenanceRequestDTO();

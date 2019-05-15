@@ -1,4 +1,4 @@
-// LINT_TAG A3F69F63DC3052B5CBFB9B8A096CF1BEA01316E0A2ECC1A1A17A1213016D4F7D
+// LINT_TAG 9BC38DB793FFC55C4062C3D514B7651EDF66288E4B18101717452245B47812AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenanceHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -34,7 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository("GtPreventMaintenanceDAO")
 @Transactional
-public class GtPreventMaintenanceDAO {
+public class GtPreventMaintenanceDAO extends BaseDAO {
     
     
     @Autowired
@@ -140,6 +141,11 @@ public class GtPreventMaintenanceDAO {
     
      public void saveOrUpdateGtPreventMaint(GtPreventMaintenance gtPreventMaintenance, boolean isNewRecord) {
         Transaction transaction = null;
+        ZNextId zNextId = null;
+        if(gtPreventMaintenance.getGtPreventMaintenancePk() == 0 && isNewRecord){
+            zNextId = getNext("GT_PREVENT_MAINTENANCE", gtPreventMaintenance.getBusinessUnit(), "GT_PM_SN");
+            gtPreventMaintenance.setGtPmSn(zNextId.getNextId());
+        }
         Session session = sessionFactory.openSession();
         try {
             transaction = session.beginTransaction();
