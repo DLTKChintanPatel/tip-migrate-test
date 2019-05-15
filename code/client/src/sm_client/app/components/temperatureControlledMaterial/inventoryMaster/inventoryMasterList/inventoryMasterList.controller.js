@@ -1,4 +1,4 @@
-// LINT_TAG 9A3D7EF58D8F1445AA2773598917F3245F9508F8815BA1F59DA63B7EA44EA179
+// LINT_TAG EF5BE73EFB6E1422CBDF188D4023B6AE22870596FE30EBDEAD6B8DF50540B263
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -30,19 +30,19 @@ class InventoryMasterListController extends InventoryMasterController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
-            paginate: false
+            "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
+            "paginate": false
         });
         this.inventoryMasterListGridConfig = this.getListGridConfig(this);
 
         this.queryArg = {
-            queryType: 'TCM',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadIMListGrid,
-            autoLoad: false,
-            ctx: this,
-            addCol: this.domain.addCol,
+            "queryType":    'TCM',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadIMListGrid,
+            "autoLoad":     false,
+            "ctx":          this,
+            "addCol":       this.domain.addCol,
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -68,8 +68,8 @@ class InventoryMasterListController extends InventoryMasterController {
                 } else {
                     self.domain.inventoryMasterListGridData = data.data.inventoryRecords;
                     self.mapSource = new DevExpress.data.DataSource({
-                        store: self.domain.inventoryMasterListGridData ? self.domain.inventoryMasterListGridData : [],
-                        paginate: false
+                        "store":    self.domain.inventoryMasterListGridData ? self.domain.inventoryMasterListGridData : [],
+                        "paginate": false
                     });
                     if (self.domain.inventoryMasterListGridData.length) {
                         self.domain.currentIMIndex = 0;
@@ -84,6 +84,8 @@ class InventoryMasterListController extends InventoryMasterController {
         this.domain.currentSelectedIM.shelfLifeExpirationDate = new Date(this.domain.currentSelectedIM.shelfLifeExpirationDate);
         let dataGrid = getGridInstance(this.inventoryMasterListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedIM, false);
+
+        this.updateQRImage(this.domain.currentSelectedIM);
     }
 
     getListGridConfig(self) {
@@ -92,14 +94,14 @@ class InventoryMasterListController extends InventoryMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -116,7 +118,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     e.component.selectRowsByIndexes(0);
                     let inventoryMasterRowData = e.component.getSelectedRowsData(0)[0];
                     if (inventoryMasterRowData) {
-                        this.domain.currentSelectedIM = inventoryMasterRowData
+                        this.domain.currentSelectedIM = inventoryMasterRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
