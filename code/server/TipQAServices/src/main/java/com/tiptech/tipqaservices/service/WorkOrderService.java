@@ -1,4 +1,4 @@
-// LINT_TAG B5454E6A642B63C9973228EB85E56877CCB93BA90576B7B98306983B27E78445
+// LINT_TAG 6FEBAA4F289E03D0AA86D28EC66AA371474C4D3536C9AF93E852770C48734F99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -531,7 +531,9 @@ public class WorkOrderService {
                         op.setRouteRev(workOrderNew.getRouteRev());
                         op.setWhoModifiedStep(userInfo.getLoginId());
                         op.setDateModifiedStep(now);
-                        if(StringHelper.isNullorEmpty(op.getOperationStatus())){
+                        if(null != op.getAltOperation() && "Y".equals(op.getAltOperation())){
+                            op.setOperationStatus("A");
+                        }else{
                             op.setOperationStatus("W");
                         }
                         if(op.getQtyAccepted() == null){
