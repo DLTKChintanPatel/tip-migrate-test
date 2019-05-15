@@ -1,4 +1,4 @@
-// LINT_TAG E0495EC50877D406BC026048642DA5029FCADAC68FC683713EEAB680ACA806F7
+// LINT_TAG 6A4DC22DDD5DAAC5A73763F557977E1308C64357CC9D14B1D6CCF3C8ADF76F1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1344,7 +1344,7 @@ public class ShopFloorService {
             GWorkOrders wo =  workOrderDAO.getGWorkOrder( request.getWorkOrder(), buList );
             String updateUid = "F";
             if ( wo != null && StringUtils.isNotEmpty( wo.getWorkOrderType() ) ) {
-                GWorkOrderType wot =  workOrderDAO.getGWorkOrderType( wo.getWorkOrderType(), wo.getBusinessUnit() );
+                GWorkOrderType wot =  workOrderDAO.getGWorkOrderType( wo.getWorkOrderType(), buList );
                 if ( wot != null ) {
                     updateUid = wot.getUpdateUidOnReassign();
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3E2749F64B55D9F59D99F4B1DE951749CF829164893BA536AEB74CBAF7F801A4
+// LINT_TAG 3DB70407BA689D50D9C910823CF1513D3FE29F8BDDC02F3DAC0A2B341AA43574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -46,6 +47,23 @@ public class GtInventoryRequestDTO extends BaseDTO{
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateOfInventory;
      private boolean isNew;
+     private List<String> itemNumbers;
+
+    public GtInventoryRequestDTO() {
+    }
+
+    public GtInventoryRequestDTO(String toolOptions, List<String> itemNumbers) {
+        this.toolOptions = toolOptions;
+        this.itemNumbers = itemNumbers;
+    }
+
+    public List<String> getItemNumbers() {
+        return itemNumbers;
+    }
+
+    public void setItemNumbers(List<String> itemNumbers) {
+        this.itemNumbers = itemNumbers;
+    }
 
     public String getSupplier() {
         return supplier;

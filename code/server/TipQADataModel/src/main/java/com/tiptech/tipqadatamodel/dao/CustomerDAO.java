@@ -1,4 +1,4 @@
-// LINT_TAG 6D43B8757620601F4B8ACE4B0E5A13C65F87B59A51CD1051DB30825F6BBE9C33
+// LINT_TAG 3E1927DF507617D195366273C688360AE11F690D23E679280E5E3A196348A0B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,7 +167,9 @@ public class CustomerDAO {
 
     public GCustomer getCustomerRecord(String customerNumber, List<String> buList, Session session) {
         Criteria ca = session.createCriteria(GCustomer.class);
-        ca.add(Restrictions.in("businessUnit", buList));
+        if(!buList.isEmpty()) {
+            ca.add(Restrictions.in("businessUnit", buList));
+        }
         ca.add(Restrictions.eq("customerNumber", customerNumber));
         GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;

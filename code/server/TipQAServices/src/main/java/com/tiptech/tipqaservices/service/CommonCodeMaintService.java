@@ -1,4 +1,4 @@
-// LINT_TAG 3DF07C11DE96735188EA7053B9B6C7F98EDB58CAFA67F300E42C2FC6CE651F49
+// LINT_TAG 19F909C6166C029D4ADE83364D891B53CE29C2E0948AC5CC219A5A5FF446F1FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3947,6 +3947,7 @@ public class CommonCodeMaintService {
 
     public GtAssetinventoryResponseDTO saveOrUpdateInventory(GtAssetInventoryUpdateRequestDTO req) throws Exception {
         GtAssetinventoryResponseDTO response = new GtAssetinventoryResponseDTO();
+        List<GtMaster> masterList = new ArrayList<>();
         for(assetInventoryDTO inv : req.getInventoryList()){
             GtMaster gtMaster = gtMasterDAO.getGtMaster(inv.getBusinessUnit(), inv.getToolNum());
             if(gtMaster == null){
@@ -3954,7 +3955,7 @@ public class CommonCodeMaintService {
                 return response;
             }
             gtMaster.setInvDate(req.getInvDate());
-            if(isNullorEmpty(req.getInvRefDoc())){
+            if(!isNullorEmpty(req.getInvRefDoc())){
                 gtMaster.setInvRefDoc(req.getInvRefDoc());
             }
             if(req.getInvRefDocDate() != null){
@@ -3962,6 +3963,7 @@ public class CommonCodeMaintService {
             }
             gtMaster.setInvPostDate(dateUtils.getCurrentDBDate());
             gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev()+1);
             gtMaster.setDateModified(dateUtils.getCurrentDBDate());
             gtMaster.setLastActivityDate(dateUtils.getCurrentDBDate());
             gtMaster.setInvLastAccounted(inv.getUpdatedRecord());
@@ -3969,7 +3971,9 @@ public class CommonCodeMaintService {
             GtMasterHist hist = new GtMasterHist();
             copyProperties(gtMaster, hist);
             gtMasterDAO.saveOrUpdate(hist);
+            masterList.add(gtMaster);
         }
+        response.setGtMasterList(masterList);
         return response;
     }
     

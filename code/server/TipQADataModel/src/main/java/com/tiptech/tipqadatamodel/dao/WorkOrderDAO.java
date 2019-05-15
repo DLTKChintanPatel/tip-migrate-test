@@ -1,4 +1,4 @@
-// LINT_TAG A360CBF90DAB0DC8D5EC5F3B44464CD546B851646019D8A8A7272D9AF2978F28
+// LINT_TAG BC0278AD57D807CEF11C1DC7A723A970356A03144E1172799773B926B21F1989
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -996,13 +996,13 @@ public class WorkOrderDAO extends BaseDAO {
         return list;
     }
 
-    public GWorkOrderType getGWorkOrderType(String woType, String businessUnit) {
+    public GWorkOrderType getGWorkOrderType(String woType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWorkOrderType.class);
         cr.add(Restrictions.eq("workOrderType", woType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrderType gWorkOrderType = (GWorkOrderType) cr.uniqueResult();
-        return gWorkOrderType;
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GWorkOrderType> workOrderTypes = cr.list();
+        return workOrderTypes.isEmpty()? null : workOrderTypes.get(0);
     }
     
     public List<GWorkOrderType> getGWorkOrderTypeList(String businessUnit) {
