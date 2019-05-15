@@ -1,4 +1,4 @@
-// LINT_TAG 89A86BBF5B518D57F7F29312D26308776219F2C5002EC63248F9588DE5614BC6
+// LINT_TAG AE9483DD98B63FCD61C90047CF4635A5E8AF29DE7EF732F5F1A2D58A467DE762
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -8,6 +8,7 @@ import java.util.List;
 public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestDTO {
 
     private List<IMInventoryTransactionRecordDTO> inventoryList;
+    private List<Long> transactionSnList;
     private String errorValue;
     private boolean takeConfirmation;
     private String inventoryStatus;
@@ -81,5 +82,13 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setToolNum(String toolNum) {
         this.toolNum = toolNum;
+    }
+
+    public List<Long> getTransactionSnList() {
+        return transactionSnList;
+    }
+
+    public void setTransactionSnList(List<Long> transactionSnList) {
+        this.transactionSnList = transactionSnList;
     }
 }

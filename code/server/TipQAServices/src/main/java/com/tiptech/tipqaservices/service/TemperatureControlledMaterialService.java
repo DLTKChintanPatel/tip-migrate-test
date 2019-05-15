@@ -1,4 +1,4 @@
-// LINT_TAG ECF4592DA5B32C221D65C01EE71F942FDA588161FE5771D1147B06F1B38539EF
+// LINT_TAG A828C4ACA6B29DD683F0924445D677C2A1C1644E355B4734E10C7133062C5682
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -376,8 +376,10 @@ public class TemperatureControlledMaterialService {
         buList.add(req.getBusinessUnit());
         List<Object> saveObjectList = new ArrayList<>();
         List<String> inventoryItemNumberList = new ArrayList<>();
+        List<Long> transactionSnList = new ArrayList<>();
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, req.getInventoryItemNumber(), "A");
+        TcmTransaction transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(),withParentBuList);
         if(req.getSplitNumber() > 1) {
             for(long i=2;i<=req.getSplitNumber();i++) {
                 TcmInventory newInventoryRecord = new TcmInventory();
@@ -388,21 +390,34 @@ public class TemperatureControlledMaterialService {
                 newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode()+"/"+ newInventoryRecord.getContainer());
                 inventoryItemNumberList.add(newInventoryRecord.getInventoryItemNumber());
-                saveObjectList.add(newInventoryRecord);
+                
+                TcmTransaction newTransactionOut = new TcmTransaction();
+                BeanUtils.copyProperties(transactionOutRecord, newTransactionOut);
+                BeanUtils.copyProperties(newInventoryRecord, newTransactionOut);
+                ZNextId zNextIdTransactionSn = temperatureControlledMaterialDAO.getNext("TCM_TRANSACTION", req.getBusinessUnit(), "TRANSACTION_SN");
+                newTransactionOut.setTransactionSn(zNextIdTransactionSn.getNextId());
+                newInventoryRecord.setTransactionSn(zNextIdTransactionSn.getNextId());
+                transactionSnList.add(zNextIdTransactionSn.getNextId());
+                newTransactionOut.setRStatus("A");
+                newTransactionOut.setTcmTransactionPk(0);
                 
                 TcmInventoryHist inventoryHist = new TcmInventoryHist();
                 BeanUtils.copyProperties(newInventoryRecord, inventoryHist);
+                saveObjectList.add(newInventoryRecord);
                 saveObjectList.add(inventoryHist);
+                saveObjectList.add(newTransactionOut);
             }
             inventoryRecord.setContainer(inventoryRecord.getContainer()+"A");
+            transactionOutRecord.setContainer(inventoryRecord.getContainer());
             inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
             inventoryRecord.setRevisedBy(userInfo.getLoginId());
             saveObjectList.add(inventoryRecord);
             inventoryItemNumberList.add(inventoryRecord.getInventoryItemNumber());
-            
+            transactionSnList.add(transactionOutRecord.getTransactionSn());
             TcmInventoryHist inventoryHist = new TcmInventoryHist();
             BeanUtils.copyProperties(inventoryRecord, inventoryHist);
             saveObjectList.add(inventoryHist);
+            saveObjectList.add(transactionOutRecord);
             temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
             List<IMInventoryTransactionRecordDTO> inventoryRecordList = new ArrayList<>();
             inventoryItemNumberList.forEach(inventoryItemNumber -> {
@@ -412,6 +427,7 @@ public class TemperatureControlledMaterialService {
                 );
             });
             response.setInventoryList(inventoryRecordList);
+            response.setTransactionSnList(transactionSnList);
         }
         return response;
     }
