@@ -878,6 +878,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getTcLowerLevelList () {
+        let deferred = this.$q.defer();
         if ( !this.massDataEntry ) {
             if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
                 let params = {
@@ -918,11 +919,13 @@ class TcDetailController extends TraceableConfigurationController {
                 } );
             }
             this.isApplyClicked = false;
+            deferred.resolve( [] );
+            return deferred.promise;
         } else {
             return this.getTcLowerLevelListForMassDataEntry();
         }
     }
-
+    
     getTcLowerLevelListForMassDataEntry () {
         let deferred = this.$q.defer();
         let params = {

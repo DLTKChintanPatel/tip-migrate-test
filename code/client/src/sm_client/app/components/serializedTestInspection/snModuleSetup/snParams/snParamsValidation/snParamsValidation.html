@@ -247,6 +247,24 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label>{{ vm.vari[0].SHELF_LIFE_WIP_EXPIRATION }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-control" ng-disabled = "false">
+                                        <option ng-repeat="option in ['O','L','N','V']" value="{{option}}">{{option}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>{{ vm.vari[0].SHELF_LIFE_EXPIRATION }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-control" ng-disabled = "false">
+                                        <option ng-repeat="select in ['O','L','N','V']" value="{{select}}">{{select}}</option>
+                                    </select>
+                                </div>
+                            </div>
                         </fieldset>
                     </div>
                 </div>

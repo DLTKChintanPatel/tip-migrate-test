@@ -1,4 +1,4 @@
-// LINT_TAG 524FE73D9CCDC94435251A48767B32594661BF764A16D817612C60AD5FE34E7D
+// LINT_TAG ECE779EE664BC399AC190A0397FF5612CE7FD1C5040D374C5B233EC874468A32
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -79,11 +79,11 @@ class tcDetailService {
         return this.dataService.validateLowerLevel( qryParms ).then( result => result.data );
     }
 
-    findSerialAssignList(request){
+    findSerialAssignList(request) {
         return this.dataService.findSerialAssignList( request ).then( result => result.data );
     }
 
-    deleteTcRecord(request){
+    deleteTcRecord(request) {
         return this.dataService.deleteTcRecord( request ).then( result => result.data );
     }
 
@@ -738,6 +738,22 @@ class tcDetailService {
                 "visible":      true,
                 "caption":      lang.STEP_ORDER
             },
+
+            //TODO add datafield
+            {
+                "alignment":    'center',
+                "dataType":     'datetime',
+                "allowEditing": userCanEdit,
+                "dataField":    'shelfLifeExp',
+                "caption":      lang.SHELF_LIFE_EXPIRATION
+            },
+            {
+                "alignment":    'center',
+                "dataType":     'datetime',
+                "allowEditing": userCanEdit,
+                "dataField":    'shelfLifeWipExp',
+                "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
+            },
             {
                 "alignment":    'center',
                 "dataField":    'ulRev',
@@ -961,7 +977,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_REVISED
             },
             {
@@ -1544,7 +1560,7 @@ class tcDetailService {
                     entry[key] = snLowerLevel[key];
                 }
                 thisScope.tcLowerLevelList.push( entry );
-                if(!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
+                if (!thisScope.isOperationalizedBom && snLowerLevel.stepOrder && snLowerLevel.stepOrder != 0) {
                     thisScope.isOperationalizedBom = true;
                 }
             }
@@ -2278,7 +2294,6 @@ class tcDetailService {
     mergeWithCommonData ( data ) {
         return angular.merge( {}, this.dataService.getUser().getUserData(), data );
     }
-
     checkDoubles ( data ) {
         $log.info( "checkDoubles", data );
         let qryParms = {};
@@ -2392,12 +2407,11 @@ class tcDetailService {
         ];
     }
 
-    createIndependentTcRecord(params){
+    createIndependentTcRecord(params) {
         return this.dataService.createIndependentTcRecord( params ).then( result => result.data );
     }
 
-    getTcNewDataRowObjDefaults(ulsn, businessUnit, ulQuantity, loginId){
-      
+    getTcNewDataRowObjDefaults(ulsn, businessUnit, ulQuantity, loginId) {
         // $log.info('getTcNewDataRowObjDefaults()', ulsn, businessUnit, ulQuantity, loginId);
     /*  "llsn": 1461,
         "ulRev": 1.004,
@@ -2408,7 +2422,7 @@ class tcDetailService {
         rtn.llSerialNumber = '';
         rtn.lotCode = '';
         rtn.heatCode = '';
-        rtn.totalQuantity = 1*ulQuantity;
+        rtn.totalQuantity = 1 * ulQuantity;
         rtn.llQuantity = 1;
         rtn.llPartNumber = '';
         rtn.llPartDesc = null;
@@ -2419,14 +2433,14 @@ class tcDetailService {
         rtn.attachmentGrp = 0;
         rtn.traceBySerialNumber = 'F';
         rtn.traceByLotCode = 'F';
-        rtn.traceByHeatCode = 'F';  
+        rtn.traceByHeatCode = 'F';
         rtn.llComponentBomConfigId = 0;
         rtn.llcustText = "";
         rtn.isTextRevised = false;
         rtn.isInserted = true;
         rtn.isDeleted = false;
         rtn.isModified = false;
-        
+
         return rtn;
     }
 
