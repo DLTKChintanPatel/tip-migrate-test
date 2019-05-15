@@ -1,4 +1,4 @@
-// LINT_TAG FBEC7BAA787CB07F34D4282010C6440E12B6EB97E2A7146CCEE62905D5574124
+// LINT_TAG 19B11D3E81DD5FF9180152EF86C4CBBA635D5A10F547D4E442497BAC1D977C2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -18,6 +23,26 @@ public class GtFedSupplyCodeResponseDTO extends BaseDTO{
      private String fedSupplyCodeDesc;
      private String businessUnit;
      private String status;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
      
 
     public String getFedSupplyCode() {

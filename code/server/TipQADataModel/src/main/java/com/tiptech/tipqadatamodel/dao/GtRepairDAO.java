@@ -1,4 +1,4 @@
-// LINT_TAG 7CC7E0C0CD11E69FAC2F4DEE53A745467EC88E46621D53A15520FB244E837292
+// LINT_TAG ADAC9F53FBB29E51E338A3033C3D180A30EB8D3FADFE1D59F1E63B6380D97CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtRepair;
+import com.tiptech.tipqadatamodel.domain.GtRepairExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -134,6 +135,15 @@ public class GtRepairDAO extends BaseDAO{
         cr.add(Restrictions.eq("repairSn", repairSn));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtRepair response = (GtRepair) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtRepairExt getToolExt(long repairSn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtRepairExt.class);
+        cr.add(Restrictions.eq("repairSn", repairSn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtRepairExt response = (GtRepairExt) cr.uniqueResult();
         return response;
     }
     
