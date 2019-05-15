@@ -1,13 +1,13 @@
-// LINT_TAG E4F504988368D0F3A0DA2A1BD52876A7E933F3E3A29313337E41ED4113A569DD
+// LINT_TAG 873ED4FE2773AF35FEA2678B10FF79AE72962BA873199926E23159CAC82DF46F
 'use strict';
 import $log from 'hlog';
-import AssetRepairController from '../AssetRepair.controller'
+import AssetRepairController from '../AssetRepair.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class AssetRepairListController extends AssetRepairController {
     constructor(assetRepairListService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, $location, $timeout, assetrepairservice) {
-        super(assetRepairListService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope)
+        super(assetRepairListService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class AssetRepairListController extends AssetRepairController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class AssetRepairListController extends AssetRepairController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -51,14 +50,14 @@ class AssetRepairListController extends AssetRepairController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -66,14 +65,14 @@ class AssetRepairListController extends AssetRepairController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -86,92 +85,109 @@ class AssetRepairListController extends AssetRepairController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'toolNum',
-               caption: lang.TOOL_NUMBER
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
 
-           },
-           {            
-                alignment: 'center',
-                dataField: 'repairStartDate',
-                caption: lang.DATE_REPAIR_STARTED,
-                dataType : 'date'
-           },
-           {            
-                alignment: 'center',
-                dataField: 'repairHrs',
-                caption: lang.REPAIR_HOURS
-           },
-           {            
-                alignment: 'center',
-                dataField: 'repairCost',
-                caption: lang.REPAIR_COST
-           },
-           {            
-                alignment: 'center',
-                dataField: 'repairCode',
-                caption: lang.REPAIR_CODE
-           },
-           {            
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
-           },
-           {            
-                alignment: 'center',
-                dataField: 'repairedBy',
-                caption: lang.REPAIRED_BY
-           },
-           {            
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: lang.NC_SEQUENCE_NUMBER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit1',
-                caption: lang.CATEGORY_CODE
-           },
-           {            
-                alignment: 'center',
-                dataField: 'purchaseOrder',
-                caption: lang.PURCHASE_ORDER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'replaceByToolNum',
-                caption: lang.REPLACED_BY_TOOL_NUMBER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'gtype',
-                caption: lang.TOOL_TYPE
-           }
-           ,
-           {            
-                alignment: 'center',
-                dataField: 'ncRequired',
-                caption: lang.NON_CONFERENCE_REQUIRED
-           }
-           ,
-           {            
-                alignment: 'center',
-                dataField: 'replaceAction',
-                caption: lang.REPLACEMENT_ACTION
-           }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairStartDate',
+                "caption":   lang.DATE_REPAIR_STARTED,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairHrs',
+                "caption":   lang.REPAIR_HOURS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairCost',
+                "caption":   lang.REPAIR_COST
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairCode',
+                "caption":   lang.REPAIR_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairedBy',
+                "caption":   lang.REPAIRED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "caption":   lang.NC_SEQUENCE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit1',
+                "caption":   lang.CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'purchaseOrder',
+                "caption":   lang.PURCHASE_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'replaceByToolNum',
+                "caption":   lang.REPLACED_BY_TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "caption":   lang.TOOL_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncRequired',
+                "caption":   lang.NON_CONFERENCE_REQUIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'replaceAction',
+                "caption":   lang.REPLACEMENT_ACTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'repairEndDate',
+                "caption":   lang.DATE_REPAIR_COMPLETED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
 
-        ]
+        ];
         return columns;
     }
-   
 }
 
 export default AssetRepairListController;

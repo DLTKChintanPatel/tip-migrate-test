@@ -1,4 +1,4 @@
-// LINT_TAG BD0E4483400AFD3EC83C43429FD0FEA41CE7A7EC87E024436F69DEE12CC60562
+// LINT_TAG BD694C4C8FE7D0E5F8EEC962B34E5FBEDB7E45FA5FBA123E56F42887B398162F
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,19 +12,19 @@ import poNumberFindFormModule from '../../../common/poNumberFindForm/poNumberFin
 import assetNumberFindFormModule from '../../../common/assetNumberFindForm/assetNumberFindForm';
 
 let assetRepairFormView = angular.module('assetRepairFormView', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
-    loginIdFindFormModule.name,workOrderFindFormModule.name,caCategoryFindFormModule.name, poNumberFindFormModule.name, assetNumberFindFormModule.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    loginIdFindFormModule.name, workOrderFindFormModule.name, caCategoryFindFormModule.name, poNumberFindFormModule.name, assetNumberFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.assetrepair.assetrepairformview', {
-                url: '/assetrepairformview',
-                template: '<assetrepairformview></assetrepairformview>'
+                "url":      '/assetrepairformview',
+                "template": '<assetrepairformview></assetrepairformview>'
             });
     })
-.directive('assetrepairformview', assetRepairFormViewComponent)
-.factory('assetRepairFormViewService', assetRepairFormViewService.factory);
+    .directive('assetrepairformview', assetRepairFormViewComponent)
+    .factory('assetRepairFormViewService', assetRepairFormViewService.factory);
 
 export default assetRepairFormView;

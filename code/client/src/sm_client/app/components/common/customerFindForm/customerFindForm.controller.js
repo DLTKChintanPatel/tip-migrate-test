@@ -1,7 +1,8 @@
+// LINT_TAG 39940F4B25C3EB84760D0CFB78418BA2E71AE73511BA6B6EC779CDE6691C5F5C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 
@@ -54,8 +55,7 @@ class CustomerFindFormController {
                 this.customerListGridData = data.data.customerList;
                 if ( !this.customerListGridData || !( this.customerListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
-                }
-                else if(this.customerListGridData.length > 0){
+                } else if (this.customerListGridData.length > 0) {
                     this.isOKDisabled = false;
                 }
             }
@@ -144,7 +144,7 @@ class CustomerFindFormController {
 
     customerGridClickCancel () {
         this.clearFields();
-        if(parentScope.customerFindFormClickCancel) {
+        if (parentScope.customerFindFormClickCancel) {
             parentScope.customerFindFormClickCancel();
         }
     }

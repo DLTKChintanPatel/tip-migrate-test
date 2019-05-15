@@ -7,7 +7,7 @@
             </div>
         </div>
     </div>
-    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I'">
+    <fieldset ng-disabled="vm.domain.currentSelectedRecord.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit">
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">

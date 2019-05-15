@@ -1,10 +1,10 @@
-// LINT_TAG 2D1CBB74539865531FABFB97EC2697C45B1236C710104B134A98C1D9479CEA88
+// LINT_TAG C07A87ECBEDA663973AFDAC4ED6500ABCC00B61122F99730274899AAF74C9B5A
 'use strict';
 import $log from 'hlog';
-import AssetRepairController from '../assetRepair.controller'
+import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import {openWorkOrderFindForm} from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openCaCategoryFindForm} from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openCaCategoryFindForm } from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
@@ -19,95 +19,97 @@ class AssetRepairQueryController extends AssetRepairController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetRepairService = assetrepairservice;
         this.domain = assetrepairdomain;
-        this.record=[];
+        this.record = [];
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
-        this.record=[];
+        this.record = {
+            "repairStartDate": null,
+            "repairEndDate":   null
+        };
     }
     openLoginIdFindForm() {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
     }
-    loginIdFindFormGridClickOK(rowData){
+    loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-       this.record.loginid=rowData[0].loginId;
-        
+        this.record.loginid = rowData[0].loginId;
     }
-    openWorkOrderFindForm(){
+    openWorkOrderFindForm() {
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
-    selectWorkOrderFind(rowData){
+    selectWorkOrderFind(rowData) {
         angular.element('#WorkOrderFind').modal('hide');
-        this.record.workOrder=rowData.workOrder;
+        this.record.workOrder = rowData.workOrder;
     }
-    openCaCategoryFindForm(){
+    openCaCategoryFindForm() {
         angular.element('#caCategoryQuery').modal('show');
         openCaCategoryFindForm(this);
     }
-    caCategoryFindFormGridClickOK(rowData){
+    caCategoryFindFormGridClickOK(rowData) {
         angular.element('#caCategoryQuery').modal('hide');
-        this.record.categoryCode=rowData.caCategory;
+        this.record.categoryCode = rowData.caCategory;
     }
 
-    openPoNumberFindForm(){
+    openPoNumberFindForm() {
         angular.element('#poNumberQuery').modal('show');
         openPoNumberFindForm(this);
     }
 
-    poNumberFindFormGridClickOK(rows){
+    poNumberFindFormGridClickOK(rows) {
         angular.element('#poNumberQuery').modal('hide');
         this.record.poNumber = rows[0].poNumber;
     }
 
-    openToolNumberFindForm(){
+    openToolNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         openAssetNumberFindForm(this);
     }
 
-    assetNumberFindFormGridClickOK(rows, multi){
+    assetNumberFindFormGridClickOK(rows, multi) {
         angular.element('#assetNumberQuery').modal('hide');
         this.record.toolNum = rows[0].toolNum;
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
             //toolClass: this.domain.queryData.toolClass,
             //toolClassDesc: this.domain.queryData.toolClassDesc,
             // status: this.domain.active == true ? "A" : "I",
-            toolNum: this.record.toolNum,
-            workOrder: this.record.workOrder,
-            repairStartDate: this.record.repairStartDate,
-            repairHrs: this.record.repairHrs,
-            repairEndDate: this.record.repairEndDate,
-            repairCost: this.record.repairCost,
-            repairCode: this.record.repairCode,
-            loginid: this.record.loginid,
+            "toolNum":          this.record.toolNum,
+            "workOrder":        this.record.workOrder,
+            "repairStartDate":  this.record.repairStartDate,
+            "repairHrs":        this.record.repairHrs,
+            "repairEndDate":    this.record.repairEndDate,
+            "repairCost":       this.record.repairCost,
+            "repairCode":       this.record.repairCode,
+            "loginid":          this.record.loginid,
             // repairMtsn: this.record.,
-            ncsn: this.record.ncsn,
-            repairedBy: this.record.repairedBy,
+            "ncsn":             this.record.ncsn,
+            "repairedBy":       this.record.repairedBy,
             //repairSn: this.record.,
             //attachmentGrp: this.record.,
             //gtype: this.record.,
-            categoryCode: this.record.categoryCode,
-            poNumber: this.record.poNumber,
-            replaceByToolNum: this.record.replaceByToolNum,
+            "categoryCode":     this.record.categoryCode,
+            "poNumber":         this.record.poNumber,
+            "replaceByToolNum": this.record.replaceByToolNum,
             //purchaseOrder: this.record.,
             //ncRequired: this.record.,
             //replaceAction: this.record.,
-            RStatus: this.domain.active == true ? "A" : "I",
+            "RStatus":          this.domain.active == true ? "A" : "I",
             //toolClassDesc: ,
             //categoryCode: ,
-            //poNumber: 
-            ncRequired: this.record.ncRequired,
-            replaceAction: this.record.replaceAction,
-            businessUnit: this.userData.businessUnit,
+            //poNumber:
+            "ncRequired":       this.record.ncRequired,
+            "replaceAction":    this.record.replaceAction,
+            "businessUnit":     this.userData.businessUnit,
         };
         this.dataService.listAssetRepair( params )
             .then( data => {
@@ -122,7 +124,7 @@ class AssetRepairQueryController extends AssetRepairController {
                     this.navToListTab();
                 }
             } );
-    }  
+    }
 
     listAssetRepair( params ) {
         return this.dataService.listAssetRepair(params).then(result => result.data);
