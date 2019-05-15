@@ -248,7 +248,7 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		clickOnConfigurationButton("Delete","pageContent");
 		administration.clickonPopupButton("Are you sure you wish to delete the selected record?", "Yes");
 		clickOnTab("Query");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxtoMakeInactive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","acSecurityGroupGridContainer");
 
@@ -256,7 +256,7 @@ public class TC009_01_QueryTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0100.110");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.clickOnInActiveCheckbox("Active");
+		administration.clickOnInActiveCheckboxtoMakeActive("Active");
 		clickOnButton("Ok");
 		administration.verifyQueryDataisSameasinListTab("Security Group", securityGroup,"acSecurityGroupGridContainer");
 

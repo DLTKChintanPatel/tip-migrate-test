@@ -208,7 +208,7 @@ public class Administration extends ApplicationKeywords {
 		clickOn(checkboxs);
 	}
 
-	public void clickOnActiveCheckbox(String fieldName) {
+	public void clickOnActiveCheckboxtoMakeInactive(String fieldName) {
 		try {
 
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
@@ -232,7 +232,7 @@ public class Administration extends ApplicationKeywords {
 
 	}
 
-	public void clickOnInActiveCheckbox(String fieldName) {
+	public void clickOnInActiveCheckboxtoMakeActive(String fieldName) {
 
 		try {
 
@@ -7138,14 +7138,16 @@ public void enterDatainPasswordChangeInputBox(String fieldName, String inputValu
 	}
 }
 
-public String clickOnApprovalGroupFindFormRow(String headerName, String desiredCell) {
+public String clickOnApprovalGroupFindFormRow(String headerName, String desiredCell, String popupTableHeaderName) {
 	String desiredColumn = null;
 	String actualResult = null;
+	
 	try {
+		String tableID = PopupTableIDGetter(popupTableHeaderName);
 		int coloumnheaderIndex = getTableColumnIndex(table_FindFormApprovalGroup, tableHeader, headerName);
 		List<WebElement> tableRows = getTableRows(table_FindFormApprovalGroup, tableRow);
 		if (!tableRows.isEmpty()) {
-			int rowSize = tableRows.size();
+			int rowSize = getTableRowIndexs(tableID, tableHeader, headerName, desiredCell);
 			for (WebElement tableRow : tableRows) {
 				desiredColumn = "Desired Column#xpath=//div[@id='findAssigneeQueryResult']//tr[contains(@class,'dx-data-row')]//*[contains(text(),'" + desiredCell + "')]";
 				actualResult = tableRow
@@ -7153,8 +7155,10 @@ public String clickOnApprovalGroupFindFormRow(String headerName, String desiredC
 								+ rowSize + "]//td[" + coloumnheaderIndex + "]"))
 						.getText();
 				if (actualResult.contains(desiredCell)) {
-					WebElement cell = findWebElement(desiredColumn);
-					cell.click();
+					/*WebElement cell = findWebElement(desiredColumn);
+					cell.click();*/
+					clickOnSpecialElement(desiredColumn);
+					
 					testStepPassed("" + desiredCell + " clicked");
 
 					break;
@@ -7166,8 +7170,7 @@ public String clickOnApprovalGroupFindFormRow(String headerName, String desiredC
 			testStepFailed("No row is be present in grid containing table");
 		}
 	} catch (Exception e) {
-		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-		e.printStackTrace();
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
 	}
 return actualResult;
 }

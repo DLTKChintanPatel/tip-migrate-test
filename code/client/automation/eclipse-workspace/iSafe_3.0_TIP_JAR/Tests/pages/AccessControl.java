@@ -3440,12 +3440,12 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 
-	public void clickOnInActiveCheckbox(String fieldName) {
+	public void clickOnInActiveCheckboxtoMakeActive(String fieldName) {
 
 		try {
 
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-pristine ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty ng-touched']";
+					+ "']/..//div[contains(@class,'ng-not-empty')]";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
@@ -3454,7 +3454,7 @@ public class AccessControl extends ApplicationKeywords {
 
 		} catch (Exception e) {
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-pristine ng-untouched ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty']";
+					+ "']/..//div[contains(@class,'ng-not-empty')]";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("true")) {
@@ -3559,11 +3559,11 @@ public class AccessControl extends ApplicationKeywords {
 
 	}
 
-	public void clickOnActiveCheckbox(String fieldName) {
+	public void clickOnActiveCheckboxtoMakeInactive(String fieldName) {
 		try {
 
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-pristine ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty ng-touched']";
+					+ "']/..//div[contains(@class,'ng-not-empty')]";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("true")) {
@@ -3572,7 +3572,7 @@ public class AccessControl extends ApplicationKeywords {
 
 		} catch (Exception e) {
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-pristine ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty ng-touched']";
+					+ "']/..//div[contains(@class,'ng-not-empty')]";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
@@ -4625,11 +4625,13 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 	
-	public void enterDatainSearchBox(String headerName, String id, String inputValue) {
+	public void enterDatainSearchBox(String headerName, String inputValue) {
+		String tableID = null;
 		try {
-			String table = "table#xpath=//div[@id='"+id+"']";
-			int coloumnDataIndex = getTableColumnIndexs(id,table, tableHeader,headerName);
-			String searchBox = headerName+" Search box#xpath=//div[@id='"+id+"']//td["+coloumnDataIndex+"]//input[@type='text']";
+			tableID = tableIDGetter();
+			String table = "table#xpath=//div[@id='"+tableID+"']";
+			int coloumnDataIndex = getTableColumnIndexs(tableID,table, tableHeader,headerName);
+			String searchBox = headerName+" Search box#xpath=//div[@id='"+tableID+"']//td["+coloumnDataIndex+"]//input[@type='text']";
 			if(isElementDisplayed(searchBox)) {
 				typeIn(searchBox, inputValue);
 			}
@@ -4642,12 +4644,33 @@ public class AccessControl extends ApplicationKeywords {
 		
 	}
 	
-	public void enterDatainDateSearchBox(String headerName, String id) {
-		String currentDate = null;
+	public void enterDatainPopupSearchBox(String headerName,String popupHeaderName, String inputValue) {
+		String tableID = null;
 		try {
-			String table = "table#xpath=//div[@id='"+id+"']";
-			int coloumnDataIndex = getTableColumnIndexs(id,table, tableHeader,headerName);
-			String searchBox = headerName+" Search box#xpath=//div[@id='"+id+"']//td["+coloumnDataIndex+"]//input[@type='text']";
+			tableID = PopupTableIDGetter(popupHeaderName);
+			String table = "table#xpath=//div[@id='"+tableID+"']";
+			int coloumnDataIndex = getTableColumnIndexs(tableID,table, tableHeader,headerName);
+			String searchBox = headerName+" Search box#xpath=//div[@id='"+tableID+"']//td["+coloumnDataIndex+"]//input[@type='text']";
+			if(isElementDisplayed(searchBox)) {
+				typeIn(searchBox, inputValue);
+			}
+			else {
+				testStepFailed(searchBox+" : "+inputValue+" fieldvalue is not typed ");
+			}
+		} catch (Exception e) {
+			testStepFailed(headerName+" searchbox is not displayed");
+		}
+		
+	}
+	
+	public void enterDatainDateSearchBox(String headerName, String popupHeaderName) {
+		String currentDate = null;
+		String tableID = null;
+		try {
+			tableID = PopupTableIDGetter(popupHeaderName);
+			String table = "table#xpath=//div[@id='"+tableID+"']";
+			int coloumnDataIndex = getTableColumnIndexs(tableID,table, tableHeader,headerName);
+			String searchBox = headerName+" Search box#xpath=//div[@id='"+tableID+"']//td["+coloumnDataIndex+"]//input[@type='text']";
 			if(isElementDisplayed(searchBox)) {
 				 Date date = new Date();
 				   String strDateFormat = "M/d/yyyy";
@@ -4662,6 +4685,88 @@ public class AccessControl extends ApplicationKeywords {
 			testStepFailed(headerName+" searchbox is not displayed");
 		}
 		
+	}
+	
+	public void verifyLoginIDisNotPresentInList(String headerName, String expectedResult) {
+		boolean flag = false;
+		String actualResult = null;
+		String tableID = null;
+		String table = null;
+		try {
+			tableID = tableIDGetter();
+			table = "Table#xpath=//div[@id='"+tableID+"']";
+			int coloumnheaderIndex = getTableColumnIndexs(tableID, table, tableHeader, headerName);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				int rowindex = getTableRowIndexs(tableID, tableHeader, headerName, expectedResult);
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+tableID+"']//div[@class='dx-scrollable-wrapper']//tr["+rowindex+"]//td["+ coloumnheaderIndex + "]")).getText();
+					if (!actualResult.equals(expectedResult)) {
+						flag = true;
+					}
+					
+					else {
+						flag = false;
+						break;
+					}
+				}
+			}
+			else {
+				testStepFailed("No Row is Present in Grid");
+			}
+			if (flag) {
+				testStepPassed(expectedResult + " is not displayed in Grid.Based on this the inactive ID is not shown in active login ID ");
+			}
+			else {
+				testStepFailed(expectedResult + " is displayed in Grid.Based on this the inactive ID is shown in active login ID ");
+
+			}
+			
+
+		} catch (Exception e) {
+			testStepFailed("Validate "+headerName+" functionality failed.ERROR :" + e.getMessage());
+		}
+	}
+	
+	public void verifyLoginIDisPresentInList(String headerName, String expectedResult) {
+		boolean flag = false;
+		String actualResult = null;
+		String tableID = null;
+		String table = null;
+		try {
+			tableID = tableIDGetter();
+			table = "Table#xpath=//div[@id='"+tableID+"']";
+			int coloumnheaderIndex = getTableColumnIndexs(tableID, table, tableHeader, headerName);
+			int rowindex = getTableRowIndexs(tableID, tableHeader, headerName, expectedResult);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+tableID+"']//div[@class='dx-scrollable-wrapper']//tr["+rowindex+"]//td["+ coloumnheaderIndex + "]")).getText();
+					if (actualResult.equals(expectedResult)) {
+						flag = true;
+						break;
+					}
+					
+					else {
+						flag = false;
+					}
+				}
+			}
+			else {
+				testStepFailed("No Row is Present in Grid");
+			}
+			if (flag) {
+				testStepPassed(expectedResult + " is displayed in Grid.Based on this the Security Group Login ID List tab shall display a grid listing each user associated to the selected security group");
+			}
+			else {
+				testStepFailed(expectedResult + " is displayed not in Grid.Based on this the Security Group Login ID List tab shall not display a grid listing each user associated to the selected security group");
+
+			}
+			
+
+		} catch (Exception e) {
+			testStepFailed("Validate "+headerName+" functionality failed.ERROR :" + e.getMessage());
+		}
 	}
 	
 }

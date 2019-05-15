@@ -481,13 +481,13 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		accessControl.verifyUserSignatureImageRelationshipWithButton("Capture Image");
 		accessControl.verifyUserSignatureImageRelationshipWithButton("List Attachments");*/
 		
-	/*	testStepInfo("WR-V-35484-0004.88");
+		/*testStepInfo("WR-V-35484-0004.88");
 		accessControl.clickOnCountryCodeAuditTrailButton(countryCodeName, auditTrialButtoName);
-		accessControl.enterDatainSearchBox("Revised By", "loginIdCountryCodeAuditTrailModal", "admin");
-		accessControl.enterDatainDateSearchBox("Date Revised", "loginIdCountryCodeAuditTrailModal");
-		accessControl.enterDatainSearchBox("Country Code", "loginIdCountryCodeAuditTrailModal", countryCode);
-		accessControl.enterDatainSearchBox("Record Status", "loginIdCountryCodeAuditTrailModal", recordStatus);*/
-
+		accessControl.enterDatainPopupSearchBox("Revised By","Find Country Code", "admin");
+		accessControl.enterDatainDateSearchBox("Date Revised", "Find Country Code");
+		accessControl.enterDatainPopupSearchBox("Country Code","Find Country Code", countryCode);
+		accessControl.enterDatainPopupSearchBox("Record Status","Find Country Code", recordStatus);
+*/
 		
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.Setup;
 
 public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 
@@ -62,14 +63,6 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0140.02");
 		administration.verifySecurityGroupColumnHeader("Description");
 
-		//WR-V-35484-0140.10
-		testStepInfo("WR-V-35484-0140.10");
-		administration.verifySecurityGroupColumnHeader("Revised By");
-
-		//WR-V-35484-0140.11
-		testStepInfo("WR-V-35484-0140.11");
-		administration.verifySecurityGroupColumnHeader("Date Revised");
-
 		//WR-V-35484-0140.03
 		testStepInfo("WR-V-35484-0140.03");
 		administration.verifySecurityGroupGridConfigurationButton("New");
@@ -82,101 +75,19 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		clickOnConfigurationButton("New","tab_secGrpToApproval");
 		administration.verifyNewRowMayInserted("Approval Group");
 		accessControl.clickonSaveorCancel("tab_secGrpToApproval", "Cancel");
-		/*
-		//WR-V-35484-0140.06 ----------------------------------------------------------------------
-		testStepInfo("WR-V-35484-0140.06");
-		administration.clickonFindFormIcon("Approval Group");
-		administration.verifyFindFormPresent("findAssigneeModel");
-		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");		
-		clickOnConfigurationButton("Query","findAssigneeModel");
-		administration.verifyFindFormData("findAssigneeModel","Appr Grp",approvalGroup);
-
-		//Below two lines check for master and child business unit; this will change based on the current BU + database combination the user is logged into
-		administration.verifyFindFormData("findAssigneeModel","Business Unit",masterBU);
-		administration.verifyFindFormData("findAssigneeModel","Business Unit",childBU);
-
-		administration.clickOnRow("Appr Grp", approvalGroup);
-		clickOnConfigurationButton("Ok","findAssigneeModel");
-		clickOnConfigurationButton("Save","tab_secGrpToApproval");
-		//-----------------------------------------------------------------------------------------
-		 */
+	
 		clickOnConfigurationButton( "New","tab_secGrpToApproval");
 		administration.clickonRightScopeIcon("Approval Group");
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupFindFormRow("Appr Grp", "PURCH");
+		administration.clickOnApprovalGroupFindFormRow("Appr Grp", "PURCH","View Person/Approval Group");
 		clickOnConfigurationButtonViewPersonApprovalGroupPopupPage("findAssigneeQueryResult", "Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToApproval");
 
-		//WR-V-35484-0140.12 ----------------------------------------------------------------------
-		//Below code repeats from .05 and .06 above to try and add the same group a second time in a row (minus the verification steps from that test)
-		testStepInfo("WR-V-35484-0140.12");
-		clickOnConfigurationButton( "New","tab_secGrpToApproval");
-		administration.clickonRightScopeIcon("Approval Group");
-		clickOnButton("Query");
-		int ApprovalGroupIndex = getTableColumnIndex("Table Rows#xpath=//div[@id='findAssigneeQueryResult']", "Table Header#xpath=//div[@class='dx-datagrid-headers']//tr//td","Appr Grp");
-		String nameofapprovalGroup = getandreturnlistValueByIndex("assigneeListGridContainer",ApprovalGroupIndex, 1);
-
-
-		clickOnConfigurationButtonViewPersonApprovalGroupPopupPage("findAssigneeQueryResult", "Ok");
-		clickOnConfigurationButton("Save","tab_secGrpToApproval");
-		accessControl.verifypopupisDisplayed("A duplicate Approval Group Relation already exists. Please re-enter.");
-		administration.clickOnconformationButton("A duplicate Approval Group Relation already exists. Please re-enter.", "Ok");
-		clickOnConfigurationButton( "Cancel","tab_secGrpToApproval");
-
-		//-----------------------------------------------------------------------------------------
-
+		
 		//WR-V-35484-0140.07
 		testStepInfo("WR-V-35484-0140.07");
 		administration.verifySecurityGroupApprovalGroupData("Approval Group", "PURCH");
 		administration.verifySecurityGroupApprovalGroupData("Description", "Purchasing");
-
-		//WR-V-35484-0140.08
-		testStepInfo("WR-V-35484-0140.08");
-		administration.clickOnExistingColumn("gridListContainer", "Approval Group", "PURCH");
-		clickOnConfigurationButton("Delete","tab_secGrpToApproval");
-		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record?","Yes");
-
-
-		//WR-V-35484-0140.09
-		testStepInfo("WR-V-35484-0140.09");
-		clickOnConfigurationButton("New","tab_secGrpToApproval");
-		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Save");
-		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Cancel");
-		clickOnConfigurationButton("Cancel","tab_secGrpToApproval");
-
-		//WR-V-35484-0140.13
-		testStepInfo("WR-V-35484-0140.13");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Approval Group");	
-		administration.clickOnActiveCheckbox("Active");
-		clickOnButton("Ok");
-		int ApprovalGroupIndex1 = getTableColumnIndex("Table Rows#xpath=//div[@id='tab_identification']", "Table Header#xpath=//div[@class='dx-datagrid-headers']//tr//td","Approval Group");
-		clickTableValueforApprovalGroup(ApprovalGroupIndex1, nameofapprovalGroup);
-		clickOnConfigurationButton("Delete", "pageContent");
-		
-
-		//div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]
-
-		clickOnAccessControlTab("Security Group");	
-		administration.enterDatainInputBox("Security Group",securityGroup);
-		clickOnButton("Ok");
-		waitTime(5);
-		clickOnTab("Approval Group Relation");
-		administration.verifyTabMayPresent("Approval Group Relation");
-		administration.deleteApprovalGroupExistingGridRow("Description","tab_secGrpToApproval", "Delete","Delete Record?","Yes");
-		clickOnConfigurationButton( "New","tab_secGrpToApproval");
-		administration.clickonRightScopeIcon("Approval Group");
-		clickOnButton("Query");
-		boolean status =checkHeaderValueisPresent("assigneeListGridContainer",ApprovalGroupIndex, nameofapprovalGroup);
-		if(status = false)
-		{
-			
-		}
-		
-
-
-
-
 
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

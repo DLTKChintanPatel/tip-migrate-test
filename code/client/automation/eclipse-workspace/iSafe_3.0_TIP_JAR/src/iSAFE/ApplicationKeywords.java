@@ -1050,7 +1050,7 @@ public String getandreturnlistValueByIndex(String id,int columnIndex,int indexof
 {
 	List<WebElement> list = new ArrayList<WebElement>();
 	try {
-	list = driver.findElements(By.xpath("//div[@id="+id+"]//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
+	list = driver.findElements(By.xpath("//div[@id='"+id+"']//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
 	Set<WebElement> set = new HashSet<>(list);
 	set.clear();
 	list.addAll(set);
@@ -1091,19 +1091,75 @@ public void clickTableValueforApprovalGroup(int columnIndex,String ApprovalName)
 	}	
 }
 
-public boolean checkHeaderValueisPresent(String id,int columnIndex,String headerContentValue)
-{
+public void checkHeaderValueisPresent(String id,int columnIndex,String ApprovalName)
+{/*
 	boolean valuestatus = false;
 	List<WebElement> list = new ArrayList<WebElement>();
 	try {
-	list = driver.findElements(By.xpath("//div[@id="+id+"]//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
+	list = driver.findElements(By.xpath("//div[@id='"+id+"']//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
 	Set<WebElement> set = new HashSet<>(list);
 	set.clear();
 	list.addAll(set);
-	valuestatus = list.contains(headerContentValue);
+	valuestatus = list.equals(headerContentValue);*/
+	int k=0;
+	boolean valuestatus = false;
+	List<WebElement> list = new ArrayList<WebElement>();
+	ArrayList<String> eL = new ArrayList<>();
+	try {
+	list = driver.findElements(By.xpath("//div[@id='"+id+"']//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
+	int columnValuesize = list.size();
+	for(int i=0;i<columnValuesize;i++)
+	{
+		eL.add(list.get(i).getText());
+	}
+	for(int j =0;j<columnValuesize;j++)
+	{
+		if(eL.get(j).equals(ApprovalName))
+		{
+			valuestatus = true;
+		
+			break;
+		}
+		k++;
+		
+	}
+	if(valuestatus == false)
+	{
+		testStepPassed(ApprovalName+" :Approval Group is not Present as Excepted");
+	}else
+	{
+		testStepFailed(ApprovalName+" :Approval Group is Present");
+	}
 	}
 	catch (Exception e) {
 		testStepInfo("Failed to Get and Return List Value with Index : "+e);
-	}	return valuestatus;
+	}	
 }
+
+public String PopupTableIDGetter(String popupHeaderName) {
+	String tableID = null;
+	String id = null;
+	try {
+		tableID = "Run time ID Getter#xpath=//*[text()='"+popupHeaderName+"']/ancestor::div[@class='modal-content']//div[contains(@style,'block')]";
+		id = findWebElement(tableID).getAttribute("id");
+
+	} catch (Exception e) {
+		testStepFailed("Failed to get Table ID:" +e.getMessage());
+	}
+	return id;
+}
+
+public String tableIDGetter() {
+	String tableID = null;
+	String id = null;
+	try {
+		tableID = "Run time ID Getter#xpath=(//tipgrid/div[@role='presentation'])[1]";
+		id = findWebElement(tableID).getAttribute("id");
+
+	} catch (Exception e) {
+		testStepFailed("Failed to get Table ID:" +e.getMessage());
+	}
+	return id;
+}
+
 }

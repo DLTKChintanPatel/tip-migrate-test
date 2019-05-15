@@ -65,7 +65,7 @@ public class TC002_02 extends ApplicationKeywords {
 			
 		//WR-V-35484-0002.33
 			testStepInfo("WR-V-35484-0002.33");
-			administration.clickOnActiveCheckbox("Active");
+			administration.clickOnActiveCheckboxtoMakeInactive("Active");
 			administration.verifyDivCheckboxState("Active", "false");
 			clickOnButton("Ok");
 			//accessControl.clickOnLoginIdExistingRow("Login ID", inactiveLoginId, loginGridId);

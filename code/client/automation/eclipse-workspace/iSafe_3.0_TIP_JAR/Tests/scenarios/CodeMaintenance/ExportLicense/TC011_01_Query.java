@@ -150,7 +150,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		//WR-V-35484-0400.17
 		testStepInfo("WR-V-35484-0400.17");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxtoMakeInactive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","gridListContainer");
 
@@ -205,7 +205,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 		//WR-V-35484-0400.18 Fail due to MBU Record not displayed 5/8/2019
 		testStepInfo("WR-V-35484-0400.18");
 		administration.clickOnExportLicenseTabs("Query");
-		administration.clickOnInActiveCheckbox("Active");
+		administration.clickOnInActiveCheckboxtoMakeActive("Active");
 		administration.enterDatainInputBox("Export License",exportLicenseMBU,"reporting");
 		clickOnButton("Ok");
 		administration.verifyeExportLicenseMBUColumnData("tab_identification","Business Unit", businessUnit);
@@ -272,7 +272,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		//WR-V-35484-0400.25
 		testStepInfo("WR-V-35484-0400.25");
-		administration.clickOnInActiveCheckbox("Include Child BU");
+		administration.clickOnInActiveCheckboxtoMakeActive("Include Child BU");
 		clickOnButton("Ok");
 
 

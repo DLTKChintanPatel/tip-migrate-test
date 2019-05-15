@@ -112,7 +112,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnConfigurationButton("Delete","pageContent");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxtoMakeInactive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 
@@ -122,7 +122,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnButton("Reactivate");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
-		administration.clickOnInActiveCheckbox("Active");
+		administration.clickOnInActiveCheckboxtoMakeActive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("Active","tab_identification");
 		clickOnTab("Query");
@@ -216,7 +216,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group","","reporting");
 		administration.enterDatainInputBox("Description","","reporting");
-		administration.clickOnActiveCheckbox("Active");
+		administration.clickOnActiveCheckboxtoMakeInactive("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 
