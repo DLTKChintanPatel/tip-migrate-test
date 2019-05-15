@@ -1,4 +1,4 @@
-// LINT_TAG 7998E7E4FB99A443E910FDB3A7271A13548DD480F76EC3FE28370CC60A138502
+// LINT_TAG DD881514CC3034508B313839509BCB8D3EAC6434F185745CD05273CB8148F6FA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,6 +42,10 @@ public class GtRepair  extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date repairEndDate;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
      
 
     public GtRepair() {
@@ -78,6 +82,22 @@ public class GtRepair  extends DomainBase {
        this.ncRequired = ncRequired;
        this.replaceAction = replaceAction;
        this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtRepairPk() {

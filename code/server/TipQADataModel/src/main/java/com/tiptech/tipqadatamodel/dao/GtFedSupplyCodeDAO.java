@@ -1,4 +1,4 @@
-// LINT_TAG B4D3FB1A3D05AB107DAD3D79C618D0EE9C206B3525539D4C66827503150D958
+// LINT_TAG 7BE0D0470C2198E88329277A8B98254DF078759FF0C2F560CE8E1779E0B9EE6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt;
 
 
 import com.tiptech.tipqadatamodel.dto.GtFedSupplyCodeRequestDTO;
@@ -82,6 +83,15 @@ public class GtFedSupplyCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtFedSupplyCode response = (GtFedSupplyCode) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtFedSupplyCodeExt getFederalSupplyCodeExt(String fedSupplyCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtFedSupplyCodeExt.class);
+        cr.add(Restrictions.eq("fedSupplyCode", fedSupplyCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtFedSupplyCodeExt response = (GtFedSupplyCodeExt) cr.uniqueResult();
         return response;
     }
 

@@ -177,6 +177,7 @@ import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtCustTransResDTO;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyCodeExt;
 import com.tiptech.tipqadatamodel.domain.GtIndustrialSecClass;
 import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
@@ -189,6 +190,7 @@ import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtRepair;
 import com.tiptech.tipqadatamodel.domain.GtRepairCd;
+import com.tiptech.tipqadatamodel.domain.GtRepairExt;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
@@ -2752,11 +2754,15 @@ public class CommonCodeMaintService {
         List<GtFedSupplyCodeResponseDTO> fedsupplycodeList = new ArrayList<GtFedSupplyCodeResponseDTO>();
         for(GtFedSupplyCode fcc : fedsupplycode) {
             GtFedSupplyCodeResponseDTO gtFedSupplyCodeResponseDTO = new GtFedSupplyCodeResponseDTO();
-
             gtFedSupplyCodeResponseDTO.setFedSupplyCode(fcc.getFedSupplyCode());
             gtFedSupplyCodeResponseDTO.setFedSupplyCodeDesc(fcc.getFedSupplyCodeDesc());
             gtFedSupplyCodeResponseDTO.setBusinessUnit(fcc.getBusinessUnit());
             gtFedSupplyCodeResponseDTO.setStatus(fcc.getRStatus());
+            GtFedSupplyCodeExt ext = gtFedSupplyCodeDAO.getFederalSupplyCodeExt(fcc.getFedSupplyCode(), businessUnits);
+            if(ext != null){
+                gtFedSupplyCodeResponseDTO.setDateRevised(ext.getDateRevised());
+                gtFedSupplyCodeResponseDTO.setRevisedBy(ext.getRevisedBy());
+            }
             fedsupplycodeList.add(gtFedSupplyCodeResponseDTO);
         }
         response.setGtFedSupplyCodeList(fedsupplycodeList);
@@ -2782,6 +2788,10 @@ public class CommonCodeMaintService {
 
                 gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
             }
+            GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(req.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), req.getBusinessUnit());
+            gtFedSupplyCodeDAO.saveOrUpdate(ext);
+            response.setDateRevised(ext.getDateRevised());
+            response.setRevisedBy(ext.getRevisedBy());
             response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
             response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
             /* response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
@@ -3737,9 +3747,12 @@ public class CommonCodeMaintService {
         List<GtRepair> repairList = new ArrayList<GtRepair>();
         for(GtRepair cc : repair) {
             GtRepair gtRepair = new GtRepair();
-
             PropertyHelper.copyProperties(cc, gtRepair);
-
+            GtRepairExt ext = gtRepairDAO.getToolExt(gtRepair.getRepairSn(), businessUnits);
+            if(ext != null) {
+               gtRepair.setDateRevised(ext.getDateRevised());
+               gtRepair.setRevisedBy(ext.getRevisedBy());
+            }
             repairList.add(gtRepair);
         }
         response.setGtRepairList(repairList);
@@ -3783,10 +3796,14 @@ public class CommonCodeMaintService {
          * newCaTypeRecord.getCommentsMtsn())); } */
         long sn = gtRepairDAO.saveOrUpdateToolRepair(newgtRepair, req.isIsNew());
         gtRepair = gtRepairDAO.getToolRepair(sn, businessUnits);
+        GtRepairExt ext = new GtRepairExt(gtRepair.getRepairSn(),userInfo.getLoginId(), dateUtils.getCurrentDBDate(),gtRepair.getBusinessUnit());
+        gtRepairDAO.saveOrUpdate(ext);
+        gtRepair.setRevisedBy(ext.getRevisedBy());
+        gtRepair.setDateRevised(ext.getDateRevised());
         response.setGtrepair(gtRepair);
         return response;
     }
-
+    
     public GtCustTransResponseListDTO getOutTransactions(GtCustTransRequestDTO req) {
         GtCustTransResponseListDTO response = new GtCustTransResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

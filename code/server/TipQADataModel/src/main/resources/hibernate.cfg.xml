@@ -355,6 +355,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCustTrans.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtFedSupplyClass.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtFedSupplyCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtFedSupplyCodeExt.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtIndustrialSecClass.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtInterval.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtIntervalResult.hbm.xml"/>
@@ -370,6 +371,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtProgramToLogin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtRepair.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtRepairExt.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtRepairCd.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtRrDetail.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtRrHeader.hbm.xml"/>
