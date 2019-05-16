@@ -1,4 +1,4 @@
-// LINT_TAG 6FDA947D8968F13D4F0799CBE4292D8DD8B4986403BA1D5CEB03FDCFD66FDAA2
+// LINT_TAG 2706449D200C02D4C5C354721B1139B46EDC21A21A15E6DEC73C3FBC2EB7812E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1314,7 +1314,19 @@ public class AuditService {
     public GetCommodityCodesResponseDTO getCommodityCodeList(GetCommodityCodesRequestDTO request){
         GetCommodityCodesResponseDTO response = new GetCommodityCodesResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnitList = null;
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+           if(request.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(request.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);
         response.setCommodityCodeList(commCodeList);
         return response;
