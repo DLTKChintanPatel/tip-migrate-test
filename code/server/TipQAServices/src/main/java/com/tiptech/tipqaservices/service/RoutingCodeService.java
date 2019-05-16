@@ -133,7 +133,7 @@ public class RoutingCodeService {
                     if(savePlanResp.getMessage() != null && !savePlanResp.getMessage().isEmpty()) {
                         response.setMessage(savePlanResp.getMessage());
                     }
-                    routeCodeDAO.saveObject(
+                    routeCodeDAO.saveOrUpdate(
                             manufacturingPlanService.updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList)
                     );
                 }
