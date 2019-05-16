@@ -220,16 +220,8 @@ public class RoutingCodeService {
        opCodeReq.setBusinessUnit(req.getBusinessUnit());
        
        List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
-       List<String> operationCodeIds = operationList.stream()
-               .map(item -> item.getOperationCode())
-               .collect(Collectors.toList());
-       List<GOperationExt> operationExtensions = operationDAO.getOperationCodeExtensionList(businessUnitList, operationCodeIds);
-       List<String> withoutPlanningOperationCodes = operationExtensions.stream()
-               .filter(item -> (item.getPlanNumber() == null))
-               .map(item -> item.getOperationCode())
-               .collect(Collectors.toList());
        operationList = operationList.stream()
-               .filter(item -> withoutPlanningOperationCodes.contains(item.getOperationCode()))
+               .filter(item -> (item.getPlanNumber() == null))
                .collect(Collectors.toList());
        response.setOperationList(operationList);
        
