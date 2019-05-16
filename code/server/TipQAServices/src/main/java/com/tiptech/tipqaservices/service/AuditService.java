@@ -1,4 +1,4 @@
-// LINT_TAG 8836DFAE9301B676FD7B6505A26246B37B42CB5F01A1DE8042BADE4719210336
+// LINT_TAG 5D767F31A678652740862ED34045C4C163E45026C89DF2F410B32E6979E43B07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1315,6 +1315,9 @@ public class AuditService {
         GetCommodityCodesResponseDTO response = new GetCommodityCodesResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<String> businessUnitList = null;
+        if(request.getBusinessUnit() == null) {
+            request.setBusinessUnit(userInfo.getBusinessUnit());
+        }
         GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         if ("T".equals(gBusUnit.getBuIsMasterBu())) {
            if(request.isUsingChildren()) {
