@@ -10,6 +10,7 @@ import receiverFindForm from '../../../../common/receiverFindForm/receiverFindFo
 import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
 import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
 import machineCodeFindForm from '../../../../common/machineCodeFindForm/machineCodeFindForm';
+import loginIdFindForm from './../../../../common/loginIdFindForm/loginIdFindForm';
 
 let spcPastResultsQuery = angular.module('app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
@@ -17,7 +18,8 @@ let spcPastResultsQuery = angular.module('app.statisticalprocesscontrol.spcpastr
     receiverFindForm.name,
     partNumberFindForm.name,
     operationFindForm.name,
-    machineCodeFindForm.name
+    machineCodeFindForm.name,
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
