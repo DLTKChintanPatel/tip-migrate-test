@@ -146,6 +146,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.record = {
                 planningApprovalType: '',
                 planningApprovalDesc: '',
+                rStatus: 'A',
                 businessUnit: this.userData.businessUnit
             };
 
