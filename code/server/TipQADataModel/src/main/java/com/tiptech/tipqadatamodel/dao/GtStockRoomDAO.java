@@ -1,4 +1,4 @@
-// LINT_TAG F92B0F019ED8F8FCFBDEDE1FFA0F624ED73CA0A0809644A7CC9D70D91EEB85D9
+// LINT_TAG 60FCF1B7857B06AF987CF324D36B6C818666BE58F9AFF53175A2EA2B52524AAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtStockRoomExt;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -95,6 +96,15 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtStockRoomExt getStockRoomExt(String stockRoom, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStockRoomExt.class);
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtStockRoomExt response = (GtStockRoomExt) cr.uniqueResult();
         return response;
     }
     

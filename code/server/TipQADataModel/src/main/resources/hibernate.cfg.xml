@@ -380,6 +380,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsed.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStdUsedHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtStockRoom.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GtStockRoomExt.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolClass.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolCriticality.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolFamily.hbm.xml"/>
