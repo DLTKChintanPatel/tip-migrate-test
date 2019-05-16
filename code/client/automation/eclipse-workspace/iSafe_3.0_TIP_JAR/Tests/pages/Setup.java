@@ -584,23 +584,33 @@ public class Setup extends ApplicationKeywords {
 
 	public void clickOnCheckbox(String fieldName) {
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../..//input[@type='checkbox']";
-		WebElement checkboxs = findWebElement(checkBox);
-		if (!checkboxs.isSelected()) {
-			clickOn(checkBox);
-		} else {
-			testStepFailed("Already Checkbox is selected");
+		try {
+			WebElement checkboxs = findWebElement(checkBox);
+			if (!checkboxs.isSelected()) {
+				clickOn(checkBox);
+			} else {
+				testStepPassed("Already Checkbox is selected");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(fieldName+" checkbox is not present"+e.getMessage());
 		}
-
-	}
+			}
 
 	public void deselectCheckbox(String fieldName) {
+		
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../..//input[@type='checkbox']";
+		try {
 		WebElement checkboxs = findWebElement(checkBox);
 		if (checkboxs.isSelected()) {
 			clickOn(checkBox);
 		} else {
-			testStepFailed("Already Checkbox is not selected");
+			testStepPassed("Already Checkbox is not selected");
 		}
+		
+	} catch (Exception e) {
+		testStepFailed(fieldName+" checkbox is not present"+e.getMessage());
+	}
 
 	}
 

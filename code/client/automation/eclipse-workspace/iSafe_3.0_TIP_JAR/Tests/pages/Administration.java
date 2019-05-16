@@ -7230,5 +7230,19 @@ public void verifySecurityGroupApprovalGroupData(String headerName, String expec
 
 }
 
+public void verifyPopupMessage(String inputField, String popupMessages) {
+	try {
+		String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
+		if(isElementPresent(popupMessage)) {
+			testStepPassed(popupMessages+" is displayed.");
+		}
+		else {
+			testStepFailed(popupMessages+" is not displayed.");
+		}
+		
+	} catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+}
 
 }

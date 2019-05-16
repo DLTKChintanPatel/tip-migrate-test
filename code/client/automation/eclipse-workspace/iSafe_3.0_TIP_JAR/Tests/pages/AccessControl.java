@@ -4769,4 +4769,15 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 	
+	public void selectFromPasswordRequirementDropDown(String optionName, String dropdownValue) {
+		String dropdown = "project access dropdown#xpath=//label[text()='"+optionName+"']/parent::div/following-sibling::div/select";
+		try {
+			
+			selectFromDropdown(dropdown, dropdownValue);
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
 }
