@@ -1,7 +1,7 @@
-// LINT_TAG 74DDB9AB4D611C517D56334D666B3016DC7953F477E918F263EC801A0D7F0981
+// LINT_TAG 74BBF20FA8B79D7C2A4C193DC019C0823CF236FF265209EDB326947156E5089C
 'use strict';
 import $log from 'hlog';
-import WarehouseController from '../warehouse.controller'
+import WarehouseController from '../warehouse.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -11,7 +11,7 @@ import {
 
 class WarehousePartNumberController extends WarehouseController {
     constructor(warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService) {
-        super("warehousePartNumber", warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout)
+        super("warehousePartNumber", warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -37,7 +37,7 @@ class WarehousePartNumberController extends WarehouseController {
         $scope.$on('CANCEL_WAREHOUSE_CHANGES', function (event, arg) {
             self.onFilterChange();
         });
-        
+
         this.selectedPartNumberRelations = [];
         this.loadData();
     }
@@ -45,8 +45,8 @@ class WarehousePartNumberController extends WarehouseController {
     loadData() {
         if (!this.domain.currentSelectedRecord) return;
         let params = {
-            warehouse: this.domain.currentSelectedRecord.warehouse,
-            businessUnit: this.userData.businessUnit
+            "warehouse":    this.domain.currentSelectedRecord.warehouse,
+            "businessUnit": this.userData.businessUnit
         };
         this.warehousePartNumberService.getWareHousePartNumberRelation(params).then(data => {
             if (data.message) {
@@ -64,8 +64,8 @@ class WarehousePartNumberController extends WarehouseController {
                     this.domain.unchangedWarehouseData = [];
                 }
                 this.mapSource = new DevExpress.data.DataSource({
-                    store: this.domain.warehousePartNumberData.slice(),
-                    paginate: false
+                    "store":    this.domain.warehousePartNumberData.slice(),
+                    "paginate": false
                 });
                 this.warehouseGridConfig = this.getListGridConfig(this);
             }
@@ -83,23 +83,23 @@ class WarehousePartNumberController extends WarehouseController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig.selection = {
-            mode: 'multiple'
+            "mode": 'multiple'
         };
 
         if (!this.readOnly) {
             gridConfig.editing = {
-                "mode": 'row',
-                allowUpdating: true,
+                "mode":          'row',
+                "allowUpdating": true,
             };
         }
 
@@ -120,7 +120,7 @@ class WarehousePartNumberController extends WarehouseController {
                     e.component.selectRowsByIndexes(0);
                     self.warehouseRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.warehouseRowData) {
-                        this.domain.currentSelectedPartRelation = self.warehouseRowData
+                        this.domain.currentSelectedPartRelation = self.warehouseRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changePartSelectedRow();
@@ -156,7 +156,7 @@ class WarehousePartNumberController extends WarehouseController {
             this.selectedPartNumberRelations = e.selectedRowsData;
         };
 
-        let editEnabledColumns = ["itemType", "traceByDateCode", "traceByTraceCode", "traceByHeatCode"];
+        let editEnabledColumns = [ "itemType", "traceByDateCode", "traceByTraceCode", "traceByHeatCode" ];
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns) => {
             superCustomizeColumns(columns);
@@ -172,14 +172,14 @@ class WarehousePartNumberController extends WarehouseController {
             this.domain.currentSelectedPartRelation = row.data;
             this.domain.currentPartRelationRecordIndex = this.domain.warehousePartNumberData.indexOf(row.data);
             this.changePartSelectedRow();
-        }
+        };
 
         gridConfig.onRowUpdated = (row) => {
             row.key.changed = true;
             this.domain.partNumberChanged = true;
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-        }
+        };
 
         return gridConfig;
     }
@@ -188,7 +188,7 @@ class WarehousePartNumberController extends WarehouseController {
         this.domain.currentSelectedPartRelation = record;
     }
 
-    onFilterChange(){
+    onFilterChange() {
         this.domain.partNumberChanged = false;
         this.domain.warehousePartNumberData = this.getFilteredData();
     }
@@ -196,54 +196,54 @@ class WarehousePartNumberController extends WarehouseController {
     savePartChanges() {
         const dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed);
         dataToSave.forEach(data => {
-            if(typeof(data.traceByHeatCode) === 'boolean') {
-                data.traceByHeatCode = data.traceByHeatCode ? 'T':'F';
+            if (typeof (data.traceByHeatCode) === 'boolean') {
+                data.traceByHeatCode = data.traceByHeatCode ? 'T' : 'F';
             }
 
-            if(typeof(data.traceByTraceCode) === 'boolean') {
-                data.traceByTraceCode = data.traceByTraceCode ? 'T':'F';
+            if (typeof (data.traceByTraceCode) === 'boolean') {
+                data.traceByTraceCode = data.traceByTraceCode ? 'T' : 'F';
             }
 
-            if(typeof(data.traceByDateCode) === 'boolean') {
-                data.traceByDateCode = data.traceByDateCode ? 'T':'F';
+            if (typeof (data.traceByDateCode) === 'boolean') {
+                data.traceByDateCode = data.traceByDateCode ? 'T' : 'F';
             }
             delete data.changed;
         });
         let params = {
-            warehouseItemRelationList: dataToSave
-        }
+            "warehouseItemRelationList": dataToSave
+        };
 
         this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
-                if(data.success) {
-                    this.domain.partNumberChanged = false;
-                    this.clearDomainFlags();
-                } else {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warehousePartNumberWarningModal').modal('show');
-                }
-            })
+            if (data.success) {
+                this.domain.partNumberChanged = false;
+                this.clearDomainFlags();
+            } else {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warehousePartNumberWarningModal').modal('show');
+            }
+        });
     }
 
     getFilteredData() {
         let clonedData = angular.copy(this.domain.unchangedWarehouseData);
         return clonedData.filter(row => {
-            return row.partNumber.toLowerCase().startsWith(this.domain.partNumberFilter.toLowerCase());
+            return row.partNumber.toLowerCase().startsWith(this.domain.partNumberFilter.toLowerCase()) && row.itemType == this.domain.defaultItemType;
         });
     }
 
-    initializeMassUpdateData(){
+    initializeMassUpdateData() {
         this.massUpdate = {
-            itemType: 'E',
-            traceByDateCode: false,
-            traceByTraceCode: false,
-            traceByHeatCode: false,
+            "itemType":         'E',
+            "traceByDateCode":  false,
+            "traceByTraceCode": false,
+            "traceByHeatCode":  false,
         };
     }
 
-    openMassUpdateModal(){
+    openMassUpdateModal() {
         let dataGrid = getGridInstance(this.warehouseGridContainer);
         let selectedRowsData = dataGrid.getSelectedRowsData();
-        if(selectedRowsData != null && selectedRowsData.length > 0) {
+        if (selectedRowsData != null && selectedRowsData.length > 0) {
             this.initializeMassUpdateData();
             angular.element('#partNumberRelationMassUpdateModal').modal('show');
         } else {
@@ -252,7 +252,7 @@ class WarehousePartNumberController extends WarehouseController {
         }
     }
 
-    massUpdateClickOk(){
+    massUpdateClickOk() {
         let dataGrid = getGridInstance(this.warehouseGridContainer);
         let selectedRowsData = dataGrid.getSelectedRowsData();
         let traceByHeatCode = this.massUpdate.traceByHeatCode ? 'T' : 'F';
@@ -261,7 +261,7 @@ class WarehousePartNumberController extends WarehouseController {
         let itemType = this.massUpdate.itemType;
         let modifiedData = angular.copy(selectedRowsData);
         let params = {
-            warehouseItemRelationList: modifiedData.map(row => {
+            "warehouseItemRelationList": modifiedData.map(row => {
                 row.traceByHeatCode = traceByHeatCode;
                 row.traceByTraceCode = traceByTraceCode;
                 row.traceByDateCode = traceByDateCode;
@@ -271,7 +271,7 @@ class WarehousePartNumberController extends WarehouseController {
         };
 
         this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
-            if(data.success) {
+            if (data.success) {
                 selectedRowsData = selectedRowsData.map(row => {
                     row.traceByHeatCode = traceByHeatCode;
                     row.traceByTraceCode = traceByTraceCode;

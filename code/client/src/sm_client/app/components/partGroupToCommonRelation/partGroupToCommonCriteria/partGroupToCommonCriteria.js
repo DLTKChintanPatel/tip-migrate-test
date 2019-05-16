@@ -1,3 +1,4 @@
+// LINT_TAG 2923C414CEFBFD9E1C3CB9EA546DEDF0E824993C9FE837823CF75D1EB88EC900
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,9 +12,10 @@ import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+import operationFindForm from '../../common/operationFindForm/operationFindForm';
 
 let partGroupToCommonCriteria = angular.module( 'partgrouptocommoncriteria', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'commoncriteriafindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'commoncriteriafindform', operationFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
