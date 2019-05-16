@@ -1,4 +1,4 @@
-// LINT_TAG 2E10E590B9DE439FFADEF4E9D35DC476355C1DC9013089C3A3ADCF237F91E9A5
+// LINT_TAG 526B2157AD87131D398A0B797DC380C60F0FEA88B5509461EFF7B3CC2EF2B5E2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -42,7 +42,7 @@ class MachineCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.SPCfrmSpcMachine454 && this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.SPCfrmSpcMachine454 && this.userData.menuAccessMap.SPCfrmSpcMachine454.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +87,7 @@ class MachineCodeController extends CodeMaintenanceController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSpcMachine();
                 }
             });
@@ -95,8 +95,8 @@ class MachineCodeController extends CodeMaintenanceController {
 
     deleteOrReactivateSpcMachine() {
         let params = {
-            machine: this.domain.currentSelectedRecord.machine,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "machine":      this.domain.currentSelectedRecord.machine,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.machineCodeService.deleteOrReactivateSpcMachine(params).then(data => {
@@ -149,7 +149,6 @@ class MachineCodeController extends CodeMaintenanceController {
     dataModified() {
         this.domain.recordEdited = true;
     }
-
 }
 
 export default MachineCodeController;
