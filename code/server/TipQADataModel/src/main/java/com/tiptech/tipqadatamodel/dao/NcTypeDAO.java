@@ -1,4 +1,4 @@
-// LINT_TAG 66E80E4374B20738DF8AA9E90FA5E5486508233EF6EE512AB962602E2202CB04
+// LINT_TAG 802F9537D7B18624DB84EA983DF265CAC81936BEDFA37551E37E37DFA5D8B1A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,18 +11,22 @@ import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
+import com.tiptech.tipqadatamodel.domain.NcTypeExt;
+import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -54,12 +58,40 @@ import javax.persistence.criteria.Root;
 public class NcTypeDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(NcTypeDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    private List<NcTypeExtDTO> ncTypeToNcTypeExtList(List<NcType> ncTypeList) {
+        List<NcTypeExtDTO> resList = new ArrayList<>();
+        if(isNull(ncTypeList) || ncTypeList.isEmpty()){
+            return resList;
+        }
+        
+        for(NcType ncType: ncTypeList){
+            NcTypeExtDTO record = new NcTypeExtDTO();
+            PropertyHelper.copyProperties(ncType, record);
+            NcTypeExt ext = ncType.getNcTypeExt();
+            if(ext == null) {
+                ext = new NcTypeExt();
+            }
+            String[] exclude = { "ncTypePk", "businessUnit", "typeCode" };
+            PropertyHelper.copyProperties(ext, record, exclude);
+            record.setIsCommentRevised("F");
+            record.setIsAttachmentModified("F");
+            record.setCommentText("");
+            resList.add(record);
+        }
+        
+        return resList;
+    }
+    
     public NcType getNcType(String aTypeCode, long aTypeRev, String aBusinessUnit) {
         NcType ncType;
-
+        
         if (aTypeRev > 0) {
             NcTypeHist ncTypeHist = getNcTypeHist(aTypeCode, aTypeRev, aBusinessUnit);
             ncType = new NcType();
@@ -71,56 +103,111 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.eq("typeCode", aTypeCode));
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType) cr.uniqueResult();
+            
         }
         return ncType;
     }
+    
+    public NcTypeExtDTO getNcTypeExtDTO(String aTypeCode, long aTypeRev, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getNcTypeExtDTO(session, aTypeCode, aTypeRev, aBusinessUnit);
+    }
+    
+    public NcTypeExtDTO getNcTypeExtDTO(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
+        NcTypeExtDTO response = new NcTypeExtDTO();
+        NcType ncType;
+        NcTypeExt ncTypeExt;
 
-    public List<NcType> getNcTypeList(List<String> businessUnitList){
+        if(aTypeRev > 0) {
+            NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit);
+            PropertyHelper.copyProperties(ncTypeHist, response, PropertyHelper.getNullPropertyNames(ncTypeHist));
+            NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
+            if (ext == null) {
+                ext = new NcTypeExtHist();
+            }
+            String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
+            PropertyHelper.copyProperties(ext, response, exclude );
+            
+        } else { //lgh 12/9/2015: get current type from NC_TYPE
+
+            Criteria cr = session.createCriteria(NcType.class);
+
+            cr.add(Restrictions.eq("typeCode", aTypeCode));
+            cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+            ncType = (NcType)cr.uniqueResult();
+            ncTypeExt = ncType.getNcTypeExt();
+            if(ncTypeExt == null) {
+                ncTypeExt = new NcTypeExt();
+                ncTypeExt.setBusinessUnit(ncType.getBusinessUnit());
+                ncTypeExt.setTypeCode(ncType.getTypeCode());
+                ncTypeExt.setNcType(ncType);
+                ncType.setNcTypeExt(ncTypeExt);
+                session.saveOrUpdate(ncType);
+            }
+            PropertyHelper.copyProperties(ncType, response);
+            String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
+            PropertyHelper.copyProperties(ncTypeExt, response, exclude);
+
+        }
+        return response;
+    }
+
+    public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<NcType> criteria = builder.createQuery(NcType.class);
         Root<NcType> root = criteria.from(NcType.class);
-        List<Predicate> predicates = new ArrayList<>(2);
+        List<Predicate> predicates = new ArrayList<>(1);
 
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        criteria.select(root).orderBy(
+            builder.asc(root.get("typeCode")),
+            builder.asc(root.get("typeOrder"))    
+        );
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<NcType> ncTypeList = session.createQuery(criteria).getResultList();
-        return ncTypeList;
+        List<NcTypeExtDTO> resultList = ncTypeToNcTypeExtList(ncTypeList);
+        
+        return resultList;
     }
       
-    public List<NcType> getNcTypeListForBU(String businessUnit){
+    public NcTypeHistDTO getLatestNcTypeHistForBu(String typeCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcType.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("typeCode"));
-        cr.addOrder(Order.asc("typeOrder"));
-        List<NcType> ncTypeList = cr.list();
-        if(!isNull(ncTypeList)){
-            for(NcType record: ncTypeList){
-                record.setIsCommentRevised("F");
-                record.setIsAttachmentModified("F");
-                record.setCommentText("");
-            }
-        }
-        return ncTypeList;
+        return getLatestNcTypeHistForBu(session, typeCode, businessUnit);
     }
 
-    public NcTypeHist getLatestNcTypeHistForBu(String typeCode, String businessUnit){
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append(" SELECT * \n");
-        sb.append(" FROM NC_TYPE_HIST ");
-        sb.append(" WHERE TYPE_CODE = :typeCode ");
-        sb.append(" AND BUSINESS_UNIT = :businessUnit");
-        sb.append(" ORDER BY TYPE_REV DESC");
+    public NcTypeHistDTO getLatestNcTypeHistForBu(Session session, String typeCode, String busUnit){
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcTypeHist> criteria = builder.createQuery(NcTypeHist.class);
+        Root<NcTypeHist> root = criteria.from(NcTypeHist.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("typeCode"), typeCode));
         
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString(), NcTypeHist.class);
-        query.setMaxResults(1);        
-        query.setParameter("typeCode", typeCode);
-        query.setParameter("businessUnit", businessUnit);
-        NcTypeHist ncTypeHist = (NcTypeHist) query.uniqueResult();
-        return ncTypeHist;
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("typeRev")));
+        
+        List<NcTypeHist> typeList = session.createQuery(criteria).setMaxResults(1).getResultList();
+        
+        if(!typeList.isEmpty()) {
+            NcTypeHistDTO dto = new NcTypeHistDTO();
+            NcTypeHist ncTypeHist = typeList.get(0);
+            PropertyHelper.copyProperties(ncTypeHist, dto);
+            NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
+            if ( ext == null) {
+                ext = new NcTypeExtHist();
+            }
+            String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
+            PropertyHelper.copyProperties(ext, dto, exclude);
+            return dto;
+        } else {
+            return null;
+        }
+        
     }
     
     public NcTypeHist getNcTypeHist(String aTypeCode, long aTypeRev, String aBusinessUnit) {
@@ -352,8 +439,9 @@ public class NcTypeDAO extends BaseDAO {
         return (List<NcType>) cr.list();
     }
     
-    public List<NcType> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom, String typeSrClass) throws Exception {
+    public List<NcTypeExtDTO> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom, String typeSrClass) throws Exception {
         List<NcType> NcTypesForNc = null;
+        
         try {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(NcType.class);
@@ -417,9 +505,15 @@ public class NcTypeDAO extends BaseDAO {
                     .append(" and Business Unit :")
                     .append(businessUnitList.toString());
             logger.log(Level.ERROR, strBuild.toString(), ex);
-            throw new Exception("There are no NC types configured for creation. Please verify user setup.");//BADRI : TODO from Lang
+            throw ex;
+            //BADRI : TODO from Lang
         }
-        return NcTypesForNc;
+        if(NcTypesForNc == null || NcTypesForNc.isEmpty()) {
+            throw new Exception("There are no NC types configured for creation. Please verify user setup.");
+        }
+        List<NcTypeExtDTO> result = ncTypeToNcTypeExtList(NcTypesForNc);
+        
+        return result;
     }
     
     public Boolean deleteNcType(String typeCode, String businessUnit){
@@ -438,54 +532,63 @@ public class NcTypeDAO extends BaseDAO {
         return true;
     }
     
-    public NcType saveOrUpdateNcType(NcType nctype, boolean isNew) throws Exception{
-        
-        NcType saveNcType = new NcType();
-        Session session = sessionFactory.openSession();
-        Transaction tx = null;
-        try{
-            tx = session.beginTransaction();
-            Long typeRev = (long)0;
-            if(isNew){
-                BeanUtils.copyProperties(nctype, saveNcType);
-                //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
-                //meaning getLatestNcTypeHistForBu was called previous.
-                if(nctype.getTypeRev() > 0){
-                    typeRev = nctype.getTypeRev();
-                }
-            }else{
-                saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
-                typeRev = saveNcType.getTypeRev();
-                String[] nullProps = PropertyHelper.getNullPropertyNames(nctype);
-                String[] propertiesToIgnore = new String[nullProps.length + 1];
-                propertiesToIgnore = Arrays.copyOf(nullProps, propertiesToIgnore.length);
-                propertiesToIgnore[propertiesToIgnore.length - 1] = "ncTypePk"; //Do not copy Pk, Pk from client may not be an accurate 
-                BeanUtils.copyProperties(nctype, saveNcType, propertiesToIgnore);
-            }
+    public NcTypeExtDTO saveOrUpdateNcType(Session session, NcTypeExtDTO nctype, boolean isNew) throws Exception {
 
-            saveNcType.setRevDate(dateUtils.getCurrentDBDate());
-            saveNcType.setTypeRev(typeRev + 1);
-            NcTypeHist ncTypeHist = new NcTypeHist();
+        NcType saveNcType = new NcType();
+        NcTypeExt ncExt = saveNcType.getNcTypeExt();
+        Long typeRev = Long.valueOf(0);
+        if(isNew) {
+            BeanUtils.copyProperties(nctype, saveNcType);
+            //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
+            //meaning getLatestNcTypeHistForBu was called previous.
+            if(nctype.getTypeRev() > 0) {
+                typeRev = nctype.getTypeRev();
+            }
+        } else {
+            saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
+            ncExt = saveNcType.getNcTypeExt();
+            typeRev = saveNcType.getTypeRev();
             
-            BeanUtils.copyProperties(saveNcType, ncTypeHist);
-            if(isNew){
-                session.save(saveNcType);
+            Set<String> excludeSet = PropertyHelper.getNullPropertyNamesSet(nctype);
+            excludeSet.add("ncTypePk");
+            String[] propertiesToIgnore = new String[excludeSet.size()];
+            propertiesToIgnore = excludeSet.toArray(propertiesToIgnore);
+            BeanUtils.copyProperties(nctype, saveNcType, propertiesToIgnore);
+            if(ncExt == null) {
+                ncExt = new NcTypeExt();
+                saveNcType.setNcTypeExt(ncExt);
+                ncExt.setNcType(saveNcType);
             }
-            else{
-                session.update(saveNcType);
-            }
-            
-            session.save(ncTypeHist);
-            tx.commit();
-        } catch ( Exception e ) {
-            if ( tx != null ) {
-                tx.rollback();
-            }
-            throw e;
-        }finally{
-            session.close();
+            BeanUtils.copyProperties(nctype, ncExt, propertiesToIgnore);
         }
-        return saveNcType;
+
+        saveNcType.setRevDate(utilDAO.getDBCurrentDate(session));
+        saveNcType.setTypeRev(typeRev + 1);
+        
+        NcTypeHist ncTypeHist = new NcTypeHist();
+        BeanUtils.copyProperties(saveNcType, ncTypeHist);
+        
+        NcTypeExtHist ncTypeExtHist = new NcTypeExtHist();
+        BeanUtils.copyProperties(saveNcType, ncTypeExtHist);
+        
+        ncTypeExtHist.setNcTypeHist(ncTypeHist);
+        ncTypeHist.setNcTypeExtHist(ncTypeExtHist);
+
+        
+        if(isNew) {
+            session.save(saveNcType);
+        } else {
+            session.update(saveNcType);
+        }
+
+        session.save(ncTypeHist);
+        
+        NcTypeExtDTO dto = new NcTypeExtDTO();
+        BeanUtils.copyProperties(saveNcType, dto);
+        String[] exclude = { "ncTypePk", "businessUnit", "typeCode" };
+        BeanUtils.copyProperties(ncExt, dto, exclude);
+
+        return dto;
     }
     
     public NcType defaultNcType(){
@@ -1146,32 +1249,44 @@ public class NcTypeDAO extends BaseDAO {
         }
     }
     
-    public void deleteNcType(NcType ncType) throws Exception{
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.delete(ncType);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
+    public void deleteNcType(Session session, NcType ncType, String user) throws Exception{
+            NcTypeHist hist = new NcTypeHist();
+            PropertyHelper.copyProperties(ncType, hist);
+            hist.setWhoModified(user);
+            hist.setRevDate(utilDAO.getDBCurrentDate(session));
+            hist.setTypeRev(ncType.getTypeRev() + 1);
+            NcTypeExt ext = ncType.getNcTypeExt();
+            if (ext != null) {
+                NcTypeExtHist extHist = new NcTypeExtHist();
+                PropertyHelper.copyProperties(ext, extHist);
+                extHist.setTypeRev(hist.getTypeRev());
+                
+                extHist.setNcTypeHist(hist);
+                hist.setNcTypeExtHist(extHist);
             }
-            session.close();
-            throw e;
-        }
+            session.save(hist);
+            
+            session.delete(ncType);
     }
     
     public List<NcType> getNcTypeRecordsWithChildNcType(String typeCode,String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcType.class);
+        return getNcTypeRecordsWithChildNcType(session, typeCode, businessUnit);
+    }
+    
+    public List<NcType> getNcTypeRecordsWithChildNcType(Session session, String typeCode,String businessUnit){
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcType> criteria = builder.createQuery(NcType.class);
+        Root<NcType> root = criteria.from(NcType.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("childDocType"), typeCode));
         
-        cr.add(Restrictions.eq("childDocType", typeCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<NcType> ncTypeList = cr.list(); 
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<NcType> response = session.createQuery(criteria).getResultList();
         
-        return ncTypeList;
+        return response;
     }
 }

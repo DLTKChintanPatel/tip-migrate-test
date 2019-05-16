@@ -1,4 +1,4 @@
-// LINT_TAG 3B1D4EE1F9D23D91F42FC3085477231FBA1179D8D5271B4EADF231979852A441
+// LINT_TAG 20326333C994464EED76CAEEED68D96D2EFD9F23DC6E800F7FE03DF032821B7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
-import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -26,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import java.util.List;
 
 /**
@@ -37,7 +37,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<TraceableElementDTO> serialMaster;
     private List<NcLineDTO> ncline;
     private List<NcSerialCreateDTO> serialCreate;
-    private NcType ncTypeObject;
+    private NcTypeExtDTO ncTypeObject;
     private NcPwadmin ncPwadminObject;
     private Nonconform ncRecord;
     private NcHoldRel ncHoldRel;
@@ -56,11 +56,11 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<NcTaskCode> ncTaskCodeList;
     private boolean recordAlreadyLocked;
     private List<GFracasIdentifier> gFracasIdentifierList;
-    private List<GPartCriticality> gPartCriticalityList;    
+    private List<GPartCriticality> gPartCriticalityList;
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
     private boolean doNotLockRecord;
-    
+
     public NonconformanceDTO() {
     }
 
@@ -88,11 +88,11 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.serialCreate = serialCreate;
     }
 
-    public NcType getNcTypeObject() {
+    public NcTypeExtDTO getNcTypeObject() {
         return ncTypeObject;
     }
 
-    public void setNcTypeObject(NcType ncTypeObject) {
+    public void setNcTypeObject(NcTypeExtDTO ncTypeObject) {
         this.ncTypeObject = ncTypeObject;
     }
 
@@ -119,7 +119,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setNcHoldRel(NcHoldRel ncHoldRel) {
         this.ncHoldRel = ncHoldRel;
     }
-    
+
     public List<GProcessCodes> getProcessCodes() {
         return processCodes;
     }
@@ -271,11 +271,11 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setDoNotLockRecord(boolean doNotLockRecord) {
         this.doNotLockRecord = doNotLockRecord;
     }
-    
+
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null) {
+        if(this.getBusinessUnit() == null) {
             String message = "Nonconformance request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }

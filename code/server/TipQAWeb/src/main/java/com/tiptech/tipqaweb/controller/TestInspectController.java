@@ -1,4 +1,4 @@
-// LINT_TAG 7EA3D1D50CCB46FC4E438F108D9B2C6D7ADFCEEC6FF7BA5DDDFCDC467CB04BA9
+// LINT_TAG E0ED5FD518E04470C04D7268A624EB70264EEC042F0088557E8482A7F38BD41D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -273,7 +273,7 @@ public class TestInspectController {
     SnParamsHistListResponseDTO getViewDpmResultsQueryResult() {
         SnParamsHistListResponseDTO response = null;
         try {
-               response = testInspectService.getSnParamsHistotyList();
+               response = testInspectService.getSnParamsHistoryList();
         } catch (Exception e) {
             response = new SnParamsHistListResponseDTO();
             logger.error(e.getMessage(), e);

@@ -1,0 +1,214 @@
+// LINT_TAG A366822CD55ECCB6C13818FCEF1B3CD49A07099D0488A73F1E563EB59A7C30C1
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+/**
+ *
+ * @author Paul
+ */
+public class NcTypeExtHist {
+
+    private long ncTypeHistPk;
+    private long ncTypePk;
+    private long typeRev;
+    private String businessUnit;
+    private String typeCode;
+    private String lockCommodity;
+    private String commodityValidate;
+    private String endusePartModelValidate;
+    private String lockPartFam;
+    private String poValidate;
+    private String gtCommRefValidate;
+    private String lockProdGroup;
+    private String lockProdSubgroup;
+    private String lockNcReleaseNum;
+    private String ncReleaseValidate;
+    private String lockStepOrder;
+    private String lockSubstepOrder;
+    private String lockNcEndItemSn;
+    private String forceDefectLoc;
+    // one-to-one
+    private NcTypeHist ncTypeHist;
+
+    public NcTypeExtHist() {
+        this.lockCommodity = "F";
+        this.commodityValidate = "O";
+        this.endusePartModelValidate = "O";
+        this.lockPartFam = "F";
+        this.poValidate = "O";
+        this.gtCommRefValidate = "O";
+        this.lockProdGroup = "F";
+        this.lockProdSubgroup = "F";
+        this.lockNcReleaseNum = "F";
+        this.ncReleaseValidate = "O";
+        this.lockStepOrder = "F";
+        this.lockSubstepOrder = "F";
+        this.lockNcEndItemSn = "F";
+        this.forceDefectLoc = "F";
+    }
+
+    public long getNcTypeHistPk() {
+        return ncTypeHistPk;
+    }
+
+    public void setNcTypeHistPk(long ncTypeHistPk) {
+        this.ncTypeHistPk = ncTypeHistPk;
+    }
+
+    public long getNcTypePk() {
+        return ncTypePk;
+    }
+
+    public void setNcTypePk(long ncTypePk) {
+        this.ncTypePk = ncTypePk;
+    }
+
+    public long getTypeRev() {
+        return typeRev;
+    }
+
+    public void setTypeRev(long typeRev) {
+        this.typeRev = typeRev;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getTypeCode() {
+        return typeCode;
+    }
+
+    public void setTypeCode(String typeCode) {
+        this.typeCode = typeCode;
+    }
+
+    public String getLockCommodity() {
+        return lockCommodity;
+    }
+
+    public void setLockCommodity(String lockCommodity) {
+        this.lockCommodity = lockCommodity;
+    }
+
+    public String getCommodityValidate() {
+        return commodityValidate;
+    }
+
+    public void setCommodityValidate(String commodityValidate) {
+        this.commodityValidate = commodityValidate;
+    }
+
+    public String getEndusePartModelValidate() {
+        return endusePartModelValidate;
+    }
+
+    public void setEndusePartModelValidate(String endusePartModelValidate) {
+        this.endusePartModelValidate = endusePartModelValidate;
+    }
+
+    public String getLockPartFam() {
+        return lockPartFam;
+    }
+
+    public void setLockPartFam(String lockPartFam) {
+        this.lockPartFam = lockPartFam;
+    }
+
+    public String getPoValidate() {
+        return poValidate;
+    }
+
+    public void setPoValidate(String poValidate) {
+        this.poValidate = poValidate;
+    }
+
+    public String getGtCommRefValidate() {
+        return gtCommRefValidate;
+    }
+
+    public void setGtCommRefValidate(String gtCommRefValidate) {
+        this.gtCommRefValidate = gtCommRefValidate;
+    }
+
+    public String getLockProdGroup() {
+        return lockProdGroup;
+    }
+
+    public void setLockProdGroup(String lockProdGroup) {
+        this.lockProdGroup = lockProdGroup;
+    }
+
+    public String getLockProdSubgroup() {
+        return lockProdSubgroup;
+    }
+
+    public void setLockProdSubgroup(String lockProdSubgroup) {
+        this.lockProdSubgroup = lockProdSubgroup;
+    }
+
+    public String getLockNcReleaseNum() {
+        return lockNcReleaseNum;
+    }
+
+    public void setLockNcReleaseNum(String lockNcReleaseNum) {
+        this.lockNcReleaseNum = lockNcReleaseNum;
+    }
+
+    public String getNcReleaseValidate() {
+        return ncReleaseValidate;
+    }
+
+    public void setNcReleaseValidate(String ncReleaseValidate) {
+        this.ncReleaseValidate = ncReleaseValidate;
+    }
+
+    public String getLockStepOrder() {
+        return lockStepOrder;
+    }
+
+    public void setLockStepOrder(String lockStepOrder) {
+        this.lockStepOrder = lockStepOrder;
+    }
+
+    public String getLockSubstepOrder() {
+        return lockSubstepOrder;
+    }
+
+    public void setLockSubstepOrder(String lockSubstepOrder) {
+        this.lockSubstepOrder = lockSubstepOrder;
+    }
+
+    public String getLockNcEndItemSn() {
+        return lockNcEndItemSn;
+    }
+
+    public void setLockNcEndItemSn(String lockNcEndItemSn) {
+        this.lockNcEndItemSn = lockNcEndItemSn;
+    }
+
+    public String getForceDefectLoc() {
+        return forceDefectLoc;
+    }
+
+    public void setForceDefectLoc(String forceDefectLoc) {
+        this.forceDefectLoc = forceDefectLoc;
+    }
+
+    public NcTypeHist getNcTypeHist() {
+        return ncTypeHist;
+    }
+
+    public void setNcTypeHist(NcTypeHist ncTypeHist) {
+        this.ncTypeHist = ncTypeHist;
+    }
+
+}

@@ -1,4 +1,4 @@
-// LINT_TAG 2706449D200C02D4C5C354721B1139B46EDC21A21A15E6DEC73C3FBC2EB7812E
+// LINT_TAG 8836DFAE9301B676FD7B6505A26246B37B42CB5F01A1DE8042BADE4719210336
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
@@ -65,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmEscalationDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
@@ -1947,10 +1947,10 @@ public class AuditService {
     public List<AmType> getAuditSchedulingTypeSelect(AuditSchedulingTypeRequestDTO request) throws Exception {
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<AcSecurityGroup> securityGroupList = securityDAO.getSecurityGroups(request.getLoginID(), request.getBusinessUnit());
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(request.getLoginID(), request.getBusinessUnit());
         List<String> securityGroup = new ArrayList();
 
-        for (AcSecurityGroup securityGroupList1 : securityGroupList) {  
+        for (AcSecurityGroupDTO securityGroupList1 : securityGroupList) {  
              securityGroup.add(securityGroupList1.getSecurityGroup());
         }
         

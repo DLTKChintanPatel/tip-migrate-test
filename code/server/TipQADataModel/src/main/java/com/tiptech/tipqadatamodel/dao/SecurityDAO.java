@@ -1,4 +1,4 @@
-// LINT_TAG 29360CA3739713D4C456F8739EDF6FD95931F2AD2AFDF6AF8610625B60A30AD6
+// LINT_TAG B39595E837114A144FA003C1CCA4D3896D31DD5783214A54E3AA5810B5F4448D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
@@ -163,8 +165,24 @@ public class SecurityDAO extends BaseDAO {
         GtPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwList, GtPwadmin.class);
         return consolidatedAdmin;
     }
+    
+    private AcSecurityGroupDTO secGroupDtoFromSecGroup(Session session, AcSecurityGroup secGrp) {
+        AcSecurityGroupDTO dto = new AcSecurityGroupDTO();
+        PropertyHelper.copyProperties(secGrp, dto);
+        AcSecurityGroupExt ext = secGrp.getAcSecurityGroupExt();
+        if(ext == null) {
+            ext = new AcSecurityGroupExt();
+            secGrp.setAcSecurityGroupExt(ext);
+            ext.setAcSecurityGroup(secGrp);
+            session.saveOrUpdate(secGrp);
+        }
+        String[] ignoreProperties = { "acSecurityGroupPk" };
+        PropertyHelper.copyProperties(secGrp, dto, ignoreProperties);
+        PropertyHelper.copyProperties(ext, dto, ignoreProperties);
+        return dto;
+    }
 
-    public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
+    public List<AcSecurityGroupDTO> getSecurityGroups(String loginId, String businessUnit) {
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append(" select asg.AC_SECURITY_GROUP_PK,asg.SECURITY_GROUP,asg.BUSINESS_UNIT,asg.SECURITY_DESC,asg.ITAR_ALLOW_FIND_PART_FORM,");
@@ -173,11 +191,10 @@ public class SecurityDAO extends BaseDAO {
         sb.append("asg.ALLOW_DENY_SPR_TYPE,asg.ALLOW_ENTERPRISE_ID_CHANGE,asg.ALLOW_TO_REPRINT_SERIALNUM,asg.ENABLE_PART_CONTROL,");
         sb.append("asg.ALLOW_PART_HOLD_RELEASE,asg.ALLOW_COMB_ACCESS_TO_TOOLTYPES,asg.R_STATUS,asg.ALLOW_WO_CLOSE_VERIFICATION,");
         sb.append("asg.ALLOW_AM_USE_CRITERIA_STATUS,asg.ALLOW_GT_USE_CRITERIA_STATUS,asg.ALLOW_IP_USE_CRITERIA_STATUS,asg.ALLOW_RI_USE_CRITERIA_STATUS,");
-        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP,asge.PERFORM_SKILL_OVERRIDE ");
+        sb.append("asg.ALLOW_VIEW_ARCHIVE,asg.ALLOW_QUERY_LBU_CODE_MAINT,asg.ALLOW_MODIFY_ALT_OPERATION,asg.LIMIT_USER_TO_CURR_OP ");
         sb.append(" from AC_ID_SECGRP_REL aisr ");
         sb.append(" join AC_SECURITY_GROUP asg on aisr.BUSINESS_UNIT = asg.BUSINESS_UNIT");
         sb.append("   and (aisr.SECURITY_GROUP = asg.SECURITY_GROUP) ");
-        sb.append(" left join AC_SECURITY_GROUP_EXT asge ON asge.ac_security_group_pk = asg.ac_security_group_pk");
         sb.append(" where (aisr.loginid = :LOGINID) ");
         sb.append("   and (aisr.business_unit = :BUSINESS_UNIT) ");
         sb.append("   and (asg.R_STATUS = 'A')");
@@ -187,7 +204,14 @@ public class SecurityDAO extends BaseDAO {
         query.addEntity(AcSecurityGroup.class);
         query.setParameter("LOGINID", loginId);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        List securityGroups = query.list();
+        List<AcSecurityGroup> securityGroups = query.list();
+        
+        List<AcSecurityGroupDTO> resultList = new ArrayList<>();
+        for (AcSecurityGroup secGrp : securityGroups ) {
+            AcSecurityGroupDTO dto = this.secGroupDtoFromSecGroup(session, secGrp);
+            resultList.add(dto);
+        }
+        
 
 //        CriteriaBuilder builder = session.getCriteriaBuilder();
 //        CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
@@ -212,10 +236,10 @@ public class SecurityDAO extends BaseDAO {
 //        
 //        List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
 
-        return securityGroups;
+        return resultList;
     }
 
-    public List<AcSecurityGroup> getSecurityGroups(String businessUnit) {
+    public List<AcSecurityGroupDTO> getSecurityGroups(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
@@ -229,7 +253,14 @@ public class SecurityDAO extends BaseDAO {
         
         List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
         
-        return securityGroups;
+        List<AcSecurityGroupDTO> resultList = new ArrayList<>();
+        
+        for(AcSecurityGroup secGrp : securityGroups ) {
+            AcSecurityGroupDTO dto = this.secGroupDtoFromSecGroup(session, secGrp);
+            resultList.add(dto);
+        }
+        
+        return resultList;
     }
 
     public List<AcSecurityGroup> getSecurityGroupsByNames(List<String> securityGroups, String businessUnit) {
@@ -970,7 +1001,7 @@ public class SecurityDAO extends BaseDAO {
         return acSecurityGroup;
     }
 
-    public List<AcSecurityGroup> getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
+    public List<AcSecurityGroupDTO> getSecurityGroups(SecurityGroupFindFormRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
@@ -1065,9 +1096,16 @@ public class SecurityDAO extends BaseDAO {
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("securityGroup")));
             cr.add(Subqueries.propertyIn("securityGroup", detachedCr));
         }
-
         List<AcSecurityGroup> acSecurityGroups = cr.list();
-        return acSecurityGroups;
+        
+        List<AcSecurityGroupDTO> resultList = new ArrayList<>();
+        
+        for (AcSecurityGroup secGrp : acSecurityGroups) {
+            AcSecurityGroupDTO dto = this.secGroupDtoFromSecGroup(session, secGrp);
+            resultList.add(dto);
+        }
+        
+        return resultList;
     }
 
     public GSecToApprGrp getSecGrpToApprRel(String securityGroup, String businessUnit) {
