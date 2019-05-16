@@ -1,4 +1,4 @@
-// LINT_TAG 31D3F940059D3CAB552DBA5CC5F9BCDC01086FEFFC7CC53B37693C45C2EA79BB
+// LINT_TAG 717B8D1A7DF08BEE73C4E1E4E766A8423A25BF5812FEB690A586328AECBAC9B5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,7 +12,7 @@ class NcListController extends NonconformanceController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        if($stateParams.data) {
+        if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
@@ -49,7 +49,7 @@ class NcListController extends NonconformanceController {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
-                if(this.domain.externalDomain.sfeViewOnly) {
+                if (this.domain.externalDomain.sfeViewOnly) {
                     this.domain.userHasEditAccess = false;
                 }
             }
@@ -94,13 +94,13 @@ class NcListController extends NonconformanceController {
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
         this.queryArg = {
-            "queryType": 'NC',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'NC',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.loadNcListGrid,
-            "autoLoad": this.autoLoad,
-            "ctx": this,
-            "addCol": this.addCol
+            "autoLoad":     this.autoLoad,
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         this.ncListGridData = [];
@@ -109,7 +109,7 @@ class NcListController extends NonconformanceController {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
-                "store": this.ncListGridData,
+                "store":    this.ncListGridData,
                 "paginate": false
             });
         } else if (this.passedQuery) {
@@ -174,7 +174,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -184,7 +184,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -194,7 +194,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -204,7 +204,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -214,7 +214,7 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -249,7 +249,7 @@ class NcListController extends NonconformanceController {
             let column = {
                 "alignment": 'center',
                 "dataField": field,
-                "caption": display
+                "caption":   display
             };
             dataGrid.addColumn(column);
             self.additionalColumns.push(column);
@@ -277,10 +277,10 @@ class NcListController extends NonconformanceController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit',
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -339,7 +339,7 @@ class NcListController extends NonconformanceController {
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
-                if(self.ncListGridData && self.ncListGridData.length == 1 && self.autoSelectFirst) {
+                if (self.ncListGridData && self.ncListGridData.length == 1 && self.autoSelectFirst) {
                     self.autoSelectFirst = false;
                     self.listGridSelect(self.ncListGridData[0], true);
                 }
@@ -386,10 +386,10 @@ class NcListController extends NonconformanceController {
             getToolBarConfig(e, self, self.ncListGridContainer, self.ncListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
                 "location": "after",
-                "widget": "dxButton",
-                "options": {
-                    "hint": self.vari[0].REFRESH,
-                    "icon": "refresh",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
                     "onClick": () => {
                         self.refreshData();
                     }
@@ -404,10 +404,10 @@ class NcListController extends NonconformanceController {
 
     ourInitGridStateStoring(gridContainer, genericConfigName) {
         let config = {
-            "enabled": true,
+            "enabled":       true,
             "savingTimeout": 5000,
-            "type": 'custom',
-            "customLoad": () => {
+            "type":          'custom',
+            "customLoad":    () => {
                 return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
             },
             "customSave": (e) => {
@@ -438,7 +438,7 @@ class NcListController extends NonconformanceController {
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
-                            "store": self.ncListGridData,
+                            "store":    self.ncListGridData,
                             "paginate": false
                         });
                         self.domain.pwAdmin = data.data.ncPwadmin;
@@ -448,7 +448,7 @@ class NcListController extends NonconformanceController {
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
-                        if(self.ncListGridData && self.ncListGridData.length == 1) {
+                        if (self.ncListGridData && self.ncListGridData.length == 1) {
                             self.autoSelectFirst = true;
                             // self.listGridSelect(self.ncListGridData[0], true);
                         }
@@ -478,14 +478,14 @@ class NcListController extends NonconformanceController {
             self.domain.setNcType({});
             setTimeout(function () {
                 let request = {
-                    "loginId": self.userData.loginId,
-                    "businessUnit": self.userData.businessUnit,
-                    "ncsn": rowData.ncsn,
-                    "ncnumber": rowData.ncNumber,
+                    "loginId":        self.userData.loginId,
+                    "businessUnit":   self.userData.businessUnit,
+                    "ncsn":           rowData.ncsn,
+                    "ncnumber":       rowData.ncNumber,
                     "securityGroups": self.userData.securityGroups,
-                    "siteCode": self.userData.restrictSupplierSite,
+                    "siteCode":       self.userData.restrictSupplierSite,
                     "supplierNumber": self.userData.restrictSupplier,
-                    "isNcViewOnly": navigateToPage ? rowData.isNcViewOnly : true
+                    "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
                 };
                 self.dataService.getNcRecord(request, hideLoadPanel)
                     .then(data => {
@@ -500,38 +500,38 @@ class NcListController extends NonconformanceController {
     }
 
     loadNCTypeObject(ncType, ncTypeRev, navigateToPage, rowData, hideLoadPanel) {
-
         let params = {
-            "typeCode":                   ncType,
-            "businessUnit":               this.userData.businessUnit,
-            "typeRev":                    ncTypeRev
+            "typeCode":     ncType,
+            "businessUnit": this.userData.businessUnit,
+            "typeRev":      ncTypeRev
         };
         this.dataService.nonconformanceGetNcType(params, hideLoadPanel)
-        .then( data => {
-            $log.info( 'Received: ', data.data );
-            if ( data.data.message ) {
-                this.$state.go( 'error', { "data": data.data.message } );
-            } else {
-                this.domain.setNcType(data.data);
-                if (navigateToPage && rowData) {
-                    self.navigateToIdentificationTab(rowData);
+            .then( data => {
+                $log.info( 'Received: ', data.data );
+                if ( data.data.message ) {
+                    this.$state.go( 'error', { "data": data.data.message } );
+                } else {
+                    this.domain.setNcType(data.data.ncType);
+                    this.domain.ncTypeExt = data.data.ncTypeExt;
+                    if (navigateToPage && rowData) {
+                        self.navigateToIdentificationTab(rowData);
+                    }
                 }
-            }
-        });
+            });
     }
 
     loadSelectedListRow(selectedListRow) {
         // self.ncsn = nonconformancedomain.selectedListRow.ncsn;
         if (selectedListRow) {
             let request = {
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "ncsn": selectedListRow.ncsn,
-                "ncnumber": selectedListRow.ncNumber,
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           selectedListRow.ncsn,
+                "ncnumber":       selectedListRow.ncNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode": this.userData.restrictSupplierSite,
+                "siteCode":       this.userData.restrictSupplierSite,
                 "supplierNumber": this.userData.restrictSupplier,
-                "isNcViewOnly": true
+                "isNcViewOnly":   true
             };
             this.dataService.getNcRecord(request)
                 .then(data => {
@@ -572,7 +572,7 @@ class NcListController extends NonconformanceController {
 
     /**
      * TODO the commented code in checkoutDisabled, CheckInDisabled and unReleaseDisabled can be removed
-     * once a security group setup is added for this purpose. 
+     * once a security group setup is added for this purpose.
      * We do not want every user in the company to see these buttons.
      */
     checkOutDisabled() {
@@ -612,10 +612,10 @@ class NcListController extends NonconformanceController {
 
         if (rows.length > 0) {
             let params = {
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
+                "loginId":       this.userData.loginId,
+                "businessUnit":  this.userData.businessUnit,
                 "checkedStatus": status,
-                "ncsn": [],
+                "ncsn":          [],
             };
 
             rows.forEach(element => {
@@ -685,12 +685,12 @@ class NcListController extends NonconformanceController {
             this.domain.sfeWorkOrder = workOrder;
             let params = {};
             let tempCondition = {};
-            let crit = [tempCondition];
+            let crit = [ tempCondition ];
 
             params.queryType = "NC";
             tempCondition.columnValue = 121;
             tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [this.domain.sfeWorkOrder.workOrder];
+            tempCondition.criteriaValue = [ this.domain.sfeWorkOrder.workOrder ];
             let q = {
                 "conditions": crit
             };
@@ -705,7 +705,7 @@ class NcListController extends NonconformanceController {
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
         this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
     }
-    
+
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -726,7 +726,7 @@ class NcListController extends NonconformanceController {
                 doLogout = false;
                 break;
             case "unloadHandler":
-            case "tip:logout":
+            case "tip:logout": {
                 $log.info("unloadHandler");
                 super.cleanup();
                 let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
@@ -735,10 +735,10 @@ class NcListController extends NonconformanceController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }
-
 }
 
 export default NcListController;
