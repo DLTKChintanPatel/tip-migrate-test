@@ -760,6 +760,33 @@ class tcDetailService {
                 "allowEditing": false,
                 "visible":      massDataEntryActivation,
                 "caption":      lang.REVISION //MDA
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'container',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
+                "caption":      lang.CONTAINER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'inventoryItemNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
+                "caption":      lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByInventoryItemNumber',
+                "dataType":           'boolean',
+                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             }
         ];
         return columns;
@@ -824,33 +851,6 @@ class tcDetailService {
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
                 "bindValue":      "serialNumber"
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'container',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang.CONTAINER
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'inventoryItemNumber',
-                "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang.INVENTORY_ITEM_NUMBER
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'traceByInventoryItemNumber',
-                "dataType":           'boolean',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
-                    return cellvalue;
-                },
-                "setCellValue": function ( rowData, value ) {
-                    var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
-                }
             }
         ];
         return tccTopView;
