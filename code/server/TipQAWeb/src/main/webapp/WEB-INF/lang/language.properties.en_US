@@ -7848,3 +7848,4 @@ ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING = Would you like to copy this Operation
 WO_CHANGED_NOTIFICATION_MESSAGE = Approval Status for this current Work Order (%wo%) have been updated.\nUpdated by\nLogin-ID:%loginid%\nFirst Name:%fname%\nLast Name:%lname%
 ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST = One or more Approval records associated with this Plan Revision have not been satisfied. Please review the Plan Approval List.
 TRACE_BY_INVENTORY_ITEM_NUMBER = Trace By Inventory Item Number
+SHELF_LIFE_WIP_EXPIRATION = Shelf Life WIP Expiration
