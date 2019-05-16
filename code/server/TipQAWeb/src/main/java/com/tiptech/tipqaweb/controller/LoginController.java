@@ -1,4 +1,4 @@
-// LINT_TAG EA5A676EFD0D1C1EFFFD14A92C1A6D785A8E7287186795C5BC7069A38C63295A
+// LINT_TAG 2C86A67CAF72ED140647BC4B9EB67B8A3A6027F88163A3C67310EFF572334673
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -394,10 +394,10 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException {
+    public synchronized Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException {
         PropertyUtil.resetLoadedUIStrings();
         return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
-   }
+    }
     //mob: Added logout to cleanup GAudit
 
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
