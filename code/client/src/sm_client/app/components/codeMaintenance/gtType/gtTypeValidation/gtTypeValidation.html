@@ -204,135 +204,97 @@
         </div><!-- end of 2nd row Lock Associated Field -->
         <!-- 3rd row -->
         <div class="row">
-            <form class="form-inline" action="">
+            <form class="form-inline" style="margin-top: 5px" >
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border"> </legend>
-
-                    <div class="row equal-margin  ">
-                        <div class="col-xs-8">
-                            <label>{{vm.vari[0].REQUIRED_DATE_NEXT_CALIBRATION_DUE}}</label>
-                        </div>
-                        <div class="col-xs-3">
-                            <select class="form-control" ng-model="vm.domain.gtType.calDueReq" ng-change="vm.domain.setRecordEdited()"
-                                ng-options="item for item in vm.nmpOptions">
-                                <option value="{{item}}">{{item}}</option>
-                            </select>
-                        </div>
+                    <div class="row">
+                        <select class="form-control" ng-model="vm.domain.gtType.calDueReq" ng-change="vm.domain.setRecordEdited()"
+                            ng-options="item for item in vm.nmpOptions">
+                            <option value="{{item}}">{{item}}</option>
+                        </select>
+                        <label>{{vm.vari[0].REQUIRED_DATE_NEXT_CALIBRATION_DUE}}</label>
                     </div>
-
-
-                    <br>
-
-                    <div class="row equal-margin  ">
-                        <div class="col-xs-8">
-                            <label>{{vm.vari[0].REQUIRE_CERTIFICATION_NUMBER}}</label>
-                        </div>
-                        <div class="col-xs-3">
-                            <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()"
-                                ng-options="item for item in vm.nmpOptions">
-                                <option value="{{item}}">{{item}}</option>
-                            </select>
-                        </div>
+                    <div class="row">
+                        <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()"
+                            ng-options="item for item in vm.nmpOptions">
+                            <option value="{{item}}">{{item}}</option>
+                        </select>
+                        <label>{{vm.vari[0].REQUIRE_CERTIFICATION_NUMBER}}</label>
                     </div>
+                    <div class="row">
+                        <input type="checkbox" id="rrEmployeeField" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.employeeValidateTrans"
+                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
 
-
-                    <br>
-
-                    <!-- <label>{{vm.vari[0].REQUIRE_CERTIFICATION_NUMBER}}</label> -->
-                    <div class="form-group">
                         <label>{{vm.vari[0].REQUIRE_REQUESTING_EMPLOYEE_FIELD}} </label>
-                        <div class="col-xs-1">
-                            <input type="checkbox" id="rrEmployeeField" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.employeeValidateTrans"
-                                ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                        </div>
                     </div>
-                    <br>
-                    <div class="form-group">
-                        <label> {{vm.vari[0].WARM_IF_TOOL_IS_PART}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()"
-                            ng-options="item for item in vm.validationTypes">
-                            <option value="{{select}}">{{select}}</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label> {{vm.vari[0].TO_SUPPLIER}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()"
-                            ng-options="item for item in vm.validationTypes">
-                            <option value="{{select}}">{{select}}</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label> {{vm.vari[0].TRANSFER_OUT}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()"
-                            ng-options="item for item in vm.validationTypes">
-                            <option value="{{select}}">{{select}}</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label> {{vm.vari[0].CUSTOMER_OUT}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()"
-                            ng-options="item for item in vm.validationTypes">
-                            <option value="{{select}}">{{select}}</option>
-                        </select>
-                    </div>
-                    <br>
-                    <div class="form-group">
-                        <label> {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.warnDeletingCheckedOut" ng-change="vm.domain.setRecordEdited()"
-                            ng-options="item for item in vm.validationTypes">
-                            <option value="{{select}}">{{select}}</option>
-                        </select>
-                        <br>
-
-
+                    <div class="row">
                         <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_MODIFICATION_OF_DATE_TAKEN_ON_CHECK}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="allowModDtTaken" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowModDtTaken"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                            </div>
+                            <label> {{vm.vari[0].WARM_IF_TOOL_IS_PART}}</label>
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()"
+                                ng-options="item for item in vm.validationTypes">
+                                <option value="{{select}}">{{select}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label> {{vm.vari[0].TO_SUPPLIER}}</label>
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()"
+                                ng-options="item for item in vm.validationTypes">
+                                <option value="{{select}}">{{select}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label> {{vm.vari[0].TRANSFER_OUT}}</label>
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()"
+                                ng-options="item for item in vm.validationTypes">
+                                <option value="{{select}}">{{select}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label> {{vm.vari[0].CUSTOMER_OUT}}</label>
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()"
+                                ng-options="item for item in vm.validationTypes">
+                                <option value="{{select}}">{{select}}</option>
+                            </select>
                         </div>
                         <br>
                         <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_DATE_OF_RETURN_SCREENS}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="allowNullDateOfReturn" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowNullDateOfReturn"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                            </div>
+                            <select class="form-control" ng-model="vm.domain.gtType.warnDeletingCheckedOut" ng-change="vm.domain.setRecordEdited()"
+                                ng-options="item for item in vm.validationTypes">
+                                <option value="{{select}}">{{select}}</option>
+                            </select>
+                            <label> {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
                         </div>
-                        <br>
-                        <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_EDIT_OF_DATE_CALIBRATION_COMPLETED}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCompleteDate"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                            </div>
-                        </div>
-                        <br>
-                        <div class="form-group">
-                            <label> {{vm.vari[0].PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="promptPasswd" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.promptPasswd"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                            </div>
-                        </div>
-                        <br>
-                        <div class="form-group">
-                            <label> {{vm.vari[0].LIMIT_THE_SUPPLIER_TO_TOOL_MANUFACTURING_SUPPLIERS_ONLY}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="toolMfgOnly" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.toolMfgOnly"
-                                    ng-change="vm.toSuplier(vm.domain.gttype.msupplier);" />
-                            </div>
-                        </div>
-                        <br>
+                    </div>
+                    <div class="row">
+                        <input type="checkbox" id="allowModDtTaken" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowModDtTaken"
+                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                        <label> {{vm.vari[0].ALLOW_MODIFICATION_OF_DATE_TAKEN_ON_CHECK}}</label>
+                    </div>
+                    <div class="row">
+                        <input type="checkbox" id="allowNullDateOfReturn" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowNullDateOfReturn"
+                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                        <label> {{vm.vari[0].ALLOW_DATE_OF_RETURN_SCREENS}}</label>
+                    </div>
+                    <div class="row">
+                        <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCompleteDate"
+                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                        <label> {{vm.vari[0].ALLOW_EDIT_OF_DATE_CALIBRATION_COMPLETED}}</label>
+                    </div>
+                    <div class="row">
+                        <input type="checkbox" id="promptPasswd" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.promptPasswd"
+                            ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
+                        <label> {{vm.vari[0].PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER}}</label> 
+                    </div>
+                    <div class="row">
+                        <input type="checkbox" id="toolMfgOnly" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.toolMfgOnly"
+                            ng-change="vm.toSuplier(vm.domain.gttype.msupplier);" />
+                        <label> {{vm.vari[0].LIMIT_THE_SUPPLIER_TO_TOOL_MANUFACTURING_SUPPLIERS_ONLY}}</label> 
+                    </div>
                         <!-- over 5 -->
                         <!-- The following are not in requirements. -->
                         <!-- <div class="form-group">
@@ -351,22 +313,14 @@
                                     ng-change="vm.allowEdiOfContact(vm.domain.gttype.allowEdiOfContact);" />
                             </div>
                         </div> -->
-                        <br>
+                        
                         <!-- over2 form-group-->
-
-                        <div class="form-group">
-                            <label> {{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="useProjectToProgram" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.useProjectToProgram"
-                                    ng-change="vm.programCodeRelation(vm.domain.gttype.programCodeRelation);" />
-                            </div>
-                        </div>
-                        <br>
-
-
-
-
+                    <div class="row">
+                        <input type="checkbox" id="useProjectToProgram" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.useProjectToProgram"
+                            ng-change="vm.programCodeRelation(vm.domain.gttype.programCodeRelation);" />
+                        <label> {{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                    </div>
                 </fieldset>
             </form>
         </div>

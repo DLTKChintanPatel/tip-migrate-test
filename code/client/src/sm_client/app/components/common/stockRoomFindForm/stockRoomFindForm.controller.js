@@ -1,4 +1,4 @@
-// LINT_TAG 14407C884C46AF9E4B13302786F1D10B759CA5B8E6B9EA5425582CD8156A93FA
+// LINT_TAG F00ABDCA2731F89CD45791041C2B6DDE52A3FDA701AAF3543775E98F8E94D6D3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -13,7 +13,7 @@ class StockRoomFindFormController {
         this.name = 'stockRoomFindForm';
         this.dataService = dataService;
         this.scope = $scope;
-        this.stockRoomListGridContainer = 'stockRoomListGridContainer'
+        this.stockRoomListGridContainer = 'stockRoomListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -25,34 +25,33 @@ class StockRoomFindFormController {
     initialize() {
         this.stockRoomListGridConfig = this.getStockRoomListGridConfig();
         this.stockRoomListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findStockRoomCodes() {
-        angular.element('#findStockRoomQueryTab').trigger('click');
+        angular.element('#stockRoomQueryTab').trigger('click');
         this.stockRoomListGridData = [];
         let params = {
-            stockRoom: this.findForm.stockRoom,
-            stockRoomDesc: this.findForm.stockRoomDesc,
-        }
+            "stockRoom":     this.findForm.stockRoom,
+            "stockRoomDesc": this.findForm.stockRoomDesc,
+        };
         this.dataService.listStockRoom(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#stockRoomFindFormQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.stockRoomListGridData = data.data.gtStockRoomList;
                 if (!this.stockRoomListGridData || !(this.stockRoomListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -64,9 +63,9 @@ class StockRoomFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -82,11 +81,11 @@ class StockRoomFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.stockRoomRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.stockRoomRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
@@ -95,17 +94,17 @@ class StockRoomFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption": lang.STOCK_ROOM
+                "caption":   lang.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoomDesc',
-                "caption": lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -115,7 +114,6 @@ class StockRoomFindFormController {
         let dataGrid = getGridInstance(this.stockRoomListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.stockRoomFindFormGridClickOK(selectedRows);
-
     }
 
     stockRoomGridClickCancel() {
@@ -123,8 +121,8 @@ class StockRoomFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.stockRoomRowData = {}
+        this.findForm = {};
+        this.stockRoomRowData = {};
     }
 
     drilldownStockRoom(index) {
@@ -167,17 +165,16 @@ class StockRoomFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openStockRoomFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findStockRoomQueryResultTab').trigger('click');
+    angular.element('#stockRoomQueryResultTab').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

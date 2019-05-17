@@ -1,232 +1,198 @@
 <div class="white-bk">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="pull-right">
-                    <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-12 col-lg-12">  
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="col-md-12">
-                            <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
-                                    </div>
-                                </div>
-                            </fieldset>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="tipitem margin-betn-divs">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                                            <input type="number" min="0" class="form-control" ng-model="vm.record.amsn"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.supplier"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.location"><span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.factoryCode"><span ng-click="vm.openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                            <select class="form-control" ng-model="vm.record.assignedTo"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_TECHNICIAN}}">{{vm.vari[0].GT_TECHNICIAN}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
-                                            <select class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                                            <select class="form-control" ng-model="vm.record.toBeAudited">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> 
-                    </div>
-                    <div class="col-md-4">
-                            <div class="row">
-                                    <div class="col-md-12">
-                                        <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USE_TOOL_STATUS_FILTER}}">{{vm.vari[0].USE_TOOL_STATUS_FILTER}}
-                                            <input type="checkbox" ng-model="vm.record.waitingAudit"/>
-                                            </legend>
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">{{vm.vari[0].PM_TYPE}}
-                                            </legend>
-                                        </fieldset>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                        <div class="col-md-12">
-                                            <fieldset class="scheduler-border">
-                                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
-                                                <div class="row">
-                                                    <div class="col-md-12">
-                                                        <input type="radio" ng-model="vm.record.groupBy" value="A"/>
-                                                        <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-12">
-                                                        <input type="radio" ng-model="vm.record.groupBy" value="D"/>
-                                                        <label>{{vm.vari[0].GT_TECHNICIAN}}</label>
-                                                    </div>
-                                                </div>
-                                            </fieldset>
-                                        </div>
-                                    </div>    
-                            <div class="row">
-                                    <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                    </div>
-                                </div>
-                        
-                        <div class="row">
-                            <div class="col-md-12">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_SELECTION}}">{{vm.vari[0].REPORT_SELECTION}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="A"/>
-                                            <label>{{vm.vari[0].DATE_SCHEDULED}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="D"/>
-                                            <label>{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="A"/>
-                                            <label>{{vm.vari[0].PM_ALL_GAGES_TOOLS}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="D"/>
-                                            <label>{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="D"/>
-                                            <label>{{vm.vari[0].GT_CALIBRATED_INT}}</label>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="A"/>
-                                            <label>{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="D"/>
-                                            <label>{{vm.vari[0].TOOL_NUMBER}}</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <input type="radio" ng-model="vm.record.groupBy" value="T"/>
-                                            <label>{{vm.vari[0].GT_LOGIN_ID}}</label>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
-                                    <input type="checkbox" ng-model="vm.record.waitingAudit"/>
-                                    </legend>
-                                </fieldset>
-                            </div>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </div>
+    <div class="row">
+        <div class="col-md-8 col-sm-12">  
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                    <input type="number" min="0" class="form-control" ng-model="vm.record.amsn"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.supplier"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.stockRoomLocation"><span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.factoryCode"><span ng-click="vm.openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.workCenter"><span ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.location"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_TECHNICIAN}}">{{vm.vari[0].GT_TECHNICIAN}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.gtTechnican"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.toBeAudited">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.toolType"><span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.stockRoom"><span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label>{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
+                    <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="A"/>
+                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                <label>{{vm.vari[0].GT_TECHNICIAN}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                    <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                </div>
+            </div> 
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_SELECTION}}">{{vm.vari[0].REPORT_SELECTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="A"/>
+                                <label>{{vm.vari[0].DATE_SCHEDULED}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                <label>{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="A"/>
+                                <label>{{vm.vari[0].PM_ALL_GAGES_TOOLS}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                <label>{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                <label>{{vm.vari[0].GT_CALIBRATED_INT}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="A"/>
+                                <label>{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                <label>{{vm.vari[0].TOOL_NUMBER}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" value="T"/>
+                                <label>{{vm.vari[0].GT_LOGIN_ID}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
     
-    <!-- Find Form -->
-    <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-    <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-    <tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-    <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-    <tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-    <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-    <tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-    <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tiptooltypefindform lang="vm.vari[0]" pagescope="vm"></tiptooltypefindform>
+<tipstockroomfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomfindform>

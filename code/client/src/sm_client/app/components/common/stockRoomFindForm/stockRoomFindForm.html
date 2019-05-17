@@ -1,5 +1,5 @@
 <!-- StockRoom Find Form -->
-<div class="modal3" id="stockRoomFindFormQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="stockRoomFindFormQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -8,13 +8,13 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findStockRoomQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findStockRoomQuery')">
-                        <a id="findlogQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                        <a id="stockRoomQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findStockRoomQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findStockRoomQueryResult')">
-                        <a id="findlogResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
+                        <a id="stockRoomQueryResultTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
@@ -51,7 +51,7 @@
                 </div>
                 <div id="findStockRoomQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
-                        <div class="col-sm-offset-8 col-sm-4">
+                            <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.loginIdGridClickCancel()"
                                 ng-attr-title="{{vm.vari[0].CANCEL }}">
                                 <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div>

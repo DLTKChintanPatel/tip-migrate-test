@@ -1,4 +1,4 @@
-// LINT_TAG 269087888E3756F607939A2EEE1725248D9137D2A9C872FCDA7CF30144E6C637
+// LINT_TAG CCDBF9AFD9030A15FFA168EA29B73B70BD8A5DF3836DCE4D06661EBBC483F04D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -10,6 +10,8 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
 
 class gtCalibrationScheduleController extends CodeMaintenanceController {
     constructor(gtCalibrationScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -34,20 +36,10 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     activate() {
-        this.auditTypes = [];
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.gtCalibrationScheduleService.AmTypeToCommCritAuditList( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.auditTypes = data.amTypes;
-                    this.record.auditType = data.amTypes;
-                }
-            } );
+        if (this.userData.gtData) {
+            this.record.toolType = this.userData.gtData.gtype;
+            this.record.stockRoom = this.userData.gtData.stockRoom;
+        }
     }
 
     monthDiff(d1, d2) {
@@ -233,6 +225,30 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.record.programCode = selectedRow[0].programCode;
+    }
+
+    openAssetTypeFindForm() {
+        angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
+        openToolTypeFindForm(this);
+    }
+
+    toolTypeFindFormGridClickOK(row) {
+        angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
+        if (row.length > 0) {
+            this.record.toolType = row[0].gtype;
+        }
+    }
+
+    openStockRoomForm() {
+        angular.element( '#stockRoomFindFormQuery' ).modal( 'show' );
+        openStockRoomFindForm(this);
+    }
+
+    stockRoomFindFormGridClickOK(row) {
+        angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
+        if (row.length > 0) {
+            this.record.stockRoom = row[0].stockRoom;
+        }
     }
 }
 
