@@ -1,4 +1,4 @@
-// LINT_TAG F8F554FCB378A9D025051171652D087D551E1CF6D39ECAE727BB65B35E54330A
+// LINT_TAG 9CCA916C95CCE529E85EAB79E052ED7C17F56029EB236A24057202427814383E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -73,6 +73,11 @@ class ncClosureController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
+        $scope.$on( 'CANCEL_DATA', () => {
+            $log.info("CANCEL_DATA");
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
+        
         $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
             this.getAllocatedBasedOnLetter();
         } );
@@ -130,6 +135,10 @@ class ncClosureController extends NonconformanceController {
         this.initUISortingOptions();
         this.loadNCClosureData();
         this.checkIfTaskPlanExist();
+    }
+
+    updateNcType() {
+        self.nctypesetupdomain.saveDataDisable = false;
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
