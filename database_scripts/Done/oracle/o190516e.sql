@@ -1,9 +1,16 @@
 /*
- Create tables to hold additional non-legacy nc type information (validations, locks, requiredness)
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Paul
+       date: 05/16/2019
+   versions: WEB
+      issue: 
+       desc: Create tables to hold additional non-legacy nc type information (validations, locks, requiredness)
+ New Fields: 
 */
 
 CREATE TABLE NC_TYPE_EXT (
-  NC_TYPE_PK NUMBER(10) PRIMARY KEY,
+  NC_TYPE_PK NUMBER(10) NOT NULL,
   BUSINESS_UNIT VARCHAR2(3 CHAR) NOT NULL,
   TYPE_CODE VARCHAR2(2 CHAR) NOT NULL,
   LOCK_COMMODITY VARCHAR2(1 CHAR) NOT NULL,
@@ -22,8 +29,10 @@ CREATE TABLE NC_TYPE_EXT (
   FORCE_DEFECT_LOC VARCHAR2(1 CHAR) NOT NULL
 );
 
+Alter table NC_TYPE_EXT ADD CONSTRAINT NC_TYPE_EXT_PRIMARY PRIMARY KEY (NC_TYPE_PK);
+
 CREATE TABLE NC_TYPE_EXT_HIST (
-  NC_TYPE_HIST_PK NUMBER(10) PRIMARY KEY,
+  NC_TYPE_HIST_PK NUMBER(10) NOT NULL,
   NC_TYPE_PK NUMBER(10) NOT NULL,
   TYPE_REV NUMBER(10) NOT NULL,
   BUSINESS_UNIT VARCHAR2(3 CHAR) NOT NULL,
@@ -43,3 +52,5 @@ CREATE TABLE NC_TYPE_EXT_HIST (
   LOCK_NC_END_ITEM_SN VARCHAR2(1 CHAR) NOT NULL,
   FORCE_DEFECT_LOC VARCHAR2(1 CHAR) NOT NULL
 );
+
+Alter table NC_TYPE_EXT_HIST ADD CONSTRAINT NC_TYPE_EXT_HIST_PRIMARY PRIMARY KEY (NC_TYPE_HIST_PK);
