@@ -1,4 +1,4 @@
-// LINT_TAG B4E0DD8F180BB2963702B1B5A831B9BB222BD0B45498CB5D167608E224309A90
+// LINT_TAG 1CD0651F23C2E3A5967605F246CFE007948FF2BBE9B6CF1C6643CA346502B927
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -739,7 +739,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
-                        this.domain.setNcType({});
+                        // this.domain.setNcType({});
                         super.navigateToPage('ncdiscrepancy');
                     }
                     if (this.userData.restrictSupplier) {
