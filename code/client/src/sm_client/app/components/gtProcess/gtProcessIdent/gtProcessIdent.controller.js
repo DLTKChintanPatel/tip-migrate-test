@@ -1,4 +1,4 @@
-// LINT_TAG FFD6B0CF253755083826F8BD959E04D8D2AFB70AFAD85F5A6D3B5F366DCFDC49
+// LINT_TAG B6B51FE5A6D9424133308E637D6B0ABDD4AA57F8B9B22699C2ADC5D53A792081
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -18,7 +18,8 @@ class GtProcessIdentController extends GtProcessController {
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if ( doLogout ) {``
+            if ( doLogout ) {
+                ``;
                 this.logout( true );
             } else {
                 this.springlogout();
@@ -39,12 +40,12 @@ class GtProcessIdentController extends GtProcessController {
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-           self.$state.go(self.$state.current, {}, {reload: true}); 
+            self.$state.go(self.$state.current, {}, { "reload": true });
         } );
 
         self.defaultUiFields();
         self.domain.gtProcessIdent = {};
-        if(self.domain.gtCalRecord){
+        if (self.domain.gtCalRecord) {
             self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
         }
         self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
@@ -59,7 +60,7 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
         self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
         self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
-        
+
         self.updateViews(self);
     }
 
@@ -77,302 +78,301 @@ class GtProcessIdentController extends GtProcessController {
         };
         this.setupAttachBars( this.commentAttachSettings );
     }
-    
+
     assignViewDataSources(criticalView, commentsView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(commentsView);
     }
 
     defaultUiFields() {
-
         this.criticalView = [
             {
-                "id": "gtsn",
-                "elementType": "input",
-                "displayLabelID": "SEQUENCE_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "gtsn",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "gtsn",
+                "elementType":             "input",
+                "displayLabelID":          "SEQUENCE_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "gtsn",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "toolNum",
-                "elementType": "input",
-                "displayLabelID": "TOOL_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "toolNum",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "toolNum",
+                "elementType":             "input",
+                "displayLabelID":          "TOOL_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "toolNum",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "toolNumDesc",
-                "elementType": "input",
-                "displayLabelID": "DESCRIPTION",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "toolNumDesc",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "toolNumDesc",
+                "elementType":             "input",
+                "displayLabelID":          "DESCRIPTION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "toolNumDesc",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "category",
-                "elementType": "input",
-                "displayLabelID": "CATEGORY_CODE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "category",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "category",
+                "elementType":             "input",
+                "displayLabelID":          "CATEGORY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "category",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "location",
-                "elementType": "input",
-                "displayLabelID": "STOCK_ROOM_LOCATION",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "maxlength": '255',
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "location",
-                "ngChangeEventName": "dataModified",
-                "zoomMemoEventName": "openZoomMemoForm",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "location",
+                "elementType":             "input",
+                "displayLabelID":          "STOCK_ROOM_LOCATION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "maxlength":               '255',
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "location",
+                "ngChangeEventName":       "dataModified",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "locationCode",
-                "elementType": "input",
-                "displayLabelID": "LOCATION_CODE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "locationCode",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "locationCode",
+                "elementType":             "input",
+                "displayLabelID":          "LOCATION_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "locationCode",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "calDueDate",
-                "elementType": "date",
-                "displayLabelID": "CALIBRATION_DUE_DATE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "calDueDate",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "calDueDate",
+                "elementType":             "date",
+                "displayLabelID":          "CALIBRATION_DUE_DATE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "calDueDate",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "calStatus",
-                "elementType": "input",
-                "displayLabelID": "PROCEDURE_CODE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "calStatus",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "calStatus",
+                "elementType":             "input",
+                "displayLabelID":          "PROCEDURE_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "calStatus",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "custodian",
-                "elementType": "input",
-                "displayLabelID": "CUSTODIAN",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "custodian",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
-
-            },
-            {
-                "id": "toolFamily",
-                "elementType": "input",
-                "displayLabelID": "TOOL_FAMILY",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "toolFamily",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "custodian",
+                "elementType":             "input",
+                "displayLabelID":          "CUSTODIAN",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "custodian",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "modelNum",
-                "elementType": "input",
-                "displayLabelID": "MODEL_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "modelNum",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "toolFamily",
+                "elementType":             "input",
+                "displayLabelID":          "TOOL_FAMILY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "toolFamily",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "owningDepartment",
-                "elementType": "input",
-                "displayLabelID": "OWNING_DEPARTMENT",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "owningDepartment",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "modelNum",
+                "elementType":             "input",
+                "displayLabelID":          "MODEL_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "modelNum",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "temperature",
-                "elementType": "input",
-                "displayLabelID": "TEMPERATURE",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "temperature",
-                "ngChangeEventName": "updateIdenti",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "owningDepartment",
+                "elementType":             "input",
+                "displayLabelID":          "OWNING_DEPARTMENT",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "owningDepartment",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "humidity",
-                "elementType": "input",
-                "displayLabelID": "HUMIDITY",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "ngChangeEventName": "updateIdenti",
-                "bindValue": "humidity",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "temperature",
+                "elementType":             "number",
+                "displayLabelID":          "TEMPERATURE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "temperature",
+                "ngChangeEventName":       "updateIdenti",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "gtStatusCode",
-                "elementType": "input",
-                "displayLabelID": "TOOL_STATUS",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "gtStatusCode",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "humidity",
+                "elementType":             "number",
+                "displayLabelID":          "HUMIDITY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "ngChangeEventName":       "updateIdenti",
+                "bindValue":               "humidity",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "toolCriticalityCode",
-                "elementType": "input",
-                "displayLabelID": "TOOL_CRITICALITY_CODE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "toolCriticalityCode",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "gtStatusCode",
+                "elementType":             "input",
+                "displayLabelID":          "TOOL_STATUS",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "gtStatusCode",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "priority",
-                "elementType": "input",
-                "displayLabelID": "PRIORITY",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "domain.gtProcessIdent",
-                "bindValue": "priority",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "toolCriticalityCode",
+                "elementType":             "input",
+                "displayLabelID":          "TOOL_CRITICALITY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "toolCriticalityCode",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+
+            },
+            {
+                "id":                      "priority",
+                "elementType":             "input",
+                "displayLabelID":          "PRIORITY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.gtProcessIdent",
+                "bindValue":               "priority",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
@@ -405,17 +405,16 @@ class GtProcessIdentController extends GtProcessController {
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
+        angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
     }
 
-    
     loadCommentData() {
         if ( this.domain.gtProcessIdent && this.domain.gtSelectRow.gtMasterMtsn > 0 && this.domain.gtSelectRow.gtMasterMtsn != this.domain.gtProcessIdent.gtMasterMtsnLoaded ) {
             let memoRequestDto = {
-                "moduleType": "GT",
-                "rStatus": "A",
-                "mtsn": this.domain.gtSelectRow.gtMasterMtsn,
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         this.domain.gtSelectRow.gtMasterMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -441,7 +440,7 @@ class GtProcessIdentController extends GtProcessController {
         }
     }
 
-    updateIdenti(){
+    updateIdenti() {
         this.domain.recordEdited = true;
     }
 
@@ -462,7 +461,6 @@ class GtProcessIdentController extends GtProcessController {
             self.dataLoading = false;
         }, 250);
     }
-
 }
 
 export default GtProcessIdentController;
