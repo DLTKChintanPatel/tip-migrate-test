@@ -1,9 +1,8 @@
-// LINT_TAG F8B9AAEE0CBD65E7621663B5069D228DDCB4513C8E1244553B58703460121151
+// LINT_TAG B56EFE7980810160BFB6FC45807E17AEE2B1CDCDB9797854C4A81795A0F7936C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalCorrectDTO;
@@ -12,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalNonconformDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -44,7 +44,7 @@ public class DeviceApprovalDAO {
     }
 
 //    public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
-    public SnUpperLevel getSnUpperLevel(DeviceApprovalRequestDTO aRequest, boolean isNested, SnSetup snSetup) throws SQLException {
+    public SnUpperLevel getSnUpperLevel(DeviceApprovalRequestDTO aRequest, boolean isNested, SnSetupDTO snSetup) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("ulPartNumber", aRequest.getPartNumber()));
@@ -118,7 +118,7 @@ public class DeviceApprovalDAO {
         return snUpperLevelHistList;
     }
 
-    public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig, SnSetup snSetup, Boolean isFromException) throws SQLException {
+    public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig, SnSetupDTO snSetup, Boolean isFromException) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         StringBuilder sql = new StringBuilder(1000);
@@ -451,7 +451,7 @@ public class DeviceApprovalDAO {
         return responseList;
     }
 
-    public List<DeviceApprovalRiRecordDTO> getReceiverInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, SnSetup snSetup) {
+    public List<DeviceApprovalRiRecordDTO> getReceiverInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, SnSetupDTO snSetup) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         sb.append("select ri.RISN, ri.RECEIVER_NUM, ");
@@ -550,7 +550,7 @@ public class DeviceApprovalDAO {
         return responseList;
     }
 
-    public List<DeviceApprovalIpRecordDTO> getInspectionInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean useDeviceHistoryOnly, SnSetup snSetup) {
+    public List<DeviceApprovalIpRecordDTO> getInspectionInfo(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean useDeviceHistoryOnly, SnSetupDTO snSetup) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT IP.IPSN, IP.PART_NUMBER, ");
@@ -755,7 +755,7 @@ public class DeviceApprovalDAO {
     }
     
     
-    public List<GWorkOrderStepRoutingDTO> getWoOperationRoutingSteps(String businessUnit, String workOrder, SnSetup snSteup){
+    public List<GWorkOrderStepRoutingDTO> getWoOperationRoutingSteps(String businessUnit, String workOrder, SnSetupDTO snSteup){
         List<GWorkOrderStepRoutingDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(200);
         sb.append(" select \n" +

@@ -1,4 +1,4 @@
-// LINT_TAG F0FD6D0534038B90B82BF4D5BEE6C635C290E08B8100940AD438A87AA87E65ED
+// LINT_TAG F01BA8AA88D767FE47220A556153CC91B62282D0EA187E3BB6658A21FCF30BA7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -1109,10 +1109,12 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public NonconformListResponseDTO getNcListForEsca(NcListEscalationRequestDTO request) {
         NonconformListResponseDTO response = new NonconformListResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
         List<String> ncTypeList = new ArrayList<>();
         if (isNull(request.getNcType())) {
             NcTypeListResponseDTO ncType = new NcTypeListResponseDTO();
-            ncType.setNcTypeList(ncTypeDAO.getNcTypeListForBU(request.getBusinessUnit()));
+            ncType.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
             for (int i = 0; i < ncType.getNcTypeList().size(); i++) {
                 ncTypeList.add(ncType.getNcTypeList().get(i).getTypeCode());
             }

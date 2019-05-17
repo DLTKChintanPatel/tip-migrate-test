@@ -1,4 +1,4 @@
-// LINT_TAG 6A4DC22DDD5DAAC5A73763F557977E1308C64357CC9D14B1D6CCF3C8ADF76F1D
+// LINT_TAG 191B7E648E280E40089137C70039712A00B01CA578FB6AA978D5301521BAFC0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,6 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
@@ -58,6 +57,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
@@ -619,7 +620,7 @@ public class ShopFloorService {
                     return response;
                 }
             } else {
-                SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+                SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
                 boolean invlaidRouteCombination = false;
                 if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
                         || specificInstructionToSave.getRouteNumber() == null) {
@@ -696,7 +697,7 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
-        SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
         if("T".equals(snSetup.getTurnOffPartRevSpecInst())) {
             /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
             req.setPartRevision(null);
@@ -803,8 +804,8 @@ public class ShopFloorService {
         
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
 
-        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
+        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+        AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
         
         // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018)
         if("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
@@ -927,7 +928,7 @@ public class ShopFloorService {
     }
 
     public snSetupResponseDTO getSnSetup () throws Exception {
-        SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
         snSetupResponseDTO response = new snSetupResponseDTO();
         response.setSnSetup(snSetup);
         return response;
@@ -1010,7 +1011,7 @@ public class ShopFloorService {
         return hostSerialAssign;
     }
     
-    private AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SnSetup snSetup, SerialAssignRequestDTO request, Session session ) throws Exception {
+    private AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SnSetupDTO snSetup, SerialAssignRequestDTO request, Session session ) throws Exception {
         
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         String assignName = snSetup.getDfltLabelOpCode();
@@ -1178,7 +1179,7 @@ public class ShopFloorService {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
-            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());            
+            SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());            
             
             // validate 
             BaseDTO validateResp = new BaseDTO();
@@ -1225,7 +1226,7 @@ public class ShopFloorService {
             //boolean result = false;
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+            SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
             String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
             
             response = setupAutoGenerateSerialNumbers(buList, snUniqueOrSnPn, request, session);

@@ -1,4 +1,4 @@
-// LINT_TAG 8AF56F9DD3763F6AB7436A85F67EF9693C2CA8119392069BF4B9946BBA54B336
+// LINT_TAG 97FA8FFBB54DCBEAE46117B317BCC1E6420C49BE82883172D8E3FB8B7AE3B07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
@@ -853,7 +854,7 @@ public class SnProcDAO extends BaseDAO {
         return gSerialAssign;
     }
 
-    public BaseDTO validateSerialNumbersForWO ( SnSetup snSetup, List<GSerialAssignDTO> request ) throws Exception {
+    public BaseDTO validateSerialNumbersForWO(SnSetupDTO snSetup, List<GSerialAssignDTO> request) throws Exception {
         BaseDTO response = new BaseDTO();
         response.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
 
