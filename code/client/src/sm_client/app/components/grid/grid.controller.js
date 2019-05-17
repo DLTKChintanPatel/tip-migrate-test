@@ -1,4 +1,4 @@
-// LINT_TAG A38AAC01BE9D406C40BB5EDF80A26566B9A1FF96C34F821DB55F55167D936D64
+// LINT_TAG 4CE5F4DEDE35ECA2E586AD5659BFFFE28DC79864CE19890C1541BBE8DF898978
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -303,6 +303,11 @@ class GridController {
             },
             "bindingOptions": {
                 "dataSource": 'vm.results'
+            },
+            "editorOptions": {
+                "inputAttr": {
+                    'autocomplete': 'off'
+                }
             },
             "export": {
                 "enabled":                 true,
