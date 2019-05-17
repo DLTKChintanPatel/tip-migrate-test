@@ -1,10 +1,11 @@
-// LINT_TAG 6861C0B54E037AAA6829F3FF4ADADB3317A3410E0449BE014A7802D3FFF40468
+// LINT_TAG EBA6DBC249DB728EECFB509AF2302343D3DE1E150C176C2A0A6E77A9CE518EAD
 'use strict';
-import AssetTransactionController from '../assetTransaction.controller'
+import AssetTransactionController from '../assetTransaction.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class AssetTransactionFormViewController extends AssetTransactionController {
     constructor(assetTransactionFormViewService, dataService, $state, assettransactiondomain, $stateParams, $q, $scope, $location, $timeout, assettransactionservice) {
-        super(assetTransactionFormViewService, dataService, $state, assettransactiondomain, $stateParams, $q, $scope)
+        super(assetTransactionFormViewService, dataService, $state, assettransactiondomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,16 +17,15 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.updateDateFormatsToJSFormat(this);
-            
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-            }
+                "businessUnit": this.userData.businessUnit,
+            };
         }
 
         let self = this;
@@ -35,13 +35,15 @@ class AssetTransactionFormViewController extends AssetTransactionController {
             self.updateDateFormatsToJSFormat(self);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.toolNum && self.record.toolNum != ""){
+            if (self.record.toolNum && self.record.toolNum != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#toolNum').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#toolNum').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessAssetTransactionFormView').modal('show');
             }
         } );
@@ -51,15 +53,15 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
-             self.record = {
-                 businessUnit: self.userData.businessUnit,
-             }
+            self.record = {
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.updateDateFormatsToJSFormat(self);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -74,16 +76,30 @@ class AssetTransactionFormViewController extends AssetTransactionController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
     updateDateFormatsToJSFormat(selfRef) {
-
         selfRef.record.contractAuthDate = selfRef.frmtDateToDate(selfRef.record.contractAuthDate);
         selfRef.record.contractDate = selfRef.frmtDateToDate(selfRef.record.contractDate);
         selfRef.record.dueDate = selfRef.frmtDateToDate(selfRef.record.dueDate);
+    }
+
+    openCustomerFind() {
+        if (!this.domain.screenIsViewOnly) {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }
+    }
+
+    customerFindFormGridClickOK(rows) {
+        angular.element('#customerQuery').modal('hide');
+        if (rows.length > 0) {
+            this.record.customerName = rows[0].customer;
+            this.domain.recordIsEdited();
+        }
     }
 }
 
