@@ -1,4 +1,4 @@
-// LINT_TAG 573BE37884741588C33B58E88B65DC47DE5780ABEA51F9DA5D695E47D17AF4F4
+// LINT_TAG E364235000E0858E395AC10020DE06CDFBD478A1B0017D9819D13233AC66BA8B
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -9,12 +9,13 @@ import org.apache.commons.lang3.StringUtils;
  * @author Paul
  */
 public class BusinessUnitOnlyRequestDTO extends RequestDTO {
-    
+
     private String businessUnit;
-    
-    public BusinessUnitOnlyRequestDTO() {}
-    
-        public String getBusinessUnit() {
+
+    public BusinessUnitOnlyRequestDTO() {
+    }
+
+    public String getBusinessUnit() {
         return businessUnit;
     }
 
@@ -36,5 +37,5 @@ public class BusinessUnitOnlyRequestDTO extends RequestDTO {
     public String toString() {
         return "BusinessUnitOnlyRequestDTO{" + "businessUnit=" + businessUnit + '}';
     }
-    
+
 }
