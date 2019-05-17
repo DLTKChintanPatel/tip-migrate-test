@@ -1,6 +1,8 @@
 package pages;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -2028,15 +2030,16 @@ public class Setup extends ApplicationKeywords {
 			testStepFailed(e.getMessage());
 		}	}
 	public void uploadImage(String fileName) {
-
+		Process p = null;
 		try {
 			String configButton = " Configuration button#xpath=//fieldset[@class='scheduler-border']//button[@id='attachment-management']";
 			String currentDirectory = System.getProperty("user.dir");
-			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\imageupload.exe" + " " + currentDirectory + "\\ToUpload\\"+fileName+"");
+			 p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " " + currentDirectory + "\\ToUpload\\"+fileName+"");
 			p.waitFor();
-			waitTime(5);
+			waitTime(2);
 			clickOn(configButton);
 		} catch (Exception e) {
+			System.out.println(p);
 			testStepFailed("Upload file functionality failed");
 			e.printStackTrace();
 		}
@@ -2048,7 +2051,7 @@ public class Setup extends ApplicationKeywords {
 			
 			String configButton = " Configuration button#xpath=//fieldset[@class='scheduler-border']//button[@id='attachment-management']";
 			String currentDirectory = System.getProperty("user.dir");
-			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\imageupload1.exe" + " " + currentDirectory + "\\ToUpload\\"+fileName+"");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " " + currentDirectory + "\\ToUpload\\"+fileName+"");
 			p.waitFor();
 			clickOn(configButton);
 		} catch (Exception e) {
@@ -2366,6 +2369,49 @@ public void validateInputFieldContainsNegativeValues(String type, String fieldNa
 			testStepFailed("Failed to save changes"+e.getMessage());
 			}
 		}
+	
+	public void verifyHistoryScreenHeaderDate(String headerName, String model, String businessunit,
+			String verifyingTab) {
+		String actualResult = null;
+		try {
+			clickOnTab(businessunit);
+			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
+			String inputBox = "input box#xpath=//label[text()='" + headerName + "']/../..//input[@ng-model='" + model
+					+ "']";
+			clickOnTab(businessunit);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow.findElement(By.xpath(
+							"//div[@id='businessUnitSetupListGridContainer']//div[@class='dx-scrollable-wrapper']//tr[1]//td["
+									+ coloumnheaderIndex + "]"))
+							.getText();
+					break;
+				}
+			} else {
+				testStepFailed("No data present in the column");
+			}
+			clickOnTab(verifyingTab);
+			WebElement businessunitInputBox = findWebElement(inputBox);
+			String inputText = businessunitInputBox.getAttribute("value");
+			// Date date = new Date();  
+			 Date formatter = new SimpleDateFormat("M/dd/yyyy").parse(inputText); 
+			   SimpleDateFormat formatters = new SimpleDateFormat("M/dd/yyyy");  
+			    String strDate= formatters.format(formatter); 
+			 System.out.println(strDate);
+
+			if (actualResult.equals(strDate)) {
+				testStepPassed(actualResult + " is Displayed in header field");
+			} else {
+				testStepFailed(actualResult + " is not Displayed in header field");
+
+			}
+		} catch (Exception e) {
+			testStepFailed("Validate header field functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
 
 	}
 

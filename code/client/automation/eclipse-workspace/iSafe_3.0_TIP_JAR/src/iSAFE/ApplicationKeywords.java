@@ -245,12 +245,13 @@ public class ApplicationKeywords extends GenericKeywords {
 
 	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
+		List<WebElement> tableHeadersXpath;
 		try { 
 		String table = "Table#xpath=//div[@id='"+id+"']";
 		int columnIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
 		WebElement tableXpath=findWebElement(table);
 		String rowvalue = "Rows#xpath=//tr[contains(@class,'dx-data-row')]//td["+columnIndex+"]";
-		List<WebElement> tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
+		tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
 
 		for (WebElement element : tableHeadersXpath) {
 		String rowData = element.getText().trim();
@@ -272,6 +273,8 @@ public class ApplicationKeywords extends GenericKeywords {
 		break;
 		} else {
 		index++;
+		tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
+
 		}
 		}
 

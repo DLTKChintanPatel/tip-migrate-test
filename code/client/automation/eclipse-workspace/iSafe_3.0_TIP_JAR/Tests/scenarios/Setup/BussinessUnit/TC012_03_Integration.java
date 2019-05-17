@@ -52,7 +52,7 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 		administration.clickOnTabs("Integration");
 
-/*		//WR-V-35484-0480.01
+		//WR-V-35484-0480.01
 		testStepInfo("WR-V-35484-0480.01");
 		administration.verifyTabMayPresent("Integration");
 		
@@ -271,6 +271,10 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0480.55");
 		setup.validateDropDownOptions("Contract Type Validation",contractTypeValidation);
 		
+		//WR-V-35484-0480.56
+		testStepInfo("WR-V-35484-0480.56");
+		setup.verifyTextBoxFieldValueisEmpty("UID Barcode Reader Group / Record Separator Replacement Value (delimiter)", "ng-empty");
+
 		//WR-V-35484-0480.57
 		testStepInfo("WR-V-35484-0480.57");
 		setup.verifyinputFieldMayDisplayed("Default UID Registry Output Directory");
@@ -327,7 +331,7 @@ public class TC012_03_Integration extends ApplicationKeywords{
 		
 		//WR-V-35484-0480.71
 		testStepInfo("WR-V-35484-0480.71");
-		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Prevent Work Order Close if Device Approval is not Complete");*/
+		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Prevent Work Order Close if Device Approval is not Complete");
 		
 		//WR-V-35484-0480.72
 		testStepInfo("WR-V-35484-0480.72");

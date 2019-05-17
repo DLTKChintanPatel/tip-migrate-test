@@ -2285,9 +2285,9 @@ public class AccessControl extends ApplicationKeywords {
 			if (isElementPresent(rightScope)) {
 				WebElement rightScopeIcon = findWebElement(rightScope);
 				rightScopeIcon.click();
-				testStepPassed("Dropdown icon is clicked");
+				testStepPassed("RightScope icon is clicked in "+fieldLabel  );
 			} else {
-				testStepFailed("The field is already contains some data");
+				testStepFailed("RightScope icon is not present in "+fieldLabel  );
 			}
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());

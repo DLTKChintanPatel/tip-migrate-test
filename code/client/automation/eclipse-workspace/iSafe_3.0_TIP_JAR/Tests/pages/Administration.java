@@ -986,10 +986,11 @@ return actualResult;
 	public void clickonMenuItemAccessDropdownIcon(String headerName, String expectedResult, String id,
 			String itemType) {
 		String dropdownColumn = null;
+		List<WebElement>tableRows;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table_Approval, tableHeader, headerName);
 			int rowheaderIndex = getMenuItemAccessTableRowValues(id, itemType, expectedResult);
-			List<WebElement> tableRows = getTableRows(table_Approval, tableRow);
+			tableRows = getTableRows(table_Approval, tableRow);
 			if (!tableRows.isEmpty()) {
 				dropdownColumn = "Dropdown Column#xpath=//div[@id='tab_identification']//tr[contains(@class,'dx-data-row')]["
 						+ rowheaderIndex + "]//td[" + coloumnheaderIndex + "]";
@@ -997,6 +998,7 @@ return actualResult;
 				WebElement dropdownColumns = findWebElement(dropdownColumn);
 
 				if (isElementPresent(dropdownColumn)) {
+					tableRows = getTableRows(table_Approval, tableRow);
 					// JavascriptExecutor js = (JavascriptExecutor) driver;
 					WebElement scrollBar = driver
 							.findElement(By.xpath("//div[@id='tab_identification']//tr[contains(@class,'dx-data-row')]["
@@ -6010,13 +6012,13 @@ return actualResult;
 		}
 	}
 
-	public void queryLookUp() {
+	public void queryLookUp(String loginID) {
 		try {
 			String ellipseButton = "Finding from look up #xpath=//i[@class='fa fa-ellipsis-v']";
 			clickOn(ellipseButton);
 			clickOn(queryButton);
 			waitTime(5);
-			clickOnPopUpQuery("Login Id", "admin", "loginIdQuery");
+			clickOnPopUpQuery("Login Id", loginID, "loginIdQuery");
 
 			String okButton = "selecting ok button in the popup #xpath=//div[@id='loginIdQuery']//button[@title='Ok']";
 			clickOn(okButton);
