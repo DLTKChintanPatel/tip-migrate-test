@@ -1,4 +1,4 @@
-// LINT_TAG 144C138B05D0C264F82190E9850397F94E9AC7F016CA93D017500C3A9C8BEA00
+// LINT_TAG 151C92236C90C635290C0A8DB91345CA6D7F514DA1A9B986A6556F7F67E4A6D5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GridLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqaservices.dto.GetGridLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.GridConfigDTO;
 import com.tiptech.tipqaservices.dto.GridConfigDeleteRequestDTO;
@@ -70,8 +71,8 @@ public class GridLayoutService {
         }
         
         //Get public grid configs
-        List<AcSecurityGroup> securityGroupList = securityDAO.getSecurityGroups(loginId, getGridLayoutRequestDTO.getBusinessUnit());
-        List<Long> secGroupPks = securityGroupList.stream().map(AcSecurityGroup::getAcSecurityGroupPk).collect(Collectors.toList());
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(loginId, getGridLayoutRequestDTO.getBusinessUnit());
+        List<Long> secGroupPks = securityGroupList.stream().map(AcSecurityGroupDTO::getAcSecurityGroupPk).collect(Collectors.toList());
         List<GUserSettings> publicGridSettings = gridLayoutDAO.getPublicGridConfigs(secGroupPks, screenName);
         for(GUserSettings configs: publicGridSettings){
             GridConfigDTO config = new GridConfigDTO(configs);
