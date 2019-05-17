@@ -1,4 +1,4 @@
-// LINT_TAG 380F41B34990C5205E4C6A00BEEDCAA67F3DCF1627613BE2587BF7020515F53C
+// LINT_TAG D617FD8FE7A6C84F982219D3A4600F4F3226ED69EDDAADB08F9E83C336537B1B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3653,7 +3653,7 @@ public class NonconformanceService {
                     boolean found = false;
                     long lastAsmntOrder = 1;
                     if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
-                        reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp());
+                        reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp(), null);
                         found = true;
                         //I dont think this is needed we just needed to make sure we were reassigning to the right person
 //                        if(!isNullorEmpty(req.getApprGroup())){
@@ -3670,7 +3670,7 @@ public class NonconformanceService {
                         for (int i = 0; i < approvalGroups.size(); i++) {
                             //Reassign to fist approval group in list
                             if (!found) {
-                                reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup());
+                                reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup(), null);
                                 found = true;
                             }
                             NcAppr ncAppr = new NcAppr();
@@ -3692,7 +3692,7 @@ public class NonconformanceService {
                     }
                     for (NcProgramToLogin relation : programLogins) {
                         if (!found) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid());
+                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid(), null);
                             found = true;
                         }
                         NcAppr ncAppr = new NcAppr();
@@ -3705,7 +3705,7 @@ public class NonconformanceService {
                     }
                     for (NcProLog relation : projectLogins) {
                         if (!found) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid());
+                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid(), null);
                             found = true;
                         }
                         NcAppr ncAppr = new NcAppr();
@@ -3733,13 +3733,13 @@ public class NonconformanceService {
                     String autoAssignTo = getConditionalAssignTo(aNonconformance, ncTypeHistObj.getAutoAssignAuthorWa(), ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(), "");
                     if (!isNullorEmpty(autoAssignTo)) {
                         //reasign to auto assign loginId
-                        reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, autoAssignTo);
+                        reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, autoAssignTo, null);
                     } else {
                         //If no auto assign is enabled then reassign NC to first row of approval list
                         if (req.isIsCreateApprovalGroup()) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getGroupId());
+                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getGroupId(), null);
                         } else {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, aNonconformance.getNcInspector());
+                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, aNonconformance.getNcInspector(), null);
                         }
                     }
                     //If no approval group exist, reassign to internal contact
@@ -4369,9 +4369,9 @@ public class NonconformanceService {
         if( req.getNewNcWhoResp() == null || req.getNewNcWhoResp().length() == 0 ) {
             GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
             SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), req.getBusinessUnit());
-            reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, srSetup.getDefaultInternalContact1());
+            reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, srSetup.getDefaultInternalContact1(), req.getReassignComntText());
         } else{
-            reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, req.getNewNcWhoResp());
+            reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, req.getNewNcWhoResp(), req.getReassignComntText());
         }
 
         updateNc(ncRecord, req.getReassignComntText(), true);
@@ -4407,7 +4407,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public void reassignNc(Session session, Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{        
+    public void reassignNc(Session session, Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo, String reassignComment) throws SQLException, Exception{        
         if(isNullorEmpty(assignedTo)){
 //            nonconformance.setNcWhoResp("njp");
 //            nonconformance.setNcDeptResp("1");
@@ -4465,7 +4465,7 @@ public class NonconformanceService {
         }
 
         emailService.createEmailRecord(session, nonconformance.getNcnumber(), "NC", nonconformance.getNcWhoResp(), nonconformance.getNcStatus(),
-                                  userInfo.getLoginId(), businessUnit, null, null,
+                                  userInfo.getLoginId(), businessUnit, reassignComment, null,
                                   null, nonconformance.getNcsn(), 0, nonconformance.getNcQtyNc(),  null,
                                   null, null,  false,
                                   false,"", "", "");
@@ -4849,7 +4849,7 @@ public class NonconformanceService {
         NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
         for(NcAppr apprList : approvalGroups){
             if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && appr.getNcApprPk() != apprList.getNcApprPk()){
-                reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp());
+                reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp(), null);
                 break;
             }
         }
