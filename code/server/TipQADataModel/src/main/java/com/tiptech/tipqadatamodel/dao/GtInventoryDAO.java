@@ -1,4 +1,4 @@
-// LINT_TAG 618AE6B06A8C8884D4F08DAB5AA300452A0C844B24B89DE16753F2325ACA51DB
+// LINT_TAG B278A241C59EBCDAC3F710BFE00C58DB1BC33397C50D434A6753030C0749435C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -166,7 +166,11 @@ public class GtInventoryDAO extends BaseDAO {
         }
 
         if(req.getDateOfInventory() != null){
-            sql.append(" AND M.INV_DATE = :dateOfInventory \n" );
+            sql.append(" AND M.INV_DATE > :dateOfInventory \n" );
+        }
+        
+        if(req.getDateOfInventoryTo() != null){
+            sql.append(" AND M.INV_DATE < :dateOfInventoryTo \n" );
         }
 
         if(!isNullorEmpty(req.getSupplier())){
@@ -196,6 +200,10 @@ public class GtInventoryDAO extends BaseDAO {
 
         if(req.getDateOfInventory() != null){
             query.setParameter("dateOfInventory", req.getDateOfInventory());
+        }
+        
+        if(req.getDateOfInventoryTo() != null){
+            query.setParameter("dateOfInventoryTo", req.getDateOfInventoryTo());
         }
 
         if(!isNullorEmpty(req.getSupplier())){
