@@ -1,4 +1,4 @@
-// LINT_TAG C378C37AEF76B3FA25815064C11D5714EAE23982A6EEBE93634A3051FAF6A947
+// LINT_TAG EA1DD8030B97F59F66B411F6DFE1CF2936C26214683DEA5831C145F50F555170
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -283,7 +283,7 @@ class ShopFloorExecutionController extends ComponentController {
         switch (eventType) {
             case "stateChange": {
                 const goingToState = super.getGoingToState();
-                if (!goingToState.startsWith('app.shopfloorexecution')) {
+                if (this.notificationService && !goingToState.startsWith('app.shopfloorexecution')) {
                     //User going to leave the page, unscubscribe
                     this.notificationService.unsubscribe(this.userData.businessUnit, this);
                 }

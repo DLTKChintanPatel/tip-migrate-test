@@ -1,4 +1,4 @@
-// LINT_TAG 8E3699E6C448A64A96EA1C4719CAD21AA248C01198D53CC3C9250ECE471E41F2
+// LINT_TAG ADB3DD858C45139EC7B610039A7B8A9A5E6F5D35F5C260B2D8C933F148953B07
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1438,7 +1438,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
                         }
                         this.domain.setNcData(this.ncData);
-                        this.ncType = data.data;
+                        this.ncType = data.data.ncType;
                         this.domain.setNcType(  this.ncType );
                         this.dataService.tempNcType = this.ncType;
                         this.dataService.tempNcData = this.ncData;

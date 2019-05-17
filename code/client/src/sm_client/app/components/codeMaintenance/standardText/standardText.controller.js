@@ -1,4 +1,4 @@
-// LINT_TAG 2B57F293BADF9B34A4FE904367BDC8EEAC7F5CA8456508FE92D9F80011A38E36
+// LINT_TAG D823A036B7651C5C54B65D902A912A3941C14B44C091ED8FAD8AC38D515734BC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class StandardTextController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.standardtext")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.standardtext")) {
             this.domain.clear();
         }
 
@@ -46,7 +46,7 @@ class StandardTextController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.domain && this.domain.currentSelectedRecord && this.userData.menuAccessMap.MDfrmStandardText953 && this.userData.menuAccessMap.MDfrmStandardText953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -91,7 +91,7 @@ class StandardTextController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
                 }
             });
@@ -99,12 +99,12 @@ class StandardTextController extends ComponentController {
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            standardText: {
+            "standardText": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
+                "rstatus": rStatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
 
         this.standardTextService.updateSaveStandardText(params).then(data => {
