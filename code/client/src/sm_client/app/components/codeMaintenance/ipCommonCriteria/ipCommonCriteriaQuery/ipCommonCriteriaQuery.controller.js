@@ -1,4 +1,4 @@
-// LINT_TAG FD1937EE0E9D0417582D25A627E253CBDA35F4B9772BAB6CFD8D41D595C800EE
+// LINT_TAG EBE79E6E4EBCAC8ABA777244A53650C755452F5E8F649192ADFF8A556C1EE01A
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -6,6 +6,7 @@ import { openDefectLocationFindForm } from '../../../common/defectLocationFindFo
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openCriteriaClassCodeFindForm } from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm.controller';
 
 class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -15,16 +16,15 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
-        if($stateParams && $stateParams.accessType){
-            this.ipcommoncriteriadomain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.ipcommoncriteriadomain.accessType = $stateParams.accessType;
         }
         this.skillLevelMRUValues = this.dataService.getMRUList( "skillLevelMRU" );
         this.defectLocationMRUValues = this.dataService.getMRUList( "defectLocationMRU" );
         this.ipcommoncriteriadomain.deleteDisable = true;
-        if(this.ipcommoncriteriadomain.accessType != "E"){
+        if (this.ipcommoncriteriadomain.accessType != "E") {
             this.ipcommoncriteriadomain.createNewDisable = true;
-        }
-        else{
+        } else {
             this.ipcommoncriteriadomain.createNewDisable = false;
         }
         this.ipcommoncriteriadomain.saveDataDisable = true;
@@ -73,22 +73,22 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             this.dataService.addMRUEntry( "defectLocationMRU", this.ipcommoncriteriadomain.query.defectLocation );
         }
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "critCode":          this.ipcommoncriteriadomain.query.critCode,
-            "skillLevel":        this.ipcommoncriteriadomain.query.skillLevel,
-            "defectLocation":    this.ipcommoncriteriadomain.query.defectLocation,
-            "referenceLocation": this.ipcommoncriteriadomain.query.referenceLocation,
-            "critDate":          this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.critDate ) : null,
-            "whoModified":       this.ipcommoncriteriadomain.query.whoModified,
-            "critStatus":        this.ipcommoncriteriadomain.query.critStatus,
-            "requireRevision":   this.ipcommoncriteriadomain.query.revisionRequired,
-            "approvedBy":        this.ipcommoncriteriadomain.query.approvedBy,
-            "completedBy":       this.ipcommoncriteriadomain.query.completedBy,
-            "critDesc":          this.ipcommoncriteriadomain.query.critDesc,
-            "classification":    this.ipcommoncriteriadomain.query.classification,
+            "businessUnit":          this.userData.businessUnit,
+            "critCode":              this.ipcommoncriteriadomain.query.critCode,
+            "skillLevel":            this.ipcommoncriteriadomain.query.skillLevel,
+            "defectLocation":        this.ipcommoncriteriadomain.query.defectLocation,
+            "referenceLocation":     this.ipcommoncriteriadomain.query.referenceLocation,
+            "critDate":              this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.critDate ) : null,
+            "whoModified":           this.ipcommoncriteriadomain.query.whoModified,
+            "critStatus":            this.ipcommoncriteriadomain.query.critStatus,
+            "requireRevision":       this.ipcommoncriteriadomain.query.revisionRequired,
+            "approvedBy":            this.ipcommoncriteriadomain.query.approvedBy,
+            "completedBy":           this.ipcommoncriteriadomain.query.completedBy,
+            "critDesc":              this.ipcommoncriteriadomain.query.critDesc,
+            "classification":        this.ipcommoncriteriadomain.query.classification,
             "prvntIfPriorCritIncmp": this.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp,
-            "dateApproved":      this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
-            "dateCompleted":     this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted
+            "dateApproved":          this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
+            "dateCompleted":         this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted
         };
         this.ipCommonCriteriaService.queryIpCommonCriteria( params ).then( data => {
             if ( data.message ) {
@@ -110,21 +110,21 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
 
     queryClear () {
         this.ipcommoncriteriadomain.query = {
-            "critCode":          "",
-            "skillLevel":        "",
-            "defectLocation":    "",
-            "referenceLocation": "",
-            "critDate":          null,
-            "whoModified":       "",
-            "critStatus":        "",
-            "critDesc":          "",
-            "classification":    "",
+            "critCode":              "",
+            "skillLevel":            "",
+            "defectLocation":        "",
+            "referenceLocation":     "",
+            "critDate":              null,
+            "whoModified":           "",
+            "critStatus":            "",
+            "critDesc":              "",
+            "classification":        "",
             "prvntIfPriorCritIncmp": undefined,
-            "revisionRequired":  undefined,
-            "dateApproved":      null,
-            "approvedBy":        "",
-            "dateCompleted":     null,
-            "completedBy":       ""
+            "revisionRequired":      undefined,
+            "dateApproved":          null,
+            "approvedBy":            "",
+            "dateCompleted":         null,
+            "completedBy":           ""
         };
         // this.ipcommoncriteriadomain.clear();
     }
@@ -143,15 +143,15 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.query.defectLocation = selectedRow.defectLocation;
     }
 
-    openLoginIdForm(fieldToUpdate){
+    openLoginIdForm(fieldToUpdate) {
         this.fieldToUpdate = fieldToUpdate;
         angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this,false)
+        openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData){
+    loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
-        if(selectedRowsData && selectedRowsData.length > 0){
+        if (selectedRowsData && selectedRowsData.length > 0) {
             this.ipcommoncriteriadomain.query[this.fieldToUpdate] = selectedRowsData[0].loginId;
         }
     }
@@ -163,7 +163,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
 
     skillLevelFindFormGridClickOK ( rowData ) {
         angular.element( '#skillLevelQuery' ).modal( 'hide' );
-        if(rowData && rowData.skillLevel){
+        if (rowData && rowData.skillLevel) {
             this.ipcommoncriteriadomain.query.skillLevel = rowData.skillLevel;
         }
     }
@@ -178,6 +178,17 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.query.critCode = rowData[0].critCode;
     }
 
+    openCriteriaClassCodeFindForm () {
+        angular.element('#criteriaClassQuery').modal('show');
+        openCriteriaClassCodeFindForm(this, false);
+    }
+
+    criteriaClassCodeFindFormGridClickOK (selectedRows) {
+        angular.element('#criteriaClassQuery').modal('hide');
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].classification) {
+            this.ipcommoncriteriadomain.query.classification = selectedRows[0].classification;
+        }
+    }
 }
 
 export default IpCommonCriteriaQueryController;
