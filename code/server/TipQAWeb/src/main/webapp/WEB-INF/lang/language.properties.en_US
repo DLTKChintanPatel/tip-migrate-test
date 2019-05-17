@@ -7845,3 +7845,4 @@ DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE = Do you wish to Update the %1% Records w
 DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE = Do you wish to Update the %1% Records which were set to (F)alse?
 INVALID_TOOL_NUMBER = Invalid Tool Number
 DUPLICATE_TOOL_NUMBER = Duplicate Tool Number
+FIND_CLASSIFICATION_CODE = Find Classification Code
