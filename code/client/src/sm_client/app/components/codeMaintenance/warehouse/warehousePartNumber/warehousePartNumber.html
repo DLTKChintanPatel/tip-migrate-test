@@ -23,15 +23,15 @@
                         }}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="E" /> {{
+                            <label><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" /> {{
                                 vm.vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="M" /> {{
+                            <label><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" /> {{
                                 vm.vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label><input type="radio" ng-model="vm.domain.defaultItemType" value="R" /> {{
+                            <label><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" /> {{
                                 vm.vari[0].REPAIR }}</label>
                         </div>
                     </div>

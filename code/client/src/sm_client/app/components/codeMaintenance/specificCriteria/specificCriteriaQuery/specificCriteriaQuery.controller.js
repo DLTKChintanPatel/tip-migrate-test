@@ -1,4 +1,4 @@
-// LINT_TAG A938D7F002C415AE198854A51A33D2C589EC138076BF1065F79FBA564C7898C9
+// LINT_TAG F33334B1CEBA2927D41BF1FAC5F8AB168B1D28C0CE10191A73B8396BAB236D52
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -141,7 +141,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.specificcriteriadomain.queryObject.operationCode = rowData[0].operationCode;
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
+            this.specificcriteriadomain.queryObject.operationCode = rowData[0].operationCode;
+        }
     }
 
     openProcessCodeFindForm () {
