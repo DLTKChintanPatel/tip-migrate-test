@@ -1,23 +1,21 @@
-// LINT_TAG 1B2A25015190A13C2FA6009D098FF68992A5D9DFC655CB732D5A04223A4EFB4
+// LINT_TAG 9D508429D4166DB55B58B45C4616AC4E69522A2FCA76CCD229912CDA18389843
 'use strict';
 import $log from 'hlog';
-import DmTypeController from '../dmType.controller'
+import DmTypeController from '../dmType.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DmTypeActivationController extends DmTypeController {
-    constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('dmTypeActivation', dataService, dmtypedomain, dmTypeActivationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
-        this.dataService = dataService;
         this.scope = $scope;
-        this.domain = dmtypedomain;
         this.dmTypeActivationService = dmTypeActivationService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
         this.frequencyNumberStatus = true;
+        this.messageDialogBoxService = messageDialogBoxService;
         //this.manageScreenAccess();
-        this.frequencyTypeList = ["", "D", "W", "M", "Y"];
-        this.allowTypeList = ["", "N", "P", "M"];
+        this.loadHeaderList();
+        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        this.allowTypeList = [ "", "N", "P", "M" ];
         let self = this;
 
         $scope.$on('LANGUAGE_READY', function () {
@@ -62,6 +60,21 @@ class DmTypeActivationController extends DmTypeController {
         this.domain.dmType.autoAssignDocOwner = rows[0].loginId;
     }
 
+    loadHeaderList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dmTypeActivationService.getDmProcessHeaderList(params).then( data => {
+            $log.info("getDmProcessHeaderList result: ", data);
+            if (data.message) {
+                let warnMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.rptHeaderList = data.list;
+            }
+        });
+    }
+
     loadData() {
         if (this.domain.dmType) {
             this.revisionDate = this.frmtDateToDate(this.domain.dmType.revisionDate);
@@ -76,18 +89,15 @@ class DmTypeActivationController extends DmTypeController {
 
     }
 
-
     manageScreenAccess() {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
         if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly
+            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 }
 
-
 export default DmTypeActivationController;
-
 

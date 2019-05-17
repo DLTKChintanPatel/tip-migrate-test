@@ -31,11 +31,11 @@
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;"
                                 ng-attr-title="{{vm.vari[0].DOCUMENT_HEADER_PAGE}}">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.dmType.rptHeader"
-                                ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}" />
-                            <!-- <select class="form-control"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.dmType.rptHeader">
-                                <option ng-repeat="select in vm.domain.dmType.rptHeader" value="{{select}}">{{select}}</option>
-                            </select> -->
+                            <select class="form-control"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.dmType.rptHeader"
+                                ng-class="{'required-field': vm.drawRedBorder}"
+                                ng-change="vm.updateCreateModel()"
+                                ng-options="x for x in vm.domain.rptHeaderList">
+                            </select> 
                         </div>
                     </div>
                 </div>
