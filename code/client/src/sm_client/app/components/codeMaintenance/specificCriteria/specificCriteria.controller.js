@@ -1,4 +1,4 @@
-// LINT_TAG 5BB3FDFF952796FC5962EA69263681A2849D6B674486333560181878A0070E42
+// LINT_TAG D4B17CF127951144C1B7DD095551A8DC20F64922313BCED8C7F19607F130756C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -140,6 +140,25 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     openOperationFind () {
+        this.findFormTarget = 'main';
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.appliesTo.push( "APPLIES_TO_IP" );
+        openOperationFindForm( this, findFormParams );
+        angular.element( '#OperationFind' ).modal( 'show' );
+    }
+
+    openCopyCriteriaOperationFind () {
+        this.findFormTarget = 'copyCriteria';
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.appliesTo.push( "APPLIES_TO_IP" );
+        openOperationFindForm( this, findFormParams );
+        angular.element( '#OperationFind' ).modal( 'show' );
+    }
+
+    openNewHeaderOperationFind () {
+        this.findFormTarget = 'newHeader';
         let findFormParams = {};
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
@@ -149,17 +168,46 @@ class SpecificCriteriaController extends ComponentController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.domain.headerData.operationCode = rowData[0].operationCode;
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
+            if (this.findFormTarget == 'main') {
+                this.domain.headerData.operationCode = rowData[0].operationCode;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.copyWizQuery.operationCode = rowData[0].operationCode;
+            } else if (this.findFormTarget == 'newHeader') {
+                this.newHeaderObj.operationCode = rowData[0].operationCode;
+            }
+        }
     }
 
     openProcessCodeFindForm () {
+        this.findFormTarget = 'main';
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+    }
+
+    openCopyCriteriaProcessCodeFindForm () {
+        this.findFormTarget = 'copyCriteria';
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+    }
+
+    openNewHeaderProcessCodeFindForm () {
+        this.findFormTarget = 'newHeader';
         angular.element( '#processCodeQuery' ).modal( 'show' );
         openProcessCodeFindForm( this );
     }
 
     processCodeFindFormGridClickOK ( selectedRow ) {
         angular.element( '#processCodeQuery' ).modal( 'hide' );
-        this.domain.headerData.processCode = selectedRow[0].processCode;
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0] && selectedRow[0].processCode) {
+            if (this.findFormTarget == 'main') {
+                this.domain.headerData.processCode = selectedRow[0].processCode;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.copyWizQuery.processCode = selectedRow[0].processCode;
+            } else if (this.findFormTarget == 'newHeader') {
+                this.newHeaderObj.processCode = selectedRow[0].processCode;
+            }
+        }
     }
 
     openDefectLocationFindForm() {
@@ -167,12 +215,35 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     openPartFind () {
+        this.findFormTarget = 'main';
+        openPartNumberFindForm( this, true );
+    }
+
+    openCopyCriteriaPartFind () {
+        this.findFormTarget = 'copyCriteria';
+        openPartNumberFindForm( this, true );
+    }
+
+    openNewHeaderPartFind () {
+        this.findFormTarget = 'newHeader';
         openPartNumberFindForm( this, true );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.domain.headerData.partNumber = rowData[0].partNumber;
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
+            if (this.findFormTarget == 'main') {
+                this.domain.headerData.partNumber = rowData[0].partNumber;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.copyWizQuery.partNumber = rowData[0].partNumber;
+                this.copyWizQuery.partRevision = rowData[0].partRevision;
+            } else if (this.findFormTarget == 'newHeader') {
+                this.newHeaderObj.partNumber = rowData[0].partNumber;
+                if (this.domain.ipSetup.ignorePartRev != 'T') {
+                    this.newHeaderObj.partRevision = rowData[0].partRevision;
+                }
+            }
+        }
     }
 
     openCustomerFindForm () {
@@ -555,7 +626,9 @@ class SpecificCriteriaController extends ComponentController {
         $("#critQueryResultTab").hide();
         $("#newHeaderTab").hide();
         $("#copyCriteriaResultTab").hide();
-        angular.element("#critQueryTab").trigger("click");
+        setTimeout(() => {
+            angular.element("#fndContQuery").trigger("click");
+        }, 100);
     }
 
     queryCriteria() {
@@ -579,7 +652,9 @@ class SpecificCriteriaController extends ComponentController {
                 this.selectedCritCopyFromList = [];
                 this.isCritCreated = false;
                 this.specCritWizList = data.data.ipCriteriaList ?  data.data.ipCriteriaList : [];
-                angular.element("#critQueryResultTab").trigger('click');
+                setTimeout(() => {
+                    angular.element("#fndContResultCopyFrom").trigger('click');
+                }, 100);
                 this.refreshQueryResultGrid();
             }
         });
@@ -661,7 +736,9 @@ class SpecificCriteriaController extends ComponentController {
     openNewHeader() {
         if (this.selectedCritCopyFromList && this.selectedCritCopyFromList.length > 0) {
             $("#newHeaderTab").show();
-            angular.element("#newHeaderTab").trigger('click');
+            setTimeout(() => {
+                angular.element("#fndContNewCopyTo").trigger('click');
+            }, 100);
         } else {
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             angular.element("#specCriteriaParentWarningModal").modal("show");
@@ -710,7 +787,9 @@ class SpecificCriteriaController extends ComponentController {
                 }
                 this.newSpecCritList = data.data.ipCritList;
                 this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
-                angular.element("#copyCriteriaResultTab").trigger('click');
+                setTimeout(() => {
+                    angular.element("#fndContResults").trigger('click');
+                }, 100);
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG FC7B110C98EBBB45A768087D030F7D04EE3C9A549F19665765A10B97A878C681
+// LINT_TAG 7594334F91ED55B90DB14054DA2557A50137090AB163371AA64F0C2179A725EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1532,7 +1532,7 @@ class IpInspectController extends ComponentController {
             this.newRec.ipTypes = [];
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeDesc } );
+                    "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
             }
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
@@ -1665,6 +1665,7 @@ class IpInspectController extends ComponentController {
                 }
             }
         }
+        $('#operationCode').focus();
     }
 
     setWorkOrderRelatedData(woRec) {
@@ -1757,7 +1758,7 @@ class IpInspectController extends ComponentController {
 
             for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
-                    "name": this.domain.ipTypes[i].typeDesc } );
+                    "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
             }
 
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
@@ -2538,6 +2539,7 @@ class IpInspectController extends ComponentController {
         if (rowData) {
             this.newRec.workOrder = rowData.workOrder;
             this.setWorkOrderRelatedData(rowData);
+            $('#operationCode').focus();
         }
     }
 

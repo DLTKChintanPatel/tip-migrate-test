@@ -143,28 +143,28 @@
             </div>
             <div class="modal-body" >
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="critQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'critQuery')">
+                    <li id="critQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'critQuery', 'tabcontent-copywizard')">
                         <a id="fndContQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="critQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'critQueryResult')">
-                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].QUERY_RESULT_COPY_FROM}}" class="inner_tab wrap-lablel " ng-click="vm.refreshQueryResultGrid()" aria-controls="">
+                    <li id="critQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'critQueryResult', 'tabcontent-copywizard')">
+                        <a id="fndContResultCopyFrom" ng-attr-title="{{vm.vari[0].QUERY_RESULT_COPY_FROM}}" class="inner_tab wrap-lablel " ng-click="vm.refreshQueryResultGrid()" aria-controls="">
                             {{vm.vari[0].QUERY_RESULT_COPY_FROM}}
                         </a>
                     </li>
-                    <li id="newHeaderTab" role="presentation" class="tablinks" onclick="openTab(event, 'newHeader')">
-                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
+                    <li id="newHeaderTab" role="presentation" class="tablinks" onclick="openTab(event, 'newHeader', 'tabcontent-copywizard')">
+                        <a id="fndContNewCopyTo" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}
                         </a>
                     </li>
-                    <li id="copyCriteriaResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyCriteriaResult')">
-                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
+                    <li id="copyCriteriaResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyCriteriaResult', 'tabcontent-copywizard')">
+                        <a id="fndContResults" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
                             {{vm.vari[0].COPY_CRITERIA_RESULTS}}
                         </a>
                     </li>
                 </ul>
-                <div id="critQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="critQuery" class="tabcontent-copywizard white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -179,7 +179,10 @@
                             <label >{{vm.vari[0].OPERATION_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.operationCode" capitalize="true" />
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.operationCode" capitalize="true" />
+                                <span ng-click="vm.openCopyCriteriaOperationFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -201,7 +204,10 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true" />
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true" />
+                                <span ng-click="vm.openCopyCriteriaPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -217,11 +223,14 @@
                             <label >{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.processCode" capitalize="true"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.processCode" capitalize="true"/>
+                                <span ng-click="vm.openCopyCriteriaProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div id="critQueryResult" class="tabcontent white-bk">
+                <div id="critQueryResult" class="tabcontent-copywizard white-bk">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -249,7 +258,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="newHeader" class="tabcontent white-bk">
+                <div id="newHeader" class="tabcontent-copywizard white-bk">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -264,7 +273,10 @@
                             <label >{{vm.vari[0].OPERATION_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.operationCode"  capitalize="true"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.operationCode" capitalize="true" />
+                                <span ng-click="vm.openNewHeaderOperationFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -286,7 +298,10 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true" />
+                                <span ng-click="vm.openNewHeaderPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -302,11 +317,14 @@
                             <label >{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.processCode" capitalize="true" />
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.processCode" capitalize="true"/>
+                                <span ng-click="vm.openNewHeaderProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div id="copyCriteriaResult" class="tabcontent white-bk">
+                <div id="copyCriteriaResult" class="tabcontent-copywizard white-bk">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
                                 <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>

@@ -1,4 +1,4 @@
-// LINT_TAG 878A779EB0FA8E761DF7F5FC432FED9A4B7B1D6DE2B501174D660C85F8F044DA
+// LINT_TAG C8EBEF3D81A6CB96EF808B723BB6A69E722CB18ABD57203C9A8408AFB7AA73A0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -107,6 +107,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
                 data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+                data.riRecord.dateCreated = data.riRecord.dateCreated ? new Date(data.riRecord.dateCreated) : null;
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).refresh();
@@ -1060,7 +1061,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "dateInsp",
-                "elementType":             "date",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_INSPECTION_STARTED",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.alwDtEntOnLot == 'F',
@@ -1356,7 +1357,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             },
             {
                 "id":                      "dateCreated",
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_CREATED",
                 "isVisible":               true,
                 "isReadOnly":              true,

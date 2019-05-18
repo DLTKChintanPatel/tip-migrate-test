@@ -1,4 +1,4 @@
-// LINT_TAG 3F4DB3BD686305F68FFEF0D9CA4240C496DC2EE41B2A01DB5BF8C9F1A1938EDD
+// LINT_TAG 144072F251DC0338CA9D8F340C3EC5D78FDE231EF25DE608F760333E66EC6C0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -158,7 +158,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
-            params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+            params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+            params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
             let promise = this.$q((resolve, reject) => {
                 this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
                     if (data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG B5E77A25B8392DFC610290281408BE3654DE468BE586820E64662AF9E60EB145
+// LINT_TAG 21640BAF02EEB32F6AE045DDB810728749B3DD8E06968F327BE6F2FE3144ECB
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -186,11 +186,12 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
             params.riRecord.dateRec = params.riRecord.dateRec ? this.dateToFrmtDate(new Date(params.riRecord.dateRec)) : null;
-            params.riRecord.dateInsp = params.riRecord.dateInsp ? this.dateToFrmtDate(new Date(params.riRecord.dateInsp)) : null;
+            params.riRecord.dateInsp = params.riRecord.dateInsp ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp)) : null;
             params.riRecord.dateCompleted = params.riRecord.dateCompleted ? this.dateToFrmtDate(new Date(params.riRecord.dateCompleted)) : null;
             params.riRecord.dueDate = params.riRecord.dueDate ? this.dateToFrmtDate(new Date(params.riRecord.dueDate)) : null;
             params.riRecord.srcDateInserted = params.riRecord.srcDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted)) : null;
             params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
+            params.riRecord.dateCreated = params.riRecord.dateCreated ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
             let promise;
             if (params.riRecord.risn) {
                 promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {
