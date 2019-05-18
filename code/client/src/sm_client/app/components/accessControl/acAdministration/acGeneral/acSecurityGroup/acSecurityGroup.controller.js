@@ -1,4 +1,4 @@
-// LINT_TAG 49908C3D74BE75609B06D43235CF1D2753AFABD71A103D2BD08CA11F7705D857
+// LINT_TAG 98D8F5CF1732CCFA9E4E20D9C3D9C4ED53236D5FC4D5ADCD7912A9D4AC953055
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,9 +17,9 @@ class AcSecurityGroupController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         let self = this;
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
 
@@ -39,38 +39,35 @@ class AcSecurityGroupController extends ComponentController {
                 this.springlogout();
             }
         });
-
-
     }
 
-    cancelSecurityGroup(){
-        if(this.domain.newRecord){
-            if(this.domain.orignalSelectedData){
+    cancelSecurityGroup() {
+        if (this.domain.newRecord) {
+            if (this.domain.orignalSelectedData) {
                 this.domain.saveCancel();
                 this.domain.currentSelectedRecord = angular.copy(this.domain.orignalSelectedData);
                 this.Scope.$broadcast('RECORD_CHANGED');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.domain.currentSelectedRecord = angular.copy(this.domain.orignalSelectedData);
             this.Scope.$broadcast('RECORD_CHANGED');
         }
-        
     }
 
-    triggerSave(){
+    triggerSave() {
         this.Scope.$broadcast('SAVE_DATA');
     }
 
-    saveSecurityGroup(record){
+    saveSecurityGroup(record) {
         let params = {
-            isNewSecurityGroup: this.domain.newRecord,
-            securityGroup: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNewSecurityGroup": this.domain.newRecord,
+            "securityGroup":      record,
+            "businessUnit":       this.userData.businessUnit
+        };
 
         this.dataService.saveOrUpdateSecurityGroup( params )
             .then( data => {
@@ -94,22 +91,22 @@ class AcSecurityGroupController extends ComponentController {
             } );
     }
 
-    triggerDelete(){
+    triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSecurityGroup();
                 }
             });
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
         let params = {
-            isNewSecurityGroup: false,
-            securityGroup: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNewSecurityGroup": false,
+            "securityGroup":      this.domain.currentSelectedRecord,
+            "businessUnit":       this.userData.businessUnit
+        };
         params.securityGroup.RStatus = "A";
 
         this.dataService.saveOrUpdateSecurityGroup( params )
@@ -119,18 +116,18 @@ class AcSecurityGroupController extends ComponentController {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
@@ -140,13 +137,12 @@ class AcSecurityGroupController extends ComponentController {
             } );
     }
 
-    deleteSecurityGroup(){
-        
+    deleteSecurityGroup() {
         let params = {
-            isNewSecurityGroup: false,
-            securityGroup: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNewSecurityGroup": false,
+            "securityGroup":      this.domain.currentSelectedRecord,
+            "businessUnit":       this.userData.businessUnit
+        };
         params.securityGroup.RStatus = "I";
 
         this.dataService.saveOrUpdateSecurityGroup( params )
@@ -156,18 +152,18 @@ class AcSecurityGroupController extends ComponentController {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
                         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.saveCancel();
@@ -177,7 +173,7 @@ class AcSecurityGroupController extends ComponentController {
             } );
     }
 
-    addSecurityGroup(){
+    addSecurityGroup() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.Scope.$broadcast('CREATE_DATA');
@@ -225,14 +221,12 @@ class AcSecurityGroupController extends ComponentController {
         this.Scope.$broadcast('RECORD_CHANGED');
     }
 
-    navToFormViewTab(){
-       this.$state.go('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview'); 
+    navToFormViewTab() {
+        this.$state.go('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview');
     }
 
-    navToQueryTab(){
-       this.$state.go('app.accesscontrol.acsecuritygroup.acsecuritygroupquery'); 
+    navToQueryTab() {
+        this.$state.go('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
     }
-    
-
 }
 export default AcSecurityGroupController;

@@ -1,4 +1,4 @@
-// LINT_TAG 8F3F707F36A3ADC60AA8055A98EF89843BFC4B190509DF59BB43E16E49EDCABC
+// LINT_TAG E332F49D37BD153EDA9FC1AE2901033AD1F1CF4F5AF5DC18080B941BE72A59C7
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -12,12 +12,12 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         this.acSecurityGroupSecurityViewService = acSecurityGroupSecurityViewService;
         this.userData = this.dataService.getUser().getUserData();
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.createRecord();
         }
-        
+
         let self = this;
-        
+
         // $scope.$on('RECORD_CHANGED', function( event ){
         //     self.record = angular.copy(self.domain.currentSelectedRecord);
         // });
@@ -27,9 +27,9 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         });
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.domain.currentSelectedRecord.securityGroup && self.domain.currentSelectedRecord.securityGroup != ""){
+            if (self.domain.currentSelectedRecord.securityGroup && self.domain.currentSelectedRecord.securityGroup != "") {
                 self.saveSecurityGroup(self.domain.currentSelectedRecord);
-            }else{
+            } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -46,38 +46,39 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
         } );
     }
 
-    createRecord(){
+    createRecord() {
         this.domain.currentSelectedRecord = {};
         this.domain.currentSelectedRecord = {
-            securityGroup: "",
-            securityDesc: "",
-            itarAllowFindPartForm: "T",
-            itarAllowFindProcessForm: "T",
-            allowDashboardConfig: "F",
-            allowProprietaryAttachments: "F",
-            allowEnterpriseIdChange: "F",
-            allowToReprintSerialnum: "F",
-            enablePartControl: "F",
-            allowPartHoldRelease: "F",
-            allowCombAccessToTooltypes: "F",
-            allowWoCloseVerification: "T",
-            allowAmUseCriteriaStatus: "F",
-            allowGtUseCriteriaStatus: "F",
-            allowIpUseCriteriaStatus: "F",
-            allowRiUseCriteriaStatus: "F",
-            allowViewArchive: "F",
-            allowQueryLbuCodeMaint: "F",
-            allowModifyAltOperation: "T",
-            limitUserToCurrOp: "T",
-            allowDenyCaType: "D",
-            allowDenyChType: "D",
-            allowDenyDmType: "D",
-            allowDenyNcType: "D",
-            allowDenyAmType: "D",
-            allowDenySprType: "D",
-            RStatus: "A",
-            businessUnit: this.userData.businessUnit
-        }
+            "securityGroup":               "",
+            "securityDesc":                "",
+            "itarAllowFindPartForm":       "T",
+            "itarAllowFindProcessForm":    "T",
+            "allowDashboardConfig":        "F",
+            "allowProprietaryAttachments": "F",
+            "allowEnterpriseIdChange":     "F",
+            "allowToReprintSerialnum":     "F",
+            "enablePartControl":           "F",
+            "allowPartHoldRelease":        "F",
+            "allowCombAccessToTooltypes":  "F",
+            "allowWoCloseVerification":    "T",
+            "allowAmUseCriteriaStatus":    "F",
+            "allowGtUseCriteriaStatus":    "F",
+            "allowIpUseCriteriaStatus":    "F",
+            "allowRiUseCriteriaStatus":    "F",
+            "allowViewArchive":            "F",
+            "allowQueryLbuCodeMaint":      "F",
+            "allowModifyAltOperation":     "T",
+            "limitUserToCurrOp":           "T",
+            "allowDenyCaType":             "D",
+            "allowDenyChType":             "D",
+            "allowDenyDmType":             "D",
+            "allowDenyNcType":             "D",
+            "allowDenyAmType":             "D",
+            "allowDenySprType":            "D",
+            "RStatus":                     "A",
+            "performSkillOverride":        "F",
+            "businessUnit":                this.userData.businessUnit
+        };
     }
 }
 
