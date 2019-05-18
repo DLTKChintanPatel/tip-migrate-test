@@ -112,7 +112,7 @@
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendWarnDirectToEscid"
                                         ng-change="vm.domain.setEditedGTType('sendWarnDirectToEscid', vm.domain.gtType.sendWarnDirectToEscid);" />
-                                </div>Send Warning email directly to the Escalation ID, if there is no Warn User setup
+                                </div>{{vm.vari[0].SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID}}
                             </label>
                         </div>
                     </div>
@@ -122,8 +122,7 @@
         <div class="row">
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ESCALATION}}">Send Escalation To Location
-                        Code Contracts</legend>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
                             <div class="row margin-btn-rows">
@@ -133,7 +132,7 @@
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.ccPrimaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
-                                        </div> CC Primary Location Contact
+                                        </div> {{vm.vari[0].CC_PRIMARY_LOCATION_CONTACT}}
                                     </label>
     
                                 </div>
@@ -149,7 +148,7 @@
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.ccSecondaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
                                         </div>
-                                        CC Secondary Location Contact
+                                        {{vm.vari[0].CC_SECONDARY_LOCATION_CONTACT}}
                                     </label>
     
                                 </div>
@@ -165,7 +164,7 @@
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.ccAlternateLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
-                                        </div> CC Alternate Location Contact
+                                        </div> {{vm.vari[0].CC_ALTER_LOCATION_CONTACT}}
                                     </label>
     
                                 </div>
@@ -180,7 +179,7 @@
         <div class="row">
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ESCALATION}}">Inactive Tools</legend>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].INACTIVE_TOOLS}}</legend>
                     <div class="row margin-btn-rows">
     
                         <div class="col-md-12 col-sm-12">
@@ -192,8 +191,7 @@
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.clearCalEscDue" ng-change="vm.domain.setEditedGTType('clearCalEscDue', vm.domain.gtType.clearCalEscDue);" />
                                         </div>
-                                        Clear the Date Nest Calibration / PM Escalation Due Whne Tool Status
-                                        Changes to Incative
+                                        {{vm.vari[0].CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE}}
                                     </label>
     
                                 </div>
@@ -209,8 +207,7 @@
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.clearTransEscDue" ng-change="vm.domain.setEditedGTType('clearTransEscDue', vm.domain.gtType.clearTransEscDue);" />
-                                        </div> Clear the Date Next Transaction Escalation Due Whne Tool Status
-                                        Chnages to Inactive
+                                        </div> {{vm.vari[0].CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE}}
                                     </label>
     
                                 </div>

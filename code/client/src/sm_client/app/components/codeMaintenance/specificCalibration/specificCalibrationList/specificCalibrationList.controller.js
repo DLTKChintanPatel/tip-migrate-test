@@ -1,4 +1,4 @@
-// LINT_TAG 6380E5FAB792389931763FB1056844A2E3F77D73760F0DC9468322AA05B63814
+// LINT_TAG 545C6401D0283E35BA2E99DCD2F2CAE06656EEA29210243020BC6B53A60539DF
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -28,11 +28,10 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.specificcalibrationdomain.deleteDisable = true;
-        if(this.specificcalibrationdomain.accessType != "E"){
+        if (this.specificcalibrationdomain.accessType != "E") {
             this.specificcalibrationdomain.createNewDisable = true;
             this.specificcalibrationdomain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.specificcalibrationdomain.createNewDisable = false;
             this.specificcalibrationdomain.deleteDisable = false;
         }
@@ -84,7 +83,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.specificcalibrationdomain.newQueryExecuted = false;
             this.specificcalibrationdomain.currentRecordIndex = 0;
         }
-        if(!this.specificCalibrationList || this.specificCalibrationList.length == 0){
+        if (!this.specificCalibrationList || this.specificCalibrationList.length == 0) {
             this.specificcalibrationdomain.deleteDisable = true;
         }
     }
@@ -125,6 +124,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                     e.component.selectRowsByIndexes( 0 );
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.specificcalibrationdomain.setSelectedListRow( this.critRowData );
+                    this.specificcalibrationdomain.toolNum = this.critRowData.toolNum;
                     this.specificcalibrationdomain.currentCritRecordIndex = this.specificcalibrationdomain.currentGridResults.indexOf( this.critRowData );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -174,6 +174,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             } else {
                 this.specificcalibrationdomain.currentCritRecordIndex = this.specificcalibrationdomain.currentGridResults.indexOf( e.data );
                 this.specificcalibrationdomain.selectedListRow = this.specificcalibrationdomain.currentGridResults[this.specificcalibrationdomain.currentCritRecordIndex];
+                this.specificcalibrationdomain.toolNum = this.specificcalibrationdomain.selectedListRow.toolNum;
                 this.changeSelectedRow();
             }
         };
@@ -184,7 +185,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.specificCalibrationListGridContainer, this.specificCalibrationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -291,9 +292,9 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             {
                 "alignment": 'center',
                 "dataField": 'measurementType',
-                "caption": lang.ATTRIBUTE_VARIABLE
-             },
-             {
+                "caption":   lang.ATTRIBUTE_VARIABLE
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'units2',
                 "caption":   lang.UNIT_OF_MEASURE
@@ -321,24 +322,24 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             {
                 "alignment": 'center',
                 "dataField": 'preloadQtyType',
-                "caption": lang.PRELOAD_DATA_CAPTURE_GRID
-             },
-             {
-                 "alignment": 'center',
-                 "dataField": 'toolNumbersRequired',
-                 "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
-             },
-             {
-                 "alignment": 'center',
-                 "dataField": 'minimumNumberToolsRequired',
-                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
-             },
-             {
+                "caption":   lang.PRELOAD_DATA_CAPTURE_GRID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumbersRequired',
+                "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minimumNumberToolsRequired',
+                "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'showMeasurementLimits',
-                "caption": lang.SHOW_MEASUREMENT_LIMITS
-             },
-             {
+                "caption":   lang.SHOW_MEASUREMENT_LIMITS
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
                 "caption":   lang.GDT

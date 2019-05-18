@@ -1,4 +1,4 @@
-// LINT_TAG AF09B793ADBC8A604B1B04100D73ED38B4CF1DFAC78D365E153D20F30362E164
+// LINT_TAG 21407B84B0F849F77EA77C9B0AC31ADA4376BAC747F11417B77FBCD01D66CA97
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,11 +13,14 @@ import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
-
+import toolTypeFindForm  from '../../common/toolTypeFindForm/toolTypeFindForm';
+import stockRoomFindForm  from '../../common/stockRoomFindForm/stockRoomFindForm';
 
 let gtCalibrationSchedule = angular.module( 'app.gtcalibrationschedule', [
     'ui.router',
     'ui.bootstrap',
+    toolTypeFindForm.name,
+    stockRoomFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

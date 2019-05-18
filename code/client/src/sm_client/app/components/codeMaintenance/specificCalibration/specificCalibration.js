@@ -1,4 +1,4 @@
-// LINT_TAG 905C4E4CE653BD78AD5E17E91B59F0E028A3FEE4EF3340E20B8B46977767024
+// LINT_TAG 7502C916CD3F65DE4521B6DFA3E21605D907F382F1F7FA29809C9665C1C5437B
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -16,6 +16,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import specificCalibrationQuery from './specificCalibrationQuery/specificCalibrationQuery';
 import specificCalibrationList from './specificCalibrationList/specificCalibrationList';
 import specificCalibrationDetail from './specificCalibrationDetail/specificCalibrationDetail';
+import AssetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 
 let SpecificCalibration = angular.module( 'app.specificcalibration', [
     'ui.router',
@@ -25,18 +26,19 @@ let SpecificCalibration = angular.module( 'app.specificcalibration', [
     'grid',
     specificCalibrationQuery.name,
     specificCalibrationList.name,
-    specificCalibrationDetail.name
+    specificCalibrationDetail.name,
+    AssetNumberFindForm.name
 
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-        .state('app.specificcalibration', {
-            abstract: true,
-            url: '/specificcalibration',
-            template: '<specificcalibration></specificcalibration>'
-        });
+            .state('app.specificcalibration', {
+                "abstract": true,
+                "url":      '/specificcalibration',
+                "template": '<specificcalibration></specificcalibration>'
+            });
     } )
     .directive( 'specificcalibration', specificCalibrationComponent )
     .factory( 'specificcalibrationdomain', specificCalibrationDomain.factory )
