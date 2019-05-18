@@ -1,4 +1,4 @@
-// LINT_TAG F00ABDCA2731F89CD45791041C2B6DDE52A3FDA701AAF3543775E98F8E94D6D3
+// LINT_TAG 5F146F22DFEE1EBE22CD5C156C4A6F8105F076AC510B353BB599D315DA00690
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -42,6 +42,7 @@ class StockRoomFindFormController {
         let params = {
             "stockRoom":     this.findForm.stockRoom,
             "stockRoomDesc": this.findForm.stockRoomDesc,
+            "businessUnit":  this.userData.businessUnit
         };
         this.dataService.listStockRoom(params).then(data => {
             if (data.data.message) {

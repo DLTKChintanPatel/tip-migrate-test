@@ -1,4 +1,4 @@
-// LINT_TAG 630FBD1886E4AF0645866F4DF76F237F05F36775ECE10C4BA85725B9895D3905
+// LINT_TAG C716BD52F2451DBC2B937BCC7D9A208940277DC72350A5F5F6837EA9CDEC91CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7041,6 +7041,10 @@ class DataService {
 
     getDmProcessReportList(params) {
         return this.doPut('dm/getDmProcessReportList', params);
+    }
+
+    getDmProcessHeaderList(params) {
+        return this.doPut('dm/getDmProcessHeaderList', params);
     }
 
     deleteDmHeaderPage(params) {

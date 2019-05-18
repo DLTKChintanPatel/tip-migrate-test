@@ -1,4 +1,4 @@
-// LINT_TAG 8F8526EAE9A6802D8F6E1B2E43FF43F123F23997A789E8A689C6ED8279ECA039
+// LINT_TAG A3F035E3EA328213F31E64F98C5CAEB80AAD6F93DF86748DE7B4530A3E69424D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -117,6 +117,11 @@ class ncDispositionController extends NonconformanceController {
             //Called from UI config tab of NC Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
+
+        $scope.$on( 'CANCEL_DATA', () => {
+            $log.info("CANCEL_DATA");
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
@@ -938,6 +943,8 @@ class ncDispositionController extends NonconformanceController {
         self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked ? "T" : "F";
         self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
         self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired ? "T" : "F";
+
+        self.nctypesetupdomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

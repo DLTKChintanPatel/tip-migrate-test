@@ -1,4 +1,4 @@
-// LINT_TAG 6562344F6C48675F5A8767E1B3A27BBA0BD3B29BD341E16A16A95E641B84C6B0
+// LINT_TAG CCF81BA8398DE87E07EAB63B16F39B730B5BFD6DB28ABB27098774FAD0BE957B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -16,7 +16,6 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.userData = this.dataService.getUser().getUserData();
         this.mdRoutingOpStepService = mdroutingOpStepservice;
         this.vari = this.dataService.returnLanguage();
-
         this.operationCodes = [];
         this.getOperationCodes();
 
@@ -173,7 +172,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 dataGrid.selectRows(this.selectedStep, false );
             }
         } else {
-            if (selectedStepCopy) {
+            if (this.selectedStepCopy) {
                 this.selectedStep = this.selectedStepCopy;
                 this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
             }
@@ -183,20 +182,23 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.opNewRecord = false;
     }
 
-    deleteStepRelation() {
-        //this.domain.recordEdited = true;
-        this.opRecordedEdited = true;
-        this.opStepListGridData.splice(this.selectedStepIndex, 1);
-        if (this.opStepListGridData.length > 0) {
-            if (this.selectedStepIndex == 0) {
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-            } else {
-                this.selectedStepIndex--;
-                this.newRec = this.selectedStepIndex;
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+    deleteStepRelation(confirm) {
+        if (confirm) {
+            this.opStepListGridData.splice(this.selectedStepIndex, 1);
+            if (this.opStepListGridData.length > 0) {
+                if (this.selectedStepIndex == 0) {
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                } else {
+                    this.selectedStepIndex--;
+                    this.newRec = this.selectedStepIndex;
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                }
+                let dataGrid = getGridInstance( this.gridListContainer );
+                dataGrid.selectRows(this.selectedStep, false );
             }
-            let dataGrid = getGridInstance( this.gridListContainer );
-            dataGrid.selectRows(this.selectedStep, false );
+        } else {
+            this.warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            angular.element('#yesNoDeleteWarningModal').modal('show');
         }
     }
 

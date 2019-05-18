@@ -1,4 +1,4 @@
-// LINT_TAG ADB3DD858C45139EC7B610039A7B8A9A5E6F5D35F5C260B2D8C933F148953B07
+// LINT_TAG 5CFEA514B9097A30C1D0D4E600DF44E5B488605471E7E94B579C662FCDF68CD0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -106,12 +106,17 @@ class ncDiscrepancyController extends NonconformanceController {
         } );
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
-            this.saveCustomElementsData(this.ncLineItem.ncLetter);
+            self.saveCustomElementsData(self.ncLineItem.ncLetter);
             //this.validateNclinesData().then( () => {
-            this.saveData();
+            self.saveData();
             //}, () => {
             //} );
         } );
+
+        $scope.$on( 'CANCEL_DATA', () => {
+            $log.info("CANCEL_DATA");
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
 
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.process();
@@ -466,7 +471,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -850,7 +855,7 @@ class ncDiscrepancyController extends NonconformanceController {
     enableDisableFields() {
         if (this.lookUpUIElementById) {
             this.setElementState("defectQty", "F", "O", this.ncType.forceDefectQty);
-            this.setElementState("defectLocation", this.ncType.lockDefLocFld, this.ncType.defLocValidate, "F");
+            this.setElementState("defectLocation", this.ncType.lockDefLocFld, this.ncType.defLocValidate, this.ncType.forceDefectLoc);
             this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
@@ -935,16 +940,19 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType( scope ) {
+        $log.info("updateNcType");
         let self = scope;
         self.ncType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired ? "T" : "F";
         self.ncType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         self.ncType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";
+        self.ncType.forceDefLoc = self.lookUpUIElementById.defectLocation.forceRequired ? "T" : "F";
         self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
         self.ncType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked ? "T" : "F";
         self.ncType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
         self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked ? "T" : "F";
         self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
         self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired ? "T" : "F";
+        self.nctypesetupdomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

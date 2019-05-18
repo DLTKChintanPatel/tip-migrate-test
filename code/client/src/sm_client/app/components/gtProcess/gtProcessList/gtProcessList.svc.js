@@ -1,4 +1,4 @@
-// LINT_TAG ACBBDFE8822A2C822745038E05C32B2D97A0D34F1585B1950F6D271FC0A8F0E1
+// LINT_TAG 499B350AA23DE7CD6CBD4F5F0E4139803530DB1B588303D22C87368509C604A0
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,6 @@ class gtProcessListService {
     }
 
     getGtProcessListColumns(lang) {
-       
         return [
             {
                 "alignment": "center",
@@ -184,5 +183,5 @@ class gtProcessListService {
     }
 }
 
-gtProcessListService.factory.$inject = ['dataService'];
+gtProcessListService.factory.$inject = [ 'dataService' ];
 export default gtProcessListService;

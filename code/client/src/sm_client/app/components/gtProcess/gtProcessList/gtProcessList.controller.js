@@ -1,4 +1,4 @@
-// LINT_TAG F2BE5539090F9F794D924BEF5A78F2D00C5D1F2DA1A62958E8827666101D1939
+// LINT_TAG C1AC46FC1DC72A005F2595A3186827E8CC19BA2E10A0053B6A6A4CD579E3D8B5
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -15,12 +15,12 @@ class GtProcessListController extends GtProcessController {
         this.gtProcessGenericName = this.enums.GT_PROCESS_LIST_GENERIC_NAME;
 
         this.queryArg = {
-            queryType: 'GT_PR',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadGTProcessGrid,
-            autoLoad: (this.domain.gtProcessListGridData ? false : true),
-            ctx: this
+            "queryType":    'GT_PR',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadGTProcessGrid,
+            "autoLoad":     (this.domain.gtProcessListGridData ? false : true),
+            "ctx":          this
         };
 
         this.domain.gtMapSource = new DevExpress.data.DataSource( {
@@ -56,7 +56,7 @@ class GtProcessListController extends GtProcessController {
         this.gtProcessGridConfig = this.getGridConfig(this);
 
         $log.info("gtProcessListController userData: ", this.userData);
-        
+
         this.init();
     }
 
@@ -70,10 +70,10 @@ class GtProcessListController extends GtProcessController {
     initialLoad() {
         $log.info("initialLoad");
         this.buildProcessChoices(this);
-        if(this.userData.gtData.gtPwadmin.allowCalibrationInspection == 'T') {
+        if (this.userData.gtData.gtPwadmin.allowCalibrationInspection == 'T') {
             this.buildCalStatusChoices(this);
         }
-        if(this.userData.gtData.gtPwadmin.allowPreventMaint == 'T') {
+        if (this.userData.gtData.gtPwadmin.allowPreventMaint == 'T') {
             this.buildPmStatusChoices(this);
             this.buildPmTypeChoices(this);
         }
@@ -83,22 +83,22 @@ class GtProcessListController extends GtProcessController {
     buildProcessChoices(self) {
         let lang = self.vari[0];
         self.domain.processChoices = [];
-        for(let i = 0; i < self.enums.gtProcessChoice.length; i++) {
-            if(self.enums.gtProcessChoice[i].key == 'C' && self.userData.gtData.gtPwadmin.allowCalibrationInspection == 'T') {
+        for (let i = 0; i < self.enums.gtProcessChoice.length; i++) {
+            if (self.enums.gtProcessChoice[i].key == 'C' && self.userData.gtData.gtPwadmin.allowCalibrationInspection == 'T') {
                 let entry = {};
                 entry.id = self.enums.gtProcessChoice[i].key;
                 entry.name = lang[self.enums.gtProcessChoice[i].display];
                 self.domain.processChoices.push(entry);
-                if(!self.domain.processChoice) {
+                if (!self.domain.processChoice) {
                     self.domain.processChoice = 'C';
                 }
             }
-            if(self.enums.gtProcessChoice[i].key == 'P' && self.userData.gtData.gtPwadmin.allowPreventMaint == 'T') {
+            if (self.enums.gtProcessChoice[i].key == 'P' && self.userData.gtData.gtPwadmin.allowPreventMaint == 'T') {
                 let entry = {};
                 entry.id = self.enums.gtProcessChoice[i].key;
                 entry.name = lang[self.enums.gtProcessChoice[i].display];
                 self.domain.processChoices.push(entry);
-                if(!self.domain.processChoice) {
+                if (!self.domain.processChoice) {
                     self.domain.processChoice = 'P';
                 }
             }
@@ -108,13 +108,13 @@ class GtProcessListController extends GtProcessController {
     buildCalStatusChoices(self) {
         let lang = self.vari[0];
         self.domain.calStatusChoices = [];
-        for(let i = 0; i < self.enums.gtCalibrationChoice.length; i++) {
+        for (let i = 0; i < self.enums.gtCalibrationChoice.length; i++) {
             let entry = {};
             entry.id = self.enums.gtCalibrationChoice[i].key;
             entry.name = lang[self.enums.gtCalibrationChoice[i].display];
             self.domain.calStatusChoices.push(entry);
         }
-        if(!self.domain.calStatus) {
+        if (!self.domain.calStatus) {
             self.domain.calStatus = 'W';
         }
     }
@@ -122,13 +122,13 @@ class GtProcessListController extends GtProcessController {
     buildPmStatusChoices(self) {
         let lang = self.vari[0];
         self.domain.pmStatusChoices = [];
-        for(let i = 0; i < self.enums.gtPmChoice.length; i++) {
+        for (let i = 0; i < self.enums.gtPmChoice.length; i++) {
             let entry = {};
             entry.id = self.enums.gtPmChoice[i].key;
             entry.name = lang[self.enums.gtPmChoice[i].display];
             self.domain.pmStatusChoices.push(entry);
         }
-        if(!self.domain.pmStatus) {
+        if (!self.domain.pmStatus) {
             self.domain.pmStatus = 'W';
         }
     }
@@ -136,13 +136,13 @@ class GtProcessListController extends GtProcessController {
     buildPmTypeChoices(self) {
         let lang = self.vari[0];
         self.domain.pmTypeChoices = [];
-        for(let i = 0; i < self.enums.gtPmType.length; i++) {
+        for (let i = 0; i < self.enums.gtPmType.length; i++) {
             let entry = {};
             entry.id = self.enums.gtPmType[i].key;
             entry.name = lang[self.enums.gtPmType[i].display];
             self.domain.pmTypeChoices.push(entry);
         }
-        if(!self.domain.pmTypes) {
+        if (!self.domain.pmTypes) {
             self.domain.pmTypes = [
                 'New Article',
                 'Weekly',
@@ -152,17 +152,18 @@ class GtProcessListController extends GtProcessController {
                 'Annual',
                 'Uses',
                 'Interval'
-            ]
+            ];
         }
     }
 
     changeProcessChoice() {
-        if(this.domain.processChoice == 'C') {
-            if(!this.domain.calStatus) {
+        if (this.domain.processChoice == 'C') {
+            if (!this.domain.calStatus) {
                 this.domain.calStatus = "W";
             }
             // fix columns
             let grid = getGridInstance( this.gtProcessGridContainer );
+            grid.beginUpdate();
             grid.columnOption( "pmType", "visible", false);
             grid.columnOption( "crCommRefNum", "visible", false);
             grid.columnOption( "pmDueDate", "visible", false);
@@ -175,12 +176,13 @@ class GtProcessListController extends GtProcessController {
             grid.columnOption( "gtPmSn", "visible", false);
             grid.columnOption( "modelNum", "visible", true);
             grid.columnOption( "owningDepartment", "visible", true);
+            grid.endUpdate();
         }
-        if(this.domain.processChoice == 'P') {
-            if(!this.domain.pmStatus) {
+        if (this.domain.processChoice == 'P') {
+            if (!this.domain.pmStatus) {
                 this.domain.pmStatus = 'W';
             }
-            if(!this.domain.pmTypes) {
+            if (!this.domain.pmTypes) {
                 this.domain.pmTypes = [
                     'New Article',
                     'Weekly',
@@ -190,10 +192,11 @@ class GtProcessListController extends GtProcessController {
                     'Annual',
                     'Uses',
                     'Interval'
-                ]
+                ];
             }
             // fix columns
             let grid = getGridInstance( this.gtProcessGridContainer );
+            grid.beginUpdate();
             grid.columnOption( "pmType", "visible", true);
             grid.columnOption( "crCommRefNum", "visible", true);
             grid.columnOption( "pmDueDate", "visible", true);
@@ -206,13 +209,12 @@ class GtProcessListController extends GtProcessController {
             grid.columnOption( "gtPmSn", "visible", true);
             grid.columnOption( "modelNum", "visible", false);
             grid.columnOption( "owningDepartment", "visible", false);
+            grid.endUpdate();
         }
-        
-
     }
 
     getGridConfig(self) {
-        $log.info("getGridConfig")
+        $log.info("getGridConfig");
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.gtProcessListService.getGtProcessListColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -234,7 +236,7 @@ class GtProcessListController extends GtProcessController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.gtProcessGridContainer );
-            
+
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -274,7 +276,6 @@ class GtProcessListController extends GtProcessController {
                     } );
             }
             this.changeProcessChoice();
-
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -296,10 +297,10 @@ class GtProcessListController extends GtProcessController {
 
     loadGTProcessGrid(params) {
         params.radioChoice = this.domain.processChoice;
-        if(this.domain.processChoice == 'C') {
+        if (this.domain.processChoice == 'C') {
             params.status = this.domain.calStatus;
         }
-        if(this.domain.processChoice == 'P') {
+        if (this.domain.processChoice == 'P') {
             params.status = this.domain.pmStatus;
             params.strList = this.domain.pmTypes;
         }
@@ -327,7 +328,6 @@ class GtProcessListController extends GtProcessController {
         });
     }
 
-    
     listGridSelect(rowData, navigateToPage) {
         $log.info('listGridSelect', rowData);
         if (rowData) {
@@ -340,10 +340,10 @@ class GtProcessListController extends GtProcessController {
 
             let request = {
                 "businessUnit": self.userData.businessUnit,
-                "gtsn": rowData.gtsn,
-                "gtype": rowData.gtype,
-                "status": self.domain.calStatus,
-                "stockRoom": rowData.stockRoom
+                "gtsn":         rowData.gtsn,
+                "gtype":        rowData.gtype,
+                "status":       self.domain.calStatus,
+                "stockRoom":    rowData.stockRoom
             };
             this.dataService.getgtProcessData(request)
                 .then(data => {
@@ -353,11 +353,11 @@ class GtProcessListController extends GtProcessController {
                     } else {
                         self.domain.selectedGtProcessData = data.data;
                         self.domain.gtCalRecord = data.data.gtCalRecord;
-                        
+
                         //self.domain.toolCriteria = data.data.toolCriteria;
                         self.domain.setToolCriteria(data.data.toolCriteria);
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
-                        if(navigateToPage){
+                        if (navigateToPage) {
                             //self.navigateToIdentification();
                         }
                     }
@@ -369,7 +369,6 @@ class GtProcessListController extends GtProcessController {
         let dataGrid = getGridInstance( this.gtProcessGridContainer );
         dataGrid.selectRows( [ this.domain.gtSelectRow ], false );
     }
-
 }
 
 export default GtProcessListController;

@@ -58,15 +58,27 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.dateRevised">
+                        <div class="col-sm-12 col-md-6 col-lg-6">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                        <input type="date" class="form-control" ng-model="vm.queryData.dateRevisedFrom">
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                        <input type="date" class="form-control" ng-model="vm.queryData.dateRevisedTo">
+                                    </div>
+                                </div>
+                            </fieldset>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                             <input type="text" class="form-control" ng-model="vm.queryData.revisedBy">
                         </div>
                     </div>
+                    
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                     <div class="row">
                         <div class="col-md-6">
@@ -121,10 +133,16 @@
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.toolNumber">
+                            <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.skillLevel">
+                            <span ng-click="vm.findSkillLevel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -145,3 +163,5 @@
 <tipworkcenterfindform lang="vm.lang" pagescope="vm"></tipworkcenterfindform>
 <tipdepartmentfindform lang="vm.lang" pagescope="vm"></tipdepartmentfindform>
 <tipprocesscodefindform lang="vm.lang" pagescope="vm"></tipprocesscodefindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>

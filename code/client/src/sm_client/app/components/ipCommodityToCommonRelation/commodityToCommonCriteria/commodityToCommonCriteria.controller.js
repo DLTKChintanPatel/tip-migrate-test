@@ -1,4 +1,4 @@
-// LINT_TAG 77650215B66AB2D731A54B5F800B3ED3C6E47E5A901D4757983E62304ABF4C87
+// LINT_TAG C6E260870A23F0D90F3EBBDF30446F071EC9C9B02320A13274FDF05F8018CD8F
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -6,7 +6,6 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-
 
 class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationController {
     constructor ( commodityToCommonCriteriaService, dataService, $state, ipcommoditytocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
@@ -61,10 +60,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     loadData () {
-        if(this.domain.accessType != 'E'){
+        if (this.domain.accessType != 'E') {
             this.screenIsViewOnly = true;
-        }
-        else{
+        } else {
             this.screenIsViewOnly = (this.userData.businessUnit != this.domain.currentSelectedCommodityRecord.businessUnit);
         }
 
@@ -111,20 +109,20 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             "allowDeleting": this.gridCanEdit,
             "allowAdding":   this.gridCanEdit,
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
+            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let selectedRowKeys = gridGetSelectedRowKeys(this.ipCommodityToCommonCriteriaGridContainer)
-            if(!selectedRowKeys || selectedRowKeys.length == 0){
+            let selectedRowKeys = gridGetSelectedRowKeys(this.ipCommodityToCommonCriteriaGridContainer);
+            if (!selectedRowKeys || selectedRowKeys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
@@ -231,12 +229,11 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             container.append(`${""} `);
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click=" vm.openCommonCriteriaForm(true, ${options.rowIndex}, '${options.data.critCode ? options.data.critCode : ''}')"></i>`)(self.$scope));
-                        
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_CRITERIA_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_CRITERIA_CODE
                         },
                     ];
                 }
@@ -248,7 +245,6 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             container.append(`${""} `);
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFind(${options.rowIndex})"></i>`)(self.$scope));
-                        
                     };
                 }
             });
@@ -256,7 +252,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         return gridConfig;
     }
 
-    saveRow ( row, defer, e ) {
+    saveRow ( row, defer ) {
         let params = {
             "ipCommToCritPk": row.ipCommToCritPk ? row.ipCommToCritPk : 0,
             "commRefNum":     this.domain.currentSelectedCommodityRecord.commRefNum,
@@ -271,22 +267,25 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             if ( data.message ) {
                 if ( data.message == "RELATION_EXIST" ) {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    row.critCode = ""
+                    row.critCode = "";
                 } else if ( data.message == "INVALID_CRITERIA" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                    row.critCode = ""
+                    row.critCode = "";
                 } else if ( data.message == "INVALID_OPERATION" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-                    row.operationCode = ""
-                }
-                else{
+                    row.operationCode = "";
+                } else {
                     this.warningMessage = data.message;
                 }
-                defer.reject( true );
+                if (defer) {
+                    defer.reject( true );
+                }
                 angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
                 this.loadIpCommodityCommonCriteriaList();
             } else {
-                defer.resolve(false);
+                if (defer) {
+                    defer.resolve(false);
+                }
                 this.loadIpCommodityCommonCriteriaList();
                 getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
             }
@@ -304,40 +303,41 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 "loginId":       this.userData.loginId,
                 "isNew":         true
             };
-            
+
             this.commodityToCommonCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
                     if ( data.message == "RELATION_EXIST" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                        row.critCode =""
+                        row.critCode = "";
                     } else if ( data.message == "INVALID_CRITERIA" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                        row.critCode =""
+                        row.critCode = "";
                     } else if ( data.message == "INVALID_OPERATION" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-                        row.operationCode =""
-                    }
-                    else{
+                        row.operationCode = "";
+                    } else {
                         this.warningMessage = data.message;
-                    }
-                    if(defer){
+                    } if (defer) {
                         defer.reject( this.warningMessage );
                     }
                     angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
                 } else {
-                    if(defer){defer.resolve();}
+                    if (defer) {
+                        defer.resolve();
+                    }
                     this.loadIpCommodityCommonCriteriaList();
                     let datagrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
-                    datagrid.cancelEditData()
+                    datagrid.cancelEditData();
                     getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
                 }
             } );
         } else {
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
             angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
-            if(defer){defer.reject( this.warningMessage );}
-            
+            if (defer) {
+                defer.reject( this.warningMessage );
+            }
         }
     }
 
@@ -376,12 +376,12 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.gridClean = true;
     }
 
-    openOperationFind(index) {  
+    openOperationFind(index) {
         $log.info("openOperationFind: ", index);
         let datagrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let findFormParams = {};
-        findFormParams.appliesTo = ['APPLIES_TO_IP'];
+        findFormParams.appliesTo = [ 'APPLIES_TO_IP' ];
         openOperationFindForm(this, findFormParams, false);
         angular.element('#OperationFind').modal('show');
     }
@@ -389,14 +389,16 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     selectOperationFind(rowData) {
         angular.element('#OperationFind').modal('hide');
         this.gridKey.operationCode = rowData[0].operationCode;
+        this.saveRow();
+        this.gridClean = false;
     }
 
-    openCommonCriteriaForm ( isSingleSelection, index , critCode ) {
+    openCommonCriteriaForm ( isSingleSelection, index, critCode ) {
         if ( isSingleSelection ) {
-            if(!critCode){
+            if (!critCode) {
                 let datagrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
                 this.gridKey = datagrid.getKeyByRowIndex(index);
-                datagrid.selectRowsByIndexes(index)
+                datagrid.selectRowsByIndexes(index);
                 angular.element( '#commonCriteriaQuery' ).modal( 'show' );
                 this.fromGrid = true;
                 openCommonCriteriaFindForm( this, "IP", false );
@@ -413,10 +415,10 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             if ( this.fromGrid ) {
                 this.fromGrid = false;
                 let defer = $.Deferred();
-                this.gridKey.critCode = data[0].critCode
+                this.gridKey.critCode = data[0].critCode;
                 this.gridKey.commRefNum = this.domain.currentSelectedCommodityRecord.commRefNum,
                 this.gridKey.businessUnit = this.userData.businessUnit,
-                this.gridKey.loginId = this.userData.loginId
+                this.gridKey.loginId = this.userData.loginId;
                 this.insertRow(this.gridKey, defer, null);
             } else {
                 this.insertMutipleRecords( data );
@@ -445,8 +447,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );
-            }
-            else{
+            } else {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
                 return;
