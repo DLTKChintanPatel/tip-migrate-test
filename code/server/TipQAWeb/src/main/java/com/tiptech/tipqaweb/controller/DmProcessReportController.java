@@ -1,11 +1,13 @@
-// LINT_TAG 8E59DF822B4BE7820AA29D15E17D7C194678D2CB79C8163F540773DA65C4CCCA
+// LINT_TAG DA60987206D84E7AC33B44E7A37D547E63E0C5340FCB68E98C21C0C0DACC18F3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.dto.DmProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.DmProcessReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import com.tiptech.tipqaservices.service.DmProcessReportService;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,5 +84,20 @@ public class DmProcessReportController {
         }
         
         return dmProcessReportResponse;
+    }
+    
+    @RequestMapping(value = "dm/getDmProcessHeaderList", method = RequestMethod.PUT)
+    public StringListResponseDTO getDmProcessHeaderList(@RequestBody BusinessUnitOnlyRequestDTO req) {
+        StringListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = dmProcessReportService.getDmProcessHeaderList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new StringListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }

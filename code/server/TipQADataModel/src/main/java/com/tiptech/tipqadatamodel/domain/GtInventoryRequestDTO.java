@@ -1,4 +1,4 @@
-// LINT_TAG 3DB70407BA689D50D9C910823CF1513D3FE29F8BDDC02F3DAC0A2B341AA43574
+// LINT_TAG DC466216D0A6A3B5D84A830DB93A9919896E963AF0535D733F841BE43A21FC1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,9 @@ public class GtInventoryRequestDTO extends BaseDTO{
      @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateOfInventory;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateOfInventoryTo;
      private boolean isNew;
      private List<String> itemNumbers;
 
@@ -55,6 +58,14 @@ public class GtInventoryRequestDTO extends BaseDTO{
     public GtInventoryRequestDTO(String toolOptions, List<String> itemNumbers) {
         this.toolOptions = toolOptions;
         this.itemNumbers = itemNumbers;
+    }
+
+    public Date getDateOfInventoryTo() {
+        return dateOfInventoryTo;
+    }
+
+    public void setDateOfInventoryTo(Date dateOfInventoryTo) {
+        this.dateOfInventoryTo = dateOfInventoryTo;
     }
 
     public List<String> getItemNumbers() {
