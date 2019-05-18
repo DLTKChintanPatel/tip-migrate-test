@@ -1,4 +1,4 @@
-// LINT_TAG FC7B110C98EBBB45A768087D030F7D04EE3C9A549F19665765A10B97A878C681
+// LINT_TAG 5077BC1CB1AE16F0007773D2F20C06BDD7451FEA8542D339E2BC4AB9D0356BDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1416,7 +1416,7 @@ class IpInspectController extends ComponentController {
 
     priorStepOrdersIncomplete ( row, gridData ) {
         let response = null;
-        if ( row && gridData && gridData.length > 1 ) {
+        if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
                 if ( gridData[i].operationStatus != "C" ) {

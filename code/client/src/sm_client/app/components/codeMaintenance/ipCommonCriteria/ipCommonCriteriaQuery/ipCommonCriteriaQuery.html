@@ -97,6 +97,9 @@
                                     <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
+                            <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved" ></div><label> {{vm.vari[0].APPROVED}}</label>
+                            </div>
                         </div>
                     </div>
                 </div>

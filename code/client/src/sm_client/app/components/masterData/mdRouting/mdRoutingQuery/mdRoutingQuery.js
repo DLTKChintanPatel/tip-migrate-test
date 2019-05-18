@@ -1,4 +1,4 @@
-// LINT_TAG 974ECF5DC941C1071788E99C38380A9C531D52A7BDA20284003929DA33CB3FDE
+// LINT_TAG 3CC255DB77051C53BCDAFCD009E2F5B723D69861907BDBCB8440A65E29763986
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,8 @@ import  openOperationFindForm  from '../../../common/operationFindForm/operation
 import  openWorkCenterFindForm  from '../../../common/workCenterFind/workCenterFind';
 import  openDepartmentFindForm  from '../../../common/departmentFindForm/departmentFindForm';
 import  openProcessFindForm  from '../../../common/processCodeFindForm/processCodeFindForm';
+import assetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';
+import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 
 import 'angular-ui-sortable';
 
@@ -21,7 +23,7 @@ let mdRoutingQuery = angular.module('mdroutingquery', [
     'ui.router',
     'ui.bootstrap',
     openNcNumberFindForm.name, openOperationFindForm.name, openWorkCenterFindForm.name,
-    openDepartmentFindForm.name, openProcessFindForm.name,
+    openDepartmentFindForm.name, openProcessFindForm.name, assetNumberFindForm.name, skillLevelFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -29,10 +31,10 @@ let mdRoutingQuery = angular.module('mdroutingquery', [
         $stateProvider
             .state('app.masterdata.mdrouting.mdroutingquery', {
                 //abstract: true,
-                url: '/mdroutingquery',
-                template: '<mdroutingquery></mdroutingquery>'
+                "url":      '/mdroutingquery',
+                "template": '<mdroutingquery></mdroutingquery>'
             });
     })
-.directive('mdroutingquery', mdRoutingQueryComponent)
-.factory('mdroutingqueryservice', mdRoutingQueryService.factory);
+    .directive('mdroutingquery', mdRoutingQueryComponent)
+    .factory('mdroutingqueryservice', mdRoutingQueryService.factory);
 export default mdRoutingQuery;

@@ -1,4 +1,4 @@
-// LINT_TAG AA9A2844A15487653FA74EA25D779C796B4FADE435E5CB7FEBD166683D366C8
+// LINT_TAG 9B680BEE34F7CCD35666297A45A48312E9F770FDDA9BB43B3BC88D33923EAE17
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,17 +24,15 @@ class IpCommonCriteriaController extends ComponentController {
     getIpSetup () {
         if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
             this.ipCommonCriteriaService.getIpSetup( {} ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
                 } else {
-                    this.domain.ipSetup = data.data.ipSetup;
+                    this.domain.ipSetup = data.ipSetup;
                 }
             } );
         }
     }
-    
-
     //determineAccess() {
     //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
     //    this.domain.viewAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'V' || this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
@@ -250,7 +248,7 @@ class IpCommonCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
                     return;
-                } 
+                }
                 // else if ( this.checkIfHeaderValuesEmpty() ) {
                 //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                 //     angular.element( "#ipCommonCriteriaYesNoParentWarningModal" ).modal( "show" );
@@ -265,7 +263,7 @@ class IpCommonCriteriaController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            if(key != "critCode"){
+            if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
             }
         } );
@@ -321,7 +319,7 @@ class IpCommonCriteriaController extends ComponentController {
                 break;
         }
     }
-
+    /*eslint-disable*/
     softWarningMessageClickYes () {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
@@ -335,7 +333,6 @@ class IpCommonCriteriaController extends ComponentController {
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
                 } );
-
                 if ( index > -1 ) {
                     this.domain.savedDataWarningMsgs.splice( index, 1 );
                     this.domain.userAcceptedWarnings.push( this.domain.focusId );
@@ -344,6 +341,7 @@ class IpCommonCriteriaController extends ComponentController {
                 break;
         }
     }
+    /*eslint-enable*/
 
     softWarningMessageClickNo () {
         switch ( this.warningMessage ) {
@@ -444,6 +442,7 @@ class IpCommonCriteriaController extends ComponentController {
         }
     }
 
+    /*eslint-disable*/
     checkIfHeaderValuesEmpty () {
         $log.info( "checkIfHeaderValuesEmpty" );
         if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.critCode ) ) {
@@ -451,6 +450,7 @@ class IpCommonCriteriaController extends ComponentController {
         }
         return false;
     }
+    /*eslint-enable*/
 
     isEmptyOrNull ( fieldValue ) {
         if ( !fieldValue || fieldValue.trim() == "" ) {
