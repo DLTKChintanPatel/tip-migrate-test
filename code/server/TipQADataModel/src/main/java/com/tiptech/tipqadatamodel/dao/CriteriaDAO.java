@@ -1,4 +1,4 @@
-// LINT_TAG F251A6E5C365ECA4724FD16F7DF59B8703BBAF0D77DCB389EB72079029B6F0B9
+// LINT_TAG BAF359FF5642CFFFB5CC0592F1DE63D65BC25A79A6F5F8C2E37796BA8047C2B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1041,7 +1041,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     } 
     
-    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, boolean prvntIfPriorCritIncmp,  boolean requireRevision){
+    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted,String classification, String critDesc, String prvntIfPriorCritIncmp, String approved, boolean requireRevision){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -1126,8 +1126,11 @@ public class CriteriaDAO extends BaseDAO{
         if(requireRevision) {
             cr.add(Restrictions.eq("requireRevision", "T"));
         }
-        if(prvntIfPriorCritIncmp) {
+        if(!isNullorEmpty(prvntIfPriorCritIncmp)) {
             cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
+        }
+        if(!isNullorEmpty(approved)) {
+            cr.add(Restrictions.isNull("dateApproved"));
         }
         List<IpCommCrit> response = cr.list();
         for(IpCommCrit entry : response) {
