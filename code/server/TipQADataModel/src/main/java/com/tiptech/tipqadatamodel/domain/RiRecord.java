@@ -1,11 +1,13 @@
-// LINT_TAG CDBC957C6108516F3EDC7F8CABB642098051F72C2E9309930F4B9E84CF4B8F7D
+// LINT_TAG 76EB235F1E0706E4184DE9F2F6941173CE9EFB6589152AD5403A048CAD7D76EF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -38,8 +40,8 @@ public class RiRecord  extends DomainBase {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRec;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateInsp;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -125,8 +127,8 @@ public class RiRecord  extends DomainBase {
      private Long hostInspId;
      private String whoResp;
      private String countryOfMelt;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateCreated;
      private String supplierPartNumber;
      private String partFamily;
