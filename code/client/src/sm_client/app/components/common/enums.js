@@ -1,4 +1,4 @@
-// LINT_TAG F1F0558EFC206EB7DAEBCD528A72E0DF6FC498922AFE10CBCE9A31CA8E0DF7C7
+// LINT_TAG 8B416B0BB3582EB6B3746240B3066E3BFB3CB64AC2D617044C71C6551F9CFF63
 'use strict';
 
 class Enums {
@@ -679,6 +679,7 @@ class Enums {
         this.TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName";
         this.TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer";
         this.TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName";
+        this.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer";
 
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";

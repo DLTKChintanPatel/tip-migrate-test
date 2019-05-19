@@ -1,13 +1,13 @@
-// LINT_TAG 1AB8BCAA5387372900B8467EED7D56FEEDC45BE5E53E58AADCE16730AFAA20E3
+// LINT_TAG BF3E98985FB18635E80FECDF867A1A16CDA91E514F7C64E8D4A70CF82622DA8B
 'use strict';
 import $log from 'hlog';
-import TmClassSchedulingController from '../tmClassScheduling.controller'
+import TmClassSchedulingController from '../tmClassScheduling.controller';
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCourseTemplateFindForm } from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
 import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmClassController extends TmClassSchedulingController {
-    constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super( 'tmClass', dataService, tmclassschedulingdomain, tmClassService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
@@ -17,10 +17,11 @@ class TmClassController extends TmClassSchedulingController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmclassschedulingdomain;
         this.warningMessOkClickAction = null;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.initializeAttachmentSetting();
 
         this.record = {};
-        if(this.domain.currentSelectedRecord){
+        if (this.domain.currentSelectedRecord) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.convertDate(this.record);
             this.loadAttachmentsAndMemoText();
@@ -29,7 +30,7 @@ class TmClassController extends TmClassSchedulingController {
         this.getTrainingMethodList();
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
-        this.durationTypeList = ["H","D","W","M","Y"];
+        this.durationTypeList = [ "H", "D", "W", "M", "Y" ];
 
         let self = this;
 
@@ -44,11 +45,10 @@ class TmClassController extends TmClassSchedulingController {
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
             self.warningMessage = self.vari[0][arg];
-         } ); 
-
+        } );
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
-            self.domain.currentSelectedRecord =angular.copy(self.domain.originalRecord);
+            self.domain.currentSelectedRecord = angular.copy(self.domain.originalRecord);
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
             self.loadAttachmentsAndMemoText();
@@ -59,7 +59,7 @@ class TmClassController extends TmClassSchedulingController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.$state.go( "app.trainingmanagement.tmclassscheduling.classschedulinglist" );
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited && !self.domain.newRecord) {
                 event.preventDefault();
@@ -69,11 +69,9 @@ class TmClassController extends TmClassSchedulingController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-
-        
     }
 
-    initializeAttachmentSetting(){
+    initializeAttachmentSetting() {
         this.classPurposeAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "TM",
@@ -105,7 +103,7 @@ class TmClassController extends TmClassSchedulingController {
 
     getTrainingMethodList() {
         this.dataService
-            .getTmTrainingMethodList({businessUnit: this.userData.businessUnit})
+            .getTmTrainingMethodList({ "businessUnit": this.userData.businessUnit })
             .then(result => result.data)
             .then(data => {
                 this.domain.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
@@ -114,7 +112,7 @@ class TmClassController extends TmClassSchedulingController {
 
     getRoomSetupList() {
         this.dataService
-            .getTmRoomSetupList({businessUnit: this.userData.businessUnit})
+            .getTmRoomSetupList({ "businessUnit": this.userData.businessUnit })
             .then(result => result.data)
             .then(data => {
                 this.domain.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
@@ -123,15 +121,15 @@ class TmClassController extends TmClassSchedulingController {
 
     getFollowupFrequencyList() {
         this.dataService
-            .getTmSurveyFollowUpFreqList({businessUnit: this.userData.businessUnit})
+            .getTmSurveyFollowUpFreqList({ "businessUnit": this.userData.businessUnit })
             .then(result => result.data)
             .then(data => {
                 this.domain.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
             });
     }
 
-    convertDate(record){
-        if(record){
+    convertDate(record) {
+        if (record) {
             this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
             this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
             this.record.dateCompleted = this.frmtDateToDate( record.dateCompleted );
@@ -139,8 +137,8 @@ class TmClassController extends TmClassSchedulingController {
         }
     }
 
-    loadAttachmentsAndMemoText(){
-        this.classPurposeAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp:0;
+    loadAttachmentsAndMemoText() {
+        this.classPurposeAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp : 0;
         this.classPurposeAttachSettings.isViewOnly = this.isScreenReadOnly();
         this.instructorCommentsAttachSettings.attachmentGrp = this.record ? this.record.attachmentGrp2 : 0;
         this.instructorCommentsAttachSettings.isViewOnly = this.isScreenReadOnly();
@@ -148,10 +146,10 @@ class TmClassController extends TmClassSchedulingController {
         $("#instructorComments").attr("contenteditable", !this.isScreenReadOnly());
         $("#classPurpose").html(this.record.classPurpose);
         $("#instructorComments").html(this.record.instructorComments);
-        if(this.record.tcMtsn > 0 && !this.record.classPurpose){
+        if (this.record.tcMtsn > 0 && !this.record.classPurpose) {
             this.loadClassPurpose(this.record);
         }
-        if(this.record.tiMtsn > 0 && !this.record.instructorComments){
+        if (this.record.tiMtsn > 0 && !this.record.instructorComments) {
             this.loadInstCommnets(this.record);
         }
     }
@@ -179,13 +177,12 @@ class TmClassController extends TmClassSchedulingController {
                     $("#classPurpose").html(data.memoHtml);
                 }
             } );
-        }
-        else{
+        } else {
             $("#classPurpose").html("");
             self.domain.currentSelectedRecord.classPurpose = "";
             self.record.classPurpose = "";
         }
-        this.domain.originalRecord.classPurpose = this.record.classPurpose
+        this.domain.originalRecord.classPurpose = this.record.classPurpose;
     }
 
     loadInstCommnets (ref) {
@@ -206,40 +203,37 @@ class TmClassController extends TmClassSchedulingController {
                     }
                     angular.element( '#warningMessTmClass' ).modal( 'show' );
                 } else {
-                    self.domain.currentSelectedRecord.instructorComments= data.memoHtml;
+                    self.domain.currentSelectedRecord.instructorComments = data.memoHtml;
                     self.record.instructorComments = data.memoHtml;
                     $("#instructorComments").html(data.memoHtml);
                 }
             } );
-        }
-        else{
+        } else {
             $("#instructorComments").html("");
             self.domain.currentSelectedRecord.instructorComments = "";
             self.record.instructorComments = "";
         }
-        this.domain.originalRecord.instructorComments = this.record.instructorComments
+        this.domain.originalRecord.instructorComments = this.record.instructorComments;
     }
 
-
-    openLoginIdForm(contact){
+    openLoginIdForm(contact) {
         this.contactLoginFind = contact;
-        angular.element("#loginIdQuery").modal("show")
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(selectedRow){
+    loginIdFindFormGridClickOK(selectedRow) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRow && selectedRow[0].loginId){
-            if(this.contactLoginFind == "primary"){
+        if (selectedRow && selectedRow[0].loginId) {
+            if (this.contactLoginFind == "primary") {
                 this.record.primaryLocationContact = selectedRow[0].loginId;
             }
-            if(this.contactLoginFind == "secondary"){
+            if (this.contactLoginFind == "secondary") {
                 this.record.secondaryLocationContact = selectedRow[0].loginId;
             }
-            if(this.contactLoginFind == "alternate"){
+            if (this.contactLoginFind == "alternate") {
                 this.record.alternateLocationContact = selectedRow[0].loginId;
             }
-            
         }
     }
 
@@ -249,7 +243,7 @@ class TmClassController extends TmClassSchedulingController {
         this.valChanged();
     }
 
-    classPurposeChanged(){
+    classPurposeChanged() {
         this.record.isClassPurposeRevised = 'T';
         this.record.classPurpose = this.classPurpose;
         this.valChanged();
@@ -261,7 +255,7 @@ class TmClassController extends TmClassSchedulingController {
         this.valChanged();
     }
 
-    instructorCommentsChanged(){
+    instructorCommentsChanged() {
         this.record.isInstCommentsRevised = 'T';
         this.record.instructorComments = this.instructorComments;
         this.valChanged();
@@ -271,43 +265,59 @@ class TmClassController extends TmClassSchedulingController {
         this.domain.recordIsEdited();
     }
 
-    openSkillLevelFindFormModal(){
+    openSkillLevelFindFormModal() {
         angular.element("#skillLevelQuery").modal("show");
-        openSkillLevelFindForm(this, "TM", false)
+        openSkillLevelFindForm(this, "TM", false);
     }
 
-    skillLevelFindFormGridClickOK(selectedRowData){
-        if(selectedRowData){
-            this.record.skillLevel= selectedRowData.skillLevel;
+    skillLevelFindFormGridClickOK(selectedRowData) {
+        if (selectedRowData) {
+            this.record.skillLevel = selectedRowData.skillLevel;
             this.valChanged();
         }
     }
 
-    openCourseTemplateFindFormModal(){
+    openCourseTemplateFindFormModal() {
         angular.element("#courseTemplateQuery").modal("show");
         openCourseTemplateFindForm(this, false);
     }
 
-    courseTemplateFindFormGridClickOK(selectedRow){
-        if(selectedRow){
-            this.record.courseId = selectedRow.courseId
+    courseTemplateFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
+            this.record.courseId = selectedRow.courseId;
             this.valChanged();
         }
     }
 
-    openPersonnelIdFindFormModal(){
+    openPersonnelIdFindFormModal() {
         angular.element("#personnelIdQuery").modal("show");
         openPersonnelIdFindForm(this, false);
     }
 
-    personnelIdFindFormGridClickOK(selectedRow){
-        if(selectedRow){
-            this.record.instructorId = selectedRow.personnelId
+    personnelIdFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
+            this.record.instructorId = selectedRow.personnelId;
             this.valChanged();
         }
     }
 
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
 
+    clearData() {
+        let msg = this.vari[0].CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM;
+        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.record = {};
+                this.record.revision = this.domain.originalRecord.revision;
+                this.record.dateModified = this.domain.originalRecord.dateModified;
+                this.record.whoModified = this.domain.originalRecord.whoModified;
+                this.classPurpose = "";
+                this.instructorComments = "";
+            }
+        });
+    }
 }
 
 export default TmClassController;
