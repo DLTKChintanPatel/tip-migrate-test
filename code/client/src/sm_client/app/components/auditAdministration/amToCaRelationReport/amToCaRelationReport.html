@@ -50,10 +50,7 @@
                                 <div class="row">
                                     <div class="col-md-12">    
                                         <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
-                                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.record.siteCode" />
-                                        <datalist id="siteCodeMRUList">
-                                            <option ng-repeat="mruData in vm.siteCodeMRUValues" value="{{mruData}}"></option>
-                                        </datalist>
+                                        <select class="form-control" ng-model="vm.record.siteCode" ng-options="x for x in vm.siteCodeMRUList"> </select>
                                     </div>
                                 </div>
                                 <div class="row">
