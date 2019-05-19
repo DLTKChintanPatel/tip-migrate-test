@@ -7854,3 +7854,5 @@ CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE = Clear the Date Nest Calibration / P
 CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE = Clear the Date Next Transaction Escalation Due When Tool Status Changes to Inactive
 CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM = Clearing the form will abandon your changes. Are you sure you want to clear the form?
 ABBREVIATED_SUMMARY = Abbreviated Summary
+IPRECORDAUDIT = IP Record Audit
+IPRESULTAUDIT = IP Result Audit
