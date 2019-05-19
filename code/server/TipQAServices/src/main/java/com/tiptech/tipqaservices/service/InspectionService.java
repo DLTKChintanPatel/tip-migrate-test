@@ -1,4 +1,4 @@
-// LINT_TAG 5A5A66BCE3DB144BC84FD478EA6F73EE2C3C827E5DC0581888A66F2418D0A3F4
+// LINT_TAG C8227387EB00BE38C2A2A11ED620DA3C308DB09306409D04857E415F03027AF3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -151,7 +151,6 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
-import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
@@ -538,7 +537,7 @@ public class InspectionService {
         return response;
     }
     
-    public IPSetupResponseDTO getIPSetup(IPSetupRequestDTO req) throws Exception {
+    public IPSetupResponseDTO getIPSetup() throws Exception {
         
         IPSetupResponseDTO response = new IPSetupResponseDTO();
         
