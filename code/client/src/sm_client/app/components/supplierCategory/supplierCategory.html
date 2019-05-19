@@ -288,6 +288,18 @@
                         <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
                         <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
                     </div>
+                    <div class="equal-margin">
+                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px">{{vm.vari[0].CA_STATUS_RATE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()">
+                    </div>
+                    <div class="equal-margin">
+                        <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="">
+                    </div>
+                    <div class="equal-margin">
+                        <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="">
+                    </div>
                 </div>
             </div>
             <div class="row">
