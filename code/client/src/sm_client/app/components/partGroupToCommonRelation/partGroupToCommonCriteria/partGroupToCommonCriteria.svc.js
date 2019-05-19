@@ -1,4 +1,4 @@
-// LINT_TAG 9806D3987A11C2EDA788C6719CE09A7B67E9ABB2C2E6AB8ED8650205AA30F225
+// LINT_TAG 4596356D2F70AA02DB715A06048A5E72E24640C1485B679A50B76CC6FCD41C78
 'use strict';
 import $log from 'hlog';
 
@@ -33,11 +33,11 @@ class PartGroupToCommonCriteriaService {
                 "alignment":    'center',
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
-                "caption":      lang.SPECIFIC_CRIT_CODE,
-                cellTemplate: function (container, options) {
+                "caption":      lang.COMMON_CRITERIA_CODE,
+                "cellTemplate": (container, options) => {
                     container.addClass('uppercase');
-                    container[0].innerText = options.data.criteriaCode ? options.data.criteriaCode.toUpperCase() : options.data.criteriaCode;
-            },
+                    container[0].innerText = options.data.criteriaCode ? options.data.criteriaCode.toUpperCase() : options.data.criteriaCode;
+                },
             },
             {
                 "alignment":    'center',
@@ -66,7 +66,7 @@ class PartGroupToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

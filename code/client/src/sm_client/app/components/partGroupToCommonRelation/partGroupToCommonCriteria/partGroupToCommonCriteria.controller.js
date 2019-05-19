@@ -1,4 +1,4 @@
-// LINT_TAG 75A03D88DBB087B56555DBAEC0F614212A2253FCF8CFC9CDF19AF07DC5432AA8
+// LINT_TAG C7196B173D0D120FAED6100921F0980EA52DB1E936B64DDA203B5759AE24DFD5
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -97,6 +97,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         gridConfig.columns = this.partGroupToCommonCriteriaService.getCriteriaGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.errorRowEnabled = false;
         gridConfig.editable = false;
         gridConfig.export = {
             "enabled": true
@@ -226,12 +227,11 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                     //this.warningMessage = data.message; //update for vari[0] message;
                 } else {
-                    this.warningMessage = data.message;
+                    this.warningMessage = this.getVariMessage(data.message);
                 }
-                angular.element("#pgrpToCommonRelWarningModal").modal("show");
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                 row.operationCode = this.currentCriteriaRecord.operationCode;
-                defer.resolve( true ); //e.cancel = true;
+                defer.reject('');
                 angular.element("#pgrpToCommonRelWarningModal").modal("show");
             } else {
                 let params2 = {
@@ -264,7 +264,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         var newRow = e;
         if (!row.criteriaCode) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-            defer.resolve( true ); //e.cancel = true;
+            defer.reject('');
             angular.element("#pgrpToCommonRelWarningModal").modal("show");
         } else {
             let params = {
@@ -289,10 +289,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                         row.operationCode = "";
                     } else {
-                        this.warningMessage = data.message;
+                        this.warningMessage = this.getVariMessage(data.message);
                     }
                     angular.element("#pgrpToCommonRelWarningModal").modal("show");
-                    defer.resolve( true ); //e.cancel = true;
+                    defer.reject('');
                 } else {
                     let params2 = {
                         "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -333,8 +333,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         };
         this.partGroupToCommonCriteriaService.deletePartGroupToCommonCriteria( params ).then( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
-                defer.resolve( true ); //e.cancel = true;
+                this.warningMessage = this.getVariMessage(data.message);
+                defer.reject('');
                 angular.element("#pgrpToCommonRelWarningModal").modal("show");
             } else {
                 defer.resolve();
@@ -406,6 +406,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_RELATION_WARN;
                     angular.element("#pgrpToCommonRelWarningModal").modal("show");
+                    return;
                 }
             }
             this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria(params).then(data2 => {
