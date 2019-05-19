@@ -33,6 +33,7 @@ public class ManufacturingPlanDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    private String alternate;
     private long latestPlanRevision;
     
     //G_ITEM_MASTER
@@ -47,7 +48,6 @@ public class ManufacturingPlanDTO {
     //G_ROUTE_CODE
     private String routeCode;
     private long routeNumber;
-    private String alternate;
     
     
     public ManufacturingPlanDTO() {
@@ -81,6 +81,7 @@ public class ManufacturingPlanDTO {
         this.planningType = (String)element[i++];
         this.whoModified = (String)element[i++];
         this.dateModified = (Date)element[i++];
+        this.alternate = (String)element[i++];
         this.latestPlanRevision =  element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
         this.partDesc = (String)element[i++];
@@ -93,7 +94,6 @@ public class ManufacturingPlanDTO {
         this.routeCode = (String)element[i++];
         this.routeNumber = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
-        this.alternate = (String)element[i++];
     }
 
     public void setgManufacturingPlanPk(long gManufacturingPlanPk) {

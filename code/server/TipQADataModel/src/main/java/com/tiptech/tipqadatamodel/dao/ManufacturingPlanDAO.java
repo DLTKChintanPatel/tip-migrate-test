@@ -135,7 +135,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         addManufacturingPlanDTOSelectString(sql);
         sql.append("        FROM G_MANUFACTURING_PLAN");
         addManufacturingPlanDTOJoinString(sql);
-        sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN :businessUnitList");
+        sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision");
         if(!isNullorEmpty(alternate)) {
@@ -203,6 +203,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.PLANNING_TYPE,");
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED,");
+        sql.append("        G_MANUFACTURING_PLAN.ALTERNATE,");
         sql.append("        G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append("        G_ITEM_MASTER.PART_DESC,");
         sql.append("        G_ITEM_MASTER.PART_PLANNER,");
@@ -212,8 +213,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.COMM_REF_NUM,");
         sql.append("        G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append("        G_ROUTE_CODE.ROUTE_CODE,");
-        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER,");
-        sql.append("        G_ROUTE_CODE.ALTERNATE");
+        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER");
     }
     
     private void addManufacturingPlanDTOJoinString(StringBuilder sql) {
