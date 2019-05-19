@@ -1,3 +1,4 @@
+// LINT_TAG 494DBBFCB8C61A80CA861125A03D5D0F0296B23C910AA109A2E3B60712EC4E7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +10,10 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Dhaivat
  */
-public class GetPartGroupForAMRequestDTO {
+public class GetPartGroupForAMRequestDTO{
     private String partGroup;
     private String description;
+    private boolean usingChildren;
 
     public String getPartGroup() {
         return partGroup;
@@ -27,6 +29,14 @@ public class GetPartGroupForAMRequestDTO {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    
+     public boolean isUsingChildren() {
+        return usingChildren;
+    }
+
+    public void setUsingChildren(boolean usingChildren) {
+        this.usingChildren = usingChildren;
     }
     
     public boolean validate() throws Exception {
