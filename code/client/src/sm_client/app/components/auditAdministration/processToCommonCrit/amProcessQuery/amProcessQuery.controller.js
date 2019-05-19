@@ -1,37 +1,36 @@
-// LINT_TAG EEDEA8CC98CC5DFA622AC5AC8318A705835C77A03D6BFEE43E50CC58B1C52353
+// LINT_TAG 6709DA21A9F49ED1D8067623F428A48291C073821F7AB76BE0032A5C316A8E25
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
 
 class AmProcessQueryController extends ProcessToCommonRelation {
     constructor(amProcessQueryService, dataService, $state, amprocesstocommonrelationdomain, $stateParams, $q, $scope) {
         super('amProcessQuery', dataService, amprocesstocommonrelationdomain, amProcessQueryService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.dataService = dataService;
-        this.scope = $scope
+        this.scope = $scope;
         this.amProcessQueryService = amProcessQueryService;
         this.domain = amprocesstocommonrelationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.isProcessRelationActive = true
+        this.domain.isProcessRelationActive = true;
         this.scope.$broadcast('STATE_LOADED', this);
-
     }
-    query(){
+    query() {
         let params = {
-            description: this.description,
-            processCode: this.processCode ? this.processCode.toUpperCase() : this.processCode,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
-        }
+            "description":            this.description,
+            "processCode":            this.processCode ? this.processCode.toUpperCase() : this.processCode,
+            "businessUnit":           this.userData.businessUnit,
+            "parentBusinessUnit":     this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "usingChildren":          this.usingChildren
+        };
         this.amProcessQueryService.getProcessListForCommToCommonRel(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.domain.clearProcessToCommCritDomain();
                 if (data.processCodeList && data.processCodeList.length) {
                     this.domain.setProcessListForUI(data.processCodeList);
@@ -39,17 +38,22 @@ class AmProcessQueryController extends ProcessToCommonRelation {
                 } else {
                     this.domain.setProcessListForUI([]);
                 }
-                
+
                 this.$state.go('app.amprocesstocommonrelation.amprocesscodelist');
             }
-        })
-    }
-    
-    clearFields(){
-        this.description = "";
-        this.processCode ="";
+        });
     }
 
+    clearFields() {
+        this.description = "";
+        this.processCode = "";
+        this.usingChildren = false;
+    }
+
+    showChildBUCheckBox() {
+        let a = this.userData.businessUnitObj.buIsMasterBu == 'T' && this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T';
+        return a;
+    }
 }
 
 export default AmProcessQueryController;
