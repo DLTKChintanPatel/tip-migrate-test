@@ -7852,3 +7852,4 @@ SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID = Send Warning email directly to the Escal
 SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS = Send Escalation To Location Code Contracts
 CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE = Clear the Date Nest Calibration / PM Escalation Due When Tool Status Changes to Inactive
 CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE = Clear the Date Next Transaction Escalation Due When Tool Status Changes to Inactive
+CLEARING_THE_FORM_WILL_ABANDON_YOUR_CHANGES_ARE_YOU_SURE_YOU_WANT_TO_CLEAR_THE_FORM = Clearing the form will abandon your changes. Are you sure you want to clear the form?
