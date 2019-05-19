@@ -50,7 +50,7 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.siteCode">
+                                            <select class="form-control" ng-model="vm.record.siteCode" ng-options="x for x in vm.siteCodeMRUList"> </select>
                                         </div>
                                     </div>
                                     <div class="row">
