@@ -1,4 +1,4 @@
-// LINT_TAG 644D17164DBECE1CE2AD25C875727D0AA962E5290C4C7E9AD4AA76CCD5F83E66
+// LINT_TAG 7499FC95EFB33DE63B6955C0171EF2B30BA904A0AB3E2E1E0CE28241B5435F83
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -28,6 +28,8 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
+
+        this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amToCaRelationReport tip:logout" );
