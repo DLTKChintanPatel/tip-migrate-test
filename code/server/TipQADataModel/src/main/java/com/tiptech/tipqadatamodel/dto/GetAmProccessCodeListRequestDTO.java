@@ -1,4 +1,4 @@
-// LINT_TAG E9D859B318668DA2CF5BA7FFFDE2E7DE0532B504C6582B05152076613B00F6AD
+// LINT_TAG 568BEE024A6B07934ABCBCC1007015FD079FA64963965BF0F7B3B7A9E945FD46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class GetAmProccessCodeListRequestDTO {
     private String businessUnit;
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
+    private boolean usingChildren;
 
     public String getProcessCode() {
         return processCode;
@@ -55,6 +56,14 @@ public class GetAmProccessCodeListRequestDTO {
 
     public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+    
+    public boolean isUsingChildren() {
+        return usingChildren;
+    }
+
+    public void setUsingChildren(boolean usingChildren) {
+        this.usingChildren = usingChildren;
     }
     
     public boolean validate() throws Exception {
