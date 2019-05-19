@@ -343,15 +343,13 @@ class SupplierCategoryController extends ComponentController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('list onRowClick', e);
-            if (gridDoubleClick(e)) {
-                angular.element('#genTab').trigger('click');
-                var dataGrid = getGridInstance(this.historyGridContainer);
-                this.historyGridData = [];
-                dataGrid.refresh();
-                if (this.categoryListGridData && e.data) {
-                    this.getSrCategoryData(e.data);
-                }
+            var dataGrid = getGridInstance(this.historyGridContainer);
+            this.historyGridData = [];
+            dataGrid.refresh();
+            if (this.categoryListGridData && e.data) {
+                this.getSrCategoryData(e.data);
             }
+            angular.element('#genTab').trigger('click');
         };
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('list onRowRemoving', e);
