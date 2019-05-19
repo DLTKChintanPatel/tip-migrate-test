@@ -65,6 +65,24 @@ public class OperationDAO extends BaseDAO {
         }
         return gOp;
     }
+
+    public GOperation getOperation(String operationCode, List<String> businessUnits, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        GOperation gOp = (GOperation) cr.uniqueResult();
+        //grab and add any extension parameters (or default the value) to GOperation
+        if(gOp != null){
+            GOperationExt ext = getOperationCodeExtension(gOp);
+            gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+        }
+        return gOp;
+    }
     
     public List<GOperation> getOperationCodes(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();

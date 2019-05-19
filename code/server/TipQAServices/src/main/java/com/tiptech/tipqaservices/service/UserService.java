@@ -1080,7 +1080,7 @@ public class UserService {
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
-        GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
+        GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList, null);
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);
