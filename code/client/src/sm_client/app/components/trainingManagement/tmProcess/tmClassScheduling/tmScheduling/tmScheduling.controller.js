@@ -1,4 +1,4 @@
-// LINT_TAG A31FCCFD47077C5620B87E1790F7750276F3454EE12F2A512AE1CE2537992CD9
+// LINT_TAG 24C1C6FE152B5FF6CA0A5DC420C252D9516021838448290D26DB0EF239F23159
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -58,7 +58,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     loadData () {
-        this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        this.gridcanedit = this.domain.currentSelectedRecord && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadClassSchedulingList();
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig( this );
     }
@@ -148,7 +148,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 e.component.columnOption("scheduled", "allowEditing", true);
                 e.component.columnOption("confirmed", "allowEditing", true);
                 e.component.columnOption("attendance", "allowEditing", true);
-                e.component.columnOption("reasonForAbsence", "allowEditing", true);
+                e.component.columnOption("testResults", "allowEditing", true);
                 e.component.columnOption("dateClassTaken", "allowEditing", true);
                 e.component.columnOption("testScore", "allowEditing", true);
                 e.component.columnOption("dateTested", "allowEditing", true);
@@ -158,7 +158,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 e.component.columnOption("scheduled", "allowEditing", false);
                 e.component.columnOption("confirmed", "allowEditing", false);
                 e.component.columnOption("attendance", "allowEditing", false);
-                e.component.columnOption("reasonForAbsence", "allowEditing", false);
+                e.component.columnOption("testResults", "allowEditing", false);
                 e.component.columnOption("dateClassTaken", "allowEditing", false);
                 e.component.columnOption("testScore", "allowEditing", false);
                 e.component.columnOption("dateTested", "allowEditing", false);
