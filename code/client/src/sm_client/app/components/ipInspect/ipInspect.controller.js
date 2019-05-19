@@ -1,4 +1,4 @@
-// LINT_TAG D779A8B6B9CD720A5A61852CFAD709F10F68E7AA18971DE51DECD47AD4837182
+// LINT_TAG D9E6A528E39334654A52C5696BD7C04B5D1DCE0AFB93D3F7F21F6045C9C5EB37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -905,18 +905,20 @@ class IpInspectController extends ComponentController {
     }
 
     // Handle user selected row.
-    userSelectedIpRow () {
-        this.savingNewIpRecord = false;
-        this.checkHistoryModal(this.domain.ipSelectRow);
-        // console.log(`this.domain.woInfo.partNumber: ${JSON.stringify(this.domain.woInfo.partNumber)}`);
-        let partNumber = this.domain.woInfo ? this.domain.woInfo.partNumber : this.domain.ipSelectRow.partNumber;
-        this.dataService.getIPInspectListForPartNumber( partNumber ).then( data => {
-            this.ipInspectGridData = data.data.records;
-            this.continueUserSelectedIpRow();
-        }, data => {
-            this.ipInspectGridData = [];
-            this.continueUserSelectedIpRow();
-        } );
+    userSelectedIpRow (navigate) {
+        if (navigate) {
+            this.savingNewIpRecord = false;
+            this.checkHistoryModal(this.domain.ipSelectRow);
+            // console.log(`this.domain.woInfo.partNumber: ${JSON.stringify(this.domain.woInfo.partNumber)}`);
+            let partNumber = this.domain.woInfo ? this.domain.woInfo.partNumber : this.domain.ipSelectRow.partNumber;
+            this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
+                this.ipInspectGridData = data.data.records;
+                this.continueUserSelectedIpRow();
+            }, data => {
+                this.ipInspectGridData = [];
+                this.continueUserSelectedIpRow();
+            });
+        }
     }
 
     continueUserSelectedIpRow () {

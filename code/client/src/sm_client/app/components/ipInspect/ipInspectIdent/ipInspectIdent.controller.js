@@ -1,4 +1,4 @@
-// LINT_TAG D494C371844420470F59AE1AE9173D699B5F28838859A2CB76CF2F8088C19325
+// LINT_TAG 56F87F1DCEA7097205F535833AB0AF7FBB7E873C3051DD3F7D0B107A48A42AAB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -542,9 +542,21 @@ class IpInspectIdentController extends IpInspectController {
                 "isValidationIconVisible": true
             },
             {
+                "id":                "currentOperation",
+                "elementType":       "input",
+                "displayLabelID":    "CURRENT_OPERATION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "currentOperation",
+                "ngChangeEventName": "valChanged"
+            },
+            {
                 "id":                "currentOperDesc",
                 "elementType":       "input",
-                "displayLabelID":    "OPERATION_DESC",
+                "displayLabelID":    "CURRENT_OPERATION_DESCRIPTION",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,
@@ -604,6 +616,18 @@ class IpInspectIdentController extends IpInspectController {
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
+            },
+            {
+                "id":                "drawingNumber",
+                "elementType":       "input",
+                "displayLabelID":    "DRAWING_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.inspectDetails.ipRec",
+                "bindValue":         "drawingNumber",
+                "ngChangeEventName": "valChanged"
             },
             {
                 "id":                "drawingRev",
