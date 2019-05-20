@@ -1,4 +1,4 @@
-// LINT_TAG B05CB5ECA7B90581E03DE25F6005F87C94BFFEF61B73E8ED2A7A75490C0F1D6E
+// LINT_TAG 53C9D66226A02321C99F85513BB1022F7CF954F473B634C18CB9CEE71B37DB92
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2198,6 +2198,7 @@ class TcDetailController extends TraceableConfigurationController {
     serialAssignFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow.serialnum) {
             this.newTcRecord.ulSerialNumber = selectedRow.serialnum;
+            this.newTcRecord.ulPartNumber = selectedRow.partNumber;
         }
     }
 

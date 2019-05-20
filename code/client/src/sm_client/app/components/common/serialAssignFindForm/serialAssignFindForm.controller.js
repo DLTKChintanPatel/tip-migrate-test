@@ -1,4 +1,4 @@
-// LINT_TAG E5AEA99BC8254108F68BF35683635AEF3707EBBA03AFBC657A86B550B4140D04
+// LINT_TAG CA462C9EA0B07D39E17F8CD66B7E0FE6946580D50B81A1F2700ED4781E637EF4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -112,7 +112,7 @@ class SerialAssignFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_OF_OPERATION,
             },
             {
@@ -158,42 +158,46 @@ class SerialAssignFindFormController {
     //part number select
 
     partNumber () {
+        angular.element( '#serialAssignQuery' ).modal( 'hide' );
         openPartNumberFindForm( this, true );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+        angular.element( '#serialAssignQuery' ).modal( 'show' );
         angular.element( '#findSerialAssignQuery' ).trigger( 'click' );
+        angular.element( '#serialAssignQueryTab' ).trigger( 'click' );
         this.findForm.partNumber = rowData[0].partNumber;
     }
 
     //work order select
 
     workOrder () {
-        angular.element( '#workOrderQuery' ).modal( 'show' );
+        angular.element( '#serialAssignQuery' ).modal( 'hide' );
         openWorkOrderFindForm( this );
     }
 
-    workOrderFindFormGridClickOK ( rowData ) {
+    selectWorkOrderFind ( rowData ) {
         angular.element( '#workOrderQuery' ).modal( 'hide' );
-        angular.element( '#findSerialAssignQuery' ).trigger( 'click' );
-        this.findForm.workOrder = rowData[0].workOrder;
+        angular.element( '#serialAssignQuery' ).modal( 'show' );
+        angular.element( '#serialAssignQueryTab' ).trigger( 'click' );
+        this.findForm.workOrder = rowData.workOrder;
     }
 }
 
-export function openSerialAssignFindForm ( pageScope, partNumValue , woValue ) {
+export function openSerialAssignFindForm ( pageScope, partNumValue, woValue ) {
     angular.element( '#serialAssignQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
     currentScope.isPnDisabled = false;
     currentScope.findForm.partNumber = "";
-    if(partNumValue){
-        currentScope.findForm.partNumber = partNumValue
+    if (partNumValue) {
+        currentScope.findForm.partNumber = partNumValue;
         currentScope.isPnDisabled = true;
     }
     currentScope.isWoDisabled = false;
     currentScope.findForm.workOrder = "";
-    if(woValue){
-        currentScope.findForm.workOrder = woValue
+    if (woValue) {
+        currentScope.findForm.workOrder = woValue;
         currentScope.isWoDisabled = true;
     }
 }
