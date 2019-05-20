@@ -33,7 +33,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         this.domain.currentBuffer = [];
 
         let self = this;
-
+        this.reLoadData();
         this.Scope.$on('TCM_WORK_ORDER_RECORD_CHANGED', function(evt, arg) {
             self.reLoadData();
             self.changeSelectedRow();
@@ -59,7 +59,11 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params)
             .then(data => {
                 if (data.message === null) {
-                    this.domain.originalGridData = data.data;
+                    if(data.data != null) {
+                        this.domain.originalGridData = data.data;
+                    } else {
+                        this.domain.originalGridData = [];
+                    }
                     // check if there is any data in buffer
                     // if there is then add to originalGridData
                     if (this.domain.currentBuffer.length > 0) {
