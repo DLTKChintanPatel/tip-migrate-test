@@ -14,13 +14,15 @@ import Grid from '../../grid/grid';
 import specificInstructionQuery from './specificInstructionQuery/specificInstructionQuery';
 import specificInstructionList from './specificInstructionList/specificInstructionList'
 import specificInstructionDetails from './specificInstructionDetails/specificInstructionDetails';
+import routeCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
 
 let specificInstruction = angular.module('app.codemaintenance.specificinstruction', [
     'ui.router',
     'ui.bootstrap',
     specificInstructionQuery.name,
     specificInstructionList.name,
-    specificInstructionDetails.name
+    specificInstructionDetails.name,
+    routeCodeFindForm.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');

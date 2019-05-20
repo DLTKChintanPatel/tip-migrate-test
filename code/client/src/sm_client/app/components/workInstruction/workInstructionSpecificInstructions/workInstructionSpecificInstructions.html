@@ -36,7 +36,7 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
@@ -50,7 +50,7 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
@@ -58,7 +58,7 @@
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
         </div>
     </div>
     <div class="row margin-btn-rows">

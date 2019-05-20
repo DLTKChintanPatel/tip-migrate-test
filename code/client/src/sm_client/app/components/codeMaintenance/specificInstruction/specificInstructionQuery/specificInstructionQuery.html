@@ -13,9 +13,10 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 <input type="number" step="1" min="0" class="form-control" ng-model="vm.specificInstructionQuery.subStepOrder" capitalize="true">
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
                 <input type="text" capitalize="true" class="form-control" ng-model="vm.specificInstructionQuery.routeCode">
+                <span ng-click="vm.openRouteCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">

@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -116,6 +117,16 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         if(partNumberSelectedRows.length > 0) {
             this.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
         }
+    }
+
+    openRouteCodeFindForm() {
+        angular.element('#routeCodeQuery').modal('show');
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCode) {
+        angular.element('#routeCodeQuery').modal('hide');
+        this.specificInstructionQuery.routeCode = routeCode.routeCode;
     }
 
     openOperationFindForm() {

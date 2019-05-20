@@ -30,7 +30,7 @@ class MassUpdateRouteController {
             "routeNumber": this.currentRouteCode.templateRouteNumberUsed,
             "businessUnit": this.userData.businessUnit
         };
-
+        let stepOrder = this.currentStep.stepOrder;
         this.dataService.getSFEInstructionData(request).then(result => result.data)
             .then(data => {
                 if (data.message && data.messageType == 'ERROR') {
@@ -39,7 +39,9 @@ class MassUpdateRouteController {
                     this.instructionData = data;
                     this.setAttachment();
                     this.timeout(() => {
-                        this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                        if (stepOrder == this.currentStep.stepOrder) {
+                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                        }
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
@@ -47,7 +49,9 @@ class MassUpdateRouteController {
                 } else {
                     this.setAttachment();
                     this.timeout(() => {
-                        this.specificInstructionText = "";
+                        if (stepOrder == this.currentStep.stepOrder) {
+                            this.specificInstructionText = "";
+                        }
                     }, 0);
                 }
             });

@@ -246,9 +246,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         if(!this.domain.workInstructions.specificInstructionsHeader.workOrder){
             this.domain.workInstructions.specificInstructionsHeader.workOrder = "N/A";
         }
-        if(!this.domain.workInstructions.specificInstructionsHeader.routeCode){
-            this.domain.workInstructions.specificInstructionsHeader.routeCode = "N/A";
-        }
+        // if(!this.domain.workInstructions.specificInstructionsHeader.routeCode){
+        //     this.domain.workInstructions.specificInstructionsHeader.routeCode = "N/A";
+        // }
     
         this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
 
