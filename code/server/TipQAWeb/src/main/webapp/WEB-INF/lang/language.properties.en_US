@@ -7858,3 +7858,5 @@ IPRECORDAUDIT = IP Record Audit
 IPRESULTAUDIT = IP Result Audit
 IPFIRSTRECEIPTAUDIT = IP First Receipt Audit
 DUPLICATE_PERSONNEL_ID_AND_LOGIN_ID_COMBINATION = Duplicate Personnel Id and Login Id combination. Please enter a different combination
+ENTER_STOCK_ROOM=Please enter a Stock Room before continuing.
+ENTER_A_VALID_CRITERIA_CODE = Please enter a valid Criteria Code before continuing.
