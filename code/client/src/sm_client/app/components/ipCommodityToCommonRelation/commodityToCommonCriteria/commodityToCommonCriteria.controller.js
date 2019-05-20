@@ -1,4 +1,4 @@
-// LINT_TAG C6E260870A23F0D90F3EBBDF30446F071EC9C9B02320A13274FDF05F8018CD8F
+// LINT_TAG 1DD621222DC51F6604F6DE20726499762E9EA752E74CA61A715C2F9417E07E1E
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -109,7 +109,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode":          'row',
             "allowUpdating": this.gridCanEdit,
             "allowDeleting": this.gridCanEdit,
             "allowAdding":   this.gridCanEdit,
@@ -193,20 +193,20 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
 
             // }
         };
-        // gridConfig.onRowInserting = ( e ) => {
-        //     $log.info( 'onRowInserting', e );
-        //     if ( e.data.critCode ) {
-        //         e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
-        //     }
-        //     if ( e.data.operationCode ) {
-        //         e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
-        //     }
-        //     let defer = $.Deferred();
-        //     this.insertRow( e.data, defer, e );
-        //     e.cancel = defer.promise();
-        // };
+        gridConfig.onRowInserting = ( e ) => {
+            $log.info( 'onRowInserting', e );
+            if ( e.data.critCode ) {
+                e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
+            }
+            if ( e.data.operationCode ) {
+                e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
+            }
+            let defer = $.Deferred();
+            this.insertRow( e.data, defer, e );
+            e.cancel = defer.promise();
+        };
         gridConfig.onRowInserted = ( e ) => {
-            e.component.columnOption( "critCode", "allowEditing", true );
+            e.component.columnOption( "critCode", "allowEditing", false );
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
