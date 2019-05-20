@@ -1,4 +1,4 @@
-// LINT_TAG EA1DD8030B97F59F66B411F6DFE1CF2936C26214683DEA5831C145F50F555170
+// LINT_TAG A7B9A32C54695947013A4BA3C82E4ED53BD11C85BD5F5303C887B3D9EF4FCD8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -615,6 +615,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        gridConfig.keyExpr = 'stepSn';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -691,7 +692,13 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.domain.originalOperationGridData) {
             let dataGrid = getGridInstance(this.domain.opGridController);
             if (dataGrid) {
-                dataGrid.selectRows(selectedRow, false);
+                var keys = dataGrid.getSelectedRowKeys();
+                //Select only if currently not selected
+                if ( keys && keys[0] && selectedRow.setpSn == keys[0]) {
+                    //Do nothing
+                } else {
+                    dataGrid.selectRows(selectedRow.stepSn, false);
+                }
             }
         }
     }
@@ -1003,6 +1010,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.originalOperationGridData = [];
         this.sfeOperationQuickGridData = [];
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
+            let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
             let params = {
                 "workOrder":     selectedWorkOrderData.workOrder,
                 "routeRev":      selectedWorkOrderData.routeRev,
@@ -1018,7 +1026,13 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     self.domain.originalOperationGridData = data.data.workOrderOperationsList;
                     self.domain.opGridResults = data.data.workOrderOperationsList;
-                    self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
+                    let alreadySelectedOperation = self.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
+                    if (alreadySelectedOperation) {
+                        self.sfeOperationQuickGridData = self.domain.originalOperationGridData;
+                        self.setCurrentOperation(alreadySelectedOperation, self);
+                    } else {
+                        self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
+                    }
                     self.domain.opMapSource = new DevExpress.data.DataSource({
                         "store":    self.domain.originalOperationGridData,
                         "paginate": false
@@ -1112,7 +1126,7 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
+        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope) {
@@ -2221,7 +2235,7 @@ class ShopFloorExecutionController extends ComponentController {
         showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         if (dataGrid) {
-            dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
+            dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
             dataGrid.refresh();
         }
     }
@@ -2257,6 +2271,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        gridConfig.keyExpr = 'stepSn';
         // gridConfig['onSelectionChanged'] = (e) => {
         //     $log.info('onSelectionChanged', e);
         // }
