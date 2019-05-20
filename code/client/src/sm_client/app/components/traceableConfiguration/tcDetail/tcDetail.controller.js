@@ -1,4 +1,4 @@
-// LINT_TAG 53C9D66226A02321C99F85513BB1022F7CF954F473B634C18CB9CEE71B37DB92
+// LINT_TAG 5E6E8372F1DDFE830EFB54EE12AB29CFFD66A0E8F6DA0B7E006273E7C75E9507
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1034,7 +1034,9 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             self.currentLowerRecord = null;
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-            dataGrid.clearSelection();
+            if (dataGrid) {
+                dataGrid.clearSelection();
+            }
             self.tcLowerLevelList = data.lowerConfigurationList;
             self.tcLowerLevelList.forEach( function ( element ) {
                 element.id = this.nextId++;
