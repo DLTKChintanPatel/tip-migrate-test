@@ -11,7 +11,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div> -->
             <div ng-if="!vm.massDataEntry">
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'">{{vm.vari[0].VIEW_INDENTURE}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].VIEW_INDENTURE}}</button>
             </div>
             <div class="col-sm-4">
                 <div ng-if="!vm.massDataEntry">
