@@ -46,7 +46,7 @@ class AuditListController extends AuditProcessController {
         this.queryArg = {
             "queryType":    'AM',
             "accessName":   '',
-            "useDefault":   false,
+            "useDefault":   true,
             "loadFunction": this.loadAuditList,
             "autoLoad":     this.autoload,
             "ctx":          this
