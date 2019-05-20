@@ -181,15 +181,15 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partStdCost">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partStdCost" capitalize="true">
+                <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partStdCost">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="actualCost">{{vm.vari[0].ACTUAL_COST}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.actualCost" capitalize="true">
+                <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.actualCost">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="totalIncurredCost">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost" capitalize="true">
+                <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost">
             </div>
         </div>
         <div class="grooveBorder row" style="margin-top: 10px;">
@@ -316,6 +316,8 @@
                 <input type="text" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.whoModifiedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.businessUnit">
             </div>
         </div>
     </div>

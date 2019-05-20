@@ -1,10 +1,10 @@
-// LINT_TAG AA0594A576D5E5581C45520F0F22E0CC2C223888B534E1F6673D361F71C6A010
+// LINT_TAG AD7D66A06F3743DCD8171477356FC86C58D137AC3A7059634031C57A809F2F74
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from './../../../grid/grid.controller';
-import {openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
 
 class ExportLicenseCountryCodeRelController extends ExportLicenseController {
     constructor(exportLicenseCountryCodeRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile) {
@@ -24,7 +24,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         this.countryCodeRelationList = [];
         this.countryCodeRelationListGridConfig = null;
         this.initData();
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -32,21 +32,21 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.initData();
-            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData()
+            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData();
             self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             self.loadGridData();
         } );
 
         $scope.$on( 'RELOAD_DATA', function ( event, arg ) {
             self.initData();
-            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData()
+            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData();
             self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             self.loadGridData();
         } );
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.initData();
-            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData()
+            getGridInstance(self.countryCodeRelationListGridContainer).cancelEditData();
             self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             self.loadGridData();
         });
@@ -68,7 +68,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         this.loadGridData();
     }
 
-    initData(){
+    initData() {
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
@@ -77,7 +77,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         this.isGridDataModified = false;
     }
 
-    loadGridData(){
+    loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
@@ -88,25 +88,25 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         }, 300 );
         if ( this.vari ) {
             this.countryCodeRelationListGridConfig = this.countryCodeExportRelGetGridConfig( this );
-        } 
+        }
     }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         this.isScreenReadOnlyGrid = false;
         // this.domain.accessType != "E"
-        if(!this.domain.currentSelectedRecord || this.domain.accessType != "E"  || this.domain.currentSelectedRecord.rstatus != "A" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit){
+        if (!this.domain.currentSelectedRecord || this.domain.accessType != "E"  || this.domain.currentSelectedRecord.rstatus != "A" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             this.isScreenReadOnlyGrid = true;
         }
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
     }
 
-    getCountryCodeExportRelData(){
+    getCountryCodeExportRelData() {
         this.countryCodeRelationList = this.domain.exportLicenseRelations ? this.domain.exportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
         this.orignalGridData = [];
         this.orignalGridData = angular.copy(this.countryCodeRelationList);
     }
 
-    countryCodeExportRelGetGridConfig(self){
+    countryCodeExportRelGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getCountryCodeExportRelListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -126,7 +126,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -134,7 +134,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             // var dataGrid = getGridInstance( self.countryCodeRelationListGridContainer );
             // var keys = dataGrid.getSelectedRowKeys();
             // if ( keys.length == 0) {
@@ -161,7 +161,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'countryCode'){
+                if (col.dataField === 'countryCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.countryCode) {
                             container.append(`${options.data.countryCode} `);
@@ -178,11 +178,11 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'countryCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 3;
-                    self.columnValueChanged(e, "countryCode");
-                }
+            if ( e.dataField == 'countryCode' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 3;
+                self.columnValueChanged(e, "countryCode");
+            }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -199,33 +199,31 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
             // } else {
             //     self.disableDeleteButton = false;
             // }
-            if(e.data && e.data.acExportLicenseDetailPk == 0 && this.domain.currentSelectedRecord.businessUnit == self.userData.businessUnit){
+            if (e.data && e.data.acExportLicenseDetailPk == 0 && this.domain.currentSelectedRecord.businessUnit == self.userData.businessUnit) {
                 e.component.columnOption("countryCode", "allowEditing", true);
-            }
-            else {
+            } else {
                 e.component.columnOption("countryCode", "allowEditing", false);
             }
             // if ( self.isGridDataModified == false) {
-                // self.newRecIndex = self.countryCodeRelationList.indexOf(e.data);
-                // e.component.selectRowsByIndexes(self.newRecIndex);
+            // self.newRecIndex = self.countryCodeRelationList.indexOf(e.data);
+            // e.component.selectRowsByIndexes(self.newRecIndex);
             // } else {
             //     e.cancel = true;
             // }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             // if (self.isGridDataModified == false) {
-                // let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                // if(data){
-                //     self.selectedRelationIndex = self.countryCodeRelationList.indexOf(data);
+            // let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
+            // if(data){
+            //     self.selectedRelationIndex = self.countryCodeRelationList.indexOf(data);
 
-                // }
-                // else{
-                //     self.selectedRelationIndex = self.countryCodeRelationList.length-1;
-                // }
-            // } 
+            // }
+            // else{
+            //     self.selectedRelationIndex = self.countryCodeRelationList.length-1;
+            // }
+            // }
             // else {
             //     e.component.selectRowsByIndexes(self.selectedRelationIndex);
             // }
@@ -245,38 +243,37 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
             e.data.countryCode = "",
             e.data.dateModified = null,
             e.data.whoModified = this.userData.loginId,
-            e.data.isUpdated = "T";              
+            e.data.isUpdated = "T";
             e.component.columnOption("countryCode", "allowEditing", true);
-        }
+        };
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            if (e.data.countryCode || e.data.countryCode === "" && e.data.countryCode !== ""){
+            if (e.data.countryCode || e.data.countryCode === "" && e.data.countryCode !== "") {
                 e.data.countryCode = angular.uppercase(e.data.countryCode);
             }
-            if(e.data.countryCode){
-                if(!this.checkIfSameRecordExist(e.data.countryCode)){
+            if (e.data.countryCode) {
+                if (!this.checkIfSameRecordExist(e.data.countryCode)) {
                     this.updateDomainRelationRecords();
                     e.cancel = false;
-                }
-                else{
-                    this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST
+                } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST;
                     this.warningMessage = this.warningMessage.replace("%1%", e.data.countryCode);
                     angular.element("#countryCodeRelWarningMess").modal("show");
                     e.data.countryCode = "";
                     e.cancel = true;
                 }
-            }else{
+            } else {
                 // if(!e.data.countryCode){
                 //     this.warningMessage = 'Country code cannot be left blank.';
-                // }               
-                // angular.element('#countryCodeRelWarningMess').modal('show'); 
+                // }
+                // angular.element('#countryCodeRelWarningMess').modal('show');
                 e.cancel = true;
             }
-        }
+        };
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.updateDomainRelationRecords();
-        }
+        };
         gridConfig.onRowUpdating = ( e ) => {
             if ( e.newData.countryCode ) {
                 e.newData.countryCode = e.newData.countryCode ? e.newData.countryCode.toUpperCase() : null;
@@ -301,55 +298,55 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         return gridConfig;
     }
 
-    getCountryCodeExportRelListColumn(lang){
+    getCountryCodeExportRelListColumn(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'countryCode',
-                "allowEditing": true,
-                caption: lang.COUNTRY_CODE,
-                validationRules: [
+                "alignment":       'center',
+                "dataField":       'countryCode',
+                "allowEditing":    true,
+                "caption":         lang.COUNTRY_CODE,
+                "validationRules": [
                     {
-                        type: "required",
-                        message: lang.COUNTRY_CODE_REQUIRED
+                        "type":    "required",
+                        "message": lang.COUNTRY_CODE_REQUIRED
                     }
                 ]
             },
             {
-                alignment: 'center',
-                dataField: 'countryName',
+                "alignment":    'center',
+                "dataField":    'countryName',
                 "allowEditing": false,
-                caption: lang.COUNTRY_NAME,
-                cssClass: 'readonly'
+                "caption":      lang.COUNTRY_NAME,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                "alignment":    'center',
+                "dataField":    'revision',
                 "allowEditing": false,
-                caption: lang.REVISION,
-                cssClass: 'readonly',
+                "caption":      lang.REVISION,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                cssClass: 'readonly',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "cssClass":     'readonly',
                 // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly',
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly',
             }
         ];
         return columns;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
@@ -367,18 +364,17 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         }
     }
 
-    addRow(){
+    addRow() {
         let dataGrid = getGridInstance(this.countryCodeRelationListGridContainer);
         dataGrid.addRow();
         this.dataChangedInGrid();
     }
 
-
     deleteData () {
         let dataGrid = getGridInstance( this.countryCodeRelationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
             this.clickYesSoftWarning = this.deleteRow;
             this.clickNoSoftWarning = null;
             angular.element("#countryCodeRelWarningYesNoMess").modal("show");
@@ -390,10 +386,9 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         let rows = dataGrid.getSelectedRowsData();
         if ( rows && rows[0] ) {
             rows[0].isDelete = "T";
-            if(rows[0].countryCode){
-                let index = this.getDomainRelationRecordIndexByGivenField("countryCode",rows[0].countryCode);
-                if(index != null && index >= 0)
-                {
+            if (rows[0].countryCode) {
+                let index = this.getDomainRelationRecordIndexByGivenField("countryCode", rows[0].countryCode);
+                if (index != null && index >= 0) {
                     this.domain.exportLicenseRelations.splice(index, 1 );
                 }
             }
@@ -402,115 +397,116 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         }
     }
 
-    openGridMultipleCountryCodeFieldModal(){
+    openGridSingleCountryCodeFieldModal() {
+        this.selectMultiple = true;
+        angular.element("#countryCodeQuery").modal("show");
+        openCountryCodeFindForm(this, false);
+    }
+
+    openGridMultipleCountryCodeFieldModal() {
         this.selectMultiple = true;
         angular.element("#countryCodeQuery").modal("show");
         openCountryCodeFindForm(this, true);
     }
 
-    openGridCountryCodeFieldModal(index){
-        if(!this.isScreenReadOnlyGrid){
+    openGridCountryCodeFieldModal(index) {
+        if (!this.isScreenReadOnlyGrid) {
             this.selectMultiple = false;
             let datagrid = getGridInstance(this.countryCodeRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            if(this.gridDataKey.acExportLicenseDetailPk == 0){
+            if (this.gridDataKey.acExportLicenseDetailPk == 0) {
                 angular.element("#countryCodeQuery").modal("show");
                 openCountryCodeFindForm(this, false);
             }
         }
     }
 
-    countryCodeFindFormGridClickOK(selectedRowData){
+    countryCodeFindFormGridClickOK(selectedRowData) {
         angular.element("#countryCodeQuery").modal("hide");
-        if(selectedRowData && !this.selectMultiple){
-            if(selectedRowData && selectedRowData[0].countryCode){
-                if(!this.checkIfSameRecordExist(selectedRowData[0].countryCode)){
+        if (selectedRowData && !this.selectMultiple) {
+            if (selectedRowData && selectedRowData[0].countryCode) {
+                if (!this.checkIfSameRecordExist(selectedRowData[0].countryCode)) {
                     this.gridDataKey.countryCode = selectedRowData[0].countryCode;
                     this.gridDataKey.countryName = selectedRowData[0].countryName;
                     this.gridDataKey.isUpdated = "T";
-                    this.dataChangedInGrid()
+                    this.dataChangedInGrid();
                     this.updateDomainRelationRecords();
                     this.selectMultiple = false;
                 }
-            }
-            else{
-                this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST
-                this.warningMessage = this.warningMessage.replace("%1%",selectedRowData[0].countryCode);
+            } else {
+                this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST;
+                this.warningMessage = this.warningMessage.replace("%1%", selectedRowData[0].countryCode);
                 angular.element("#countryCodeRelWarningMess").modal("show");
             }
-        }
-        else if(selectedRowData && selectedRowData.length > 0 && this.selectMultiple){
+        } else if (selectedRowData && selectedRowData.length > 0 && this.selectMultiple) {
             this.selectMultiple = false;
-            let duplicateCountryArray = []
-            for(let i = 0;i<selectedRowData.length;i++){
-                if(!this.checkIfSameRecordExist(selectedRowData[i].countryCode)){
-                    let row ={            
+            let duplicateCountryArray = [];
+            for (let i = 0;i < selectedRowData.length;i++) {
+                if (!this.checkIfSameRecordExist(selectedRowData[i].countryCode)) {
+                    let row = {
                         "acExportLicenseDetailPk": 0,
-                        "detailElsn": 0,
-                        "elsn": this.domain.currentSelectedRecord.elsn,
-                        "revision": 0,
-                        "recordType": "C",
-                        "partNumber": null,
-                        "partType": null,
-                        "loginid": "",
-                        "permission": "T",
-                        "countryCode": selectedRowData[i].countryCode,
-                        "countryName":selectedRowData[i].countryName,
-                        "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                        "dateModified": null,
-                        "whoModified": this.userData.loginId,
-                        "isUpdated":                 "T",
+                        "detailElsn":              0,
+                        "elsn":                    this.domain.currentSelectedRecord.elsn,
+                        "revision":                0,
+                        "recordType":              "C",
+                        "partNumber":              null,
+                        "partType":                null,
+                        "loginid":                 "",
+                        "permission":              "T",
+                        "countryCode":             selectedRowData[i].countryCode,
+                        "countryName":             selectedRowData[i].countryName,
+                        "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
+                        "dateModified":            null,
+                        "whoModified":             this.userData.loginId,
+                        "isUpdated":               "T",
                         // "isDeleted":                 "F"
-                    }
+                    };
                     this.countryCodeRelationList.push(row);
-                }
-                else{
+                } else {
                     duplicateCountryArray.push(selectedRowData[i].countryCode);
                 }
             }
-            if(duplicateCountryArray.length > 0){
-                this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST
+            if (duplicateCountryArray.length > 0) {
+                this.warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST;
                 this.warningMessage = this.warningMessage.replace("%1%", duplicateCountryArray.join());
                 angular.element("#countryCodeRelWarningMess").modal("show");
             }
 
-           gridSaveEditData(this.countryCodeRelationListGridContainer);
-            this.dataChangedInGrid()
+            gridSaveEditData(this.countryCodeRelationListGridContainer);
+            this.dataChangedInGrid();
             this.updateDomainRelationRecords();
         }
     }
 
-    updateDomainRelationRecords(){
-        if(this.domain.exportLicenseRelations){
-            for(let i=0;i<this.countryCodeRelationList.length;i++){
-                if(this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode){
+    updateDomainRelationRecords() {
+        if (this.domain.exportLicenseRelations) {
+            for (let i = 0;i < this.countryCodeRelationList.length;i++) {
+                if (this.countryCodeRelationList[i].acExportLicenseDetailPk == 0 && this.countryCodeRelationList[i].countryCode) {
                     this.domain.exportLicenseRelations.push(this.countryCodeRelationList[i]);
-                }
-                else if(this.countryCodeRelationList[i].acExportLicenseDetailPk > 0){
-                    this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk",this.countryCodeRelationList[i].acExportLicenseDetailPk)] = this.countryCodeRelationList[i];
+                } else if (this.countryCodeRelationList[i].acExportLicenseDetailPk > 0) {
+                    this.domain.exportLicenseRelations[this.getDomainRelationRecordIndexByGivenField("acExportLicenseDetailPk", this.countryCodeRelationList[i].acExportLicenseDetailPk)] = this.countryCodeRelationList[i];
                 }
             }
         }
     }
 
-    getDomainRelationRecordIndexByGivenField(fieldName, fieldValue){
-        for(let i=0;i<this.domain.exportLicenseRelations.length;i++){
-            if(fieldValue == this.domain.exportLicenseRelations[i][fieldName] && this.domain.exportLicenseRelations[i].recordType == "C"){
+    getDomainRelationRecordIndexByGivenField(fieldName, fieldValue) {
+        for (let i = 0;i < this.domain.exportLicenseRelations.length;i++) {
+            if (fieldValue == this.domain.exportLicenseRelations[i][fieldName] && this.domain.exportLicenseRelations[i].recordType == "C") {
                 return i;
             }
         }
         return null;
     }
 
-    checkIfSameRecordExist(valueToBeMatched){
-        for(let i=0;i<this.countryCodeRelationList.length;i++){
-            if(valueToBeMatched == this.countryCodeRelationList[i].countryCode){
+    checkIfSameRecordExist(valueToBeMatched) {
+        for (let i = 0;i < this.countryCodeRelationList.length;i++) {
+            if (valueToBeMatched == this.countryCodeRelationList[i].countryCode) {
                 return true;
             }
         }
         return false;
     }
-
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -539,8 +535,6 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         }
         return doLogout;
     }
-    
-  
 }
 
 export default ExportLicenseCountryCodeRelController;

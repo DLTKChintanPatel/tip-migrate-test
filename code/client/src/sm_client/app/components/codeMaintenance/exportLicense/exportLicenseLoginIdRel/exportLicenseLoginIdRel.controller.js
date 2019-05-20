@@ -1,4 +1,4 @@
-// LINT_TAG A6DB95AE7B0B00A0386222B69A4BAC41D6FFC0ADE5790CA7FF6548FD7D56EBC
+// LINT_TAG 2C3958CEC2469F8D1059356B97B5C653E22EA1A619FCE4A4FB016A3AC1167B15
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -339,10 +339,11 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         if (selectedRowData && !this.selectMultiple) {
             if (selectedRowData && selectedRowData[0].loginId) {
                 if (!this.checkIfSameRecordExist(selectedRowData[0].loginId)) {
-                    this.gridDataKey.loginid = selectedRowData[0].loginId;
-                    this.gridDataKey.firstname = selectedRowData[0].firstName;
-                    this.gridDataKey.lastname = selectedRowData[0].lastName;
-                    this.gridDataKey.isUpdated = "T";
+                    let idx = this.gridDataKey.dataRowIndex;
+                    let datagrid = getGridInstance(this.loginIdRelationListGridContainer);
+                    datagrid.cellValue(idx, 'loginid', selectedRowData[0].loginId);
+                    datagrid.cellValue(idx, 'firstname', selectedRowData[0].firstName);
+                    datagrid.cellValue(idx, 'lastname', selectedRowData[0].lastName);
                     this.dataChangedInGrid();
                     this.updateDomainRelationRecords();
                     this.selectMultiple = false;
@@ -389,7 +390,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
             }
             // this.selectedRelationIndex = this.loginIdRelationList.length - 1;
             // this.newRecIndex = this.selectedRelationIndex;
-            let dataGrid = getGridInstance(this.loginIdRelationListGridContainer);
+            //let dataGrid = getGridInstance(this.loginIdRelationListGridContainer);
             // dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
             this.dataChangedInGrid();
             this.updateDomainRelationRecords();
