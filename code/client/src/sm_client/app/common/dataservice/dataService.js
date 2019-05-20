@@ -1,4 +1,4 @@
-// LINT_TAG C716BD52F2451DBC2B937BCC7D9A208940277DC72350A5F5F6837EA9CDEC91CB
+// LINT_TAG 89569434F68CCC1B4C587864BF65003718089FBC71FAE70938F54DDB3DFC52EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7420,6 +7420,14 @@ class DataService {
 
     getNcValidateDispositionCodes(params) {
         return this.doPut("nc/getNcValidateDispositionCodes", params);
+    }
+
+    getPartInfo(params) {
+        return this.doPut("/SupplierManagement/getPartInfo", params);
+    }
+
+    getSupplierData(params) {
+        return this.doPut("/SupplierManagement/getSupplierData", params);
     }
 
     static factory($q, $http, restService) {
