@@ -157,7 +157,7 @@ activate() {
         }
         gridConfig['onCellClick'] = (e) => {
             $log.info('onCellClick', e);
-            if(e.column.dataField == "commRefNum" || e.column.dataField == "supplierStatus"){
+            if(e.column && (e.column.dataField == "commRefNum" || e.column.dataField == "supplierStatus")){
                 let dataGrid = getGridInstance(this.smCommodityGridContainer);
                 dataGrid.selectRows(e.key);
             }
@@ -368,7 +368,7 @@ activate() {
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
-        this.smCommodityGridData = this.dataService.getCommodityStatusList(commodityRequestDTO)
+        this.dataService.getCommodityStatusList(commodityRequestDTO)
         .then(data => {
             $log.info('Received: ', data);
             if (data.data.message) {
