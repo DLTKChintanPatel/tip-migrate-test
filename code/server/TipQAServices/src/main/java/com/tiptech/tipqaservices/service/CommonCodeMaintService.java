@@ -1,4 +1,4 @@
-// LINT_TAG 854DB237F3E8E76419BDB2B829280775CD18EEA609CB5662A902A1CF8CC1BF76
+// LINT_TAG 945CC371377278F46BEF242AE04AF09B28AFA9682C3B01B42DA48D89DFBD0624
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3117,9 +3117,16 @@ public class CommonCodeMaintService {
 
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
             } else {
+                GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(gtCommToCritRequest.getCritCode(), businessUnits);
+                if(comCrit == null) {
+                    response.setMessage("ENTER_A_VALID_CRITERIA_CODE");
+                    return response;
+                }
                 if(gtCommToCritRequest.isIsNew()) {
                     gtCommToCrit = new GtCommToCrit(0, commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
+                } else if(gtCommToCritRequest.isIsDeleting()){
+                    gtCommCritDAO.deleteObject(gtCommToCrit);
                 } else {
                     // PropertyHelper.copyProperties(gtCommToCritRequest, gtCommToCrit);
                     gtCommToCrit.setCommRefNum(commRefNum);
