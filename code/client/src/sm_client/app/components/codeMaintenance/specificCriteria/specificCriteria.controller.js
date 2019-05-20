@@ -1,4 +1,4 @@
-// LINT_TAG D4B17CF127951144C1B7DD095551A8DC20F64922313BCED8C7F19607F130756C
+// LINT_TAG 8116AAAD6D4A2A08EE8AB7DE812803F15F0BD6C523D7B152E8115CB7C88F44F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -661,13 +661,22 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     refreshQueryResultGrid() {
-        setTimeout(getGridInstance(this.specCritWizListGridContainer).refresh(), 50);
+        setTimeout(() => {
+            getGridInstance(this.specCritWizListGridContainer).refresh();
+            setTimeout(() => {
+                getGridInstance(this.specCritWizListGridContainer).updateDimensions();
+            }, 100);
+        }, 50);
     }
 
     refreshCopyCritResultGrids() {
         setTimeout(function() {
             getGridInstance(this.newSpecCritGridContainer).refresh();
             getGridInstance(this.prevSpecCritGridContainer).refresh();
+            setTimeout(() => {
+                getGridInstance(this.newSpecCritGridContainer).updateDimensions();
+                getGridInstance(this.prevSpecCritGridContainer).updateDimensions();
+            }, 100);
         }, 50);
     }
 
