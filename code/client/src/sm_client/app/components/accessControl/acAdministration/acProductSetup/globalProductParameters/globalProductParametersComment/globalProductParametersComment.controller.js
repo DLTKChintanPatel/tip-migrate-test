@@ -1,4 +1,4 @@
-// LINT_TAG 5EAAF132C52FF3BC55CEB7D73662EB5BAD6A8C2FBA4CC464894C2C397DC85522
+// LINT_TAG E78A3116AEB46B9AB080174418475C86FCE120EAC014D4AAE1CE2453255AC21B
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -27,29 +27,31 @@ class globalProductParametersCommentController extends globalProductParametersCo
 
         let self = this;
 
-        $scope.$on( 'RECORD_SAVED', function ( event, arg ) {
+        $scope.$on('RECORD_SAVED', function (event, arg) {
             self.populateComment(self);
-        } );
+        });
+
+        $scope.$on('HISTORY_RECORD_CHANGED', () => {
+            self.populateComment(self);
+        });
 
         this.populateComment(this);
     }
-    
+
     populateComment(self) {
-        if ( self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.commentsMtsn && self.domain.currentSelectedRecord.commentsMtsn > 0 ) {
+        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.commentsMtsn && self.domain.currentSelectedRecord.commentsMtsn > 0) {
             // hard coded businessunit of '???' as gSetup doesn't have a business unit
             let params = {
                 "moduleType":   "AC",
-                "rStatus":      "A",
                 "mtsn":         self.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": "???"
             };
-            this.globalProductParametersCommentService.getMemoText( params ).then( data => {
+            this.globalProductParametersCommentService.getMemoText(params).then(data => {
                 $log.info("getMemoText: ", data);
                 self.domain.currentSelectedRecord.isCommentsUpdating = false;
                 self.domain.currentSelectedRecord.commentsText = data.memoHtml;
                 self.domain.currentSelectedRecordOriginal.commentsText = data.memoHtml;
-            } );
-            
+            });
         } else {
             self.domain.currentSelectedRecord.commentsText = "";
             self.domain.currentSelectedRecordOriginal.commentsText = "";
@@ -57,7 +59,7 @@ class globalProductParametersCommentController extends globalProductParametersCo
     }
 
     getEditorConfig() {
-        let self = this; 
+        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
@@ -65,16 +67,16 @@ class globalProductParametersCommentController extends globalProductParametersCo
             $log.info('onContentReady');
             let instance = e.component;
             let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', function(delta, oldDelta, source) {
+            quillInstance.on('text-change', function (delta, oldDelta, source) {
                 if (source == 'user') {
                     self.domain.currentSelectedRecord.isCommentsUpdating = true;
                     self.domain.recordIsEdited();
                 }
             });
-        }
+        };
         editorConfig.bindingOptions = {
-            value: 'vm.domain.currentSelectedRecord.commentsText'
-        }
+            "value": 'vm.domain.currentSelectedRecord.commentsText'
+        };
         return editorConfig;
     }
 
@@ -82,7 +84,6 @@ class globalProductParametersCommentController extends globalProductParametersCo
         self.domain.currentSelectedRecord.attachmentGrp = attachGrp;
         self.domain.recordIsEdited();
     }
-
 }
 
 export default globalProductParametersCommentController;

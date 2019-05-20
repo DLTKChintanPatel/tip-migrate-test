@@ -1,4 +1,4 @@
-// LINT_TAG C910B1380BA133B923C1B6139DD101AF164C5B519411EB87D08CCB782F3510
+// LINT_TAG A7811E9774194EB1A7B75C01A25F71FB6EB92060FE07FAD8EFD9594ECA2D6361
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,14 +13,16 @@ import globalProductParametersActivation from './globalProductParametersActivati
 import globalProductParametersCompanySetup from './globalProductParametersCompanySetup/globalProductParametersCompanySetup';
 import globalProductParametersPasswordRequirements from './globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements';
 import globalProductParametersComment from './globalProductParametersComment/globalProductParametersComment';
+import globalProductParametersHistory from './globalProductParametersHistory/globalProductParametersHistory';
 
 let globalProductParameters = angular.module( 'app.globalproductparameters', [
     'ui.router',
     'ui.bootstrap',  
-    globalProductParametersActivation.name , 
+    globalProductParametersActivation.name, 
     globalProductParametersCompanySetup.name,
     globalProductParametersPasswordRequirements.name,
-    globalProductParametersComment.name
+    globalProductParametersComment.name,
+    globalProductParametersHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
