@@ -1,4 +1,4 @@
-// LINT_TAG F54E4E377179F650172B42B94446485D23B39E0275E9B82559166F70CD001CE3
+// LINT_TAG 8F6D05E5DA4AF37AC7AA7C58CC341254CFECAF8D020EAF2E90647C13942ED828
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,6 +54,10 @@ class GlobalProductParametersController extends ComponentController {
                 } else {
                     this.domain.setCurrentSelected(result.data);
                     this.Scope.$broadcast('RECORD_SAVED');
+                    if (this.domain.historyVisible) {
+                        this.domain.historyGridData.unshift(result.data);
+                        this.domain.currentRecordIndex = 0;
+                    }
                     this.domain.saveCancel();
                 }
             } );
