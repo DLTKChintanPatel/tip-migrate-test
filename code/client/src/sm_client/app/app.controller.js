@@ -2203,16 +2203,16 @@ class AppController extends ComponentController {
                         "ul":       [ {
                             "li": [
                                 {
-                                    "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1006'),
+                                    "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1007'),
                                     "name":       lang.INVENTORY_STATUS,
                                     "url":        "app.codemaintenance.inventorystatus.inventorystatuslist",
-                                    "accessType": this.userData.menuAccessMap.TCMfrmInventoryStatus1006 ?  this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType : 'N'
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007')
                                 },
                                 {
-                                    "isVisible":  this.userCanViewPage('TCMfrmAllocationStatus1006'),
+                                    "isVisible":  this.userCanViewPage('TCMfrmAllocationStatus1007'),
                                     "name":       lang.ALLOCATION_STATUS,
                                     "url":        "app.codemaintenance.allocationstatus.allocationstatuslist",
-                                    "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1006')
+                                    "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1007')
                                 }
                             ]
                         } ]

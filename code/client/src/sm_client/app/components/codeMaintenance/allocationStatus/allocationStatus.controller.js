@@ -39,7 +39,7 @@ class AllocationStatusController extends ComponentController {
             this.domain.clear();
         }
 
-        this.readOnly = this.userData.menuAccessMap.TCMfrmAllocationStatus1006.accessType == 'E' ? false : true;
+        this.readOnly = this.userData.menuAccessMap.TCMfrmAllocationStatus1007.accessType == 'E' ? false : true;
     }
 
     prevRecord() {

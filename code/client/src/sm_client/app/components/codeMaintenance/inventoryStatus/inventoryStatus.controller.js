@@ -11,7 +11,7 @@ class InventoryStatusController extends ComponentController {
         this.scope = $scope;
         this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryStatusService = inventoryStatusService;
-        this.readOnly = this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType == 'E' ? false : true;
+        this.readOnly = this.userData.menuAccessMap.TCMfrmInventoryStatus1007.accessType == 'E' ? false : true;
     }
 
     firstRecord() {
