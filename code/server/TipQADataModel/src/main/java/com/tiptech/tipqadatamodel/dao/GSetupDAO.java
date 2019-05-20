@@ -1,10 +1,13 @@
-// LINT_TAG ABBB29B04CED0FDACA4C01E82C3692C393FCD357153E2A36B4A1207618A2E949
+// LINT_TAG BBE1D493DD7FF7E4CBC858419CAD1F69F923813663839D640295001E30B3A523
 
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.DbVersionInfo;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -40,10 +43,21 @@ public class GSetupDAO extends BaseDAO {
     public List<GSetup> getGSetupHist() {
         Session session = sessionFactory.getCurrentSession();
         
-        Criteria cr = session.createCriteria(GSetup.class)
-        .addOrder(Order.desc("gsetupSn"));
+        DbVersionInfo versionInfo = new DbVersionInfo();
+        String vi = versionInfo.getDatabaeVersionInfo(session);
         
-        List<GSetup> result = cr.list();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSetup> criteria = builder.createQuery(GSetup.class);
+        Root<GSetup> root = criteria.from(GSetup.class);
+        
+        criteria.orderBy(builder.desc(root.get("gsetupSn")));
+        
+        List<GSetup> result = session.createQuery(criteria).getResultList();
+        
+        for(GSetup item : result) {
+            item.setDbVersionInfo(vi);
+        }
+        
         return result;
     }
     
