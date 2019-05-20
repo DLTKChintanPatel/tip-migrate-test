@@ -1,17 +1,16 @@
+// LINT_TAG 62F5D4C7C6A98B55F811A6933174D495BE91CD9D93AF78A8B5088E85F1A3361F
 export const protocol = 'ws';
 export const baseURL = 'localhost:8080/TipQAWeb/connect';
-import Stomp from 'stompjs'
+import Stomp from 'stompjs';
 
 export class NotificationService {
-
     constructor() {
         const s = new WebSocket(`${protocol}://${baseURL}`);
         s.onerror = () =>         {
             this.connect();
-        }
+        };
         s.onclose = () => {
-            this.connect()
-
+            this.connect();
         };
         this.ws = Stomp.over(s);
         this.connected = false;
@@ -25,36 +24,33 @@ export class NotificationService {
             this.connected = true;
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
-                this.topicSubscribe(
-                    this.TopicSubscibers[i].topic,
-                    this.TopicSubscibers[i].scope)
+                this.topicSubscribe(this.TopicSubscibers[i].topic,
+                    this.TopicSubscibers[i].scope);
             }
         });
     }
 
     subscribe(topic, scope) {
-        this.TopicSubscibers.push({ topic: topic, scope: scope });
+        this.TopicSubscibers.push({ "topic": topic, "scope": scope });
         if (this.connected) {
             this.topicSubscribe(topic, scope);
         }
-
     }
 
     topicSubscribe(topic, scope) {
-
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
             scope.onNotificationArrived(JSON.parse(data.body));
-        })
+        });
         let sub = this.getSubscription(topic, scope);
-        if(sub){
+        if (sub) {
             sub.subscriptionId = subscriptionId;
         }
     }
 
     unsubscribe(topic, scope) {
         let sub = this.getSubscription(topic, scope);
-        if(sub && sub.subscriptionId){
-            sub.subscriptionId.unsubscribe(subscriptionId.id);
+        if (sub && sub.subscriptionId) {
+            sub.subscriptionId.unsubscribe(sub.subscriptionId.id);
         }
     }
 
@@ -69,6 +65,6 @@ export class NotificationService {
     }
 
     static factory() {
-        return new NotificationService
+        return new NotificationService();
     }
 }
