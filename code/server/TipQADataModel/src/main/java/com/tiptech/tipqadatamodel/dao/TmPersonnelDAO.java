@@ -1,4 +1,4 @@
-// LINT_TAG 1816B82B71799B9EB444AB324483279450A7F2BFB49AE3115EA6A0E0D6757A82
+// LINT_TAG EBEFB7DAEB88E24EBCC8374038A02B977AFE1B89ACFE840DB4525CE481F4F82F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -482,6 +486,30 @@ public class TmPersonnelDAO {
         TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
         session.detach(tmPersonnel);
         return tmPersonnel;
+    }
+    
+    public TmPersonnel getTmPersonnelToCheckValidation(String personnelId, String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPersonnel> criteria = builder.createQuery(TmPersonnel.class);
+        Root<TmPersonnel> root = criteria.from(TmPersonnel.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        
+        if(personnelId != null) {
+            predicates.add(builder.equal(root.get("personnelId"), personnelId));
+        } else {
+            predicates.add(builder.isNull(root.get("personnelId")));
+        }
+        
+        if(loginid != null) {
+            predicates.add(builder.equal(root.get("loginid"), loginid));
+        } else {
+            predicates.add(builder.isNull(root.get("loginid")));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        TmPersonnel personnel = session.createQuery(criteria).uniqueResult();
+        return personnel;
     }
     
     public TmPersonnelBum getTmPersonnelBumRecordByPk(long tmPersonnelBumPk) {
