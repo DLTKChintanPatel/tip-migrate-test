@@ -212,16 +212,19 @@ public class Administration extends ApplicationKeywords {
 		try {
 
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-pristine ng-untouched ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty']";
+					+ "']/..//div[@role='checkbox']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("true")) {
 				clickOn(checkBox);
 			}
-
+			
+			else {
+				testStepInfo("Already Checkbox is unchecked");
+			}
 		} catch (Exception e) {
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-valid dx-checkbox dx-widget ng-not-empty ng-dirty ng-valid-parse ng-touched']";
+					+ "']/..//div[@role='checkbox']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
@@ -231,22 +234,46 @@ public class Administration extends ApplicationKeywords {
 		}
 
 	}
+	
+	public void clickOnCountryCodeActiveCheckboxtoMakeInactive(String fieldName) {
+		String checkboxs = "checkbox#xpath=//span[@class='dx-checkbox-text'][text()='"+fieldName+"']/ancestor::div[@role='checkbox']";
+		String checkBox = " Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName +"']/parent::div/span[@class='dx-checkbox-icon']";
+		try {
 
+			String activeCheckbox = findWebElement(checkboxs).getAttribute("aria-checked");
+			if (activeCheckbox.equals("true")) {
+				clickOn(checkBox);
+			}
+			else {
+				testStepInfo("Already Checkbox is unchecked");
+
+			}
+
+		} catch (Exception e) {
+			testStepInfo(fieldName+" is not displayed");
+		}
+
+	}
+
+
+	
 	public void clickOnInActiveCheckboxtoMakeActive(String fieldName) {
 
 		try {
 
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-valid dx-checkbox dx-widget ng-not-empty ng-dirty ng-valid-parse ng-touched']";
+					+ "']/..//div[@role='checkbox']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
 				clickOn(checkBox);
+			}else{
+				testStepInfo("Already Checkbox is checked");
 			}
 
 		} catch (Exception e) {
 			String checkBox = " Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
-					+ "']/..//div[@class='ng-pristine ng-untouched ng-valid dx-checkbox dx-checkbox-checked dx-widget ng-not-empty']";
+					+ "']/..//div[@role='checkbox']";
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("true")) {
@@ -256,6 +283,25 @@ public class Administration extends ApplicationKeywords {
 		}
 	}
 
+	public void clickOnCountryCodeInActiveCheckboxtoMakeActive(String fieldName) {
+		String checkboxs = "checkbox#xpath=//span[@class='dx-checkbox-text'][text()='"+fieldName+"']/ancestor::div[@role='checkbox']";
+		String checkBox = " Checkbox#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldName +"']/parent::div/span[@class='dx-checkbox-icon']";
+		try {
+
+			String activeCheckbox = findWebElement(checkboxs).getAttribute("aria-checked");
+			
+			if (activeCheckbox.equals("false")) {
+				clickOn(checkBox);
+			}else {
+				testStepInfo("Already Checkbox is checked");
+
+			}
+
+		} catch (Exception e) {
+			testStepFailed(fieldName+" checkbox is not displayed");
+		}
+	}
+	
 	public String clickOnExistingColumn(String id,String headerName, String expectedResult) {
 		String ColumnField = null;
 		String actualResult = null;
@@ -1704,12 +1750,12 @@ return actualResult;
 
 	public void verifyButtonisDisplayed(String buttonName) {
 
-		String buttonNameXpath = "" + buttonName + " Button#xpath=//button[contains(text(),'" + buttonName + "')]";
-		moveToElement(buttonNameXpath);
+//		String buttonNameXpath = "" + buttonName + " Button#xpath=//button[contains(text(),'" + buttonName + "')]";
+//		moveToElement(buttonNameXpath);
 		try {
-			String buttonTitleXpath = "" + buttonName + " Button#xpath=//button[contains(@title,'" + buttonName + "')]";
-			moveToElement(buttonNameXpath);
-			if (isElementDisplayed(buttonNameXpath) || isElementDisplayed(buttonTitleXpath)) {
+			String buttonTitleXpath = "" + buttonName + " Button#xpath=//button[contains(@title,'" + buttonName + "')] | //button[contains(text(),'" + buttonName + "')]";
+			moveToElement(buttonTitleXpath);
+			if (isElementDisplayed(buttonTitleXpath)) {
 				testStepPassed("[" + buttonName + "] button is available");
 			} else {
 				testStepFailed("[" + buttonName + "] button is not available");
@@ -3564,13 +3610,13 @@ return actualResult;
 			String activeCheckbox = findWebElement(checkBox).getAttribute("value");
 
 			if (activeCheckbox.equalsIgnoreCase("true")) {
-				testStepPassed(fieldName + "checkbox is been defaultly Checked");
+				testStepPassed(fieldName + " checkbox is been defaultly Checked");
 			} else {
-				testStepFailed(fieldName + "checkbox is not been defaultly Checked");
+				testStepFailed(fieldName + " checkbox is not been defaultly Checked");
 			}
 
 		} catch (Exception e) {
-			testStepFailed(fieldName + "checkbox is not been defaultly Checked");
+			testStepFailed(fieldName + " checkbox is not been defaultly Checked");
 		}
 
 	}
@@ -7247,4 +7293,78 @@ public void verifyPopupMessage(String inputField, String popupMessages) {
 	}
 }
 
+public void verifycountryCodeCheckboxStatusisFalse(String fieldName) {
+	String checkbox = null;
+	try {
+		String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
+		 checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
+		 explicitWait(checkboxStatus);
+		if (checkbox.equals("false")) {
+			testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
+		} else {
+			testStepFailed(fieldName + " checkbox status was expected to be false but is not.");
+		}
+	} catch (Exception e) {
+		testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
+	}
+}
+
+public void verifycountryCodeCheckboxStatusisTrue(String fieldName) {
+	String checkbox = null;
+	try {
+		String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
+		 checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
+		if (checkbox.equals("true")) {
+			testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
+		} else {
+			testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
+		}
+	} catch (Exception e) {
+		testStepFailed(fieldName + " checkbox status was expected to be " + checkbox + " but is not.");
+	}
+}
+
+public void deleteExistingRow(String headerName, String expectedResult, String id, String pageID) {
+	boolean flag = false;
+	String actualResult = null;
+	String desiredCell = null;
+	
+	try {
+		String tablexpath = "table path#xpath=//div[@id='" + id + "']";
+		explicitWait(tablexpath);
+		int coloumnheaderIndex = getTableColumnIndex(tablexpath, tableHeader, headerName);
+		WebElement table = findWebElement(tablexpath);
+		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+		if (!tableRows.isEmpty()) {
+			// int rowindex = tableRows.size();
+			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
+			for (WebElement tableRow : tableRows) {
+				actualResult = tableRow
+						.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+								+ rowindex + "]/td[" + coloumnheaderIndex + "]"))
+						.getText();
+				if (actualResult.contains(expectedResult)) {
+					desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+							+ rowindex + "]/td[2]";
+					clickOn(desiredCell);
+					waitTime(2);
+					clickOnConfigurationButton("Delete", pageID);
+					clickonDeletePopupButton("Delete Record?", "Yes");
+					testStepPassed("" + actualResult+ " is delete from existing column ");
+					flag = true;
+					break;
+				}
+			}
+		} else {
+			testStepFailed("No data present in the column");
+		}
+		if (!flag) {
+			testStepFailed("Unable to delete  " + headerName + " : " + expectedResult
+					+ " because it is not displayed in the table.");
+		}
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+}
 }

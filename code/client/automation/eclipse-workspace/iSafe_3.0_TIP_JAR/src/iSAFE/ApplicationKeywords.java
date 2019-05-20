@@ -355,7 +355,7 @@ public class ApplicationKeywords extends GenericKeywords {
 		try {
 			String buttonXpath = "" + buttonName + " Button#xpath=//button[normalize-space(text())='" + buttonName + "']";
 			if (isElementDisplayed(buttonXpath)) {
-				clickOn(buttonXpath);
+				clickOnSpecialElement(buttonXpath);
 			} else {
 				testStepFailed("[" + buttonName + "] button is not available");
 			}
@@ -1112,7 +1112,7 @@ public void checkHeaderValueisPresent(String id,int columnIndex,String ApprovalN
 	list = driver.findElements(By.xpath("//div[@id='"+id+"']//div[@class='dx-datagrid-headers']//tr[contains(@class,'header-row')]/td["+columnIndex+"]//ancestor::div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]"));
 	int columnValuesize = list.size();
 	for(int i=0;i<columnValuesize;i++)
-	{
+	{	waitTime(2);
 		eL.add(list.get(i).getText());
 	}
 	for(int j =0;j<columnValuesize;j++)
