@@ -1,4 +1,4 @@
-// LINT_TAG F7F372EA0995742C0E9C470BDD328166F4740F523EAB0F364B373CF414987A55
+// LINT_TAG 4A4611CE1EE64AA4F35DEF4C7584C931D2257F8A23A9F4F06535E38CE40C5E65
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -105,6 +105,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
