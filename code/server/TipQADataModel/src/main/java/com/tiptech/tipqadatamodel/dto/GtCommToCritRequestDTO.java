@@ -1,3 +1,4 @@
+// LINT_TAG BE763F51AF706AF94DD3AD8E9C25911B6CC689C88D0CF602A827F9E6CDD6E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,15 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
      private Long critCodeOrder;
      private String businessUnit;
      private boolean isNew;
+     private boolean isDeleting;
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
+    }
 
     public void setCommRefNum(String commRefNum) {
         this.commRefNum = commRefNum;
