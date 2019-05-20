@@ -1,4 +1,4 @@
-// LINT_TAG 8116AAAD6D4A2A08EE8AB7DE812803F15F0BD6C523D7B152E8115CB7C88F44F1
+// LINT_TAG D6F660854B695A117EB1458863FE39ACF725D22D08977C673A62E60E25057D2F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -670,7 +670,7 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     refreshCopyCritResultGrids() {
-        setTimeout(function() {
+        setTimeout(() => {
             getGridInstance(this.newSpecCritGridContainer).refresh();
             getGridInstance(this.prevSpecCritGridContainer).refresh();
             setTimeout(() => {
@@ -799,6 +799,7 @@ class SpecificCriteriaController extends ComponentController {
                 setTimeout(() => {
                     angular.element("#fndContResults").trigger('click');
                 }, 100);
+                this.refreshCopyCritResultGrids();
             }
         });
     }
