@@ -1,4 +1,4 @@
-// LINT_TAG 191B7E648E280E40089137C70039712A00B01CA578FB6AA978D5301521BAFC0B
+// LINT_TAG 7240E89DDFC37B37053841BA7D40F6CE110FDF3B41D7032F30988BC1C96B0542
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,6 +156,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -298,6 +299,9 @@ public class ShopFloorService {
 
     @Autowired
     private RoutingCodeService routingCodeService;
+
+    @Autowired
+    private ValidationService validationService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -590,8 +594,29 @@ public class ShopFloorService {
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
             List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(specificInstructionToSave.getBusinessUnit());
-            
-            
+            if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getOperationCode()) && !"N/A".equals(request.getSnSpecificInstruction().getOperationCode())
+                    && validationService.validateOperation(specificInstructionToSave.getOperationCode(),
+                        userInfo.getBusinessUnit(),
+                        ValidationType.Validation,
+                        EnumTypes.MODULE_NAME.SFE,
+                        "F",
+                        null).isIsSuccessful() != true) {
+                    response.setMessage("WARNING_ENTER_VALID_OPERATION_CODE");
+                    return response;
+            }
+            if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getPartNumber())&& !"N/A".equals(request.getSnSpecificInstruction().getPartNumber())
+                    && validationService.validatePartNumber(specificInstructionToSave.getPartNumber(),
+                        userInfo.getBusinessUnit()).isIsValid() != true) {
+                    response.setMessage("INVALID_PART_NUMBER");
+                    return response;
+            }
+            if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getWorkOrder()) && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())
+                    && validationService.validateWorkOrder(specificInstructionToSave.getWorkOrder(),
+                        userInfo.getBusinessUnit(), ValidationType.Validation).isIsSuccessful() != true) {
+                    response.setMessage("ENTER_VALID_WORK_ORDER");
+                    return response;
+            }
+
             if(!isNull(specificInstructionToSave.getSnSpecInstructionsPk()) && specificInstructionToSave.getSnSpecInstructionsPk() != 0) {
                 SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
@@ -749,7 +774,7 @@ public class ShopFloorService {
         
         //setting view 0
         List<SFEInstructionDTO> instData = response.getInstructionData();
-        if(instData.size() > 1){
+        if(instData.size() > 0){
            SFEInstructionConcatenatedDTO concat = new SFEInstructionConcatenatedDTO();
            for(SFEInstructionDTO data : instData) {
                 concat.setAttatchmentGrp(data.getAttachmentGrp());
