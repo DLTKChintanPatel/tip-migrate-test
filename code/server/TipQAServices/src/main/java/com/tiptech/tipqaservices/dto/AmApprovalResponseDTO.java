@@ -1,4 +1,4 @@
-// LINT_TAG 867ADE9D7444B7821234175CF766A75D4148B3D579F0B8C1D22C40DEF93406B5
+// LINT_TAG CD7D1AD18F7E68098D44B2278C138999A4C051E1E6717A702EA545B71ADA85D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,8 +23,12 @@ public class AmApprovalResponseDTO extends BaseDTO {
     private String businessUnit;
     private String auditApproved;
     private String whoApproved;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateApproved;
     private String whoModified;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModified;
 
     public AmApprovalResponseDTO() {
