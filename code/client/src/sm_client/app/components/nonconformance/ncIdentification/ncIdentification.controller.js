@@ -1,4 +1,4 @@
-// LINT_TAG 85418713FE7F9913370F2CF84CB841C99D618E0D3EF89CFB930E7906EE64ABB9
+// LINT_TAG DE4FD9F4EFE79C4B00A28E0A4D47FCB772C027FC9FCD39F3A093BE7F0059240
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -2633,6 +2633,7 @@ class NcIdentificationController extends NonconformanceController {
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
+            "maxlength":               15,
             "bindValue":               "ncReferenceDoc",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       false,
