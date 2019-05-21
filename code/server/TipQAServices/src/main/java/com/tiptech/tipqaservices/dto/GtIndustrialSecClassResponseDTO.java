@@ -1,4 +1,4 @@
-// LINT_TAG 57E3C5791BBAB87B955825D543952FAC3221B6525F6D3BF9BFD9ECF5B6294730
+// LINT_TAG E8346403AB54DCAD3EFF80982225A2233A0A363D0DD549CC9559C43231ECF1B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -18,6 +23,26 @@ public class GtIndustrialSecClassResponseDTO extends BaseDTO{
      private String industrialSecClassDesc;
      private String businessUnit;
      private String status;
+      private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
     public String getIndustrialSecClass() {
         return industrialSecClass;
