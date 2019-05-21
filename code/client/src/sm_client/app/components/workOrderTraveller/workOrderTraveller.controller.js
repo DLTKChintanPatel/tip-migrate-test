@@ -1,4 +1,4 @@
-// LINT_TAG B8F333C6CB9BFFD4F2AE204EE4D81A9DD1CCC730FA6BAF9DF05A061F2C8A599C
+// LINT_TAG F5E2EDB78B02A204CF626F5E0B7AC82EF92FEA407FF4EF8ABD9341DFDBDB7D54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -19,6 +19,20 @@ class workOrderTravellerController extends ComponentController {
         this.record.dateCreatedFrom = null;
         this.record.dateCreatedTo = null;
         this.activate();
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("transfer tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     openPartNumberFindForm() {
@@ -124,7 +138,6 @@ class workOrderTravellerController extends ComponentController {
         params.woRoutingTemplate = this.record.woRoutingTemplate ? this.record.woRoutingTemplate : "";
         return params;
     }
-
 }
 
 export default workOrderTravellerController;
