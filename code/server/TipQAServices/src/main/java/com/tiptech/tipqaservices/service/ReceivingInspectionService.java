@@ -1,4 +1,4 @@
-// LINT_TAG 1DB6F96AACDA9E213F796989A331E6DAA2C936B023CD94319C04B02C7960810
+// LINT_TAG 11F28BFFA669D48A8145CDB98072D86FE54EFA547AA37D8726ADA99DB315C834
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1734,6 +1734,7 @@ public class ReceivingInspectionService {
             }
             riRecord.setInspStatus("S"); //Started
             riRecord.setDateInsp(now);
+            riRecord.setStartedBy(userInfo.getLoginId());
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setWhoModified(userInfo.getLoginId());
 
@@ -2727,7 +2728,7 @@ public class ReceivingInspectionService {
         } else {
             riRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
         }
-
+        
         List<String> ignore = new ArrayList<>();
         ignore.add("riRecordPk");
         ignore.add("risn");
@@ -2780,6 +2781,9 @@ public class ReceivingInspectionService {
 
         if(message.length() == 0) {
             riRecord.setWhoModified(userInfo.getLoginId());
+            if(isNew) {
+                riRecord.setDateCreated(utilDAO.getDBCurrentDate());
+            }
 
             receivingDAO.saveRiRecord(session, riRecord);
 

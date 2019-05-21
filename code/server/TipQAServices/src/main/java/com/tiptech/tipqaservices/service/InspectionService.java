@@ -1,4 +1,4 @@
-// LINT_TAG 5A5A66BCE3DB144BC84FD478EA6F73EE2C3C827E5DC0581888A66F2418D0A3F4
+// LINT_TAG 2F204BDF9E731796EF20C563D4545AF59B76EFF71CD931E35F8D81E4A2A3CBF0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -151,7 +151,6 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
-import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
@@ -538,7 +537,7 @@ public class InspectionService {
         return response;
     }
     
-    public IPSetupResponseDTO getIPSetup(IPSetupRequestDTO req) throws Exception {
+    public IPSetupResponseDTO getIPSetup() throws Exception {
         
         IPSetupResponseDTO response = new IPSetupResponseDTO();
         
@@ -3937,6 +3936,8 @@ public class InspectionService {
                 ipCritRecord.setIpCriteriaPk(0);
                 ipCritRecord.setBusinessUnit(request.getBusinessUnit());
                 ipCritRecord.setCritRev(new Long(1));
+                ipCritRecord.setWhoModified(userInfo.getLoginId());
+                ipCritRecord.setCritDate(dateUtils.getCurrentDBDate());
                 ipCritRecord.setIsInstTextRevised("F");
                 ipCritRecord.setIsReviewTextRevised("F");
                 inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true);

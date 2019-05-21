@@ -1,4 +1,4 @@
-// LINT_TAG 5D767F31A678652740862ED34045C4C163E45026C89DF2F410B32E6979E43B07
+// LINT_TAG B02C6BD6CBB163B79C59AFDE294FBDAE2BD0EBE1BEAF7822A0F14482BADB76E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1815,7 +1815,18 @@ public class AuditService {
     public GetPartGroupResponseDTO getPartGroupForPartGroupToCommonInAudit(GetPartGroupForAMRequestDTO request){
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+            if(request.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(userInfo.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        }
         List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
         response.setPartGroupList(partGroupList);
         return response;
@@ -2940,7 +2951,18 @@ public class AuditService {
     
     public GetAmProccessCodeListResponseDTO getAmProccessCodeListList(GetAmProccessCodeListRequestDTO req){
         GetAmProccessCodeListResponseDTO response = new GetAmProccessCodeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+            if(req.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(userInfo.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        }
         List<GProcessCodes> processCodeList = criteriaDAO.getAmProcessCode(req.getProcessCode(), req.getDescription(), businessUnitList);
         response.setProcessCodeList(processCodeList);
         return response;

@@ -1,3 +1,4 @@
+// LINT_TAG 765E445DA3A8BF786AABE230FFF39FBC3F80134A3EEA5914C0D10B32304C3E70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,10 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class GItemMasterPartInfoRequestDTO {
-    
+    @JsonProperty(value="partNumber")
     private String partNumber;
     private String businessUnit;
     private String masterBusinessUnit;

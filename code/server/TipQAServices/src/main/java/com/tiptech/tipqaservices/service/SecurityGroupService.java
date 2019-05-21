@@ -1,4 +1,4 @@
-// LINT_TAG 1638B0C19043ABCE4615AC6806C89DE0632523DB2E727557BB83D125CF69C0F7
+// LINT_TAG DD288C90B326124D4D979473ECC52F57FC42776AB3E1C5E9E3BBBE6AD48B5EF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -174,7 +175,10 @@ public class SecurityGroupService {
             }
             if(StringHelper.isNullorEmpty(response.getMessage())) {
                 secGrpExt = securityGroup.getAcSecurityGroupExt();
-                String[] excludedProperties = {"acSecurityGroupPk"};   
+                Set<String> nullProps = PropertyHelper.getNullPropertyNamesSet(securityGroupDto);
+                nullProps.add("acSecurityGroupPk");
+                String[] excludedProperties = new String[nullProps.size()];
+                excludedProperties = nullProps.toArray(excludedProperties);
                 PropertyHelper.copyProperties(securityGroupDto, securityGroup, excludedProperties);
                 if ( secGrpExt == null) {
                     secGrpExt = new AcSecurityGroupExt();

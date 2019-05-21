@@ -17,7 +17,7 @@
       </column>
     </property>
     <property name="processDesc" type="string">
-      <column length="60" name="PROCESS_DESC">
+      <column length="80" name="PROCESS_DESC">
         <comment>Process Code Description : an explanation of the process code.</comment>
       </column>
     </property>

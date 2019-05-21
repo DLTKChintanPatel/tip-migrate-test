@@ -932,24 +932,79 @@ public class CriteriaDAO extends BaseDAO{
     }
     
     public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCommCrit.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        StringBuilder sb = new StringBuilder();    
+        sb.append(" Select crit.* FROM AM_COMM_CRIT crit \n " +
+                " INNER JOIN (SELECT CRIT_CODE, MAX(CRIT_REV) as maxRev \n" +
+                " FROM AM_COMM_CRIT \n" +
+                " GROUP BY CRIT_CODE) groupedRec \n" +
+                " ON groupedRec.CRIT_CODE = crit.CRIT_CODE \n" +
+                " AND groupedRec.maxRev = crit.CRIT_REV \n" + 
+                " WHERE 1 = 1 \n" + 
+                " AND crit.BUSINESS_UNIT IN :businessUnitList \n");
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
-               cr.add(Restrictions.like("critCode", critCode));
+                sb.append(" AND crit.CRIT_CODE like :critCode \n");
            }else{
-               cr.add(Restrictions.eq("critCode", critCode));
+               sb.append(" AND crit.CRIT_CODE = :critCode \n");
            }
         }
         if(!isNullorEmpty(critDesc)){
            if(critDesc.contains("%") || critDesc.contains("_")){
-               cr.add(Restrictions.like("critDesc", critDesc));
+               sb.append(" AND crit.CRIT_DESC like :critDesc \n");
            }else{
-               cr.add(Restrictions.eq("critDesc", critDesc));
+               sb.append(" AND crit.CRIT_DESC = :critDesc \n");
            }
         }
-        List<AmCommCrit> response = cr.list();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameterList("businessUnitList", businessUnits);
+            
+        if(!isNullorEmpty(critCode)){
+            query.setParameter("critCode", critCode);
+        }
+        if(!isNullorEmpty(critDesc)){ 
+            query.setParameter("critDesc", critDesc);
+        }
+        
+        List<Object[]> qlist = query.list();
+        List<AmCommCrit> response = new ArrayList<>();
+        for ( Object item[] : qlist ){
+            AmCommCrit crit = new AmCommCrit();
+            crit.setCritSn(((Number) item[0]).longValue() );
+            crit.setCritCode((String) item[1] );
+            crit.setCritDesc((String) item[2] );
+            crit.setCritRev(((Number) item[3]).longValue() );
+            crit.setCritDate((Date) item[4] );
+            if(item[5] != null){
+               crit.setCritCodeOrder( ((Number) item[5]).longValue() ); 
+            }
+            crit.setWhoModified((String) item[6] );
+            crit.setSkillLevel((String) item[7] );
+            if(item[8] != null){
+                crit.setInstMtsn(((Number) item[8]).longValue() );
+            }
+            if(item[9] != null){
+                crit.setMinScore( new BigDecimal(item[9].toString()) );
+            }
+            if(item[10] != null){
+                crit.setMaxScore( new BigDecimal(item[10].toString()) );
+            }
+            if(item[11] != null){
+                crit.setWeight( new BigDecimal(item[11].toString()) );
+            }
+            crit.setPassFailRequired((String) item[12] );
+            crit.setRStatus((String) item[13] );
+            if(item[14] != null){
+                crit.setAttachmentGrp(((Number) item[14]).longValue() );
+            }
+            crit.setBusinessUnit((String) item[15] );
+            if(item[16] != null){
+                crit.setAttachmentGrpTemplate(((Number) item[16]).longValue() );
+            }
+            crit.setAmCommCritPk(((Number) item[17]).longValue() );
+            response.add(crit);
+        }
+        
         return response;
     }
     
