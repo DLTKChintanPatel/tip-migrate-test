@@ -1,4 +1,4 @@
-// LINT_TAG C8227387EB00BE38C2A2A11ED620DA3C308DB09306409D04857E415F03027AF3
+// LINT_TAG 2F204BDF9E731796EF20C563D4545AF59B76EFF71CD931E35F8D81E4A2A3CBF0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3936,6 +3936,8 @@ public class InspectionService {
                 ipCritRecord.setIpCriteriaPk(0);
                 ipCritRecord.setBusinessUnit(request.getBusinessUnit());
                 ipCritRecord.setCritRev(new Long(1));
+                ipCritRecord.setWhoModified(userInfo.getLoginId());
+                ipCritRecord.setCritDate(dateUtils.getCurrentDBDate());
                 ipCritRecord.setIsInstTextRevised("F");
                 ipCritRecord.setIsReviewTextRevised("F");
                 inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true);

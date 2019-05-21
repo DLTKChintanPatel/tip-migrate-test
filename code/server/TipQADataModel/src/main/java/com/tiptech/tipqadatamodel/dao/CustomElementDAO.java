@@ -1,4 +1,4 @@
-// LINT_TAG AAF058DAC41F836B573C020C58E62111D3AEE88FA0201FFCC31FAD2441D9463D
+// LINT_TAG 83B964ED6E5FAFDBE9C49B83524C499D6FD6596908C622C1DB9086EF4978E204
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -858,10 +858,10 @@ public class CustomElementDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(label)){            
             if(label.contains("%") || label.contains("_")){
-                sql.append(" AND LABEL like :label \n");
+                sql.append(" AND UPPER(LABEL) like :label \n");
             }
             else{            
-                sql.append(" AND LABEL = :label \n");
+                sql.append(" AND UPPER(LABEL) = :label \n");
             }
         }
         if(!StringHelper.isNullorEmpty(elementType)){            
@@ -880,7 +880,7 @@ public class CustomElementDAO extends BaseDAO {
         query.addEntity(GUiElements.class);
         query.setParameter("businessUnit", businessUnit);
         if(!StringHelper.isNullorEmpty(label)){          
-            query.setParameter("label", label);
+            query.setParameter("label", label.toUpperCase().trim());
         }
         if(!StringHelper.isNullorEmpty(elementType)){          
             query.setParameter("elementType", elementType);
