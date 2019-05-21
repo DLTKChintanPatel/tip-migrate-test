@@ -1,4 +1,4 @@
-// LINT_TAG F367EDE24CDE126B97F4C1E88C1758D853EEA2F724CC95DC08DE5B08BCB03699
+// LINT_TAG DF8BD86748129359F8465AEAC5E9655E35ED3A3B8C92AE634D1D1AD3AC40C225
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -116,7 +116,7 @@ class ProcessCodeController extends CodeMaintenanceController {
             processRecord: this.domain.currentSelectedRecord,
             businessUnit: this.userData.businessUnit
         }
-        params.processRecord.RStatus = "I";
+        params.processRecord.rstatus = "I";
 
         this.dataService.saveUpdateProcessCode( params )
             .then( data => {

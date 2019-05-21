@@ -1,4 +1,4 @@
-// LINT_TAG 14A7379885D8734A1C873CF39A07E3C48E34D4D909C2F1603C3A78F213A2BCB0
+// LINT_TAG 8F6D05E5DA4AF37AC7AA7C58CC341254CFECAF8D020EAF2E90647C13942ED828
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,21 +32,19 @@ class GlobalProductParametersController extends ComponentController {
                 this.springlogout();
             }
         });
-
-
     }
 
-    cancelData(){
+    cancelData() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginal);
         this.domain.saveCancel();
     }
 
-    saveData(){
+    saveData() {
         let params = {
             ...this.domain.currentSelectedRecord,
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.updateGSetup( params )
             .then( result => {
@@ -54,63 +52,75 @@ class GlobalProductParametersController extends ComponentController {
                     this.Scope.$emit("SET_WARNING_MESS", result.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.currentSelectedRecord = result.data;
-                    this.domain.currentSelectedRecordOriginal = angular.copy(result.data);
+                    this.domain.setCurrentSelected(result.data);
                     this.Scope.$broadcast('RECORD_SAVED');
+                    if (this.domain.historyVisible) {
+                        this.domain.historyGridData.unshift(result.data);
+                        this.domain.currentRecordIndex = 0;
+                    }
                     this.domain.saveCancel();
                 }
             } );
     }
 
-    // prevRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-    //         this.domain.currentRecordIndex--;
-    //         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-    //     }
-    // }
+    showHistory() {
+        this.domain.historyVisible = true;
+        this.navToHistory();
+    }
 
-    // nextRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-    //         this.domain.currentRecordIndex++;
-    //         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-    //     }
-    // }
+    showCurrent() {
+        this.domain.historyVisible = false;
+        this.firstRecord();
+        this.navToActivation();
+    }
 
-    // firstRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-    //         this.domain.currentRecordIndex = 0;
-    //         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-    //     }
-    // }
+    prevRecord() {
+        if (this.domain.historyGridData && this.domain.historyGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+        }
+    }
 
-    // lastRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-    //         this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-    //         this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-    //     }
-    // }
+    nextRecord() {
+        if (this.domain.historyGridData && this.domain.historyGridData.length > 1 && this.domain.currentRecordIndex < this.domain.historyGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.historyGridData && this.domain.historyGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.historyGridData && this.domain.historyGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.historyGridData.length - 1;
+            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+        }
+    }
 
     allowPrev () {
-        // return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.historyGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        // return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.historyGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.historyGridData.length - 1 ) ) ? true : false;
     }
 
     setRecord(record) {
-        // this.domain.currentSelectedRecord = record;
-        // this.Scope.$broadcast('RECORD_CHANGED');
+        this.domain.setCurrentSelected(record);
+        this.Scope.$broadcast('HISTORY_RECORD_CHANGED');
     }
 
-    navToFormViewTab(){
-    //    this.$state.go('app.accesscontrol.globalproductparameters.globalproductparametersactivation'); 
+    navToActivation() {
+        this.$state.go('app.accesscontrol.globalproductparameters.globalproductparametersactivation');
     }
 
-    navToQueryTab(){
-    //    this.$state.go('app.accesscontrol.globalproductparameters.globalproductparametersquery'); 
+    navToHistory() {
+        this.$state.go('app.accesscontrol.globalproductparameters.globalproductparametershistory');
     }
-    
-
 }
 export default GlobalProductParametersController;

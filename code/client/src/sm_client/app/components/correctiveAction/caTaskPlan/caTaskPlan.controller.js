@@ -1,10 +1,11 @@
-// LINT_TAG E1615FB0F28B0B3CC4C4AC242A4AC6B028B18DF03D3C7E21140BED03E76A4310
+// LINT_TAG F477A231E25FFDFD9E648093EFC6811FA6B9ADAD80CB2EBF28014CAD74DE646D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
@@ -240,6 +241,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
+            this.isModified = true;
             let d = $.Deferred();
             e.cancel = d.promise();
             if ( ( e.oldData.assignTo != e.newData.assignTo ) && e.newData.assignTo ) {
@@ -257,6 +259,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                         d.reject();
                     } else {
                         e.key.assignTo = e.newData.assignTo;
+                        this.isModified = true;
                         d.resolve();
                     }
                 } );
@@ -813,6 +816,25 @@ class CaTaskPlanController extends CorrectiveActionController {
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.viewInfoDrilldown(data.verifiedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    openLoginIdFindForm(index) {
+        this.loginIdFindFormClickIndex = index;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rowData) {
+        let index = this.loginIdFindFormClickIndex;
+        this.isModified = true;
+        angular.element('#loginIdQuery').modal('hide');
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                data.assignTo = rowData[0].loginId;
             });
         }
     }

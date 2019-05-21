@@ -1,4 +1,4 @@
-// LINT_TAG FE639913592E67153380EA7D8CFDFB066E1D27D41F887288C735BF3721484707
+// LINT_TAG 7D8D04210DA5D41021070589A2F51A2E70A81099954FCDB0BEB648E50D110C7F
 'use strict';
 import $log from 'hlog';
 
@@ -11,7 +11,7 @@ class procedureToCommonRelationFormViewService {
         let columns = [
             {
                 "alignment":    'center',
-                "dataField":    'commRefNum',
+                "dataField":    'critCode',
                 "caption":      lang.COMMON_CALIBRATION_PM_CRITERIA,
                 "allowEditing": true,
             },
@@ -19,13 +19,15 @@ class procedureToCommonRelationFormViewService {
                 "alignment":    'center',
                 "dataField":    'critCode',
                 "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-			{
+            {
                 "alignment":    'center',
                 "dataField":    'critCodeOrder',
                 "caption":      lang.DISPLAY_ORDER,
                 "allowEditing": true,
-                
+
             },
             {
                 "alignment":    'center',
@@ -43,6 +45,5 @@ class procedureToCommonRelationFormViewService {
     }
 }
 
-
-procedureToCommonRelationFormViewService.factory.$inject = ['dataService'];
+procedureToCommonRelationFormViewService.factory.$inject = [ 'dataService' ];
 export default procedureToCommonRelationFormViewService;

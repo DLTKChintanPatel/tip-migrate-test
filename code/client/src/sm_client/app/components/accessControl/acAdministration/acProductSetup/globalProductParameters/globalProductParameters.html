@@ -19,12 +19,12 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <!-- <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.addSecurityGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
+                <button class="btn" ng-attr-title="{{vm.vari[0].HISTORY}}" ng-if="!vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showHistory()">{{vm.vari[0].HISTORY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CURRENT}}" ng-if="vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showCurrent()">{{vm.vari[0].CURRENT}}</button>
+                <button class="btn" title="Beginning" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
@@ -57,6 +57,12 @@
                     <a ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparameterscomment"
                         aria-controls="" role="tab">
                         {{vm.vari[0].COMMENTS}}
+                    </a>
+                </li>
+                <li id="history" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="vm.domain.historyVisible">
+                    <a ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparametershistory"
+                        aria-controls="" role="tab">
+                        {{vm.vari[0].HISTORY}}
                     </a>
                 </li>
             </ul>

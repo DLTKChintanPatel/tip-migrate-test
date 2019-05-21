@@ -1,4 +1,4 @@
-// LINT_TAG E3125CE8EB83E5D5DFA22F51BD5C0E16B7C385BEDC546FC37ADA2A7C17445BA
+// LINT_TAG 635DF11CB28E67BD8F2BF8FDAE237996B5990214037912FB3908A2F21264D2BC
 'use strict';
 import RepairController from '../repair.controller';
 
@@ -37,11 +37,13 @@ class RepairFormViewController extends RepairController {
             if (self.record.repairCode && self.record.repairCode != "") {
                 self.saveData(self.record);
             } else {
-                self.messageDialogBoxService.show(self.vari[0].ENTER_REPAIR_CODE, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    setTimeout(() => {
-                        $('#repairCode').focus();
-                    }, 500);
-                });
+                // self.messageDialogBoxService.show(self.vari[0].ENTER_REPAIR_CODE, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                //     setTimeout(() => {
+                //         $('#repairCode').focus();
+                //     }, 500);
+                // });
+                self.warningMessage = self.vari[0].ENTER_REPAIR_CODE;
+                angular.element('#warningMessrepairFormView').modal('show');
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
@@ -61,7 +63,9 @@ class RepairFormViewController extends RepairController {
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+                //self.messageDialogBoxService.show(self.vari[0].SAVE_DATA_WARNING, self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessrepairFormView').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
