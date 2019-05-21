@@ -50,5 +50,15 @@
     <property name="alternateGtLocationContact" type="string">
       <column length="8" name="ALTERNATE_GT_LOCATION_CONTACT" />
     </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED">
+        <comment>Date Revised</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+        <column length="8" name="REVISED_BY">
+          <comment>Revised By</comment>
+        </column>
+    </property>
   </class>
 </hibernate-mapping>
