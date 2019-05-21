@@ -1,4 +1,4 @@
-// LINT_TAG 5FBA6789CE3C827C695C8F1CE1C345DCC6073D6B39B17A1C901377AE155450D5
+// LINT_TAG A7712D6FFAA6D52FAEAAD24E56FB926EC8EB69110A92030987CD1A17D65AB27E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,12 +18,12 @@ class ProcedureCodeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,25 +41,23 @@ class ProcedureCodeController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            commRefNum: record.commRefNum,
-            commDesc: record.commDesc,
-            status: "A",
-            appliesToCalibration : record.appliesToCalibration,
-            appliesToPm : record.appliesToPm,
-            
-        }
+            "isNew":                this.domain.newRecord,
+            "businessUnit":         this.userData.businessUnit,
+            "commRefNum":           record.commRefNum,
+            "commDesc":             record.commDesc,
+            "status":               "A",
+            "appliesToCalibration": record.appliesToCalibration,
+            "appliesToPm":          record.appliesToPm,
+
+        };
 
         this.saveUpdateProcedureCode( params )
             .then( data => {
@@ -73,61 +71,60 @@ class ProcedureCodeController extends CodeMaintenanceController {
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].commDesc = data.commDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised = data.dateRevised;
                     }
                     // this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration;
                     // this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm;
 
                     this.domain.currentSelectedRecord.appliesToCalibration = data.appliesToCalibration ==  "T" ? "T" : "F";
                     this.domain.currentSelectedRecord.appliesToPm = data.appliesToPm ==  "T" ? "T" : "F";
-
+                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
 
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-           
-            businessUnit: this.userData.businessUnit,
-            commRefNum: this.domain.currentSelectedRecord.commRefNum,
-            commDesc: this.domain.currentSelectedRecord.commDesc,
-            appliesToCalibration:  this.domain.currentSelectedRecord.appliesToCalibration,
-            appliesToPm:  this.domain.currentSelectedRecord.appliesToPm,
-            status: "I"
-        }
-     
+            "isNew": false,
+
+            "businessUnit":         this.userData.businessUnit,
+            "commRefNum":           this.domain.currentSelectedRecord.commRefNum,
+            "commDesc":             this.domain.currentSelectedRecord.commDesc,
+            "appliesToCalibration": this.domain.currentSelectedRecord.appliesToCalibration,
+            "appliesToPm":          this.domain.currentSelectedRecord.appliesToPm,
+            "status":               "I"
+        };
 
         this.deleteProcedureCode( params )
             .then( data => {
@@ -136,17 +133,17 @@ class ProcedureCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -155,18 +152,16 @@ class ProcedureCodeController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            commRefNum: this.domain.currentSelectedRecord.commRefNum,
-            commDesc: this.domain.currentSelectedRecord.commDesc,
-            appliesToCalibration:  this.domain.currentSelectedRecord.appliesToCalibration,
-            appliesToPm:  this.domain.currentSelectedRecord.appliesToPm,
-            status: "A"
-        }
-        
+            "isNew":                false,
+            "businessUnit":         this.userData.businessUnit,
+            "commRefNum":           this.domain.currentSelectedRecord.commRefNum,
+            "commDesc":             this.domain.currentSelectedRecord.commDesc,
+            "appliesToCalibration": this.domain.currentSelectedRecord.appliesToCalibration,
+            "appliesToPm":          this.domain.currentSelectedRecord.appliesToPm,
+            "status":               "A"
+        };
 
         this.deleteProcedureCode( params )
             .then( data => {
@@ -175,17 +170,17 @@ class ProcedureCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -235,15 +230,15 @@ class ProcedureCodeController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.procedurecode.procedurecodelist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.procedurecode.procedurecodequery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.procedurecode.procedurecodeformview');
     }
 

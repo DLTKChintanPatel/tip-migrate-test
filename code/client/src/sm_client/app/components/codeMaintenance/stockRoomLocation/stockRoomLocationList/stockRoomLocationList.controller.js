@@ -1,13 +1,13 @@
-// LINT_TAG 3CA167FA297D588C524C1F604967A33090E2C2E7363940452810F045C2F6BB16
+// LINT_TAG 9A45172670E89C30596EC4C17BA8996C16DAFAEB7CA85DC4F627FB8E21BFA443
 'use strict';
 import $log from 'hlog';
-import StockRoomLocationController from '../stockRoomLocation.controller'
+import StockRoomLocationController from '../stockRoomLocation.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class StockRoomLocationListController extends StockRoomLocationController {
     constructor(stockRoomLocationListService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope, $location, $timeout, stockroomlocationservice) {
-        super(stockRoomLocationListService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope)
+        super(stockRoomLocationListService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class StockRoomLocationListController extends StockRoomLocationController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class StockRoomLocationListController extends StockRoomLocationController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -51,14 +50,14 @@ class StockRoomLocationListController extends StockRoomLocationController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -66,14 +65,14 @@ class StockRoomLocationListController extends StockRoomLocationController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -86,54 +85,71 @@ class StockRoomLocationListController extends StockRoomLocationController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'location',
-               caption: lang.STOCK_ROOM_LOCATION
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'locationDesc',
-                caption: lang.DESCRIPTION
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'stockRoom',
-            caption: lang.STOCK_ROOM
+            {
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.STOCK_ROOM_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationDesc',
+                "caption":   lang.DESCRIPTION
 
             },
-            {            
-                alignment: 'center',
-                dataField: 'gtype',
-                caption: lang.TOOL_TYPE
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'primaryGtLocationContact',
-            caption: lang.PRIMARY_CONTACT
+            {
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.STOCK_ROOM
 
             },
-            {            
-                alignment: 'center',
-                dataField: 'secondaryGtLocationContact',
-                caption: lang.SECONDARY_CONTACT
+            {
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "caption":   lang.TOOL_TYPE
 
             },
-            {            
-                alignment: 'center',
-                dataField: 'alternateGtLocationContact',
-                caption: lang.ALTERNATE_CONTACT
+            {
+                "alignment": 'center',
+                "dataField": 'primaryGtLocationContact',
+                "caption":   lang.PRIMARY_CONTACT
 
-            }
-            
-        ]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'secondaryGtLocationContact',
+                "caption":   lang.SECONDARY_CONTACT
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGtLocationContact',
+                "caption":   lang.ALTERNATE_CONTACT
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+
+            },
+
+        ];
         return columns;
     }
-  
 }
 
 export default StockRoomLocationListController;

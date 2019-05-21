@@ -1,10 +1,10 @@
-// LINT_TAG 53794A3FFE56679F319AB5C36DCF1B15311F04CB3CD68D34820CF19744F245B8
+// LINT_TAG D3D36A49C6E8473C165CCDD5ADFD2EA2973A1EEE6A45E124F129B894DB005DE2
 'use strict';
 import AssetClassificationController from '../assetClassification.controller';
 
 class assetClassificationFormViewController extends AssetClassificationController {
     constructor(assetClassificationFormViewService, dataService, $state, assetclassificationdomain, $stateParams, $q, $scope, $location, $timeout, assetclassificationservice) {
-        super(assetClassificationFormViewService, dataService, $state, assetclassificationdomain, $stateParams, $q, $scope)
+        super(assetClassificationFormViewService, dataService, $state, assetclassificationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,14 +16,14 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit
-             }
+                "businessUnit": this.userData.businessUnit
+            };
         }
 
         let self = this;
@@ -32,13 +32,15 @@ class assetClassificationFormViewController extends AssetClassificationControlle
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.toolClass && self.record.toolClass != ""){
+            if (self.record.toolClass && self.record.toolClass != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#toolClass').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#toolClass').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessassetClassificationFormView').modal('show');
             }
         } );
@@ -48,13 +50,13 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit
-            }
+                "businessUnit": self.userData.businessUnit
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -66,11 +68,10 @@ class assetClassificationFormViewController extends AssetClassificationControlle
         } );
     }
 
-    
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 1A82724388B4900B8EF4F1E9481ABD2400FF09B15DC80041B86F632060F5E2AD
+// LINT_TAG D91D9E996350C32D8DB3F98F1D9149FEB72CE1B3C4FAA1BD33298F448B2DC16E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,12 +18,12 @@ class AssetLimitationController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,22 +41,20 @@ class AssetLimitationController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            toolLimitationCode: record.toolLimitationCode,
-            toolLimitationDesc: record.toolLimitationDesc,
-            status: "A"
-        }
+            "isNew":              this.domain.newRecord,
+            "businessUnit":       this.userData.businessUnit,
+            "toolLimitationCode": record.toolLimitationCode,
+            "toolLimitationDesc": record.toolLimitationDesc,
+            "status":             "A"
+        };
         this.saveUpdateAssetLimitation( params )
             .then( data => {
                 $log.info( 'saveUpdateAssetLimitation: ', data );
@@ -70,8 +68,12 @@ class AssetLimitationController extends CodeMaintenanceController {
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                         this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
                         this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
+                        this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                        this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationDesc   = data.toolLimitationDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
                     // this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
                     // this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
@@ -79,47 +81,43 @@ class AssetLimitationController extends CodeMaintenanceController {
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
-            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
-            status: "I"
-        }
+            "isNew":              false,
+            "businessUnit":       this.userData.businessUnit,
+            "toolLimitationCode": this.domain.currentSelectedRecord.toolLimitationCode,
+            "toolLimitationDesc": this.domain.currentSelectedRecord.toolLimitationDesc,
+            "status":             "I"
+        };
 
         this.deleteAssetLimitation(params)
             .then( data => {
@@ -128,17 +126,17 @@ class AssetLimitationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitationFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -147,15 +145,14 @@ class AssetLimitationController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolLimitationCode: this.domain.currentSelectedRecord.toolLimitationCode,
-            toolLimitationDesc: this.domain.currentSelectedRecord.toolLimitationDesc,
-            status : "A"
-        }
+            "isNew":              false,
+            "businessUnit":       this.userData.businessUnit,
+            "toolLimitationCode": this.domain.currentSelectedRecord.toolLimitationCode,
+            "toolLimitationDesc": this.domain.currentSelectedRecord.toolLimitationDesc,
+            "status":             "A"
+        };
         this.deleteAssetLimitation(params)
             .then( data => {
                 $log.info('deleteAssetLimitation: ', data);
@@ -163,17 +160,17 @@ class AssetLimitationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetLimitation').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -223,15 +220,15 @@ class AssetLimitationController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.assetlimitation.assetlimitationlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.assetlimitation.assetlimitationquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.assetlimitation.assetlimitationformview');
     }
 
@@ -251,7 +248,7 @@ class AssetLimitationController extends CodeMaintenanceController {
 
     deleteAssetLimitation(params) {
         return this.dataService.deleteAssetLimitation(params).then(result => result.data);
-}
+    }
 }
 
 export default AssetLimitationController;
