@@ -1,4 +1,4 @@
-// LINT_TAG E1615FB0F28B0B3CC4C4AC242A4AC6B028B18DF03D3C7E21140BED03E76A4310
+// LINT_TAG F477A231E25FFDFD9E648093EFC6811FA6B9ADAD80CB2EBF28014CAD74DE646D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -241,6 +241,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
+            this.isModified = true;
             let d = $.Deferred();
             e.cancel = d.promise();
             if ( ( e.oldData.assignTo != e.newData.assignTo ) && e.newData.assignTo ) {
