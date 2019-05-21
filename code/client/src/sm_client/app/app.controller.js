@@ -1,4 +1,4 @@
-// LINT_TAG B53EB868918B2FB2EBBB698AFDC1B4FCC1F7A5AFFD10AE923870F8F6FF056348
+// LINT_TAG 20DEA6C6E9FC4E8C68CAA034CE5DE9BA9310BD13E160AABDB5EF3DECE0942EF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2086,8 +2086,8 @@ class AppController extends ComponentController {
                                 "name":       lang.SKIP_LOT,
                                 "url":        "app.riskiplotgeneral.riskiplotgeneralquery",
                                 "accessType": this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 ? this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType : "N"
-                    },
-                    {
+                            },
+                            {
                                 "isVisible":  this.userCanViewPage('RIfrmRiFirstArticle70'),
                                 "name":       lang.FAI_INSPECT,
                                 "url":        "app.rifai.rifaiquery",
@@ -3445,25 +3445,6 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.ACfrmGDepartments330 ? this.userData.menuAccessMap.ACfrmGDepartments330.accessType : "N"
                                     },
                                     {
-                                        "name":       lang.SUBSCRIPTION_IDENTIFIER,
-                                        "url":        "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
-                                        "isVisible":  this.userCanViewPage('ACfrmGSubscriptionIdent330'),
-                                        "accessType": this.userData.menuAccessMap.ACfrmGSubscriptionIdent330 ? this.userData.menuAccessMap.ACfrmGSubscriptionIdent330.accessType : "N"
-                                    },
-                                    {
-                                        "name":       lang.WORK_SHIFT,
-                                        "url":        "app.codemaintenance.workshift.workshiftquery",
-                                        "isVisible":  this.userCanViewPage('ACfrmGWorkShift330'),
-                                        "accessType": this.userData.menuAccessMap.ACfrmGWorkShift330 ? this.userData.menuAccessMap.ACfrmGWorkShift330.accessType : "N"
-                                    },
-                                    {
-                                        "name":       lang.TITLE_OCCUPATION,
-                                        "url":        "app.codemaintenance.titleoccupation.titleoccupationquery",
-                                        "isVisible":  this.userCanViewPage('ACfrmAcPersonnelTitle330'),
-                                        "accessType": this.userData.menuAccessMap.ACfrmAcPersonnelTitle330 ? this.userData.menuAccessMap.ACfrmAcPersonnelTitle330.accessType : "N"
-
-                                    },
-                                    {
                                         "name":       lang.EXPORT_LICENSE,
                                         "url":        "app.exportlicense.exportlicensequery",
                                         "isVisible":  this.userCanViewPage('ACfrmExportLicense330'),
@@ -3486,6 +3467,24 @@ class AppController extends ComponentController {
                                         "name":       lang.PERSONNEL_TYPE,
                                         "url":        "app.trainingmanagement.tmpersonneltype.tmpersonneltypequery",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMPersonnelType575 ? this.userData.menuAccessMap.TMfrmTMPersonnelType575.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.SUBSCRIPTION_IDENTIFIER,
+                                        "url":        "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmGSubscriptionIdent330'),
+                                        "accessType": this.userData.menuAccessMap.ACfrmGSubscriptionIdent330 ? this.userData.menuAccessMap.ACfrmGSubscriptionIdent330.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.TITLE_OCCUPATION,
+                                        "url":        "app.codemaintenance.titleoccupation.titleoccupationquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmAcPersonnelTitle330'),
+                                        "accessType": this.userData.menuAccessMap.ACfrmAcPersonnelTitle330 ? this.userData.menuAccessMap.ACfrmAcPersonnelTitle330.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.WORK_SHIFT,
+                                        "url":        "app.codemaintenance.workshift.workshiftquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmGWorkShift330'),
+                                        "accessType": this.userData.menuAccessMap.ACfrmGWorkShift330 ? this.userData.menuAccessMap.ACfrmGWorkShift330.accessType : "N"
                                     },
                                 ]
                             } ]
