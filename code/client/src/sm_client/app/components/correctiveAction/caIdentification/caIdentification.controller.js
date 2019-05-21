@@ -2321,6 +2321,10 @@ class CaIdentificationController extends CorrectiveActionController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         this.caRecord.workOrder = selectedRow.workOrder;
+        this.caRecord.caPn = selectedRow.partNumber;
+        this.caRecord.partDescription = selectedRow.partDesc;
+        this.caRecord.caProject = selectedRow.project;
+        this.caRecord.caQtyNc = selectedRow.orderQty;
         this.dataModified();
     }
 
