@@ -1,4 +1,4 @@
-// LINT_TAG 123E021663BD8D8FB4B4ED7DD0EA98866E49CBBF16A739D0D6A020AFCC9C8AF7
+// LINT_TAG 78230603FF0C849F909FCD5FD74F6B0D03BD731BF621C81C8159C1BF22A1EFDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -516,9 +516,7 @@ public class WorkOrderService {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
                 BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
-                if(StringHelper.isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus())) {
-                    gWorkOrderOperationSteps.setOperationStatus("W");
-                }
+                gWorkOrderOperationSteps.setOperationStatus("W");
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
                 }
@@ -542,9 +540,7 @@ public class WorkOrderService {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
-                if(StringHelper.isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus())) {
-                    gWorkOrderOperationSteps.setOperationStatus("W");
-                }
+                gWorkOrderOperationSteps.setOperationStatus("W");
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
                 }

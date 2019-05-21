@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="correctLongDesc" type="string">
-      <column length="40" name="CORRECT_LONG_DESC">
+      <column length="80" name="CORRECT_LONG_DESC">
         <comment>Corrective Action Code Description: An explanation of the Corrective Action Code.</comment>
       </column>
     </property>

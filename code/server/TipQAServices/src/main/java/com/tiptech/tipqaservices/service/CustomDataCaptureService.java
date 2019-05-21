@@ -1,4 +1,4 @@
-// LINT_TAG 80E913D1CC300106BD63E3FC0368DCA575FE39572AF7280E533518CCDD50448D
+// LINT_TAG 3AE94310D2514D73AA9635EED859E7F556E038714D74C1B0324FCDBDB69615DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -693,18 +693,18 @@ public class CustomDataCaptureService {
             List<GUiElements> customElements = customElementDao.findCustomElements(
                     session, 
                     request.getLabel(), 
-                    request.getElementType(), 
+                    null, 
                     request.getBusinessUnit(), 
-                    request.getAppliesToOperation(), 
-                    request.getAppliesToNC(), 
-                    request.getAppliesToRI(), 
-                    request.getAppliesToIP(), 
-                    request.getAppliesToCH(), 
-                    request.getAppliesToCA(),
-                    request.getAppliesToAM(),
-                    request.getAppliesToDM(),
-                    request.getAppliesToGT(), 
-                    request.getDataCaptureLevel());
+                    null, 
+                    null, 
+                    null, 
+                    null, 
+                    null, 
+                    null,
+                    null,
+                    null,
+                    null, 
+                    null);
             
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
