@@ -1660,7 +1660,7 @@ ALLOW_USER_TO_OVERRIDE_SKILL_LEVEL_VALIDATION_SO_THEY_CAN_EDIT_THE_DATE_OBTAINED
 SCRAP_BIN_LOCATION=Scrap Bin Location
 NC_SUBSCRIPTIONS=NC Subscriptions
 PREVIOUSLY_ENTERED_CRITERIA=Previously Entered Criteria
-ONE_OR_MORE_CLASSES_REQUIRED_TO_SUPPORT=One or more Classes Requried to Support Testing / Certification
+ONE_OR_MORE_CLASSES_REQUIRED_TO_SUPPORT=One or more Classes Required to Support Testing / Certification
 DATE_RECEIVED=Date Received
 DISTRIBUTION_GROUP=Distribution Group
 NC_STATUS_REL=REL - Release
@@ -7384,7 +7384,7 @@ SN_TO_BE_ASSIGNED=SNs to be Assigned
 SUB_STEP=Sub Step
 PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER=Part Number to Supplier/Site Code to Manufacturer
 PLEASE_ENTER_A_VALID_PROJECT_BEFORE_CONTINUING=Please enter a valid Project before continuing
-NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE=Number of "GOOD" Inspections Requried for Greater Confidence
+NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE=Number of "GOOD" Inspections Required for Greater Confidence
 STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE=The following tools cannot be recorded as a Standard Tools as they are either overdue for calibration, or their Asset Status is marked as prevent usage (%1%)
 INACTIVE_TOOLS=Inactive Tools
 MISSING_ACTION_CODE=Please enter an Action Code before continuing.
