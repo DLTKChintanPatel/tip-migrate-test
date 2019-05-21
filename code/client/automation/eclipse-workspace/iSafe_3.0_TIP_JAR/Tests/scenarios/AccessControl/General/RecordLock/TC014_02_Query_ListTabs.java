@@ -114,7 +114,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		clickOnButton("Clear");
 		administration.enterDatainInputBox("Sequence Number", firstRecord);
 		clickOnButton("OK");
-		administration.verifyRowIsSelected(recordLockGridId, "Sequence Number", firstRecord);
+		administration.verifyFirstRowIsSelected();
 
 		//WR-AC/NC-JMW0002.11
 		testStepInfo("WR-AC/NC-JMW0002.11");

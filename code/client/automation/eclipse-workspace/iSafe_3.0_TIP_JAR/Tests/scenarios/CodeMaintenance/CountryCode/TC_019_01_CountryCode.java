@@ -29,17 +29,34 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration = new Administration(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginID");
-		String countryCode = retrieve("CountryCode");
-		String countryName = retrieve("CountryName");
+		
 		String inactiveCountryCode = retrieve("InactiveCountryCode");
-		String nonexistentCountryCode = retrieve("NonexistentCountryCode");
-		String newCountryCode = retrieve("NewCountryCode");
-		String newCountryName = retrieve("NewCountryName");
-		String mbu = retrieve("MBU");
-		String cbu = retrieve("CBU");
-		String firstCountryCode = retrieve("FirstCountryCode");
 		String countryCodeGridId = "countryCodeGridContainer";
 		String countryCodePageID = "pageContent";
+		//WR-IV-AC/NC-0007.01
+		testStepInfo("WR-IV-AC/NC-0007.01");
+		clickOnSideTab("Access Control");
+		administration.verifyTabMayPresent("Country Code");
+		clickOnAccessControlTab("Country Code");
+
+		//WR-IV-AC/NC-0008.01
+		testStepInfo("WR-IV-AC/NC-0008.01");
+		administration.verifyQueryTabByDefault("Query", "Country Code");
+
+		//No requirement for these steps???
+		administration.verifyTabMayPresent("Query");
+		administration.validateInputFieldDisplayed("Country Code");
+		administration.validateInputFieldDisplayed("Country Name");
+		administration.verifyButtonisDisplayed("Ok");
+		administration.verifyButtonisDisplayed("Clear");
+		administration.validateDivCheckboxDisplayed("Active");
+
+		//WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03
+		testStepInfo("WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03");
+		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
+		clickOnButton("Ok");
+		administration.deleteExistingRow("Country Code", inactiveCountryCode, countryCodeGridId, countryCodePageID);
+
 		//WR-IV-AC/NC-0007.03
 		testStepInfo("WR-IV-AC/NC-0007.03");
 		clickOnSideTab("Access Control");
@@ -56,8 +73,8 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Country Code");
-		
-		
+
+
 		//WR-IV-AC/NC-0007.05
 		testStepInfo("WR-IV-AC/NC-0007.05");
 		clickOnAccessControlTab("Menu Item Access");
@@ -75,7 +92,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyACTabMayPresent("Country Code");
 		clickOnAccessControlTab("Country Code");
 		accessControl.verifyButtonisDisabled("New","pageContent");
-		
+
 		//WR-IV-AC/NC-0007.04
 		testStepInfo("WR-IV-AC/NC-0007.04");
 		clickOnSideTab("Access Control");
@@ -98,38 +115,10 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyTabMayPresent("Country Code");
 		clickOnTab("Country Code");
 		administration.verifyButtonIsEnabled("pageContent", "New");
-		
-		
-		
-		//TODO: WR-IV-AC/NC-0007.02
-		//WR-IV-AC/NC-0008.09 - Out of Scope: No idea how to test this
-		
-/*		//WR-IV-AC/NC-0008.10
-		testStepInfo("WR-IV-AC/NC-0008.10");
-		clickOnButton("Ok");
-		administration.verifyRowIsSelected(countryCodeGridId, "Country Code", firstCountryCode);*/
-		
-		//WR-IV-AC/NC-0007.06 - Out of Scope: Has invalid requirement highlight color and marked as "Unable to test" on spreadsheet.
-		//WR-IV-AC/NC-0010.05 - Out of Scope: Invalid requirement
-		//WR-IV-AC/NC-0010.07 - Out of Scope: Invalid requirement
-		
-/*		
-		//WR-IV-AC/NC-0008.09
-		testStepInfo("WR-IV-AC/NC-0008.09");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Country Code");
-		clickOnButton("Ok");
-		accessControl.listData();*/
 
-		
-		
-		
-		
-		if(accessControl.testFailure || administration.testFailure) {
+
+
+	if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
 

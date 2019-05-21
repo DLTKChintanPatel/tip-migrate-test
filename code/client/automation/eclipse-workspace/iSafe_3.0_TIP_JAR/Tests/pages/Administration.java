@@ -371,6 +371,27 @@ return actualResult;
 		}
 	}
 	
+	public void verifyInputFieldisEditable(String fieldName) {
+		String inputBoxFields = "Text Box#xpath=//div[contains(@class,'white-bk')]//label[text()='" + fieldName+ "']/../input[@type='text']";
+		try {
+			WebElement inputBox = findWebElement(inputBoxFields);
+			String inputText = inputBox.getAttribute("value");
+
+			if (!inputText.isEmpty()) {
+
+				testStepPassed(fieldName + " is editable");
+
+			} else {
+				testStepFailed(fieldName + " is not editable");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		
+
+	}
+
 	public void verifyQueryDataisSameasinListTab(String headerName, String expectedResult, String id) {
 		boolean flag = false;
 		String actualResult = null;
@@ -3936,20 +3957,24 @@ return actualResult;
 
 	public void verifyInputFieldDisabled(String fieldName) {
 
-		String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/sibling::input";
+		String fieldPath = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input";
+		boolean fieldReadOnly = false;
+try {
+	String fieldDisabled = findWebElement(fieldPath).getAttribute("readonly");
+	if (findWebElement(fieldPath).getAttribute("readonly") != null) {
+		fieldReadOnly = true;
+	}
 
-		String fieldDisabled = findWebElement(fieldPath).getAttribute("disabled");
-		Boolean fieldReadOnly = false;
-		if (findWebElement(fieldPath).getAttribute("readonly") != null) {
-			fieldReadOnly = true;
-		}
+	if (fieldDisabled.equals("readonly") || fieldDisabled.equals("true") || fieldReadOnly == true) {
+		testStepPassed(fieldName + " field is disabled.");
+	} else {
+		testStepFailed(fieldName + " field is not disabled.");
+	}
 
-		if (fieldDisabled.equals("disabled") || fieldDisabled.equals("true") || fieldReadOnly == true) {
-			testStepPassed(fieldName + " field is disabled.");
-		} else {
-			testStepFailed(fieldName + " field is not disabled.");
-		}
-
+} catch (Exception e) {
+	testStepFailed(fieldName + " is not displayed.");
+}
+		
 	}
 
 	public void verifyInputFieldEnabled(String fieldName) {
@@ -3982,6 +4007,25 @@ return actualResult;
 				testStepPassed(fieldName + " correctly contains: " + value + "");
 			} else {
 				testStepFailed(fieldName + " incorrectly contains: " + value + "");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+		
+
+	}
+
+	public void validateInputFieldContainsAlphaNumeric(String fieldName, String fieldValue) {
+		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/..//input[@type='text'] | (//label[text()='" + fieldName + "']/parent::div/following-sibling::div//input[@type='text'])[1]";
+		try {
+			//String value = findWebElement(inputField).getText().trim();
+			String value = findWebElement(inputField).getAttribute("value");
+
+			if (value.equals(fieldValue)) {
+				testStepPassed(fieldName + " contains alphanumeric value and the value is: " + value + "");
+			} else {
+				testStepFailed(fieldName + " not contains alphanumeric value");
 			}
 			
 		} catch (Exception e) {
@@ -4327,31 +4371,39 @@ return actualResult;
 		}
 	}
 
-	public void verifyRowIsSelected(String id, String headerName, String expectedResult) {
+	public void verifyFirstRowIsSelected() {
 		boolean flag = false;
-		String actualResult = null;
+		String selectionValue = null;
+		String gridRow = null;
+		int index =1;
 		try {
-			int coloumnheaderIndex = getTableColumnIndex("//div[@id='" + id + "']", tableHeader, headerName);
-			WebElement table = findWebElement("//div[@id='" + id + "']");
+			String tableId = tableIDGetter();
+			WebElement table = findWebElement("//div[@id='" + tableId + "']");
 			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 			if (!tableRows.isEmpty()) {
-				int rowindex = tableRows.size();
+				int rowSize = tableRows.size();
 				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow.findElement(By.xpath(
-							"//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')][@aria-selected='true']['"
-									+ rowindex + "']/td[" + coloumnheaderIndex + "]"))
-							.getText();
-					if (actualResult.contains(expectedResult)) {
-						testStepPassed(headerName + " : " + actualResult + " is currently selected in the table.");
-						flag = true;
-						break;
+					if(index == rowSize) {
+						gridRow ="Grid Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')]["+ index + "]";
+						selectionValue = findWebElement(gridRow).getAttribute("aria-selected");
+						if (selectionValue.equals("true")) {
+							testStepPassed("First row is currently selected in the table.");
+							flag = true;
+							break;
+						}
+						else {
+							flag = false;
+							index++;
+						}
+						
 					}
+
 				}
 			} else {
 				testStepFailed("No data present in the column");
 			}
 			if (!flag) {
-				testStepFailed(headerName + " : " + expectedResult + " is not currently selected.");
+				testStepFailed("First row is not currently selected in the table.");
 			}
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
@@ -4445,9 +4497,9 @@ return actualResult;
 			e.printStackTrace();
 		}
 	}
-
+   
 	public String getFieldValue(String fieldName) {
-		String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/sibling::input";
+		String inputField = "Input field#xpath= 	";
 		String value = findWebElement(inputField).getText().trim();
 
 		return value;
@@ -7282,10 +7334,10 @@ public void verifyPopupMessage(String inputField, String popupMessages) {
 	try {
 		String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
 		if(isElementPresent(popupMessage)) {
-			testStepPassed(popupMessages+" is displayed.");
+			testStepPassed(popupMessages+" popup Message is displayed.");
 		}
 		else {
-			testStepFailed(popupMessages+" is not displayed.");
+			testStepFailed(popupMessages+" popup Message is not displayed.");
 		}
 		
 	} catch (Exception e) {
@@ -7298,8 +7350,8 @@ public void verifycountryCodeCheckboxStatusisFalse(String fieldName) {
 	try {
 		String checkboxStatus = "CheckBox Value Status#xpath= //label[normalize-space()='"+fieldName+"']/div[@role='checkbox']";
 		 checkbox = findWebElement(checkboxStatus).getAttribute("aria-checked");
-		 explicitWait(checkboxStatus);
-		if (checkbox.equals("false")) {
+		 waitTime(2);
+		 if (checkbox.equals("false")) {
 			testStepPassed(fieldName + " checkbox status is " + checkbox + " as expected.");
 		} else {
 			testStepFailed(fieldName + " checkbox status was expected to be false but is not.");
@@ -7349,6 +7401,7 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 					clickOn(desiredCell);
 					waitTime(2);
 					clickOnConfigurationButton("Delete", pageID);
+					verifyPopupMessage(headerName, "Delete Record?");
 					clickonDeletePopupButton("Delete Record?", "Yes");
 					testStepPassed("" + actualResult+ " is delete from existing column ");
 					flag = true;
@@ -7367,4 +7420,17 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 		e.printStackTrace();
 	}
 }
+
+public void createNewCountryCode(String newCountryName) {
+	try {
+		
+		String newCountryCode = "I"+new Random().nextInt(99);
+		enterDatainInputBox("Country Code", newCountryCode);
+		enterDatainInputBox("Country Name", newCountryName);
+		clickOnConfigurationButton("Save", "pageContent");
+	} catch (Exception e) {
+		// TODO: handle exception
+	}
+}
+
 }
