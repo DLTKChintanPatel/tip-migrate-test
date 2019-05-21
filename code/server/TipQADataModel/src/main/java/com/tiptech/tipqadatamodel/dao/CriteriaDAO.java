@@ -1,4 +1,4 @@
-// LINT_TAG BAF359FF5642CFFFB5CC0592F1DE63D65BC25A79A6F5F8C2E37796BA8047C2B
+// LINT_TAG 5B789A35970093B9C600D82D943C9900821FE7AAA2BA836820927696372CFD50
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1130,7 +1130,11 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("prvntIfPriorCritIncmp", "T"));
         }
         if(!isNullorEmpty(approved)) {
-            cr.add(Restrictions.isNull("dateApproved"));
+            if("T".equals(approved)) {
+                cr.add(Restrictions.isNotNull("dateApproved")); 
+            } else if("F".equals(approved)) {
+                cr.add(Restrictions.isNull("dateApproved")); 
+            }
         }
         List<IpCommCrit> response = cr.list();
         for(IpCommCrit entry : response) {
