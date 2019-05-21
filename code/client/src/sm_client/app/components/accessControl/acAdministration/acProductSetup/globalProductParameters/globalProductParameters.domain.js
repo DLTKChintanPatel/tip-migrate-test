@@ -1,30 +1,30 @@
-// LINT_TAG 97A58F64FE1820534A67F4116C284832997609B4200EDF46165FA65416E20B27
+// LINT_TAG F67443A8C3C52DE3873222315C2D0E27692C7B621405D31B76FF1A67E30352D2
 'use strict';
 const AP = new WeakMap();
-class globalProductParametersDomain{
-    constructor(){
+class globalProductParametersDomain {
+    constructor() {
         AP.set( this, {} );
         this.active = true;
         this.queryData = {};
-        this.securityGroupList = [];
+        this.historyGridData = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
         this.viewOnly = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -32,7 +32,11 @@ class globalProductParametersDomain{
 
     clear () {
         AP.set( this, {} );
-        
+    }
+
+    setCurrentSelected(record) {
+        this.currentSelectedRecord = record;
+        this.currentSelectedRecordOriginal = angular.copy(this.currentSelectedRecord);
     }
 
     dumpToLog () {

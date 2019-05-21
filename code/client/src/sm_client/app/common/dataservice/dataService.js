@@ -1,4 +1,4 @@
-// LINT_TAG 89569434F68CCC1B4C587864BF65003718089FBC71FAE70938F54DDB3DFC52EA
+// LINT_TAG C286F50E988DCF8AD77151AED23F0BE61BB577B9CA72595A8F10DAAF9A7D10FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5281,8 +5281,8 @@ class DataService {
         return this.doPut("gSetup/update", params);
     }
 
-    getGSetupHist(params) {
-        return this.doPut("gSetup/hist", params);
+    getGSetupHist() {
+        return this.doPut("gSetup/hist");
     }
 
     // Warehouse

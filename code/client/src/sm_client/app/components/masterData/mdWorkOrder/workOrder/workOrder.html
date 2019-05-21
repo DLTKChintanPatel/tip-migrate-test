@@ -167,6 +167,10 @@
                 <label for="warehouse">{{vm.vari[0].WAREHOUSE}}</label>
                 <select ng-model="vm.workOrderData.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm" ng-options="warehouseList for warehouseList in vm.gWarehouseList"></select>
             </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label>{{vm.vari[0].CONF_EFFECTIVE_DATE}}</label>
+                <input type="date" ng-model="vm.workOrderData.configEffDate" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm"></select>
+            </div>
             <!-- Should not be on Form View tab only on query -->
             <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].SERIAL_NUMBER}}</label>
@@ -228,10 +232,13 @@
                     <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">
                     <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <div class="col-sm-12 col-md-2 col-lg-2">
                     <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
                     <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
-<!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">-->
+                </div>
+                <div class="col-sm-12 col-md-2 col-lg-2">
+                    <label for="mrpRouteRev">{{vm.vari[0].ROUTING_HEADER_REVISION}}</label>
+                    <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.routeRev">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 540656C32EB80AE8D62DBE6627D3073A076CFB99BA47E276B40C9719C02AAA2B
+// LINT_TAG 8916F5DB1F4291054D8E0BA73C1E606970DFC5EDAFDE16AC24863D3A163D90FE
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1061,7 +1061,7 @@ class SfeListController extends ShopFloorExecutionController {
         let dataGrid;
 
         dataGrid = getGridInstance(this.domain.current.gridController);
-        dataGrid.selectRows(this.domain.selectedWorkOrderData.stepSn, false);
+        dataGrid.selectRows(this.domain.selectedWorkOrderData, false);
 
         if (this.getQuickQueryEntry() && this.domain.current.gridData.length == 1) {
             this.setQuickQueryEntry(false);

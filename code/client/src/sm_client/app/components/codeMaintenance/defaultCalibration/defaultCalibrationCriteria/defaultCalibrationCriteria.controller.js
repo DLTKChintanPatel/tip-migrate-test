@@ -1,4 +1,4 @@
-// LINT_TAG 1BD2BC6C9383A35433F4F82D08F3DD15833D7D38A82E19AABCD7C6B0ADE3CE80
+// LINT_TAG C5A67CC19FF4C69D3E6624E5D3D7BFA54C43833D6529F2FD2A6C121328812364
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -23,10 +23,9 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
         //this.screenIsViewOnly = this.domain.accessType != 'E';
-        if(this.domain.accessType != 'E'){
+        if (this.domain.accessType != 'E') {
             this.screenIsViewOnly = true;
-        }
-        else{
+        } else {
             this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedCommodityRecord.businessUnit);
         }
 
@@ -100,13 +99,13 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'row',
             "allowUpdating": this.gridCanEdit,
             "allowDeleting": this.gridCanEdit,
             "allowAdding":   this.gridCanEdit,
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
+            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -218,12 +217,11 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
                             container.append(`${""} `);
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
-                        
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_CRITERIA_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_CRITERIA_CODE
                         },
                     ];
                 }
@@ -247,15 +245,14 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
             if ( data.message ) {
                 if ( data.message == "RELATION_EXIST" ) {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    row.critCode = ""
+                    row.critCode = "";
                 } else if ( data.message == "INVALID_CRITERIA" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                    row.critCode = ""
+                    row.critCode = "";
                 } else if ( data.message == "INVALID_OPERATION" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-                    row.operationCode = ""
-                }
-                else{
+                    row.operationCode = "";
+                } else {
                     this.warningMessage = data.message;
                 }
                 defer.reject( true );
@@ -279,21 +276,20 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
                 "loginId":       this.userData.loginId,
                 "isNew":         true
             };
-            
+
             this.defaultCalibrationCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
                     if ( data.message == "RELATION_EXIST" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                        row.critCode =""
+                        row.critCode = "";
                     } else if ( data.message == "INVALID_CRITERIA" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                        row.critCode =""
+                        row.critCode = "";
                     } else if ( data.message == "INVALID_OPERATION" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-                        row.operationCode =""
-                    }
-                    else{
+                        row.operationCode = "";
+                    } else {
                         this.warningMessage = data.message;
                     }
                     defer.reject( this.warningMessage );
@@ -302,22 +298,22 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
                     defer.resolve();
                     this.loadIpCommodityCommonCriteriaList();
                     getGridInstance( this.ipDefaultCalibrationCriteriaGridContainer ).refresh();
-            //         this.defaultCalibrationCriteriaService.getIpCommToCommonCriteria( params2 ).then( data2 =>{
-            //             $log.info( 'getting full row data' );
-            //             let element = this.defaultCalibrationCriteriaGridData.find( function ( item ) {
-            //                 return item.critCode == data2.critCode;
-            //             } );
+                    //         this.defaultCalibrationCriteriaService.getIpCommToCommonCriteria( params2 ).then( data2 =>{
+                    //             $log.info( 'getting full row data' );
+                    //             let element = this.defaultCalibrationCriteriaGridData.find( function ( item ) {
+                    //                 return item.critCode == data2.critCode;
+                    //             } );
 
-            //             element.critCode = data2.critCode;
-            //             element.description = data2.description;
-            //             element.critCodeOrder = data2.critCodeOrder;
-            //             element.revisedBy = data2.revisedBy;
-            //             element.dateRevised = data2.dateRevised;
-            //             element.originatingBusinessUnit = data2.originatingBusinessUnit;
-            //             element.businessUnit = data2.businessUnit;
+                    //             element.critCode = data2.critCode;
+                    //             element.description = data2.description;
+                    //             element.critCodeOrder = data2.critCodeOrder;
+                    //             element.revisedBy = data2.revisedBy;
+                    //             element.dateRevised = data2.dateRevised;
+                    //             element.originatingBusinessUnit = data2.originatingBusinessUnit;
+                    //             element.businessUnit = data2.businessUnit;
 
-            //             getGridInstance( this.ipDefaultCalibrationCriteriaGridContainer ).refresh();
-            //         } );
+                    //             getGridInstance( this.ipDefaultCalibrationCriteriaGridContainer ).refresh();
+                    //         } );
                 }
             } );
         } else {
@@ -378,8 +374,8 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
             if ( this.fromGrid ) {
                 this.fromGrid = false;
                 let defer = $.Deferred();
-                let row = {}
-                row.critCode = data[0].critCode
+                let row = {};
+                row.critCode = data[0].critCode;
                 this.insertRow(row, defer, null);
             } else {
                 this.insertMutipleRecords( data );
@@ -408,8 +404,7 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
                     "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );
-            }
-            else{
+            } else {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element( "#defaultCalibrationRelWarningModal" ).modal( "show" );
                 return;

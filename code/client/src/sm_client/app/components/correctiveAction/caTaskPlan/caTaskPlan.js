@@ -10,9 +10,11 @@ import caTaskPlanComponent from './caTaskPlan.component';
 import caTaskPlanService from './caTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
 let caTaskPlan = angular.module('caTaskPlan', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform'
+    'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform',
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

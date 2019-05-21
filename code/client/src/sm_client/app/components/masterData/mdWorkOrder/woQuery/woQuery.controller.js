@@ -1,4 +1,4 @@
-// LINT_TAG CFDFC4700CF1439F40FCC0480FB2595F8A422CEAE9EEB150F7E9E524BA84BAF2
+// LINT_TAG 917ACB693A44C91417D10B9B6B04374EA9350483E0EC5F4B63BFC4C97FCA0957
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -88,13 +88,13 @@ class WOQueryController extends MasterDataController {
                     let gFracasIdentifierList = [];
                     let gWarehouseList = [];
                     if (data.gFracasIdentifierList) {
-                        for (var i = 0; i < data.gFracasIdentifierList.length; i++) {
+                        for (let i = 0; i < data.gFracasIdentifierList.length; i++) {
                             gFracasIdentifierList.push(data.gFracasIdentifierList[i].fracasIdentifier);
                         }
                         this.fracasIdentifierList = gFracasIdentifierList;
                     }
                     if (data.gWarehouseList) {
-                        for (var i = 0; i < data.gWarehouseList.length; i++) {
+                        for (let i = 0; i < data.gWarehouseList.length; i++) {
                             gWarehouseList.push(data.gWarehouseList[i].warehouse);
                         }
                         this.gWarehouseList = gWarehouseList;
@@ -270,10 +270,10 @@ class WOQueryController extends MasterDataController {
             "customerId":              this.dataObject.mdCustomerNumber ? this.dataObject.mdCustomerNumber : null,
             "orderQty":                this.dataObject.mdOrderQty ? this.dataObject.mdOrderQty : null,
             // date released
-            "dateReleasedFrom":        this.dataObject.mdDateReleasedFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedFrom) : null,
-            "dateReleasedTo":          this.dataObject.mdDateReleasedTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateReleasedTo) : null,
-            "schCompleteDateFrom":     this.dataObject.mdDateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledFrom) : null,
-            "schCompleteDateTo":       this.dataObject.mdDateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.dataObject.mdDateCompletionScheduledTo) : null,
+            "dateReleasedFrom":        this.dataObject.mdDateReleasedFrom ? this.dateToFrmtDate(this.dataObject.mdDateReleasedFrom) : null,
+            "dateReleasedTo":          this.dataObject.mdDateReleasedTo ? this.dateToFrmtDate(this.dataObject.mdDateReleasedTo) : null,
+            "schCompleteDateFrom":     this.dataObject.mdDateCompletionScheduledFrom ? this.dateToFrmtDate(this.dataObject.mdDateCompletionScheduledFrom) : null,
+            "schCompleteDateTo":       this.dataObject.mdDateCompletionScheduledTo ? this.dateToFrmtDate(this.dataObject.mdDateCompletionScheduledTo) : null,
             "contract":                this.dataObject.mdContract ? this.dataObject.mdContract : null,
             "woPriority":              this.dataObject.mdWOPriority ? this.dataObject.mdWOPriority : null,
             "woOffset":                this.dataObject.mdWOOffset ? this.dataObject.mdWOOffset : null,
@@ -330,8 +330,8 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdWorkSupervisor = "";
         this.dataObject.mdFracasIdentifier = "";
         this.dataObject.mdWareHouse = "";
-        //Serial Number
-        //Current SN Assigment only
+        this.dataObject.mdSerialNumber = "";
+        this.dataObject.mdCurrentSNAssignment = true;
         this.dataObject.mdPartStandardCost = "";
         this.dataObject.mdActualCost = "";
         this.dataObject.mdTotalIncurCost = "";
@@ -344,8 +344,12 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdWOTemplateUsed = "";
         this.dataObject.mdWOTemplateRev = "";
         this.dataObject.mdRoutingType = "";
-
-        this.domain.selectedListRow.workOrder = "";
+        this.dataObject.mdDateReleasedFrom = null;
+        this.dataObject.mdDateReleasedTo = null;
+        this.dataObject.mdDateCompletionScheduledFrom = null;
+        this.dataObject.mdDateCompletionScheduledTo = null;
+        this.dataObject.mdDateAddedToSystemFrom = null;
+        this.dataObject.mdDateAddedToSystemTo = null;
     }
 
     selectAllOpenStatus() {

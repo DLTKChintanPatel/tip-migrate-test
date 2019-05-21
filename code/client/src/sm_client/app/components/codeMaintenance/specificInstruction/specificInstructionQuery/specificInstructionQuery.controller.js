@@ -1,10 +1,10 @@
-// LINT_TAG 6CA8C516CF1A344C77D29ABD1A78EC16C186F6EFF4E1A1679307C9D8A4B4ADA8
+// LINT_TAG 4521CCC25E80B6AD197ACBEA89F302506A18E9303F0BA81390127AC88CA079D6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
+import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
@@ -25,7 +25,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
         let self = this;
-        
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificInstructionList tip:logout" );
             self.removeOrAddListeners( false );
@@ -40,7 +40,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             }
         } );
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }
         this.initializeVariables();
@@ -52,7 +52,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     initializeVariables() {
         this.specificInstructionQuery = {
-            activeRecords: true
+            "activeRecords": true
         };
     }
 
@@ -66,55 +66,58 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     performQuery(fromOperationScreen) {
         let params = {
-            operationCode: this.specificInstructionQuery.operationCode,
-	        stepOrder: this.specificInstructionQuery.stepOrder,
-	        subStepOrder: this.specificInstructionQuery.subStepOrder,
-	        partNumber: this.specificInstructionQuery.partNumber,
-	        partRevision: this.specificInstructionQuery.partRevision,
-	        workOrder: this.specificInstructionQuery.workOrder,
-	        routeCode: this.specificInstructionQuery.routeCode,
-	        routeNumber: this.specificInstructionQuery.routeNumber,
-	        rStatus: this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
-	        businessUnit: this.userData.businessUnit
-        }
+            "operationCode": this.specificInstructionQuery.operationCode,
+            "stepOrder":     this.specificInstructionQuery.stepOrder,
+            "subStepOrder":  this.specificInstructionQuery.subStepOrder,
+            "partNumber":    this.specificInstructionQuery.partNumber,
+            "partRevision":  this.specificInstructionQuery.partRevision,
+            "workOrder":     this.specificInstructionQuery.workOrder,
+            "routeCode":     this.specificInstructionQuery.routeCode,
+            "routeNumber":   this.specificInstructionQuery.routeNumber,
+            "rStatus":       this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
+            "businessUnit":  this.userData.businessUnit
+        };
 
         this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).then(data => {
-            if(data.message) {
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#specificInstructionQueryWarningModal").modal("show");
             } else {
-                if(data.specificInstructionList) {
+                if (data.specificInstructionList) {
                     this.domain.specificInstructionGridData = data.specificInstructionList;
                 } else {
                     this.domain.specificInstructionGridData = [];
                 }
                 this.domain.firstLoad = true;
-                if(this.domain.specificInstructionGridData.length == 1) {
+                if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
                     this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
-                } else if(this.domain.specificInstructionGridData.length > 1) {
+                } else if (this.domain.specificInstructionGridData.length > 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = {};
                     this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
-                } else if(this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
+                } else if (this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
                     let stateParams = {
-                        invokeCreateNew : true,
-                        initialValues : {
-                            operationCode : this.specificInstructionQuery.operationCode
+                        "invokeCreateNew": true,
+                        "initialValues":   {
+                            "operationCode": this.specificInstructionQuery.operationCode
                         }
-                    }
+                    };
                     this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails", stateParams);
+                } else {
+                    this.domain.currentSelectedSpecificInstructionRecord = {};
+                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
                 }
             }
-        })
+        });
     }
-    
+
     openPartNumber() {
         openPartNumberFindForm(this);
     }
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         angular.element("#partNumberQuery").modal("hide");
-        if(partNumberSelectedRows.length > 0) {
+        if (partNumberSelectedRows.length > 0) {
             this.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
         }
     }
@@ -141,7 +144,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         angular.element("#OperationFind").modal("hide");
         this.specificInstructionQuery.operationCode = selectRow[0].operationCode;
     }
-    
+
     openWorkOrderFindForm () {
         angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this);
@@ -152,4 +155,4 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
 }
-export default SpecificInstructionQueryController
+export default SpecificInstructionQueryController;

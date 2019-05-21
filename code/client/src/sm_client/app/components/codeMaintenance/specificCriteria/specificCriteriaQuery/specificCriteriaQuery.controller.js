@@ -1,4 +1,4 @@
-// LINT_TAG F33334B1CEBA2927D41BF1FAC5F8AB168B1D28C0CE10191A73B8396BAB236D52
+// LINT_TAG 7224E50FE275E879ED9959D9C78B49CAB1A2A1CAF5E262B28DEFF6DFD8ED445
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -181,10 +181,24 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         openLoginIdFindForm(this, false);
     }
 
+    loginIdFindFormGridClickOK(selectedRowData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowData && selectedRowData[0].loginId) {
+            this.specificcriteriadomain.queryObject[this.selectedField] = selectedRowData[0].loginId;
+        }
+    }
+
     //Find Form
     openDefectLocationFindForm() {
         angular.element('#defectLocationQuery').modal('show');
         openDefectLocationFindForm(this);
+    }
+
+    defectLocationFindFormGridClickOK(selectedRow) {
+        angular.element('#defectLocationQuery').modal('hide');
+        if (selectedRow && selectedRow.defectLocation) {
+            this.specificcriteriadomain.queryObject.defectLocation = selectedRow.defectLocation;
+        }
     }
 
     openSkillLevelFindFormModal() {
@@ -192,10 +206,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         openSkillLevelFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(selectedRowData) {
-        angular.element("#loginIdQuery").modal("hide");
-        if (selectedRowData && selectedRowData[0].loginId) {
-            this.specificcriteriadomain.queryObject[this.selectedField] = selectedRowData[0].loginId;
+    skillLevelFindFormGridClickOK(selectedRowData) {
+        if (selectedRowData && selectedRowData.skillLevel) {
+            this.specificcriteriadomain.queryObject.skillLevel = selectedRowData.skillLevel;
         }
     }
 }

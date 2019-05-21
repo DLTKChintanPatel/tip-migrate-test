@@ -1,4 +1,4 @@
-// LINT_TAG EA194F2BAFB0176D97263CA1E77BAAA737F4F65F5B35A30E138ACB9E99808A21
+// LINT_TAG B75C98102050E54AD150CB39CC1D1B340109916FBF5942DA5A08822F55A01CBB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -880,7 +880,7 @@ class QueryBuilderController extends ComponentController {
             var element = this.lookUpUIElementById[id + 1];
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
-                element.bindValue = "";
+                element.dataSource[element.bindValue] = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
