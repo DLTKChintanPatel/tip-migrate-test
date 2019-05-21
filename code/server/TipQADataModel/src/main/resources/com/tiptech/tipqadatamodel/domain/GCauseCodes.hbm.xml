@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="causeLongDesc" type="string">
-      <column length="40" name="CAUSE_LONG_DESC">
+      <column length="80" name="CAUSE_LONG_DESC">
         <comment>Cause Code Description: an explanation of the Cause Code.</comment>
       </column>
     </property>
