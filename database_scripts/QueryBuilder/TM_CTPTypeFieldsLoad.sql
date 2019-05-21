@@ -1,0 +1,25 @@
+delete from q_type_fields where q_type = 'TM_CTP' and q_field_id < 100000;
+
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  1, 590);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  2, 591);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  3, 592);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  4, 593);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  5, 594);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  6, 595);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  7, 596);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  8, 597);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP',  9, 598);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 10, 599);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 11, 600);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 12, 601);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 13, 602);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 14, 603);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 15, 604);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 16, 605);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 17, 606);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 18, 607);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 19, 608);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 20, 609);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 21, 610);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 22, 611);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CTP', 23, 612);

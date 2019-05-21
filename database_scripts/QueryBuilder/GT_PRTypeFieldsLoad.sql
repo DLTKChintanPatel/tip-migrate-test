@@ -1,0 +1,24 @@
+delete from q_type_fields where q_type = 'GT_PR' and q_field_id < 100000;
+
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  1, 583, 'GT_PROCESS_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  2, 542, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  3, 543, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  4, 584, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  5, 585, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  6, 586, 'GT_PROCESS_GROUP', 'trueFalse'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  7, 548, 'GT_PROCESS_GROUP', 'gtCat'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  8, 544, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR',  9, 570, 'GT_PROCESS_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 10, 565, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 11, 587, 'GT_PROCESS_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 12, 588, 'GT_PROCESS_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 13, 563, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 14, 555, 'GT_PROCESS_GROUP', 'gtToolCrit'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 15, 556, 'GT_PROCESS_GROUP', 'inspPriority'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 16, 575, 'GT_PROCESS_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 17, 566, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 18, 562, 'GT_PROCESS_GROUP', 'gtToolFam'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 19, 560, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 20, 551, 'GT_PROCESS_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 21, 390, 'CRITERIA_CODE_GROUP', 'critType'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('GT_PR', 22, 589, 'CRITERIA_CODE_GROUP', 'text'); 
