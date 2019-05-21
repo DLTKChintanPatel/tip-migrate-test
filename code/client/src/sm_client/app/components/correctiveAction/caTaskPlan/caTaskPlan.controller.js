@@ -5,6 +5,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
@@ -257,6 +258,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                         d.reject();
                     } else {
                         e.key.assignTo = e.newData.assignTo;
+                        this.isModified = true;
                         d.resolve();
                     }
                 } );
@@ -813,6 +815,25 @@ class CaTaskPlanController extends CorrectiveActionController {
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.viewInfoDrilldown(data.verifiedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    openLoginIdFindForm(index) {
+        this.loginIdFindFormClickIndex = index;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rowData) {
+        let index = this.loginIdFindFormClickIndex;
+        this.isModified = true;
+        angular.element('#loginIdQuery').modal('hide');
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                data.assignTo = rowData[0].loginId;
             });
         }
     }
