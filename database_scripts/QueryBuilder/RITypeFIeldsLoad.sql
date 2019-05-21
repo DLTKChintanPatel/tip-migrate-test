@@ -1,0 +1,56 @@
+delete from q_type_fields where q_type = 'RI' and q_field_id < 100000;
+
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  1, 363, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  2, 364, 'RI_INFO_GROUP', 'tfOnly'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  3, 365, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  4, 104, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  5, 366, 'RI_INFO_GROUP', 'tfOnly'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  6, 358, 'RI_INFO_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  7, 162, 'RI_INFO_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  8, 164, 'RI_INFO_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  9, 367, 'RI_INFO_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 10, 163, 'RI_INFO_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 11, 368, 'RI_INFO_GROUP', 'date'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 12, 369, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 13, 370, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 14, 345, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 15, 371, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 16, 372, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 17, 373, 'RI_INFO_GROUP', 'trueFalse'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 18, 374, 'RI_INFO_GROUP', 'inspPriority'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 19, 375, 'RI_INFO_GROUP', 'trueFalse');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 20, 376, 'RI_INFO_GROUP', 'inspType'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 21, 377, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 22, 378, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 23, 379, 'RI_INFO_GROUP', 'itemType'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 24, 100, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 25, 380, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 26, 381, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 27, 382, 'RI_INFO_GROUP', 'tfOnly'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 28, 103, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 29, 102, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 30, 105, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 31, 98, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 32, 350, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 33, 93, 'RI_INFO_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 34, 92, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 35, 383, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 36, 384, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 37, 352, 'RI_INFO_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 38, 385, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 39, 96, 'RI_INFO_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 40, 353, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 41, 356, 'RI_INFO_GROUP', 'number'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 42, 391, 'RI_INFO_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 43, 357, 'RI_INFO_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 44, 101, 'RI_INFO_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 45, 386, 'RI_INFO_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 46, 355, 'RI_INFO_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 47, 354, 'RI_INFO_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 48, 387, 'RI_CRITERIA_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 49, 388, 'RI_CRITERIA_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 50, 389, 'RI_CRITERIA_GROUP', 'text');
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 51, 390, 'RI_CRITERIA_GROUP', 'critType');
+
+
+
