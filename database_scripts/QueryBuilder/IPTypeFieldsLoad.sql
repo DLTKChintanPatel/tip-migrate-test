@@ -38,7 +38,8 @@ insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 36, 536, 'IP_GROUP', 'text'); 
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 37, 537, 'IP_GROUP', 'text'); 
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 38, 541, 'IP_GROUP', 'text'); 
-insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 39, 538, 'CRITERIA_CODE_GROUP', 'text'); 
-insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 40, 539, 'CRITERIA_CODE_GROUP', 'text'); 
-insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 41, 540, 'CRITERIA_CODE_GROUP', 'text'); 
-insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 42, 390, 'CRITERIA_CODE_GROUP', 'critType'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 39, 805, 'IP_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 40, 538, 'CRITERIA_CODE_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 41, 539, 'CRITERIA_CODE_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 42, 540, 'CRITERIA_CODE_GROUP', 'text'); 
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('IP', 43, 390, 'CRITERIA_CODE_GROUP', 'critType'); 
