@@ -6,11 +6,11 @@ class defaultCalibrationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -21,8 +21,11 @@ class defaultCalibrationDetailService {
     getIpCommonCriteriaHistory(request) {
         return this.dataService.getIpCommonCriteriaHistory(request).then(result => result.data);
     }
-    getDefaultCalibrationList(req){
+    getDefaultCalibrationList(req) {
         return this.dataService.getSpecificCalibrationList(req).then(result=>result.data);
+    }
+    getSpecificCalibrationHist(request) {
+        return this.dataService.getSpecificCalibrationHist(request).then(result => result.data);
     }
     getListGridColumns ( lang ) {
         let columns = [

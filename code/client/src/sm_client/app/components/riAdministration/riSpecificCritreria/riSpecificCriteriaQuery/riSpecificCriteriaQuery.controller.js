@@ -1,4 +1,4 @@
-// LINT_TAG 4F475BC68F6A9F91EF4FF483D6AEFB0667CFD55C4BCA1EDB14179E2150625E35
+// LINT_TAG A0622096DEE5657668806597435AEE8CD347F87185B850EB9429CBF107D3CF92
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -76,7 +76,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.approvedBy = "";
         this.domain.queryObject.completedBy = "";
         this.domain.queryObject.critStatus = '';
-        this.domain.queryObject.dateRevised = null;
+        this.domain.queryObject.dateRevisedFrom = null;
+        this.domain.queryObject.dateRevisedTo = null;
         this.domain.queryObject.dateApproved = null;
         this.domain.queryObject.dateCompleted = null;
 

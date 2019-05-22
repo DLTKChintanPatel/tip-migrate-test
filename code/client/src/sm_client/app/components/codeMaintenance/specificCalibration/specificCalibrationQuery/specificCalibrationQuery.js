@@ -12,22 +12,23 @@ import specificCalibrationQueryComponent from './specificCalibrationQuery.compon
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import toolTypeFindFormModule from '../../../common/toolTypeFindForm/toolTypeFindForm';
+import AssetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';
 
 let SpecificCalibrationQuery = angular.module( 'specificcalibrationquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',toolTypeFindFormModule.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', toolTypeFindFormModule.name, AssetNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-        .state('app.specificcalibration.specificcalibrationquery', {
-            url: '/specificcalibrationquery',
-            template: '<specificcalibrationquery></specificcalibrationquery>',
-            params: {
-                accessType : null, 
-            },
-        });
+            .state('app.specificcalibration.specificcalibrationquery', {
+                "url":      '/specificcalibrationquery',
+                "template": '<specificcalibrationquery></specificcalibrationquery>',
+                "params":   {
+                    "accessType": null,
+                },
+            });
     } )
-    .directive('specificcalibrationquery', specificCalibrationQueryComponent)
+    .directive('specificcalibrationquery', specificCalibrationQueryComponent);
 
 export default SpecificCalibrationQuery;
