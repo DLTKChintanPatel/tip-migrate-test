@@ -352,7 +352,7 @@
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateRevised"
+                <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDateDetailed(vm.record.dateRevised)"
                        style="width:80%">
             </div>
         </div>
@@ -362,7 +362,10 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revisedBy"
-                       style="width:80%">
+                       style="width:80%"><span
+                       ng-click="vm.viewInfoDrilldown()"
+                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                       class="form-control-feedback"><i class="glyphicon glyphicon-question-sign"></i></span>
             </div>
         </div>
         <div class="col-xs-4">

@@ -1,8 +1,9 @@
-// LINT_TAG C738C514164CA0C1707A7FD22F6BF9A3B20AB3852494388F50D432C81B8F26D1
+// LINT_TAG 6B1DC82EA8A0C18D77096C14EA5CEE5B5FDAEC1B512BE2737AB779A977BD2B54
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
+import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -98,6 +99,21 @@ class inventoryController extends InventoryMasterController {
                 });
         } else {
             this.memoText = '';
+        }
+    }
+
+    viewInfoDrilldown() {
+        let caption = this.vari[0].LOGIN_ID;
+        let type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+        let value = this.userData.loginId;
+        if (!this.isNullOrEmpty(value) && type != null) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
         }
     }
 
