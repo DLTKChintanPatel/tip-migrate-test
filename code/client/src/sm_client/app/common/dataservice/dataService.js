@@ -263,6 +263,12 @@ class DataService {
             }
         }
     }
+
+    forceHideLoadingModal() {
+        this.xhr = 0;
+        this.updateReponses(true);
+    }
+    
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
     doSyncPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
