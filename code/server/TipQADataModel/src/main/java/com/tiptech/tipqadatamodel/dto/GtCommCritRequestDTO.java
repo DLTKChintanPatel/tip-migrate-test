@@ -60,6 +60,15 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
      private boolean isNew;
      private String instText;
      private String isInstTextRevised;
+     private String useHist;
+
+    public String getUseHist() {
+        return useHist;
+    }
+
+    public void setUseHist(String useHist) {
+        this.useHist = useHist;
+    }
 
     public long getCritSn() {
         return critSn;

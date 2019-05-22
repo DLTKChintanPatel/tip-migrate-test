@@ -151,7 +151,9 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
                 cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
             }
         }*/
-        cr.add(Restrictions.ne("critCode", "DFLT"));
+        if(StringHelper.isNullorEmpty(req.getCritCode())){
+            cr.add(Restrictions.ne("critCode", "DFLT"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnits));
 
         List<GtCalCriteria> list = cr.list();

@@ -2995,13 +2995,20 @@ public class CommonCodeMaintService {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
+            GtCommCritHist critHist = gtCommCritDAO.getCommonCalibrationHist(businessUnits, req.getCritCode());
+            if(!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
+                response.setMessage("USE_COMM_HISTORY");
+                return response;
+            } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
+                PropertyHelper.copyProperties(critHist, req);
+            }
         } else if(!isNull(gtCommCrit)) {
             copyProperties(gtCommCrit, newGtCommCrit);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
         }
-        String[] excluded = {"gtCommCritPk", "businessUnit", "critRev", "whoModified"};
+        String[] excluded = {"gtCommCritPk", "businessUnit", "whoModified"};
         PropertyHelper.copyProperties(req, newGtCommCrit, excluded);
         if(req.isIsNew()) {
             newGtCommCrit.setBusinessUnit(req.getBusinessUnit());
