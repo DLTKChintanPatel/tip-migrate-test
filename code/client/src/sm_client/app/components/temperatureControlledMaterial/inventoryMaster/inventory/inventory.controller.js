@@ -1,4 +1,4 @@
-// LINT_TAG B5C7C1A05D7A74E0185DD51B0F34CDE261330265C567D14BB1B44C368C3DD6C6
+// LINT_TAG 75D3213622F68C5A3E31560DCB5F5A0BB8F1E856A8E53CAFCC5BD421C77C804D
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -225,7 +225,7 @@ class inventoryController extends InventoryMasterController {
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
-                            data.data.inventory = Object.assign(data.data.inventory, self.record);
+                            data.data.inventory = Object.assign(self.record, data.data.inventory);
                             self.domain.currentSelectedIM = data.data.inventory;
                             let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
                             if (self.domain.addCol.showLine.val) {
@@ -264,10 +264,6 @@ class inventoryController extends InventoryMasterController {
         const self = this;
         if (record.shelfLifeWarningDays) {
             record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
-        }
-
-        if (record.roomLifeMinutes) {
-            record.roomLifeHours = record.roomLifeMinutes / 60;
         }
 
         if (typeof record.dateOfInventory === 'string') {

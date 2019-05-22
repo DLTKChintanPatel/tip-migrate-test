@@ -4,7 +4,7 @@
             <h4>{{ vm.vari[0].INVENTORY_OUT_TRANSACTION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8 text-right">
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.canSubmit()"
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.canSubmit() || vm.screenReadOnly === true"
                 ng-click="vm.submitTransactions()">{{vm.vari[0].SUBMIT}}</button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.transactionGridData.length == 0"
                 ng-click="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
@@ -74,7 +74,8 @@
             </span>
             <select class="form-control" ng-change="vm.inventoryStatusChanged()"
                 ng-options="type for type in vm.inventoryStatusList"
-                ng-model="vm.currentRecord.inventoryStatus">
+                ng-model="vm.currentRecord.inventoryStatus"
+                ng-disabled="vm.screenReadOnly === true">
             </select>
         </div>
     </div>
@@ -120,7 +121,7 @@
                 <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
             </span>
             <select class="form-control" ng-change="vm.allocationStatusChanged()"
-                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'"
+                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly === true"
                 ng-options = "type for type in vm.allocationStatusList"
                 >
             </select>

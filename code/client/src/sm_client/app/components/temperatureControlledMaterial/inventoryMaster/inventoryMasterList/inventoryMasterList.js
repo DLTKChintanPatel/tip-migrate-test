@@ -6,9 +6,10 @@ import 'angular-sanitize';
 import inventoryMasterListService from './inventoryMasterList.svc';
 import inventoryMasterListComponent from './inventoryMasterList.component';
 import queryBuilder from './../../../common/queryBuilder/queryBuilder';
+import conditionalFormatting from './../../../common/conditionFormat/conditionFormat';
 
 let inventoryMasterList = angular.module('inventoryMasterList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid' , queryBuilder.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid' , queryBuilder.name, conditionalFormatting.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

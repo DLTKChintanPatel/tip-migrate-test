@@ -40,7 +40,6 @@ class InventoryMasterController extends ComponentController {
             }
         });
 
-        this.getPwAdmin();
         this.getImSetup();
         this.activate();
         this.setRequalificationAttachmentConfig();
@@ -77,7 +76,7 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    getPwAdmin() {
+    getPwAdmin(e) {
         const self = this;
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -90,6 +89,11 @@ class InventoryMasterController extends ComponentController {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.pwAdmin = data.data.tcmPwadmin;
+                    self.timeout(() => {
+                        e.component.option({
+                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
+                        });
+                    }, 0);
                 }
             });
     }
