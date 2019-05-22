@@ -10,7 +10,7 @@
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" ng-model="vm.critRecord.critDesc" class="form-control"
-                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" />
+                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off"/>
             </div>
             <div class="col-md-6">
                 <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label>
@@ -418,7 +418,7 @@
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                     <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'" class="form-control" 
-                                    ng-class="{'required-field': vm.drawRedBorder}" />
+                                    ng-class="{'required-field': vm.drawRedBorder}" autocomplete="off"/>
                                     <!-- ng-class="{'required-field': vm.drawRedBorder}" readonly /> -->
                                 </div>
                             </div>

@@ -1,9 +1,9 @@
-// LINT_TAG 2F23E6DAC7A16DD0880C4F38F569E9AD68D18930D040CD0BE393B244DE8DB55A
+// LINT_TAG 958026A3CCE723774DD75C9ED05C559A581D72C00A9A780465CB2FD27F5767DA
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-import {openSupplierFindForm} from '../../../common/supplierFindForm/supplierFindForm.controller';
-import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller'
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 import RiFaiController from '../riFai.controller';
 
@@ -20,6 +20,7 @@ class RiFaiQueryController extends RiFaiController {
         }
         this.domain.userViewOnly = !this.userCanEdit;
         this.domain.recAreActive = false;
+        this.siteCodeList = [];
 
         if ( !this.domain.queryData ) {
             this.initQueryData();
@@ -29,9 +30,9 @@ class RiFaiQueryController extends RiFaiController {
 
         var self = this;
         let param1 = {
-            loginId  : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
         this.service.getRiSetup(param1).then( data => {
             $log.info( "getRiSetup: ", data );
             if ( data.message ) {
@@ -88,6 +89,8 @@ class RiFaiQueryController extends RiFaiController {
                 this.springlogout();
             }
         } );
+
+        this.validateSupplierAndGetSiteCodes();
     }
 
     activate () {
@@ -96,7 +99,7 @@ class RiFaiQueryController extends RiFaiController {
     runFaiQuery () {
         // build params
         let params = {};
-        params.businessUnit = this.userData.businessUnit
+        params.businessUnit = this.userData.businessUnit;
         params.partNumber = this.domain.queryData.partNumber;
         params.partRevision = this.domain.queryData.partRevision;
         params.manufacturer = this.domain.queryData.manufacturer;
@@ -169,7 +172,19 @@ class RiFaiQueryController extends RiFaiController {
         angular.element('#supplierQuery').modal('hide');
     }
 
-    validateSupplierAndGetSiteCodes () {
+    validateSupplierAndGetSiteCodes() {
+        if (this.domain.queryData && this.domain.queryData.vnumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.domain.queryData.vnumber
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodeList && this.domain.queryData.siteCode && this.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
+                    this.domain.queryData.siteCode = "";
+                }
+            });
+        }
     }
 
     queryManufacturer() {
@@ -189,7 +204,6 @@ class RiFaiQueryController extends RiFaiController {
     singleValueFromArray(array, field) {
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
-
 }
 
 export default RiFaiQueryController;
