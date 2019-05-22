@@ -25,14 +25,14 @@
                     class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="vm.canCreate()" ng-click="vm.createIm()"><i
+                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createIm()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" ng-if="vm.domain.currentSelectedIM.rStatus === 'A'" title="End"
-                        ng-disabled="vm.canDelete()" ng-click="vm.deleteWarning()"><i
+                        ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="vm.canSave()" ng-click="vm.saveChanges()"><i
+                <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-click="vm.saveChanges()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="vm.canCancel()" ng-click="vm.cancelChanges()"><i
+                <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
                     class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"
                         ng-click="vm.showAuditTrail('TCM', vm.domain.currentSelectedIM.tcmInventoryPk, vm.userData.businessUnit)">
