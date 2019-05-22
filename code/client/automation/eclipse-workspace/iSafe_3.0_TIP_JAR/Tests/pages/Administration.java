@@ -19,7 +19,7 @@ import org.openqa.selenium.interactions.Actions;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
-public class Administration extends ApplicationKeywords {
+public class Administration<E> extends ApplicationKeywords {
 	private static final String table = "Table Rows#xpath=//div[@id='acSecurityGroupGridContainer']";
 	private static final String table_containerID = "Table Rows#xpath=//tipgrid";
 	private static final String table_FindFormApprovalGroup = "Table Rows#xpath=//div[@id='findAssigneeQueryResult']";
@@ -3868,22 +3868,24 @@ return actualResult;
 	public void verifyTableDoesNotContain(String headerName, String expectedResult, String id) {
 		boolean flag = false;
 		String actualResult = null;
+		int index =1;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex("Table#xpath=//div[@id='" + id + "']", tableHeader,
 					headerName);
-			int coloumnDataIndex = getTableColumnIndex("Table#xpath=//div[@id='" + id + "']", tableColumnData,
-					expectedResult);
+			
 			List<WebElement> tableRows = getTableRows("Table#xpath=//div[@id='" + id + "']", tableRow);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow
-							.findElement(By.xpath("//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["
-									+ coloumnDataIndex + "]//td[" + coloumnheaderIndex + "]"))
-							.getText();
+					actualResult = tableRow.findElement(By.xpath("//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["+index+ "]//td[" + coloumnheaderIndex + "]")).getText();
+					System.out.println(actualResult);
 					if (actualResult.equals(expectedResult)) {
 						testStepFailed("" + headerName + " : " + expectedResult + " is displayed in the list table.");
 						flag = false;
 						break;
+					}
+					else {
+						index++;
+						flag = true;
 					}
 				}
 			} else {
@@ -4499,8 +4501,8 @@ try {
 	}
    
 	public String getFieldValue(String fieldName) {
-		String inputField = "Input field#xpath= 	";
-		String value = findWebElement(inputField).getText().trim();
+		String inputField = "Input field#xpath= //label[text()='"+fieldName+"']/following-sibling::input	";
+		String value = findWebElement(inputField).getAttribute("value");
 
 		return value;
 	}
@@ -5606,10 +5608,10 @@ try {
 					ColumnField = " Column#xpath=//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')]["
 							+ index + "]//td[2]";
 					actualResult = tableRow.findElement(By.xpath(
-							"//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + rowSize + "]//td[2]"))
+							"//div[@id='gridContainerBU']//tr[contains(@class,'dx-data-row')][" + index + "]//td[2]"))
 							.getText();
 					if (actualResult.equals(businessUnit)) {
-						waitTime(10);
+						waitTime(2);
 						clickOn(ColumnField);
 						clickOn(Buttonxpath);
 						break;
@@ -7421,6 +7423,134 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 	}
 }
 
+public List<String> getTableRowsData(String headerName) {
+	List<String> countryCodeList = new ArrayList<String>();
+	List<WebElement> tableRows = null;
+	try {
+		String tableID = tableIDGetter();
+		String tableGrid = "Grid Table#xpath=//div[@id='" + tableID + "']";
+		WebElement table = findWebElement(tableGrid);
+		int columnIndex = getTableColumnIndexs(tableID, tableGrid, tableHeader, headerName);
+		tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
+		if (!tableRows.isEmpty()) {
+			System.out.println(tableRows.size());
+			for (int index=1; index<=tableRows.size();index++) {
+				String tablerow = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+columnIndex+"]";
+				String CountryCodeRowText = findWebElement(tablerow).getText();
+				countryCodeList.add(CountryCodeRowText);
+				moveToElement(tableRow);
+				tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
+			}
+		}
+		else {
+			testStepFailed("No row is Present in Grid");
+		}
+	}
+			catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	return countryCodeList;
+}
+
+public void sameDataCanVisibleinAllBusinessUnit(String headerName, List<String> expectedResult,String businessUnit) {
+	boolean flag = false;
+	String actualResult = null;
+	String tableId = tableIDGetter();
+	int index = 1;
+	String table = "Table#xpath=//div[@id='" + tableId + "']";
+	try {
+		int coloumnheaderIndex = getTableColumnIndexs(tableId, table, tableHeader, headerName);
+		List<WebElement> tableRows = getTableRows(table, tableRow);
+		if (!tableRows.isEmpty()) {
+			for (WebElement tableRow : tableRows) {
+				String GridRowData =  expectedResult.get(index-1);
+				actualResult = tableRow.findElement(By.xpath("//div[@id='" + tableId + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]")).getText();
+				if (actualResult.equals(GridRowData)) {
+					flag = true;
+				}
+				else {
+					flag = false;
+					break;
+				}
+			}
+		} else {
+			testStepFailed("No data present in the column");
+		}
+		if (flag) {
+			testStepPassed(" Application shall allow the all records from all Business Units to be visible in the "+businessUnit+" listing");
+
+		}
+		else{
+			testStepFailed(" Application shall not allow the all records from all Business Units to be visible in the "+businessUnit+" listing");
+		}
+
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+
+}
+
+public void clickOnExistingChildBusinessUnitRow(String id, String fieldLabel) {
+	String Buttonxpath = "Grid button#xpath=//button[@id='" + id + "']//div[contains(text(),'" + fieldLabel + "')]";
+	String tableRows = "Grid Row#xpath=//tr[@style='display: table-row;']//div[contains(@class,'dx-datagrid-rowsview')]//tbody/tr[1]";
+	try {
+		if (isElementDisplayed(tableRows)) {
+				clickOnSpecialElement(tableRows);
+				moveToElement(Buttonxpath);
+				clickOn(Buttonxpath);
+		} 
+		else {
+			testStepFailed("No row is be present in grid containing table");
+		}
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+
+}
+
+public void verifyCountryCodeisSameinListAndCountryCode(String headerName,String countryCode) {
+	String gridValue = null;
+	String inputBoxValue = null;
+	String inputbox = "Input box#xpath=//label[text()='"+headerName+"']/following-sibling::input";
+	try {
+		String tableID = tableIDGetter();
+		String table = "Table#xpath=//div[@id='"+tableID+"']";
+		int columnIndex = getTableColumnIndexs(tableID, table, tableHeader, headerName);
+		List<WebElement> tableRows = getTableRows(table, tableRow);
+		if(!tableRows.isEmpty()) {
+			gridValue = driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-selection')]/td["+columnIndex+"]")).getText().trim();
+			
+		}else {
+			testStepFailed("Grid row is empty");
+		}
+		
+		clickOnTab(headerName);
+				
+		if(isElementDisplayed(inputbox))
+		{
+			inputBoxValue = driver.findElement(By.xpath("//label[text()='"+headerName+"']/following-sibling::input")).getAttribute("value");
+		}
+		else {
+			testStepFailed(headerName+" input box is not displayed");
+		}
+		if(gridValue.equals(inputBoxValue)) {
+			testStepPassed(inputBoxValue+" is same as in Grid and "+headerName+" input box");
+		}
+		else {
+			testStepFailed(inputBoxValue+" is not same as in Grid and "+headerName+" input box");
+
+		}
+		
+		
+	} catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	
+}
 public void createNewCountryCode(String newCountryName) {
 	try {
 		
