@@ -9,6 +9,8 @@ import {
     gridDoubleClick
 } from './../../../grid/grid.controller';
 
+import { setupConditionFormat, openConditionFormat } from './../../../common/conditionFormat/conditionFormat.controller';
+
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('inventoryMasterList', dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService);
@@ -47,6 +49,10 @@ class InventoryMasterListController extends InventoryMasterController {
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $scope.$broadcast('PREP_QUERYBUILDER', self.queryArg);
+        });
+
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "SN");
         });
     }
 
@@ -141,6 +147,23 @@ class InventoryMasterListController extends InventoryMasterController {
         gridConfig.stateStoring = initGridStateStoring(self, self.inventoryMasterListGridContainer, self.inventoryMasterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.inventoryMasterListGridContainer, self.inventoryMasterListGenericName, self.gridConfigList, self.vari[0]);
+            //Add conditional formatting icons
+            let settings = {
+                "location": "after",
+                "widget": "dxButton",
+                "options": {
+                    "hint": self.vari[0].CONDITIONAL_FORMATTING,
+                    "disabled": true,
+                    "icon": "fa fa-dashboard",
+                    "onClick": function () {
+                        openConditionFormat();
+                    },
+                    "onInitialized": function (e) {
+                        self.getPwAdmin(e);
+                    },
+                }
+            };
+            e.toolbarOptions.items.unshift(settings);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {

@@ -266,10 +266,6 @@ class inventoryController extends InventoryMasterController {
             record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
         }
 
-        if (record.roomLifeMinutes) {
-            record.roomLifeHours = record.roomLifeMinutes / 60;
-        }
-
         if (typeof record.dateOfInventory === 'string') {
             record.dateOfInventory = new Date(record.dateOfInventory);
         }
