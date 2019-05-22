@@ -25,7 +25,7 @@
                     class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createIm()"><i
+                <button class="btn" title="New" ng-disabled="!vm.canCreate() || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" ng-click="vm.createIm()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" ng-if="vm.domain.currentSelectedIM.rStatus === 'A'" title="End"
                         ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()"><i

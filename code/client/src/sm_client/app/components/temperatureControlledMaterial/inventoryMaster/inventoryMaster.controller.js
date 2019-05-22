@@ -1,7 +1,7 @@
-// LINT_TAG E48A60D95EE8053AC6D60308BF120E81C8631069DC1AB417706E813FCF253F0
+// LINT_TAG 60ECB1F4686BD3F70697FEF43C22995ACB3C60E744E8B33DC8448468FBBFCB6B
 'use strict';
 import ComponentController from './../../components.controller';
-import {openLoginIdFindForm} from './../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
 import moment from 'moment';
 class InventoryMasterController extends ComponentController {
     constructor(name, dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService) {
@@ -55,7 +55,7 @@ class InventoryMasterController extends ComponentController {
 
     getActiveStatuses() {
         const self = this;
-        this.dataService.getInvAndInInventoryStatuses({businessUnit: self.userData.businessUnit})
+        this.dataService.getInvAndInInventoryStatuses({ "businessUnit": self.userData.businessUnit })
             .then(data => {
                 self.domain.activeStatuses = data.data.statuses.sort();
             });
@@ -64,7 +64,7 @@ class InventoryMasterController extends ComponentController {
     getImSetup() {
         const self = this;
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.dataService.getTcmImSetup(params)
@@ -80,8 +80,8 @@ class InventoryMasterController extends ComponentController {
     getPwAdmin() {
         const self = this;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            moduleType: 'TCM'
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'TCM'
         };
 
         this.dataService.getModuleSetupData(params)
@@ -104,15 +104,15 @@ class InventoryMasterController extends ComponentController {
 
     setRequalificationAttachmentConfig() {
         this.requalificationAttachSettings = {
-            'isViewOnly': this.domain.isScreenReadOnly,
-            'moduleType': 'TCM',
+            'isViewOnly':          this.domain.isScreenReadOnly,
+            'moduleType':          'TCM',
             'canInsertAttachment': true,
-            'maxAttachmentSize': 2,
-            'allowProprietary': false,
-            'canShowProprietary': true,
-            'businessUnit': '',
-            'attachmentGrp': 0,
-            'viewingDoc': false
+            'maxAttachmentSize':   2,
+            'allowProprietary':    false,
+            'canShowProprietary':  true,
+            'businessUnit':        '',
+            'attachmentGrp':       0,
+            'viewingDoc':          false
         };
         this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
         this.setupAttachBars(this.requalificationAttachSettings);
@@ -124,15 +124,15 @@ class InventoryMasterController extends ComponentController {
 
     setChangeStatusAttachmentConfig() {
         this.changeStatusAttachmentSettings = {
-            'isViewOnly': this.domain.isScreenReadOnly,
-            'moduleType': 'TCM',
+            'isViewOnly':          this.domain.isScreenReadOnly,
+            'moduleType':          'TCM',
             'canInsertAttachment': true,
-            'maxAttachmentSize': 2,
-            'allowProprietary': false,
-            'canShowProprietary': true,
-            'businessUnit': '',
-            'attachmentGrp': 0,
-            'viewingDoc': false
+            'maxAttachmentSize':   2,
+            'allowProprietary':    false,
+            'canShowProprietary':  true,
+            'businessUnit':        '',
+            'attachmentGrp':       0,
+            'viewingDoc':          false
         };
         this.changeStatusAttachmentSettings.attachmentGrp = this.domain.currentSelectedIM.changeStatusAttachmentGrp;
         this.setupAttachBars(this.changeStatusAttachmentSettings);
@@ -159,11 +159,11 @@ class InventoryMasterController extends ComponentController {
     changeStatus() {
         const self = this;
         const params = {
-            inventory: {},
-            businessUnit: self.userData.businessUnit,
-            commentUpdated: true,
-            commentText: self.domain.changeStatusComment,
-            isNew: false
+            "inventory":      {},
+            "businessUnit":   self.userData.businessUnit,
+            "commentUpdated": true,
+            "commentText":    self.domain.changeStatusComment,
+            "isNew":          false
         };
 
         Object.assign(params.inventory, self.domain.currentSelectedIM);
@@ -179,7 +179,7 @@ class InventoryMasterController extends ComponentController {
                 Object.assign(self.domain.currentSelectedIM, params.inventory);
                 self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
                 self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
-            })
+            });
     }
 
     formateBeforeSaving(params) {
@@ -218,10 +218,10 @@ class InventoryMasterController extends ComponentController {
     getMemoText() {
         if (this.domain.currentSelectedIM.commentMtsn && this.domain.currentSelectedIM.commentMtsn > 0) {
             let params = {
-                rStatus: 'A',
-                mtsn: this.domain.currentSelectedIM.commentMtsn,
-                moduleType: 'TCM',
-                businessUnit: this.userData.businessUnit
+                "rStatus":      'A',
+                "mtsn":         this.domain.currentSelectedIM.commentMtsn,
+                "moduleType":   'TCM',
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo(params)
                 .then(data => {
@@ -232,8 +232,7 @@ class InventoryMasterController extends ComponentController {
                         this.domain.changeStatusComment = data.data.memoHtml;
                     }
                 });
-        }
-        else {
+        } else {
             this.memoText = '';
         }
     }
@@ -296,19 +295,19 @@ class InventoryMasterController extends ComponentController {
     }
 
     canSave() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
     }
 
     canCancel() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
     }
 
     canCreate() {
-        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
     canDelete() {
-        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
     saveChanges() {
@@ -357,23 +356,23 @@ class InventoryMasterController extends ComponentController {
     saveRequalification() {
         const self = this;
         const params = {
-            requalificationRecord: {
-                inventoryItemNumber: self.domain.currentSelectedIM.inventoryItemNumber,
-                requalifiedBy: self.domain.requalifiedBy,
-                dateOfRequalification: self.dateToFrmtDate(new Date()),
-                authorizingDocument: self.domain.authorizingDocument,
-                currentShelfLifeExpirationDate: self.domain.currentSelectedIM.shelfLifeExpirationDate,
-                currrentRemainingRoomMinutes: self.domain.currentSelectedIM.remaininingRoomMinutes,
-                newShelfLifeExpirationDate: self.domain.newShelfLifeExpirationDate,
-                newRemainingRoomMinutes: self.domain.newRemainingRoomMinutes,
-                commentsMtsn: 0,
-                rStatus: 'A',
-                businessUnit: self.userData.businessUnit
+            "requalificationRecord": {
+                "inventoryItemNumber":            self.domain.currentSelectedIM.inventoryItemNumber,
+                "requalifiedBy":                  self.domain.requalifiedBy,
+                "dateOfRequalification":          self.dateToFrmtDate(new Date()),
+                "authorizingDocument":            self.domain.authorizingDocument,
+                "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
+                "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
+                "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
+                "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
+                "commentsMtsn":                   0,
+                "rStatus":                        'A',
+                "businessUnit":                   self.userData.businessUnit
             },
-            commentText: self.domain.requalificationCommentText,
-            commentUpdated: self.domain.requalificationCommentUpdated,
-            businessUnit: self.userData.businessUnit,
-            rStatus: 'A'
+            "commentText":    self.domain.requalificationCommentText,
+            "commentUpdated": self.domain.requalificationCommentUpdated,
+            "businessUnit":   self.userData.businessUnit,
+            "rStatus":        'A'
         };
 
         self.formatRequalificationRecord(params.requalificationRecord);
@@ -403,7 +402,7 @@ class InventoryMasterController extends ComponentController {
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                     angular.element(validationData.focusElement).focus();
                 }
-            })
+            });
     }
 
     updateCurrentImAfterRequalification(key, value) {
@@ -429,15 +428,15 @@ class InventoryMasterController extends ComponentController {
         const validationPromise = new Promise((resolve, reject) => {
             if (!record.requalifiedBy) {
                 let warningMessage = self.vari[0].ENTER_VALID_LOGIN_ID;
-                resolve({data: false, warningMessage, focusElement: '#requalifiedByInput'});
+                resolve({ "data": false, warningMessage, "focusElement": '#requalifiedByInput' });
             } else if (!record.newShelfLifeExpirationDate) {
                 let warningMessage = self.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
-                resolve({data: false, warningMessage, focusElement: '#newShelfLife'});
+                resolve({ "data": false, warningMessage, "focusElement": '#newShelfLife' });
             } else if (!record.newRemainingRoomMinutes) {
                 let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
-                resolve({data: false, warningMessage, focusElement: '#newRoomMinutes'});
+                resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
             } else {
-                resolve({data: true});
+                resolve({ "data": true });
             }
         });
 
@@ -461,8 +460,8 @@ class InventoryMasterController extends ComponentController {
     deleteOrReactivateSelectedRecord() {
         const self = this;
         let params = {
-            tcmInventoryPk: this.domain.currentSelectedIM.tcmInventoryPk,
-            businessUnit: this.userData.businessUnit,
+            "tcmInventoryPk": this.domain.currentSelectedIM.tcmInventoryPk,
+            "businessUnit":   this.userData.businessUnit,
         };
 
         this.dataService.deleteOrReactivateInventory(params).then(data => {
