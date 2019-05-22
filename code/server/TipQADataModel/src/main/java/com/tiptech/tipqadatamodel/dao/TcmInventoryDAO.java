@@ -1,4 +1,4 @@
-// LINT_TAG 983DF9AE377B322A238BFC8219557048A19FAD269EB477A69733534DA00B3606
+// LINT_TAG E94464C70D49169FCACB924A46BB1A6962A41D5C43CD798A07B79826806EA149
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -105,7 +105,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
-        sql.append("    TCM_INVENTORY.ATTACHMENT_GRP \n");
+        sql.append("    TCM_INVENTORY.ATTACHMENT_GRP, \n");
+        sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE \n");
         
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -158,7 +159,7 @@ public class TcmInventoryDAO extends BaseDAO{
             TCMInventoryRecordDTO inventory = new TCMInventoryRecordDTO();
             inventory.setInventoryItemNumber((String) item[0]);
             inventory.setLotCode((String) item[1]);
-            inventory.setContainer((String) item[1]);
+            inventory.setContainer((String) item[2]);
             inventory.setInventoryStatus((String) item[3]);
             inventory.setToolNum((String) item[4]);
             inventory.setPoNumber((String) item[5]);
@@ -221,6 +222,7 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[40] != null) {
                 inventory.setAttachmentGrp(((BigDecimal) item[40]).longValue());
             }
+            inventory.setCureType((String) item[41]);
             results.add(inventory);
         }
         

@@ -1,4 +1,4 @@
-// LINT_TAG F9080A57422A3A1C3A2A7E63037BD775C6FC70F83ABD4ABF25875524862FD8EC
+// LINT_TAG 6AD591E3F0A4E5A0DEDDAFF30C03C52124CDD17562DEE5628D42CCFDF3E67C8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,7 @@ public class TCMInventoryMasterService {
             
             tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
             req.getInventory().setCommentMtsn(inventory.getCommentMtsn());
+            req.getInventory().setRevision(inventory.getRevision());
             response.setInventory(req.getInventory());
         }
         

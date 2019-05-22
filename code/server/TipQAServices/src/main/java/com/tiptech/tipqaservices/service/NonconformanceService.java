@@ -1,4 +1,4 @@
-// LINT_TAG D617FD8FE7A6C84F982219D3A4600F4F3226ED69EDDAADB08F9E83C336537B1B
+// LINT_TAG 600F6D92A3AC49671ABAC51182DCF4FE1F7CEE86684470EB092D3E6772822E5E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3828,14 +3828,14 @@ public class NonconformanceService {
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
                     if(!isCaClosed(aNonconformance)){
-                    response.setMessage("CLOSE_CA");
+                        response.setMessage("CLOSE_CA");
                     }
                 } else if (!phyAcct) {
-                    if (ncTypeHistObj.getPhysicalAccountability().equals("P")) {
+                    if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("P")) {
                         response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     } else {
-                        if(isCaClosed(aNonconformance)){
+                        if (isCaClosed(aNonconformance)) {
                             insertDataInIntermediateStatses(aNonconformance, true);
                             aNonconformance.setNcStatus("CLS");
                             aNonconformance.setNextEscDate(null);
@@ -3843,10 +3843,12 @@ public class NonconformanceService {
                             aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
                             //Create out bound record on close
                             doMrbUploadClose(aNonconformance);
-                        }else{
-                            response.setMessage("CLOSE_CA");
-                            response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
-                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                        } else {
+                            if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("M")) {
+                                response.setMessage("CLOSE_CA");
+                                response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
+                                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                            }
                         }
                     }
                 }
@@ -3867,7 +3869,10 @@ public class NonconformanceService {
     }
 
     public boolean isPhysicalAccountabilityOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
-        return (ncTypeHistObj.getPhysicalAccountability().equals("N") || (!ncTypeHistObj.getPhysicalAccountability().equals("N") && aNonconformance.getCheckedStatus().equals("R")));
+        return (
+                !ncTypeHistObj.getPhysicalAccountability().equals("T") ||
+                ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") || 
+                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && !aNonconformance.getCheckedStatus().equals("R")));
     }
 
     public boolean isCaClosed(Nonconform ncRecord){
@@ -4736,12 +4741,15 @@ public class NonconformanceService {
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
         }
-        for(NcAppr ncApproval : approvalList){
-            if(ncApproval.equals(req.getGroupId())){
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                return response;
-            }
+        if(req.isIsCreateApprovalGroup()) {
+            for(NcAppr ncApproval : approvalList){
+                if(ncApproval.getPresp().equals(req.getGroupId())){
+                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                    return response;
+                }
+            }    
         }
+        
         NcAppr ncAppr = new NcAppr();
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());

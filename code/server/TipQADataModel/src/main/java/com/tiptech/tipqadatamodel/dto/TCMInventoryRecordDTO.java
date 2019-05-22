@@ -1,4 +1,4 @@
-// LINT_TAG 59BCA7D7B1499BB3054605980ADD917AEB41FBF805FC7FB6F3CEEB2735BCF4CF
+// LINT_TAG E0675A6D13666E8684FB9CD75812097B009B351843DD87A24C846ED1DCB42186
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,9 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long roomLifeMinutes;
     private long roomLifeWarningMinutes;
     private Long attachmentGrp;
-    
+    private String cureType;
+
+
     public TCMInventoryRecordDTO() {
     }
 
@@ -462,4 +464,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
+    
+        public String getCureType() {
+        return cureType;
+    }
+
+    public void setCureType(String cureType) {
+        this.cureType = cureType;
+    }
+    
 }

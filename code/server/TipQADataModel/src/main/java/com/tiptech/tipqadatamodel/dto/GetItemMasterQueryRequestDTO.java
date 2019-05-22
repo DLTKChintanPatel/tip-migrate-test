@@ -1,4 +1,4 @@
-// LINT_TAG CB8DDB6526AC931754A3BF933E8AA0744BE7A1B87BA29E81FF1643E27494AFC5
+// LINT_TAG B8ABDA1E48E84FA8FF6AFBF255540D9EABDCB0504ABC320B345E449E3624D037
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -128,6 +131,9 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private String mfgPartNumber;
     private String endUsePartModelNumberLoginId;
     private String emailReceipt;
+    @Getter
+    @Setter
+    private Long maxRecordCount;
     
     public GetItemMasterQueryRequestDTO() {
     }
