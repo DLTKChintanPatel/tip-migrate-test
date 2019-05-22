@@ -1,4 +1,4 @@
-// LINT_TAG 8295A9DA71A3D0D79D7B4A115F4D4AB252B5FF4022F92CF96764919F5288CA01
+// LINT_TAG B5C7C1A05D7A74E0185DD51B0F34CDE261330265C567D14BB1B44C368C3DD6C6
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -142,6 +142,13 @@ class inventoryController extends InventoryMasterController {
                 if (self.record.shelfLife) {
                     self.record.shelfLifeExpirationDate = new Date();
                     self.record.shelfLifeExpirationDate.setDate(self.record.shelfLifeExpirationDate.getDate() + self.record.shelfLife);
+                } else {
+                    self.record.shelfLifeExpirationDate = "";
+                }
+                if (self.record.roomLifeMinutes) {
+                    self.record.remainingRoomMinutes = self.record.roomLifeMinutes;
+                } else {
+                    self.record.remainingRoomMinutes = "";
                 }
             });
 
@@ -164,7 +171,7 @@ class inventoryController extends InventoryMasterController {
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   1,

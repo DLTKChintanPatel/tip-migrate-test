@@ -1,4 +1,4 @@
-// LINT_TAG 60ECB1F4686BD3F70697FEF43C22995ACB3C60E744E8B33DC8448468FBBFCB6B
+// LINT_TAG DAA3BC6F46EEA112C91985F2313962316D3C00EDBBC903A37F4E162AF552F9FF
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -300,6 +300,10 @@ class InventoryMasterController extends ComponentController {
 
     canCancel() {
         return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+    }
+
+    disableSaveOrCancel() {
+        return !this.domain.recordEdited || this.domain.isScreenReadOnly;
     }
 
     canCreate() {

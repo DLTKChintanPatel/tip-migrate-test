@@ -241,7 +241,7 @@
                 <label>{{vm.vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.domain.isScreenReadOnly" type="date" ng-model="vm.record.shelfLifeExpirationDate"
+                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" type="date" ng-model="vm.record.shelfLifeExpirationDate"
                        style="width:80%">
             </div>
         </div>
