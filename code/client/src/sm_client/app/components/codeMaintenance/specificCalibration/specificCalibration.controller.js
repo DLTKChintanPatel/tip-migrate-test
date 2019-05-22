@@ -1,4 +1,4 @@
-// LINT_TAG 65170EEF1E5BC8A2EDBED90D5D1777942463DC1BF80450A68016AA7145B3C3E
+// LINT_TAG E6E439C17A31B75F25172380950E082CF0053DD9EA80EA8655CB372BD202034A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -252,13 +252,16 @@ class SpecificCalibrationController extends ComponentController {
         return objToBeMergedWith;
     }
 
-    saveDataToDb () {
+    saveDataToDb (useHist) {
         $log.info( "saveDataToDb" );
         let params = angular.copy(this.domain.modifiedCritRecord);
         if (params.critSn == 0) {
             params.isNew = true;
         } else {
             params.isNew = false;
+        }
+        if (useHist) {
+            params.useHist = useHist;
         }
         //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
         this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
@@ -270,6 +273,9 @@ class SpecificCalibrationController extends ComponentController {
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                } else if ( data.message == "USE_COMM_HISTORY" ) {
+                    this.warningYesNoMessage = this.vari[0].USE_COMM_HISTORY;
+                    angular.element( '#specificCalibrationYesNoParentWarningModal' ).modal( 'show' );
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
@@ -310,6 +316,9 @@ class SpecificCalibrationController extends ComponentController {
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
                 this.deleteDataFromDb();
                 break;
+            case this.vari[0].USE_COMM_HISTORY:
+                this.saveDataToDb("T");
+                break;
             default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
@@ -327,8 +336,11 @@ class SpecificCalibrationController extends ComponentController {
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMessage ) {
+        switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                break;
+            case this.vari[0].USE_COMM_HISTORY:
+                this.saveDataToDb("F");
                 break;
             default:
                 this.doFocus();
