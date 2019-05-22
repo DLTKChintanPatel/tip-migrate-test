@@ -1,4 +1,4 @@
-// LINT_TAG 8295A9DA71A3D0D79D7B4A115F4D4AB252B5FF4022F92CF96764919F5288CA01
+// LINT_TAG BA9B944B4BFFDB1198354E4EAED34AC4DFF56D9634A6910DB8C117C5A888FF09
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -164,7 +164,7 @@ class inventoryController extends InventoryMasterController {
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   1,
