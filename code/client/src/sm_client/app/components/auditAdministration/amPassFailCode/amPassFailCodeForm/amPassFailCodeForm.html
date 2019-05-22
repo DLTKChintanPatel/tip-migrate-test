@@ -18,7 +18,7 @@
                             ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" maxlength="50" class="form-control"
                             ng-disabled="vm.domain.readOnly || vm.domain.notCurBU"
-                            ng-model="vm.domain.currentAmPfRecord.pfCodeDesc" ng-change="vm.domain.markChanged();">
+                            ng-model="vm.domain.currentAmPfRecord.pfCodeDesc" ng-change="vm.domain.markChanged();" autocomplete="off" >
                     </div>
                 </div>
             </div>

@@ -1,7 +1,7 @@
-// LINT_TAG F8455F4D66F1D0D5DC3AB510D6E6AF33744291B6DCA958FADEECDD1B5677A656
+// LINT_TAG EA8CF5DDBE7876C4877778331C603FE0B31DBE21400D622A32623AB9C180CA7
 'use strict';
 import $log from 'hlog';
-import AssetClassificationController from '../assetClassification.controller'
+import AssetClassificationController from '../assetClassification.controller';
 
 class AssetClassificationQueryController extends AssetClassificationController {
     constructor(assetClassificationQueryService, dataService, $state, assetclassificationdomain, $stateParams, $q, $scope, $location, $timeout, assetclassificationservice) {
@@ -17,19 +17,19 @@ class AssetClassificationQueryController extends AssetClassificationController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            toolClass: this.domain.queryData.toolClass,
-            toolClassDesc: this.domain.queryData.toolClassDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "toolClass":     this.domain.queryData.toolClass,
+            "toolClassDesc": this.domain.queryData.toolClassDesc,
+            "status":        this.domain.active == true ? "A" : "I",
+            "businessUnit":  this.userData.businessUnit,
         };
         this.dataService.listAssetClassification( params )
             .then( data => {
@@ -45,7 +45,7 @@ class AssetClassificationQueryController extends AssetClassificationController {
                     this.navToListTab();
                 }
             } );
-    }  
+    }
 
     listAssetClassification( params ) {
         return this.dataService.listAssetClassification(params).then(result => result.data);

@@ -26,8 +26,8 @@ class MassUpdateRouteController {
             "workOrder": this.currentStep.workOrder,
             "stepOrder": this.currentStep.stepOrder,
             "subStepOrder": this.currentStep.stepOrderSub,
-            "routeCode": this.currentRouteCode.templateRouteCodeUsed,
-            "routeNumber": this.currentRouteCode.templateRouteNumberUsed,
+            "routeCode": this.currentRouteCode.routeCode,
+            "routeNumber": this.currentRouteCode.routeNumber,
             "businessUnit": this.userData.businessUnit
         };
         let stepOrder = this.currentStep.stepOrder;
@@ -65,7 +65,7 @@ class MassUpdateRouteController {
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
-            "businessUnit": "",
+            "businessUnit": this.userData.businessUnit,
             "attachmentGrp": 0,
             "attachmentGrpList": null,
             "viewingDoc": false

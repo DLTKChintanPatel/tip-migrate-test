@@ -11,7 +11,7 @@
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
                 }}</label>
             <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control"
-                ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" />
+                ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" />
         </div>
         <div class="col-md-3">
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -175,14 +175,14 @@
                     <!-- <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.isScreenReadOnly">
                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                     </select> -->
-                    <input type="text" ng-model="vm.gdtDescription" readonly class="form-control"
-                    ng-class="{'required-field': vm.drawRedBorder}" readonly />
+                    <input type="text" ng-model="vm.critDate" readonly class="form-control"
+                    readonly />
                 </div>
                 <div class="col-sm-3">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
                         }}</label>
-                    <input type="text" ng-model="vm.gdtDescription" readonly class="form-control"
-                        ng-class="{'required-field': vm.drawRedBorder}" readonly />
+                    <input type="text" ng-model="vm.whoModified" readonly class="form-control"
+                        readonly />
                 </div>
             </div>
         </div>
@@ -213,18 +213,18 @@
                             ng-model="vm.critRecord.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
                     </label>
                 </div>
-                <div class="col-sm-3">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <!-- <div class="col-sm-3">
+                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GDT}}">{{vm.vari[0].GDT}}</label>
                     <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
                 <div class="col-sm-3">
-                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
+                    <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
                         }}</label>
                     <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.isScreenReadOnly" class="form-control"
                         ng-class="{'required-field': vm.drawRedBorder}" readonly />
-                </div>
+                </div> -->
             </div>
         </div>
     </div>
@@ -234,34 +234,43 @@
             <div class="tipitem margin-betn-divs">
                 <label class="section-font-size-header">{{ vm.vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
-                                value="1"> {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
-                        </label>
-                    </div>
-                    <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
-                                value="M"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
-                        </label>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-6 col-sm-6 col-xs-12" ng-click="vm.onSpecificSelection()">
-                        <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
-                                value="S"> {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
-                        </label>
-                    </div>
-                    <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" id="" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.numberRowsPerPiece"
-                            ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
+                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
+                                        value="1"> {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
+                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
+                                        value="M"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
+                                </label>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-12" ng-click="vm.onSpecificSelection()">
+                                <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
+                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.preloadQtyType"
+                                        value="S"> {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <input type="text" id="" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.numberRowsPerPiece"
+                                    ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
@@ -429,7 +438,7 @@
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                             <input type="text" ng-model="vm.critRecord.gdtDescription" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly" class="form-control"
-                                                ng-class="{'required-field': vm.drawRedBorder}" />
+                                                ng-class="{'required-field': vm.drawRedBorder}" autocomplete="off"/>
                                         </div>
                                     </div>
                                 </div>

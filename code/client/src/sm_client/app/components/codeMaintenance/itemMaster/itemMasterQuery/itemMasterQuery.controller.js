@@ -177,6 +177,7 @@ class ItemMasterQueryController extends ItemMasterController {
         }
         params.itemMasterQueryObj.dateModifiedFrom = this.itemmasterdomain.queryObj.dateModifiedFrom? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedFrom) : this.itemmasterdomain.queryObj.dateModifiedFrom;
         params.itemMasterQueryObj.dateModifiedTo = this.itemmasterdomain.queryObj.dateModifiedTo? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedTo) : this.itemmasterdomain.queryObj.dateModifiedTo;
+        params.itemMasterQueryObj.maxRecordCount = this.userData.setupObj.maxRecordCount;
         this.convertCheckBoxToValues(params.itemMasterQueryObj);
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
             if(data.message){

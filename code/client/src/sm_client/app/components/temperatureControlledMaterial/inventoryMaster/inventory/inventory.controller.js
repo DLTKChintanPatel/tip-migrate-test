@@ -1,8 +1,9 @@
-// LINT_TAG 3A9C2C3432E62B47200228535EC3ACCC5AE6828A58FC82E6E24F707DEA5021EA
+// LINT_TAG 75D3213622F68C5A3E31560DCB5F5A0BB8F1E856A8E53CAFCC5BD421C77C804D
 'use strict';
-import InventoryMasterController from './../inventoryMaster.controller'
-import {openAssetNumberFindForm} from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import {openPoNumberFindForm} from "../../../common/poNumberFindForm/poNumberFindForm.controller";
+import InventoryMasterController from './../inventoryMaster.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
+import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -66,7 +67,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     disableField() {
-        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T';
+        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly;
     }
 
     showToolNumAsterisk() {
@@ -81,10 +82,10 @@ class inventoryController extends InventoryMasterController {
         this.memoEdited = false;
         if (this.record.commentMtsn && this.record.commentMtsn > 0) {
             let params = {
-                rStatus: 'A',
-                mtsn: this.record.commentMtsn,
-                moduleType: 'TCM',
-                businessUnit: this.userData.businessUnit
+                "rStatus":      'A',
+                "mtsn":         this.record.commentMtsn,
+                "moduleType":   'TCM',
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo(params)
                 .then(data => {
@@ -96,9 +97,23 @@ class inventoryController extends InventoryMasterController {
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
-        }
-        else {
+        } else {
             this.memoText = '';
+        }
+    }
+
+    viewInfoDrilldown() {
+        let caption = this.vari[0].LOGIN_ID;
+        let type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+        let value = this.userData.loginId;
+        if (!this.isNullOrEmpty(value) && type != null) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
         }
     }
 
@@ -106,9 +121,9 @@ class inventoryController extends InventoryMasterController {
         const self = this;
         self.dataChanged();
         const params = {
-            partNumber: self.record.partNumber,
-            businessUnit: self.userData.businessUnit,
-            supplier: self.record.supplier
+            "partNumber":   self.record.partNumber,
+            "businessUnit": self.userData.businessUnit,
+            "supplier":     self.record.supplier
         };
         this.dataService.getAdditionalPartData(params)
             .then(data => {
@@ -124,11 +139,21 @@ class inventoryController extends InventoryMasterController {
                 if (self.record.shelfLifeWarningDays) {
                     self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
                 }
+                if (self.record.shelfLife) {
+                    self.record.shelfLifeExpirationDate = new Date();
+                    self.record.shelfLifeExpirationDate.setDate(self.record.shelfLifeExpirationDate.getDate() + self.record.shelfLife);
+                } else {
+                    self.record.shelfLifeExpirationDate = "";
+                }
+                if (self.record.roomLifeMinutes) {
+                    self.record.remainingRoomMinutes = self.record.roomLifeMinutes;
+                } else {
+                    self.record.remainingRoomMinutes = "";
+                }
             });
 
         self.formatForUi(self.record);
     }
-
 
     dataChanged() {
         this.domain.recordEdited = true;
@@ -146,15 +171,15 @@ class inventoryController extends InventoryMasterController {
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly': this.domain.isScreenReadOnly,
-            'moduleType': 'TCM',
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
+            'moduleType':          'TCM',
             'canInsertAttachment': true,
-            'maxAttachmentSize': 1,
-            'allowProprietary': false,
-            'canShowProprietary': true,
-            'businessUnit': '',
-            'attachmentGrp': 0,
-            'viewingDoc': false
+            'maxAttachmentSize':   1,
+            'allowProprietary':    false,
+            'canShowProprietary':  true,
+            'businessUnit':        '',
+            'attachmentGrp':       0,
+            'viewingDoc':          false
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
@@ -174,15 +199,15 @@ class inventoryController extends InventoryMasterController {
         const self = this;
 
         let params = {
-            inventory: {
-                inventoryItemNumber: this.record.lotCode + '/' + this.record.container,
+            "inventory": {
+                "inventoryItemNumber": this.record.lotCode + '/' + this.record.container,
                 ...this.record,
-                rStatus: this.domain.newRecord ? 'A' : this.record.rStatus,
+                "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
-            businessUnit: this.userData.businessUnit,
-            commentUpdated: this.prevMemoText == this.memoText ? false : true,
-            commentText: this.memoText,
-            isNew: this.domain.newRecord
+            "businessUnit":   this.userData.businessUnit,
+            "commentUpdated": this.prevMemoText == this.memoText ? false : true,
+            "commentText":    this.memoText,
+            "isNew":          this.domain.newRecord
         };
 
         self.formateBeforeSaving(params);
@@ -200,7 +225,7 @@ class inventoryController extends InventoryMasterController {
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
-                            data.data.inventory = Object.assign(data.data.inventory, self.record);
+                            data.data.inventory = Object.assign(self.record, data.data.inventory);
                             self.domain.currentSelectedIM = data.data.inventory;
                             let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
                             if (self.domain.addCol.showLine.val) {
@@ -221,14 +246,13 @@ class inventoryController extends InventoryMasterController {
                             self.record = angular.copy(self.domain.currentSelectedIM);
                             self.formatForUi(self.record);
                         }
-                    })
+                    });
                 } else {
                     let warningMessage = validationData.warningMessage;
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                     angular.element(validationData.focusElement).focus();
                 }
             });
-
     }
 
     showShelfWarningMessage() {
@@ -240,10 +264,6 @@ class inventoryController extends InventoryMasterController {
         const self = this;
         if (record.shelfLifeWarningDays) {
             record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
-        }
-
-        if (record.roomLifeMinutes) {
-            record.roomLifeHours = record.roomLifeMinutes / 60;
         }
 
         if (typeof record.dateOfInventory === 'string') {
@@ -270,56 +290,56 @@ class inventoryController extends InventoryMasterController {
         return new Promise((resolve, reject) => {
             if (!inventory.lotCode) {
                 let warningMessage = this.vari[0].ENTER_VALID_LOT_CODE;
-                resolve({warningMessage: warningMessage, data: false, focusElement: '#lotCodeInput'});
+                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#lotCodeInput' });
             } else if (!inventory.container) {
                 let warningMessage = this.vari[0].ENTER_VALID_CONTAINER;
-                resolve({warningMessage: warningMessage, data: false, focusElement: '#containerInput'})
+                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#containerInput' });
             } else if (inventory.poLine === null || inventory.poReleaseNum === null) {
                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})
+                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
             } else if (!inventory.toolNum) {
                 if (self.domain.imSetup.reqToolNum === 'T') {
                     let warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
-                    resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'});
+                    resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
                 } else {
-                    resolve({data: true});
+                    resolve({ "data": true });
                 }
             } else {
                 const poValidationParam = {
-                    poLine: inventory.poLine,
-                    releaseNum: inventory.poReleaseNum,
-                    poNumber: inventory.poNumber
+                    "poLine":     inventory.poLine,
+                    "releaseNum": inventory.poReleaseNum,
+                    "poNumber":   inventory.poNumber
                 };
 
                 this.dataService.validatePoData(poValidationParam)
                     .then(data => {
                         if (data.data.validData === true) {
-                            resolve({data: true});
+                            resolve({ "data": true });
                         } else {
                             let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                            resolve({warningMessage: warningMessage, data: false, focusElement: '#poNumberInput'})
+                            resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
                         }
                         return self.dataService.toolNumLookUp({
-                            toolNum: inventory.toolNum,
-                            businessUnit: self.userData.businessUnit
-                        })
+                            "toolNum":      inventory.toolNum,
+                            "businessUnit": self.userData.businessUnit
+                        });
                     })
                     .then(data => {
                         if (data.data.valid === false) {
                             if (self.domain.imSetup.toolNumValidate === 'V') {
                                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
-                                resolve({warningMessage: warningMessage, data: false, focusElement: '#toolNumInput'})
+                                resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
                             } else {
                                 let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            resolve({data: true});
+                                            resolve({ "data": true });
                                         }
-                                    })
+                                    });
                             }
                         } else {
-                            resolve({data: true});
+                            resolve({ "data": true });
                         }
                     });
             }

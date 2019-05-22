@@ -86,7 +86,7 @@
                     </div>
                     <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
                         <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid"  >
-                            <span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 40px"
+                            <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 40px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span></label>
                     </div>
                 </div>
@@ -415,7 +415,7 @@
     </div>
 </div>
 
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2C966C58A9BE891B8F21E252AAD8322B4B5741D0DB140ABCFA3AC2ABE31D2BF3
+// LINT_TAG 4A775122FF986C548343D9D4EAD75107E2273422891F14CC0A27654376065C7B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -458,7 +458,42 @@ class RIResultController extends ReceivingInspectionController {
 
     initializeFaiCompletion() {
         angular.element('#faiCompletionModal').modal('show');
-        this.siteCodeList = this.riFirstArticle ? this.getSiteCode(this.riFirstArticle.vnumber) : [];
+        this.updateSiteCode();
+    }
+
+    updateSiteCode () {
+        this.siteCodeList = [ '' ];
+        if (this.riFirstArticle) {
+            if (this.userData.restrictSupplier) {
+                let supplier = this.riFirstArticle.vnumber;
+                for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                    this.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+                }
+                this.initializeFaiCompletionContinue();
+            } else {
+                this.validateSupplierAndGetSiteCodes();
+            }
+        } else {
+            this.initializeFaiCompletionContinue();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.riFirstArticle.vnumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.riFirstArticle.vnumber
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.initializeFaiCompletionContinue();
+            });
+        } else {
+            this.initializeFaiCompletionContinue();
+        }
+    }
+
+    initializeFaiCompletionContinue () {
         this.initializeFaiMemo();
         if (this.name == 'traceableResultRI') {
             this.initializeFaiCompleteGrid();

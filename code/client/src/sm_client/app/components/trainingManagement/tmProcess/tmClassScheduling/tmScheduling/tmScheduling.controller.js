@@ -263,6 +263,8 @@ class TmSchedulingController extends TmClassSchedulingController {
             "locateCode":      this.domain.currentSelectedRecord.locateCode,
             "binLocationCode": '',
             "businessUnit":    this.userData.businessUnit,
+            "dateAdded": new Date(),
+            "reasonModified": ''
         };
         this.tmClassSchedulingListData.push(entry);
         this.selectedRelationKey = entry;
@@ -278,6 +280,10 @@ class TmSchedulingController extends TmClassSchedulingController {
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let locList = [];
                 locList.push(keyData);
+                if (!this.selectedRelationKey.dateAdded) {
+                    this.selectedRelationKey.dateAdded = new Date();
+                }
+                this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
                 let params = {
                     "tmClassScheduleDTO": this.domain.currentSelectedRecord,
                     "businessUnit":       this.userData.businessUnit,
@@ -294,8 +300,11 @@ class TmSchedulingController extends TmClassSchedulingController {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             angular.element("#tmClassSchedulingWarningModal").modal("show");
+                            this.tmClassSchedulingListData = this.originalClassSchedulingData;
                         } else {
-                            this.tmClassSchedulingListData = data.tmClassScheduleDTO.tmSchedulingDTO;
+                            if (this.newRelation) {
+                                this.tmClassSchedulingListData.push(data.tmClassScheduleDTO[0].tmSchedulingDTO);
+                            }
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;

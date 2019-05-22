@@ -1,4 +1,4 @@
-// LINT_TAG B847D9EC22E83C93112EA6D9C2E10C745B10F6681F6622148A3BFFED324733A5
+// LINT_TAG 8F18CF51F42F6C9FF38BC64B0F414E7C1267F17EE7BA7204CFB7E58617CD0C79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -324,7 +324,19 @@ class RiFaiController extends ComponentController {
         angular.element('#supplierQuery').modal('hide');
     }
 
-    validateSupplierAndGetSiteCodes () {
+    validateSupplierAndGetSiteCodes() {
+        if (this.domain.currentRecord && this.domain.currentRecord.vnumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.domain.currentRecord.vnumber
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodeList && this.domain.currentRecord.siteCode && this.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
+                    this.domain.queryData.siteCode = "";
+                }
+            });
+        }
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {

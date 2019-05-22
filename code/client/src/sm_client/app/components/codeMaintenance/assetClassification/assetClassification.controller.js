@@ -1,4 +1,4 @@
-// LINT_TAG DF557DD18B8B7D1E2309D4CDCAA74064EA046D519B2E95A5993A2A7CA42CD1AB
+// LINT_TAG F1C5724AC0FC145F7937F12A118144C4C689A1D4C29BE7956FAE915C93A9B59B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,12 +18,12 @@ class AssetClassificationController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,23 +41,22 @@ class AssetClassificationController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            toolClass : record.toolClass,
-            toolClassDesc : record.toolClassDesc,
-            status : "A",
-        }
-        
-            this.saveUpdateAssetClassification(params)
+            "isNew":         this.domain.newRecord,
+            "businessUnit":  this.userData.businessUnit,
+            "toolClass":     record.toolClass,
+            "toolClassDesc": record.toolClassDesc,
+            "status":        "A",
+        };
+
+        this.saveUpdateAssetClassification(params)
             .then(data => {
                 $log.info('saveUpdateAssetClassification: ', data);
                 if (data.message) {
@@ -70,56 +69,55 @@ class AssetClassificationController extends CodeMaintenanceController {
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
                     this.domain.currentSelectedRecord.toolClass = data.toolClass;
                     this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
-                     //this.domain.viewOnly = true;
+                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             });
-
-                 
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolClass : this.domain.currentSelectedRecord.toolClass,
-            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
-            status : "I",
-        }
-      //  params.classificationRecord.RStatus = "I";
+            "isNew":         false,
+            "businessUnit":  this.userData.businessUnit,
+            "toolClass":     this.domain.currentSelectedRecord.toolClass,
+            "toolClassDesc": this.domain.currentSelectedRecord.toolClassDesc,
+            "status":        "I",
+        };
+        //  params.classificationRecord.RStatus = "I";
 
         this.deleteAssetClassification( params )
             .then( data => {
@@ -128,17 +126,17 @@ class AssetClassificationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -147,34 +145,33 @@ class AssetClassificationController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            toolClass : this.domain.currentSelectedRecord.toolClass,
-            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
-            businessUnit: this.userData.businessUnit,
-            status : "A",
-        }
+            "isNew":         false,
+            "toolClass":     this.domain.currentSelectedRecord.toolClass,
+            "toolClassDesc": this.domain.currentSelectedRecord.toolClassDesc,
+            "businessUnit":  this.userData.businessUnit,
+            "status":        "A",
+        };
 
         this.deleteAssetClassification( params )
             .then( data => {
                 $log.info( 'deleteAssetClassification: ', data );
-                if ( 1 === 0 ) {
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -224,15 +221,15 @@ class AssetClassificationController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.assetclassification.assetclassificationlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.assetclassification.assetclassificationquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.assetclassification.assetclassificationformview');
     }
 

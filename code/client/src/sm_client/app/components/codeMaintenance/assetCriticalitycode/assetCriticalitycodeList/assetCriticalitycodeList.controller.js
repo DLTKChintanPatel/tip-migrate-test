@@ -1,13 +1,13 @@
-// LINT_TAG 45F563AF3731433ABC0F336CF75D43747DDD3C4AD4CCE036328FE69D9FDEF69B
+// LINT_TAG D9AA56A368A85CD306439156A015FF078CCE7C2A836E25FDE71B296497E945DE
 'use strict';
 import $log from 'hlog';
-import AssetCriticalitycodeController from '../AssetCriticalitycode.controller'
+import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class AssetCriticalitycodeListController extends AssetCriticalitycodeController {
     constructor(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, $location, $timeout, assetcriticalitycodeservice) {
-        super(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope)
+        super(assetCriticalitycodeListService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,7 +23,7 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
 
         let self = this;
 
-        this.routingListGridData = []
+        this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
@@ -34,7 +34,6 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-
     }
 
     updateGridRow() {
@@ -89,43 +88,53 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolCriticalityCode',
-                caption: lang.ASSET_CRITICALITY_CODE
+                "alignment": 'center',
+                "dataField": 'toolCriticalityCode',
+                "caption":   lang.ASSET_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'toolCriticalityDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolCriticalityDesc',
+                "caption":   lang.DESCRIPTION
 
             },
             {
-                alignment: 'center',
-                dataField: 'isDefault',
-                caption: lang.DEFAULT,
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'isDefault',
+                "caption":            lang.DEFAULT,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.isDefault == 'T' || data.isDefault == true) ? true : false;
                     return cellvalue;
                 },
 
             },
             {
-                alignment: 'center',
-                dataField: 'priority',
-                caption: lang.PRIORITY,
+                "alignment": 'center',
+                "dataField": 'priority',
+                "caption":   lang.PRIORITY,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
 
             }
 
-
-        ]
+        ];
         return columns;
     }
-
 }
 
 export default AssetCriticalitycodeListController;

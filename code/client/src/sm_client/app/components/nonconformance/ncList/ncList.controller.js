@@ -1,4 +1,4 @@
-// LINT_TAG 717B8D1A7DF08BEE73C4E1E4E766A8423A25BF5812FEB690A586328AECBAC9B5
+// LINT_TAG 7731C1F59DFE568642E0124F89AC87C8E85C0B87BE2E9676031A28E22CDBEA2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -138,8 +138,10 @@ class NcListController extends NonconformanceController {
         });
 
         $scope.$on('NC_RECORD_CHANGED', function () {
+            let ncTypeCode = self.domain.ncData.ncType;
+            let ncTypeRevision = self.domain.ncData.ncTypeRev;
             self.changeSelectedRow();
-            self.loadNCTypeObject(self.domain.ncData.ncType, self.domain.ncData.ncTypeRev);
+            self.loadNCTypeObject(ncTypeCode, ncTypeRevision);
         });
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
