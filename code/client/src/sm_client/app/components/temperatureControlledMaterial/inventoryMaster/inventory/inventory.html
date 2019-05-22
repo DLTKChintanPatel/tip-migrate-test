@@ -37,7 +37,7 @@
                 <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input id="toolNumInput" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
                        style="width:80%"><span
                 ng-click="vm.openAssetNumberFindForm()"
@@ -53,7 +53,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" id="poNumberInput"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly" id="poNumberInput"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.poNumber"
                        style="width:80%"><span
@@ -68,7 +68,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" class="form-control"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly" class="form-control"
                        ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
                        style="width:80%">
             </div>
@@ -79,7 +79,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
                        style="width:80%">
             </div>
@@ -196,10 +196,10 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vm.vari[0].ROOM_LIFE_HOURS}}</label>
+                <label>{{vm.vari[0].ROOM_LIFE_MINUTES}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeHours"
+                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeMinutes"
                        style="width:80%">
             </div>
         </div>
@@ -241,7 +241,7 @@
                 <label>{{vm.vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate()" type="date" ng-model="vm.record.shelfLifeExpirationDate"
+                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" type="date" ng-model="vm.record.shelfLifeExpirationDate"
                        style="width:80%">
             </div>
         </div>
@@ -311,7 +311,7 @@
                 <label>{{vm.vari[0].CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.certificateNumber"
                        style="width:80%">
@@ -322,7 +322,7 @@
                 <label>{{vm.vari[0].PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.preReleaseNumber"
                        style="width:80%">
@@ -336,7 +336,7 @@
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                <div id="inventoryMasterMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true"
+                <div id="inventoryMasterMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="vm.domain.isScreenReadOnly == false"
                      class="form-control input-md"
                      style="overflow:auto;resize:both;height:300px;"></div>
                 <attachmentbar class="dropup" settings="vm.inventoryMasterAttachSettings"
@@ -352,7 +352,7 @@
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateRevised"
+                <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDateDetailed(vm.record.dateRevised)"
                        style="width:80%">
             </div>
         </div>
@@ -362,7 +362,10 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revisedBy"
-                       style="width:80%">
+                       style="width:80%"><span
+                       ng-click="vm.viewInfoDrilldown()"
+                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                       class="form-control-feedback"><i class="glyphicon glyphicon-question-sign"></i></span>
             </div>
         </div>
         <div class="col-xs-4">

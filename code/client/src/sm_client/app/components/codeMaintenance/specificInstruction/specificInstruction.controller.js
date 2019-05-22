@@ -5,6 +5,7 @@ import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class SpecificInstructionController extends ComponentController{
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope) {
@@ -117,6 +118,17 @@ class SpecificInstructionController extends ComponentController{
     selectWorkOrderFind ( selectedRow ) {
         angular.element("#WorkOrderFind").modal("hide");
         this.domain.currentSelectedSpecificInstructionRecord.workOrder = selectedRow.workOrder;
+    }
+
+    openRouteCodeFindForm() {
+        angular.element('#routeCodeQuery').modal('show');
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(selectedRow) {
+        angular.element('#routeCodeQuery').modal('hide');
+        this.domain.currentSelectedSpecificInstructionRecord.routeCode = selectedRow.routeCode;
+        this.domain.currentSelectedSpecificInstructionRecord.routeNumber = selectedRow.routeNumber;
     }
 
     checkGoingToStateToSaveModifiedData () {

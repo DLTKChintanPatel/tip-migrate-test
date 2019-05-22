@@ -12,12 +12,20 @@ import workInstructionSpecificInstructionsService from './workInstructionSpecifi
 import workInstructionSpecificInstructionsList from './workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList';
 import workInstructionSpecificInstructionsData from './workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData';
 
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import operationFindForm from '../../common/operationFindForm/operationFindForm';
+import workOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import routeCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
 import 'angular-ui-sortable';
 
 let workInstructionSpecificInstructions = angular.module('workinstructionspecificinstructions', [
     'ui.router',
     'ui.bootstrap',
     workInstructionSpecificInstructionsList.name, workInstructionSpecificInstructionsData.name,
+    partNumberFindForm.name,
+    operationFindForm.name,
+    workOrderFindForm.name,
+    routeCodeFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
