@@ -271,9 +271,7 @@ class ShopFloorExecutionController extends ComponentController {
                 message = message.replace('%lname%', data.lastName);
 
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    if (!this.woIsEditable(this)) {
-                        reload();
-                    }
+                    this.refreshCurrentData();
                 });
             }
         }
