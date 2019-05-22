@@ -1,0 +1,1 @@
+delete from q_join where q_type = 'TM_CLS';

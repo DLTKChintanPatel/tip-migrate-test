@@ -334,6 +334,17 @@ public class GtCommCritDAO extends BaseDAO {
         GtCommCritHist commCrit = (GtCommCritHist) cr.uniqueResult();
         return commCrit;
     }
+    
+    public GtCommCritHist getCommonCalibrationHist(List<String> businessUnitList, String critCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCommCritHist.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.addOrder(Order.desc("critRev"));
+        cr.setMaxResults(1);
+        GtCommCritHist commCrit = (GtCommCritHist) cr.uniqueResult();
+        return commCrit;
+    }
 
     public GtCommCrit getCommonCalibration(String critCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();

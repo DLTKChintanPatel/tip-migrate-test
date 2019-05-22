@@ -1,4 +1,4 @@
-// LINT_TAG A44B17AF6E8E42F43D2358ACBBCB958CC2D973FB9B5BA51FF13D1948499BB54
+// LINT_TAG EF00DE804A6ADACDEBDF7980F3BBDC070D2D40D361BAA99983099E36B1A6391D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1477,7 +1477,7 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT TOP(1000) \n"); 
+            sql.append("SELECT TOP(:maxRecordCount) \n");
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -2057,7 +2057,9 @@ public class ItemDAO extends BaseDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
+        query.setParameter("maxRecordCount", -1L == request.getMaxRecordCount() ? Long.valueOf(1000) : request.getMaxRecordCount());
+
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());
         }

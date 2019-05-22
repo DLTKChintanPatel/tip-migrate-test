@@ -1,4 +1,4 @@
-// LINT_TAG 4019032BA246A6C0F14CBE17C5D5F5C109DF81C37577E8C5A6B90BF06B3C0F05
+// LINT_TAG 28A6AE23EE55D67D3D1F068E0DBA49A513BD53D9ACE93AA18A50F846D1101056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -20,6 +25,26 @@ public class GtCommCodeReponseDTO extends BaseDTO{
      private String appliesToPm;
      private String status;
      private String businessUnit;
+     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
     public String getCommRefNum() {
         return commRefNum;

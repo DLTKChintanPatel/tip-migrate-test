@@ -1,4 +1,4 @@
-// LINT_TAG BC0278AD57D807CEF11C1DC7A723A970356A03144E1172799773B926B21F1989
+// LINT_TAG 89FB36B726DE8F00303F3D95B37282BB007181D85356776EBD1F4CFD1F56E910
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1868,7 +1868,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
         sb.append(" GROUP BY GROUP_ID) \n ");
         if (fromRoutingScreen == true) {
-            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
+//            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ) \n ");
         } else {
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");

@@ -631,9 +631,6 @@ public class QueryService {
         JsonNode conditionNode = node.get("conditions");
 
         if(conditionNode != null && conditionNode.isArray() && conditionNode.size() > 0) {
-
-            criteria.add(lastRelation + " ( ");
-
             JsonNode newRelationNode = node.get("relation");
             String relation = null;
             if(newRelationNode == null || newRelationNode.isNull()) {
@@ -646,18 +643,32 @@ public class QueryService {
 
             Iterator iter = conditionNode.iterator();
             boolean isFirst = true;
+            boolean hasCriteria = false;
             while(iter.hasNext()) {
                 JsonNode nextNode = (JsonNode)iter.next();
-                if(nextNode.has("conditions")) {
-                    varCnt = processQueryGroup(dto, nextNode, mapper, joins, varCnt, queryType, buList, today, relation);
-                } else {
+                if(!nextNode.has("conditions")) {
+                    if(isFirst) {
+                        criteria.add(lastRelation + " ( ");
+                        hasCriteria = true;
+                    }
                     QueryCriteria crit = mapper.treeToValue(nextNode, QueryCriteria.class);
                     varCnt = processCriteria(dto, crit, joins, varCnt, queryType, today, relation, isFirst);
                     isFirst = false;
                 }
             }
-
-            criteria.add(") ");
+            
+            iter = conditionNode.iterator();
+            while(iter.hasNext()) {
+                JsonNode nextNode = (JsonNode)iter.next();
+                if(nextNode.has("conditions")) {
+                    varCnt = processQueryGroup(dto, nextNode, mapper, joins, varCnt, queryType, buList, today, relation);
+                }
+            }
+            
+            if(hasCriteria) {
+                criteria.add(" ) ");
+            }
+            
             joins.popRelation();
         }
         return varCnt;

@@ -3831,7 +3831,7 @@ public class NonconformanceService {
                     response.setMessage("CLOSE_CA");
                     }
                 } else if (!phyAcct) {
-                    if (ncTypeHistObj.getPhysicalAccountability().equals("P")) {
+                    if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("P")) {
                         response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     } else {
@@ -3845,11 +3845,13 @@ public class NonconformanceService {
                             //Create out bound record on close
                             doMrbUploadClose(aNonconformance);
                         }else{
+                            if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("M")) {
                             response.setMessage("CLOSE_CA");
                             response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                         }
                     }
+                }
                 }
             } else {
                 response.setMessage("TASKPLAN_INCOMPLETE_WARN");
@@ -3903,7 +3905,10 @@ public class NonconformanceService {
     }
 
     public boolean isPhysicalAccountabilityOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
-        return (ncTypeHistObj.getPhysicalAccountability().equals("N") || (!ncTypeHistObj.getPhysicalAccountability().equals("N") && aNonconformance.getCheckedStatus().equals("R")));
+        return (
+                !ncTypeHistObj.getPhysicalAccountability().equals("T") ||
+                ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") || 
+                (!ncTypeHistObj.getPrevCloseNotCheckedIn().equals("N") && !aNonconformance.getCheckedStatus().equals("R")));
     }
 
     public boolean isCaClosed(Nonconform ncRecord){
@@ -4772,12 +4777,15 @@ public class NonconformanceService {
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
         }
+        if(req.isIsCreateApprovalGroup()) {
         for(NcAppr ncApproval : approvalList){
-            if(ncApproval.equals(req.getGroupId())){
+                if(ncApproval.getPresp().equals(req.getGroupId())){
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
         }
+        }
+        
         NcAppr ncAppr = new NcAppr();
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());
