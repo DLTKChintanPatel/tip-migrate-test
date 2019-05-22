@@ -1,4 +1,4 @@
-// LINT_TAG A75F13FE5EAF7346AFB8195D986D9F1374E0E1B8395570EC774980ACAC85BF72
+// LINT_TAG D66B1031590E625BDB89585EEDF0616B05E89A2EBC8D262403C7823D5F1DF076
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -745,7 +745,7 @@ class FaiInspectController extends FaiController {
                         self.domain.currentRecord = {};
                         self.domain.isNewRecord = false;
                         self.domain.currentModified = false;
-                        self.$state.go( 'app.fai.failist' );
+                        // self.$state.go( 'app.fai.failist' );
                     }
                 } );
             } else {
@@ -938,10 +938,10 @@ class FaiInspectController extends FaiController {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
         switch ( this.ynSelect ) {
             case "clearReview":
-                this.clearReview();
+                //Do nothing on No click
                 break;
             case "setReview":
-                this.setReview();
+                //Do nothing on No click
                 break;
             default:
                 this.doFocus();
@@ -980,12 +980,14 @@ class FaiInspectController extends FaiController {
     clearReview () {
         this.domain.currentRecord.reviewedBy = null;
         this.domain.currentRecord.reviewDate = null;
+        this.valChanged();
     }
 
     setReview () {
         this.domain.currentRecord.reviewedBy = this.userData.loginId;
         this.dataService.getCurrentDBTime().then( result => {
             this.domain.currentRecord.reviewDate = new Date( result.data.currentDate );
+            this.valChanged();
         } );
     }
 
@@ -1009,7 +1011,7 @@ class FaiInspectController extends FaiController {
 
     openWorkOrderFind () {
         angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, traceMethod, forcedPartNumber );
+        openWorkOrderFindForm( this );
     }
     selectWorkOrderFind ( selectRow ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );

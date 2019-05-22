@@ -1,4 +1,4 @@
-// LINT_TAG 3DB875A0FD67C3D51C5DA8EC3902262704D6847795C3DCA39DEFD777221A1680
+// LINT_TAG 833E247124E607A686C5620AF47AF87F623A0980724D9D273C1128FC956EDA77
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -15,6 +15,10 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openRepairOrderFindForm } from '../../common/repairOrderFindForm/repairOrderFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class WorkInstructionQueryController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -308,7 +312,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openProjectFindForm() {
-        // let findFormParams = {};
+        let findFormParams = {};
         // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
         // findFormParams.programCode = this.domain.dataObject.programCode;
 
@@ -481,6 +485,45 @@ class WorkInstructionQueryController extends WorkInstructionController {
                 "code": ""
             }
         ];
+    }
+
+    openAssetNumberFindForm() {
+        angular.element( '#assetNumberQuery' ).modal( 'show' );
+        openAssetNumberFindForm( this );
+    }
+    assetNumberFindFormGridClickOK(data) {
+        this.domain.queryData.toolNumber = data[0].toolNum;
+        angular.element( '#assetNumberQuery' ).modal( 'hide' );
+    }
+
+    findSkillLevel() {
+        openSkillLevelFindForm(this);
+        angular.element("#skillLevelQuery").modal("show");
+    }
+
+    skillLevelFindFormGridClickOK(result) {
+        this.domain.queryData.skillLevel = result.skillLevel;
+        angular.element("#skillLevelQuery").modal("hide");
+    }
+
+    openLoginFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.domain.dataObject.mdWorkSupervisor = data[0].loginId;
+    }
+
+    findRepairOrder() {
+        angular.element('#loginIdQuery').modal('show');
+        openRepairOrderFindForm(this, false);
+    }
+
+    repairOrderFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.domain.dataObject.mdRepairNum = data.repairNumber;
     }
 }
 
