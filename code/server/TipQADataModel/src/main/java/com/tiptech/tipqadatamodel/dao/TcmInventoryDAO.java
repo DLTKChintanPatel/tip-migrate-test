@@ -1,4 +1,4 @@
-// LINT_TAG 983DF9AE377B322A238BFC8219557048A19FAD269EB477A69733534DA00B3606
+// LINT_TAG 96DBA01B958E38C22CB7C6F1FC945D52DBC668EE2F8C63A0EC61184C603F925
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -158,7 +158,7 @@ public class TcmInventoryDAO extends BaseDAO{
             TCMInventoryRecordDTO inventory = new TCMInventoryRecordDTO();
             inventory.setInventoryItemNumber((String) item[0]);
             inventory.setLotCode((String) item[1]);
-            inventory.setContainer((String) item[1]);
+            inventory.setContainer((String) item[2]);
             inventory.setInventoryStatus((String) item[3]);
             inventory.setToolNum((String) item[4]);
             inventory.setPoNumber((String) item[5]);

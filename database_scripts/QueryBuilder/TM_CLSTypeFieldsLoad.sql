@@ -1,0 +1,22 @@
+delete from q_type_fields where q_type = 'TM_CLS' and q_field_id < 100000;
+
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  1, 670);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  2, 671);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  3, 672);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  4, 673);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  5, 674);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  6, 675);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  7, 676);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  8, 677);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS',  9, 678);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 10, 679);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 11, 680);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 12, 681);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 13, 682);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 14, 683);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 15, 684);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 16, 685);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 17, 686);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 18, 687);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 19, 688);
+insert into q_type_fields (q_type, q_order, q_field_id) values('TM_CLS', 20, 689);

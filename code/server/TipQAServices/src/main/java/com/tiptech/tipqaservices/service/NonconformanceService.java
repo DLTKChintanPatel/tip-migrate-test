@@ -4741,12 +4741,15 @@ public class NonconformanceService {
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
         }
-        for(NcAppr ncApproval : approvalList){
-            if(ncApproval.equals(req.getGroupId())){
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                return response;
-            }
+        if(req.isIsCreateApprovalGroup()) {
+            for(NcAppr ncApproval : approvalList){
+                if(ncApproval.getPresp().equals(req.getGroupId())){
+                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                    return response;
+                }
+            }    
         }
+        
         NcAppr ncAppr = new NcAppr();
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());
