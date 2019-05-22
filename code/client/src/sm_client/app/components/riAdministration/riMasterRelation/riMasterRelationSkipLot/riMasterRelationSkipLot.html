@@ -159,7 +159,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-5 col-sm-2">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipChngReason">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipChngReason" ng-change="vm.dataChanged()">
                     </div>
                     <!-- <div class="col-md-4 col-sm-2">
                         <button class="btn btn-md btn-default" ng-attr-title="{{vm.vari[0].DATE_CODE_ENTRTY}}">{{ vm.vari[0].DATE_CODE_ENTRTY }}</button>

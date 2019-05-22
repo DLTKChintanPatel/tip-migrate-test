@@ -1,4 +1,4 @@
-// LINT_TAG 8753BC0241C05D47D8235E8E236407E38FDB1C635F89D5532BFBC394E230DD92
+// LINT_TAG 6C43E8403DBD33DFE2F54A16C00B1BE069E7AEB9EF2B0E1A30EB063FA69E4FC3
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -7,19 +7,20 @@ import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierF
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiMasterRelationQueryController extends RiMasterRelationController {
     constructor(riMasterRelationQueryService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riMasterRelationQuery', dataService, rimasterrelationdomain,riMasterRelationQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riMasterRelationQuery', dataService, rimasterrelationdomain, riMasterRelationQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.domain = rimasterrelationdomain;
         this.riMasterRelationQueryService = riMasterRelationQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
@@ -42,29 +43,26 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             this.vari = this.dataService.returnLanguage();
         }, this);
 
-        this.directionArray =['','T','R'];
-        this.sourceArray =['','I','N','R','U'];
+        this.directionArray = [ '', 'T', 'R' ];
+        this.sourceArray = [ '', 'I', 'N', 'R', 'U' ];
         this.siteCodeArray = [];
-        
+
         if (!this.$state.previousState.name.includes('rimasterrelation')) {
             this.initializeVariables();
         }
 
         this.domain.setCurrentGridResults(this.domain.riMasterRelGridData);
-
     }
 
-    initializeVariables(){
-
-
+    initializeVariables() {
         this.domain.queryObject.rstatus = "T";
         // this.activeDeactive = true;
         this.domain.queryObject.partNumber = "";
-        this.domain.queryObject.partRev ="";
+        this.domain.queryObject.partRev = "";
         this.domain.queryObject.supplier = "";
         this.domain.queryObject.siteCode = "";
         this.domain.queryObject.manufacturer = "";
-        this.domain.queryObject.defectLocation="";
+        this.domain.queryObject.defectLocation = "";
         this.domain.queryObject.partFamily = "";
         this.domain.queryObject.dateOfFirstReceipt = null;
         this.domain.queryObject.partCriticalityCode = "";
@@ -96,68 +94,70 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         // this.domain.saveDataDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            partNumber: this.domain.queryObject.partNumber,
-            partRev: this.domain.queryObject.partRev,
-            supplier: this.domain.queryObject.supplier,
-            siteCode: this.domain.queryObject.siteCode,
-            manufacturer : this.domain.queryObject.manufacturer,
-            partFamily: this.domain.queryObject.partFamily,
-            dateOfFirstReceipt: this.domain.queryObject.dateOfFirstReceipt ? this.dateToFrmtDate(this.domain.queryObject.dateOfFirstReceipt) : this.domain.queryObject.dateOfFirstReceipt,
-            partCriticalityCode : this.domain.queryObject.partCriticalityCode,
-            lotsSkipped: this.domain.queryObject.lotsSkipped,
-            qualificationLots : this.domain.queryObject.qualificationLots,
-            skipLots: this.domain.queryObject.skipLots,
-            qualifyingLotsReq: this.domain.queryObject.qualifyingLotsReq,
-            overrideNumberOfDays: this.domain.queryObject.overrideNumberOfDays ,
-            reasonChangedSkipLot: this.domain.queryObject.reasonChangedSkipLot,
-            dateLastInspected: this.domain.queryObject.dateLastInspected ? this.dateToFrmtDate(this.domain.queryObject.dateLastInspected) : this.domain.queryObject.dateLastInspected,
-            dateLastSkipped: this.domain.queryObject.dateLastSkipped ? this.dateToFrmtDate(this.domain.queryObject.dateLastSkipped) : this.domain.queryObject.dateLastSkipped,
-            currentLevel: this.domain.queryObject.currentLevel,
-            previousLevel: this.domain.queryObject.previousLevel,
-            changeDirection : this.domain.queryObject.changeDirection,
-            revisedBy: this.domain.queryObject.revisedBy,
-            changeSource: this.domain.queryObject.changeSource,
-            reasonChangedSampling: this.domain.queryObject.reasonChangedSampling,
-            currentLevelRevision : this.domain.queryObject.currentLevelRevision,
-            dateRevised : this.domain.queryObject.dateRevised ? this.dateToFrmtDate(this.domain.queryObject.dateRevised) : this.domain.queryObject.dateRevised,
-            disContSampl : this.domain.queryObject.disContSampl? (this.domain.queryObject.disContSampl == true ? "T" : "F") : null,
-            recordUsedInSampling :  this.domain.queryObject.recordUsedInSampling? (this.domain.queryObject.recordUsedInSampling == true ? "T" : "F") : null,
-            recordUsedInFirstRcptChk :  this.domain.queryObject.recordUsedInFirstRcptChk? (this.domain.queryObject.recordUsedInFirstRcptChk == true ? "T" : "F") : null,
-            recordUsedInSkipLotChk :  this.domain.queryObject.recordUsedInSkipLotChk? (this.domain.queryObject.recordUsedInSkipLotChk == true ? "T" : "F") : null,
-            rStatus : this.domain.queryObject.rstatus == "T"? "A": "I"
-        }
+    performQuery() {
+        let params = {
+            "businessUnit":             this.userData.businessUnit,
+            "partNumber":               this.domain.queryObject.partNumber,
+            "partRev":                  this.domain.queryObject.partRev,
+            "supplier":                 this.domain.queryObject.supplier,
+            "siteCode":                 this.domain.queryObject.siteCode,
+            "manufacturer":             this.domain.queryObject.manufacturer,
+            "partFamily":               this.domain.queryObject.partFamily,
+            "dateOfFirstReceipt":       this.domain.queryObject.dateOfFirstReceipt ? this.dateToFrmtDate(this.domain.queryObject.dateOfFirstReceipt) : this.domain.queryObject.dateOfFirstReceipt,
+            "partCriticalityCode":      this.domain.queryObject.partCriticalityCode,
+            "lotsSkipped":              this.domain.queryObject.lotsSkipped,
+            "qualificationLots":        this.domain.queryObject.qualificationLots,
+            "skipLots":                 this.domain.queryObject.skipLots,
+            "qualifyingLotsReq":        this.domain.queryObject.qualifyingLotsReq,
+            "overrideNumberOfDays":     this.domain.queryObject.overrideNumberOfDays,
+            "reasonChangedSkipLot":     this.domain.queryObject.reasonChangedSkipLot,
+            "dateLastInspected":        this.domain.queryObject.dateLastInspected ? this.dateToFrmtDate(this.domain.queryObject.dateLastInspected) : this.domain.queryObject.dateLastInspected,
+            "dateLastSkipped":          this.domain.queryObject.dateLastSkipped ? this.dateToFrmtDate(this.domain.queryObject.dateLastSkipped) : this.domain.queryObject.dateLastSkipped,
+            "currentLevel":             this.domain.queryObject.currentLevel,
+            "previousLevel":            this.domain.queryObject.previousLevel,
+            "changeDirection":          this.domain.queryObject.changeDirection,
+            "revisedBy":                this.domain.queryObject.revisedBy,
+            "changeSource":             this.domain.queryObject.changeSource,
+            "reasonChangedSampling":    this.domain.queryObject.reasonChangedSampling,
+            "currentLevelRevision":     this.domain.queryObject.currentLevelRevision,
+            "dateRevised":              this.domain.queryObject.dateRevised ? this.dateToFrmtDate(this.domain.queryObject.dateRevised) : this.domain.queryObject.dateRevised,
+            "disContSampl":             this.domain.queryObject.disContSampl ? (this.domain.queryObject.disContSampl == true ? "T" : "F") : null,
+            "recordUsedInSampling":     this.domain.queryObject.recordUsedInSampling ? (this.domain.queryObject.recordUsedInSampling == true ? "T" : "F") : null,
+            "recordUsedInFirstRcptChk": this.domain.queryObject.recordUsedInFirstRcptChk ? (this.domain.queryObject.recordUsedInFirstRcptChk == true ? "T" : "F") : null,
+            "recordUsedInSkipLotChk":   this.domain.queryObject.recordUsedInSkipLotChk ? (this.domain.queryObject.recordUsedInSkipLotChk == true ? "T" : "F") : null,
+            "rStatus":                  this.domain.queryObject.rstatus == "T" ? "A" : "I"
+        };
         this.riMasterRelationQueryService.getRiMasterRelationQueryResult(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#riMasterRelationQueryWarningModal").modal("show")
-            }
-            else{
+                angular.element("#riMasterRelationQueryWarningModal").modal("show");
+            } else {
                 this.domain.clear();
                 this.domain.headerFlagsReset();
                 this.domain.riMasterRelGridData = data.riMasterRelationList;
-                this.domain.newQueryExecuted = true
+                this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 // this.domain.clear();
                 this.$state.go( 'app.rimasterrelation.rimasterrelationlist' );
             }
-        })
+        });
     }
 
-    clearScreen(){
+    clearScreen() {
         this.initializeVariables();
     }
 
-    getSupplier() {
+    validateSupplierAndGetSiteCodes() {
         if (this.domain.queryObject && this.domain.queryObject.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.domain.queryObject.supplier
+                "supplier":     this.domain.queryObject.supplier
             };
             this.dataService.getSupplierName(params).then(data => {
-                    this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodeArray && this.siteCodeArray.indexOf(this.domain.queryObject.siteCode) == -1) {
+                    this.domain.queryObject.siteCode = '';
+                }
             });
         }
     }
@@ -169,8 +169,8 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
-            if(this.findPartFamily) {
+        if (rowData && rowData[0].partNumber) {
+            if (this.findPartFamily) {
                 this.domain.queryObject.partFamily = rowData[0].partNumber;
             } else {
                 this.domain.queryObject.partNumber = rowData[0].partNumber;
@@ -179,7 +179,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
         }
     }
 
-    partNumberFindFormClickCancel(){
+    partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
 
@@ -210,22 +210,32 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
 
     supplierFindFormGridClickOK(supplierRowData) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.domain.queryObject.supplier = supplierRowData.supplierNumber;
+        if (supplierRowData && supplierRowData.supplierNumber) {
+            this.domain.queryObject.supplier = supplierRowData.supplierNumber;
+        }
     }
 
-    openLoginIdFindFormForQuery(){
+    openLoginIdFindFormForQuery() {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(rowData){
+    loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-        if(rowData && rowData[0].loginId){
+        if (rowData && rowData[0].loginId) {
             this.domain.queryObject.revisedBy = rowData[0].loginId;
         }
     }
-    
-  
+
+    openPartCriticalityFindForm() {
+        openPartCriticalityFindForm(this);
+    }
+
+    partCriticalityFindFormGridClickOK(rowData) {
+        if (rowData && rowData.partCriticalityCode) {
+            this.domain.queryObject.partCriticalityCode = rowData.partCriticalityCode;
+        }
+    }
 }
 
 export default RiMasterRelationQueryController;
