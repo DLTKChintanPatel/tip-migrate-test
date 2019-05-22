@@ -5,14 +5,22 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.relationDataEdited == true || vm.domain.screenIsViewOnly || !vm.domain.selectedProgram || (vm.domain.selectedProgram && !vm.domain.selectedProgram.deptNumber)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.relationDataEdited == true || vm.domain.screenIsViewOnly || !vm.domain.selectedProgram"
                     ng-click="vm.addLoginIdlRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || !vm.domain.selectedProgram || (vm.domain.selectedProgram && !vm.domain.selectedProgram.deptNumber)"
+                <!-- <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.relationDataEdited == true || vm.domain.screenIsViewOnly || !vm.domain.selectedProgram || (vm.domain.selectedProgram && !vm.domain.selectedProgram.deptNumber)"
+                    ng-click="vm.addLoginIdlRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button> -->
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || !vm.domain.selectedProgram"
                     ng-click="vm.deleteLoginIdRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
+                <!-- <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton || !vm.domain.selectedProgram || (vm.domain.selectedProgram && !vm.domain.selectedProgram.deptNumber)"
+                    ng-click="vm.deleteLoginIdRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button> -->
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
                     ng-click="vm.saveLoginIdRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>

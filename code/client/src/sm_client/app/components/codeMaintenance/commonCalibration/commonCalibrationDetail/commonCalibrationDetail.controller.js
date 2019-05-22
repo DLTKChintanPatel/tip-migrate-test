@@ -19,13 +19,15 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.assetClasificationRecords = [];
-        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\"];
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         this.numberRowsPerPiece = true;
         this.minimumDecimalDisable = true;
         this.commonCalibrationListGridContainer = this.enums.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER;
         this.commonCalibrationListGenericName = this.enums.IP_COMMON_CRITERIA_LIST_GENERIC_NAME;
         this.commonCalibrationHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.commonCalibrationHistoryListGenericName = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.critRecord = {};
+        this.critRecord.instText = "";
         var self = this;
 
         $scope.$on('tip:logout', () => {
@@ -61,7 +63,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         });
 
         //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
-        this.qtyTypeList = ["", "P", "L"];
+        this.qtyTypeList = [ "", "P", "L" ];
 
         this.initAttachmentBars();
         this.loadDescriptionListsData().then(() => {
@@ -104,42 +106,42 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly": false,
-            "moduleType": "GT",
+            "isViewOnly":          false,
+            "moduleType":          "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-            "useDmTemplate": true
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "useDmTemplate":       true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly": false,
-            "moduleType": "GT",
-            "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "isViewOnly":             false,
+            "moduleType":             "GT",
+            "canInsertAttachment":    false,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           "",
+            "attachmentGrp":          0,
+            "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff"]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "GT",
+            "isViewOnly":          false,
+            "moduleType":          "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
@@ -233,12 +235,12 @@ class CommonCalibrationListController extends CommonCalibrationController {
         //         }
         //     });
         let params = {
-            rStatus: "A",
-            businessUnit: this.userData.businessUnit,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit,
         };
         this.dataService.getClassCodeList(params)
             .then( data => {
-                data = data.data
+                data = data.data;
                 $log.info( 'criteriaClassificationList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -261,7 +263,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.critRecord.minimumDecimalPrecision = "F";
             this.critRecord.measurementReq = "F";
             // this.critRecord.allowAttributeSpecs = "F"
-             this.emptyCharecteristicFields();
+            this.emptyCharecteristicFields();
         } else {
             this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
@@ -511,9 +513,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType": "GT",
-            "rStatus": "A",
-            "mtsn": this.critRecord.instMtsn,
+            "moduleType":   "GT",
+            "rStatus":      "A",
+            "mtsn":         this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
 
@@ -649,7 +651,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.critRecord.attachmentGrpTemplate = 0;
         this.critRecord.toolNumbersRequired = "F";
         this.critRecord.minimumNumberToolsRequired = 0;
-        this.critRecord.critRev = 1;
+        this.critRecord.critRev = 0;
         this.critRecord.allowAttributeSpecs = "F";
         this.critRecord.alwNumValues = "F";
         this.critRecord.appliesToPmNewArticle = "F";
@@ -682,7 +684,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         $("#instructionsMemo").html("");
-        this.emptyDescriptionFields()
+        this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -811,7 +813,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     openCommonCalibrationHistory() {
         if (this.critRecord && this.critRecord.critCode) {
             let params = {
-                "critCode": this.critRecord.critCode,
+                "critCode":     this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.commonCalibrationDetailService.getIpCommonCriteriaHistory(params).then(data => {
@@ -847,17 +849,15 @@ class CommonCalibrationListController extends CommonCalibrationController {
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-
-
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
