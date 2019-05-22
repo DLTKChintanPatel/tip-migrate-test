@@ -1,4 +1,4 @@
-// LINT_TAG FC30FDEDBFA1E524B827166AD43D08FFC84BAE677D231C745BA95B078FF7AF1
+// LINT_TAG A170D64044AD689B58260475886225C32AD4C36D56910C9E865FB6E7D97368D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3054,13 +3054,21 @@ public class CommonCodeMaintService {
                 response.setMessage("DUPLICATE_COMM_CRIT_CODE");
                 return response;
             }
+            GtCalCriteriahst critHist = gtCalCriteriaSpecificDAO.getSpecCalibrationHist(businessUnits, req.getCritCode(), req.getToolNum());
+            if(!isNull(critHist) && isNullorEmpty(req.getUseHist())) {
+                response.setMessage("USE_COMM_HISTORY");
+                return response;
+            } else if (!isNull(critHist) && !isNullorEmpty(req.getUseHist()) && ("T").equals(req.getUseHist())) {
+                String[] excluded = {"gtCalCriteriaPk"};
+                PropertyHelper.copyProperties(critHist, req, excluded);
+            }
         } else if(!isNull(gtCalCriteria)) {
             copyProperties(gtCalCriteria, newgtCalCriteria);
         } else {
             response.setMessage("CA_TYPE_NOT_FOUND");
             return response;
         }
-        String[] excluded = {"gtCalCriteriaPk", "businessUnit", "critRev", "whoModified"};
+        String[] excluded = {"gtCalCriteriaPk", "businessUnit", "whoModified"};
         PropertyHelper.copyProperties(req, newgtCalCriteria, excluded);
         if(req.isIsNew()) {
             newgtCalCriteria.setBusinessUnit(req.getBusinessUnit());
