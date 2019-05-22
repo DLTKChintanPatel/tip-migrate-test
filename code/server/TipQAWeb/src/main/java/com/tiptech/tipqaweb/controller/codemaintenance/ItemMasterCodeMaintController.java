@@ -1,4 +1,4 @@
-// LINT_TAG B2E7FC526463703A9EC83DB4BB90FABCB3ADB8B5828483B49B041C02544DA369
+// LINT_TAG 1B426FCC61FA0005F214DFB37637A0B0A6156CB2509D35C74A6029B87E5667D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ public class ItemMasterCodeMaintController {
     
     @Autowired
     private ItemMasterService itemMasterService;
-    
+
     @Loggable
     @RequestMapping(value = "itemMaster/getItemMasterList", method = RequestMethod.PUT)
     public @ResponseBody GetItemMasterQueryResponseDTO getItemMasterQueryResult(@RequestBody GetItemMasterQueryRequestDTO req) {
