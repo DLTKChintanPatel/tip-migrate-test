@@ -4,6 +4,7 @@ import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openToolTypeFindForm } from '../../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 //import { classificationCodeFindForm } from '../../../common/classificationCodeFindForm/classificationCodeFindForm.controller';
 
 class SpecificCalibrationQueryController extends SpecificCalibrationController {
@@ -94,7 +95,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     }
 
     queryClear() {
-        this.specificcalibrationdomain.query = {
+        this.domain.queryData = {
             "toolNum":               "",
             "skillLevel":            "",
             "classification":        "",
@@ -120,7 +121,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
 
     skillLevelFindFormGridClickOK(rowData) {
         angular.element('#skillLevelQuery').modal('hide');
-        this.queryData.skillLevel = rowData[0].skillLevel;
+        this.domain.queryData.skillLevel = rowData[0].skillLevel;
     }
 
     // /** classificationCodeFindForm */
@@ -143,6 +144,24 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     }
 
     clickWarningOk() {
+    }
+
+    openAssetFindFormQuery() {
+        angular.element('#assetNumberQuery').modal('show');
+        let gtData = {
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": true,
+            "readOnly":    false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
+    }
+
+    assetNumberFindFormGridClickOK(dataList) {
+        angular.element('#assetNumberQuery').modal('hide');
+        if (dataList.length > 0) {
+            this.domain.queryData.toolNum = dataList[0].toolNum;
+        }
     }
 }
 

@@ -338,10 +338,11 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
+            e.editorElement.addClass("uppercase");
             if (e.dataField == "critCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.critCode = args.value;
+                    e.row.data.critCode = args.value.toUpperCase();
                     self.relationDataEdited = true;
                 };
             }
