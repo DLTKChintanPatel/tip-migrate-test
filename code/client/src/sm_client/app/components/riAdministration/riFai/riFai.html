@@ -61,7 +61,7 @@
         <div class="col-md-4 col-sm-8">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.vnumber" ng-disabled="!vm.domain.isNewRecord"><span ng-click="vm.openSupplierFindForm()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.vnumber, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER)" ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.vnumber" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true" ng-disabled="!vm.domain.isNewRecord"><span ng-click="vm.openSupplierFindForm()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.vnumber, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER)" ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
             </div>
         </div>
     </div>
@@ -69,7 +69,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.currentRecord.siteCode" ng-disabled="!vm.domain.isNewRecord">
+                <select ng-model="vm.domain.currentRecord.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList" ng-disabled="!vm.domain.isNewRecord"></select>
             </div>
         </div>
     </div>

@@ -24,6 +24,16 @@ class AssetStatusFormViewController extends AssetStatusController {
             // this.record.recalcCalDueChkOutSup = this.record.recalcCalDueChkOutSup,
             // this.record.recalcCalDueTransOut = this.record.recalcCalDueTransOut,
             // this.record.preventToolsFromReport = this.record.preventToolsFromReport
+        } else {
+            this.record = {
+                "businessUnit":           this.userData.businessUnit,
+                "preventModUsage":        "F",
+                "preventTransChkOut":     "F",
+                "recalcCalDueChkOutEmp":  "F",
+                "recalcCalDueChkOutSup":  "F",
+                "recalcCalDueTransOut":   "F",
+                "preventToolsFromReport": "F"
+            };
         }
 
         let self = this;

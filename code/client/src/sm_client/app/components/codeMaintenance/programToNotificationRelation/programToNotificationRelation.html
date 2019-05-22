@@ -1,6 +1,9 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-6">
+            {{vm.vari[0].PROGRAMME_TO_NOTIFICATION_GROUP_RELATION}}
+        </div>
+        <div class="col-md-6">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>

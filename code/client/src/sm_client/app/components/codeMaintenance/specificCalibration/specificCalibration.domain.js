@@ -14,7 +14,7 @@ class SpecificCalibrationDomain {
         this.recordCreationInProcess = false;
 
         this.doCreateNew = false;
-
+        this.queryData = {};
         this.mapSource = [];
         this.criteriaGridData = [];
         this.originalSelectedListRow = null;

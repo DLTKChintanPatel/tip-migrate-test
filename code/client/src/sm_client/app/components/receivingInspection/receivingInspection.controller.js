@@ -1,4 +1,4 @@
-// LINT_TAG 2822FEF34BE4ED2878EF747B226451C1337D432AF6B67683AB1CFB7EBBB54C54
+// LINT_TAG CB379363526746972991A42DD2E696E35BF1226870110AFD3D2732292FF72A36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -532,6 +532,17 @@ class ReceivingInspectionController extends ComponentController {
                 siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
             return siteCodeList;
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     supplier
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodes = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
+                    this.domain.query.siteCode = "";
+                }
+            });
         }
         return [];
     }
