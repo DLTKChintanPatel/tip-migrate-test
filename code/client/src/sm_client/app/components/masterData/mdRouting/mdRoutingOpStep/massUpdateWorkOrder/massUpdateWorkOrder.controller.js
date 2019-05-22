@@ -66,7 +66,7 @@ class MassUpdateWorkOrderController {
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "attachmentGrpList":   null,
             "viewingDoc":          false

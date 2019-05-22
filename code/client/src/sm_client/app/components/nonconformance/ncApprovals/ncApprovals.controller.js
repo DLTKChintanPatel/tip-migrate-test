@@ -755,7 +755,8 @@ class NcApprovalsController extends NonconformanceController {
                 "ncApprPk":       this.selectedRowData.ncApprPk,
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+                "apprGroup":      this.selectedRowData.presp
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {

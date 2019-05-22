@@ -170,6 +170,23 @@ class AppController extends ComponentController {
             });
         });
 
+        $(document).keydown(function(e) {
+            let isEscape = false;
+            if ("Key" in e) {
+                isEscape = (e.key === "Escape" || e.key === "Esc");
+            } else {
+                isEscape = (e.keyCode === 27);
+            }
+            if (isEscape) {
+                console.log('Escape Pressed');
+                self.dataService.forceHideLoadingModal();
+                console.log('Modal closing success');
+            }
+            else {
+                console.log('Escape Not Pressed');
+            }
+        });
+
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
@@ -888,6 +905,8 @@ class AppController extends ComponentController {
         */
         //Get TipQaVersion
     }
+
+
 
     updateBU(BU) {
         this.newBU = BU;

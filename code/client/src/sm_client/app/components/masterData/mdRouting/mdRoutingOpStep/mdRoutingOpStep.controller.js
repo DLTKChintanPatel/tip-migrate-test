@@ -26,6 +26,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
             this.opStepListGridData = this.domain.routingData.operationSteps;
         }
+        this.domain.applyOrCancelShow = false;
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
@@ -154,6 +155,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.opRecordedEdited = false;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
+            this.domain.applyOrCancelShow = true;
         }
     }
 
@@ -195,6 +197,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 }
                 let dataGrid = getGridInstance( this.gridListContainer );
                 dataGrid.selectRows(this.selectedStep, false );
+                this.domain.applyOrCancelShow = true;
             }
         } else {
             this.warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
@@ -259,7 +262,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 this.selectedStepIndex = j;
                             }
                         }
-
+                        this.domain.applyOrCancelShow = false;
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.openMassUpdate();
                     }
@@ -278,6 +281,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     cancelStepRelation() {
+        this.domain.applyOrCancelShow = false;
         this.opRecordedEdited = false;
         this.cancelRouting();
     }

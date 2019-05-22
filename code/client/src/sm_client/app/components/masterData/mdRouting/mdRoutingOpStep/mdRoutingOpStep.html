@@ -2,8 +2,8 @@
     <div class="row">
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false || !vm.domain.applyOrCancelShow" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.applyOrCancelShow" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.routingData || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly)" ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
