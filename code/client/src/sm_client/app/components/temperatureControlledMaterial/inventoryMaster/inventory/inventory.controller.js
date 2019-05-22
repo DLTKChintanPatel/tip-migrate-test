@@ -1,4 +1,4 @@
-// LINT_TAG 6B1DC82EA8A0C18D77096C14EA5CEE5B5FDAEC1B512BE2737AB779A977BD2B54
+// LINT_TAG 8295A9DA71A3D0D79D7B4A115F4D4AB252B5FF4022F92CF96764919F5288CA01
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -138,6 +138,10 @@ class inventoryController extends InventoryMasterController {
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
                 if (self.record.shelfLifeWarningDays) {
                     self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
+                }
+                if (self.record.shelfLife) {
+                    self.record.shelfLifeExpirationDate = new Date();
+                    self.record.shelfLifeExpirationDate.setDate(self.record.shelfLifeExpirationDate.getDate() + self.record.shelfLife);
                 }
             });
 
