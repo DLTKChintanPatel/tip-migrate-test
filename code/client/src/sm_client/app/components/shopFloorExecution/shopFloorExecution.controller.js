@@ -1,4 +1,4 @@
-// LINT_TAG 5804108C9456421C5544F8A3E960E2E29CAD2816F5182189745B9311772A76C1
+// LINT_TAG A3C3E9474AF03E8F4352EF5643C0F32D611F2F4CD63A9715E7827F84636D3593
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1162,41 +1162,27 @@ class ShopFloorExecutionController extends ComponentController {
                 self.warningMessage = self.getVariMessage(data.message);
                 self.openWarningModel();
             } else {
-                if (!data.clockOn) {
-                    //self.activeClockOn( self, false );
-                    self.domain.currentOperationInfo.operation = data.operationRecord;
-                    self.domain.userHasSkill = true;
-
-                    if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
-                        //process
-                        self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                        self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I");
-                        self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I");
-                        self1.scope.$broadcast('OPERATION_CHANGED');
-                        $log.info("setCurrentOperation exit");
-                        return true;
-                    } else {
-                        self.domain.currentOperationInfo.hasBeenOverridden = false;
-                        self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
-                        self.domain.currentOperationInfo.isOperationEditable = false;
-                        self.domain.currentOperationInfo.isOperationReadOnly = false;
-                        self.domain.userHasSkill = false;
-                        self.openSkillLevelModal(data, self, 'USER', fromSfeList);
-                        self.disableSubMenu(self);
-                        self1.scope.$broadcast('OPERATION_CHANGED');
-                        $log.info("setCurrentOperation exit");
-                        return false;
-                    }
-                } else {
-                    //Clocked ON
-                    self.domain.currentOperationInfo.operation = data.operationRecord;
+                self.domain.currentOperationInfo.operation = data.operationRecord;
+                self.domain.userHasSkill = true;
+                if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
+                    //process
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                    //self.activeClockOn( self, true );
-                    self.domain.currentOperationInfo.isOperationEditable = true;
-                    self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I");
+                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I");
                     self1.scope.$broadcast('OPERATION_CHANGED');
                     $log.info("setCurrentOperation exit");
                     return true;
+                } else {
+                    self.domain.currentOperationInfo.hasBeenOverridden = false;
+                    self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
+                    self.domain.currentOperationInfo.isOperationEditable = false;
+                    self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self.domain.userHasSkill = false;
+                    self.openSkillLevelModal(data, self, 'USER', fromSfeList);
+                    self.disableSubMenu(self);
+                    self1.scope.$broadcast('OPERATION_CHANGED');
+                    $log.info("setCurrentOperation exit");
+                    return false;
                 }
             }
             //moved because returns were causing this to never be reached

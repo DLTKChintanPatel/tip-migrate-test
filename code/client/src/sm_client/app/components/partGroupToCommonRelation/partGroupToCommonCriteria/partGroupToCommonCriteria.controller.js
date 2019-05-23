@@ -1,4 +1,4 @@
-// LINT_TAG C7196B173D0D120FAED6100921F0980EA52DB1E936B64DDA203B5759AE24DFD5
+// LINT_TAG 4D01A9598E52D89FB2335A3091546AD80AD7E87728D94ACDDBA6CD694DA672BA
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -63,11 +63,18 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         } else {
             this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
         }
-
         this.currentCriteriaRecord = {};
         this.gridClean = true;
         this.loadPartGroupCommonCriteriaList();
         this.partGroupToCommonCriteriaGridConfig = this.partGroupToCommonCriteriaSetGridConfig( this );
+        let gridInstance = getGridInstance(this.partGroupToCommonCriteriaGridContainer);
+        if (gridInstance) {
+            if (this.screenIsViewOnly) {
+                gridInstance.option("editing.allowAdding", false);
+            } else {
+                gridInstance.option("editing.allowAdding", true);
+            }
+        }
     }
 
     loadPartGroupCommonCriteriaList () {
@@ -109,9 +116,9 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode":          'row',
-            "allowUpdating": !this.screenIsViewOnly,
-            "allowDeleting": !this.screenIsViewOnly,
-            "allowAdding":   !this.screenIsViewOnly
+            "allowUpdating": 'vm.gridcanedit',
+            "allowDeleting": 'vm.gridcanedit',
+            "allowAdding":   'vm.gridcanedit'
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
