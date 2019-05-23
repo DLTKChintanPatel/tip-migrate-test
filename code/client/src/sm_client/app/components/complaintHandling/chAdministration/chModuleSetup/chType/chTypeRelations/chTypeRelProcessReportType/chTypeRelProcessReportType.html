@@ -1,6 +1,9 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
-        <div class="col-sm-offset-8 col-md-4">
+        <div class="col-md-8">
+            {{vm.vari[0].EDITS_DO_NOT_IMPACT_HISTORY}}
+        </div>
+        <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly"
                     ng-click="vm.addRelation()">

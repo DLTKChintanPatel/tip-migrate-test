@@ -8,17 +8,18 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import chDefaultsComponent from './chDefaults.component';
 import chDefaultsService from './chDefaults.svc';
+import openManufacturerFindForm from '../../../../../common/manufacturerFindForm/manufacturerFindForm';
 
 let chDefaults = angular.module('chDefaults', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', openManufacturerFindForm.name,
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.chtype.chdefaults', {
-                url: '/chdefaults',
-                template: '<chdefaults></chdefaults>'
+                "url":      '/chdefaults',
+                "template": '<chdefaults></chdefaults>'
             });
     })
     .directive('chdefaults', chDefaultsComponent)
