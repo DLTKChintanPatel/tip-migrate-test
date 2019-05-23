@@ -1,4 +1,4 @@
-// LINT_TAG D66B1031590E625BDB89585EEDF0616B05E89A2EBC8D262403C7823D5F1DF076
+// LINT_TAG 2D341BE8928F84742FEDCD4C461D1F2A3546A280174D0E4BA0B95CECC7AF41A7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -745,7 +745,7 @@ class FaiInspectController extends FaiController {
                         self.domain.currentRecord = {};
                         self.domain.isNewRecord = false;
                         self.domain.currentModified = false;
-                        // self.$state.go( 'app.fai.failist' );
+                        self.$state.go( 'app.fai.failist' );
                     }
                 } );
             } else {

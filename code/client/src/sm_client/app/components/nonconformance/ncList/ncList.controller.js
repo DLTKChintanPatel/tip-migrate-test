@@ -1,4 +1,4 @@
-// LINT_TAG 410619CEB1E6BE34B49D090C4D9285A446E7B927F77790D5C63E9264569AA2C8
+// LINT_TAG F6A7EF122C17CD69AB994EC05B036166C725E01F9596A19836C8772ECA367598
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -687,7 +687,7 @@ class NcListController extends NonconformanceController {
     }
 
     isLowerThanWCL(rowData) {
-        if (rowData.ncStatus != 'WCL' && rowData.ncStatus != 'CLS') {
+        if (rowData && rowData.ncStatus != 'WCL' && rowData.ncStatus != 'CLS') {
             return true;
         }
         return false;

@@ -1,26 +1,26 @@
-// LINT_TAG 1C893E4AE50A175A2EDC1552F2A0C6C268BDB1CF8A79B4E780E896ABEA79D671
+// LINT_TAG 7D86F8A7BA17B9E630BFDF48B2F6A886EB389442D8EBAA695611F958DA29FD6A
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
-import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller'
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 
 class CommodityToCommonQueryController extends IpCommodityToCommonRelationController {
     constructor(commodityToCommonQueryService, dataService, $state, ipcommoditytocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('commodityToCommonQuery', dataService, ipcommoditytocommonrelationdomain,commodityToCommonQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('commodityToCommonQuery', dataService, ipcommoditytocommonrelationdomain, commodityToCommonQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
         this.commodityToCommonQueryService = commodityToCommonQueryService;
         this.domain = ipcommoditytocommonrelationdomain;
         this.warningMessage = "";
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.operationCode = "";
         this.operationDesc = "";
         //this.initializeVariables();
         this.vari = this.dataService.returnLanguage();
-        let self1= this;
+        let self1 = this;
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCriteriaDetail tip:logout" );
             self1.removeOrAddListeners( false );
@@ -43,45 +43,43 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
     // intializeVariables(){
 
     // }
-    performQuery(){
-        let params={
-            commodityCode: this.domain.queryObj.commodityCode ? this.domain.queryObj.commodityCode.toUpperCase(): "",
-            description: this.domain.queryObj.description,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
-        }
+    performQuery() {
+        let params = {
+            "commodityCode":          this.domain.queryObj.commodityCode ? this.domain.queryObj.commodityCode.toUpperCase() : "",
+            "description":            this.domain.queryObj.description,
+            "businessUnit":           this.userData.businessUnit,
+            "parentBusinessUnit":     this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
+        };
         this.commodityToCommonQueryService.getCommodityList(params).then(data =>{
             $log.info( "performQuery", data );
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#commodityToCommonQueryWarningModal").modal("show");
-            }
-            else{
-                if(data.commodityCodeList){
+            } else {
+                if (data.commodityCodeList) {
                     this.domain.commodityCodeGridData = data.commodityCodeList;
-                }
-                else{
+                } else {
                     this.domain.commodityCodeGridData = [];
-                }   
-                this.domain.newQueryExecuted = true
+                }
+                this.domain.newQueryExecuted = true;
                 this.domain.currentSelectedCommodityRecord = null;
                 this.$state.go("app.ipcommoditytocommonrelation.commoditytocommonlist");
             }
         });
     }
 
-    clear(){
+    clear() {
         this.domain.queryObj.commodityCode = "";
         this.domain.queryObj.description = "";
     }
 
-    insertCommodityCode(){
+    insertCommodityCode() {
         angular.element('#commodityQuery').modal('show');
-        openCommodityFindForm(this)
+        openCommodityFindForm(this);
     }
 
-    commodityFindFormGridClickOK(selectedRows){
+    commodityFindFormGridClickOK(selectedRows) {
         angular.element('#commodityQuery').modal('hide');
         this.domain.queryObj.commodityCode = selectedRows[0].commRefNum;
     }

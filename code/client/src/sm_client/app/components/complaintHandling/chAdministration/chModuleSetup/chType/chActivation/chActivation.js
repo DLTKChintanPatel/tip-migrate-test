@@ -1,4 +1,4 @@
-// LINT_TAG 90D08018139E0D76B9C0AEF247536681CE9A80258FC406E914BBD5747B602838
+// LINT_TAG 912434D2AB370F6D70FD1C583530E384F89E963E1A3E7263B209A41888B1A497
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,17 +12,17 @@ import loginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindFo
 import reassigneeFindForm from '../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let chActivation = angular.module('chActivation', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        loginIdFindForm.name,
-        reassigneeFindForm.name
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    loginIdFindForm.name,
+    reassigneeFindForm.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.chtype.chactivation', {
-                url: '/chactivation',
-                template: '<chactivation></chactivation>'
+                "url":      '/chactivation',
+                "template": '<chactivation></chactivation>'
             });
     })
     .directive('chactivation', chActivationComponent)

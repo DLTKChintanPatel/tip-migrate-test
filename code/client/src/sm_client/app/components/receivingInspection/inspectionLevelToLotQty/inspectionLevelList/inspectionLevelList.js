@@ -1,4 +1,4 @@
-// LINT_TAG 17701128002A9485C30F94397D6A882758FBEE5EF43884C75A1AD394F78C08C2
+// LINT_TAG D7A0AEB444A771836768F08DF0368145B0447CDAF94DC9264652DFBDC8652ABE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,7 +15,10 @@ let inspectionLevelList = angular.module('riinspectionLevelList', [
         $stateProvider
             .state('app.riinspectionleveltolotqty.inspectionlevellist', {
                 "url":      '/riinspectionlevellist',
-                "template": '<riinspectionlevellist></riinspectionlevellist>'
+                "template": '<riinspectionlevellist></riinspectionlevellist>',
+                "params":   {
+                    "accessType": null
+                }
             });
     })
     .directive('riinspectionlevellist', inspectionLevelListComponent)
