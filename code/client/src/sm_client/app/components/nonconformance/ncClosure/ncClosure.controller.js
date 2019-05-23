@@ -1,4 +1,4 @@
-// LINT_TAG EA4068EBA6C1B0970AB790DF0772AE83D489547E86AC3BF603A605C48AB4D3AE
+// LINT_TAG 79D4C23B3A1DAEA4270B7DAC3F65E6457D82FFA1B14E31025403C3E99FC3B23C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -596,6 +596,9 @@ class ncClosureController extends NonconformanceController {
                 this.$state.go( 'app.sourceinspection.sourceresults' );
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
                 this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+            }
+            if (this.domain.isShopFloorNc) {
+                this.ncScope.$emit('UPDATE_STEP_NC_STATUS');
             }
         }
     }

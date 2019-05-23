@@ -141,10 +141,16 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.queryData.toolNumber">
+                                <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.queryData.skillLevel">
+                                <span ng-click="vm.findSkillLevel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -336,11 +342,16 @@
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRepairNum">{{vm.vari[0].REPAIR_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRepairNum" capitalize="true">
+                        <span ng-click="vm.findRepairOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWorkSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWorkSupervisor" capitalize="true">
-                        <span ng-click="vm.drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                        <span ng-click="vm.openLoginFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdFracasIdentifier">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
@@ -504,6 +515,10 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 <tipnonconformancefindform lang="vm.lang" pagescope="vm"></tipnonconformancefindform>
 <tipoperationfindform lang="vm.lang" pagescope="vm"></tipoperationfindform>
-<tipworkcenterfindform lang="vm.lang" pagescope="vm"></tipworkcenterfindform>
+<tipworkcenterfind lang="vm.lang" pagescope="vm"></tipworkcenterfind>
 <tipdepartmentfindform lang="vm.lang" pagescope="vm"></tipdepartmentfindform>
 <tipprocesscodefindform lang="vm.lang" pagescope="vm"></tipprocesscodefindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tiprepairorderfindform lang="vm.vari[0]" pagescope="vm"></tiprepairorderfindform>
