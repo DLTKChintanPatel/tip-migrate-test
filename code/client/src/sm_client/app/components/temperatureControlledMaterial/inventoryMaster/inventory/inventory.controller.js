@@ -248,8 +248,10 @@ class inventoryController extends InventoryMasterController {
                         }
                     });
                 } else {
-                    let warningMessage = validationData.warningMessage;
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (validationData.warningMessage) {
+                        let warningMessage = validationData.warningMessage;
+                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                     angular.element(validationData.focusElement).focus();
                 }
             });
@@ -314,15 +316,14 @@ class inventoryController extends InventoryMasterController {
                 this.dataService.validatePoData(poValidationParam)
                     .then(data => {
                         if (data.data.validData === true) {
-                            resolve({ "data": true });
+                            return self.dataService.toolNumLookUp({
+                                "toolNum":      inventory.toolNum,
+                                "businessUnit": self.userData.businessUnit
+                            });
                         } else {
                             let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                             resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
                         }
-                        return self.dataService.toolNumLookUp({
-                            "toolNum":      inventory.toolNum,
-                            "businessUnit": self.userData.businessUnit
-                        });
                     })
                     .then(data => {
                         if (data.data.valid === false) {
@@ -331,10 +332,12 @@ class inventoryController extends InventoryMasterController {
                                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
                             } else {
                                 let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             resolve({ "data": true });
+                                        } else {
+                                            resolve({ "data": false, "focusElement": '#toolNumInput' });
                                         }
                                     });
                             }

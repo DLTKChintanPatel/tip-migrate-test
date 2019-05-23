@@ -138,7 +138,10 @@ class InventoryMasterListController extends InventoryMasterController {
                         .done(function (items) {
                             self.domain.currentInventoryMasterListGridResults = items;
                             self.domain.currentIMIndex = 0;
-                            self.domain.currentSelectedIM = self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex];
+                            if (self.domain.currentInventoryMasterListGridResults.length > 0) {
+                                self.domain.currentSelectedIM =
+                                    self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex];
+                            }
                             self.changeSelectedRow();
                         });
                 }
