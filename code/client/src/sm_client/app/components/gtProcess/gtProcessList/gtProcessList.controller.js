@@ -1,4 +1,4 @@
-// LINT_TAG C1AC46FC1DC72A005F2595A3186827E8CC19BA2E10A0053B6A6A4CD579E3D8B5
+// LINT_TAG FFC6C0E7FD707C5410357B7E13769659F5A8259C2C8CD2B851A4F7BBBC39C9A2
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -282,12 +282,28 @@ class GtProcessListController extends GtProcessController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
-                self.domain.gtSelectRow = e.key;
-                //self.navigateToTab();
-                //this.$scope.$parent.vm.userSelectedGtRow();
+            // if ( e.key ) {
+            //     self.domain.gtSelectRow = e.key;
+            //     //self.navigateToTab();
+            //     //this.$scope.$parent.vm.userSelectedGtRow();
+            // }
+            // self.listGridSelect(e.data, true);
+
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
+                // console.log('double');
+                self.listGridSelect(e.data, true);
+                //self.scope.$emit("DM_Record_Selected", e.data, true);
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    // console.log('single');
+                    self.listGridSelect(e.data, false);
+                    //self.scope.$emit("DM_Record_Selected", e.data, false);
+                }, 350);
             }
-            self.listGridSelect(e.data, true);
+            this.lastRowCLickedId = e.rowIndex;
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gtProcessGridContainer, this.gtProcessGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gtProcessGridContainer, this.gtProcessGenericName, this.gridConfigList, this.vari[0] );
@@ -322,7 +338,7 @@ class GtProcessListController extends GtProcessController {
                 if ( self.domain.gtProcessListGridData.length > 0 ) {
                     self.domain.gtSelectRow = null;
                     self.domain.currentGtRecordIndex = 0;
-                    this.listGridSelect(self.domain.gtProcessListGridData[0], true);
+                    this.listGridSelect(self.domain.gtProcessListGridData[0], false);
                 }
             }
         });
@@ -359,6 +375,7 @@ class GtProcessListController extends GtProcessController {
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if (navigateToPage) {
                             //self.navigateToIdentification();
+                            this.navigateToState('app.gtprocess.gtprocessident');
                         }
                     }
                 });

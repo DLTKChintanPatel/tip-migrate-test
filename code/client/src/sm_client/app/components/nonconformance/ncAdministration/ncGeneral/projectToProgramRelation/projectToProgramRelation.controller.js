@@ -1,4 +1,4 @@
-// LINT_TAG F2FBFCC2CAA81FD112686FD1A4FB5F175E15AFF2A37F821056F41F7A9D184B47
+// LINT_TAG EF439957CEF466A26970543F7C823ABA8A06762CD5EE154D87F9649540FFD80F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,36 +15,34 @@ class ProjectToProgramRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType == "V" || !this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType ) {
+        if ( this.domain.accessType == "V" || !this.domain.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
 
     getProjectData(projectData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            project: projectData.project,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "project":      projectData.project,
+        };
         this.dataService.getProjectProgramData(params)
             .then(data => {
                 $log.info('ProjectProgramData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProjectProgramWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.projectProgramData){
+                } else {
+                    if (data.data.projectProgramData) {
                         this.domain.projectProgramData = data.data.projectProgramData;
-                    }else{
+                    } else {
                         this.domain.projectProgramData = [];
                     }
-                    
+
                     if (onClick) {
                         this.navigateToProgramCodeRelTab();
                     } else {
                         this.Scope.$broadcast('PROJECT_CHANGED');
                     }
-
                 }
             });
     }
@@ -56,39 +54,37 @@ class ProjectToProgramRelationController extends ComponentController {
     navigateToProgramCodeRelTab() {
         this.$state.go('app.projecttoprogramrelation.projecttoprogramrelationprogramcode');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1 && this.domain.selectedProjectIndex > 0) {
             this.domain.selectedProjectIndex--;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
+            this.getProjectData(this.domain.selectedProject);
         }
     }
 
     nextRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1 && this.domain.selectedProjectIndex < this.domain.projectList.length - 1) {
             this.domain.selectedProjectIndex++;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
+            this.getProjectData(this.domain.selectedProject);
         }
-
     }
 
     firstRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1) {
             this.domain.selectedProjectIndex = 0;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
+            this.getProjectData(this.domain.selectedProject);
         }
-
     }
 
     lastRecord() {
         if (this.domain.projectList && this.domain.projectList.length > 1) {
             this.domain.selectedProjectIndex = this.domain.projectList.length - 1;
-            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex]
-            this.getProjectData(this.domain.selectedProject)
+            this.domain.selectedProject = this.domain.projectList[this.domain.selectedProjectIndex];
+            this.getProjectData(this.domain.selectedProject);
         }
     }
 

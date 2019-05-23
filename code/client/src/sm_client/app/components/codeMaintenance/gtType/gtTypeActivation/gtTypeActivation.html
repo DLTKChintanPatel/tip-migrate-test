@@ -56,7 +56,7 @@
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.typeOrder"
+                                            <input type="number" class="form-control" ng-model="vm.domain.gtType.typeOrder"
                                             ng-change="vm.domain.setRecordEdited()" id="typeOrder">
                                     </div>
                                 </div>
@@ -148,12 +148,28 @@
                         <div class="row equal-margin">
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                             <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                                    <label ng-attr-title="{{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL}">{{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL}}</label>     
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+                                    <!-- <input type="number" maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                    class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()"
+                                    capitalize="true"> -->
+                                <select class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                    ng-options="item for item in vm.alwChkoutLtZeroList">
+                                    <option value="{{item}}">{{item}}</option>
+                                </select>
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+                            <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+                            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}">{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-                                    <input type="
-                                    number" maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
-                                    class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()"
+                                    <input type="number" maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                    class="form-control" ng-model="vm.domain.gtType.dfltNumDysCkO" ng-change="vm.domain.setRecordEdited()"
                                     capitalize="true">
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -208,7 +224,8 @@
                                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                                     <input type="checkbox" id="forceAutoSequenceUse" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.forceAutoSequenceUse"
-                                        ng-change="vm.forceAutoSequenceUseEdit(vm.domain.gtType.forceAutoSequenceUse);" />
+                                        ng-change="vm.forceAutoSequenceUseEdit(vm.domain.gtType.forceAutoSequenceUse);" 
+                                        ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F'" />
                                 </div>
                             </div>
                         </div>
@@ -219,7 +236,7 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                     <input type="text" maxlength="5" id="toolNumPrefix" class="form-control" ng-model="vm.domain.gtType.toolNumPrefix"
-                                        ng-change="vm.domain.setRecordEdited()" capitalize="true">
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F'" capitalize="true">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_PREFIX}"> 
@@ -233,7 +250,7 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                         <input type="text" maxlength="5" id="category" class="form-control" ng-model="vm.domain.gtType.category"
-                                        ng-change="vm.domain.setRecordEdited()" capitalize="true">
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.forceAutoSequenceUse == 'F'" capitalize="true">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}"> 

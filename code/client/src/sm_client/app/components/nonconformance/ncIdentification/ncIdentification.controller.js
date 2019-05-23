@@ -1,4 +1,4 @@
-// LINT_TAG 4CEB0C6C955A297C4FC410ACD5738B2982C51A6848847439FDF8E4B6B6DB0DBD
+// LINT_TAG 917757A9098E8C36AF6E6C36CC1A3294DA51A49BD3E3F46E9D9E59AF8696213B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -279,6 +279,15 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
                 this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
                 this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                this.ncRecord.ncProject = this.domain.sfeWorkOrder.project;
+                this.ncRecord.planner = this.domain.sfeWorkOrder.planner;
+                this.ncRecord.productGroup = this.domain.sfeWorkOrder.productGroup;
+                this.ncRecord.productSubgroup = this.domain.sfeWorkOrder.productSubgroup;
+                this.ncRecord.fracasIdentifier = this.domain.sfeWorkOrder.fracasIdentifier;
+                this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
+                this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
+                this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
+                
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);

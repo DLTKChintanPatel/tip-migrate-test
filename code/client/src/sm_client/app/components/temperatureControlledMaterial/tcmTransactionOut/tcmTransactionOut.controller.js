@@ -10,6 +10,8 @@ import {
 } from './../../grid/grid.controller';
 
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
+import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+
 class TcmTransactionOutController extends ComponentController {
     constructor(tcmTransactionOutService, tcmTransactionOutDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -312,7 +314,11 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     openInventoryItemNumberFindForm() {
+        openInventoryItemNumberFindForm(this);
+    }
 
+    selectInventoryItemNumberFind(data) {
+        this.currentRecord.inventoryItemNumber = data.inventoryItemNumber;
     }
 
     clearInventoryItemNumber() {

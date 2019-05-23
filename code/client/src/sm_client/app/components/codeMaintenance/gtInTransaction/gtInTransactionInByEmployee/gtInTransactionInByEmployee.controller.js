@@ -1,30 +1,30 @@
-// LINT_TAG 76C242447B2DB422D022E0D713157F9C4DB1F9A4509C57B426604462A62A349D
+// LINT_TAG 2B0413FF7197DFBEDABD9648589055222907C17041A21C064BC3BE8F55707A64
 'use strict';
 import $log from 'hlog';
-import gtInTransactionController from '../gtintransaction.controller'
+import gtInTransactionController from '../gtintransaction.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class gtInTransactionInByEmployeeController extends gtInTransactionController {
     constructor(gtInTransactionInByEmployeeService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope, $location, $timeout, gtintransactionservice) {
-        super(gtInTransactionInByEmployeeService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope)
+        super(gtInTransactionInByEmployeeService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtInTransactionInByEmployeeService = gtInTransactionInByEmployeeService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.gtintransactionService = gtintransactionservice;
         this.domain = gtintransactiondomain;
 
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.GT_MASTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
-        this.TransEmp=true;
+        this.TransEmp = true;
         let self = this;
 
-        this.routingListGridData = []
+        this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
@@ -35,7 +35,6 @@ class gtInTransactionInByEmployeeController extends gtInTransactionController {
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-
     }
 
     updateGridRow() {
@@ -90,157 +89,156 @@ class gtInTransactionInByEmployeeController extends gtInTransactionController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.PARENT_TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNumRev',
+                "caption":   lang.PARENT_TOOL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_TAKEN,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_TAKEN,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_OF_RETURN,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_OF_RETURN,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'gaugeIdentity',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'gaugeIdentity',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'lastActivityDate',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'lastActivityDate',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.REQUESTING_EMPLOYEE
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.REQUESTING_EMPLOYEE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.FIRST_NAME
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.FIRST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.LAST_NAME
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.LAST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                caption: lang.DEPARTMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.DEPARTMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_STOCK_ROOM_LOCATION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.OUT_STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_STOCK_ROOM
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.OUT_STOCK_ROOM
             },
             {
-                alignment: 'center',
-                dataField: 'gaugeIdentity',
-                caption: lang.IN_STOCK_ROOM_LOCATION
+                "alignment": 'center',
+                "dataField": 'gaugeIdentity',
+                "caption":   lang.IN_STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.OUT_QUANTITY
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.OUT_QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'lastActivityDate',
-                caption: lang.IN_QUANTITY
+                "alignment": 'center',
+                "dataField": 'lastActivityDate',
+                "caption":   lang.IN_QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.UNIT_OF_MEASURE
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.UNIT_OF_MEASURE
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                caption: lang.REQUESTING_EMPLOYEE
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.REQUESTING_EMPLOYEE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.MAINTENANCE_DETAILS_NEEDED
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.MAINTENANCE_DETAILS_NEEDED
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.MAINTENANCE_DETAILS_UPDATED
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.MAINTENANCE_DETAILS_UPDATED
             },
             {
-                alignment: 'center',
-                dataField: 'gaugeIdentity',
-                caption: lang.TOOL_STATUS
+                "alignment": 'center',
+                "dataField": 'gaugeIdentity',
+                "caption":   lang.TOOL_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.LAST_ISSUED_TO_LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.LAST_ISSUED_TO_LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'lastActivityDate',
-                caption: lang.TOOL_CRITICALITY_CODE
+                "alignment": 'center',
+                "dataField": 'lastActivityDate',
+                "caption":   lang.TOOL_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.PRIORITY
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.PRIORITY
             },
-        ]
+        ];
         return columns;
     }
-
 }
 
 export default gtInTransactionInByEmployeeController;

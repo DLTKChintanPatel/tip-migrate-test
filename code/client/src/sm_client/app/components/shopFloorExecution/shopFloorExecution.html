@@ -151,7 +151,7 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li> -->
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-class="{'active': vm.$state.current.name.includes('app.shopfloorexecution.sfetestinspect')}" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
@@ -209,7 +209,7 @@
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>

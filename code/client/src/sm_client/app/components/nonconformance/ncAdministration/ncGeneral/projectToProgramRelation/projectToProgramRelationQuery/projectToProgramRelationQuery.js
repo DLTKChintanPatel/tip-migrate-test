@@ -1,4 +1,4 @@
-// LINT_TAG D95EA3543221E6B6EF42FB1DFE7639D68426F0BCBE863A6F517C087C0C9D0AB5
+// LINT_TAG E1E1065A97A1EDCC2BC36C3D6BA1288BB0F111D0A40EF41D5441232516944C96
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,7 +19,10 @@ let projecttoprogramrelationquery = angular.module( 'projecttoprogramrelationque
             .state( 'app.projecttoprogramrelation.projecttoprogramrelationquery', {
                 //"abstract": true,
                 "url":      '/projecttoprogramrelationquery',
-                "template": '<projecttoprogramrelationquery></projecttoprogramrelationquery>'
+                "template": '<projecttoprogramrelationquery></projecttoprogramrelationquery>',
+                "params":   {
+                    "accessType": null,
+                },
             } );
     } )
     .directive( 'projecttoprogramrelationquery', projectToProgramRelationQueryComponent )

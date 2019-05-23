@@ -1,4 +1,4 @@
-// LINT_TAG D643E81F5564F3E0A5D7C3B6A01377794A72481555D02DFAA92B4AD5EB1F50E6
+// LINT_TAG 81BC43AB22D001646283EA2CD1D304CF6516FEAE1D75B6D8E065684133FDA8F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -173,7 +173,7 @@ class RiMaintenanceController extends ComponentController {
         dest.splice(0, dest.length, ...src);
     }
 
-    saveRITransactList(serialOnly = false, deleteMissing = false) {
+    saveRITransactList(serialOnly = false, deleteMissing = true) {
         return new Promise((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,

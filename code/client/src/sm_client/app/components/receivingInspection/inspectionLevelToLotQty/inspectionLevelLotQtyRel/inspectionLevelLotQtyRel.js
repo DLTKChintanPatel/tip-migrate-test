@@ -1,4 +1,4 @@
-// LINT_TAG 3CA2DABA638D2AC58FDA0322834740E745673C728E0381EEB28C1F0EACCDDCC4
+// LINT_TAG 8855DCC5810167FF660785B01FD9C3F0B08E3D445CE4EFF4025672F842A820A3
 
 'use strict';
 import angular from 'angular';
@@ -16,18 +16,18 @@ import commonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commo
 import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let inspectionlevellotqtyrel = angular.module('inspectionlevellotqtyrel', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable', commonCriteriaFindForm.name, messageDialogBox.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', commonCriteriaFindForm.name, messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.inspectionleveltolotqty.inspectionlevellotqtyrel', {
-                url: '/inspectionlevellotqtyrel',
-                template: '<inspectionlevellotqtyrel></inspectionlevellotqtyrel>'
+            .state('app.riinspectionleveltolotqty.inspectionlevellotqtyrel', {
+                "url":      '/riinspectionlevellotqtyrel',
+                "template": '<riinspectionlevellotqtyrel></riinspectionlevellotqtyrel>'
             });
     })
-.directive('inspectionlevellotqtyrel', inspectionLevelLotQtyRelComponent)
-.factory('inspectionLevelLotQtyRelService', inspectionLevelLotQtyRelService.factory);
+    .directive('riinspectionlevellotqtyrel', inspectionLevelLotQtyRelComponent)
+    .factory('riinspectionLevelLotQtyRelService', inspectionLevelLotQtyRelService.factory);
 
 export default inspectionlevellotqtyrel;

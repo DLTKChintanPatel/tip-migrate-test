@@ -1,11 +1,11 @@
-// LINT_TAG 6B1DFA23A6355766E0B81C1A35B5CAF7E2BD1B39BE18C12FA2F85A61DCD2E70C
+// LINT_TAG D60235450DC22C357289D4CAB681ED8BEECF4F0D3AFFAB66BAB5F4641A9E8898
 'use strict';
 import $log from 'hlog';
-import RiClauseController from '../riClause.controller'
+import RiClauseController from '../riClause.controller';
 
 class RiClauseQueryController extends RiClauseController {
     constructor(riClauseQueryService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $location, $timeout, riClauseService, messageDialogBoxService) {
-        super("riClauseQuery", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riClauseQuery", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riClauseQueryService = riClauseQueryService;
@@ -23,22 +23,22 @@ class RiClauseQueryController extends RiClauseController {
                 this.springlogout();
             }
         });
-    } 
-
-    clearQuery(){
-        $log.info( 'clearQuery' );
-        this.domain.query = {
-            active: true
-        };
     }
 
-    query(){
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.query.active = true;
+        this.domain.query.clauseCode = null;
+        this.domain.query.clauseDesc = null;
+    }
+
+    query() {
         $log.info( 'query' );
         let params = {
-            clauseCode: this.domain.query.clauseCode,
-            clauseDesc: this.domain.query.clauseDesc,
-            RStatus: this.domain.query.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "clauseCode":   this.domain.query.clauseCode,
+            "clauseDesc":   this.domain.query.clauseDesc,
+            "RStatus":      this.domain.query.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit
         };
         this.riClauseQueryService.listClauseCodes( params )
             .then( data => {
@@ -55,7 +55,6 @@ class RiClauseQueryController extends RiClauseController {
                 }
             } );
     }
-  
 }
 
 export default RiClauseQueryController;

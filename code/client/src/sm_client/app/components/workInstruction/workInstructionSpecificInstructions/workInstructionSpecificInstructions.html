@@ -24,10 +24,10 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || !vm.canEditOrDeleteSpecificInstruction() " ng-click="vm.deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' " ng-click="vm.saveSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.workInstructions.recordEdited != true || vm.domain.accessType != 'E' " ng-click="vm.saveSpecificInstruction()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' " ng-click="vm.cancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.workInstructions.recordEdited != true || vm.domain.accessType != 'E' " ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -36,45 +36,45 @@
     <div class="row">
         <div class="col-md-4 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
-            <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
+            <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control">
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control">
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control">
         </div>
     </div>
     <div class="row">
         <div class="col-md-4 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
-            <span ng-click="vm.openPartNumber()" ng-hide="!vm.canEditOrDeleteSpecificInstruction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
+            <span ng-click="vm.openPartNumber()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control">
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control">
         </div>
         <div class="col-md-4 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
-            <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
+            <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].ROUTE_CODE}}</label>
-                <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="32" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" capitalize="true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control">
-                <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="32" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" capitalize="true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control">
+                <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].ROUTING_NUMBER}}</label>
-            <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeNumber" class="form-control">
+            <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.routeNumber" class="form-control">
         </div>
     </div>
 </div>
