@@ -1,4 +1,4 @@
-// LINT_TAG FA808B89D464DB1E19E3E86B95299471A35EDEC87A82240DD91A850A9C1FB89C
+// LINT_TAG C43E84FDF8AE1BD64AEDB2053B03E2AC685D5810402ACF1BADD45DEE11D8B8E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -283,7 +283,7 @@ public class EmailService {
         boolean canReceiveEmail = true;
         
         if (!StringHelper.isNullorEmpty(moduleToEmail)) {
-            String propertyName = "receive_" + moduleToEmail + "_Email";
+            String propertyName = "receive" + moduleToEmail + "Email";
 
             canReceiveEmail = PropertyHelper.checkPropertyValueByName(record, propertyName, "T");
         }
