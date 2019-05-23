@@ -1,4 +1,4 @@
-// LINT_TAG 7E530CBAC416416E4EAB40389391DC93F129D4BA8969AF1AC8A7E4D391D1AC25
+// LINT_TAG 83314A5210E4F9E41EA230C8453FE896A39A3DBF22FF08323AE99E66F7F0FC28
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -369,7 +369,7 @@ class InventoryMasterController extends ComponentController {
             "requalificationRecord": {
                 "inventoryItemNumber":            self.domain.currentSelectedIM.inventoryItemNumber,
                 "requalifiedBy":                  self.domain.requalifiedBy,
-                "dateOfRequalification":          self.dateToFrmtDate(new Date()),
+                "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
                 "authorizingDocument":            self.domain.authorizingDocument,
                 "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
                 "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
@@ -445,6 +445,9 @@ class InventoryMasterController extends ComponentController {
             } else if (!record.newRemainingRoomMinutes) {
                 let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
                 resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
+            } else if (!record.dateOfRequalification) {
+                let warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
+                resolve({ "data": false, warningMessage, "focusElement": '#newDateOfRequalification' });
             } else {
                 resolve({ "data": true });
             }
