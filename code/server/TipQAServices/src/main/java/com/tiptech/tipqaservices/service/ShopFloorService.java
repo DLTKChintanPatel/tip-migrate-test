@@ -1,4 +1,4 @@
-// LINT_TAG BAD5B728A38D58A9BDC8D8C11B8E70EA1215BBE3318C0D4CC2BE7A2465155545
+// LINT_TAG A8784DBBD2D9494CC655F1633130A7FFD2FF8BE7D1B1FB4E4A9D9ABB1D3F9B47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,6 +172,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -604,6 +605,10 @@ public class ShopFloorService {
                     response.setMessage("WARNING_ENTER_VALID_OPERATION_CODE");
                     return response;
             }
+            if(StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getOperationCode())) {
+                response.setMessage("PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING");
+                return response;
+            }
             if (!StringHelper.isNullorEmpty(request.getSnSpecificInstruction().getPartNumber())&& !"N/A".equals(request.getSnSpecificInstruction().getPartNumber())
                     && validationService.validatePartNumber(specificInstructionToSave.getPartNumber(),
                         userInfo.getBusinessUnit()).isIsValid() != true) {
@@ -658,6 +663,10 @@ public class ShopFloorService {
                         invlaidRouteCombination = true;
                     }
                 }
+                if(StringHelper.isNullorEmpty(specificInstructionToSave.getRouteCode())
+                        && specificInstructionToSave.getRouteNumber() == null) {
+                    invlaidRouteCombination = false;
+                }
                 
                 if(invlaidRouteCombination == true) {
                     response.setMessage("PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING");
@@ -694,7 +703,21 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setRouteCode(specificInstructionToSave.getRouteCode());
                 requestSpecificInstructionExistInDb.setRouteNumber(specificInstructionToSave.getRouteNumber());
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
-                boolean specificInstructionExist = !isNull(fetchedSpecificInstruction) && !fetchedSpecificInstruction.isEmpty();
+                List<SnSpecInstructions> filteredSpecificInstruction = new ArrayList<>();
+                fetchedSpecificInstruction.forEach(ins -> {
+                    if((ins.getOperationCode() == null ? specificInstructionToSave.getOperationCode() == null : ins.getOperationCode().equals(specificInstructionToSave.getOperationCode())) 
+                            && (ins.getPartNumber() == null ? specificInstructionToSave.getPartNumber() == null : ins.getPartNumber().equals(specificInstructionToSave.getPartNumber()))
+                            && (ins.getWorkOrder() == null ? specificInstructionToSave.getWorkOrder() == null : ins.getWorkOrder().equals(specificInstructionToSave.getWorkOrder()))
+                            && (Objects.equals(ins.getStepOrder(), specificInstructionToSave.getStepOrder()))
+                            && (ins.getPartRevision() == null ? specificInstructionToSave.getPartRevision() == null : ins.getPartRevision().equals(specificInstructionToSave.getPartRevision()))
+                            && (Objects.equals(ins.getStepOrderSub(), specificInstructionToSave.getStepOrderSub()))
+                            && (ins.getRouteCode() == null ? specificInstructionToSave.getRouteCode() == null : ins.getRouteCode().equals(specificInstructionToSave.getRouteCode()))
+                            && (Objects.equals(ins.getRouteNumber(), specificInstructionToSave.getRouteNumber()))
+                            ) {
+                        filteredSpecificInstruction.add(ins);
+                    }
+                });
+                boolean specificInstructionExist = !isNull(filteredSpecificInstruction) && !filteredSpecificInstruction.isEmpty();
                 if(specificInstructionExist) {
                     response.setMessage("DUPLICATE_SPECIFIC_INSTRUCTION");
                     return response;
@@ -2572,8 +2595,8 @@ public class ShopFloorService {
         return response;
     }
    
-    public BaseDTO massUpdateRoutingForWorkOrder(MassUpdateRoutingWorkOrderRequestDTO request) throws SQLException {
-        BaseDTO response = new BaseDTO();
+    public GetWorkOrderOperationStepsForMassUpdateResponseDTO massUpdateRoutingForWorkOrder(MassUpdateRoutingWorkOrderRequestDTO request) throws SQLException {
+        GetWorkOrderOperationStepsForMassUpdateResponseDTO response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
         List<GWorkOrders> workOrderList = request.getWorkOrderList();
         GRouteCode routeCode = request.getRouteCode();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -2586,7 +2609,30 @@ public class ShopFloorService {
         stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
         stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
         stepsRequestDTO.setrStatus("A");
+        
+        RoutingDataRequestDTO oldStepsRequestDTO = new RoutingDataRequestDTO();
+        BeanUtils.copyProperties(stepsRequestDTO, oldStepsRequestDTO);
+        oldStepsRequestDTO.setrStatus("I");
+        oldStepsRequestDTO.setRouteRev(routeCode.getRouteRev());
+        
         List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
+        List<GRouteOperationSteps> oldRouteStepList = routingCodeService.getRoutingData(oldStepsRequestDTO).getOperationSteps();
+        
+        List<GRouteOperationSteps> deletedRouteStepList = new ArrayList<>();
+        
+        for(GRouteOperationSteps oldRouteStep: oldRouteStepList) {
+            boolean found = false;
+            for(GRouteOperationSteps newStep: routeStepList) {
+                if(newStep.getStepOrder() == oldRouteStep.getStepOrder() && newStep.getStepOrderSub()== oldRouteStep.getStepOrderSub() ) {
+                    found = true;
+                }
+            }
+            if(!found) {
+                deletedRouteStepList.add(oldRouteStep);
+            }
+        }
+        
+        List<WoOpStepResultDTO> responseWoStep = new ArrayList<>();
         for (GWorkOrders workOrder : workOrderList) {
             
             // Update work order route template revision
@@ -2620,6 +2666,12 @@ public class ShopFloorService {
                     operationStepDb.setStepOrderAttachmentGrp(0);
                     operationStepDb.setOperationStatus("W");
                     saveObjectList.add(operationStepDb);
+                    
+                    WoOpStepResultDTO respStep = new WoOpStepResultDTO();
+                    respStep.setWorkOrder(operationStepDb.getWorkOrder());
+                    respStep.setStepOrder(operationStepDb.getStepOrder());
+                    respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    responseWoStep.add(respStep);
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
@@ -2631,10 +2683,31 @@ public class ShopFloorService {
                     operationStepDb.setDateModifiedStep(dateUtils.getCurrentDBDate());
                     operationStepDb.setRouteRev(workOrder.getRouteRev());
                     saveObjectList.add(operationStepDb);
+                    
+                    WoOpStepResultDTO respStep = new WoOpStepResultDTO();
+                    respStep.setWorkOrder(operationStepDb.getWorkOrder());
+                    respStep.setStepOrder(operationStepDb.getStepOrder());
+                    respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    responseWoStep.add(respStep);
+                }
+            }
+            for (GRouteOperationSteps routeStep : deletedRouteStepList) {
+                WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
+                if(woStep != null) {
+                    GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
+                    operationStepDb.setRStatus("I");
+                    saveObjectList.add(operationStepDb);
+                    
+                    WoOpStepResultDTO respStep = new WoOpStepResultDTO();
+                    respStep.setWorkOrder(operationStepDb.getWorkOrder());
+                    respStep.setStepOrder(operationStepDb.getStepOrder());
+                    respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    responseWoStep.add(respStep);
                 }
             }
         }
         shopFloorDAO.saveOrUpdateObjects(saveObjectList);
+        response.setWorkOrderOperationStepList(responseWoStep);
         return response;
     }
    

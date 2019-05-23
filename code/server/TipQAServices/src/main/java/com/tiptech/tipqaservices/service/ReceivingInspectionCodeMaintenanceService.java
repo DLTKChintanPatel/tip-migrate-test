@@ -1,4 +1,4 @@
-// LINT_TAG E1505743C3906B76305BF97039FB05C5DFE20391B1C4262DD72DC4FCD7788D29
+// LINT_TAG F4FF809E7B07EF9AC4C05AE7CC3BAF49D3228687E37EB9F3DEEEFDAA54EF2632
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -771,7 +771,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         riFirstArticleDAO.saveRiFirstArticle ( session, rec );
         
-        RiFirstArticle newrec = riFirstArticleDAO.getRiFirstArticle(session, rec.getRisn(), rec.getBusinessUnit());
+        RiFirstArticle newrec = riFirstArticleDAO.getRiFirstArticleById(session, rec.getRiFirstArticleId(), rec.getBusinessUnit());
         if ( newrec != null ) {
             copyProperties( newrec, response );
         }

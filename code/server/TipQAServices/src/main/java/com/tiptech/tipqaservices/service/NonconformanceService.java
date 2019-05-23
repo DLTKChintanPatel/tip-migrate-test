@@ -1,4 +1,4 @@
-// LINT_TAG 600F6D92A3AC49671ABAC51182DCF4FE1F7CEE86684470EB092D3E6772822E5E
+// LINT_TAG 76650E597621AB76BB36D8475DA5993D32CFE618A1C826A006963E31E254A5F6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3828,29 +3828,30 @@ public class NonconformanceService {
                     doMrbUploadClose(aNonconformance);
                 } else if (!clsOpen && ncTypeHistObj.getPventClsWOpnCa().equals("T")){
                     if(!isCaClosed(aNonconformance)){
-                        response.setMessage("CLOSE_CA");
+                    response.setMessage("CLOSE_CA");
                     }
                 } else if (!phyAcct) {
                     if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("P")) {
                         response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     } else {
-                        if (isCaClosed(aNonconformance)) {
+                        if(isCaClosed(aNonconformance)){
                             insertDataInIntermediateStatses(aNonconformance, true);
+                            this.updateGWorkOrderOperationsSteps(aNonconformance);
                             aNonconformance.setNcStatus("CLS");
                             aNonconformance.setNextEscDate(null);
                             //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
                             aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
                             //Create out bound record on close
                             doMrbUploadClose(aNonconformance);
-                        } else {
+                        }else{
                             if (ncTypeHistObj.getPrevCloseNotCheckedIn().equals("M")) {
-                                response.setMessage("CLOSE_CA");
-                                response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
-                                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                            }
+                            response.setMessage("CLOSE_CA");
+                            response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                         }
                     }
+                }
                 }
             } else {
                 response.setMessage("TASKPLAN_INCOMPLETE_WARN");
@@ -3864,6 +3865,41 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
+    private void updateGWorkOrderOperationsSteps(Nonconform ncRecord) throws SQLException, Exception{
+        //Increment scrap quantity if NC dispositioned to scrap
+        //Descrement the NCR qty once NC dispositioned to scrap
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+        List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        BigDecimal scrapQty = BigDecimal.ZERO;
+        BigDecimal qtyNcr = BigDecimal.ZERO;
+        for(NcLineDataDTO line : ncLines){
+            GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
+            if(("S").equals(disp.getMrpDisCode())){
+                scrapQty = scrapQty.add(line.getLineQty());         
+                qtyNcr = qtyNcr.subtract(line.getLineQty()); 
+            }
+        }
+        
+        String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
+        String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
+        int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
+        int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
+        if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                ncRecord.getWorkOrder(),
+                ncRecord.getBusinessUnit(),
+                operationCode,
+                stepOrder,
+                stepOrderSub,
+                null,
+                scrapQty,
+                qtyNcr,
+                userInfo.getLoginId(),
+                currentDBDate);
+        }
+    }
+    
     public boolean isPventClsWOpenCaOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
         return (ncTypeHistObj.getPventClsWOpnCa().equals("F") || (ncTypeHistObj.getPventClsWOpnCa().equals("T") && isCaClosed(aNonconformance)));
     }
@@ -4742,12 +4778,12 @@ public class NonconformanceService {
             return response;
         }
         if(req.isIsCreateApprovalGroup()) {
-            for(NcAppr ncApproval : approvalList){
+        for(NcAppr ncApproval : approvalList){
                 if(ncApproval.getPresp().equals(req.getGroupId())){
-                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                    return response;
-                }
-            }    
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
+            }
+        }
         }
         
         NcAppr ncAppr = new NcAppr();

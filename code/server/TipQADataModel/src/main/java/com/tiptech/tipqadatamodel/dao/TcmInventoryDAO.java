@@ -1,4 +1,4 @@
-// LINT_TAG E94464C70D49169FCACB924A46BB1A6962A41D5C43CD798A07B79826806EA149
+// LINT_TAG 4F40E669AF59D46CF9401029C9392A12553F548DD3CC1C039298813231AD3A7E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
@@ -829,5 +831,68 @@ public class TcmInventoryDAO extends BaseDAO{
         }
         
         return results;
+    }
+    
+    boolean isNullOrEmpty(Object s) {
+        return (isNull(s) || s == "");
+    }
+
+    @Transactional
+    public List<TCMInventoryListFindFormRecordDTO> queryTcmInventoryFindFormList(List<String> buList, TCMInventoryFindFormQueryRequestDTO req) {
+        List<TCMInventoryListFindFormRecordDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        
+        final List<Predicate> predicates = new ArrayList<>(10);
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        
+        String inventoryItemNumber = req.getInventoryItemNumber();
+        String lotCode = req.getLotCode();
+        String container = req.getContainer();
+        String toolNumber = req.getToolNumber();
+        String inventoryStatus = req.getInventoryStatus();
+        String poNumber = req.getPoNumber();
+        Date dateOfInventory = req.getDateOfInventory();
+        
+        if (!isNullOrEmpty(inventoryItemNumber)) {
+            predicates.add(builder.in(root.get("inventoryItemNumber")).value(inventoryItemNumber));
+        }
+        if (!isNullOrEmpty(lotCode)) {
+            predicates.add(builder.in(root.get("lotCode")).value(lotCode));
+        }
+        if (!isNullOrEmpty(container)) {
+            predicates.add(builder.in(root.get("container")).value(container));
+        }
+        if (!isNullOrEmpty(toolNumber)) {
+            predicates.add(builder.in(root.get("toolNumber")).value(toolNumber));
+        }
+        if (!isNullOrEmpty(inventoryStatus)) {
+            predicates.add(builder.in(root.get("inventoryStatus")).value(inventoryStatus));
+        }
+        if (!isNullOrEmpty(poNumber)) {
+            predicates.add(builder.in(root.get("poNumber")).value(poNumber));
+        }
+        if (!isNullOrEmpty(dateOfInventory)) {
+            predicates.add(builder.in(root.get("dateOfInventory")).value(dateOfInventory));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TcmInventory> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        
+        for(TcmInventory item : queryResult) {
+            TCMInventoryListFindFormRecordDTO row = new TCMInventoryListFindFormRecordDTO();
+            row.setInventoryItemNumber(item.getInventoryItemNumber());
+            row.setLotCode(item.getLotCode());
+            row.setContainer(item.getContainer());
+            row.setInventoryStatus(item.getInventoryStatus());
+            row.setPoNumber(item.getPoNumber());
+            row.setDateOfInventory(item.getDateOfInventory());
+            row.setToolNumber(item.getToolNum());
+            response.add(row);
+        }
+        return response;
     }
 }
