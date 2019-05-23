@@ -6348,7 +6348,7 @@ DUPLICATE_CA_PROCESS_REPORT=A duplicate CA Process Report Type already exists. P
 PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION=Selecting a previous will revert all parameters to match the settings of the highlighted revision. Do you wish to continue?
 IS_LICENSE_DELETED=Is License Deleted
 AM_ESCALATION=AM Escalation
-DEF_NO_DAY_ASSET_CHK_OUT=Default Number of Days for as Asset to be Checked Out
+DEF_NO_DAY_ASSET_CHK_OUT=Default Number of Days for an Asset to be Checked Out
 DATE_CODE_BLANK_WARN=Date code can not be left blank.
 ADD_ELEMENT=Add Element
 CA_CATEGORY_NOT_FOUND=CA Category is not found
@@ -7869,3 +7869,8 @@ PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING = Please enter an Operation Cod
 
 PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE = Please enter a Date of Requalification value
 FIND_INVENTORY_ITEM_NUMBER = Find Inventory Item Number
+DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL = Display Advisory Message When Check Out of Consumable Material if the Quantity On Hand is Less Than the Quantity Being Checked Out
+INVALID_ASSET_NUMBER = Invalid Asset Number
+DUPLICATE_ASSET_NUMBER = Duplicate Asset Number
+REPLACED_BY_ASSET_NUMBER = Replaced by Asset Number
+ASSET_NUMBER_DESC = Asset Number Desc
