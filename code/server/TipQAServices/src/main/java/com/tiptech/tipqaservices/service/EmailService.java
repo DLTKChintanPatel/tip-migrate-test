@@ -1,4 +1,4 @@
-// LINT_TAG 58F1E83DC9CAFC2E8EE966466F51DB88A0730584D5AE148ECEB3259DAB86510
+// LINT_TAG FA808B89D464DB1E19E3E86B95299471A35EDEC87A82240DD91A850A9C1FB89C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,7 @@ public class EmailService {
         }
             
         if (!isApprovalGroup(whoResp)) {
-            loginRecord = getLoginInfo(whoResp, "");
+            loginRecord = getLoginInfo(whoResp, module);
             
             if (Objects.nonNull(loginRecord)) {
                 whoRespFormattedName = loginRecord.getFirstname().trim() + " " + loginRecord.getLastname().trim();
@@ -129,7 +129,7 @@ public class EmailService {
             }
         }
         
-        loginRecord = getLoginInfo(loginId, "");
+        loginRecord = getLoginInfo(loginId, module);
             
         if (Objects.nonNull(loginRecord)) {
             whoByFormattedName = loginRecord.getFirstname().trim() + " " + loginRecord.getLastname().trim();
@@ -283,7 +283,7 @@ public class EmailService {
         boolean canReceiveEmail = true;
         
         if (!StringHelper.isNullorEmpty(moduleToEmail)) {
-            String propertyName = "receive" + moduleToEmail + "Email";
+            String propertyName = "receive_" + moduleToEmail + "_Email";
 
             canReceiveEmail = PropertyHelper.checkPropertyValueByName(record, propertyName, "T");
         }
