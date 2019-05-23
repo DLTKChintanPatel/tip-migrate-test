@@ -1,4 +1,4 @@
-// LINT_TAG 20DEA6C6E9FC4E8C68CAA034CE5DE9BA9310BD13E160AABDB5EF3DECE0942EF9
+// LINT_TAG 85A0D276C9D721DE7E6E162B3D9FCA29E85267EC394D07F22BADC6672A22B1FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -181,8 +181,7 @@ class AppController extends ComponentController {
                 console.log('Escape Pressed');
                 self.dataService.forceHideLoadingModal();
                 console.log('Modal closing success');
-            }
-            else {
+            } else {
                 console.log('Escape Not Pressed');
             }
         });
@@ -905,8 +904,6 @@ class AppController extends ComponentController {
         */
         //Get TipQaVersion
     }
-
-
 
     updateBU(BU) {
         this.newBU = BU;
@@ -2091,14 +2088,14 @@ class AppController extends ComponentController {
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmGInspLevelToLot99'),
                                 "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.inspectionleveltolotqty.inspectionlevellist",
+                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
                                 "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('NCfrmProjectToProgram199'),
+                                "isVisible":  this.userCanViewPage('RIfrmProjectToProgram70'),
                                 "name":       lang.PROJECT_TO_PROGRAM_RELATION,
                                 "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
-                                "accessType": this.userData.menuAccessMap.NCfrmProjectToProgram199 ? this.userData.menuAccessMap.NCfrmProjectToProgram199.accessType : "N"
+                                "accessType": this.userData.menuAccessMap.RIfrmProjectToProgram70 ? this.userData.menuAccessMap.RIfrmProjectToProgram70.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRISkipLotTmpl70'),
@@ -3487,6 +3484,7 @@ class AppController extends ComponentController {
                                         "url":        "app.trainingmanagement.tmpersonneltype.tmpersonneltypequery",
                                         "accessType": this.userData.menuAccessMap.TMfrmTMPersonnelType575 ? this.userData.menuAccessMap.TMfrmTMPersonnelType575.accessType : "N"
                                     },
+
                                     {
                                         "name":       lang.SUBSCRIPTION_IDENTIFIER,
                                         "url":        "app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery",

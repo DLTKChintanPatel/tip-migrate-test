@@ -1,4 +1,4 @@
-// LINT_TAG B1B80BC3DED1B0BB664FCDC19E6C0124B1A2B2D7A67E7713C49F1D603F239CE
+// LINT_TAG 5AD1C53D34378DEB0B94A5709C64DDA9607F18F819421AAF66B6D40586F5B4D
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -14,6 +14,8 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
         this.projectToProgramRelationQueryService = projectToProgramRelationQueryService;
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = [];
+
+        this.domain.accessType = $stateParams.accessType;
 
         var self = this;
         $scope.$on( 'tip:logout', () => {
@@ -33,18 +35,17 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
 
     queryProject() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            project: this.queryData.project ? this.queryData.project.toUpperCase() : "",
-            projectDesc: this.queryData.projectDesc ? this.queryData.projectDesc : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "project":      this.queryData.project ? this.queryData.project.toUpperCase() : "",
+            "projectDesc":  this.queryData.projectDesc ? this.queryData.projectDesc : "",
+        };
         this.dataService.getNCProjectList(params)
             .then(data => {
                 $log.info('ProjectList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProjectWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.projectList = data.data.projectList;
                     this.domain.selectedProject = null;
                     this.navigateToListTab();
@@ -52,8 +53,8 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.projecttoprogramrelation.projecttoprogramrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.projecttoprogramrelation.projecttoprogramrelationlist');
     }
 
     //Find Form Start
@@ -70,7 +71,7 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
 
     //Find Form End
 
-    clearProject(){
+    clearProject() {
         this.queryData = [];
     }
 }
