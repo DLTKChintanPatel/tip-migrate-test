@@ -7866,3 +7866,5 @@ USE_COMM_HISTORY = This Common Criteria Code type already exists in the history 
 THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID = The Inventory Item Inventory Status is invalid
 ENTER_A_VALID_STORAGE_LOCATION = Please enter a valid Storage Location (Asset Number)
 PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING = Please enter an Operation Code before continuing.
+
+PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE = Please enter a Date of Requalification value
