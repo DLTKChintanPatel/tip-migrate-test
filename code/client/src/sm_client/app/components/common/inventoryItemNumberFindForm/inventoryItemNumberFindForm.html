@@ -32,17 +32,11 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5">
                                 <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.inventoryItemNumber" list="woList" />
-                                <datalist id="woList">
-                                    <option ng-repeat="woData in vm.woMRU" value="{{woData}}">
-                                </datalist>
+                                <input type="text" class="form-control" ng-model="vm.findForm.inventoryItemNumber"/>
                             </div>
                             <div class="col-sm-5">
                                 <label>{{vm.vari[0].LOT_CODE}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.lotCode" list="pnList" />
-                                <datalist id="pnList">
-                                    <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
-                                </datalist>
+                                <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.lotCode" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
