@@ -8,7 +8,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" >{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <!-- <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div> -->
             <div ng-if="!vm.massDataEntry">
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].VIEW_INDENTURE}}</button>
@@ -18,7 +18,7 @@
                     <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete" />{{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div ng-if="!vm.massDataEntry">
-                    <input type="checkbox" ng-model="vm.tcdomain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
+                    <input type="checkbox" ng-model="vm.domain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
                 </div>
             </div>
             <div class="pull-right" ng-if="!vm.massDataEntry">
@@ -34,10 +34,10 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F'" ng-disabled=" vm.isTcDetailFromChange || vm.tcdomain.accessType != 'E'" ng-click="vm.openCreateIndependentTcModal()">
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.allowCreateNewConfig == 'F'" ng-disabled=" vm.isTcDetailFromChange || vm.domain.accessType != 'E'" ng-click="vm.openCreateIndependentTcModal()">
                     <span class="glyphicon glyphicon-plus "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.upperConfigDel == 'F'" ng-disabled=" vm.isTcDetailFromChange || !vm.tcdomain.tcSelectedRow || vm.tcdomain.tcSelectedRow.isConfigComplete == 'T' || vm.tcdomain.accessType != 'E'" ng-click="vm.promptForDeleteRecord()">
+                <button class="btn btn-default btn-sm" ng-hide="vm.domain.isShopFloorTc || vm.domain.snPwadmin.upperConfigDel == 'F'" ng-disabled=" vm.isTcDetailFromChange || !vm.domain.tcSelectedRow || vm.domain.tcSelectedRow.isConfigComplete == 'T' || vm.domain.accessType != 'E'" ng-click="vm.promptForDeleteRecord()">
                     <span class="glyphicon glyphicon-minus "></span>
                 </button>
                 <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
@@ -49,7 +49,7 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
-            <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
+            <li ng-repeat="item in vm.domain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
         </ul>  
         <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" ng-keyup="vm.continueWithoutSaving = false"  novalidate>  
         <div style="display: -webkit-inline-box;" ng-if="!vm.massDataEntry">
@@ -57,116 +57,116 @@
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
                         <label for="user_title">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DATE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].OPERATION}}</label> 
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].BOM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
             </div>
-            <div class="rotate-left-180" ng-if="vm.tcdomain.fullView">
+            <div class="rotate-left-180" ng-if="vm.domain.fullView">
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
@@ -176,7 +176,7 @@
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.configurationComplete || !vm.tcdomain.snPwadmin.allowConfigComplete || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.configurationComplete || !vm.domain.snPwadmin.allowConfigComplete || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
                     </div>
                 </div>
             </div>
@@ -189,7 +189,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="upperLevelComments" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete) || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')"></textarea>
+                    <textarea id="upperLevelComments" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete) || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')"></textarea>
                     <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -199,7 +199,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || !vm.allowChangeNontraceFields() || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')"></textarea>
+                    <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || !vm.allowChangeNontraceFields() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')"></textarea>
                     <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -209,7 +209,7 @@
             <div class='col-md-4 col-sm-6 col-xs-12'>  
                 <div>
                     <label class="switch">
-                        <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'"/>
+                        <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>
                         <span class="slider round"></span>
                       </label>
                       <label>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}</label>
@@ -217,12 +217,12 @@
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>  
                 <div>
-                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
+                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                 </div>
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>  
                 <div>
-                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
+                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
                 </div>
             </div>
             <div class='col-md-2 col-sm-6 col-xs-12'>    
@@ -274,25 +274,25 @@
                     <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
                 <div>
-                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'" capitalize="true"/>
+                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true"/>
                 </div>
             </div>
             <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
                     <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'">{{vm.vari[0].DRILL_UP}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_UP}}</button>
                     </div>
                     <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'">{{vm.vari[0].DRILL_DOWN}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_DOWN}}</button>
                     </div>
                     <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')">{{vm.vari[0].CONFIRM_ROW}}</button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')">{{vm.vari[0].UNCONFIRM_ROW}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')">{{vm.vari[0].CONFIRM_ROW}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                     </div>
                     <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E'">{{vm.vari[0].APPLY}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].APPLY}}</button>
                     </div>
 
                     <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
@@ -310,10 +310,10 @@
                         <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                             <span class="glyphicon glyphicon-step-forward "></span>
                         </button> -->
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E') "  ng-click="vm.clickAddLower()">
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') "  ng-click="vm.clickAddLower()">
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T' || (vm.tcdomain.externalDomain == null && vm.tcdomain.accessType != 'E')"  ng-click="vm.clickDeleteLower()">
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')"  ng-click="vm.clickDeleteLower()">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
                         <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
@@ -669,7 +669,7 @@
                         </div> 
                         <hr style="margin-bottom: 2px">
                         <hr style="margin-top: 2px">
-                        <div ng-if="vm.tcdomain.showTraceCodes">
+                        <div ng-if="vm.domain.showTraceCodes">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
                                     <label>{{ vm.vari[0].LOT_CODE}}</label>

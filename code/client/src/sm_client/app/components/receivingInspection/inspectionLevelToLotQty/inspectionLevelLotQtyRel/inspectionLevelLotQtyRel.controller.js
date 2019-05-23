@@ -1,26 +1,26 @@
-// LINT_TAG 6BB310345DC7DAE8B0F5AFC9AB6590F98CF6F59A19BDBC672BD553384B110063
+// LINT_TAG 856182E6054FD45EDBA39BEB7B8F5CB4F9F62DB79DDFE22D495C9E4B450D2373
 'use strict';
 import $log from 'hlog';
-import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller'
+import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyController {
-    constructor(inspectionLevelToLotQtyService, inspectionLevelLotQtyRelService, dataService, $state, inspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $compile, messageDialogBoxService, $timeout) {
-        super('inspectionLevelLotQtyRel', inspectionLevelToLotQtyService, dataService, $state, inspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(riinspectionLevelToLotQtyService, riinspectionLevelLotQtyRelService, dataService, $state, riinspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $compile, messageDialogBoxService, $timeout) {
+        super('riinspectionLevelLotQtyRel', riinspectionLevelToLotQtyService, dataService, $state, riinspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
-        this.inspectionLevelLotQtyRelListGridContainer = 'inspectionLevelLotQtyRelListGridContainer';
+        this.inspectionLevelLotQtyRelListGridContainer = 'riinspectionLevelLotQtyRelListGridContainer';
         this.dataService = dataService;
         this.isScreenReadOnly = false;
         this.$compile = $compile;
         this.scope = $scope;
-        this.inspectionLevelLotQtyRelService = inspectionLevelLotQtyRelService;
-        this.domain = inspectionLevelToLotQtyDomain;
+        this.inspectionLevelLotQtyRelService = riinspectionLevelLotQtyRelService;
+        this.domain = riinspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "V"){
-            this.isScreenReadOnly = true
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "V") {
+            this.isScreenReadOnly = true;
         }
         this.originalGridData = [];
         this.domain.inspectionLevelLotQtyRelGridData = [];
@@ -30,18 +30,17 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         this.domain.relationDataEdited = false;
         this.loadLotQtyRelList();
         var self = this;
-        $scope.$on('INSPECTION_LEVEL_RECORD_CHANGED',function(event,arg){
+        $scope.$on('INSPECTION_LEVEL_RECORD_CHANGED', function(event, arg) {
             self.loadLotQtyRelList();
         });
-
     }
 
     loadLotQtyRelList() {
         if (this.domain.currentSelectedRecord) {
             const params = {
-                inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel,
-                businessUnit: this.userData.businessUnit
-            }
+                "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
+                "businessUnit":    this.userData.businessUnit
+            };
 
             return this.inspectionLevelLotQtyRelService.getInspToLotQtyList(params).then(data => {
                 if (data.message) {
@@ -52,17 +51,18 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                     this.originalGridData = angular.copy(data.sampleLetterList);
                     this.currentSelectedRecord = this.domain.inspectionLevelLotQtyRelGridData[0];
                     this.refreshMapSource();
+                    getGridInstance(this.inspectionLevelLotQtyRelListGridContainer).refresh();
                     this.changeSelectedRow();
                 }
-            })
+            });
         }
     }
 
     refreshMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.inspectionLevelLotQtyRelGridData.slice(),
-            paginate: false
-        }); 
+            "store":    this.domain.inspectionLevelLotQtyRelGridData.slice(),
+            "paginate": false
+        });
     }
 
     getLotQtyRelCurrentGridConfig(self) {
@@ -71,18 +71,18 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.editing = {
-            mode: 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
-        }
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -100,7 +100,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                     e.component.selectRowsByIndexes(0);
                     self.inspectionLevelRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.inspectionLevelRowData) {
-                        this.currentSelectedRecord = self.inspectionLevelRowData
+                        this.currentSelectedRecord = self.inspectionLevelRowData;
                         this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -119,7 +119,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                             self.domain.inspectionLevelGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.inspectionLevelGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -127,7 +127,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -137,21 +137,21 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         };
         gridConfig.onRowClick = (e) => {
             if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
-                this.currentSelectedRecord = e.data
+                this.currentSelectedRecord = e.data;
                 this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
             }
             this.changeSelectedRow();
         };
         gridConfig.onCellClick = (e) => {
-            if(!this.domain.relationDataEdited || this.currentSelectedRecord == e.data){
-                this.currentSelectedRecord = e.data
+            if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {
+                this.currentSelectedRecord = e.data;
                 this.currentSelectedRecordOriginalData = angular.copy(this.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
             }
             this.changeSelectedRow();
         };
-        // gridConfig['onSelectionChanged'] = (e) => {    
+        // gridConfig['onSelectionChanged'] = (e) => {
         //     $log.info('onSelectionChanged', e);
         //     if (!this.currentSelectedRecord) {
         //         this.currentSelectedRecord = e.selectedRowsData[0];
@@ -171,7 +171,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                 this.changeSelectedRow();
                 e.cancel = false;
             }
-        }
+        };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.dataField == "codeLetter") {
@@ -200,11 +200,11 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
 
     createNew() {
         const newRecord = {
-            codeLetter: '',
-            rStatus: 'A',
-            businessUnit: this.userData.businessUnit,
-            tipDefault: 'F',
-            inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel
+            "codeLetter":      '',
+            "rStatus":         'A',
+            "businessUnit":    this.userData.businessUnit,
+            "tipDefault":      'F',
+            "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
         this.currentSelectedRecord = newRecord;
@@ -214,41 +214,41 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         this.changeSelectedRow();
     }
 
-    saveInspectionLevelToLotQtyRel(){
+    saveInspectionLevelToLotQtyRel() {
         let params = {
-            sampleLetter: this.currentSelectedRecord,
-            inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel,
-            isNew: this.domain.newRecord,
-            useHistory: false,
-            businessUnit: this.userData.businessUnit,
-        }
+            "sampleLetter":    this.currentSelectedRecord,
+            "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
+            "isNew":           this.domain.newRecord,
+            "useHistory":      false,
+            "businessUnit":    this.userData.businessUnit,
+        };
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-            else{
+            } else {
                 this.domain.relationDataEdited = false;
                 this.domain.inspectionLevelLotQtyRelGridData = data.sampleLetterList;
                 this.originalGridData = angular.copy(data.sampleLetterList);
                 this.currentSelectedRecord = this.domain.inspectionLevelLotQtyRelGridData[0];
                 this.refreshMapSource();
+                getGridInstance(this.inspectionLevelLotQtyRelListGridContainer).refresh();
                 this.changeSelectedRow();
             }
-        })
+        });
     }
-    
+
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.newRecord) {
-                        this.domain.inspectionLevelLotQtyRelGridData.splice(
-                            this.domain.inspectionLevelLotQtyRelGridData.indexOf(this.currentSelectedRecord), 1);
+                        this.domain.inspectionLevelLotQtyRelGridData.splice(this.domain.inspectionLevelLotQtyRelGridData.indexOf(this.currentSelectedRecord), 1);
                         if (this.domain.inspectionLevelLotQtyRelGridData.length) {
                             this.currentSelectedRecord = this.domain.inspectionLevelLotQtyRelGridData[0];
                             this.refreshMapSource();
+                            getGridInstance(this.inspectionLevelLotQtyRelListGridContainer).refresh();
                             this.changeSelectedRow();
                         }
                     } else {
@@ -258,38 +258,36 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
             });
     }
 
-    deactivateLotQtyRel(){
+    deactivateLotQtyRel() {
         let sampleLetter = angular.copy(this.currentSelectedRecord);
         sampleLetter.rStatus = 'I';
         let params = {
-            sampleLetter: sampleLetter,
-            inspectionLevel: this.domain.currentSelectedRecord.inspectionLevel,
-            isNew: false,
-            useHistory: false,
-            businessUnit: this.userData.businessUnit,
-        }
+            "sampleLetter":    sampleLetter,
+            "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
+            "isNew":           false,
+            "useHistory":      false,
+            "businessUnit":    this.userData.businessUnit,
+        };
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-            else{
+            } else {
                 this.domain.relationDataEdited = false;
                 this.domain.inspectionLevelLotQtyRelGridData = data.sampleLetterList;
                 this.originalGridData = angular.copy(data.sampleLetterList);
                 this.currentSelectedRecord = this.domain.inspectionLevelLotQtyRelGridData[0];
                 this.refreshMapSource();
+                getGridInstance(this.inspectionLevelLotQtyRelListGridContainer).refresh();
                 this.changeSelectedRow();
             }
-        })
+        });
     }
 
     rowCancelChanges() {
         this.domain.inspectionLevelLotQtyRelGridData = angular.copy(this.originalGridData);
         this.domain.relationDataEdited = false;
     }
-
 }
-
 
 export default InspectionLevelLotQtyRelController;

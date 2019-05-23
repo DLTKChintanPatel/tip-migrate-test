@@ -1,4 +1,4 @@
-// LINT_TAG 144F24EDF3CD26720BEC840D839711D4AE9FA851B69685309C5F0CB14B97CA3A
+// LINT_TAG 72136BDE77950B09A60F39EDD0EA459DC654D17E167F5332F9C1C2AC6299BEBF
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -29,7 +29,7 @@ import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/al
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openRISerialNumberModal } from '../../receivingInspection/receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
+import { openRiMaintenanceSerialNumberModal } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.controller';
 import { openRITraceabilityModal } from '../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 
@@ -2027,7 +2027,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         openFactoryFindForm(this);
     }
     factoryFindFormGridClickOK(rowData) {
-        if (rowDataa && rowData.length > 0 && rowData[0] && rowData[0].factoryCode) {
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].factoryCode) {
             this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
             this.valueChanged();
         }
@@ -2225,8 +2225,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        openRISerialNumberModal();
-        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+        openRiMaintenanceSerialNumberModal();
     }
 
     openZoomMemoForm(element) {

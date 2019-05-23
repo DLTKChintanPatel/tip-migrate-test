@@ -1,7 +1,7 @@
-// LINT_TAG 4B64DFB094C5508197B41FE0DCC7A1A6F59FE46ABA4B4BDDEE64FF0E82B00B03
+// LINT_TAG F21432062F8C1AFABA80107785C08D6286E49E605E60E904CD38FF1B4C700184
 'use strict';
 import $log from 'hlog';
-import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller'
+import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -11,26 +11,25 @@ import {
 } from './../../../grid/grid.controller';
 
 class InspectionLevelListController extends InspectionLevelToLotQtyController {
-    constructor(inspectionLevelListService, dataService, $state, inspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $location, $timeout, inspectionLevelToLotQtyService, messageDialogBoxService) {
-        super("inspectionLevelList", inspectionLevelToLotQtyService, dataService, $state, inspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+    constructor(inspectionLevelListService, dataService, $state, riinspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $location, $timeout, riinspectionLevelToLotQtyService, messageDialogBoxService, riinspectionLevelListService) {
+        super("riinspectionLevelList", riinspectionLevelToLotQtyService, dataService, $state, riinspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
-        this.inspectionLevelListService = inspectionLevelListService;
+        this.inspectionLevelListService = riinspectionLevelListService;
         this.parentScope = $scope.$parent.$parent;
-        this.inspectionLevelToLotQtyService = inspectionLevelToLotQtyService;
-        this.inspectionLevelListGridContainer = this.enums.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
-        this.inspectionLevelListGenericName = this.enums.INSPECTION_LEVEL_LIST_GRID_GENERIC_NAME;
-        this.inspectionLevelHistoryGridContainer = this.enums.INSPECTION_LEVEL_HISTORY_GRID_CONTAINER;
-        this.inspectionLevelHistoryGenericName = this.enums.INSPECTION_LEVEL_HISTORY_GRID_GENERIC_NAME;
+        this.inspectionLevelToLotQtyService = riinspectionLevelToLotQtyService;
+        this.inspectionLevelListGridContainer = "ri" + this.enums.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
+        this.inspectionLevelListGenericName = "ri" + this.enums.INSPECTION_LEVEL_LIST_GRID_GENERIC_NAME;
+        this.inspectionLevelHistoryGridContainer = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_CONTAINER;
+        this.inspectionLevelHistoryGenericName = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_GENERIC_NAME;
         this.domain.inspectionLevelGridData = [];
         let self = this;
 
-        
-        // if(!this.$state.previousState.name.includes("app.inspectionlevel")) {
+        // if(!this.$state.previousState.name.includes("app.riinspectionlevel")) {
         //     this.loadAuditTypeListGridData();
         // }
-        this.loadInspectionLevelList().then(() => this.loadData())
+        this.loadInspectionLevelList().then(() => this.loadData());
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "inspectionLevelList tip:logout" );
@@ -46,12 +45,16 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
             }
         } );
         this.domain.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.inspectionLevelGridData.slice(),
-            paginate: false
-        })
+            "store":    this.domain.inspectionLevelGridData.slice(),
+            "paginate": false
+        });
 
         this.scope.$on('INSPECTION_LEVEL_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
+        });
+
+        this.scope.$on('UPDATED_INSPECTION_LEVEL_LIST', (event, arg) => {
+            getGridInstance(this.inspectionLevelListGridContainer).refresh();
         });
 
         this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
@@ -70,14 +73,14 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -95,7 +98,7 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
                     e.component.selectRowsByIndexes(0);
                     self.inspectionLevelRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.inspectionLevelRowData) {
-                        this.domain.currentSelectedRecord = self.inspectionLevelRowData
+                        this.domain.currentSelectedRecord = self.inspectionLevelRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -114,7 +117,7 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
                             self.domain.inspectionLevelGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.inspectionLevelGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -122,7 +125,7 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -132,9 +135,9 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
-                this.$state.go('app.inspectionleveltolotqty.inspectionlevellotqtyrel');
+                this.$state.go('app.riinspectionleveltolotqty.inspectionlevellotqtyrel');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
                 this.changeSelectedRow();

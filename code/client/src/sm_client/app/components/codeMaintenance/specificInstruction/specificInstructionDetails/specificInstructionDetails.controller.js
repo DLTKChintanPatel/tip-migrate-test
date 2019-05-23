@@ -1,4 +1,4 @@
-// LINT_TAG AF52701890058EADA5048660B12CE2EDA26DAB8F9FB183E188E9F8B611CC3AD0
+// LINT_TAG EFBD996F0E5DCEB3B79D7FA0977D56D1A3EC07C381AB7F6797CB9203AD0717A7
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -118,7 +118,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
         }
         this.initAttachmentBars();
-
+        this.specificInstructionRecord.specificInstruction = '';
         this.domain.isDataModified = false;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
@@ -479,6 +479,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
 
             if ( this.specificInstructionRecord.RStatus == 'I' && this.originalRStatus == 'A') {
+                this.domain.currentSelectedSpecificInstructionRecord = {};
+                this.specificInstructionRecord = {};
+                this.$state.go( "app.codemaintenance.specificinstruction.specificinstructionlist" );
+            } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
                 this.$state.go( "app.codemaintenance.specificinstruction.specificinstructionlist" );

@@ -1,4 +1,4 @@
-// LINT_TAG DAA3BC6F46EEA112C91985F2313962316D3C00EDBBC903A37F4E162AF552F9FF
+// LINT_TAG 83314A5210E4F9E41EA230C8453FE896A39A3DBF22FF08323AE99E66F7F0FC28
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -179,10 +179,11 @@ class InventoryMasterController extends ComponentController {
         self.formateBeforeSaving(params);
 
         self.dataService.saveOrUpdateInventory(params)
-            .then(() => {
-                Object.assign(self.domain.currentSelectedIM, params.inventory);
+            .then((data) => {
+                Object.assign(self.domain.currentSelectedIM, data.data.inventory);
                 self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
                 self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+                this.$scope.$broadcast('COMMENT_UPDATED');
             });
     }
 
@@ -335,6 +336,7 @@ class InventoryMasterController extends ComponentController {
     createIm() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.domain.currentSelectedIM.inventoryItemNumber = '';
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
         this.$state.go('app.inventorymaster.inventory');
     }
@@ -367,7 +369,7 @@ class InventoryMasterController extends ComponentController {
             "requalificationRecord": {
                 "inventoryItemNumber":            self.domain.currentSelectedIM.inventoryItemNumber,
                 "requalifiedBy":                  self.domain.requalifiedBy,
-                "dateOfRequalification":          self.dateToFrmtDate(new Date()),
+                "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
                 "authorizingDocument":            self.domain.authorizingDocument,
                 "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
                 "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
@@ -443,6 +445,9 @@ class InventoryMasterController extends ComponentController {
             } else if (!record.newRemainingRoomMinutes) {
                 let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
                 resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
+            } else if (!record.dateOfRequalification) {
+                let warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
+                resolve({ "data": false, warningMessage, "focusElement": '#newDateOfRequalification' });
             } else {
                 resolve({ "data": true });
             }
