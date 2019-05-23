@@ -1,4 +1,4 @@
-// LINT_TAG 873ED4FE2773AF35FEA2678B10FF79AE72962BA873199926E23159CAC82DF46F
+// LINT_TAG 1E4C7A74614A5FB323CFECEFC5AC696E5A424F313C47BC2B3D34339DB88477C7
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -90,7 +90,7 @@ class AssetRepairListController extends AssetRepairController {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.TOOL_NUMBER
+                "caption":   lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
@@ -147,7 +147,7 @@ class AssetRepairListController extends AssetRepairController {
             {
                 "alignment": 'center',
                 "dataField": 'replaceByToolNum',
-                "caption":   lang.REPLACED_BY_TOOL_NUMBER
+                "caption":   lang.REPLACED_BY_ASSET_NUMBER
             },
             {
                 "alignment": 'center',

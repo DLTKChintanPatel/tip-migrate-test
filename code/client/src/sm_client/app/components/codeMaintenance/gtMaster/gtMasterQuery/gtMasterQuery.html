@@ -13,7 +13,7 @@
         <div class="col-md-6">
             <div class="col-md-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                     <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.toolNum"
                         capitalize="true" id="toolNum">
                 </div>
@@ -287,9 +287,9 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORDER_BY}}">{{vm.vari[0].ORDER_BY}}</legend>
                 <div classs="col-md-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}" class="fixed-length">
+                        <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" class="fixed-length">
                             <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly"
-                                ng-model="vm.critRecord.measurementType" value="A"> {{vm.vari[0].TOOL_NUMBER}}
+                                ng-model="vm.critRecord.measurementType" value="A"> {{vm.vari[0].ASSET_NUMBER}}
                         </label>
                     </div>
                 </div>

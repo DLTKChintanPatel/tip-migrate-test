@@ -3854,6 +3854,10 @@ class DataService {
         return this.doPut('sf/findWorkOrderList', params);
     }
 
+    findInventoryItemNumberList(params) {
+        return this.doPut('tcm/TcmInventoryListFindForm', params);
+    }
+
     getShopRecordToolsData(params) {
         return this.doPut('sf/shopRecordTools', params);
     }
