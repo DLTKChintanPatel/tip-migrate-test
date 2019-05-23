@@ -1,3 +1,0 @@
-delete from q_join where q_type = 'GT_AT';
-
-insert into q_join (JOIN_TABLE, Q_TYPE, JOIN_TEXT, JOIN_LEVEL) values ('G_ITEM_MASTER', 'GT_AT', 'JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = GT_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList )', 1);

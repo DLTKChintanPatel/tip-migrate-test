@@ -1,3 +1,0 @@
-delete from q_join where q_type = 'SFE_TI';
-
-insert into q_join (JOIN_TABLE, Q_TYPE, JOIN_LEVEL, JOIN_TEXT) values ('SN_CUSTOM_DATA', 'SFE_TI', 1, 'JOIN SN_CUSTOM_DATA %1% ON %1%.SNSN = SN_TRANS_CURR.SNSN AND %1%.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT AND %1%.ELEMENT_ID = %2%');
