@@ -1,4 +1,4 @@
-// LINT_TAG F21432062F8C1AFABA80107785C08D6286E49E605E60E904CD38FF1B4C700184
+// LINT_TAG 9819F86BC1C5B20DA3DCC3C913EDF05A69D238B174BDCE4DC852B1DB8C02BD8C
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -25,6 +25,12 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         this.inspectionLevelHistoryGenericName = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_GENERIC_NAME;
         this.domain.inspectionLevelGridData = [];
         let self = this;
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessTypes;
+        }
+
+        this.domain.isScreenReadOnly = this.domain.accessType != 'E';
 
         // if(!this.$state.previousState.name.includes("app.riinspectionlevel")) {
         //     this.loadAuditTypeListGridData();
@@ -56,8 +62,6 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         this.scope.$on('UPDATED_INSPECTION_LEVEL_LIST', (event, arg) => {
             getGridInstance(this.inspectionLevelListGridContainer).refresh();
         });
-
-        this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
 
         this.domain.createMapSource();
         // this.loadData();

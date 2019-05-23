@@ -1,4 +1,4 @@
-// LINT_TAG D60A009C48D53FA29C9B32AF0EB46817CD42AC8AAA1A4372226BAD9615B2A4CD
+// LINT_TAG 226B2A3DB6FE0530E017DF9C625D6CD3CB3601801E843053FF6AAA448A761391
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -499,7 +499,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
                     if (e.dataField == "passQty") {
                         $log.info('onValueChanged', args);
-                        if (e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (self.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize == 1))) {
+                        if (e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (self.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1))) {
                             e.cancel = true;
                         } else {
                             e.row.data.passQty = args.value;
@@ -509,7 +509,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                     if (e.dataField == "failQty") {
                         $log.info('onValueChanged', args);
-                        if (e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (self.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize == 1))) {
+                        if (e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (self.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1))) {
                             e.cancel = true;
                         } else {
                             e.row.data.failQty = args.value;
@@ -568,11 +568,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                 }
             } else if (e.column.dataField === 'passQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize == 1))) {
+                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1))) {
                     e.cancel = true;
                 }
             } else if (e.column.dataField === 'failQty') {
-                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize == 1))) {
+                if (e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1))) {
                     e.cancel = true;
                 }
             }

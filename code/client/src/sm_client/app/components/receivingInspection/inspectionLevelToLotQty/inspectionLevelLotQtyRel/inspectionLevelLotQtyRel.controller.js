@@ -1,4 +1,4 @@
-// LINT_TAG 856182E6054FD45EDBA39BEB7B8F5CB4F9F62DB79DDFE22D495C9E4B450D2373
+// LINT_TAG 8498808A88BCFC1CC424223BAA6D2AFD1FFFECB98F87EDDC2DF4B0B7D2C1F0C
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -19,14 +19,11 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         this.domain = riinspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "V") {
-            this.isScreenReadOnly = true;
-        }
         this.originalGridData = [];
         this.domain.inspectionLevelLotQtyRelGridData = [];
         this.refreshMapSource();
         this.inspectionLevelLotQtyRelListGridConfig = this.getLotQtyRelCurrentGridConfig(this);
-        this.gridcanupdate = !this.isScreenReadOnly;
+        this.gridcanupdate = !this.domain.isScreenReadOnly;
         this.domain.relationDataEdited = false;
         this.loadLotQtyRelList();
         var self = this;
@@ -75,7 +72,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": this.gridcanupdate,
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
