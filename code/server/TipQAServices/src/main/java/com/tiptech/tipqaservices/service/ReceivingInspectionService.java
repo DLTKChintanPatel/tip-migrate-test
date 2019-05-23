@@ -1,4 +1,4 @@
-// LINT_TAG 11F28BFFA669D48A8145CDB98072D86FE54EFA547AA37D8726ADA99DB315C834
+// LINT_TAG 9604BE6611F9A4917FCFE05C73750DDFC5523C309695263A76861F6A6358B995
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -728,7 +728,7 @@ public class ReceivingInspectionService {
         if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
-        return sampleSize;
+        return sampleSize.setScale(0, RoundingMode.CEILING);
     }
 
     private void altRejDoc(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
