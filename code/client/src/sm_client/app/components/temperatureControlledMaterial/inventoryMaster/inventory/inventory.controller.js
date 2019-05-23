@@ -1,4 +1,4 @@
-// LINT_TAG 75D3213622F68C5A3E31560DCB5F5A0BB8F1E856A8E53CAFCC5BD421C77C804D
+// LINT_TAG 1CC57898ABD7B3FBB34CD1D2CC93A61EA13EF2404BC2924760392CDBA8183E92
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -61,6 +61,10 @@ class inventoryController extends InventoryMasterController {
 
         $scope.$on('SAVE_CHANGES', (event) => {
             self.saveData();
+        });
+
+        $scope.$on('COMMENT_UPDATED', function(event) {
+            self.memoText = self.domain.changeStatusComment;
         });
 
         this.setAttachmentConfig();

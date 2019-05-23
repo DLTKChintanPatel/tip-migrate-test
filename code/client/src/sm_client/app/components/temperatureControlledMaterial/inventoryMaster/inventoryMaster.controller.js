@@ -1,4 +1,4 @@
-// LINT_TAG 40B43EE433365A0A0B81EAA0C4F37AD54AD8ABEE0DB105893ED638049AF0F7EB
+// LINT_TAG 7E530CBAC416416E4EAB40389391DC93F129D4BA8969AF1AC8A7E4D391D1AC25
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -179,10 +179,11 @@ class InventoryMasterController extends ComponentController {
         self.formateBeforeSaving(params);
 
         self.dataService.saveOrUpdateInventory(params)
-            .then(() => {
-                Object.assign(self.domain.currentSelectedIM, params.inventory);
+            .then((data) => {
+                Object.assign(self.domain.currentSelectedIM, data.data.inventory);
                 self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
                 self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+                this.$scope.$broadcast('COMMENT_UPDATED');
             });
     }
 
