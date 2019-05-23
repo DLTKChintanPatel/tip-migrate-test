@@ -11,5 +11,5 @@ class EscalationService {
     }
 }
 
-EscalationService.factory.$inject = ['dataService'];
+EscalationService.factory.$inject = [ 'dataService' ];
 export default EscalationService;

@@ -10,15 +10,15 @@ import chEscalationComponent from './chEscalation.component';
 import chEscalationService from './chEscalation.svc';
 
 let chEscalation = angular.module('chEscalation', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.chtype.chescalation', {
-                url: '/chescalation',
-                template: '<chescalation></chescalation>'
+                "url":      '/chescalation',
+                "template": '<chescalation></chescalation>'
             });
     })
     .directive('chescalation', chEscalationComponent)

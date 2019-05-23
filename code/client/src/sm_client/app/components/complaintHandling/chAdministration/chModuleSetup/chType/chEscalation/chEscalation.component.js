@@ -3,15 +3,15 @@
 import template from './chEscalation.html!text';
 import controller from './chEscalation.controller';
 
-let chEscalationComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let chEscalationComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default chEscalationComponent;

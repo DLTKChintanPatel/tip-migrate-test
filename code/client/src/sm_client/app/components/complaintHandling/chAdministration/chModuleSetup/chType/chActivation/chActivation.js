@@ -12,17 +12,17 @@ import loginIdFindForm from '../../../../../common/loginIdFindForm/loginIdFindFo
 import reassigneeFindForm from '../../../../../common/reassigneeFindForm/reassigneeFindForm';
 
 let chActivation = angular.module('chActivation', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-        loginIdFindForm.name,
-        reassigneeFindForm.name
-    ])
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    loginIdFindForm.name,
+    reassigneeFindForm.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.chtype.chactivation', {
-                url: '/chactivation',
-                template: '<chactivation></chactivation>'
+                "url":      '/chactivation',
+                "template": '<chactivation></chactivation>'
             });
     })
     .directive('chactivation', chActivationComponent)

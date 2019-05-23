@@ -25,21 +25,21 @@ class ChTypeRelProcessReportTypeService {
     getGridColumns(lang, processRepeortTypes) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'chRptType',
-                caption: lang.REPORT_SETUP_TYPE,
-                lookup: {
-                    dataSource: processRepeortTypes
+                "alignment": 'center',
+                "dataField": 'chRptType',
+                "caption":   lang.REPORT_SETUP_TYPE,
+                "lookup":    {
+                    "dataSource": processRepeortTypes
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -48,5 +48,5 @@ class ChTypeRelProcessReportTypeService {
     }
 }
 
-ChTypeRelProcessReportTypeService.factory.$inject = ['dataService'];
+ChTypeRelProcessReportTypeService.factory.$inject = [ 'dataService' ];
 export default ChTypeRelProcessReportTypeService;

@@ -37,12 +37,12 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
     queryData() {
         if (this.domain.queryScreen === 'P') {
             const params = {
-                loginid: this.domain.query.person.loginId,
-                deptNum: this.domain.query.person.deptNum,
-                firstname: this.domain.query.person.firstName,
-                lastname: this.domain.query.person.lastName,
-                orderBy: this.domain.query.person.orderBy,
-                businessUnit: this.userData.businessUnit
+                "loginid":      this.domain.query.person.loginId,
+                "deptNum":      this.domain.query.person.deptNum,
+                "firstname":    this.domain.query.person.firstName,
+                "lastname":     this.domain.query.person.lastName,
+                "orderBy":      this.domain.query.person.orderBy,
+                "businessUnit": this.userData.businessUnit
             };
             this.chPersonOrApprovalGroupQueryService.getChPersonList(params).then(data => {
                 if (data.message) {
@@ -50,14 +50,14 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.chPersonOrApprovalGroupGridData = data.chPersonList;
-                    this.$state.go('app.chpersonorapprovalgroup.chpersonorapprovalgrouplist'); 
+                    this.$state.go('app.chpersonorapprovalgroup.chpersonorapprovalgrouplist');
                 }
             });
         } else if (this.domain.queryScreen === 'A') {
             const params = {
-                approvalGroup: this.domain.query.approvalGroup.approvalGroup,
-                description: this.domain.query.approvalGroup.description,
-                businessUnit: this.userData.businessUnit
+                "approvalGroup": this.domain.query.approvalGroup.approvalGroup,
+                "description":   this.domain.query.approvalGroup.description,
+                "businessUnit":  this.userData.businessUnit
             };
             this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).then(data => {
                 if (data.message) {
@@ -65,7 +65,7 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.chPersonOrApprovalGroupGridData = data.approvalGroupList;
-                    this.$state.go('app.chpersonorapprovalgroup.chpersonorapprovalgrouplist'); 
+                    this.$state.go('app.chpersonorapprovalgroup.chpersonorapprovalgrouplist');
                 }
             });
         }
@@ -73,11 +73,11 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
 
     clearQuery() {
         this.domain.queryScreen = 'P';
-        this.query = {
-            person: {
-                orderBy: "department"
+        this.domain.query = {
+            "person": {
+                "orderBy": "department"
             },
-            approvalGroup: {}
+            "approvalGroup": {}
         };
     }
 }
