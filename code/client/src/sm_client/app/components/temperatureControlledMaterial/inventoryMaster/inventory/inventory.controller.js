@@ -328,8 +328,10 @@ class inventoryController extends InventoryMasterController {
                     .then(data => {
                         if (data.data.valid === false) {
                             if (self.domain.imSetup.toolNumValidate === 'V') {
-                                let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
+                                let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
                                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
+                            } else if (self.domain.imSetup.toolNumValidate === 'O') {
+                                resolve({ "data": true });
                             } else {
                                 let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
                                 return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
