@@ -1,4 +1,4 @@
-// LINT_TAG 757D74EC97E7D8241C951F9BC0A8D11A84B37C1B81B651FEEF457CD6A64CAC1F
+// LINT_TAG 6589608FF4DE98DEECA6B217C4730E803F0BC360FC685AA7A325AF4470F2F6CD
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -47,6 +47,7 @@ class RiClauseQueryController extends ClauseToCommonRelation {
     clearFields() {
         this.description = "";
         this.clauseCode = "";
+        this.clauseDesc = "";
     }
 }
 
