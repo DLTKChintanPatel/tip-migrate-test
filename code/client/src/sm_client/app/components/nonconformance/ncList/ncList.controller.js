@@ -1,4 +1,4 @@
-// LINT_TAG 730D78E9C0B10B138E2CCF94E147AE722A9D90E620EBBFA3C324242FC1FFE16B
+// LINT_TAG 410619CEB1E6BE34B49D090C4D9285A446E7B927F77790D5C63E9264569AA2C8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -31,7 +31,7 @@ class NcListController extends NonconformanceController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
-        
+
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of NC list when we switch back to NC from SFE
@@ -229,7 +229,7 @@ class NcListController extends NonconformanceController {
 
     buildAdditionalGridColumns(self) {
         let dataGrid = getGridInstance(self.ncListGridContainer);
-        
+
         let addon;
         if (self.ncListGridData && self.ncListGridData[0] && self.ncListGridData[0].additionalFields) {
             addon = self.ncListGridData[0].additionalFields;
@@ -237,16 +237,29 @@ class NcListController extends NonconformanceController {
         if (!addon) {
             addon = [];
         }
+        let keepList = angular.copy(addon);
         let visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols: ", visCols);
+
+        dataGrid.beginUpdate();
         // clear additional data columns not used in the current data set
         for (let i = visCols.length - 1; i >= 0; i--) {
-            if (visCols[i].index < 0 || !visCols[i].name || !visCols[i].name.startsWith("AD-")) {
+            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
                 continue;
             }
-            let dispName = visCols[i].name.substring(3);
-            let idx = addon.findIndex( item => item.displayName === dispName );
+            let index = visCols[i].index;
+            let dispName = "";
+            if (visCols[i].name) {
+                dispName = visCols[i].name.substring(3);
+            }
+            let idx = keepList.findIndex( item => item.displayName === dispName );
             if (idx < 0) {
-                dataGrid.deleteColumn(visCols[i].name);
+                // not found, remove column
+                dataGrid.deleteColumn(index);
+                $log.info("delete: ", index);
+            } else {
+                // found, leave it and remove entry from keepList as it's been used.
+                keepList.splice(idx, 1);
             }
         }
         // correctly connect or add columns as needed.
@@ -257,7 +270,10 @@ class NcListController extends NonconformanceController {
             let colopt = null;
             colopt = dataGrid.columnOption(name);
             if (colopt) {
-                dataGrid.columnOption(name, 'dataField', field);
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+                //dataGrid.columnOption(index, 'added.dataField', field);
+                $log.info("connect columns: ", index, field);
             } else {
                 let display = self.getVariMessage(addon[i].displayName);
                 let type = "string";
@@ -274,8 +290,13 @@ class NcListController extends NonconformanceController {
                     "caption":   display
                 };
                 dataGrid.addColumn(column);
+                $log.info("addColumn: ", column);
             }
         }
+
+        visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols after: ", visCols);
+        dataGrid.endUpdate();
     }
 
     listGetGridConfig(self) {
