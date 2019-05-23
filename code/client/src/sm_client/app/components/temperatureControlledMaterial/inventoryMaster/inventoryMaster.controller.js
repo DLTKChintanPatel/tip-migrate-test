@@ -1,4 +1,4 @@
-// LINT_TAG DAA3BC6F46EEA112C91985F2313962316D3C00EDBBC903A37F4E162AF552F9FF
+// LINT_TAG 40B43EE433365A0A0B81EAA0C4F37AD54AD8ABEE0DB105893ED638049AF0F7EB
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -335,6 +335,7 @@ class InventoryMasterController extends ComponentController {
     createIm() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        this.domain.currentSelectedIM.inventoryItemNumber = '';
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
         this.$state.go('app.inventorymaster.inventory');
     }
