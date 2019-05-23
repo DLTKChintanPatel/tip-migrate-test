@@ -16,7 +16,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
 
         this.visibleAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: !this.canEditOrDeleteSpecificInstruction(),
             moduleType: "SN",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
@@ -28,7 +28,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         };
 
         this.specificAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: !this.canEditOrDeleteSpecificInstruction(),
             moduleType: "SN",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
@@ -71,6 +71,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
            self.setSpecificInstructionData();
+           self.visibleAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
+           self.specificAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
             // if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
             //     self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
             //     angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 

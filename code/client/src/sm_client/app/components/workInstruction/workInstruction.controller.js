@@ -155,7 +155,7 @@ class WorkInstructionController extends ComponentController {
             "stepOrder":     selectedOpStep.stepOrder,
             "stepOrderSub":  selectedOpStep.stepOrderSub,
             "routeCode": selectedRecord.routeCode,
-            "routeNumber": selectedRecord.routeNumber,
+            "routeNumber": selectedRecord.routingNumber,
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {

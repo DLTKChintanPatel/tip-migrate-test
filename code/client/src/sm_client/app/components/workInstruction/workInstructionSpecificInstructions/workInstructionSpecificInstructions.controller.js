@@ -176,9 +176,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     canEditOrDeleteSpecificInstruction() {
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
+        let clonedRecord = this.domain.workInstructions.specificInstructions;
         return !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (this.domain.workInstructions.queryType != 'routing')
-        || (record.routeCode == header.routeCode && record.routeNumber == header.routeNumber)
+        || (clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         );
     }
 
