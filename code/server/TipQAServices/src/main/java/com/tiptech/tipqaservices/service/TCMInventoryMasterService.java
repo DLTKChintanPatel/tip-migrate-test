@@ -1,4 +1,4 @@
-// LINT_TAG 6AD591E3F0A4E5A0DEDDAFF30C03C52124CDD17562DEE5628D42CCFDF3E67C8B
+// LINT_TAG D5C4E47AF2045A363A1C1D523A36146FB1AE879086DB70D40759155F9DC74D06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,9 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -104,6 +107,14 @@ public class TCMInventoryMasterService {
         List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus());
         
         response.setInventoryRecords(tList);
+        return response;
+    }
+    
+    public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
+        TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<TCMInventoryListFindFormRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
+        response.setInventoryList(tList);
         return response;
     }
     
