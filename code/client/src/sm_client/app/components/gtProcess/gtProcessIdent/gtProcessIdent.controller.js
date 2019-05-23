@@ -1,4 +1,4 @@
-// LINT_TAG A73E5DE29D0FBC5C1F60508AFBC26239DA5435379F6DA6EA9B3BA3CDAE34697A
+// LINT_TAG BA5A0E6DB3CAEE36AB79C79A93D66C69AA9F8FFB53F7640F37989367F511E793
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -106,7 +106,7 @@ class GtProcessIdentController extends GtProcessController {
             {
                 "id":                      "toolNum",
                 "elementType":             "input",
-                "displayLabelID":          "TOOL_NUMBER",
+                "displayLabelID":          "ASSET_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "isRequired":              false,

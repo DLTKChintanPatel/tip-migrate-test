@@ -1,4 +1,4 @@
-// LINT_TAG F4F50DD01762C1996347AD739D3788783DFA9FD7170742B6F5033F940F9C0050
+// LINT_TAG 53BF34797CACC62A279B61AAFCC0C5B5A6292245117B11F3F4FD9B1BC93F171B
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -251,7 +251,7 @@ class AssetInventoryListController extends AssetInventoryController {
                 if (data.data.gtMasterResponseList && data.data.gtMasterResponseList.length == 1) {
                     this.checkDuplicateTool(data.data.gtMasterResponseList[0]);
                 } else {
-                    let warningMessage = this.vari[0].INVALID_TOOL_NUMBER;
+                    let warningMessage = this.vari[0].INVALID_ASSET_NUMBER;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -277,7 +277,7 @@ class AssetInventoryListController extends AssetInventoryController {
             }
             this.domain.newRecord = false;
         } else if (self.domain.newRecord) {
-            let warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER;
+            let warningMessage = this.vari[0].DUPLICATE_ASSET_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -404,7 +404,7 @@ class AssetInventoryListController extends AssetInventoryController {
             {
                 "alignment":    'center',
                 "dataField":    'toolNum',
-                "caption":      lang.TOOL_NUMBER,
+                "caption":      lang.ASSET_NUMBER,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
@@ -487,7 +487,7 @@ class AssetInventoryListController extends AssetInventoryController {
             {
                 "alignment":    'center',
                 "dataField":    'toolNum',
-                "caption":      lang.TOOL_NUMBER,
+                "caption":      lang.ASSET_NUMBER,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
@@ -576,7 +576,7 @@ class AssetInventoryListController extends AssetInventoryController {
             {
                 "alignment":    'center',
                 "dataField":    'toolNum',
-                "caption":      lang.TOOL_NUMBER,
+                "caption":      lang.ASSET_NUMBER,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },

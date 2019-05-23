@@ -1,14 +1,14 @@
-// LINT_TAG 62497C42929D3774102591A1DE89545BF10FCDC9D0DF5F9B971AA4850617305F
+// LINT_TAG 4096BA462CB83A9E05173955FA083637357CF36E9E3B386066AACB68039ED8BF
 'use strict';
 import $log from 'hlog';
-import GTMasterController from '../gtMaster.controller'
+import GTMasterController from '../gtMaster.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterStandardToolNumberRelationController extends GTMasterController {
     constructor(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
+        super(gtMasterStandardToolNumberRelationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,7 +26,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
         let self = this;
 
-        self.standardToolNumListGridData = []
+        self.standardToolNumListGridData = [];
         if (self.domain.currentSelectedRecord) {
             self.getStandardToolNumberData();
         } else {
@@ -41,7 +41,6 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         $scope.$on('DELETE_DATA', function () {
             //self.updateGridRow();
         });
-
     }
 
     disSaveCancleBtn() {
@@ -52,16 +51,15 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
     getStandardToolNumberData() {
         let params = {
-            toolNum: this.domain.currentSelectedRecord.toolNum,
-            businessUnit: this.userData.businessUnit
+            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.userData.businessUnit
         };
         this.getgtMasterStnToolRelation(params)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessGTMasterQuery').modal('show');
-                }
-                else {
+                } else {
                     this.domain.GtMasterStnRelationData = data.gtStdUsedResponeList;
                     this.standardToolNumListGridData = this.domain.GtMasterStnRelationData;
                     this.currentRecordIndex = 0;
@@ -72,7 +70,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         this.relationDataEdited = false;
                     }
                 }
-            })
+            });
     }
 
     checkBoxToggled() {
@@ -84,7 +82,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     }
 
     getgtMasterStnToolRelation(req) {
-        return this.dataService.getgtMasterStnToolRelation(req).then(result => result.data)
+        return this.dataService.getgtMasterStnToolRelation(req).then(result => result.data);
     }
 
     // updateGridRow() {
@@ -98,7 +96,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
@@ -155,8 +153,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             } else {
                 e.cancel = true;
             }
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -192,8 +189,8 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_SUB_TOOL_NUMBER
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_SUB_TOOL_NUMBER
                         },
                     ];
                 }
@@ -222,225 +219,225 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'stdToolNum',
-                caption: lang.STANDARD_TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'stdToolNum',
+                "caption":   lang.STANDARD_TOOL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.DESCRIPTION
+                "alignment":    'center',
+                "dataField":    'toolNumDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'gtype',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.TOOL_TYPE
+                "alignment":    'center',
+                "dataField":    'gtype',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOOL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.STOCK_ROOM
+                "alignment":    'center',
+                "dataField":    'stockRoom',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.STOCK_ROOM
             },
             {
-                alignment: 'center',
-                dataField: 'location',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.STOCK_ROOM_LOCATION
+                "alignment":    'center',
+                "dataField":    'location',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.TOOL_NUMBER
+                "alignment":    'center',
+                "dataField":    'toolNum',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCalibration',
-                caption: lang.APPLIES_TO_CALIBRATION
+                "alignment": 'center',
+                "dataField": 'appliesToCalibration',
+                "caption":   lang.APPLIES_TO_CALIBRATION
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToPm',
-                caption: lang.APPLIES_TO_PM
+                "alignment": 'center',
+                "dataField": 'appliesToPm',
+                "caption":   lang.APPLIES_TO_PM
             },
             {
-                alignment: 'center',
-                dataField: 'calDueDate',
-                cssClass: 'readonly',
-                allowEditing: false,
-                dataType: 'date',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                "alignment":    'center',
+                "dataField":    'calDueDate',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'gtStatusCode',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.TOOL_STATUS
+                "alignment":    'center',
+                "dataField":    'gtStatusCode',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOOL_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturerSn',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.MANUFACTURER_SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'manufacturerSn',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.MANUFACTURER_SERIAL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.STOCK_ROOM_LOCATION
+                "alignment":    'center',
+                "dataField":    'category',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.MANUFACTURER
+                "alignment":    'center',
+                "dataField":    'manufacturer',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.MANUFACTURER
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturerSn',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.MANUFACTURER_SERIAL_NO
+                "alignment":    'center',
+                "dataField":    'manufacturerSn',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.MANUFACTURER_SERIAL_NO
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.PART_NUMBER
+                "alignment":    'center',
+                "dataField":    'partNumber',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.REVISED_BY
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'statusCodeDate',
-                cssClass: 'readonly',
-                allowEditing: false,
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+                "alignment":    'center',
+                "dataField":    'statusCodeDate',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'locationCode',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.LOCATION_CODE
+                "alignment":    'center',
+                "dataField":    'locationCode',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'custodian',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.CUSTODIAN
+                "alignment":    'center',
+                "dataField":    'custodian',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.CUSTODIAN
             },
             {
-                alignment: 'center',
-                dataField: 'owningOrganization',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.CUSTOMER
+                "alignment":    'center',
+                "dataField":    'owningOrganization',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'owningDepartment',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.OWNING_DEPARTMENT
+                "alignment":    'center',
+                "dataField":    'owningDepartment',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.OWNING_DEPARTMENT
             },
             {
-                alignment: 'center',
-                dataField: 'owningContract',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.OWINING_CONTRACT
+                "alignment":    'center',
+                "dataField":    'owningContract',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.OWINING_CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'locationCmnts',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.LOCATION_COMMENTS
+                "alignment":    'center',
+                "dataField":    'locationCmnts',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.LOCATION_COMMENTS
             },
             {
-                alignment: 'center',
-                dataField: 'modelNum',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.MODEL_NUMBER
+                "alignment":    'center',
+                "dataField":    'modelNum',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.MODEL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'rangeNum',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.RANGE
+                "alignment":    'center',
+                "dataField":    'rangeNum',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.RANGE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.CATEGORY
+                "alignment":    'center',
+                "dataField":    'category',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.CATEGORY
             },
             {
-                alignment: 'center',
-                dataField: 'calUses',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.CALIBRATION_USES
+                "alignment":    'center',
+                "dataField":    'calUses',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.CALIBRATION_USES
             },
             {
-                alignment: 'center',
-                dataField: 'calIntOrExt',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.INTERNAL_OR_EXTERNAL
+                "alignment":    'center',
+                "dataField":    'calIntOrExt',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.INTERNAL_OR_EXTERNAL
             },
             {
-                alignment: 'center',
-                dataField: 'recalcCalStatusDate',
-                cssClass: 'readonly',
-                allowEditing: false,
-                dataType: 'date',
-                caption: lang.DATE_STATUS_REVISED
+                "alignment":    'center',
+                "dataField":    'recalcCalStatusDate',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_STATUS_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'fixedAssetNumber',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.FIXED_ASSET_NUMBER
+                "alignment":    'center',
+                "dataField":    'fixedAssetNumber',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.FIXED_ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'calStatus',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.CALIBRATION_STATUS
+                "alignment":    'center',
+                "dataField":    'calStatus',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.CALIBRATION_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'useAsTstStation',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.USE_AS_TEST_STATION
+                "alignment":    'center',
+                "dataField":    'useAsTstStation',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.USE_AS_TEST_STATION
             },
             // {
             //     alignment: 'center',
@@ -448,47 +445,46 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             //     caption: lang.CALIBRATION_SUPPLIER
             // },
             {
-                alignment: 'center',
-                dataField: 'toolFamily',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.TOOL_FAMILY
+                "alignment":    'center',
+                "dataField":    'toolFamily',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOOL_FAMILY
             },
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.GT_MASTER_SKILL_LEVEL
+                "alignment":    'center',
+                "dataField":    'skillLevel',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.GT_MASTER_SKILL_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'lastCalDate',
-                cssClass: 'readonly',
-                allowEditing: false,
-                dataType: 'date',
-                caption: lang.DATE_LAST_CALIBRATED
+                "alignment":    'center',
+                "dataField":    'lastCalDate',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "dataType":     'date',
+                "caption":      lang.DATE_LAST_CALIBRATED
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
-                cssClass: 'readonly',
-                allowEditing: false,
-                caption: lang.PART_REVISION
+                "alignment":    'center',
+                "dataField":    'partRevision',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.PART_REVISION
             }
-        ]
+        ];
         return columns;
     }
 
     addStandardToolNum() {
-
         //this.testStationDataEdited = true;
         this.testStationNewRecord = true;
         this.relationDataEdited = true;
         let params = {
-            isNew: true,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":        true,
+            "businessUnit": this.userData.businessUnit
+        };
         this.standardToolNumListGridData.push(params);
         this.stnCurrentSelectedRecord = params;
     }
@@ -496,10 +492,10 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     saveStandardToolNum() {
         let data = [];
         let param = {
-            "gtMasterPk": 0,
-            "stdToolNum": this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
+            "gtMasterPk":   0,
+            "stdToolNum":   this.stnCurrentSelectedRecord.stdToolNum ? this.stnCurrentSelectedRecord.stdToolNum.toUpperCase() : null,
             "businessUnit": this.stnCurrentSelectedRecord.businessUnit,
-            "isNew": this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false
+            "isNew":        this.stnCurrentSelectedRecord.isNew ? this.stnCurrentSelectedRecord.isNew : false
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -510,8 +506,8 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     saveUpdateStandardToolNum(data) {
         let params = {
             "gtStdUsedRequestList": [],
-            "toolNum": this.domain.currentSelectedRecord.toolNum,
-            "businessUnit": this.userData.businessUnit
+            "toolNum":              this.domain.currentSelectedRecord.toolNum,
+            "businessUnit":         this.userData.businessUnit
         };
 
         for (var i = 0; i < data.length; i++) {
@@ -531,21 +527,20 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         exists = true;
                         break;
                     }
-
                 }
                 if (!exists) {
                     var gtStandardToolRequest = {
-                        "gtMasterPk": data[i].gtMasterPk ? data[i].gtMasterPk : 0,
-                        "toolNumDesc": data[i].toolNumDesc,
-                        "stockRoom": data[i].stockRoom,
-                        "locationCode": data[i].locationCode,
-                        "stdToolNum": data[i].stdToolNum,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
+                        "gtMasterPk":           data[i].gtMasterPk ? data[i].gtMasterPk : 0,
+                        "toolNumDesc":          data[i].toolNumDesc,
+                        "stockRoom":            data[i].stockRoom,
+                        "locationCode":         data[i].locationCode,
+                        "stdToolNum":           data[i].stdToolNum,
+                        "whoModified":          this.userData.loginId,
+                        "dateModified":         this.getCurrentDate(),
+                        "businessUnit":         data[i].businessUnit,
                         "appliesToCalibration": data[i].appliesToCalibration ? (data[i].appliesToCalibration == true ? "T" : "F") : "F",
-                        "appliesToPm": data[i].appliesToPm ? (data[i].appliesToPm == true ? "T" : "F") : "F",
-                        "isNew": data[i].isNew ? data[i].isNew : false
+                        "appliesToPm":          data[i].appliesToPm ? (data[i].appliesToPm == true ? "T" : "F") : "F",
+                        "isNew":                data[i].isNew ? data[i].isNew : false
                     };
                     params.gtStdUsedRequestList.push(gtStandardToolRequest);
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
@@ -560,6 +555,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     }
                 }
             } else {
+                // eslint-disable-next-line no-redeclare
                 var exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_STANDARD_TOOL_NUMBER;
                 angular.element('#gtMasterStandardToolWarningModal').modal('show');
@@ -572,7 +568,6 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     this.warningMessage = result.data.message;
                     angular.element('#gtMasterStandardToolWarningModal').modal('show');
                 } else {
-
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     if (this.multiSelectProgramFindForm) {
@@ -621,15 +616,15 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     deleteTestStation() {
         let params = {
             "gtStdUsedRequestList": [],
-            "toolNum": this.domain.currentSelectedRecord.toolNum,
-            "businessUnit": this.userData.businessUnit
+            "toolNum":              this.domain.currentSelectedRecord.toolNum,
+            "businessUnit":         this.userData.businessUnit
         };
         let gtStandardToolRequest = {
-            "gtMasterPk": this.stnCurrentSelectedRecord.gtMasterPk,
-            "toolNum": this.domain.currentSelectedRecord.toolNum,
-            "stdToolNum": this.stnCurrentSelectedRecord.stdToolNum,
+            "gtMasterPk":   this.stnCurrentSelectedRecord.gtMasterPk,
+            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "stdToolNum":   this.stnCurrentSelectedRecord.stdToolNum,
             "businessUnit": this.stnCurrentSelectedRecord.businessUnit,
-            "isDeleted": true
+            "isDeleted":    true
         };
         params.gtStdUsedRequestList.push(gtStandardToolRequest);
         this.dataService.saveAndUpdareGtStdUsed(params).then(data => {
@@ -666,7 +661,6 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 openAssetNumberFindForm(this, false);
             });
         }
-
     }
 
     openAssetNumberFindForm() {
@@ -714,9 +708,6 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
-
-
 }
 
 export default GTMasterStandardToolNumberRelationController;

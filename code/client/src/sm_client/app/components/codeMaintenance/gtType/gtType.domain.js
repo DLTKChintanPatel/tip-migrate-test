@@ -1,4 +1,4 @@
-// LINT_TAG 1D29DEC9D40A47299317B7B68EBFE9AB92F2BC6F77BF3605ACEA13E118F15622
+// LINT_TAG F0B6712F25DF66200DDD928639C67D82B79E2A8D86D13438FF0BC074C259D4D
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -239,7 +239,7 @@ class gtTypeDomain {
             "fillPcSpr":                  "F",
             "fillPcWpd":                  "F",
             "filterOpcodeFindForm":       "F",
-            "forceAutoSequenceUse":       "F",
+            "forceAutoSequenceUse":       0,
             "forceCcPre":                 null,
             "forceCompletedRouteSteps":   "F",
             "forceCostOfQuality":         "F",
@@ -312,7 +312,7 @@ class gtTypeDomain {
             "lockWorkCntrFld":            "F",
             "lockWorkSupervisorFld":      "F",
             "lotNumValidate":             "O",
-            "maintScreen":                0,
+            "maintScreen":                "0",
             "manPartNumValidate":         "O",
             "manageNcApprovedDevice":     "F",
             "manufacturerValidate":       "O",
@@ -411,7 +411,7 @@ class gtTypeDomain {
             "allowNullDateOfReturn":      "F",
             "alwPartialTstStationTrans":  "P",
             "alwRecToolIfCalFail":        "F",
-            "alwChkoutLtZero":            "F",
+            "alwChkoutLtZero":            "M",
             "autoSequenceToolnumbers":    "F",
             "calculateToolUsage":         "F",
             "calDueOnRecalcStatus":       "F",
@@ -473,6 +473,7 @@ class gtTypeDomain {
             "whoModified":                userData.loginId,
             "workSupervisorValidate":     "O",
             "isNew":                      true,
+            "dfltNumDysCkO":              0,
         };
         //this.originalGTType = {};
     }
