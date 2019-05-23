@@ -1,6 +1,10 @@
-// LINT_TAG 4626BB6E0BA744B0A96C3869241FE9442CEC7F4CC61FE44BE3F1A4EF7BD63CC8
+// LINT_TAG C533141D077FC52E2B8D1E8F001DC553B1EDC5E9A93693F0B7D6AB9937663C79
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 public class TcmInventoryHist extends DomainBase {
@@ -11,6 +15,8 @@ public class TcmInventoryHist extends DomainBase {
     private String toolNum;
     private String inventoryStatus;
     private String poNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfInventory;
     private String receivedBy;
     private String receiverNumber;
@@ -20,13 +26,19 @@ public class TcmInventoryHist extends DomainBase {
     private Long attachmentGrp;
     private Long revision;
     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;
     private String preReleaseNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private Long poLine;
     private Long poReleaseNum;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReceiverCompleted;
     private Long remainingRoomMinutes;
     private String rStatus;
