@@ -1,4 +1,4 @@
-// LINT_TAG E3DFADAF78A55D3C36CE395D822F734C60FD4E0A7454C009E8D2CEF3E6A5874C
+// LINT_TAG FC410E5ECE772A975524977E25F23BB44A654187FF310F734C587B9008B75C7
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -29,6 +29,7 @@ class inventoryController extends InventoryMasterController {
             self.record.receivedBy = this.userData.loginId;
             self.record.requalificationPerformed = 0;
             self.record.revision = 1;
+            self.record.revisedBy = this.userData.loginId;
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
             self.formatForUi(self.record);
@@ -140,6 +141,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.roomLifeMinutes = data.data.roomLifeMinutes;
                 self.record.requalificationLimit = data.data.requalificationLimit;
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
+                self.record.mslLevel = data.data.mslLevel;
                 if (self.record.shelfLifeWarningDays) {
                     self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
                 }
