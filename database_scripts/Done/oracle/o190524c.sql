@@ -1,6 +1,13 @@
-/* 
- * Custom data fields joins to allow query against custom data
- */
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Paul
+       date: 05/24/2019
+   versions: 7.10.9
+      issue: 
+       desc: Custom data fields joins to allow query against custom data
+ New Fields: 	
+*/
  
 INSERT INTO Q_JOIN (JOIN_TABLE, Q_TYPE, JOIN_LEVEL, JOIN_TEXT) VALUES ('AM_CUSTOM_DATA', 'AM', 1, 'JOIN AM_CUSTOM_DATA %1% ON AM_RECORD.AMSN = %1%.AMSN AND AM_RECORD.BUSINESS_UNIT = %1%.BUSINESS_UNIT AND %1%.ELEMENT_ID = %2% AND %1%.SCREEN_NAME = ''%3%''');
 
