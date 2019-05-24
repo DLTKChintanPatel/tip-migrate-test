@@ -92,6 +92,7 @@ class NcListController extends NonconformanceController {
         this.addCol = {};
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
+        this.addCol.limitToLevelOne = { "val": undefined, "display": "LIMIT_TO_LEVEL_ONE" };
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
