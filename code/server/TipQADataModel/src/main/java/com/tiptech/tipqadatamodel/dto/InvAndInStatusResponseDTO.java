@@ -14,6 +14,15 @@ import java.util.List;
  */
 public class InvAndInStatusResponseDTO extends BaseDTO{
     private List<String> statuses;
+    private String defaultStatus;
+
+    public String getDefaultStatus() {
+        return defaultStatus;
+    }
+
+    public void setDefaultStatus(String defaultStatus) {
+        this.defaultStatus = defaultStatus;
+    }
 
     public InvAndInStatusResponseDTO() {
     }
