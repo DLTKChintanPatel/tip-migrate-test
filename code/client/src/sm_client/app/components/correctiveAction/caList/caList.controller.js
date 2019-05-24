@@ -1,4 +1,4 @@
-// LINT_TAG 2A5E222EDA96B599B027203E634D45F563CF726FCA1BA04C096A39AC64E45BED
+// LINT_TAG 24631C2578D1EDEF4AF705FAAFE7E323B7B2B9745100B87AED86D5C257C712D7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -27,7 +27,7 @@ class CaListController extends CorrectiveActionController {
         this.caListGridData = [];
         this.domain.setProcessEnabled( false );
 
-        this.autoload = (this.domain.getCurrentGridResults().length > 0 || this.passedQuery) ? false : true;
+        this.autoload = ((this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) || this.passedQuery) ? false : true;
         $log.info("autoload: ", this.autoload);
         this.addCol = {};
         this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
@@ -81,7 +81,7 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig( false );
         this.applyMenuItemAccess ();
 
-        if ( this.domain.getCurrentGridResults().length > 0 ) {
+        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 ) {
             this.caListGridData = this.domain.getCurrentGridResults();
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
@@ -171,44 +171,43 @@ class CaListController extends CorrectiveActionController {
             superOnContentReady( e );
 
             $log.info( 'onContentReady', e );
-            var dataGrid = getGridInstance(this.caListGridContainer);
-            if (this.domain.getCurrentGridResults().length > 0) {
+            var dataGrid = getGridInstance(self.caListGridContainer);
+            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                var lastSelectedRow = this.domain.getSelectedListRow();
+                var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     if (e.component.getSelectedRowsData(0)[0]) {
                         self.domain.setSelectedListRow(e.component.getSelectedRowsData(0)[0]);
-                        this.caRowData = e.component.getSelectedRowsData(0)[0];
-                        this.caRowData.isCaViewOnly = true;
-                        let defer = this.getCA(this.caRowData);
+                        self.caRowData = e.component.getSelectedRowsData(0)[0];
+                        self.caRowData.isCaViewOnly = true;
+                        let defer = self.getCA(self.caRowData);
                         defer.then(data => {
                             if (!data.message || data.messageType === 'INFO') {
-                                super.updateDomainData(data, this.parentScope);
+                                super.updateDomainData(data, self.parentScope);
                             }
 
-                            this.caRowData.isCaViewOnly = false;
+                            self.caRowData.isCaViewOnly = false;
                         });
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow(false);
+                    self.changeSelectedRow(false);
                 }
 
-                this.mapSource.filter(filter ? filter : null);
-                this.mapSource.sort(sortOptions ? sortOptions : null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.setCurrentGridResults(this.mapSource.store()._array);
+                self.domain.setCurrentGridResults(self.mapSource.store()._array);
 
-                let self_ = this;
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self_.domain.setCurrentGridResults(items);
+                            self.domain.setCurrentGridResults(items);
                             // if ( !self_.firstLoad ) {
                             //     self_.domain.currentCaRecordIndex = 0;
                             //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
@@ -264,7 +263,7 @@ class CaListController extends CorrectiveActionController {
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.caListGridContainer, this.caListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
+            getToolBarConfig( e, self, self.caListGridContainer, self.caListConfigGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add refresh button
             let mr = {
                 "location": "after",
@@ -309,7 +308,8 @@ class CaListController extends CorrectiveActionController {
             .then( data => {
                 $log.info( 'loadCAList Received: ', data );
                 if ( data.data.message ) {
-                    this.$state.go( 'error', { "data": data.data.message } );
+                    let warningMessage = this.getVariMessage(data.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
                     this.caListGridData = data.data.caresponseDTO;
@@ -353,65 +353,45 @@ class CaListController extends CorrectiveActionController {
         if (!addon) {
             addon = [];
         }
-        let keepList = angular.copy(addon);
-        let visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols: ", visCols);
+        let columns = self.caListService.getListGridColumns(this.vari[0]);
+        let state = dataGrid.state();
 
         dataGrid.beginUpdate();
-        // clear additional data columns not used in the current data set
-        for (let i = visCols.length - 1; i >= 0; i--) {
-            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
-                continue;
-            }
-            let index = visCols[i].index;
-            let dispName = "";
-            if (visCols[i].name) {
-                dispName = visCols[i].name.substring(3);
-            }
-            let idx = keepList.findIndex( item => item.displayName === dispName );
-            if (idx < 0) {
-                // not found, remove column
-                dataGrid.deleteColumn(index);
-                $log.info("delete: ", index);
-            } else {
-                // found, leave it and remove entry from keepList as it's been used.
-                keepList.splice(idx, 1);
-            }
-        }
-        // correctly connect or add columns as needed.
+
         for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            // existing field?
-            let colopt = null;
-            colopt = dataGrid.columnOption(name);
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
                 dataGrid.columnOption(index, 'dataField', field);
-                //dataGrid.columnOption(index, 'added.dataField', field);
-                $log.info("connect columns: ", index, field);
-            } else {
-                let display = self.getVariMessage(addon[i].displayName);
-                let type = "string";
-                if (addon[i].name.includes("DATE")) {
-                    type = "datetime";
-                } else if (addon[i].name.includes("NUMBER")) {
-                    type = "number";
-                }
-                let column = {
-                    "name":      name,
-                    "alignment": 'center',
-                    "dataField": field,
-                    "dataType":  type,
-                    "caption":   display
-                };
-                dataGrid.addColumn(column);
-                $log.info("addColumn: ", column);
             }
         }
-
-        visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols after: ", visCols);
         dataGrid.endUpdate();
     }
 

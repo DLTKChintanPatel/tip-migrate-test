@@ -1,4 +1,4 @@
-// LINT_TAG 3D144A60F7ADC96C0DEE4BD944A681ECC8B02DD503D139D7B5BD37AC18F9C39B
+// LINT_TAG 484AE85955BB95B525EB6B96785604F8BB758A428122FF00FF085BDD44221A1B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -342,65 +342,46 @@ class AuditListController extends AuditProcessController {
         if (!addon) {
             addon = [];
         }
-        let keepList = angular.copy(addon);
-        let visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols: ", visCols);
+
+        let columns = self.auditListService.getAuditListGridColumns(this.vari[0], this.$scope, this.$compile);
+        let state = dataGrid.state();
 
         dataGrid.beginUpdate();
-        // clear additional data columns not used in the current data set
-        for (let i = visCols.length - 1; i >= 0; i--) {
-            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
-                continue;
-            }
-            let index = visCols[i].index;
-            let dispName = "";
-            if (visCols[i].name) {
-                dispName = visCols[i].name.substring(3);
-            }
-            let idx = keepList.findIndex( item => item.displayName === dispName );
-            if (idx < 0) {
-                // not found, remove column
-                dataGrid.deleteColumn(index);
-                $log.info("delete: ", index);
-            } else {
-                // found, leave it and remove entry from keepList as it's been used.
-                keepList.splice(idx, 1);
-            }
-        }
-        // correctly connect or add columns as needed.
+
         for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            // existing field?
-            let colopt = null;
-            colopt = dataGrid.columnOption(name);
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
                 dataGrid.columnOption(index, 'dataField', field);
-                //dataGrid.columnOption(index, 'added.dataField', field);
-                $log.info("connect columns: ", index, field);
-            } else {
-                let display = self.getVariMessage(addon[i].displayName);
-                let type = "string";
-                if (addon[i].name.includes("DATE")) {
-                    type = "datetime";
-                } else if (addon[i].name.includes("NUMBER")) {
-                    type = "number";
-                }
-                let column = {
-                    "name":      name,
-                    "alignment": 'center',
-                    "dataField": field,
-                    "dataType":  type,
-                    "caption":   display
-                };
-                dataGrid.addColumn(column);
-                $log.info("addColumn: ", column);
             }
         }
-
-        visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols after: ", visCols);
         dataGrid.endUpdate();
     }
 
