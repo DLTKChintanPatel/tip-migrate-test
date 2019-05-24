@@ -1,4 +1,4 @@
-// LINT_TAG 2D695C916D419F89685816EB4B41793C15DD4E222F019C0B135D7F45420A49EA
+// LINT_TAG 6227645EE9A9313928B3AC4041E629FBC9C71A1D156220F97B9B21981A3CCE57
 'use strict';
 
 class MaterialAllocationService {
@@ -9,119 +9,125 @@ class MaterialAllocationService {
     getUpperGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER,
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'orderQty',
-                caption: lang.ORDER_QUANTITY,
+                "alignment": 'center',
+                "dataField": 'orderQty',
+                "caption":   lang.ORDER_QUANTITY,
             },
             {
-                alignment: 'center',
-                dataField: 'jobdate',
-                caption: lang.DATE_RELEASED,
-                dataType: 'date'
+                "alignment": 'center',
+                "dataField": 'jobdate',
+                "caption":   lang.DATE_RELEASED,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'schCompleteDate',
+                "caption":   lang.DATE_COMPLETION_SCHEDULED,
+                "dataType":  'date'
             }
         ];
         return columns;
     }
 
-    getLowerGridColumns(lang){
+    getLowerGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER 
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'inventoryItemNumber',
-                caption: lang.INVENTORY_ITEM_NUMBER
+                "alignment": 'center',
+                "dataField": 'inventoryItemNumber',
+                "caption":   lang.INVENTORY_ITEM_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'inventoryStatus',
-                caption: lang.INVENTORY_STATUS
+                "alignment": 'center',
+                "dataField": 'inventoryStatus',
+                "caption":   lang.INVENTORY_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'container',
-                caption: lang.CONTAINER
+                "alignment": 'center',
+                "dataField": 'container',
+                "caption":   lang.CONTAINER
             },
             {
-                alignment: 'center',
-                dataField: 'shelfLifeExpirationDate',
-                dataType: 'date',
-                caption: lang.SHELF_LIFE_EXPIRATION_DATE
+                "alignment": 'center',
+                "dataField": 'shelfLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'remainingRoomMinutes',
-                caption: lang.REMAINING_ROOM_MINUTES
+                "alignment": 'center',
+                "dataField": 'remainingRoomMinutes',
+                "caption":   lang.REMAINING_ROOM_MINUTES
             },
             {
-                alignment: 'center',
-                dataField: 'roomTemperatureExpirationDate',
-                dataType: 'date',
-                caption: lang.ROOM_TEMP_EXPIRATION
+                "alignment": 'center',
+                "dataField": 'roomTemperatureExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.ROOM_TEMP_EXPIRATION
             },
             {
-                alignment: 'center',
-                dataField: 'preReleaseNumber',
-                caption: lang.PRE_RELEASE_NUMBER
+                "alignment": 'center',
+                "dataField": 'preReleaseNumber',
+                "caption":   lang.PRE_RELEASE_NUMBER
             }
         ];
         return columns;
     }
 
-    getAllocationStatusList(params){
+    getAllocationStatusList(params) {
         return this.dataService.getAllocationStatusList(params).then(result => result.data);
     }
 
-    getUpperGridDataList(params){
+    getUpperGridDataList(params) {
         return this.dataService.getActiveWorkOrder(params).then(result => result.data);
     }
 
-    getLowerGridDataList(params){
+    getLowerGridDataList(params) {
         return this.dataService.getMaterialAllocationList(params).then(result => result.data);
     }
 
-    getLowerGridDataListByInvItemNumber(params){
+    getLowerGridDataListByInvItemNumber(params) {
         return this.dataService.getMaterialAllocationListByInvItemNumber(params).then(result => result.data);
     }
 
-    deleteInventoryList(params){
+    deleteInventoryList(params) {
         return this.dataService.deleteInventoryList(params).then(result => result.data);
     }
 
-    saveData(params){
+    saveData(params) {
         return this.dataService.saveMaterialAllocations(params).then(result => result.data);
     }
 
@@ -130,5 +136,5 @@ class MaterialAllocationService {
     }
 }
 
-MaterialAllocationService.factory.$inject = ['dataService'];
+MaterialAllocationService.factory.$inject = [ 'dataService' ];
 export default MaterialAllocationService;
