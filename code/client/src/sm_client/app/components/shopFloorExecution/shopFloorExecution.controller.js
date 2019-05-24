@@ -5050,10 +5050,6 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#sfeModal').modal('hide');
     }
 
-    isInspectionTabActive() {
-        let isActive = this.$state.current.name.includes('app.shopfloorexecution.sfetestinspect');
-        return isActive;
-    }
 }
 
 export default ShopFloorExecutionController;
