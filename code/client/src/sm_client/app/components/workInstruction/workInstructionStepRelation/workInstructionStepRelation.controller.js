@@ -44,7 +44,7 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 self.springlogout();
             }
         } );
-
+        this.$timeout = $timeout;
     }
 
     opListGridConfig (self) {
@@ -59,7 +59,10 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.domain.workInstructions.selectedOperationStepIndex) {
-                e.component.selectRowsByIndexes( 0 );
+                e.component.selectRowsByIndexes(0);
+                self.domain.workInstructions.selectedOperationStepIndex = 0;
+                self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[0];
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
             }else{
                 e.component.selectRowsByIndexes( self.domain.workInstructions.selectedOperationStepIndex );
             }
@@ -81,7 +84,9 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             if (gridDoubleClick(e)) {
                 this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep, true);
             } else {
-                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+                this.$timeout(() => {
+                    this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+                }, 302); // since double click count if diff between consecutive click is less than 300ms
             }
         };
         return gridConfig;
