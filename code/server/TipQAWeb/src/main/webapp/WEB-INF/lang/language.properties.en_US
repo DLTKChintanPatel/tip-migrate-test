@@ -7866,11 +7866,12 @@ USE_COMM_HISTORY = This Common Criteria Code type already exists in the history 
 THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID = The Inventory Item Inventory Status is invalid
 ENTER_A_VALID_STORAGE_LOCATION = Please enter a valid Storage Location (Asset Number)
 PLEASE_ENTER_AN_OPERATION_CODE_BEFORE_CONTINUING = Please enter an Operation Code before continuing.
-
+PHYSICAL_QTY_EQUALS_NC_QTY = Total Physical Quantity must be equal to Quantity Nonconforming.
 PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE = Please enter a Date of Requalification value
 FIND_INVENTORY_ITEM_NUMBER = Find Inventory Item Number
 DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL = Display Advisory Message When Check Out of Consumable Material if the Quantity On Hand is Less Than the Quantity Being Checked Out
 INVALID_ASSET_NUMBER = Invalid Asset Number
 DUPLICATE_ASSET_NUMBER = Duplicate Asset Number
 REPLACED_BY_ASSET_NUMBER = Replaced by Asset Number
-ASSET_NUMBER_DESC = Asset Number DescNO_CH_TYPE_VIEWABLE = No CH Types are viewable.
+ASSET_NUMBER_DESC = Asset Number Desc
+NO_CH_TYPE_VIEWABLE = No CH Types are viewable.

@@ -1,4 +1,4 @@
-// LINT_TAG 918CBC373891B461EA3F434007983C0CD958BD5674F1CFDAA6A7D74313FFF5B6
+// LINT_TAG DAF0ED73AABC99C49AD3D4475CA394A5C99D96E186652FDFC47ADC1A12469F41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -976,10 +976,8 @@ public class NonconformanceDAO extends BaseDAO {
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCls.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
-
-        detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
-
-        if(aLetter != null) {
+        if(aLetter != null && forAssigned) {
+            detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
             detachedCr.add(Restrictions.eq("ncLetter", aLetter));
         }
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));

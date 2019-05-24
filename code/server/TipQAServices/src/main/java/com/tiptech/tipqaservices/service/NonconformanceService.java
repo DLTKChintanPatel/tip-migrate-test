@@ -1,4 +1,4 @@
-// LINT_TAG 76650E597621AB76BB36D8475DA5993D32CFE618A1C826A006963E31E254A5F6
+// LINT_TAG A8DA33F7A657C5E09E6653CDEFF698753E7994389C7AFE512372EA68002A9D20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3771,33 +3771,37 @@ public class NonconformanceService {
             NcLetterLineNumberComparator lineNumberComparator = new NcLetterLineNumberComparator();
             Comparator<NcSerialDisp> comparator = (NcSerialDisp x, NcSerialDisp y) -> lineNumberComparator.compare(x.getNcLetter(), x.getLineNumber(), y.getNcLetter(), y.getLineNumber());
             Collections.sort(ncSerialDispList, comparator);
+            List<Long> usedSerials = new ArrayList<>();
             for (NcSerialDisp ncSerialDisp: ncSerialDispList) {
-                boolean update = true;
-                NcSerialCls record = nonconformanceDAO.getNcSerialCls(ncSerialDisp.getNcsn(), ncSerialDisp.getNcLetter(), ncSerialDisp.getNcTransactSn(), ncSerialDisp.getBusinessUnit(), ncSerialDisp.getLineNumber());
-                if(record == null) {
-                    update = false;
-                    record = new NcSerialCls();
-                }
-                BigDecimal physicalQty;
-                if (ncSerialDisp.getQuantity().compareTo(physicalQtyLeft) < 0) {
-                    physicalQty = ncSerialDisp.getQuantity();
-                    physicalQtyLeft = physicalQtyLeft.subtract(ncSerialDisp.getQuantity());
-                } else {
-                    physicalQty = physicalQtyLeft;
-                    physicalQtyLeft = BigDecimal.ZERO;
-                }
-                if (physicalQty.compareTo(BigDecimal.ZERO) > 0) {
-                    record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
-                    record.setLineNumber(ncSerialDisp.getLineNumber());
-                    record.setNcLetter(ncSerialDisp.getNcLetter());
-                    record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
-                    record.setNcsn(ncSerialDisp.getNcsn());
-                    record.setQuantity(physicalQty);
-                    if (update) {
-                        nonconformanceDAO.updateNcSerialCls(record);
-                    } else {
-                        nonconformanceDAO.saveNcSerialCls(record);
+                if(!usedSerials.contains(ncSerialDisp.getNcTransactSn())) {
+                    boolean update = true;
+                    NcSerialCls record = nonconformanceDAO.getNcSerialCls(ncSerialDisp.getNcsn(), ncSerialDisp.getNcLetter(), ncSerialDisp.getNcTransactSn(), ncSerialDisp.getBusinessUnit(), ncSerialDisp.getLineNumber());
+                    if(record == null) {
+                        update = false;
+                        record = new NcSerialCls();
                     }
+                    BigDecimal physicalQty;
+                    if (ncSerialDisp.getQuantity().compareTo(physicalQtyLeft) < 0) {
+                        physicalQty = ncSerialDisp.getQuantity();
+                        physicalQtyLeft = physicalQtyLeft.subtract(ncSerialDisp.getQuantity());
+                    } else {
+                        physicalQty = physicalQtyLeft;
+                        physicalQtyLeft = BigDecimal.ZERO;
+                    }
+                    if (physicalQty.compareTo(BigDecimal.ZERO) > 0) {
+                        record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
+                        record.setLineNumber(ncSerialDisp.getLineNumber());
+                        record.setNcLetter(ncSerialDisp.getNcLetter());
+                        record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
+                        record.setNcsn(ncSerialDisp.getNcsn());
+                        record.setQuantity(physicalQty);
+                        if (update) {
+                            nonconformanceDAO.updateNcSerialCls(record);
+                        } else {
+                            nonconformanceDAO.saveNcSerialCls(record);
+                        }
+                    }
+                    usedSerials.add(record.getNcTransactSn());
                 }
             }
         }
@@ -5571,7 +5575,7 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(("P").equals(disp.getMrpDisCode())){
+            if(disp != null && ("P").equals(disp.getMrpDisCode())){
                 if(("WD").equals(nonconform.getNcStatus())){
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WD");
                     return response;
@@ -5579,7 +5583,7 @@ public class NonconformanceService {
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WCL");
                     return response;
                 }
-            }
+            } 
         }
         return response;
     }
