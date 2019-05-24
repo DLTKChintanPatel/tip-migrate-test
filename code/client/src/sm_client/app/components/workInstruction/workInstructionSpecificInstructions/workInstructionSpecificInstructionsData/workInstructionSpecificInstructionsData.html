@@ -8,9 +8,13 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-2">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                 <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly>
+            </div>
+            <div class="col-md-2">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.editRecord()" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control">
             </div>
         </div>
         <div class="row">
