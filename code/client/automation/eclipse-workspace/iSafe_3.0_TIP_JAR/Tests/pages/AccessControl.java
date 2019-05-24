@@ -12,6 +12,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 
 public class AccessControl extends ApplicationKeywords {
 
@@ -4774,6 +4775,58 @@ public class AccessControl extends ApplicationKeywords {
 		try {
 			
 			selectFromDropdown(dropdown, dropdownValue);
+
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	public void verifyRecordIsInserted(String headerName, String expectedResult) {
+		String actualResult = null;
+		String tableID = tableIDGetter();
+		boolean flag = false;
+		List < WebElement > tableRows = null;
+		try {
+			String table = "Grid Table#xpath=//div[@id='"+tableID+"']";
+			int coloumnheaderIndex = getTableColumnIndexs(tableID, table, tableHeader, headerName);
+			tableRows = getTableRows(table,tableRow);
+			if (!tableRows.isEmpty()) {
+				int tableRowSize = tableRows.size();
+				for (int rowIndex =1;rowIndex<=tableRowSize;rowIndex++) {
+					String GridRow = "Table Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]/td[" + coloumnheaderIndex + "]";
+					actualResult = findWebElement(GridRow).getText().trim();
+					if (actualResult.equals(expectedResult)) {
+						testStepPassed("User can allow to insert "+expectedResult+" new record.");
+						flag = true;
+						break;
+
+					} else {
+						moveToElement(tableRow);
+						tableRows = getTableRows(table,tableRow);
+						flag = false;
+						actualResult = findWebElement(GridRow).getText().trim();
+						if (actualResult.equals(expectedResult)) {
+							testStepPassed("User can allow to insert "+expectedResult+" new record.");
+							flag = true;
+							break;
+						}
+					}
+				}
+			}
+			if(!flag) {
+				testStepFailed("User can't allow to insert "+expectedResult+" new record.");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
+		}
+	}
+
+	public void SelectValueFromDropdownMenuItemAccess(String menuItemAccessValue) {
+		try {
+			String dropdown = "Pop up drop down selection #xpath=//button[text()='Default All']/parent::div//following-sibling::div//select";
+
+			selectFromDropdown(dropdown, menuItemAccessValue);
 
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());

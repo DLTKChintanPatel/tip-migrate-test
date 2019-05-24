@@ -19,7 +19,7 @@ import org.openqa.selenium.interactions.Actions;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
-public class Administration<E> extends ApplicationKeywords {
+public class Administration extends ApplicationKeywords {
 	private static final String table = "Table Rows#xpath=//div[@id='acSecurityGroupGridContainer']";
 	private static final String table_containerID = "Table Rows#xpath=//tipgrid";
 	private static final String table_FindFormApprovalGroup = "Table Rows#xpath=//div[@id='findAssigneeQueryResult']";
@@ -189,8 +189,7 @@ public class Administration<E> extends ApplicationKeywords {
 
 	public void verifyQueryTabByDefault(String tabName, String fieldName) {
 		try {
-			String FieldLabelTextBox = "Input Box#xpath=//div[@class=' white-bk']//label[text()='" + fieldName
-					+ "']/following-sibling::input[@type='text']";
+			String FieldLabelTextBox = "Input Box#xpath=//div[@class=' white-bk']//label[text()='" + fieldName+ "']/following-sibling::input[@type='text']";
 			if (isElementDisplayed(FieldLabelTextBox)) {
 				testStepPassed(tabName + "tab is been default");
 			} else {
@@ -348,6 +347,7 @@ return actualResult;
 		try {
 			String fieldLabel = "Text Box#xpath=//div[contains(@class,'white-bk')]//label[text()='" + fieldName
 					+ "']/../input[@type='text']";
+			moveToElement(fieldLabel);
 			typeIn(fieldLabel, inputValues);
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -517,10 +517,11 @@ return actualResult;
 	}
 
 	public void verifyListRecords(String fieldName, String id) {
+		String tableID = "Table#xpath=//div[@id='" + id+ "']";
 
 		//String gridRow = "grid data is present#xpath=//div[@id='" + id+ "']//div[@class='dx-scrollable-content']//tr[@role='row']";
 		try {
-			List<WebElement> tableRows = getTableRows(table_List, tableRow);
+			List<WebElement> tableRows = getTableRows(tableID, tableRow);
 			if (!tableRows.isEmpty()) {
 	
 				testStepPassed(fieldName + " allow user to query records");
@@ -622,12 +623,17 @@ return actualResult;
 
 		String checkboxStatus = "CheckBox Value Status#xpath=//label[normalize-space(text()) ='" + fieldLabel
 				+ "']/preceding-sibling::div[@aria-checked='" + optionValues + "']";
-
-		if (isElementDisplayed(checkboxStatus)) {
-			testStepPassed(fieldLabel + " checkbox is defaulting to intermediate option");
-		} else {
-			testStepFailed(fieldLabel + " checkbox is not defaulting to intermediate option");
+		try {
+			if (isElementDisplayed(checkboxStatus)) {
+				testStepPassed(fieldLabel + " checkbox is defaulting to intermediate option");
+			} else {
+				testStepFailed(fieldLabel + " checkbox is not defaulting to intermediate option");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
+		
 
 	}
 
@@ -1586,43 +1592,58 @@ return actualResult;
 			Date date = new Date();
 			String currentDate = dateFormat.format(date);
 			inputfieldValue = findWebElement(fieldPath).getAttribute("value");
-			if (currentDate.contains(currentDate)) {
-				testStepPassed("" + fieldName + " ");
+			if (currentDate.equals(currentDate)) {
+				testStepPassed(fieldName + " correctly contains: " + inputfieldValue + "");
 				moveToElement(fieldPath);
 			} else {
-				testStepFailed(fieldName + " correctly contains: " + inputfieldValue + "");
+				testStepFailed(fieldName + " Incorrectly contains: " + inputfieldValue + "");
 			}
 		} catch (Exception e) {
 
-			testStepPassed(fieldName + " Incorrectly contains: " + inputfieldValue + "");
+			testStepPassed(e.getMessage());
 		}
 	
 			
 		}
 	public void verifyuserMayCreateRecord(String id, String expectedResult, String headerName) {
-		String table = "Table#xpath=//div[@id='" + id + "']";
 		String actualResult = null;
-		waitTime(5);
+		List<WebElement> tableRows =null;
+		boolean flag = false;
 		try {
-			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
-			int rowIndex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
-			List<WebElement> tableRows = getTableRows(table, tableRow);
+			String tablexpath = "table path#xpath=//div[@id='" + id + "']";
+			explicitWait(tablexpath);
+			int coloumnheaderIndex = getTableColumnIndex(tablexpath, tableHeader, headerName);
+			WebElement table = findWebElement(tablexpath);
+			tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow
-							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-									+ rowIndex + "]//td[" + coloumnheaderIndex + "]"))
-							.getText().trim();
+				int tableRowSize = tableRows.size();
+				for (int index = 1; index<=tableRowSize;index++) {
+					String GridRow = "Grid Row#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]//td[" + coloumnheaderIndex + "]";
+					actualResult = findWebElement(GridRow).getText().trim();
+					System.out.println(actualResult);
 					if (actualResult.equals(expectedResult)) {
 						testStepPassed(expectedResult + " is displayed so user is allow to create record");
+						flag = true;
 						break;
 					} else {
-						testStepFailed(expectedResult + " is not displayed so user is not allow to create record");
+						flag = false;
+						moveToElement(GridRow);
+						tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+						actualResult = findWebElement(GridRow).getText().trim();
+						if (actualResult.equals(expectedResult)) {
+							testStepPassed(expectedResult + " is displayed so user is allow to create record");
+							flag = true;
+							break;
+						}
 					}
 				}
 
 			} else {
 				testStepFailed("No row is be present in grid containing table");
+			}
+			if(!flag) {
+				testStepFailed(expectedResult + " is not displayed so user is not allow to create record");
+
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -3791,38 +3812,44 @@ return actualResult;
 		boolean flag = false;
 		String actualResult = null;
 		String desiredCell = null;
-		
+		List<WebElement> tableRows = null;
 		try {
 			String tablexpath = "table path#xpath=//div[@id='" + id + "']";
 			explicitWait(tablexpath);
 			int coloumnheaderIndex = getTableColumnIndex(tablexpath, tableHeader, headerName);
 			WebElement table = findWebElement(tablexpath);
-			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+			tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 			if (!tableRows.isEmpty()) {
-				// int rowindex = tableRows.size();
-				int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow
-							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-									+ rowindex + "]/td[" + coloumnheaderIndex + "]"))
-							.getText();
-					if (actualResult.contains(expectedResult)) {
-						desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
-								+ rowindex + "]/td[2]";
+				int tableRowSize = tableRows.size();
+				for (int index=1;index<=tableRowSize;index++) {
+					String GridRow = "Grid row#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[" + coloumnheaderIndex + "]";
+					actualResult = findWebElement(GridRow).getText().trim();
+					if (actualResult.equals(expectedResult)) {
+						desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
 						clickOn(desiredCell);
-						testStepPassed("" + actualResult
-								+ " is displayed in the list table. So user is allowed to edit existing column ");
+						testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
 						flag = true;
-						;
 						break;
+					}
+					else {
+						flag = false;
+						moveToElement(GridRow);
+						tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+						actualResult = findWebElement(GridRow).getText().trim();
+						if (actualResult.equals(expectedResult)) {
+							desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
+							clickOn(desiredCell);
+							testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
+							flag = true;
+							break;
+						}
 					}
 				}
 			} else {
 				testStepFailed("No data present in the column");
 			}
 			if (!flag) {
-				testStepFailed("Unable to click on " + headerName + " : " + expectedResult
-						+ " because it is not displayed in the table.");
+				testStepFailed("Unable to click on " + headerName + " : " + expectedResult+ " because it is not displayed in the table.");
 			}
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
@@ -4380,12 +4407,13 @@ try {
 		int index =1;
 		try {
 			String tableId = tableIDGetter();
-			WebElement table = findWebElement("//div[@id='" + tableId + "']");
+			String tableLocator = "Table#xpath=//div[@id='" + tableId + "']";
+			WebElement table = findWebElement(tableLocator);
 			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 			if (!tableRows.isEmpty()) {
 				int rowSize = tableRows.size();
 				for (WebElement tableRow : tableRows) {
-					if(index == rowSize) {
+					if(index <= rowSize) {
 						gridRow ="Grid Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')]["+ index + "]";
 						selectionValue = findWebElement(gridRow).getAttribute("aria-selected");
 						if (selectionValue.equals("true")) {
@@ -4409,7 +4437,6 @@ try {
 			}
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
-			e.printStackTrace();
 		}
 	}
 
@@ -7332,7 +7359,7 @@ public void verifySecurityGroupApprovalGroupData(String headerName, String expec
 
 }
 
-public void verifyPopupMessage(String inputField, String popupMessages) {
+public void verifyPopupMessage( String popupMessages) {
 	try {
 		String popupMessage = "Popup Message#xpath=//div[normalize-space()='"+popupMessages+"']";
 		if(isElementPresent(popupMessage)) {
@@ -7403,7 +7430,7 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 					clickOn(desiredCell);
 					waitTime(2);
 					clickOnConfigurationButton("Delete", pageID);
-					verifyPopupMessage(headerName, "Delete Record?");
+					verifyPopupMessage( "Delete Record?");
 					clickonDeletePopupButton("Delete Record?", "Yes");
 					testStepPassed("" + actualResult+ " is delete from existing column ");
 					flag = true;
@@ -7560,6 +7587,25 @@ public void createNewCountryCode(String newCountryName) {
 		clickOnConfigurationButton("Save", "pageContent");
 	} catch (Exception e) {
 		// TODO: handle exception
+	}
+}
+
+
+public void clickonNewlyCreatedDataPopupButton(String tabName,String popupText, String value) {
+
+	try {
+
+		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[@title='"
+				+ value + "']";
+		if (isElementPresent(button)) {
+			clickOnSpecialElement(button);
+			clickOnConfigurationButton("Delete", "pageContent");
+			testStepPassed("Already "+tabName+" Data is created.");
+		} else {
+			testStepPassed(""+tabName+" Data is created");
+		}
+	} catch (Exception e) {
+		testStepFailed("Pop up with desired text and button could not be found.");
 	}
 }
 

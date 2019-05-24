@@ -138,11 +138,10 @@ accessControl.validateGridDropDownOption("Access Type","Login ID Supplier Access
 
 //WR-V-35484-0010.28
 testStepInfo("WR-V-35484-0010.28");
-
 administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 administration.scrollUpMenuItemAccess();
 administration.clickOnTabs("Menu Item Access");
-
+waitTime(2);
 accessControl.verifyButtonisNotDisabled("Save","tab_identification");
 accessControl.verifyButtonisNotDisabled("Cancel","tab_identification");
 
@@ -168,7 +167,7 @@ administration.scrollUpMenuItemAccess();
 administration.clickOnTabs("Menu Item Access");
 clickOnConfigurationButtonI1("Save","tab_identification");
 
-/*	//WR-V-35484-0010.01
+	/*//WR-V-35484-0010.01
 testStepInfo("WR-V-35484-0010.01");
 clickOnAccessControlTab("Menu Item Access");
 accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
@@ -183,14 +182,15 @@ logout();
 login();
 clickOnSideTab("Access Control");
 administration.verifyACTabMayNotPresent("Menu Item Access");
-
+*/
 
 //WR-V-35484-0010.02
 testStepInfo("WR-V-35484-0010.02");
+clickOnAccessControlTab("Security Group List");
 accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 accessControl.selectDropdownMenuItemAccessValue("AC");
 clickOnTab("Menu Item Access");
-administration.clickonMenuItemAccessDropdownIcon("Access Type","Menu Item Access","tab_identification","Form");
+administration.clickonMenuItemAccessDropdownIcon("Access Type","Login ID Form View","tab_identification","Form");
 administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 administration.scrollUpMenuItemAccess();
 administration.clickOnTabs("Menu Item Access");
@@ -207,6 +207,7 @@ accessControl.verifyButtonisDisabled("New", "pageContent");
 
 //WR-V-35484-0010.03
 testStepInfo("WR-V-35484-0010.03");
+clickOnSideTab("Access Control");
 clickOnAccessControlTab("Menu Item Access");
 accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -231,7 +232,7 @@ administration.clickOnTabs("Menu Item Access");
 clickOnConfigurationButtonI1("Cancel","tab_identification");
 administration.clickonPopupButton("Cancel current changes?", "Yes");
 
-*/	
+	
 //WR-V-35484-0010.11
 testStepInfo("WR-V-35484-0010.11");
 clickOnSideTab("Access Control");
@@ -265,38 +266,7 @@ testStepFailed("Both the lists are NOT same");
 testStepFailed("Failure"+e.getMessage());
 }
 
-/*	//WR-V-35484-0010.27
-testStepInfo("WR-V-35484-0010.27");
-clickOnSideTab("Access Control");
-clickOnAccessControlTab("Menu Item Access");	
-accessControl.selectModuledropdown("AC");
-administration.clickOnTabs("Menu Item Access");
-accessControl.DefaultAllDropdown("E");
-clickOnButton("Default All");
-// check the logic from here and this method
-ArrayList<String>l1 =	accessControl.GetSecuritygroupcolumnValues("tab_identification","Access Type");
-int count=0;
-try {
-for(int i=0;i<l1.size();i++) {
-if((l1.get(i)).equalsIgnoreCase("E")) {
-System.out.println(l1.get(i));
-count++;
-System.out.println(count);
-}else {
 
-}
-}
-if(count==l1.size()) {
-testStepPassed("Value is default to as expected");
-}
-else {
-testStepFailed("Both the lists are NOT same");
-}
-}catch(Exception e) {
-testStepFailed("Failure"+e.getMessage());
-}
-
-*/	
 if(accessControl.testFailure || administration.testFailure) {
 this.testFailure = true;
 }

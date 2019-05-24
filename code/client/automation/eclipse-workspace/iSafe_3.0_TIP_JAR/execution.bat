@@ -1,5 +1,6 @@
-cmd /C start/MIN java -jar "C:\RepoClone\iframe\automation\eclipse-workspace\iSafe_3.0_TIP_JAR\ext\selenium-server-standalone-3.5.3.jar" -role hub -port 5555
-cmd /C start/MIN java -jar "C:\RepoClone\iframe\automation\eclipse-workspace\iSafe_3.0_TIP_JAR\ext\selenium-server-standalone-3.5.3.jar" -role node -hub http://localhost:5555/grid/register -port 1234
+cmd /C start/MIN java -jar "C:\Tip_Automation\iframe\automation\eclipse-workspace\iSafe_3.0_TIP_JAR\ext\selenium-server-standalone-3.5.3.jar" -role hub -port 5555
+cmd /C start/MIN java -jar "C:\Tip_Automation\iframe\automation\eclipse-workspace\iSafe_3.0_TIP_JAR\ext\selenium-server-standalone-3.5.3.jar" -role node -hub http://localhost:5555/grid/register -port 1234
+
 
 timeout /t 3
 set path=%path%;.\sikuli-ide\libs

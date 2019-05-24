@@ -1,6 +1,8 @@
 	package scenarios.CodeMaintenance.Department;
 	
-	import baseClass.BaseClass;
+	import java.util.Random;
+
+import baseClass.BaseClass;
 	import iSAFE.ApplicationKeywords;
 	import pages.AccessControl;
 	import pages.Administration;
@@ -78,6 +80,7 @@
 			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
 			waitTime(3);
 			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+			waitTime(3);
 			administration.scrollUpMenuItemAccess();
 			administration.clickOnTabs("Menu Item Access");
 			clickOnAccessControlButton("Save","tab_identification");
@@ -92,6 +95,7 @@
 			testStepInfo("WR-35484-MK0030.03");
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Menu Item Access");
+			waitTime(3);
 			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 			accessControl.selectDropdownMenuItemAccessValue("AC");
 			clickOnTab("Menu Item Access");
@@ -99,36 +103,41 @@
 			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
 			waitTime(3);
 			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+			waitTime(3);
 			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
+			accessControl.SelectValueFromDropdownMenuItemAccess("E");
+			clickOnButton("Default All");
+			clickOnAccessControlButton("Save","tab_identification");			clickOnAccessControlButton("Save","tab_identification");
 			logout();
 			login();
 			clickOnSideTab("Access Control");
 			administration.verifyACTabMayPresent("Department");
 			clickOnAccessControlTab("Department");
-	
+			administration.verifyQueryTabByDefault("Query", "Department Number");
+			administration.verifyButtonIsEnabled("pageContent", "New");
 	
 			//WR-35484-MK0030.04
 			testStepInfo("WR-35484-MK0030.04");
 			clickOnConfigurationButton("New","pageContent");
 			administration.verifyCurrentTab("Department");
-			administration.verifyInputFieldEnabledI1("Department Number","456");
-			administration.enterdepartmentcodeI1("Department Number","000");
-			administration.enterdepartmentcodeI1("Department Code","OCD");	
-			String val=	administration.createNewInputI1("Department  Name","AUT","print-view-container");
+			administration.verifyInputFieldEnabled("Department Number");
+			String newDepartmentNumber = departmentCode+new Random().nextInt(9999);
+			administration.enterdepartmentcodeI1("Department Number",newDepartmentNumber);
+			administration.enterdepartmentcodeI1("Department Code",departmentCode);	
+			administration.enterdepartmentcodeI1("Department  Name",departmentName);	
 			clickOnConfigurationButton("Save","pageContent");
-			administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
-			clickOnConfigurationButton("Cancel","pageContent");
+			administration.clickonNewlyCreatedDataPopupButton("Department","A duplicate record exists. Please re-enter.", "Ok");
+			clickOnConfigurationButton("Save","pageContent");
 			clickOnTab("Query");
 			//administration.clickOnDivCheckbox("Active");
 			administration.clickok("Ok");
 			clickOnTab("List");
-			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", val,"Department Name");
+			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", newDepartmentNumber,"Department Number");
 	
 			//WR-35484-MK0030.20
 			testStepInfo("WR-35484-MK0030.20");
-			administration.clickOnExistingRow("Department Number", "000", "CodeMaintenanceDepartmentListGridContainer");
+			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			//clickOnButton("Delete");
 			waitTime(5);
 			administration.movetobutton("Delete");
@@ -139,7 +148,7 @@
 	
 			//WR-35484-MK0030.05
 			testStepInfo("WR-35484-MK0030.05");
-			administration.clickOnExistingRow("Department Name", val, "CodeMaintenanceDepartmentListGridContainer");
+			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			
 			administration.movetobutton("Delete");
 			//	clickOnButton("Delete");
@@ -152,32 +161,29 @@
 			//WR-35484-MK0030.09
 			testStepInfo("WR-35484-MK0030.09");
 			clickOnTab("Query");
-			administration.clickOnDivCheckbox("Active");
-			administration.verifyDivCheckboxState("Active","false");
+			administration.clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
+			//administration.verifyDivCheckboxState("Active","false");
 			administration.clickok("Ok");
 			//failed here 
-			administration.verifyTableContains("Department Number", "000", "CodeMaintenanceDepartmentListGridContainer");
+			administration.verifyTableContains("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			//	administration.Verifytabledata("Department Number", "000", "CodeMaintenanceDepartmentListGridContainer");
-	
-	
-	
-	
 	
 			//WR-35484-MK0030.06
 			testStepInfo("WR-35484-MK0030.06");
 			//	clickOnTab("Query");
 			//	administration.clickOnActiveCheckboxI1("Active");
 			//	administration.clickok("Ok");
-			administration.clickOnExistingRow("Department Name", val, "CodeMaintenanceDepartmentListGridContainer");
+			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			scrollToTop();
 			scrollToTop();
 			administration.clickOnButton("Reactivate");
 			clickOnTab("Query");
-			administration.clickOnActiveCheckboxI1("Active");
+			administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 			//administration.enterDatainInputBox("Department Name", "echs", "CodeMaintenanceDepartmentListGridContainer");
 			//administration.clickOnInActiveCheckbox("Active");
 			administration.clickok("Ok");
-			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", val,"Department Name");	
+			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", newDepartmentNumber,"Department Number");	
 			//administration.verifyListRecords("Active","CodeMaintenanceDepartmentListGridContainer");
 	
 	
@@ -290,9 +296,9 @@
 			clickOnConfigurationButton("New","pageContent");
 			administration.verifyCurrentTab("Department");
 			administration.verifyInputFieldEnabledI1("Department Number","456");
-			administration.enterdepartmentcodeI1("Department Number","000");
-			administration.enterdepartmentcodeI1("Department Code","OCD");	
-			administration.enterdepartmentcodeI1("Department  Name",val);	
+			administration.enterdepartmentcodeI1("Department Number",newDepartmentNumber);
+			administration.enterdepartmentcodeI1("Department Code",departmentCode);	
+			administration.enterdepartmentcodeI1("Department  Name",departmentName);	
 			clickOnConfigurationButton("Save","pageContent");
 			administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");	
 			//clickOnButton("Cancel");
