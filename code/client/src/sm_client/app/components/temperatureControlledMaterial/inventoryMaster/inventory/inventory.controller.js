@@ -1,4 +1,4 @@
-// LINT_TAG 1CC57898ABD7B3FBB34CD1D2CC93A61EA13EF2404BC2924760392CDBA8183E92
+// LINT_TAG AAAD1C7CD520219D4D73A16980014F70FF383E2EB5478CFE6B15526E9A6745DF
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -44,6 +44,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.receivedBy = this.userData.loginId;
                 self.record.requalificationPerformed = 0;
                 self.record.revision = 1;
+                self.record.revisedBy = this.userData.loginId;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
