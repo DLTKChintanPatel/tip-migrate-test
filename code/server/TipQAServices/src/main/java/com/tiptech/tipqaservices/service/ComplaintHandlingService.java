@@ -1,4 +1,4 @@
-// LINT_TAG C2FB6EA1F9895752EEFBDBA7E6B8C55FAE54DCAFD5F66C6A9763D3E7370217
+// LINT_TAG 4BB0805A70A759A0E3416C6967069299ED5990AAC5FF2905566585411791F101
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2076,6 +2076,10 @@ public class ComplaintHandlingService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> chTypesToView = allowDenyMap.get("CHTypesView");
         List<String> chTypesToEdit = allowDenyMap.get("CHTypesEdit");
+        if(chTypesToView.isEmpty()) {
+            response.setMessage("NO_CH_TYPE_VIEWABLE");
+            return response;
+        }
 
         logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
         
@@ -2083,7 +2087,7 @@ public class ComplaintHandlingService {
         if("DET".equals(radioChoice)) {
             addDetailJoins(qOptions);
             addDetail(qOptions);
-            }
+        }
 
         logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
         

@@ -173,6 +173,7 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
+import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.HashSet;
@@ -4446,7 +4447,7 @@ public class InspectionService {
         if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
-        return sampleSize;
+        return sampleSize.setScale(0, RoundingMode.CEILING);
     }
     
     private String getCurrentLevel(Session session, String planCode, String busUnit, IpMaster ipMaster, IpSetup ipSetup) throws Throwable {
