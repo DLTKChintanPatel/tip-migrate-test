@@ -1375,16 +1375,16 @@ class ncClosureController extends NonconformanceController {
     }
 
     openNcLetterModal() {
-        this.selectClosureNcLetterContainer = this.vari[0].SELECT_CLOSURE_NCLETTER_CONTAINER;
+        this.selectClosureNcLetterContainer = this.enums.SELECT_CLOSURE_NCLETTER_CONTAINER;
         this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
-        this.ncLetterListGridData = this.ncData.nclinesD;
+        this.ncLetterListGridData = this.ncData.viewLetterList;
         angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
     }
 
     getSelectNcLetterGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getSelectClosureNcLetterGridColumns(this.vari[0]);
-        gridConfig.height = 200;
+        gridConfig.height = 300;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -1399,22 +1399,21 @@ class ncClosureController extends NonconformanceController {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
                 "caption":   lang.LETTER,
-
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncLineNumber',
+                "dataField": 'lineNumber',
                 "caption":   lang.LINE_NUMBER,
 
             },
             {
                 "alignment": 'center',
-                "dataField": 'desCode',
+                "dataField": 'disposition',
                 "caption":   lang.DESPOSITION_CODE,
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncDesc',
+                "dataField": 'disLongDesc',
                 "caption":   lang.DESCRIPTION,
             },
             {
@@ -1424,12 +1423,12 @@ class ncClosureController extends NonconformanceController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'lineNumber',
+                "dataField": 'lineQty',
                 "caption":   lang.DISPOSITION_QUANTITY,
             },
             {
                 "alignment": 'center',
-                "dataField": 'closureQtys',
+                "dataField": 'closureQty',
                 "caption":   lang.CLAUSER_QUANTITY,
             },
             {

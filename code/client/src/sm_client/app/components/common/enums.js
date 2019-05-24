@@ -1086,6 +1086,9 @@ class Enums {
         // Criteria classification code find form constants
         this.FIND_CRITERIA_CLASS_LIST_GRID_CONTAINER = 'findCriteriaClassListGridContainer';
         this.FIND_CRITERIA_CLASS_LIST_GENERIC_NAME = 'findCriteriaClassListGenericName';
+
+        this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
+        this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
     }
 }
 

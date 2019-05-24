@@ -28,7 +28,7 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].VIEW_LETTER_LIST}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
@@ -479,15 +479,14 @@
 </div>
 
 <!--NC Letter Select Modal model -->
-<div class="modal2" id="selectDispositionNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="selectDispositionNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <!-- <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
-            </div> -->
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].NC_LETTER_LIST}}</h5>
+            </div>
             <div class="modal-body">
-                <label> {{vm.vari[0].NC_LETTER_LIST}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <tipgrid gridcontainer="vm.selectDispositionNcLetterContainer" gridconfig="vm.selectDispositionNcLetterGridConfig"
