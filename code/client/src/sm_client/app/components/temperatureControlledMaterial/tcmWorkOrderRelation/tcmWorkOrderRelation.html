@@ -17,7 +17,7 @@
                 <label class="ng-binding">{{vm.vari[0].PARENT_WORK_ORDER}}</label>
                 <input type="text" id="tcmWorkOrderParentInput" ng-model="vm.domain.currentInputField.parentWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
-                    ng-keydown="vm.handleKeypressOnParentWorkOrder($event)">
+                    ng-keydown="vm.handleKeypressOnParentWorkOrder($event)" capitalize="true">
                 <span
                     ng-click="(vm.isCreatingNew || vm.domain.currentBuffer.length<=0) && vm.parentWorkOrderFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
