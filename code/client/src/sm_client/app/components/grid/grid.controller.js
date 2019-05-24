@@ -1,4 +1,4 @@
-// LINT_TAG DEE7C107DB2D305A035BE02B2F5325C8B075EE3C9F6EBE31B3E9A85183375245
+// LINT_TAG 91695E42F92C03DFEC158C2CE7A38F9A9596FAEE3BB023A581ACC1C2ADD1FB7E
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -320,13 +320,9 @@ class GridController {
             "groupPanel": {
                 "visible": true
             },
-            /*"filterRow": {
+            "filterRow": {
                 "visible": true
             },
-            "columns": [{
-                // ...
-                "allowFiltering": false
-            }],*/
             "headerFilter": {
                 "visible":     true,
                 "allowSearch": true
