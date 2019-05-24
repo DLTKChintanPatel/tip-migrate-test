@@ -1,4 +1,4 @@
-// LINT_TAG 83314A5210E4F9E41EA230C8453FE896A39A3DBF22FF08323AE99E66F7F0FC28
+// LINT_TAG 157DFFA1CBE824CA613CB28678589BB2293A0C3992EF70A8A0E2138FE6A06D33
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -108,7 +108,7 @@ class InventoryMasterController extends ComponentController {
 
     setRequalificationAttachmentConfig() {
         this.requalificationAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   2,
@@ -128,7 +128,7 @@ class InventoryMasterController extends ComponentController {
 
     setChangeStatusAttachmentConfig() {
         this.changeStatusAttachmentSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   2,
@@ -331,6 +331,10 @@ class InventoryMasterController extends ComponentController {
     clearFlags() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
+    }
+
+    canEdit() {
+        return !(this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T');
     }
 
     createIm() {
