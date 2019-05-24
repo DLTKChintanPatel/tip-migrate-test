@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -2751,6 +2752,7 @@ public class NonconformanceService {
         List<Ncline> nclines = getNclines(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<NclineC>  nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<NclineD>  nclinesD = nonconformanceDAO.getNclinesD(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<NcLineDDTO>  viewLetterList = nonconformanceDAO.getNclinesViewLetterList(ncResponse.getNcsn(), ncResponse.getBusinessUnit(), businessUnits);
         nclinesD.forEach((ncLineD) -> {
             ncLineD.setLetterAndLine(ncLineD.getNcLetter()+String.valueOf(ncLineD.getLineNumber()));
         });
@@ -2771,6 +2773,7 @@ public class NonconformanceService {
         ncResponse.setNclines(nclines);
         ncResponse.setNclinesCaCo(nclinesCaCo);
         ncResponse.setNclinesD(nclinesD);
+        ncResponse.setViewLetterList(viewLetterList);
         ncResponse.setNclinesCls(nclinesCls);
 //        ncResponse.setSerialMaster(traceableElements);
 //        ncResponse.setSerialCreate(serialCreates);

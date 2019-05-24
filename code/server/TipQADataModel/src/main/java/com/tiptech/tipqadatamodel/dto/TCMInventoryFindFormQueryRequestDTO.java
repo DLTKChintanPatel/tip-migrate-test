@@ -1,4 +1,4 @@
-// LINT_TAG 4594DC17EB148F5B6A7A45B10368219515CB4E7FF034AFEC3952902C1910AAA9
+// LINT_TAG 6860DE721B7C28801FF66909FAC2B7A20B6A9E1BB264B88E1B82A391B6C6BBA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
     private String inventoryItemNumber;
     private String lotCode;
     private String container;
-    private String toolNumber;
+    private String toolNum;
     private String inventoryStatus;
     private String poNumber;
     private Date dateOfInventory;
@@ -45,12 +45,12 @@ public class TCMInventoryFindFormQueryRequestDTO extends RequestDTO {
         this.container = container;
     }
 
-    public String getToolNumber() {
-        return toolNumber;
+    public String getToolNum() {
+        return toolNum;
     }
 
-    public void setToolNumber(String toolNumber) {
-        this.toolNumber = toolNumber;
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
     public String getInventoryStatus() {

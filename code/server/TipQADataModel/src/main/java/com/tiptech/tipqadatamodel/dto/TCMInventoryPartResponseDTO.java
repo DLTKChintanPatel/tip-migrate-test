@@ -1,10 +1,14 @@
-// LINT_TAG BDA8002B81B3834900D224D701B1C6DD29873E347811A55CBD478B53911CE396
+// LINT_TAG 3191A7555665A7C57BDE1017970B20D54F8AE667F4E319DA6BE66BE67420619
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  *
@@ -21,6 +25,10 @@ public class TCMInventoryPartResponseDTO extends BaseDTO {
     long roomLifeMinutes;
     long roomLifeWarningMinutes;
     long requalificationLimit;
+    @Getter
+    @Setter
+    @JsonProperty
+    private String mslLevel;
 
     public TCMInventoryPartResponseDTO() {
     }

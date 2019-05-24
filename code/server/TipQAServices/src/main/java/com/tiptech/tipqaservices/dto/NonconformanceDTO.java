@@ -1,4 +1,4 @@
-// LINT_TAG 20326333C994464EED76CAEEED68D96D2EFD9F23DC6E800F7FE03DF032821B7E
+// LINT_TAG 7BB5C4F1DFE5418ECDC420A87E4B88381AE0CFDD4794DB9631B78760CAAB5798
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
@@ -48,6 +49,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GDispCodes> ncPreDispCodes;
     private List<Ncline> nclines;
     private List<NclineD> nclinesD;
+    private List<NcLineDDTO> viewLetterList;
     private List<NclineC> nclinesCaCo;
     private List<NcTaskPlan> ncTaskPlan;
     private List<NclineCls> nclinesCls;
@@ -134,14 +136,6 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setNcCauseCodes(List<GCauseCodes> ncCauseCodes) {
         this.ncCauseCodes = ncCauseCodes;
-    }
-
-    public List<NclineD> getNclinesD() {
-        return nclinesD;
-    }
-
-    public void setNclinesD(List<NclineD> nclinesD) {
-        this.nclinesD = nclinesD;
     }
 
     public List<NclineC> getNclinesCaCo() {
@@ -270,6 +264,22 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setDoNotLockRecord(boolean doNotLockRecord) {
         this.doNotLockRecord = doNotLockRecord;
+    }
+
+    public List<NclineD> getNclinesD() {
+        return nclinesD;
+    }
+
+    public void setNclinesD(List<NclineD> nclinesD) {
+        this.nclinesD = nclinesD;
+    }
+
+    public List<NcLineDDTO> getViewLetterList() {
+        return viewLetterList;
+    }
+
+    public void setViewLetterList(List<NcLineDDTO> viewLetterList) {
+        this.viewLetterList = viewLetterList;
     }
 
     @Override

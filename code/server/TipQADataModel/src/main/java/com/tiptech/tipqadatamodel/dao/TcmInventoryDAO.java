@@ -1,4 +1,4 @@
-// LINT_TAG 4F40E669AF59D46CF9401029C9392A12553F548DD3CC1C039298813231AD3A7E
+// LINT_TAG D63D37958B5823482F2DA2E863BEA25A6F9FC6CB9296B3F433173E4DA2125A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
@@ -363,7 +365,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
-        sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT \n");
+        sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
+        sql.append("	G_ITEM_MASTER.MSL_LEVEL \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
         sql.append("LEFT JOIN G_VENDOR ON \n");
@@ -410,6 +413,11 @@ public class TcmInventoryDAO extends BaseDAO{
         if(item[9] != null) {
             result.setRequalificationLimit(((BigDecimal) item[9]).longValue());
         };
+
+        if (!isNull(item[10])) {
+            result.setMslLevel((String) item[10]);
+        }
+
         return result;
     }
     
@@ -832,7 +840,7 @@ public class TcmInventoryDAO extends BaseDAO{
         
         return results;
     }
-    
+
     boolean isNullOrEmpty(Object s) {
         return (isNull(s) || s == "");
     }
@@ -844,18 +852,18 @@ public class TcmInventoryDAO extends BaseDAO{
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
         Root<TcmInventory> root = criteria.from(TcmInventory.class);
-        
+
         final List<Predicate> predicates = new ArrayList<>(10);
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        
+
         String inventoryItemNumber = req.getInventoryItemNumber();
         String lotCode = req.getLotCode();
         String container = req.getContainer();
-        String toolNumber = req.getToolNumber();
+        String toolNum = req.getToolNum();
         String inventoryStatus = req.getInventoryStatus();
         String poNumber = req.getPoNumber();
         Date dateOfInventory = req.getDateOfInventory();
-        
+
         if (!isNullOrEmpty(inventoryItemNumber)) {
             predicates.add(builder.in(root.get("inventoryItemNumber")).value(inventoryItemNumber));
         }
@@ -865,8 +873,8 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(container)) {
             predicates.add(builder.in(root.get("container")).value(container));
         }
-        if (!isNullOrEmpty(toolNumber)) {
-            predicates.add(builder.in(root.get("toolNumber")).value(toolNumber));
+        if (!isNullOrEmpty(toolNum)) {
+            predicates.add(builder.in(root.get("toolNum")).value(toolNum));
         }
         if (!isNullOrEmpty(inventoryStatus)) {
             predicates.add(builder.in(root.get("inventoryStatus")).value(inventoryStatus));
@@ -877,11 +885,11 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(dateOfInventory)) {
             predicates.add(builder.in(root.get("dateOfInventory")).value(dateOfInventory));
         }
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = null;
         queryResult = session.createQuery(criteria).getResultList();
-        
+
         for(TcmInventory item : queryResult) {
             TCMInventoryListFindFormRecordDTO row = new TCMInventoryListFindFormRecordDTO();
             row.setInventoryItemNumber(item.getInventoryItemNumber());
@@ -890,8 +898,35 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setInventoryStatus(item.getInventoryStatus());
             row.setPoNumber(item.getPoNumber());
             row.setDateOfInventory(item.getDateOfInventory());
-            row.setToolNumber(item.getToolNum());
+            row.setToolNum(item.getToolNum());
             response.add(row);
+        }
+        return response;
+    }
+
+    @Transactional
+    public RequalificationDataResponseDTO getRequalificationData(RequalificationDataRequestDTO req) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("  SELECT ATTACHMENT_GRP, COMMENT_MTSN FROM TCM_INVENTORY_REQUALIFICATION \n");
+        sql.append("  WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber  \n");
+        sql.append("  AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("  ORDER BY DATE_OF_REQUALIFICATION DESC \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inventoryItemNumber", req.getInventoryItemNumber());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+
+        List<Object[]> queryResponse = query.list();
+        if (queryResponse.size() == 0) {
+            return null;
+        }
+        RequalificationDataResponseDTO response = new RequalificationDataResponseDTO();
+        Object[] data = queryResponse.get(0);
+        if(data[1] != null) {
+            response.setCommentMtsn(((BigDecimal) data[1]).longValue());
+        }
+        if(data[0] != null) {
+            response.setAttachmentGrp(((BigDecimal) data[0]).longValue());
         }
         return response;
     }

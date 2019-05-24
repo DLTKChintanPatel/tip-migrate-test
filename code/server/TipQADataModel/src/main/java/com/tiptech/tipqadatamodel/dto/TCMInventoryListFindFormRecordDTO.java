@@ -1,4 +1,4 @@
-// LINT_TAG 5B4DFD3A32E8D1155D0C3802A404C519F26C3F4F735CFA44CAEA984500987FF4
+// LINT_TAG 90FCDCBBDD72419D0F1D15FFEBAA1FB4CD2983A23F6E6F8933BA3D80F53B72EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,7 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     private String inventoryItemNumber;
     private String lotCode;
     private String container;
-    private String toolNumber;
+    private String toolNum;
     private String inventoryStatus;
     private String poNumber;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -26,11 +26,11 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     public TCMInventoryListFindFormRecordDTO() {
     }
 
-    public TCMInventoryListFindFormRecordDTO(String inventoryItemNumber, String lotCode, String container, String toolNumber, String inventoryStatus, String poNumber, Date dateOfInventory) {
+    public TCMInventoryListFindFormRecordDTO(String inventoryItemNumber, String lotCode, String container, String toolNum, String inventoryStatus, String poNumber, Date dateOfInventory) {
         this.inventoryItemNumber = inventoryItemNumber;
         this.lotCode = lotCode;
         this.container = container;
-        this.toolNumber = toolNumber;
+        this.toolNum = toolNum;
         this.inventoryStatus = inventoryStatus;
         this.poNumber = poNumber;
         this.dateOfInventory = dateOfInventory;
@@ -60,12 +60,12 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
         this.container = container;
     }
 
-    public String getToolNumber() {
-        return toolNumber;
+    public String getToolNum() {
+        return toolNum;
     }
 
-    public void setToolNumber(String toolNumber) {
-        this.toolNumber = toolNumber;
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
     public String getInventoryStatus() {

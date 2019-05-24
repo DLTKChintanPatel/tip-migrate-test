@@ -1,4 +1,4 @@
-// LINT_TAG B1858A667A08101BF396771E2A1EDE4296B7ACC43B0C2B664FB2906CC7830C22
+// LINT_TAG C9B7468BC28612A5326E65B2119EF3E43C441510D2ADD505098CC69E2BDB337D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -15,6 +15,7 @@ public class MaterialAllocationWorkOrderDTO {
     private String partNumber;
     private Long orderQty;
     private Date jobdate;
+    private Date schCompleteDate;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -29,6 +30,7 @@ public class MaterialAllocationWorkOrderDTO {
         this.jobdate = element[i] == null ? null : (Date)element[i];
         i++;
         this.partDesc = (String)element[i++];
+        this.schCompleteDate = element[i] == null ? null : (Date)element[i];
         
     }
 }

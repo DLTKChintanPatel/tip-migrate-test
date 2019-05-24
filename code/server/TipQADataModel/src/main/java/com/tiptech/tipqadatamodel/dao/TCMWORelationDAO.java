@@ -1,4 +1,4 @@
-// LINT_TAG 6A7C338D130916FE8CCBE3E8162B32D89DDBCAD2C764C5806E88FF679767BBF7
+// LINT_TAG B503769062A3CDFC308924556F81D04133F64D95E59F42FE8C3ADAE8C43B4A4F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
@@ -115,6 +115,24 @@ public class TCMWORelationDAO {
         logger.debug(q.getQueryString());
 
         return getSingleOrNull(q);
+    }
+    
+    public TCMWORelation getRelationByChildName(String child) {
+        CriteriaBuilder builder = getCriteriaBuilder();
+        CriteriaQuery <TCMWORelation> crQuery = builder.createQuery(TCMWORelation.class);
+        Root <TCMWORelation> root = crQuery.from(TCMWORelation.class);
+        
+        Query<TCMWORelation> query = getSession().createQuery(
+                crQuery.select(root).where(
+                        builder.equal(root.get("childName"), child)
+                )
+        );
+        
+        logger.debug("sending query to store");
+        logger.debug(query.getQueryString());
+
+        return getSingleOrNull(query);
+        
     }
 
     public TCMWORelation createRelation(TCMWORelation e) {

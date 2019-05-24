@@ -269,11 +269,16 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         List<TCMInventoryStatus> list = queryList(TCMInventoryStatus.class, conditions);
         List<String> statusList = new ArrayList<>();
+        String defaultStatus = null;
         for (TCMInventoryStatus statusObj : list) {
             statusList.add(statusObj.getTitle());
+            if("T".equals(statusObj.getDefaultForNew())){
+                defaultStatus = statusObj.getTitle();
+            }
         }
         InvAndInStatusResponseDTO dto = new InvAndInStatusResponseDTO();
         dto.setStatuses(statusList);
+        dto.setDefaultStatus(defaultStatus);
         return dto;
     }
     

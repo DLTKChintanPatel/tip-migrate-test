@@ -1,4 +1,4 @@
-// LINT_TAG D5C4E47AF2045A363A1C1D523A36146FB1AE879086DB70D40759155F9DC74D06
+// LINT_TAG ED0BD7BDAC596B71DC87B8EEF671FD4172F05ACE3C9E210DAB67998EF1108730
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqaservices.service;
 
 //import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -330,6 +332,10 @@ public class TCMInventoryMasterService {
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
         return new BaseDTO();
+    }
+
+    public RequalificationDataResponseDTO getRequalificationData(RequalificationDataRequestDTO req) {
+        return tcmInventoryDAO.getRequalificationData(req);
     }
 
     public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active) {

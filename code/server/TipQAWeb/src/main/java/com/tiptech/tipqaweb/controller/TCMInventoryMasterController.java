@@ -1,4 +1,4 @@
-// LINT_TAG 5607071C1E6272D19B3F99A12E09015C1AA762A64BF853A3FB1DC2AB1F39A5DE
+// LINT_TAG 15C580A9675487C179439A6F253D1EC1289E66FDC7A4F39DC5CDEB3A1BAD9068
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
@@ -269,7 +271,22 @@ public class TCMInventoryMasterController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "tcm/getRequalificationData", method = RequestMethod.PUT)
+    public RequalificationDataResponseDTO getRequalificationData(@RequestBody RequalificationDataRequestDTO request) throws Throwable {
+        RequalificationDataResponseDTO response = new RequalificationDataResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getRequalificationData(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "tcm/getImSetup", method = RequestMethod.PUT)
     public ImSetupResponseDTO getImSetup(@RequestBody BaseRequestDTO request) throws Throwable {
         ImSetupResponseDTO response = new ImSetupResponseDTO();

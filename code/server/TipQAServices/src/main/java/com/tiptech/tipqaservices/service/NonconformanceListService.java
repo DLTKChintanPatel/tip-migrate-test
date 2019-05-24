@@ -868,7 +868,7 @@ public class NonconformanceListService {
         }
     }
 
-    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace) throws Throwable {
+    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace, Boolean limitToLevelOne) throws Throwable {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
@@ -888,6 +888,10 @@ public class NonconformanceListService {
                 addShowTraceJoins(qOptions);
             }
             addShowLine(qOptions);
+        }
+        
+        if(limitToLevelOne != null && limitToLevelOne == true) {
+            qOptions.getCriteria().add(" AND NONCONFORM.NC_FAIL_CHAIN_LVL = 1 ");
         }
 
         logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
@@ -965,7 +969,7 @@ public class NonconformanceListService {
     
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace());
+        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace(), request.getLimitToLevelOne());
     }
     
     private String getStringQuery(String name, String val) {
@@ -1059,6 +1063,6 @@ public class NonconformanceListService {
     // TODO Remove
     public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        return queryList(qOptions, false, false, false);
+        return queryList(qOptions, false, false, false, null);
     }
 }

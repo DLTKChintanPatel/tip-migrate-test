@@ -1,4 +1,4 @@
-// LINT_TAG 89FB36B726DE8F00303F3D95B37282BB007181D85356776EBD1F4CFD1F56E910
+// LINT_TAG 57F03B2B7937E65904E559F02C03F2403729BFECEC8B9282896F5BA4793FA15A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1924,7 +1924,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("        G_WORK_ORDERS.PART_NUMBER,");
         sql.append("        G_WORK_ORDERS.ORDER_QTY,");
         sql.append("        G_WORK_ORDERS.JOBDATE,");
-        sql.append("        G_ITEM_MASTER.PART_DESC");
+        sql.append("        G_ITEM_MASTER.PART_DESC,");
+        sql.append("        G_WORK_ORDERS.SCH_COMPLETE_DATE");
         sql.append("        FROM G_WORK_ORDERS");
         sql.append("        LEFT JOIN G_ITEM_MASTER");
         sql.append("        ON G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER");
