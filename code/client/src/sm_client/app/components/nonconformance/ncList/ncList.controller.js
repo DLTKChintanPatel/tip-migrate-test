@@ -308,7 +308,7 @@ class NcListController extends NonconformanceController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": false
+            "enabled": this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T'
         };
         gridConfig.paging = {
             "enabled": false
