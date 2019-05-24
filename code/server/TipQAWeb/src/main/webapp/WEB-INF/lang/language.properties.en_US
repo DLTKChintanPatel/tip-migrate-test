@@ -7874,3 +7874,11 @@ INVALID_ASSET_NUMBER = Invalid Asset Number
 DUPLICATE_ASSET_NUMBER = Duplicate Asset Number
 REPLACED_BY_ASSET_NUMBER = Replaced by Asset Number
 ASSET_NUMBER_DESC = Asset Number DescNO_CH_TYPE_VIEWABLE = No CH Types are viewable.
+CLAUSER_QUANTITY = Clauser quantity
+DISPOSITION_QUANTITY = Disposition Quantity
+DISPOSITION_CODE = Disposition Code
+SELECT_DISPOSITION_NCLETTER_CONTAINER =  selectDispositionNcLetterContainer
+SELECT_CLOSURE_NCLETTER_CONTAINER = selectClosureNcLetterContainer
+NC_LETTER_LIST = Nc Letter List
+VIEW_LETTER_LIST = View Letter List
+

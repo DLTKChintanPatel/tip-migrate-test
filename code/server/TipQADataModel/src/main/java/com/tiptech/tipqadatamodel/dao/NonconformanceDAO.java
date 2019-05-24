@@ -1,4 +1,4 @@
-// LINT_TAG 918CBC373891B461EA3F434007983C0CD958BD5674F1CFDAA6A7D74313FFF5B6
+// LINT_TAG 39662E6E76D93814362F62434B1ED46AF05A3AE6E13B61A05B8EA9290609AED4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
@@ -560,14 +561,103 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     
-    public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
+    public List<NcLineDDTO> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NclineD.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("ncLetter"));
-        cr.addOrder(Order.asc("lineNumber"));
-        List<NclineD> nclineDRecords = cr.list();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT NCLINE_D.NCSN\n" +
+        "      ,NCLINE_D.NC_LETTER\n" +
+        "      ,NCLINE_D.LINE_NUMBER\n" +
+        "      ,NCLINE_D.CAUSE_CODE\n" +
+        "      ,NCLINE_D.DISPOSITION\n" +
+        "      ,NCLINE_D.LOGINID\n" +
+        "      ,NCLINE_D.LINE_QTY\n" +
+        "      ,NCLINE_D.DISP_MTSN\n" +
+        "      ,NCLINE_D.DRESP\n" +
+        "      ,NCLINE_D.NDATE\n" +
+        "      ,NCLINE_D.DISP_PN\n" +
+        "      ,NCLINE_D.DISP_PN_SN\n" +
+        "      ,NCLINE_D.CHILD_DOC_NCSN\n" +
+        "      ,NCLINE_D.NC_LETTER_ORD\n" +
+        "      ,NCLINE_D.POPUP_COMPLETE\n" +
+        "      ,NCLINE_D.ATTACHMENT_GRP\n" +
+        "      ,NCLINE_D.BUSINESS_UNIT\n" +
+        "      ,NCLINE_D.COST_OF_QUALITY\n" +
+        "      ,NCLINE_D.REVISION\n" +
+        "      ,NCLINE_D.IS_TEXT_REVISED\n" +
+        "      ,NCLINE_D.ROUTE_CODE\n" +
+        "      ,NCLINE_D.IS_POPUP_REVISED\n" +
+        "      ,NCLINE_D.IS_ATTACHMENT_REVISED\n" +
+        "      ,NCLINE_D.DETAIL_TASK_PLAN_REQ\n" +
+        "      ,NCLINE_D.IS_LETTER_DELETED\n" +
+        "      ,NCLINE_D.REFERENCE_DESIGNATOR\n" +
+        "      ,NCLINE_D.INVESTIGATION_MTSN\n" +
+        "      ,NCLINE_D.ATTACHMENT_GRP_INVESTIGATION\n" +
+        "      ,NCLINE_D.IS_INVEST_TEXT_REVISED\n" +
+        "      ,NCLINE_D.IS_INVEST_ATTACHMENT_REVISED\n" +
+        "      ,NCLINE_D.SPLIT_TO_NCNUMBER\n" +
+        "      ,NCLINE_D.NCLINE_D_PK\n" +
+        "      ,NCLINE_D.SUBTIER_SUPPLIER\n" +
+        "      ,NCLINE.DEFECT_CODE\n" +
+        "      ,NCLINE.PROCESS_CODE\n" +
+        "      ,NCLINE.LINE_QTY PREDES_QTY \n" +
+        "      ,NCLINE_CLS.PHYSICAL_QTY "        +
+        "  FROM NCLINE_D LEFT JOIN NCLINE ON NCLINE_D.NCSN = NCLINE.NCSN AND"
+                + " NCLINE_D.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT AND"
+                + " NCLINE_D.NC_LETTER = NCLINE.NC_LETTER"
+                + " INNER JOIN NCLINE_CLS ON NCLINE_D.NCSN = NCLINE_CLS.NCSN AND"
+                + " NCLINE_CLS.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT AND"
+                + " NCLINE_CLS.NC_LETTER = NCLINE.NC_LETTER AND"
+                + " NCLINE_CLS.LINE_NUMBER = NCLINE_D.LINE_NUMBER"
+                + " WHERE NCLINE_D.BUSINESS_UNIT= :BUSINESS_UNIT AND "
+                + "NCLINE_D.NCSN= :NCSN");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+         List<Object[]> qlist = query.list();
+         ArrayList<NcLineDDTO> nclineDRecords = new ArrayList<>();
+          for (Object item[] : qlist) {
+            NcLineDDTO obj = new NcLineDDTO();
+                    obj.setNcsn((Long)item[0]);
+                    obj.setNcLetter((String)item[1]);
+                    obj.setLineNumber((Long)item[2]);
+                    obj.setCauseCode((String) item[3]);
+                    obj.setDisposition((String)item[4]);
+                    obj.setLoginid((String)item[5]);
+                    obj.setLineQty((BigDecimal)item[6]);
+                    obj.setDispMtsn((Long)item[7]);
+                    obj.setDresp((String)item[8]);
+                    obj.setNdate((Date)item[9]);
+                    obj.setDispPn((String)item[10]);
+                    obj.setDispPnSn((String)item[11]);
+                    obj.setChildDocNcsn((Long)item[12]);
+                    obj.setNcLetterOrd((Long)item[13]);
+                    obj.setPopupComplete((String)item[14]);
+                    obj.setAttachmentGrp((Long)item[15]);
+                    obj.setBusinessUnit((String)item[16]);
+                    obj.setCostOfQuality((BigDecimal)item[17]);
+                    obj.setRevision((Long)item[18]);
+                    obj.setRouteCode((String)item[19]);
+                    obj.setIsPopupRevised((String)item[20]);
+                    obj.setIsAttachmentRevised((String)item[21]);
+                    obj.setDetailTaskPlanReq((String)item[22]);
+                    obj.setIsLetterDeleted((String)item[23]);
+                    obj.setReferenceDesignator((String)item[24]);
+                    obj.setInvestigationMtsn((Long)item[25]);
+                    obj.setAttachmentGrpInvestigation((Long)item[26]);
+                    obj.setIsInvestTextRevised((String)item[27]);
+                    obj.setIsAttachmentRevised((String)item[28]);
+                    obj.setSplitToNcnumber((String)item[29]);
+                    obj.setNclineDPk((Long)item[30]);
+                    obj.setSubtierSupplier((String)item[31]);
+                    obj.setDefectCode((String)item[32]);
+                    obj.setProcessCode((String)item[33]);
+                    obj.setPredispositionQty((Long) item[34]);
+                    obj.setClosureQty((Long)item[35]);
+                                    
+            nclineDRecords.add(obj);
+        }
+         
         return nclineDRecords;
     }
 
@@ -2067,7 +2157,7 @@ public class NonconformanceDAO extends BaseDAO {
                 }
 
                 if(dispCnt > 0) {
-                    List<NclineD> ncLinesD = getNclinesD(ncsn, businessUnit);
+                    List<NcLineDDTO> ncLinesD = getNclinesD(ncsn, businessUnit);
                     Criteria serialDisp = session.createCriteria(NcSerialDisp.class);
                     ncLinesD.forEach((ncLineD) -> {
                         NclineDHist nclineDHist = new NclineDHist();

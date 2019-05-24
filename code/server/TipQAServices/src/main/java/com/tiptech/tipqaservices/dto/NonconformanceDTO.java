@@ -1,4 +1,4 @@
-// LINT_TAG 20326333C994464EED76CAEEED68D96D2EFD9F23DC6E800F7FE03DF032821B7E
+// LINT_TAG A42A6EE263BA2CCF3BA12D8780DB4C69F69C4C60588AD8A179D524DBBA2FEFE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,8 +21,8 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
-import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
@@ -47,7 +47,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GCauseCodes> ncCauseCodes;
     private List<GDispCodes> ncPreDispCodes;
     private List<Ncline> nclines;
-    private List<NclineD> nclinesD;
+    private List<NcLineDDTO> nclinesD;
     private List<NclineC> nclinesCaCo;
     private List<NcTaskPlan> ncTaskPlan;
     private List<NclineCls> nclinesCls;
@@ -136,11 +136,11 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.ncCauseCodes = ncCauseCodes;
     }
 
-    public List<NclineD> getNclinesD() {
+    public List<NcLineDDTO> getNclinesD() {
         return nclinesD;
     }
 
-    public void setNclinesD(List<NclineD> nclinesD) {
+    public void setNcLinesD(List<NcLineDDTO> nclinesD) {
         this.nclinesD = nclinesD;
     }
 

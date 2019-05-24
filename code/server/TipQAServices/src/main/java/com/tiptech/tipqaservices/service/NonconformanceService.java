@@ -1,4 +1,4 @@
-// LINT_TAG 76650E597621AB76BB36D8475DA5993D32CFE618A1C826A006963E31E254A5F6
+// LINT_TAG E4D12BF3281DEFF801B78169B2502405A28D1EAEA7BC1E8E24561BFF81890BD6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -2661,8 +2662,8 @@ public class NonconformanceService {
         if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || "F".equals(nclineCaCo.getIsLetterDeleted()))) {
             found = true;
         } else {
-            List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
-            for(NclineD nclineD : nclinesD) {
+            List<NcLineDDTO> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+            for(NcLineDDTO nclineD : nclinesD) {
                 if(nclineD.getNcLetter().equals(req.getNcLetter())
                         && (nclineD.getIsLetterDeleted() == null || "F".equals(nclineD.getIsLetterDeleted()))) {
                     found = true;
@@ -2698,7 +2699,7 @@ public class NonconformanceService {
     public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
-        List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+        List<NcLineDDTO> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
         for (NclineD nclineD : nclinesD) {
             if(nclineD.getNcLetter().equals(req.getNcLetter())
                     && (nclineD.getIsLetterDeleted() == null || "F".equals(nclineD.getIsLetterDeleted()))) {
@@ -2750,7 +2751,7 @@ public class NonconformanceService {
 
         List<Ncline> nclines = getNclines(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<NclineC>  nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
-        List<NclineD>  nclinesD = nonconformanceDAO.getNclinesD(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<NcLineDDTO>  nclinesD = nonconformanceDAO.getNclinesD(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         nclinesD.forEach((ncLineD) -> {
             ncLineD.setLetterAndLine(ncLineD.getNcLetter()+String.valueOf(ncLineD.getLineNumber()));
         });
@@ -2770,7 +2771,7 @@ public class NonconformanceService {
 
         ncResponse.setNclines(nclines);
         ncResponse.setNclinesCaCo(nclinesCaCo);
-        ncResponse.setNclinesD(nclinesD);
+        ncResponse.setNcLinesD(nclinesD);
         ncResponse.setNclinesCls(nclinesCls);
 //        ncResponse.setSerialMaster(traceableElements);
 //        ncResponse.setSerialCreate(serialCreates);
@@ -3588,7 +3589,7 @@ public class NonconformanceService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
         List<String> dispositionList = new ArrayList<>();
         if(aNonconformance.getNcStatus().equals("WD")){
-            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            List<NcLineDDTO> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             if(!isNull(nclineDList) && !nclineDList.isEmpty()){
                 for(NclineD nclineD: nclineDList){
                     if(!isNullorEmpty(nclineD.getDisposition())){
@@ -3757,7 +3758,7 @@ public class NonconformanceService {
             return aNonconformance;
         }
 
-        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        List<NcLineDDTO> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineDList == null || nclineDList.isEmpty()){
             response.setMessage("NCLINE_D_IS_EMPTY");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -3998,7 +3999,7 @@ public class NonconformanceService {
         if(nclineCList == null || nclineCList.isEmpty()){
             insertIntoNclineCFromNcline(nclineList);
         }
-        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        List<NcLineDDTO> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineDList == null || nclineDList.isEmpty()){
             for(Ncline ncline: nclineList){
                 NcLetterRequestDTO req = new NcLetterRequestDTO();
@@ -4006,7 +4007,7 @@ public class NonconformanceService {
                 req.setBusinessUnit(ncline.getBusinessUnit());
                 req.setNcLetter(ncline.getNcLetter());
                 if (checkModifyNclineC(req).isModifiable()) {
-                    NclineD nclineD = new NclineD();
+                    NcLineDDTO nclineD = new NcLineDDTO();
                     insertIntoNclineDFromNcline(nclineD, ncline);
                     NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
                     if (nclineC != null && !isNullorEmpty(nclineC.getCaCode())) {
@@ -4058,7 +4059,7 @@ public class NonconformanceService {
         }
     }
 
-    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList, boolean insertNcSerialCls, BigDecimal totalPhysicalQty, boolean isNonSerializedNc) throws SQLException, IllegalAccessException, InvocationTargetException{
+    private void insertIntoNclineClsFromNclineD(List<NcLineDDTO> nclineDList, boolean insertNcSerialCls, BigDecimal totalPhysicalQty, boolean isNonSerializedNc) throws SQLException, IllegalAccessException, InvocationTargetException{
         boolean hasDisposition = false;
         long ncsn = 0;
         String businessUnit = null;
@@ -4213,7 +4214,7 @@ public class NonconformanceService {
 
         List<NclineD> nclineDListResponse = new ArrayList<>();
         List<NclineD> nclineDList = req.getNcLineDList();
-        List<NclineD> nclineDListFromDb = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+        List<NcLineDDTO> nclineDListFromDb = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
         if(!isNull(nclineDListFromDb)){
             nclineDListFromDb.forEach((nclineDFromDb) -> {
                 boolean found = false;
@@ -4516,7 +4517,7 @@ public class NonconformanceService {
             }
 
         } else if(nonconformance.getNcStatus().equals("WD")) {
-            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
+            List<NcLineDDTO> nclineDList = nonconformanceDAO.getNclinesD(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
             if(ncTypeHistObj.getApplyTaskPlanToEntireNc().equals("T")){
                 if("T".equals(nclineDList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineDList.get(0).getNcLetter()+"1")){
                      return false;
