@@ -1,4 +1,4 @@
-// LINT_TAG 64933B61939E3F1F198E8FF0F995F4B61BAAEF279DCA31CD085EAB08AF11CD2A
+// LINT_TAG 8801B7515651ABC17A50EC09595A99C98496DD93254724AC6CA283F1AC8AA4EC
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -610,8 +610,8 @@ class IpInspectInspectController extends IpInspectController {
         let plist = [];
         let p = this.measurementsValidation( this, rows );
         plist.push(p);
-        p = this.duplicateSnCheckValidation( this );
-        plist.push(p);
+        // p = this.duplicateSnCheckValidation( this );
+        // plist.push(p);
         return Promise.all(plist);
     }
 
@@ -752,7 +752,7 @@ class IpInspectInspectController extends IpInspectController {
         //Duplicate SN Check on Crit
         return new Promise( ( resolve, reject ) => {
             self.ipInspectInspectWarningData = [];
-            if ( self.inspectionData.ipRec.isSerialized == true ) {
+            if ( self.inspectionData.ipRec.isSerialized == 'T' ) {
                 if ( self.ipInspectInspectionGridData.length > 2 ) {
                     for ( var i = 0;i <= self.ipInspectInspectionGridData.length - 1;i++ ) {
                         for ( var a = 1;a < self.ipInspectInspectionGridData.length - 1;a++ ) {
@@ -1699,7 +1699,12 @@ class IpInspectInspectController extends IpInspectController {
 
         //Pass/Fail
         if (data.measurementType == "A") {
-            let dupRows = this.getEntriesForAttribute(data);
+            let dupRows = [];
+            for (let i = 0; i < this.ipInspectInspectionGridData.length;i++) {
+                if (this.ipInspectInspectionGridData[i].critCode == data.critCode) {
+                    dupRows.push(this.ipInspectInspectionGridData[i]);
+                }
+            }
             if (dupRows.length > 1) {
                 //one row per piece
                 if (dupRows.length == data.sampleSize) {
