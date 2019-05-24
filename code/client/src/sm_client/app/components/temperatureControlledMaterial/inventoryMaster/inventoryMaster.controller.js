@@ -1,4 +1,4 @@
-// LINT_TAG 157DFFA1CBE824CA613CB28678589BB2293A0C3992EF70A8A0E2138FE6A06D33
+// LINT_TAG 593DC668973D813EB834394F060868F69C75099AD7B7EE8A8D39ECF7B467F968
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -57,6 +57,7 @@ class InventoryMasterController extends ComponentController {
         this.dataService.getInvAndInInventoryStatuses({ "businessUnit": self.userData.businessUnit })
             .then(data => {
                 self.domain.activeStatuses = data.data.statuses.sort();
+                self.domain.defaultForNewStatus = data.data.defaultStatus;
             });
     }
 
@@ -350,8 +351,8 @@ class InventoryMasterController extends ComponentController {
     openRequalificationPrompt() {
         const self = this;
         this.dataService.getRequalificationData({
-            inventoryItemNumber: this.domain.currentSelectedIM.inventoryItemNumber,
-            businessUnit: this.userData.businessUnit
+            "inventoryItemNumber": this.domain.currentSelectedIM.inventoryItemNumber,
+            "businessUnit":        this.userData.businessUnit
         })
             .then((data) => {
                 self.domain.requalificationAttachmentGrp = data.data.attachmentGrp;

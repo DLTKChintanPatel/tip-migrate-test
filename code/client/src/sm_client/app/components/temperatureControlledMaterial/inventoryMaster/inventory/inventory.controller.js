@@ -1,4 +1,4 @@
-// LINT_TAG FC410E5ECE772A975524977E25F23BB44A654187FF310F734C587B9008B75C7
+// LINT_TAG 84AD2A058E94C73238EE3EEDD758914B1CFD75ECB8E718284E5505B6A3384C91
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -27,6 +27,7 @@ class inventoryController extends InventoryMasterController {
             self.memoEdited = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
+            self.record.inventoryStatus = this.domain.defaultForNewStatus;
             self.record.requalificationPerformed = 0;
             self.record.revision = 1;
             self.record.revisedBy = this.userData.loginId;
@@ -46,6 +47,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.requalificationPerformed = 0;
                 self.record.revision = 1;
                 self.record.revisedBy = this.userData.loginId;
+                self.record.inventoryStatus = this.domain.defaultForNewStatus;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
