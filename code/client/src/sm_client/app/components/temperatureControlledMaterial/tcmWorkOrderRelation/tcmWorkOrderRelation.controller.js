@@ -1,8 +1,9 @@
+// LINT_TAG 55C0310A883E79B761157D75C0673E5EC523BF0F793E26AF2994C17B64A2CF45
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import {getGridInstance} from '../../grid/grid.controller';
-import {openWorkOrderFindForm} from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { getGridInstance } from '../../grid/grid.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 // import * as jsPDF from 'jspdf';
 //import 'jspdf-autotable';
@@ -19,7 +20,8 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.mode = this.enums.FROM_MODE_BROWSE;
         this.timeout = $timeout;
         this.labelData = {};
-        
+        this.isScreenReadOnly = this.userData.menuAccessMap['TCMfrmWorkOrderRelation998'].accessType === "E" ? false : true;
+
         this.isCreatingNew = false;
 
         if (!this.vari) {
@@ -53,7 +55,7 @@ class TcmWorkOrderRelationController extends ComponentController {
     }
 
     // Grid Row Control (Navigation, Add, Delete)
-    prevRecord() {      
+    prevRecord() {
         if (this.domain.currentTcmWorkOrderGridResults && this.domain.currentTcmWorkOrderGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
@@ -61,7 +63,7 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.setBrowseModeButtonState();
     }
 
-    nextRecord() { 
+    nextRecord() {
         if (this.domain.currentTcmWorkOrderGridResults && this.domain.currentTcmWorkOrderGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentTcmWorkOrderGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
@@ -99,7 +101,7 @@ class TcmWorkOrderRelationController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -132,9 +134,9 @@ class TcmWorkOrderRelationController extends ComponentController {
                     // item.childWorkOrder = item.meta.childWorkOrder;
                     let originalChild = item.meta.childWorkOrder;
                     item.meta = {
-                        intent: 'D',
-                        childWorkOrder: originalChild
-                    }
+                        "intent":         'D',
+                        "childWorkOrder": originalChild
+                    };
                     itemIsUnchanged = false;
                 }
             }
@@ -144,11 +146,11 @@ class TcmWorkOrderRelationController extends ComponentController {
             if (item.parentWorkOrder === that.domain.currentSelectedRecord.parentWorkOrder &&
                 item.childWorkOrder === that.domain.currentSelectedRecord.childWorkOrder) {
                 if (itemIsUnchanged) {
-                    // This record is unchanged. So, remove it from originalGridData and add meta to buffer          
+                    // This record is unchanged. So, remove it from originalGridData and add meta to buffer
                     that.domain.currentBuffer.push({
                         ...that.domain.currentSelectedRecord,
-                        meta: {
-                            intent: 'D'
+                        "meta": {
+                            "intent": 'D'
                         }
                     });
                 }
@@ -169,8 +171,8 @@ class TcmWorkOrderRelationController extends ComponentController {
     // Cancel editing and restore data state before entering in edit mode
     cancelChange() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
-        if (this.domain.mode = this.enums.FROM_MODE_EDIT) {
-            datagrid.cancelEditData();   
+        if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
+            datagrid.cancelEditData();
         }
 
         this.domain.mode = this.enums.FROM_MODE_BROWSE;
@@ -187,19 +189,19 @@ class TcmWorkOrderRelationController extends ComponentController {
             let parent = this.domain.currentInputField.parentWorkOrder;
             let changedChild = this.domain.currentInputField.childWorkOrder;
             let params = {
-                parent: parent,
-                child: changedChild,
-                rStatus: 'A'
-            }
+                "parent":  parent,
+                "child":   changedChild,
+                "rStatus": 'A'
+            };
             this.dataService.validateTcmWorkOrderRelationData(params).then(result => {
                 let data = result.data;
                 if (data.message === null) {
                     // valid update. only uncommited change can be cancelled
                     let oldChildWorkOrder = that.domain.currentSelectedRecord.childWorkOrder;
                     let currentMeta = {
-                        intent: 'U',
-                        childWorkOrder: oldChildWorkOrder
-                    }
+                        "intent":         'U',
+                        "childWorkOrder": oldChildWorkOrder
+                    };
                     let updateIndex = null;
 
                     let updatedRecord = angular.copy(data.data);
@@ -207,23 +209,22 @@ class TcmWorkOrderRelationController extends ComponentController {
                     for (let prop in updatedRecord) {
                         that.domain.currentSelectedRecord[prop] = updatedRecord[prop];
                     }
-                    
 
                     for (let i = 0; i < that.domain.currentBuffer.length; i++) {
                         let item = that.domain.currentBuffer[i];
                         if (item.meta.intent === 'U' && item.childWorkOrder === oldChildWorkOrder) {
                             // This record was previously updated.
                             currentMeta = {
-                                intent: 'U',
-                                childWorkOrder: item.meta.childWorkOrder
-                            }
+                                "intent":         'U',
+                                "childWorkOrder": item.meta.childWorkOrder
+                            };
                             updateIndex = i;
                             break;
                         } else if (item.meta.intent === 'C' && item.childWorkOrder === oldChildWorkOrder) {
                             // Updating a record that was created now.
                             currentMeta = {
-                                intent: 'C'
-                            }
+                                "intent": 'C'
+                            };
                             updateIndex = i;
                             break;
                         }
@@ -232,16 +233,16 @@ class TcmWorkOrderRelationController extends ComponentController {
                     if (updateIndex != null) {
                         that.domain.currentBuffer[updateIndex] = {
                             ...updatedRecord,
-                            meta: currentMeta
-                        }
+                            "meta": currentMeta
+                        };
                     } else {
                         let updateObject = {
                             ...updatedRecord,
-                            meta: {
-                                intent: 'U',
-                                childWorkOrder: oldChildWorkOrder
+                            "meta": {
+                                "intent":         'U',
+                                "childWorkOrder": oldChildWorkOrder
                             }
-                        }
+                        };
                         that.domain.currentBuffer.push(updateObject);
                     }
                     that.domain.mode = that.enums.FROM_MODE_BROWSE;
@@ -255,31 +256,32 @@ class TcmWorkOrderRelationController extends ComponentController {
                     that.domain.currentInputField.childWorkOrder = angular.copy(that.domain.currentSelectedRecord.childWorkOrder);
                     $("#tcmWorkOrderChildInput").focus();
                 }
-            })
+            });
         } else if (this.domain.mode == this.enums.FROM_MODE_NEW) {
             // save NEWLY INSERTED data. validate new input. reload grid
             let parent = that.domain.currentInputField.parentWorkOrder;
             let child = that.domain.currentInputField.childWorkOrder;
             let params = {
-                parent : parent,
-                child  : child,
-                rStatus: 'A'
-            }
+                "parent":  parent,
+                "child":   child,
+                "rStatus": 'A'
+            };
             this.dataService.validateTcmWorkOrderRelationData(params).then(result => {
                 let data = result.data;
                 if (data.message === null) {
                     // save to domain buffer. get other datas from DS and push the other datas into the buffer
                     let createObject = {
                         ...data.data,
-                        meta: {
-                            intent: 'C'
+                        "meta": {
+                            "intent": 'C'
                         }
-                    }
+                    };
                     that.domain.currentBuffer.push(createObject);
                     that.Scope.$broadcast('NEW_QUERY');
                     that.domain.mode = that.enums.FROM_MODE_BROWSE;
                     that.isCreatingNew = false;
                     that.domain.setBrowseModeButtonState();
+                    that.domain.currentInputField.childWorkOrder = "";
                 } else {
                     let warningMessage = data.message;
                     that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
@@ -292,9 +294,9 @@ class TcmWorkOrderRelationController extends ComponentController {
                                     $("#tcmWorkOrderChildInput").focus();
                                 }
                             }
-                        })
+                        });
                 }
-            })
+            });
         }
     }
 
@@ -317,9 +319,9 @@ class TcmWorkOrderRelationController extends ComponentController {
                             that.domain.currentBuffer = [];
                             that.queryData();
                         }
-                    })
+                    });
             }
-        })
+        });
     }
 
     // clicked on CANCEL button
@@ -330,7 +332,6 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.currentBuffer = [];
         this.queryData();
     }
-
 
     // add a new record
     newRecord() {
@@ -372,7 +373,7 @@ class TcmWorkOrderRelationController extends ComponentController {
             keypressEvent.preventDefault();
             this.queryData();
         }
-    } 
+    }
 
     // when childWorkOrder input box is changed
     childWorkOrderChanged() {
@@ -385,9 +386,9 @@ class TcmWorkOrderRelationController extends ComponentController {
     printSheet() {
         if (!this.domain.currentInputField.parentWorkOrder) return;
         let params = {
-            parentWorkOrder: this.domain.currentInputField.parentWorkOrder,
-            rStatus: "A"
-        }
+            "parentWorkOrder": this.domain.currentInputField.parentWorkOrder,
+            "rStatus":         "A"
+        };
         let that = this;
         this.dataService.getWOYellowSheetMaterialInfo(params)
             .then(result => {
@@ -398,25 +399,25 @@ class TcmWorkOrderRelationController extends ComponentController {
                     formattedDate = formattedDate.toLocaleDateString('en-US');
                     that.labelData.printDate = formattedDate;
                     if (that.labelData['earliestNonCuredAt']) {
-                        that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", { hour12: false });
+                        that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", { "hour12": false });
                     }
                     that.labelData.children = that.labelData.children.map((item) => {
                         if (item['shelfExpiresAt']) {
-                            item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", { hour12: false });
+                            item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", { "hour12": false });
                         }
                         if (item['roomExpiresAt']) {
-                            item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", { hour12: false });
+                            item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", { "hour12": false });
                         }
                         return item;
-                    })
+                    });
 
                     let labelElement = angular.element('#wo-allocation-label')[0];
                     let opt = {
-                        margin: 0,
-                        filename: that.labelData.workOrder + '.pdf',
-                        image: { type: 'jpeg', quality: 1.0 },
-                        html2canvas: { scale: 2 },
-                        jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+                        "margin":      0,
+                        "filename":    that.labelData.workOrder + '.pdf',
+                        "image":       { "type": 'jpeg', "quality": 1.0 },
+                        "html2canvas": { "scale": 2 },
+                        "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
                     };
 
                     // Build PDF and output to new window
@@ -430,7 +431,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                             });
                     });
                 }
-            })
+            });
     }
 }
 

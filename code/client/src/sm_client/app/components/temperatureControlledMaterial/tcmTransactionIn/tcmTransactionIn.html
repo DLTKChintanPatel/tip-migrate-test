@@ -49,20 +49,20 @@
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
-                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
-                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
                         <button type="button" ng-click="vm.clearInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
                         <button type="button" ng-click="vm.reloadForInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || !vm.currentRecord.inventoryItemNumber">
+                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || !vm.currentRecord.inventoryItemNumber || vm.screenReadOnly">
                             <i class="fa fa-refresh">
                             </i>
                         </button>
@@ -76,7 +76,8 @@
             </span>
             <select class="form-control" ng-change="vm.inventoryStatusChanged()"
                 ng-options="type for type in vm.inventoryStatusList"
-                ng-model="vm.currentRecord.inventoryStatus">
+                ng-model="vm.currentRecord.inventoryStatus"
+                ng-disabled="vm.screenReadOnly">
             </select>
         </div>
     </div>
@@ -85,7 +86,7 @@
             <div class="equal-margin">
                 <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum"
-                    ng-change="vm.valueChanged($event,'toolNum')" />
+                    ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly" />
             </div>
         </div>
         <div class="col-md-4">
@@ -96,20 +97,20 @@
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
                         <button type="button" ng-click="vm.clearWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
                         <button type="button" ng-click="vm.reloadForWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'">
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly">
                             <i class="fa fa-refresh">
                             </i>
                         </button>
@@ -122,7 +123,7 @@
                 <font ng-hide="vm.currentRecord.transactionType == 'Inventory'" color="red">*</font>
             </span>
             <select class="form-control" ng-change="vm.allocationStatusChanged()"
-                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'"
+                ng-model="vm.currentRecord.allocationStatus" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly"
                 ng-options = "type for type in vm.allocationStatusList"
                 >
             </select>

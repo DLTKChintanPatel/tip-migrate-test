@@ -57,7 +57,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
             "inventoryItemNumber":              this.findForm.inventoryItemNumber,
             "lotCode":                          this.findForm.lotCode,
             "container":                        this.findForm.container,
-            "toolNumber":                       this.findForm.toolNumber,
+            "toolNum":                          this.findForm.toolNum,
             "inventoryStatus":                  this.findForm.inventoryStatus,
             "poNumber":                         this.findForm.poNumber,
             "dateOfInventory":                  this.findForm.dateOfInventory
@@ -125,7 +125,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'toolNumber',
+                "dataField": 'toolNum',
                 "caption":   lang.TOOL_NUMBER
             },
             {

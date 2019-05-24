@@ -1,4 +1,4 @@
-// LINT_TAG 58FE9C046955FD637FE510F13F75F18FA5C0EF42A11DECE507DA7BEAEA52FE53
+// LINT_TAG AD1AC26B5A06CA9C5D67E759C292F9A93BFF841F3A555F65BD1DFE10DB8AC477
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -236,7 +236,7 @@ class WorkOrderController extends MasterDataController {
                             self.skipSpecificRouting = true;
                             self.specificRoutingInit = false;
                             setTimeout(() => {
-                                this.isDataLoading = false; 
+                                this.isDataLoading = false;
                             }, 600);
                         }
                     });

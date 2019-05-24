@@ -1,4 +1,4 @@
-// LINT_TAG 33E309C25410816522A77797A20831C8613883469FEB0D7473A09F62E716F116
+// LINT_TAG B1185A27FEC719304C00124674595650AC64B7D0CE1EED381EC278AD25091926
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -567,7 +567,7 @@ class NonconformanceController extends ComponentController {
             };
             this.dataService.getNcRecord(request)
                 .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
+                    if (!data.data.message || data.data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
                         this.setHeaderInfo(data.data.ncRecord, scope);
                         this.ncscope.$broadcast('NC_RECORD_CHANGED');
@@ -746,9 +746,12 @@ class NonconformanceController extends ComponentController {
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
-            ncList[this.domain.currentNcRecordIndex] = row;
+            let index = ncList.indexOf(this.domain.getSelectedListRow());
+            if (index != -1) {
+                ncList[index] = row;
+            }
             this.domain.setNcList(ncList);
-            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
+            //            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
             this.domain.setSelectedListRow(row);
         }
     }
@@ -776,7 +779,7 @@ class NonconformanceController extends ComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            // this.domain.currentGridResults.push(row);
+            this.domain.currentGridResults.push(row);
             this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 9262C7360D020B076B46AAB8FE7D259829A2ACA58C28CBBA15B5CBEF9B80420F
+// LINT_TAG 9AF429D5A886861C4A8C6847C22D0E49056BACC0D1DD8B2E47F834ECF08743C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2327,6 +2327,85 @@ class ncDispositionController extends NonconformanceController {
         });
     }
 
+    openNcLetterModal() {
+        this.selectDispositionNcLetterContainer = this.enums.SELECT_DISPOSITION_NCLETTER_CONTAINER;
+        this.selectDispositionNcLetterGridConfig = this.getSelectNcLetterGridConfig();
+        this.ncLetterListGridData = this.ncData.viewLetterList;
+        angular.element( "#selectDispositionNcLetterModal" ).modal( 'show' );
+    }
+
+    getSelectNcLetterGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSelectDispositionNcLetterGridColumns(this.vari[0]);
+        gridConfig.height = 300;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    getSelectDispositionNcLetterGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disposition',
+                "caption":   lang.DESPOSITION_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disLongDesc',
+                "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'predispositionQty',
+                "caption":   lang.PREDISPOSION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption":   lang.DISPOSITION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'closureQty',
+                "caption":   lang.CLAUSER_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE,
+            },
+        ];
+        return columns;
+    }
+
+    closeLetterListModal() {
+        angular.element( "#selectDispositionNcLetterModal" ).modal( 'hide' );
+    }
     allocatedDeallocate () {
         angular.element( "#allocateDeallocate" ).modal( 'show' );
         this.traceGridConfig = this.getTraceGridConfig();
@@ -3453,7 +3532,7 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         // this.saveData();
                         if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
-                            super.unlockNc( this.ncRecord.ncsn );
+                            super.unlockNc(this.ncRecord.ncsn, true);
                         } else {
                             // this.updateMemosTextForLetter();
                         }
@@ -3475,7 +3554,7 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                             this.saveData( true );
-                            super.unlockNc( this.ncRecord.ncsn );
+                            super.unlockNc(this.ncRecord.ncsn, true);
                         }
                     }
                     doLogout = false;

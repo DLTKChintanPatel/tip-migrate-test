@@ -1,4 +1,4 @@
-// LINT_TAG 64933B61939E3F1F198E8FF0F995F4B61BAAEF279DCA31CD085EAB08AF11CD2A
+// LINT_TAG 4D0050542B5E5E9DDD3B2AE7E7F8D2CE77CB9EF0FD6BB832259DF7058747E8B2
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -129,12 +129,30 @@ class IpInspectInspectController extends IpInspectController {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        let rows = [];
+                        for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
+                            if (this.ipInspectInspectionGridData[i].critCode == this.selectedCriteria.critCode) {
+                                rows.push(this.ipInspectInspectionGridData[i]);
+                            }
+                        }
+                        this.validateCriteria(rows).then(data => {
+                            $log.info("data: ", data);
+                            var saveDefer = this.saveMultiRow(rows);
+                            saveDefer.then(() => {
                                 this.changeState();
+                            });
+                        }, reason => {
+                            $log.info("validateCriteria reason: ", reason);
+                            if (reason) {
+                                this.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         });
+                        // let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        // this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        //     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        //         this.changeState();
+                        //     }
+                        // });
                         break;
                     }
                 }
@@ -610,8 +628,8 @@ class IpInspectInspectController extends IpInspectController {
         let plist = [];
         let p = this.measurementsValidation( this, rows );
         plist.push(p);
-        p = this.duplicateSnCheckValidation( this );
-        plist.push(p);
+        // p = this.duplicateSnCheckValidation( this );
+        // plist.push(p);
         return Promise.all(plist);
     }
 
@@ -752,12 +770,12 @@ class IpInspectInspectController extends IpInspectController {
         //Duplicate SN Check on Crit
         return new Promise( ( resolve, reject ) => {
             self.ipInspectInspectWarningData = [];
-            if ( self.inspectionData.ipRec.isSerialized == true ) {
+            if ( self.inspectionData.ipRec.isSerialized == 'T' ) {
                 if ( self.ipInspectInspectionGridData.length > 2 ) {
-                    for ( var i = 0;i <= self.ipInspectInspectionGridData.length - 1;i++ ) {
-                        for ( var a = 1;a < self.ipInspectInspectionGridData.length - 1;a++ ) {
-                            if ( self.ipInspectInspectionGridData[i].critCode == self.ipInspectInspectionGridData[a].critCode ) {
-                                if ( self.ipInspectInspectionGridData[i].serialNumber == self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].piece != self.ipInspectInspectionGridData[a].piece ) {
+                    for ( let i = 0; i <= self.ipInspectInspectionGridData.length - 1; i++ ) {
+                        for ( let a = 1; a <= self.ipInspectInspectionGridData.length - 1; a++ ) {
+                            if ( self.ipInspectInspectionGridData[i].critCode == self.ipInspectInspectionGridData[a].critCode && i != a) {
+                                if ( self.ipInspectInspectionGridData[i].serialNumber && self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].serialNumber == self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].piece != self.ipInspectInspectionGridData[a].piece ) {
                                     self.ipInspectInspectWarningData.push( self.ipInspectInspectionGridData[i].serialNumber );
                                 }
                             }
@@ -1699,7 +1717,12 @@ class IpInspectInspectController extends IpInspectController {
 
         //Pass/Fail
         if (data.measurementType == "A") {
-            let dupRows = this.getEntriesForAttribute(data);
+            let dupRows = [];
+            for (let i = 0; i < this.ipInspectInspectionGridData.length;i++) {
+                if (this.ipInspectInspectionGridData[i].critCode == data.critCode) {
+                    dupRows.push(this.ipInspectInspectionGridData[i]);
+                }
+            }
             if (dupRows.length > 1) {
                 //one row per piece
                 if (dupRows.length == data.sampleSize) {

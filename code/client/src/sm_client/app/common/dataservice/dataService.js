@@ -1,4 +1,4 @@
-// LINT_TAG C286F50E988DCF8AD77151AED23F0BE61BB577B9CA72595A8F10DAAF9A7D10FB
+// LINT_TAG 9FFD5D7685BFEB03E639B630B5AA63E97AA1FA13BB1421A53C88F878343611CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -268,7 +268,7 @@ class DataService {
         this.xhr = 0;
         this.updateReponses(true);
     }
-    
+
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
     doSyncPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
@@ -7438,6 +7438,10 @@ class DataService {
 
     getSupplierData(params) {
         return this.doPut("/SupplierManagement/getSupplierData", params);
+    }
+
+    getRequalificationData(params) {
+        return this.doPut("tcm/getRequalificationData", params);
     }
 
     static factory($q, $http, restService) {

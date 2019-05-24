@@ -10,6 +10,7 @@ class viewTransactionsDomain {
 
     clear () {
         AP.set( this, {} );
+        this.pwAdmin = {};
         this.currentSelectedRecord = {};
         this.currentRecordIndex = 0;
         this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};

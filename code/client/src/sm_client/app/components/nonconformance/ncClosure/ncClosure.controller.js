@@ -1344,7 +1344,7 @@ class ncClosureController extends NonconformanceController {
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
                     if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
-                        super.unlockNc( this.ncRecord.ncsn );
+                        super.unlockNc(this.ncRecord.ncsn, true);
                     } else {
                         this.updateMemosTextForLetter();
                     }
@@ -1362,7 +1362,7 @@ class ncClosureController extends NonconformanceController {
                     super.cleanup();
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
-                        super.unlockNc( this.ncRecord.ncsn );
+                        super.unlockNc(this.ncRecord.ncsn, true);
                     }
                     doLogout = false;
                     break;
@@ -1380,6 +1380,86 @@ class ncClosureController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcClose' ).modal( 'show' );
+    }
+
+    openNcLetterModal() {
+        this.selectClosureNcLetterContainer = this.enums.SELECT_CLOSURE_NCLETTER_CONTAINER;
+        this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
+        this.ncLetterListGridData = this.ncData.viewLetterList;
+        angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
+}
+
+    getSelectNcLetterGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSelectClosureNcLetterGridColumns(this.vari[0]);
+        gridConfig.height = 300;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    getSelectClosureNcLetterGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disposition',
+                "caption":   lang.DESPOSITION_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disLongDesc',
+                "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'predispositionQty',
+                "caption":   lang.PREDISPOSION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption":   lang.DISPOSITION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'closureQty',
+                "caption":   lang.CLAUSER_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE,
+            },
+        ];
+        return columns;
+    }
+
+    closeLetterListModal() {
+        angular.element( "#selectClosureNcLetterModal" ).modal( 'hide' );
     }
 }
 

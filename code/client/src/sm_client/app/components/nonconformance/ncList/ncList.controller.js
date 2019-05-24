@@ -1,4 +1,4 @@
-// LINT_TAG F6A7EF122C17CD69AB994EC05B036166C725E01F9596A19836C8772ECA367598
+// LINT_TAG E3F851AAFF805956DAEEBBF145D7D4D29A859B01C2142C3061A8F2D271A58D5F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -92,6 +92,7 @@ class NcListController extends NonconformanceController {
         this.addCol = {};
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
+        this.addCol.limitToLevelOne = { "val": undefined, "display": "LIMIT_TO_LEVEL_ONE" };
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
@@ -308,7 +309,7 @@ class NcListController extends NonconformanceController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": false
+            "enabled": this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T'
         };
         gridConfig.paging = {
             "enabled": false
@@ -396,8 +397,10 @@ class NcListController extends NonconformanceController {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
+                if (self.domain.getNcData().ncsn == e.currentDeselectedRowKeys[0].ncsn) {
+                    self.domain.clear();
+                }
             }
-            self.domain.clear();
             self.setPhysAcctButtons(e);
         };
         gridConfig.onRowClick = (e) => {
@@ -526,7 +529,7 @@ class NcListController extends NonconformanceController {
                     "securityGroups": self.userData.securityGroups,
                     "siteCode":       self.userData.restrictSupplierSite,
                     "supplierNumber": self.userData.restrictSupplier,
-                    "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
+                    "isNcViewOnly":   rowData.isNcViewOnly
                 };
                 self.dataService.getNcRecord(request, hideLoadPanel)
                     .then(data => {
@@ -756,9 +759,8 @@ class NcListController extends NonconformanceController {
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
                 if ((!super.getGoingToState().includes("app.nonconformance"))) {
-                    let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
-                    if (selectedRows.length > 0) {
-                        super.unlockNc(selectedRows[0].ncsn);
+                    if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                        super.unlockNc(this.domain.getNcData().ncsn, true);
                     }
                 }
                 doLogout = false;
@@ -770,9 +772,8 @@ class NcListController extends NonconformanceController {
             case "tip:logout": {
                 $log.info("unloadHandler");
                 super.cleanup();
-                let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
-                if (selectedRows.length > 0) {
-                    super.unlockNc(selectedRows[0].ncsn);
+                if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                    super.unlockNc(this.domain.getNcData().ncsn, true);
                 }
                 doLogout = false;
                 break;

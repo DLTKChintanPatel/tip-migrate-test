@@ -5,6 +5,7 @@ import ViewTransactionsController from '../viewTransactions.controller'
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import JsBarcode from 'jsbarcode';
+import {setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
 class ViewTransactionsListController extends ViewTransactionsController {
     constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -43,6 +44,9 @@ class ViewTransactionsListController extends ViewTransactionsController {
             self.printTransactionReport();
         } );
 
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "SN");
+        });
     }
 
     updateGridRow(){
@@ -80,9 +84,48 @@ class ViewTransactionsListController extends ViewTransactionsController {
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+            //Conditional Formatting
+            let settings = {
+                "location": "after",
+                "widget": "dxButton",
+                "options": {
+                    "hint": self.vari[0].CONDITIONAL_FORMATTING,
+                    "disabled": true,
+                    "icon": "fa fa-dashboard",
+                    "onClick": function () {
+                        openConditionFormat();
+                    },
+                    "onInitialized": function (e) {
+                        self.getPwAdmin(e);
+                    },
+                }
+            };
+            e.toolbarOptions.items.unshift(settings);
         };
 
         return gridConfig;
+    }
+
+    getPwAdmin(e) {
+        const self = this;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'TCM'
+        };
+
+        this.dataService.getModuleSetupData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.pwAdmin = data.data.tcmPwadmin;
+                    self.timeout(() => {
+                        e.component.option({
+                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
+                        });
+                    }, 0);
+                }
+            });
     }
 
     queryData(params){

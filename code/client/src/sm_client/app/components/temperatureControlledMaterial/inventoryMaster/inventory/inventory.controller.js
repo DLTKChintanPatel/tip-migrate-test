@@ -1,4 +1,4 @@
-// LINT_TAG 1CC57898ABD7B3FBB34CD1D2CC93A61EA13EF2404BC2924760392CDBA8183E92
+// LINT_TAG E2D7FAE0F3ECBF2C135B862433A9E88550C7F3BA091085EF80FFE77F2BFE8972
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -27,8 +27,10 @@ class inventoryController extends InventoryMasterController {
             self.memoEdited = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
+            self.record.inventoryStatus = this.domain.defaultForNewStatus;
             self.record.requalificationPerformed = 0;
             self.record.revision = 1;
+            self.record.revisedBy = this.userData.loginId;
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
             self.formatForUi(self.record);
@@ -44,10 +46,15 @@ class inventoryController extends InventoryMasterController {
                 self.record.receivedBy = this.userData.loginId;
                 self.record.requalificationPerformed = 0;
                 self.record.revision = 1;
+                self.record.revisedBy = this.userData.loginId;
+                self.record.inventoryStatus = this.domain.defaultForNewStatus;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
                 self.getMemoText();
+                if (self.inventoryMasterAttachSettings) {
+                    self.inventoryMasterAttachSettings.attachmentGrp = self.record.attachmentGrp;
+                }
             }
         });
 
@@ -109,12 +116,11 @@ class inventoryController extends InventoryMasterController {
     viewInfoDrilldown() {
         let caption = this.vari[0].LOGIN_ID;
         let type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
-        let value = this.userData.loginId;
+        let value = this.record.revisedBy;
         if (!this.isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
+                "businessUnit":   this.record.businessUnit,
                 "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
@@ -140,6 +146,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.roomLifeMinutes = data.data.roomLifeMinutes;
                 self.record.requalificationLimit = data.data.requalificationLimit;
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
+                self.record.mslLevel = data.data.mslLevel;
                 if (self.record.shelfLifeWarningDays) {
                     self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7661938F721332547C420B1FF74897837352664FEB763996331A40E418C38984
+// LINT_TAG 4FBA6F8304FFEFBE8E49B74F6FDD37B3D8314491A25749CD6F4DAA33C66F7D7D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -584,7 +584,7 @@ class CorrectiveActionController extends ComponentController {
             canSave = true;
         }
 
-        if ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) {
+        if ( this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) {
             if ( this.Scope.canumber == "CA-NEW" ) {
                 canSave = true;
             }
@@ -596,7 +596,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canCreateCorrectiveAction () {
-        return ( this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) );
+        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) );
     }
 
     //no CA delete functionality
@@ -1061,7 +1061,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.caSubscriptionCasn && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+        return this.caSubscriptionCasn && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     warningClickOk () {
@@ -1274,7 +1274,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canCreateCaSubscription() {
-        if (!this.caSubscriptionModified && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
             if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
                 for (let row of this.caSubscriptionGridData) {
@@ -1290,7 +1290,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canDeleteCaSubscription() {
-        if (!this.caSubscriptionModified && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
             let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
             if ( dataGrid ) {
