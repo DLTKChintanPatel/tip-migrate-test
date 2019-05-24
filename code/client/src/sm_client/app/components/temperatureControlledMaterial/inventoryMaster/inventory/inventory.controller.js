@@ -50,6 +50,9 @@ class inventoryController extends InventoryMasterController {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
                 self.getMemoText();
+                if (self.inventoryMasterAttachSettings) {
+                    self.inventoryMasterAttachSettings.attachmentGrp = self.record.attachmentGrp;
+                }
             }
         });
 

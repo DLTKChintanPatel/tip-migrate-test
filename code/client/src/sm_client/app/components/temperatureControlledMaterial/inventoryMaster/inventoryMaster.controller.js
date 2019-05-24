@@ -118,7 +118,9 @@ class InventoryMasterController extends ComponentController {
             'attachmentGrp':       0,
             'viewingDoc':          false
         };
-        this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+        if (this.domain.requalificationAttachmentGrp) {
+            this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+        }
         this.setupAttachBars(this.requalificationAttachSettings);
     }
 
@@ -347,8 +349,40 @@ class InventoryMasterController extends ComponentController {
 
     openRequalificationPrompt() {
         const self = this;
+        this.dataService.getRequalificationData({
+            inventoryItemNumber: this.domain.currentSelectedIM.inventoryItemNumber,
+            businessUnit: this.userData.businessUnit
+        })
+            .then((data) => {
+                self.domain.requalificationAttachmentGrp = data.data.attachmentGrp;
+                self.requalificationAttachSettings.attachmentGrp = data.data.attachmentGrp ? data.data.attachmentGrp : 0;
+                self.getRequalificationMemoText(data.data.commentMtsn);
+            });
         self.domain.requalifiedBy = this.userData.loginId;
         angular.element('#requalification').modal('show');
+    }
+
+    getRequalificationMemoText(commentMtsn) {
+        this.memoEdited = false;
+        if (commentMtsn && commentMtsn > 0) {
+            let params = {
+                "rStatus":      'A',
+                "mtsn":         commentMtsn,
+                "moduleType":   'TCM',
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getMemo(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.scope.$emit('SET_WARNING_MESS', data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.requalificationCommentText = data.data.memoHtml;
+                    }
+                });
+        } else {
+            this.domain.requalificationCommentText = '';
+        }
     }
 
     openLoginIdFindForm() {
@@ -381,7 +415,8 @@ class InventoryMasterController extends ComponentController {
                 "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
                 "commentsMtsn":                   0,
                 "rStatus":                        'A',
-                "businessUnit":                   self.userData.businessUnit
+                "businessUnit":                   self.userData.businessUnit,
+                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
             },
             "commentText":    self.domain.requalificationCommentText,
             "commentUpdated": self.domain.requalificationCommentUpdated,
