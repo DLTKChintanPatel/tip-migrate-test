@@ -124,6 +124,7 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentLowerSelectedRecord = e.component.getSelectedRowsData()[0];
+            this.submitData.allocationStatus = this.domain.currentLowerSelectedRecord.allocationStatus;
             this.getExpireWarining(this.domain.currentLowerSelectedRecord);
         };
 

@@ -5,9 +5,10 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import viewTransactionsListComponent from './viewTransactionsList.component';
 import viewTransactionsListService from './viewTransactionsList.svc';
+import conditionalFormatting from './../../../common/conditionFormat/conditionFormat';
 
 let viewTransactionsList = angular.module('viewTransactionsList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', conditionalFormatting.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
