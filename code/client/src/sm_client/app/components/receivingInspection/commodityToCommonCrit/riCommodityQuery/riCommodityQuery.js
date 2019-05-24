@@ -1,4 +1,4 @@
-// LINT_TAG DE02BEEC6E1D9CB9C31974A1AB9743CDFCEF2FC09C80FAEACCDBFE0B9CD12CE2
+// LINT_TAG 73F50C075FAC39A5E0C5EB94DFEAF81117163D3D19C1B660883A8BE6A403FA1E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,18 +14,21 @@ import Grid from '../../../grid/grid';
 import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
 
 let ricommodityquery = angular.module('ricommodityquery', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable',commodityFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', commodityFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.ricommoditytocommonrelation.ricommodityquery', {
-                url: '/ricommodityquery',
-                template: '<ricommodityquery></ricommodityquery>'
+                "url":      '/ricommodityquery',
+                "template": '<ricommodityquery></ricommodityquery>',
+                "params":   {
+                    "accessType": null
+                }
             });
     })
-.directive('ricommodityquery', riCommodityQueryComponent)
-.factory('riCommodityQueryService', riCommodityQueryService.factory);
+    .directive('ricommodityquery', riCommodityQueryComponent)
+    .factory('riCommodityQueryService', riCommodityQueryService.factory);
 
 export default ricommodityquery;

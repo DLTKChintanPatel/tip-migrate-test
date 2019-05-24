@@ -1,4 +1,4 @@
-// LINT_TAG 5CA31E304420987E9E712964DC4381582A9ADDFFC9CCC3F2A51B59566902B46D
+// LINT_TAG 63F70B35E014D1EE4FDF2E7EB907DB0E55BC2CBD7A88162388C89BF03163BD25
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -13,7 +13,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.$compile = $compile;
         this.scope = $scope;
         this.riPartGroupToCommonCritListGridContainer = 'riPartGroupToCommonCritListGridContainer';
-        this.commonCritListGridContainer = 'commonCritListGridContainer'
+        this.commonCritListGridContainer = 'commonCritListGridContainer';
         this.dataService = dataService;
         this.queryInactiveCriterias = false;
         this.isScreenReadOnly = false;
@@ -21,9 +21,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.domain = ripartgrouptocommonrelationdomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "V"){
-            this.isScreenReadOnly = true
-        }
+        this.isScreenReadOnly = this.domain.accessType != 'E';
         this.originalGridData = [];
         this.riPartGroupToCommonCritListGridData = [];
         this.commonCritListGridData = [];
@@ -34,41 +32,39 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         this.gridcanupdate = !this.isScreenReadOnly;
         this.loadCommonCritList();
         var self = this;
-        $scope.$on('PART_GROUP_RECORD_CHANGED',function(event,arg){
+        $scope.$on('PART_GROUP_RECORD_CHANGED', function(event, arg) {
             self.loadCommonCritList();
         });
-
     }
 
     refreshMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.riPartGroupToCommonCritListGridData.slice(),
-            paginate: false
-        }); 
+            "store":    this.riPartGroupToCommonCritListGridData.slice(),
+            "paginate": false
+        });
     }
 
-    getActiveInactiveCriterias(){
+    getActiveInactiveCriterias() {
         this.loadCommonCritList();
     }
 
-    loadCommonCritList(){
+    loadCommonCritList() {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         let currentPartGroupCode = this.domain.getCurrentPartGroupData();
-        if(currentPartGroupCode){
-            let params ={
-                partGroup: currentPartGroupCode.partGroup,
-                businessUnit: this.userData.businessUnit
-            }
+        if (currentPartGroupCode) {
+            let params = {
+                "partGroup":    currentPartGroupCode.partGroup,
+                "businessUnit": this.userData.businessUnit
+            };
             this.riPartGroupToCommonCritService.getRIPartGroupToCommonCriteriaList(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     const modalElem = angular.element('#partGroupCritWarningModal');
                     modalElem.modal('show');
-                }
-                else{
-                    this.riPartGroupToCommonCritListGridData = data.partGrpToCommCritList
-                    this.originalGridData = angular.copy(data.partGrpToCommCritList)
+                } else {
+                    this.riPartGroupToCommonCritListGridData = data.partGrpToCommCritList;
+                    this.originalGridData = angular.copy(data.partGrpToCommCritList);
                     this.refreshMapSource();
                     this.relationDataEdited = false;
                     if (this.riPartGroupToCommonCritListGridData.length) {
@@ -76,30 +72,29 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         this.changeSelectedRow();
                     }
                 }
-            })
+            });
         }
     }
 
-
-    getPartGroupToCommonCritGridConfig(){
+    getPartGroupToCommonCritGridConfig() {
         const self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.riPartGroupToCommonCritService.getPartGroupToCommonCritListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
-            pageSize: 10
-        }
-        gridConfig['height'] = 500
+            "pageSize": 10
+        };
+        gridConfig['height'] = 500;
 
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": !self.isScreenReadOnly,
         };
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            superOnContentReady(e);   
+        gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
             let lastSelectedRow = self.currentSelectedRecord;
@@ -109,45 +104,45 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             } else if (lastSelectedRow) {
                 this.changeSelectedRow();
             }
-            if(!this.isScreenReadOnly ){
+            if (!this.isScreenReadOnly ) {
                 this.initDragging(e.element, this);
             }
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            this.mapSource.filter(filter ? filter: null);
-            this.mapSource.sort(sortOptions ? sortOptions:null);
+            this.mapSource.filter(filter ? filter : null);
+            this.mapSource.sort(sortOptions ? sortOptions : null);
             this.domain.partGroupCritList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
-            let self_ = this
-            if (filter || sortOptions){
+            let self_ = this;
+            if (filter || sortOptions) {
                 this.mapSource.load()
-                .done(function (items) {
-                    $log.info('My filtered datasource', items);
-                    
-                    self_.domain.partGroupCritList= items;
-                });
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+
+                        self_.domain.partGroupCritList = items;
+                    });
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (!this.relationDataEdited) {
                 this.currentSelectedRecord = e.data;
             }
             this.changeSelectedRow();
-        }
+        };
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
             e.rowElement.addClass('myRow').data('keyValue', e.key);
-        }
+        };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'critCode') {
                     col.cellTemplate = (container, options) => {
@@ -191,32 +186,32 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 };
             }
         };
-        return gridConfig;   
+        return gridConfig;
     }
-    
-    changeSelectedRow(){
+
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
         dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
     initDragging($gridElement, self) {
         $gridElement.find('.myRow').draggable({
-            cursor: "move",
-            helper: 'clone',
-            start: function(event, ui) {
-            var $originalRow = $(this),
-                $clonedRow = ui.helper;
-            var $originalRowCells = $originalRow.children(),
-                $clonedRowCells = $clonedRow.children();
-            for (var i = 0; i < $originalRowCells.length; i++)
-                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-            $clonedRow
-            .width($originalRow.width())
-            .addClass('drag-helper');
+            "cursor": "move",
+            "helper": 'clone',
+            "start":  function(event, ui) {
+                var $originalRow = $(this),
+                    $clonedRow = ui.helper;
+                var $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for (var i = 0; i < $originalRowCells.length; i++)
+                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+                $clonedRow
+                    .width($originalRow.width())
+                    .addClass('drag-helper');
             }
         });
         $gridElement.find('.myRow').droppable({
-            drop: function(event, ui) {
+            "drop": function(event, ui) {
                 let draggingRowKey = ui.draggable.data("keyValue");
                 let targetRowKey = $(event.target).data("keyValue");
                 let draggingIndex = null;
@@ -242,12 +237,12 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 changedCriterias.push(self.riPartGroupToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveRIPartGroupToCommonCritList(changedCriterias)
+                self.saveRIPartGroupToCommonCritList(changedCriterias);
             }
         });
     }
 
-    openCommonCritQueryModal(){
+    openCommonCritQueryModal() {
         this.gridDataCopyBeforeInserting = angular.copy(this.riPartGroupToCommonCritListGridData);
 
         this.multiSelectCommonCritFindForm = true;
@@ -255,12 +250,12 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         openCommonCriteriaFindForm(this, 'RI', true);
     }
 
-    clearFields(){
+    clearFields() {
         this.commonCritDescription = "";
         this.commonCritCode = "";
     }
 
-    closeCommonCritQueryModal(){
+    closeCommonCritQueryModal() {
         this.clearFields();
     }
 
@@ -288,7 +283,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             if (hasDuplicate) {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element('#partGroupCritWarningModal').modal('show');
-            } else if(!this.multiSelectCommonCritFindForm) {
+            } else if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
@@ -297,19 +292,19 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                 this.locationGridKey.rStatus = 'A';
                 this.locationGridKey.partGroup = this.domain.getCurrentPartGroupData().partGroup;
                 this.relationDataEdited = true;
-            } else { 
+            } else {
                 const newCriterias = [];
-                for(let i=0;i<selectedCriterias.length ; i++){
-                    let criteriaObj ={
-                        critCode: selectedCriterias[i].critCode,
-                        critDesc: selectedCriterias[i].critDesc,
-                        critCodeOrder: selectedCriterias[i].critCodeOrder,
-                        origBusinessUnit: selectedCriterias[i].businessUnit,
-                        businessUnit: this.userData.businessUnit,
-                        partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                        rStatus: "A"
-                    }
-                    newCriterias.push(criteriaObj)
+                for (let i = 0;i < selectedCriterias.length ; i++) {
+                    let criteriaObj = {
+                        "critCode":         selectedCriterias[i].critCode,
+                        "critDesc":         selectedCriterias[i].critDesc,
+                        "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                        "origBusinessUnit": selectedCriterias[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
+                        "partGroup":        this.domain.getCurrentPartGroupData().partGroup,
+                        "rStatus":          "A"
+                    };
+                    newCriterias.push(criteriaObj);
                 }
 
                 this.saveRIPartGroupToCommonCritList(newCriterias);
@@ -317,26 +312,25 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         }
     }
 
-    saveRIPartGroupToCommonCritData(){
-        this.saveRIPartGroupToCommonCritList([this.currentSelectedRecord]);
+    saveRIPartGroupToCommonCritData() {
+        this.saveRIPartGroupToCommonCritList([ this.currentSelectedRecord ]);
     }
 
-    saveRIPartGroupToCommonCritList(criteriaList){
-        if(criteriaList && criteriaList.length > 0){
+    saveRIPartGroupToCommonCritList(criteriaList) {
+        if (criteriaList && criteriaList.length > 0) {
             let params = {
-                partGrpToCommCritList: criteriaList,
-                partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                businessUnit: this.userData.businessUnit
-            }
+                "partGrpToCommCritList": criteriaList,
+                "partGroup":             this.domain.getCurrentPartGroupData().partGroup,
+                "businessUnit":          this.userData.businessUnit
+            };
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#partGroupCritWarningModal').modal('show');
+                } else {
+                    this.loadCommonCritList();
                 }
-                else{
-                    this.loadCommonCritList()
-                }
-            })
+            });
         }
     }
 
@@ -383,48 +377,44 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivatePartGroupToCommonCritData();
                 }
             });
     }
 
-    deactivatePartGroupToCommonCritData(){
+    deactivatePartGroupToCommonCritData() {
         let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
             crit.isDeleting = true;
-        })
-        if(selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
+        });
+        if (selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params = {
-                partGrpToCommCritList: selectedCriteriaRelationToBeDeactivated,
-                partGroup: this.domain.getCurrentPartGroupData().partGroup,
-                businessUnit: this.userData.businessUnit,
-            }
+                "partGrpToCommCritList": selectedCriteriaRelationToBeDeactivated,
+                "partGroup":             this.domain.getCurrentPartGroupData().partGroup,
+                "businessUnit":          this.userData.businessUnit,
+            };
             this.riPartGroupToCommonCritService.saveRIPartGroupToCommonCritData(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#partGroupCritWarningModal').modal('show');
+                } else {
+                    this.loadCommonCritList();
                 }
-                else{
-                    this.loadCommonCritList()
-                }
-            })
-        }
-        else{
-            
+            });
         }
     }
 
     addPartGroupCommonCrit() {
         const newPartGroupToCommonCrit = {
-            critCode: '',
-            critDesc: '',
-            passFailedRequired: false,
-            businessUnit: this.userData.businessUnit,
-            origBusinessUnit: this.userData.businessUnit,
-            partGroup: this.domain.getCurrentPartGroupData().partGroup,
+            "critCode":           '',
+            "critDesc":           '',
+            "passFailedRequired": false,
+            "businessUnit":       this.userData.businessUnit,
+            "origBusinessUnit":   this.userData.businessUnit,
+            "partGroup":          this.domain.getCurrentPartGroupData().partGroup,
         };
         this.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.refreshMapSource();
@@ -446,6 +436,5 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         }
     }
 }
-
 
 export default RiPartGroupToCommonCritController;

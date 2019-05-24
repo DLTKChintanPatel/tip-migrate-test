@@ -1,4 +1,4 @@
-// LINT_TAG 7731C1F59DFE568642E0124F89AC87C8E85C0B87BE2E9676031A28E22CDBEA2
+// LINT_TAG F6A7EF122C17CD69AB994EC05B036166C725E01F9596A19836C8772ECA367598
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -31,7 +31,6 @@ class NcListController extends NonconformanceController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
-        this.additionalColumns = [];
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -228,40 +227,81 @@ class NcListController extends NonconformanceController {
         return s1[1];
     }
 
-    clearGridColumnsToBase(dataGrid) {
-        if (this.ncListGridConfig && this.ncListGridConfig.columns) {
-            for (let i = (this.ncListGridConfig.columns.length - 1); i >= this.baseColumnCount; i--) {
-                dataGrid.deleteColumn(i);
-            }
-        }
-    }
-
     buildAdditionalGridColumns(self) {
         let dataGrid = getGridInstance(self.ncListGridContainer);
-        self.clearGridColumnsToBase(dataGrid);
 
-        let addon = [];
-        self.additionalColumns = [];
+        let addon;
         if (self.ncListGridData && self.ncListGridData[0] && self.ncListGridData[0].additionalFields) {
             addon = self.ncListGridData[0].additionalFields;
         }
-        for (let i = 0; i < addon.length; i++) {
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.vari[0][addon[i].displayName];
-            let column = {
-                "alignment": 'center',
-                "dataField": field,
-                "caption":   display
-            };
-            dataGrid.addColumn(column);
-            self.additionalColumns.push(column);
+        if (!addon) {
+            addon = [];
         }
+        let keepList = angular.copy(addon);
+        let visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols: ", visCols);
+
+        dataGrid.beginUpdate();
+        // clear additional data columns not used in the current data set
+        for (let i = visCols.length - 1; i >= 0; i--) {
+            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
+                continue;
+            }
+            let index = visCols[i].index;
+            let dispName = "";
+            if (visCols[i].name) {
+                dispName = visCols[i].name.substring(3);
+            }
+            let idx = keepList.findIndex( item => item.displayName === dispName );
+            if (idx < 0) {
+                // not found, remove column
+                dataGrid.deleteColumn(index);
+                $log.info("delete: ", index);
+            } else {
+                // found, leave it and remove entry from keepList as it's been used.
+                keepList.splice(idx, 1);
+            }
+        }
+        // correctly connect or add columns as needed.
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            // existing field?
+            let colopt = null;
+            colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+                //dataGrid.columnOption(index, 'added.dataField', field);
+                $log.info("connect columns: ", index, field);
+            } else {
+                let display = self.getVariMessage(addon[i].displayName);
+                let type = "string";
+                if (addon[i].name.includes("DATE")) {
+                    type = "datetime";
+                } else if (addon[i].name.includes("NUMBER")) {
+                    type = "number";
+                }
+                let column = {
+                    "name":      name,
+                    "alignment": 'center',
+                    "dataField": field,
+                    "dataType":  type,
+                    "caption":   display
+                };
+                dataGrid.addColumn(column);
+                $log.info("addColumn: ", column);
+            }
+        }
+
+        visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols after: ", visCols);
+        dataGrid.endUpdate();
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
-        self.baseColumnCount = gridConfig.columns.length;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -413,11 +453,10 @@ class NcListController extends NonconformanceController {
                 return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
             },
             "customSave": (e) => {
-                for (let additionalColumn of this.additionalColumns) {
-                    for (let i = e.columns.length - 1; i >= 0; i--) {
-                        if (additionalColumn.dataField === e.columns[i].dataField) {
-                            e.columns.splice(i, 1);
-                        }
+                // remove custom fields from save.
+                for (let i = 0; i < e.columns.length; i++) {
+                    if ( e.columns[i].name && e.columns[i].name.startsWith("AD-")) {
+                        e.columns.splice(i, 1);
                     }
                 }
                 return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, e);
@@ -648,7 +687,7 @@ class NcListController extends NonconformanceController {
     }
 
     isLowerThanWCL(rowData) {
-        if (rowData.ncStatus != 'WCL' && rowData.ncStatus != 'CLS') {
+        if (rowData && rowData.ncStatus != 'WCL' && rowData.ncStatus != 'CLS') {
             return true;
         }
         return false;

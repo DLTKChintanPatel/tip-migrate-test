@@ -1,4 +1,4 @@
-// LINT_TAG D12E64546C1B88C2960738355A871D80D7F6F2EBCE3AC11D2505EC5E7B820C57
+// LINT_TAG BA3BC3E65EC7E1DAE206489123731C0E9D16215A0B975DFC6DA210AB2B1DB2C6
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -73,7 +73,6 @@ class SourceListController extends SourceInspectionController {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.sourceListService.getListGridColumns(this.vari[0]);
-        this.baseColumnCount = gridConfig.columns.length;
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -194,31 +193,76 @@ class SourceListController extends SourceInspectionController {
         return gridConfig;
     }
 
-    clearGridColumnsToBase(dataGrid) {
-        if ( this.sourceListGridConfig && this.sourceListGridConfig.columns ) {
-            for ( let i = (this.sourceListGridConfig.columns.length - 1) ; i >= this.baseColumnCount ; i-- ) {
-                dataGrid.deleteColumn(i);
-            }
-        }
-    }
-
     buildAdditionalGridColumns(self) {
         let dataGrid = getGridInstance( self.sourceListGridContainer );
-        self.clearGridColumnsToBase(dataGrid);
 
-        let addon = [];
-        if ( self.siListGridData && self.siListGridData[0] && self.siListGridData[0].additionalFields ) {
+        let addon;
+        if (self.siListGridData && self.siListGridData[0] && self.siListGridData[0].additionalFields) {
             addon = self.siListGridData[0].additionalFields;
         }
-        for ( let i = 0; i < addon.length; i++ ) {
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.vari[0][addon[i].displayName];
-            dataGrid.addColumn({
-                "alignment": 'center',
-                "dataField": field,
-                "caption":   display
-            });
+        if (!addon) {
+            addon = [];
         }
+        let keepList = angular.copy(addon);
+        let visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols: ", visCols);
+
+        dataGrid.beginUpdate();
+        // clear additional data columns not used in the current data set
+        for (let i = visCols.length - 1; i >= 0; i--) {
+            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
+                continue;
+            }
+            let index = visCols[i].index;
+            let dispName = "";
+            if (visCols[i].name) {
+                dispName = visCols[i].name.substring(3);
+            }
+            let idx = keepList.findIndex( item => item.displayName === dispName );
+            if (idx < 0) {
+                // not found, remove column
+                dataGrid.deleteColumn(index);
+                $log.info("delete: ", index);
+            } else {
+                // found, leave it and remove entry from keepList as it's been used.
+                keepList.splice(idx, 1);
+            }
+        }
+        // correctly connect or add columns as needed.
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            // existing field?
+            let colopt = null;
+            colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+                //dataGrid.columnOption(index, 'added.dataField', field);
+                $log.info("connect columns: ", index, field);
+            } else {
+                let display = self.getVariMessage(addon[i].displayName);
+                let type = "string";
+                if (addon[i].name.includes("DATE")) {
+                    type = "datetime";
+                } else if (addon[i].name.includes("NUMBER")) {
+                    type = "number";
+                }
+                let column = {
+                    "name":      name,
+                    "alignment": 'center',
+                    "dataField": field,
+                    "dataType":  type,
+                    "caption":   display
+                };
+                dataGrid.addColumn(column);
+                $log.info("addColumn: ", column);
+            }
+        }
+
+        visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols after: ", visCols);
+        dataGrid.endUpdate();
     }
 
     loadSIListGrid(params) {
