@@ -1,4 +1,4 @@
-// LINT_TAG C9B31A71EC17DDD88DFD4CFEE007D4608CE67C2A99A6C33C3B666446A39842A8
+// LINT_TAG FE5A9E1AD01E763945C2144B59EA78935B724D3843A3CE5BA1E3089F0784A42C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
@@ -110,10 +110,15 @@ public class TCMCodeMaintenanceService {
         return new ResponseDTO<>(new TCMInventoryStatusDTO(e));
     }
 
-    public ResponseDTO create(TCMAllocationStatusDTO dto) {
+    public ResponseDTO create(TCMAllocationStatusDTO dto) throws Exception {
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
         );
+        
+        TCMAllocationStatus tcmAllocStatus = allocationStatusDAO.getTCMAllocationToCheckValidation(dto.getTitle(), dto.getDescription());
+        if(tcmAllocStatus != null) {
+            throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+        }
 
         if (!g.contains(dto.getBusinessUnit())) {
             throw new UnsupportedBusinessUnit("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());

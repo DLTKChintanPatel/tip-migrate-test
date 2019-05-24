@@ -7884,3 +7884,5 @@ VIEW_LETTER_LIST = View Letter List
 LINE_LETTER_DETAILS = Line/Letter Details
 LIMIT_TO_LEVEL_ONE = Limit to Level 1
 NC_FAIL_CHAIN_GROUP = Failure Chain
+A_DUPLICATE_RECORD_EXISTS_IN_DATABASE = A duplicate record already exists in the database.
+
