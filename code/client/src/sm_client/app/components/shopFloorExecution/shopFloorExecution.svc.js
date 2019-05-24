@@ -1,4 +1,4 @@
-// LINT_TAG F22912E5B3258392C454B59961BD09AD76A625496BA2EF1FA50F6420325A6EE
+// LINT_TAG AA78F3EEA06043977CDBF5B7B6FA77FF8CD936064C6846D5F5DEE84D6A70F766
 'use strict';
 import $log from 'hlog';
 
@@ -79,13 +79,22 @@ class ShopFloorExecutionService {
         return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
     }
 
-
     getOpListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'operationStatus',
-                "caption": lang.OPERATION_STATUS,
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang.OPERATION_STATUS,
                 "cellTemplate": function (container, options) {
                     if (options.data.ncFlagCount > 0) {
                         container.addClass('tip-red-background');
@@ -105,107 +114,98 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'stepOrder',
-                "caption": lang.STEP_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrderDesc',
-                "caption": lang.STEP_ORDER_DESC
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption": lang.OPERATION_CODE
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption": lang.OPERATION_METHOD
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stepOrderSub',
-                "caption": lang.SUB_STEP_ORDER
+                "caption":   lang.OPERATION_METHOD
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
-                "caption": lang.MFG_COMPLETION_QTY
+                "caption":   lang.MFG_COMPLETION_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyAccepted',
-                "caption": lang.ACCEPTED_QTY
+                "caption":   lang.ACCEPTED_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyScrap',
-                "caption": lang.SCRAPPED_QTY
+                "caption":   lang.SCRAPPED_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyNcr',
-                "caption": lang.NCR_QTY
+                "caption":   lang.NCR_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrderQty',
-                "caption": lang.TOTAL_QTY
+                "caption":   lang.TOTAL_QTY
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                visible:false,
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang.STEP_ORDER_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'preventIfPriorIncomplete',
-                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
-                allowEditing: false,
-                dataType: 'boolean',
-                width: 190,
-                calculateCellValue: function (data) {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+                "visible":   false,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'preventIfPriorIncomplete',
+                "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "width":              190,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlInspection',
-                "caption": lang.INSPECTION,
-                "dataType": 'boolean',
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang.INSPECTION,
+                "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlManufacturing',
-                "caption": lang.MANUFACTURING,
-                "dataType": 'boolean',
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang.MANUFACTURING,
+                "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlOsp',
-                "caption": lang.OSP,
-                "dataType": 'boolean',
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang.OSP,
+                "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'reworkStep',
-                "caption": lang.REWORK_STEP,
-                "dataType": 'boolean',
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
@@ -214,38 +214,38 @@ class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'reworkType',
-                "caption": lang.REWORK_TYPE
+                "caption":   lang.REWORK_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptCode',
-                "caption": lang.DEPARTMENT_CODE
+                "caption":   lang.DEPARTMENT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption": lang.WORK_CENTER
+                "caption":   lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationHours',
-                "caption": lang.OPERATION_HOURS
+                "caption":   lang.OPERATION_HOURS
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption": lang.ALTERNATE_OPERATION
+                "caption":   lang.ALTERNATE_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
-                "caption": lang.PRIORITY_OVERRIDE_TYPE
+                "caption":   lang.PRIORITY_OVERRIDE_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'reqSfeWitness',
-                "width": 140,
-                "caption": lang.SFE_OP_WITNESS_REQUIRED
+                "width":     140,
+                "caption":   lang.SFE_OP_WITNESS_REQUIRED
             }
         ];
         return columns;
@@ -255,57 +255,57 @@ class ShopFloorExecutionService {
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'stepOrder',
+                "alignment":    'center',
+                "dataField":    'stepOrder',
                 "allowEditing": false,
-                "visible": true,
-                "caption": lang.STEP_ORDER,
-                "cssClass": 'readonly'
+                "visible":      true,
+                "caption":      lang.STEP_ORDER,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'ulSerialNumber',
+                "alignment":    'center',
+                "dataField":    'ulSerialNumber',
                 "allowEditing": false,
-                "cssClass": 'readonly',
-                "caption": lang.UPPER_LEVEL_SERIAL_NUMBER,
-                "visible": isSerialized
+                "cssClass":     'readonly',
+                "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER,
+                "visible":      isSerialized
             },
             {
-                "alignment": 'center',
-                "dataField": 'ulLotCode',
+                "alignment":    'center',
+                "dataField":    'ulLotCode',
                 "allowEditing": false,
-                "cssClass": 'readonly',
-                "caption": lang.UPPER_LOT_CODE,
-                "visible": !isSerialized
+                "cssClass":     'readonly',
+                "caption":      lang.UPPER_LOT_CODE,
+                "visible":      !isSerialized
             },
             {
-                "alignment": 'center',
-                "dataField": 'llPartNumber',
+                "alignment":    'center',
+                "dataField":    'llPartNumber',
                 "allowEditing": false,
-                "cssClass": 'readonly',
-                "caption": lang.LOWER_LEVEL_PART_NUMBER
+                "cssClass":     'readonly',
+                "caption":      lang.LOWER_LEVEL_PART_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'partDesc',
+                "alignment":    'center',
+                "dataField":    'partDesc',
                 "allowEditing": false,
-                "cssClass": 'readonly',
-                "caption": lang.PART_DESCRIPTION
+                "cssClass":     'readonly',
+                "caption":      lang.PART_DESCRIPTION
             },
             {
-                "alignment": 'center',
-                "dataField": 'ulQuantity',
+                "alignment":    'center',
+                "dataField":    'ulQuantity',
                 "allowEditing": false,
-                "cssClass": 'readonly',
-                "caption": lang.QUANTITY
+                "cssClass":     'readonly',
+                "caption":      lang.QUANTITY
             },
             {
-                "alignment": 'center',
-                "dataField": 'llSerialNumber',
+                "alignment":    'center',
+                "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
-                "caption": lang.LOWER_LEVEL_SERIAL_NUMBER,
-                "lookup": {
-                    "dataSource": null,
+                "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
+                "lookup":       {
+                    "dataSource":    null,
                     "allowClearing": true
                 },
                 "cellTemplate": function (container, options) {
@@ -316,10 +316,10 @@ class ShopFloorExecutionService {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'lotCode',
+                "alignment":    'center',
+                "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
-                "caption": lang.LOT_CODE,
+                "caption":      lang.LOT_CODE,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.lotCode;
                     if (options.data.traceByLotCode === 'T') {
@@ -328,10 +328,10 @@ class ShopFloorExecutionService {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCode',
+                "alignment":    'center',
+                "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
-                "caption": lang.DATE_CODE,
+                "caption":      lang.DATE_CODE,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.dateCode;
                     if (options.data.traceByDateCode === 'T') {
@@ -340,10 +340,10 @@ class ShopFloorExecutionService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'heatCode',
+                "alignment":    'center',
+                "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
-                "caption": lang.HEAT_CODE,
+                "caption":      lang.HEAT_CODE,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.heatCode;
                     if (options.data.traceByHeatCode === 'T') {
@@ -352,10 +352,10 @@ class ShopFloorExecutionService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'receiverNumber',
+                "alignment":    'center',
+                "dataField":    'receiverNumber',
                 "allowEditing": userCanEdit,
-                "caption": lang.RECEIVER_NUMBER,
+                "caption":      lang.RECEIVER_NUMBER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.receiverNumber;
                     if (options.data.traceByReceiverNumber === 'T') {
@@ -364,10 +364,10 @@ class ShopFloorExecutionService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
+                "alignment":    'center',
+                "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
-                "caption": lang.WORK_ORDER,
+                "caption":      lang.WORK_ORDER,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.workOrder;
                     if (options.data.traceByWorkOrder === 'T') {
@@ -376,10 +376,10 @@ class ShopFloorExecutionService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'softwareCscName',
+                "alignment":    'center',
+                "dataField":    'softwareCscName',
                 "allowEditing": userCanEdit,
-                "caption": lang.SOFTWARE_NAME,
+                "caption":      lang.SOFTWARE_NAME,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.softwareCscName;
                     if (options.data.softwareRequired === 'T') {
@@ -388,10 +388,10 @@ class ShopFloorExecutionService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'softwareVersion',
+                "alignment":    'center',
+                "dataField":    'softwareVersion',
                 "allowEditing": userCanEdit,
-                "caption": lang.SOFTWARE_VERSION,
+                "caption":      lang.SOFTWARE_VERSION,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.softwareVersion;
                     if (options.data.softwareRequired === 'T') {
@@ -406,75 +406,75 @@ class ShopFloorExecutionService {
     getSpcDataEntryGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'piece',
+                "alignment":    'center',
+                "dataField":    'piece',
                 "allowEditing": false,
-                "visible": true,
-                "caption": lang.PIECE,
-                "cssClass": 'readonly'
+                "visible":      true,
+                "caption":      lang.PIECE,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'variable',
-                "dataType": 'number',
+                "alignment":    'center',
+                "dataField":    'variable',
+                "dataType":     'number',
                 "allowEditing": true,
-                "visible": true,
-                "caption": lang.VARIABLE
+                "visible":      true,
+                "caption":      lang.VARIABLE
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                "visible": true,
-                "caption": lang.REVISED_BY,
-                "cssClass": 'readonly'
+                "visible":      true,
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                "visible": true,
-                "dataType" : 'date',
-                "caption": lang.DATE_REVISED,
-                "cssClass": 'readonly'
+                "visible":      true,
+                "dataType":     'date',
+                "caption":      lang.DATE_REVISED,
+                "cssClass":     'readonly'
             },
         ];
         return columns;
     }
 
     getInvItemNumberGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'inventoryItemNumber',
-                caption: lang.INVENTORY_ITEM_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'shelfLifeExpirationDate',
-                dataType: 'date',
-                caption: lang.EXPIRATION_DATE
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
-            }
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'inventoryItemNumber',
+            "caption":   lang.INVENTORY_ITEM_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption":   lang.PART_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'shelfLifeExpirationDate',
+            "dataType":  'date',
+            "caption":   lang.EXPIRATION_DATE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "dataType":  'date',
+            "caption":   lang.DATE_REVISED
+        }
         ];
         return columns;
     }
@@ -490,5 +490,5 @@ class ShopFloorExecutionService {
     }
 }
 
-ShopFloorExecutionService.factory.$inject = ['dataService'];
+ShopFloorExecutionService.factory.$inject = [ 'dataService' ];
 export default ShopFloorExecutionService;

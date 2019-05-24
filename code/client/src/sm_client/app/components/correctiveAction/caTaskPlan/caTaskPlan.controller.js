@@ -1,4 +1,4 @@
-// LINT_TAG F477A231E25FFDFD9E648093EFC6811FA6B9ADAD80CB2EBF28014CAD74DE646D
+// LINT_TAG 89AF8C01196172EF20111887B702AF86CF5DC3734D0EE81BEE30AF894C25D7DE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -144,7 +144,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                         col.lookup = {
                             "dataSource": function (options) {
                                 var dataSourceConfiguration = {
-                                    store: self.letterList
+                                    "store": self.letterList
                                 };
                                 return dataSourceConfiguration;
                             },
@@ -345,18 +345,18 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     saveAndNavBack () {
-        if ( !this.isModified ) {
+        /*if ( !this.isModified ) {
             this.changeStateOnSaveOrCancel();
-        } else {
-            if ( this.validateRequiredFields () ) {
-                let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
-                dataGrid.saveEditData().then( () => {
-                    this.saveTaskPlans().then( () => {
-                        this.changeStateOnSaveOrCancel();
-                    } );
+        } else {*/
+        if ( this.validateRequiredFields () ) {
+            let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
+            dataGrid.saveEditData().then( () => {
+                this.saveTaskPlans().then( () => {
+                    this.changeStateOnSaveOrCancel();
                 } );
-            }
+            } );
         }
+        //}
     }
 
     cancelAndNavBack () {
