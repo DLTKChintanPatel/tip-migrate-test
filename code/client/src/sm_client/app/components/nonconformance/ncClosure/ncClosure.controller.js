@@ -1,4 +1,4 @@
-// LINT_TAG 1E6154CC2C41464E356A62796034E2AEB43197336F5DF2FD429088969B4EB5DE
+// LINT_TAG 33A82F7EDCDFB4545AC351AB5367D3F35B708BD3BB812C81CE245FB512BCCCE7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1429,7 +1429,7 @@ class ncClosureController extends NonconformanceController {
             {
                 "alignment": 'center',
                 "dataField": 'closureQty',
-                "caption":   lang.CLAUSER_QUANTITY,
+                "caption":   lang.CLOSURE_QUANTITY,
             },
             {
                 "alignment": 'center',
