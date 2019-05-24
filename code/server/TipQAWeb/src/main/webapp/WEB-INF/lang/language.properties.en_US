@@ -7873,8 +7873,8 @@ DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL = Display Advisory M
 INVALID_ASSET_NUMBER = Invalid Asset Number
 DUPLICATE_ASSET_NUMBER = Duplicate Asset Number
 REPLACED_BY_ASSET_NUMBER = Replaced by Asset Number
-ASSET_NUMBER_DESC = Asset Number DescNO_CH_TYPE_VIEWABLE = No CH Types are viewable.
-CLAUSER_QUANTITY = Clauser quantity
+ASSET_NUMBER_DESC = Asset Number Desc
+NO_CH_TYPE_VIEWABLE = No CH Types are viewable.
 DISPOSITION_QUANTITY = Disposition Quantity
 DISPOSITION_CODE = Disposition Code
 SELECT_DISPOSITION_NCLETTER_CONTAINER =  selectDispositionNcLetterContainer
@@ -7885,4 +7885,4 @@ LINE_LETTER_DETAILS = Line/Letter Details
 LIMIT_TO_LEVEL_ONE = Limit to Level 1
 NC_FAIL_CHAIN_GROUP = Failure Chain
 A_DUPLICATE_RECORD_EXISTS_IN_DATABASE = A duplicate record already exists in the database.
-
+CLOSURE_QUANTITY = Closure quantity
