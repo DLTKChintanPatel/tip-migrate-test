@@ -7881,4 +7881,4 @@ SELECT_DISPOSITION_NCLETTER_CONTAINER =  selectDispositionNcLetterContainer
 SELECT_CLOSURE_NCLETTER_CONTAINER = selectClosureNcLetterContainer
 NC_LETTER_LIST = Nc Letter List
 VIEW_LETTER_LIST = View Letter List
-
+LINE_LETTER_DETAILS = Line/Letter Details

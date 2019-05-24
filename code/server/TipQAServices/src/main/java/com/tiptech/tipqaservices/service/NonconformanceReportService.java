@@ -1,4 +1,4 @@
-// LINT_TAG 5BC2DD420E429DD949C5A308AD4B3DB22D9168479E396D0CB79295FED9DFA4AA
+// LINT_TAG DC6468396A03A7DCFB84E879786209845FAEC848BE257CC5C434DC2522FF44E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,6 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
@@ -289,8 +288,8 @@ public class NonconformanceReportService {
      }
      
      private void fillDispositionData(ArrayList<NcCreatePreDispReportDTO> dispositionData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
-         List<NcLineDDTO> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
-         for(NcLineDDTO ncLineD : nclinesD){
+         List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+         for(NclineD ncLineD : nclinesD){
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, ncLineD, reportLabels, "disposition");

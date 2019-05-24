@@ -1,4 +1,4 @@
-// LINT_TAG A42A6EE263BA2CCF3BA12D8780DB4C69F69C4C60588AD8A179D524DBBA2FEFE4
+// LINT_TAG 7BB5C4F1DFE5418ECDC420A87E4B88381AE0CFDD4794DB9631B78760CAAB5798
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
@@ -47,7 +48,8 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GCauseCodes> ncCauseCodes;
     private List<GDispCodes> ncPreDispCodes;
     private List<Ncline> nclines;
-    private List<NcLineDDTO> nclinesD;
+    private List<NclineD> nclinesD;
+    private List<NcLineDDTO> viewLetterList;
     private List<NclineC> nclinesCaCo;
     private List<NcTaskPlan> ncTaskPlan;
     private List<NclineCls> nclinesCls;
@@ -134,14 +136,6 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setNcCauseCodes(List<GCauseCodes> ncCauseCodes) {
         this.ncCauseCodes = ncCauseCodes;
-    }
-
-    public List<NcLineDDTO> getNclinesD() {
-        return nclinesD;
-    }
-
-    public void setNcLinesD(List<NcLineDDTO> nclinesD) {
-        this.nclinesD = nclinesD;
     }
 
     public List<NclineC> getNclinesCaCo() {
@@ -270,6 +264,22 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setDoNotLockRecord(boolean doNotLockRecord) {
         this.doNotLockRecord = doNotLockRecord;
+    }
+
+    public List<NclineD> getNclinesD() {
+        return nclinesD;
+    }
+
+    public void setNclinesD(List<NclineD> nclinesD) {
+        this.nclinesD = nclinesD;
+    }
+
+    public List<NcLineDDTO> getViewLetterList() {
+        return viewLetterList;
+    }
+
+    public void setViewLetterList(List<NcLineDDTO> viewLetterList) {
+        this.viewLetterList = viewLetterList;
     }
 
     @Override
