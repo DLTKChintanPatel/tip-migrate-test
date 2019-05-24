@@ -1,4 +1,4 @@
-// LINT_TAG 7EE5133A5514E3D0CDF24866CA143D64BE47C08E0F4AC3F06D0D3C885FA0BB54
+// LINT_TAG D8D645EC4326A4CC1E904620DB3E27497A520DA2B7BEFD8D528A9E21A9B5B080
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,7 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.mode = this.enums.FROM_MODE_BROWSE;
         this.timeout = $timeout;
         this.labelData = {};
-        this.isScreenReadOnly = this.userData.menuAccessMap['TCMfrmWorkOrderRelation998'] === "E" ? false : true;
+        this.isScreenReadOnly = this.userData.menuAccessMap['TCMfrmWorkOrderRelation998'].accessType === "E" ? false : true;
 
         this.isCreatingNew = false;
 
