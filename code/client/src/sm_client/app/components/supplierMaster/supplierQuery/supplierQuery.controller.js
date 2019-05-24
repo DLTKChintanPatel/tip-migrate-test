@@ -1,4 +1,4 @@
-// LINT_TAG ECC1802EBE592C0982A2A81D8D9ABE79AF4042C7A208A7E8008F3EBE2398AFF8
+// LINT_TAG AB43552AF3E9F1256EC5C556D8900656F34F42177F7240A2063EF95462450BA1
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -87,6 +87,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     getListGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
         gridConfig.editing = {
@@ -111,56 +112,56 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.smListGridContainer);
+            var dataGrid = getGridInstance(self.smListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0 && this.domain.currentRecordIndex == null) {
+            if (keys.length == 0 && self.domain.currentRecordIndex == null) {
                 e.component.selectRowsByIndexes(0);
-                this.smRowData = e.component.getSelectedRowsData(0)[0];
-                if (this.smRowData) {
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.setSmRecord(this.smRowData);
-                    super.setHeaderInfo(this.smRowData);
-                    this.domain.setCurrentSupplier(this.smRowData);
+                self.smRowData = e.component.getSelectedRowsData(0)[0];
+                if (self.smRowData) {
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.setSmRecord(self.smRowData);
+                    super.setHeaderInfo(self.smRowData);
+                    self.domain.setCurrentSupplier(self.smRowData);
                     super.getSupplierSites();
-                    this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
-                    this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A') ? false : true);
+                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
                 }
             }
 
-            if ( this.domain.currentRecordIndex != null) {
-                this.smRowData = this.smListGridData[this.domain.currentRecordIndex];
-                this.domain.setSmRecord(this.smRowData);
-                super.setHeaderInfo(this.smRowData);
-                this.domain.setCurrentSupplier(this.smRowData);
+            if ( self.domain.currentRecordIndex != null) {
+                self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
+                self.domain.setSmRecord(self.smRowData);
+                super.setHeaderInfo(self.smRowData);
+                self.domain.setCurrentSupplier(self.smRowData);
                 super.getSupplierSites();
-                this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
-                this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A') ? false : true);
-                this.changeSelectedRow();
+                self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                self.changeSelectedRow();
             } else {
-                this.firstLoad = false;
+                self.firstLoad = false;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.domain.dataEdited = false;
+            self.domain.dataEdited = false;
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.smRowData = e.data;
-            if (this.smRowData) {
+            self.smRowData = e.data;
+            if (self.smRowData) {
                 if (gridDoubleClick(e)) {
-                    this.navigateToGeneralTab(this.smRowData);
+                    self.navigateToGeneralTab(self.smRowData);
                 } else {
-                    this.domain.currentRecordIndex = this.smListGridData.indexOf(e.data);
-                    this.domain.setSmRecord(this.smRowData);
-                    this.domain.setCurrentSupplier(this.smRowData);
-                    this.domain.setSupplierSelected(true);
-                    $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
-                    this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
-                    this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A') ? false : true);
+                    self.domain.currentRecordIndex = self.smListGridData.indexOf(e.data);
+                    self.domain.setSmRecord(self.smRowData);
+                    self.domain.setCurrentSupplier(self.smRowData);
+                    self.domain.setSupplierSelected(true);
+                    $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
+                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
                 }
             }
         };
@@ -172,9 +173,9 @@ class SupplierQueryController extends SupplierMasterController {
         };
         gridConfig.stateStoring = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);
+            getToolBarConfig(e, self, self.smListGridContainer, self.smListGenericName, self.gridConfigList, self.vari[0]);
             //Add pivot grid button
-            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.smListGridData);
+            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.smListGridData);
         };
         return gridConfig;
     }
@@ -189,65 +190,46 @@ class SupplierQueryController extends SupplierMasterController {
         if (!addon) {
             addon = [];
         }
-        let keepList = angular.copy(addon);
-        let visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols: ", visCols);
+
+        let columns = self.supplierQueryService.getSupplierQueryGridColumnsT(self.vari[0]);
+        let state = dataGrid.state();
 
         dataGrid.beginUpdate();
-        // clear additional data columns not used in the current data set
-        for (let i = visCols.length - 1; i >= 0; i--) {
-            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
-                continue;
-            }
-            let index = visCols[i].index;
-            let dispName = "";
-            if (visCols[i].name) {
-                dispName = visCols[i].name.substring(3);
-            }
-            let idx = keepList.findIndex( item => item.displayName === dispName );
-            if (idx < 0) {
-                // not found, remove column
-                dataGrid.deleteColumn(index);
-                $log.info("delete: ", index);
-            } else {
-                // found, leave it and remove entry from keepList as it's been used.
-                keepList.splice(idx, 1);
-            }
-        }
-        // correctly connect or add columns as needed.
+
         for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            // existing field?
-            let colopt = null;
-            colopt = dataGrid.columnOption(name);
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
                 dataGrid.columnOption(index, 'dataField', field);
-                //dataGrid.columnOption(index, 'added.dataField', field);
-                $log.info("connect columns: ", index, field);
-            } else {
-                let display = self.getVariMessage(addon[i].displayName);
-                let type = "string";
-                if (addon[i].name.includes("DATE")) {
-                    type = "datetime";
-                } else if (addon[i].name.includes("NUMBER")) {
-                    type = "number";
-                }
-                let column = {
-                    "name":      name,
-                    "alignment": 'center',
-                    "dataField": field,
-                    "dataType":  type,
-                    "caption":   display
-                };
-                dataGrid.addColumn(column);
-                $log.info("addColumn: ", column);
             }
         }
-
-        visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols after: ", visCols);
         dataGrid.endUpdate();
     }
 
