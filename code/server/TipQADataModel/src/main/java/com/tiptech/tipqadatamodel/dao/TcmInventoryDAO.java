@@ -1,4 +1,4 @@
-// LINT_TAG 4F40E669AF59D46CF9401029C9392A12553F548DD3CC1C039298813231AD3A7E
+// LINT_TAG B455658043749E5D51359632E3366EE8301C620845057B6BF4673A169DCBE2B0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
@@ -892,6 +894,33 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setDateOfInventory(item.getDateOfInventory());
             row.setToolNumber(item.getToolNum());
             response.add(row);
+        }
+        return response;
+    }
+
+    @Transactional
+    public RequalificationDataResponseDTO getRequalificationData(RequalificationDataRequestDTO req) {
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("  SELECT ATTACHMENT_GRP, COMMENT_MTSN FROM TCM_INVENTORY_REQUALIFICATION \n");
+        sql.append("  WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber  \n");
+        sql.append("  AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("  ORDER BY DATE_OF_REQUALIFICATION DESC \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inventoryItemNumber", req.getInventoryItemNumber());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+
+        List<Object[]> queryResponse = query.list();
+        if (queryResponse.size() == 0) {
+            return null;
+        }
+        RequalificationDataResponseDTO response = new RequalificationDataResponseDTO();
+        Object[] data = queryResponse.get(0);
+        if(data[1] != null) {
+            response.setCommentMtsn(((BigDecimal) data[1]).longValue());
+        }
+        if(data[0] != null) {
+            response.setAttachmentGrp(((BigDecimal) data[0]).longValue());
         }
         return response;
     }
