@@ -365,7 +365,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
-        sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT \n");
+        sql.append("	G_ITEM_MASTER_EXT.REQUALIFICATION_LIMIT, \n");
+        sql.append("	G_ITEM_MASTER.MSL_LEVEL \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
         sql.append("LEFT JOIN G_VENDOR ON \n");
@@ -412,6 +413,11 @@ public class TcmInventoryDAO extends BaseDAO{
         if(item[9] != null) {
             result.setRequalificationLimit(((BigDecimal) item[9]).longValue());
         };
+
+        if (!isNull(item[10])) {
+            result.setMslLevel((String) item[10]);
+        }
+
         return result;
     }
     
@@ -834,7 +840,7 @@ public class TcmInventoryDAO extends BaseDAO{
         
         return results;
     }
-    
+
     boolean isNullOrEmpty(Object s) {
         return (isNull(s) || s == "");
     }
@@ -846,10 +852,10 @@ public class TcmInventoryDAO extends BaseDAO{
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
         Root<TcmInventory> root = criteria.from(TcmInventory.class);
-        
+
         final List<Predicate> predicates = new ArrayList<>(10);
         predicates.add(builder.in(root.get("businessUnit")).value(buList));
-        
+
         String inventoryItemNumber = req.getInventoryItemNumber();
         String lotCode = req.getLotCode();
         String container = req.getContainer();
@@ -857,7 +863,7 @@ public class TcmInventoryDAO extends BaseDAO{
         String inventoryStatus = req.getInventoryStatus();
         String poNumber = req.getPoNumber();
         Date dateOfInventory = req.getDateOfInventory();
-        
+
         if (!isNullOrEmpty(inventoryItemNumber)) {
             predicates.add(builder.in(root.get("inventoryItemNumber")).value(inventoryItemNumber));
         }
@@ -879,11 +885,11 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(dateOfInventory)) {
             predicates.add(builder.in(root.get("dateOfInventory")).value(dateOfInventory));
         }
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = null;
         queryResult = session.createQuery(criteria).getResultList();
-        
+
         for(TcmInventory item : queryResult) {
             TCMInventoryListFindFormRecordDTO row = new TCMInventoryListFindFormRecordDTO();
             row.setInventoryItemNumber(item.getInventoryItemNumber());
