@@ -1,4 +1,4 @@
-// LINT_TAG 69B499C818B2D620BF0D5620EA9037676B3855E02CA2E17E3C265E2651FC2DF5
+// LINT_TAG CCF7E021BED9E2FD13C1CCC72790A7C72E56E80E52513470FB15A9510644C7BF
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller'
@@ -77,7 +77,11 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         if( !this.record.allocStatus ) {
             let warningMessage = this.vari[0].ENTER_ALLOCATION_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
+        } else if (!this.record.desc) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
         }
         return false;
     }
@@ -101,7 +105,7 @@ class AllocationStatusFormViewController extends AllocationStatusController {
             let self = this;
             if(data.message){
                 let message = data.message;
-                let warningMessage = message;
+                let warningMessage = this.vari[0][message];
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.data){
                 let allocationStatusRecord = data.data;

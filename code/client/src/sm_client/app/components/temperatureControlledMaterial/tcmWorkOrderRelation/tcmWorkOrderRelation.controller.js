@@ -1,4 +1,4 @@
-// LINT_TAG 3881C9ADBC4C1D0B2FFC33B869E74EB00CBA8F4C5D66EDEF331D96945550EDC3
+// LINT_TAG 55C0310A883E79B761157D75C0673E5EC523BF0F793E26AF2994C17B64A2CF45
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -281,6 +281,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                     that.domain.mode = that.enums.FROM_MODE_BROWSE;
                     that.isCreatingNew = false;
                     that.domain.setBrowseModeButtonState();
+                    that.domain.currentInputField.childWorkOrder = "";
                 } else {
                     let warningMessage = data.message;
                     that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
