@@ -1,4 +1,4 @@
-// LINT_TAG 56C081D9A3F3EF54B852EB4CDF63372E1A98A72932A07D84C3760D4B387E417C
+// LINT_TAG 177AA591D418651413219A96EAC1AFB074B4438A9234B7FA10E4645168E9C88F
 'use strict';
 
 const AP = new WeakMap();
@@ -16,7 +16,7 @@ class MaterialAllocationDomain {
         this.currentUpperSelectedRecord = {};
         this.currentLowerSelectedRecord = {};
         this.allocCount = 0;
-        
+        this.isScreenReadOnly = false;
     }
 
     static factory() {
