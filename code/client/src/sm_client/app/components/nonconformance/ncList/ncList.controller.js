@@ -396,8 +396,10 @@ class NcListController extends NonconformanceController {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
+                if(self.domain.getNcData().ncsn == e.currentDeselectedRowKeys[0].ncsn) {
+                    self.domain.clear();
+                }
             }
-            self.domain.clear();
             self.setPhysAcctButtons(e);
         };
         gridConfig.onRowClick = (e) => {
@@ -526,7 +528,7 @@ class NcListController extends NonconformanceController {
                     "securityGroups": self.userData.securityGroups,
                     "siteCode":       self.userData.restrictSupplierSite,
                     "supplierNumber": self.userData.restrictSupplier,
-                    "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
+                    "isNcViewOnly":   rowData.isNcViewOnly
                 };
                 self.dataService.getNcRecord(request, hideLoadPanel)
                     .then(data => {
@@ -756,9 +758,8 @@ class NcListController extends NonconformanceController {
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
                 if ((!super.getGoingToState().includes("app.nonconformance"))) {
-                    let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
-                    if (selectedRows.length > 0) {
-                        super.unlockNc(selectedRows[0].ncsn);
+                    if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                        super.unlockNc(this.domain.getNcData().ncsn, true);
                     }
                 }
                 doLogout = false;
@@ -770,9 +771,8 @@ class NcListController extends NonconformanceController {
             case "tip:logout": {
                 $log.info("unloadHandler");
                 super.cleanup();
-                let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
-                if (selectedRows.length > 0) {
-                    super.unlockNc(selectedRows[0].ncsn);
+                if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                    super.unlockNc(this.domain.getNcData().ncsn, true);
                 }
                 doLogout = false;
                 break;

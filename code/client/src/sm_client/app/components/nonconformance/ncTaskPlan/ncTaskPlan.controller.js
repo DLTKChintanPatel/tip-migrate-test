@@ -1253,7 +1253,7 @@ class NcTaskPlanController extends NonconformanceController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
-                    super.unlockNc( this.ncRecord.ncsn );
+                    super.unlockNc(this.ncRecord.ncsn, true);
                 }
                 doLogout = false;
                 break;
@@ -1268,7 +1268,7 @@ class NcTaskPlanController extends NonconformanceController {
             case "tip:logout":
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-                    super.unlockNc( this.ncRecord.ncsn );
+                    super.unlockNc(this.ncRecord.ncsn, true);
                     this.saveTaskPlans( true, true );
                 }
                 doLogout = false;
