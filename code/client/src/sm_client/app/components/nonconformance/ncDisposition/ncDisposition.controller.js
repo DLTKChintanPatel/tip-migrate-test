@@ -1,4 +1,4 @@
-// LINT_TAG A3F035E3EA328213F31E64F98C5CAEB80AAD6F93DF86748DE7B4530A3E69424D
+// LINT_TAG 9262C7360D020B076B46AAB8FE7D259829A2ACA58C28CBBA15B5CBEF9B80420F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3204,9 +3204,9 @@ class ncDispositionController extends NonconformanceController {
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
                     }
-                    setTimeout( function () {
+                    if ( !this.autoAssignSerial ) {
                         self.updateQuantityBasedOnGrid();
-                    }, 0 );
+                    }
                     if ( notUpdateViews ) {
                         //empty block
                     } else {

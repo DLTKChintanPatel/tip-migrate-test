@@ -1,4 +1,4 @@
-// LINT_TAG D6F660854B695A117EB1458863FE39ACF725D22D08977C673A62E60E25057D2F
+// LINT_TAG 23D442039B924836191A4979EA01548D4B6D4BE3FE79A9CB107B2E2C4587069F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -895,7 +895,7 @@ class SpecificCriteriaController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  "date",
+                "dataType":  "datetime",
                 "caption":   lang.DATE_APPROVED
             },
             {
@@ -906,7 +906,7 @@ class SpecificCriteriaController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  "date",
+                "dataType":  "datetime",
                 "caption":   lang.DATE_COMPLETED
             },
             {
@@ -978,7 +978,7 @@ class SpecificCriteriaController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED,
                 "visible":   false,
             },

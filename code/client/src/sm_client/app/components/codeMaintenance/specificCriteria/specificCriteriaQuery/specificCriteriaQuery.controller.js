@@ -1,4 +1,4 @@
-// LINT_TAG 7224E50FE275E879ED9959D9C78B49CAB1A2A1CAF5E262B28DEFF6DFD8ED445
+// LINT_TAG D02F564751E6AACB82A558FA816720B84D55D98962234C3216AB658F6817B221
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -81,7 +81,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.dateRevised = null;
         this.specificcriteriadomain.queryObject.dateApproved = null;
         this.specificcriteriadomain.queryObject.dateCompleted = null;
-
+        this.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp = undefined,
+        this.specificcriteriadomain.queryObject.approved = undefined,
+        this.specificcriteriadomain.queryObject.completed = undefined,
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
@@ -89,28 +91,31 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
 
     performQuery() {
         let params = {
-            "critCode":         this.specificcriteriadomain.queryObject.critCode,
-            "operationCode":    this.specificcriteriadomain.queryObject.operationCode,
-            "stepOrderSub":     this.specificcriteriadomain.queryObject.stepOrderSub,
-            "partNumber":       this.specificcriteriadomain.queryObject.partNumber,
-            "defectLocation":   this.specificcriteriadomain.queryObject.defectLocation,
-            "customer":         this.specificcriteriadomain.queryObject.customer,
-            "revisedBy":        this.specificcriteriadomain.queryObject.revisedBy,
-            "skillLevel":       this.specificcriteriadomain.queryObject.skillLevel,
-            "stepOrder":        this.specificcriteriadomain.queryObject.stepOrder,
-            "processCode":      this.specificcriteriadomain.queryObject.processCode,
-            "partRevision":     this.specificcriteriadomain.queryObject.partRevision,
-            "refrenceLocation": this.specificcriteriadomain.queryObject.refrenceLocation,
-            "revisionRequired": (this.specificcriteriadomain.queryObject.revisionRequired == true || this.specificcriteriadomain.queryObject.revisionRequired == false) ? ((this.specificcriteriadomain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
-            "criteriaStatus":   this.specificcriteriadomain.queryObject.criteriaStatus,
-            "approvedBy":       this.specificcriteriadomain.queryObject.approvedBy,
-            "completedBy":      this.specificcriteriadomain.queryObject.completedBy,
-            "activeDeactive":   this.specificcriteriadomain.queryObject.activeDeactive ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit,
-            "critStatus":       this.specificcriteriadomain.queryObject.critStatus,
-            "dateRevised":      this.specificcriteriadomain.queryObject.dateRevised ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
-            "dateApproved":     this.specificcriteriadomain.queryObject.dateApproved ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
-            "dateCompleted":    this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted
+            "critCode":              this.specificcriteriadomain.queryObject.critCode,
+            "operationCode":         this.specificcriteriadomain.queryObject.operationCode,
+            "stepOrderSub":          this.specificcriteriadomain.queryObject.stepOrderSub,
+            "partNumber":            this.specificcriteriadomain.queryObject.partNumber,
+            "defectLocation":        this.specificcriteriadomain.queryObject.defectLocation,
+            "customer":              this.specificcriteriadomain.queryObject.customer,
+            "revisedBy":             this.specificcriteriadomain.queryObject.revisedBy,
+            "skillLevel":            this.specificcriteriadomain.queryObject.skillLevel,
+            "stepOrder":             this.specificcriteriadomain.queryObject.stepOrder,
+            "processCode":           this.specificcriteriadomain.queryObject.processCode,
+            "partRevision":          this.specificcriteriadomain.queryObject.partRevision,
+            "refrenceLocation":      this.specificcriteriadomain.queryObject.refrenceLocation,
+            "revisionRequired":      (this.specificcriteriadomain.queryObject.revisionRequired == true || this.specificcriteriadomain.queryObject.revisionRequired == false) ? ((this.specificcriteriadomain.queryObject.revisionRequired == true) ? "T" : "F") : undefined,
+            "criteriaStatus":        this.specificcriteriadomain.queryObject.criteriaStatus,
+            "approvedBy":            this.specificcriteriadomain.queryObject.approvedBy,
+            "completedBy":           this.specificcriteriadomain.queryObject.completedBy,
+            "activeDeactive":        this.specificcriteriadomain.queryObject.activeDeactive ? "A" : "I",
+            "businessUnit":          this.userData.businessUnit,
+            "critStatus":            this.specificcriteriadomain.queryObject.critStatus,
+            "prvntIfPriorCritIncmp": this.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp == true ? "T" : (this.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp == false ? 'F' : this.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp),
+            "approved":              this.specificcriteriadomain.queryObject.approved == true ? "T" : (this.specificcriteriadomain.queryObject.approved == false ? 'F' : this.specificcriteriadomain.queryObject.approved),
+            "completed":             this.specificcriteriadomain.queryObject.completed == true ? "T" : (this.specificcriteriadomain.queryObject.completed == false ? 'F' : this.specificcriteriadomain.queryObject.completed),
+            "dateRevised":           this.specificcriteriadomain.queryObject.dateRevised ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateRevised) : this.specificcriteriadomain.queryObject.dateRevised,
+            "dateApproved":          this.specificcriteriadomain.queryObject.dateApproved ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateApproved) : this.specificcriteriadomain.queryObject.dateApproved,
+            "dateCompleted":         this.specificcriteriadomain.queryObject.dateCompleted ? this.dateToFrmtDate(this.specificcriteriadomain.queryObject.dateCompleted) : this.specificcriteriadomain.queryObject.dateCompleted
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params).then(data =>{
             if (data.message) {

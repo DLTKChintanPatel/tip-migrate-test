@@ -1,4 +1,4 @@
-// LINT_TAG 777EEC8C53EDC0C3EADB2E521E3412D1A3C90CB435A1015F7E5376EC8E2B5E9A
+// LINT_TAG DD1F76EF3848344F5AA5CBE464D0793FBE774336C91B7456535AD6909FBBEEB1
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -253,7 +253,7 @@ class MDWorkOrderController extends MasterDataController {
         let params = {
             "businessUnit":    this.userData.businessUnit,
             "isNew":           false,
-            "workOrderRecord": this.domain.selectedListRow,
+            "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow)
         };
         this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
             if (data.data.message) {

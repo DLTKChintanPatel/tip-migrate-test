@@ -1,4 +1,4 @@
-// LINT_TAG DF31D9FCDE2C5384555BF9504FE56159E218D74DC2684B859D5591D57B5B4F93
+// LINT_TAG 60659A6492A799C88185D9F3C7FB06D8CD6664C8C5F7A8EFC5F74EAA63060B89
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -88,6 +88,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "classification":        this.ipcommoncriteriadomain.query.classification,
             "prvntIfPriorCritIncmp": this.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp == true ? "T" : (this.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp == false ? 'F' : this.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp),
             "approved":              this.ipcommoncriteriadomain.query.approved == true ? "T" : (this.ipcommoncriteriadomain.query.approved == false ? 'F' : this.ipcommoncriteriadomain.query.approved),
+            "completed":             this.ipcommoncriteriadomain.query.completed == true ? "T" : (this.ipcommoncriteriadomain.query.completed == false ? 'F' : this.ipcommoncriteriadomain.query.completed),
             "dateApproved":          this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
             "dateCompleted":         this.ipcommoncriteriadomain.query.dateCompleted ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateCompleted ) : this.ipcommoncriteriadomain.query.dateCompleted
         };
@@ -122,6 +123,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "classification":        "",
             "prvntIfPriorCritIncmp": undefined,
             "approved":              undefined,
+            "completed":             undefined,
             "revisionRequired":      undefined,
             "dateApproved":          null,
             "approvedBy":            "",

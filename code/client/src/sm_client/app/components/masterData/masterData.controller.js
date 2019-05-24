@@ -1,4 +1,4 @@
-// LINT_TAG CA62AFD84F6EE7C3938C30DCB960CE3F90759C46E10D1770A5CF6574D15209A9
+// LINT_TAG 8E26387B2548E74DF7A545F659388CDC53B52F98321C0C044553779903A56BAC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,7 +20,6 @@ class MasterDataController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
     }
 
     workOrderScreen () {
@@ -71,6 +70,4 @@ class MasterDataController extends ComponentController {
         return newElem;
     }
 }
-
-
 export default MasterDataController;
