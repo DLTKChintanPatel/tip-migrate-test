@@ -108,6 +108,24 @@ public class NcSQMListDTO {
     private BigDecimal ncPnCost;
     private BigDecimal partExtendedCost;
     private String workCenter;
+    private String ncFailChain;
+    private Long ncFailChainLvl;
+
+    public void setNcFailChain(String ncFailChain) {
+        this.ncFailChain = ncFailChain;
+    }
+
+    public void setNcFailChainLvl(Long ncFailChainLvl) {
+        this.ncFailChainLvl = ncFailChainLvl;
+    }
+
+    public String getNcFailChain() {
+        return ncFailChain;
+    }
+
+    public Long getNcFailChainLvl() {
+        return ncFailChainLvl;
+    }
 
     public String getNcSupplier() {
         return ncSupplier;
