@@ -1,4 +1,4 @@
-// LINT_TAG 2F204BDF9E731796EF20C563D4545AF59B76EFF71CD931E35F8D81E4A2A3CBF0
+// LINT_TAG 43F1435F0AB19D3F8834E4023BC52E034694170A1CEB6DB71C553B654A0A14C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4022,6 +4022,7 @@ public class InspectionService {
                             null,
                             null,
                             null,
+                            null,
                             false);
             if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
                 ipCommonCriteria = ipCommonCriteriaList.get(0);
@@ -4039,6 +4040,7 @@ public class InspectionService {
                     criteriaDAO.queryIpCommonCriteriaList(
                             businessUnitList,
                             requestData.getCritCode(),
+                            null,
                             null,
                             null,
                             null,

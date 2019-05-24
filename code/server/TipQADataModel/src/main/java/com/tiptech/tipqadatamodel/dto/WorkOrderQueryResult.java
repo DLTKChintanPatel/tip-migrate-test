@@ -1,3 +1,4 @@
+// LINT_TAG 7F2E2A0C3DC8212FA42AF57D0CCA0950D84D2DD150468FDF03C4845049C8A076
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -59,7 +61,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
-    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModifiedRouting;
     private Long routeRev;

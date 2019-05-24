@@ -1,4 +1,4 @@
-// LINT_TAG BA7B152F4CCF61D766AE1241BE9682195B860AD402651ECAC30D682098A7D1F3
+// LINT_TAG 4DD9253F74D300B5C204BD4B1C8BA3C60B846DF4EB2F6219DD70008D7DF3ED9D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -21,7 +21,7 @@ public class SnTransCurr  extends DomainBase {
      protected long snsn;
      protected String serialnum;
      protected String operator;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date opdatetime;
      protected String partNumber;

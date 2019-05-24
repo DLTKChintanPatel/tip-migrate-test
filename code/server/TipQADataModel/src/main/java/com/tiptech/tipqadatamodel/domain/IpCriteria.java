@@ -1,4 +1,4 @@
-// LINT_TAG 6E19CDCCD5266C0F6E66406A6A5C01B232E0C1A7263D5E075666C50F5C452264
+// LINT_TAG 4C3AA4885D6F43425C0701DDFBD11D443AEA392AEA61A321F972C6C770648A7B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -28,7 +28,7 @@ public class IpCriteria extends DomainBase implements IpCriteriaIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date critDate;
      private String whoModified;

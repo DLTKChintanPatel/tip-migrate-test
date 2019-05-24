@@ -1,4 +1,4 @@
-// LINT_TAG 2DB21929CE7AC574BDF35324317F74413AC7FB21824832B8BBA60ECE8C3699DD
+// LINT_TAG A5A8708F61529A87AB01464585423187FF3B2DC609718C23AB97254BED35BE83
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2089,6 +2089,23 @@ public class InspectionDAO extends BaseDAO {
                 sb.append( "         AND (CUSTOMER_NUMBER = :customerNumber)\n" );
             }
         }
+        if(!isNullorEmpty(request.getPrvntIfPriorCritIncmp())) {
+            sb.append( "         AND (PRVNT_IF_PRIOR_CRIT_INCMP = :prvntIfPriorCritIncmp)\n" );
+        }
+        if(!isNullorEmpty(request.getApproved())) {
+            if("T".equals(request.getApproved())) {
+                sb.append( " AND (DATE_APPROVED IS NOT NULL)\n" );
+            } else if("F".equals(request.getApproved())) {
+                sb.append( " AND (DATE_APPROVED IS NULL)\n" ); 
+            }
+        }
+        if(!isNullorEmpty(request.getCompleted())) {
+            if("T".equals(request.getCompleted())) {
+                sb.append( " AND (DATE_COMPLETED IS NOT NULL)\n" );
+            } else if("F".equals(request.getCompleted())) {
+                sb.append( " AND (DATE_COMPLETED IS NULL)\n" ); 
+            }
+        }
         sb.append( "         AND (BUSINESS_UNIT IN (:buList))\n" );
 //        sb.append("  AND (CRIT_STATUS = :activeDeactive)\n" );
 //                    "         AND ( (DATE_APPROVED >= :dateApprovedFrom) AND (DATE_APPROVED < :dateApprovedTo))\n" +
@@ -2166,6 +2183,9 @@ public class InspectionDAO extends BaseDAO {
         if(request.getDateRevised()!= null){
             query.setParameter( "dateRevisedFrom", request.getDateRevised());
             query.setParameter( "dateRevisedTo", dateUtils.addDay(request.getDateRevised(), 1));
+        }
+        if(!isNullorEmpty(request.getPrvntIfPriorCritIncmp())) {
+            query.setParameter( "prvntIfPriorCritIncmp", request.getPrvntIfPriorCritIncmp());
         }
 //        query.setParameter( "activeDeactive", request.getActiveDeactive());
         GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();

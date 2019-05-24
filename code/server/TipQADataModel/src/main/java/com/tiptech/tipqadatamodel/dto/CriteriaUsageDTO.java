@@ -1,3 +1,4 @@
+// LINT_TAG E3B33C88070FDD8963F6A25609B1218308DB0180DF742F85BE01C74AB9FE01BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,10 +22,10 @@ public class CriteriaUsageDTO {
     private String partNumber;
     private String critCode;
     private Long critRev;
-    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompleted;
-    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateInsp;
     private String operationCode;

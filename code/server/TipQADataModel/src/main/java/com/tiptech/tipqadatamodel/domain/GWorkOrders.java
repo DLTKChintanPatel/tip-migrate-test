@@ -1,4 +1,4 @@
-// LINT_TAG 228CD6E3B01294EFB497562A3E9BF904574646E1FC46B83FC7FA085926A9171A
+// LINT_TAG CD2D532FE612BABCC71C0ABCD1CD27F5CD86FF5452A2CF589A815B0A4F66D1E7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -56,7 +57,7 @@ public class GWorkOrders  extends DomainBase {
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
-    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModifiedRouting;
     private Long routeRev;

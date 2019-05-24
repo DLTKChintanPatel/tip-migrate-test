@@ -1,3 +1,4 @@
+// LINT_TAG 30A9FC64DC44115B8FD196A54308ABB2B5CDE8093BE41EA8B893287C9C25E594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +49,9 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private Date dateCompleted;
     private String processCode;
     private String activeDeactive;
+    private String prvntIfPriorCritIncmp;
+    private String approved;
+    private String completed;
 
     public String getCritCode() {
         return critCode;
@@ -224,7 +228,29 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     public void setDateCompleted(Date dateCompleted) {
         this.dateCompleted = dateCompleted;
     }
-    
-    
+
+    public String getPrvntIfPriorCritIncmp() {
+        return prvntIfPriorCritIncmp;
+    }
+
+    public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp) {
+        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+    }
+
+    public String getApproved() {
+        return approved;
+    }
+
+    public void setApproved(String approved) {
+        this.approved = approved;
+    }
+
+    public String getCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(String completed) {
+        this.completed = completed;
+    }
     
 }
