@@ -1,4 +1,4 @@
-// LINT_TAG 12FACC190267B731451B73DD54DA43C7F5D8C7E89D22236A0397913952F5B47
+// LINT_TAG 9B283BA1865B659ADA8C83A7AB9C65586314FD2C75C173839646041536BDC119
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -108,7 +108,12 @@ public class TCMWORelationsService {
             if (!Objects.isNull(relation)) {
                 throw new Conflict("The target combination already exists");
             }
-
+            final TCMWORelation children = relationDAO.getRelationByChildName(child);
+            
+            if(!Objects.isNull(children)) {
+                throw new Conflict("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
+            }
+            
             result.setParent(parentWorkOrder);
             result.setChild(childWorkOrder);
             result.setActive("A");
