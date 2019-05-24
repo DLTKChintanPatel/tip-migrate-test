@@ -1,4 +1,4 @@
-// LINT_TAG 984F1B3A200E7D84591A051D1B8AFD3522EFCDB0F6C1669805F3D725B987F0D3
+// LINT_TAG C368EB58A07FE818C05239142484FCDAA344EB2FFB9EF8D902A3B5E1E3AFBBA6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5048,6 +5048,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     dismissPushUpdate() {
         angular.element('#sfeModal').modal('hide');
+    }
+
+    isInspectionTabActive() {
+        let isActive = this.$state.current.name.includes('app.shopfloorexecution.sfetestinspect');
+        return isActive;
     }
 }
 
