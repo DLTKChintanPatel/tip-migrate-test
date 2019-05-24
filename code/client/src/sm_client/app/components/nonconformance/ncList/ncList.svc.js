@@ -417,6 +417,16 @@ class ncListService {
                 dataField: 'customerNcnumber',
                 caption: lang.CUSTOMER_NC_NUMBER
             },
+            {
+                alignment: 'center',
+                dataField: 'ncFailChain',
+                caption: lang.FAIL_CHAIN
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncFailChainLvl',
+                caption: lang.FAIL_CHAIN_LEVEL
+            }
         ];
         return columns;
     }

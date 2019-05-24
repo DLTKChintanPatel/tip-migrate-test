@@ -558,6 +558,9 @@ class QueryBuilderController extends ComponentController {
             if ( this.qbContext.addCol.showTrace ) {
                 params.showTrace = this.qbContext.addCol.showTrace.val;
             }
+            if ( this.qbContext.addCol.limitToLevelOne ) {
+                params.limitToLevelOne = this.qbContext.addCol.limitToLevelOne.val;
+            }
             if ( this.qbContext.addCol.radio && this.qbContext.addCol.radio.model ) {
                 params.radioChoice = this.qbContext.addCol.radio.model;
             }
