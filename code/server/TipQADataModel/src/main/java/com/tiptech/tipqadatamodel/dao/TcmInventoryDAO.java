@@ -1,4 +1,4 @@
-// LINT_TAG B455658043749E5D51359632E3366EE8301C620845057B6BF4673A169DCBE2B0
+// LINT_TAG D63D37958B5823482F2DA2E863BEA25A6F9FC6CB9296B3F433173E4DA2125A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -859,7 +859,7 @@ public class TcmInventoryDAO extends BaseDAO{
         String inventoryItemNumber = req.getInventoryItemNumber();
         String lotCode = req.getLotCode();
         String container = req.getContainer();
-        String toolNumber = req.getToolNumber();
+        String toolNum = req.getToolNum();
         String inventoryStatus = req.getInventoryStatus();
         String poNumber = req.getPoNumber();
         Date dateOfInventory = req.getDateOfInventory();
@@ -873,8 +873,8 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(container)) {
             predicates.add(builder.in(root.get("container")).value(container));
         }
-        if (!isNullOrEmpty(toolNumber)) {
-            predicates.add(builder.in(root.get("toolNumber")).value(toolNumber));
+        if (!isNullOrEmpty(toolNum)) {
+            predicates.add(builder.in(root.get("toolNum")).value(toolNum));
         }
         if (!isNullOrEmpty(inventoryStatus)) {
             predicates.add(builder.in(root.get("inventoryStatus")).value(inventoryStatus));
@@ -898,7 +898,7 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setInventoryStatus(item.getInventoryStatus());
             row.setPoNumber(item.getPoNumber());
             row.setDateOfInventory(item.getDateOfInventory());
-            row.setToolNumber(item.getToolNum());
+            row.setToolNum(item.getToolNum());
             response.add(row);
         }
         return response;
