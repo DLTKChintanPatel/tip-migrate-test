@@ -21,6 +21,7 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].VIEW_LETTER_LIST}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardClosure()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_CLOSURE}}</button>
@@ -215,6 +216,32 @@
             <div class="modal-footer">
                 <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.validateNclinesData(true)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
                 <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--NC Letter Select Modal model -->
+<div class="modal2" id="selectClosureNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
+            </div> -->
+            <div class="modal-body">
+                <label> {{vm.vari[0].NC_LETTER_LIST}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.selectClosureNcLetterContainer" gridconfig="vm.selectClosureNcLetterGridConfig"
+                            results="vm.ncLetterListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLOSE }}" data-dismiss="modal"
+                    ng-click="vm.closeLetterListModal()">
+                    <div class="fixed-length">{{ vm.vari[0].CLOSE }}</div>
+                </button>
             </div>
         </div>
     </div>

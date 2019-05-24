@@ -1,4 +1,4 @@
-// LINT_TAG 79D4C23B3A1DAEA4270B7DAC3F65E6457D82FFA1B14E31025403C3E99FC3B23C
+// LINT_TAG FC5A8FE30E5FF47832FEDB71DD107EAEC5316E9EAB2AEBAAF594F78E9699AB31
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1372,6 +1372,87 @@ class ncClosureController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcClose' ).modal( 'show' );
+    }
+
+    openNcLetterModal() {
+        this.selectClosureNcLetterContainer = this.vari[0].SELECT_CLOSURE_NCLETTER_CONTAINER;
+        this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
+        this.ncLetterListGridData = this.ncData.nclinesD;
+        angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
+    }
+
+    getSelectNcLetterGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSelectClosureNcLetterGridColumns(this.vari[0]);
+        gridConfig.height = 200;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    getSelectClosureNcLetterGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncLineNumber',
+                "caption":   lang.LINE_NUMBER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'desCode',
+                "caption":   lang.DESPOSITION_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDesc',
+                "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'predispositionQty',
+                "caption":   lang.PREDISPOSION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.DISPOSITION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'closureQtys',
+                "caption":   lang.CLAUSER_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE,
+            },
+        ];
+        return columns;
+    }
+
+    closeLetterListModal() {
+        angular.element( "#selectClosureNcLetterModal" ).modal( 'hide' );
     }
 }
 
