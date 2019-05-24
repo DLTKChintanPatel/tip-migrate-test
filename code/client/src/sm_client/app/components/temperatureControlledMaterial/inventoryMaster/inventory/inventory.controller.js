@@ -1,4 +1,4 @@
-// LINT_TAG AAAD1C7CD520219D4D73A16980014F70FF383E2EB5478CFE6B15526E9A6745DF
+// LINT_TAG E3DFADAF78A55D3C36CE395D822F734C60FD4E0A7454C009E8D2CEF3E6A5874C
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -110,12 +110,11 @@ class inventoryController extends InventoryMasterController {
     viewInfoDrilldown() {
         let caption = this.vari[0].LOGIN_ID;
         let type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
-        let value = this.userData.loginId;
+        let value = this.record.revisedBy;
         if (!this.isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
+                "businessUnit":   this.record.businessUnit,
                 "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
