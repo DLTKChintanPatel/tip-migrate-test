@@ -1,4 +1,4 @@
-// LINT_TAG 1E6154CC2C41464E356A62796034E2AEB43197336F5DF2FD429088969B4EB5DE
+// LINT_TAG A43DBDB8C8FC38FF00736EA8CE1BA07C4AFBB9C1F59390F8B16233BFF7E8388F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -412,12 +412,16 @@ class ncClosureController extends NonconformanceController {
                     return false;
                 }
             }
-            if ( this.getLineQtyFromNclineD( this.ncData.nclinesCls[i].letterAndLine ) > this.ncData.nclinesCls[i].physicalQty ) {
-                this.lookUpUIElementById.physicalQty.drawRedBorder = true;
-                this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.ncData.nclinesCls[i].letterAndLine;
-                angular.element( '#warningMessNcClose' ).modal( 'show' );
-                return false;
-            }
+        }
+		//Total physical qty must be equal to nonconforming qty
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if ( physicalQty != this.ncRecord.ncQtyNc ) {
+            this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
+            angular.element( '#warningMessNcClose' ).modal( 'show' );
+            return false;
         }
         this.processToNextNcStatus();
     }
@@ -1194,6 +1198,10 @@ class ncClosureController extends NonconformanceController {
             }
             this.ncLineItem.physicalQty = quantity;
             this.updateViews(this);
+        } else if (this.serialAssignGridData && this.serialAssignGridData.length == 0 && !this.isNcNonTraceable) {
+            //Set qty to 0 if user remove all assigned serial numbers
+            this.ncLineItem.physicalQty = 0;
+            this.updateViews(this);
         }
     }
 
@@ -1379,7 +1387,7 @@ class ncClosureController extends NonconformanceController {
         this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
         this.ncLetterListGridData = this.ncData.viewLetterList;
         angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
-    }
+}
 
     getSelectNcLetterGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component

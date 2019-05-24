@@ -1,4 +1,4 @@
-// LINT_TAG 7DAF04FF251A434991DA84A8C2AB975B6B15A437ED6D5C32A39BFEE12B5730F
+// LINT_TAG C368EB58A07FE818C05239142484FCDAA344EB2FFB9EF8D902A3B5E1E3AFBBA6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5049,6 +5049,7 @@ class ShopFloorExecutionController extends ComponentController {
     dismissPushUpdate() {
         angular.element('#sfeModal').modal('hide');
     }
+
 }
 
 export default ShopFloorExecutionController;

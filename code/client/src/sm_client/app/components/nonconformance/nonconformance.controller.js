@@ -1,4 +1,4 @@
-// LINT_TAG 76030073323933E666AC2A10B2EFBB4118DBC756C77BEBE68B14DEFA2B7EC9FE
+// LINT_TAG B1185A27FEC719304C00124674595650AC64B7D0CE1EED381EC278AD25091926
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -746,9 +746,12 @@ class NonconformanceController extends ComponentController {
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
-            ncList[this.domain.currentNcRecordIndex] = row;
+            let index = ncList.indexOf(this.domain.getSelectedListRow());
+            if (index != -1) {
+                ncList[index] = row;
+            }
             this.domain.setNcList(ncList);
-            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
+            //            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
             this.domain.setSelectedListRow(row);
         }
     }
