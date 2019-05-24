@@ -1,4 +1,4 @@
-// LINT_TAG 8B416B0BB3582EB6B3746240B3066E3BFB3CB64AC2D617044C71C6551F9CFF63
+// LINT_TAG C4599C58FFB59FDAD9626B72EC42DDABDB7C5C63397FEA2572DA3EA36F241421
 'use strict';
 
 class Enums {
@@ -1086,6 +1086,9 @@ class Enums {
         // Criteria classification code find form constants
         this.FIND_CRITERIA_CLASS_LIST_GRID_CONTAINER = 'findCriteriaClassListGridContainer';
         this.FIND_CRITERIA_CLASS_LIST_GENERIC_NAME = 'findCriteriaClassListGenericName';
+
+        this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
+        this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
     }
 }
 

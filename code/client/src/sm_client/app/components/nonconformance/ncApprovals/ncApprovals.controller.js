@@ -1,4 +1,4 @@
-// LINT_TAG C2FF369A4157905C59B0E083D3238151E63C12E32F49CD935F1D0A52C8A7E137
+// LINT_TAG 4B22C07201ED37942DF7C8C264D464B9D29B4365C957E113941C20C49A18EE3C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -859,7 +859,7 @@ class NcApprovalsController extends NonconformanceController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
-                    super.unlockNc( this.ncRecord.ncsn );
+                    super.unlockNc(this.ncRecord.ncsn, true);
                 }
                 doLogout = false;
                 break;
@@ -874,7 +874,7 @@ class NcApprovalsController extends NonconformanceController {
             case "tip:logout":
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
-                    super.unlockNc( this.ncRecord.ncsn );
+                    super.unlockNc(this.ncRecord.ncsn, true);
                 }
                 doLogout = false;
                 break;

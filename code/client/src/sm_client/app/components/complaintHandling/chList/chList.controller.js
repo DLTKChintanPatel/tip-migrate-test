@@ -1,4 +1,4 @@
-// LINT_TAG 9A3D7EF58D8F1445AA2773598917F3245F9508F8815BA1F59DA63B7EA44EA179
+// LINT_TAG 74ED94C4B02C87A07021F70DEC30104FAB1621989E82F4D03E6569F4505F3294
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -11,7 +11,7 @@ class ChListController extends ComplaintHandlingController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        if($stateParams.data) {
+        if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
@@ -30,7 +30,6 @@ class ChListController extends ComplaintHandlingController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
-        this.additionalColumns = [];
 
         // Need to handle loading of grid differently when we're in sfeComplaintHandling vs complainthandling.
         //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.
@@ -87,19 +86,19 @@ class ChListController extends ComplaintHandlingController {
 
         this.addCol = {};
         this.addCol.radio = {
-            "model": "SUM",
+            "model":  "SUM",
             "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
             "radio2": { "val": "DET", "display": "DETAIL", "check": false }
-        }
+        };
         this.autoload = (this.domain.getChList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
-            "queryType": 'CH',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'CH',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.loadChListGrid,
-            "autoLoad": this.autoload,
-            "ctx": this,
-            "addCol": this.addCol
+            "autoLoad":     this.autoload,
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         this.chListGridData = [];
@@ -108,10 +107,10 @@ class ChListController extends ComplaintHandlingController {
             this.chListGridData = this.domain.getChList();
             this.pivotGridConfig = updatePivotGridConfig(this.chListGridData);
             this.mapSource = new DevExpress.data.DataSource({
-                "store": this.chListGridData,
+                "store":    this.chListGridData,
                 "paginate": false
             });
-        } else if(this.passedQuery) {
+        } else if (this.passedQuery) {
             this.loadChListGrid(this.passedQuery);
         } else {
             if (this.domain.query) {
@@ -169,7 +168,7 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -179,7 +178,7 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -189,7 +188,7 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -199,7 +198,7 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -209,7 +208,7 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -221,40 +220,81 @@ class ChListController extends ComplaintHandlingController {
         return s1[1];
     }
 
-    clearGridColumnsToBase(dataGrid) {
-        if (this.chListGridConfig && this.chListGridConfig.columns) {
-            for (let i = (this.chListGridConfig.columns.length - 1); i >= this.baseColumnCount; i--) {
-                dataGrid.deleteColumn(i);
-            }
-        }
-    }
-
     buildAdditionalGridColumns(self) {
         let dataGrid = getGridInstance(self.chListGridContainer);
-        self.clearGridColumnsToBase(dataGrid);
 
-        let addon = [];
-        self.additionalColumns = [];
+        let addon;
         if (self.chListGridData && self.chListGridData[0] && self.chListGridData[0].additionalFields) {
             addon = self.chListGridData[0].additionalFields;
         }
-        for (let i = 0; i < addon.length; i++) {
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.vari[0][addon[i].displayName];
-            let column = {
-                "alignment": 'center',
-                "dataField": field,
-                "caption": display
-            };
-            dataGrid.addColumn(column);
-            self.additionalColumns.push(column);
+        if (!addon) {
+            addon = [];
         }
+        let keepList = angular.copy(addon);
+        let visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols: ", visCols);
+
+        dataGrid.beginUpdate();
+        // clear additional data columns not used in the current data set
+        for (let i = visCols.length - 1; i >= 0; i--) {
+            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
+                continue;
+            }
+            let index = visCols[i].index;
+            let dispName = "";
+            if (visCols[i].name) {
+                dispName = visCols[i].name.substring(3);
+            }
+            let idx = keepList.findIndex( item => item.displayName === dispName );
+            if (idx < 0) {
+                // not found, remove column
+                dataGrid.deleteColumn(index);
+                $log.info("delete: ", index);
+            } else {
+                // found, leave it and remove entry from keepList as it's been used.
+                keepList.splice(idx, 1);
+            }
+        }
+        // correctly connect or add columns as needed.
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            // existing field?
+            let colopt = null;
+            colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+                //dataGrid.columnOption(index, 'added.dataField', field);
+                $log.info("connect columns: ", index, field);
+            } else {
+                let display = self.getVariMessage(addon[i].displayName);
+                let type = "string";
+                if (addon[i].name.includes("DATE")) {
+                    type = "datetime";
+                } else if (addon[i].name.includes("NUMBER")) {
+                    type = "number";
+                }
+                let column = {
+                    "name":      name,
+                    "alignment": 'center',
+                    "dataField": field,
+                    "dataType":  type,
+                    "caption":   display
+                };
+                dataGrid.addColumn(column);
+                $log.info("addColumn: ", column);
+            }
+        }
+
+        visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols after: ", visCols);
+        dataGrid.endUpdate();
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.chListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
-        self.baseColumnCount = gridConfig.columns.length;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -272,10 +312,10 @@ class ChListController extends ComplaintHandlingController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit',
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -335,6 +375,7 @@ class ChListController extends ComplaintHandlingController {
                 }
 
                 if (self.repaintGrid) { // grid isn't always loading showing all data
+                    $log.info("repaint");
                     self.repaintGrid = false;
                     dataGrid.repaint();
                 }
@@ -376,10 +417,10 @@ class ChListController extends ComplaintHandlingController {
             getToolBarConfig(e, self, self.chListGridContainer, self.chListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
                 "location": "after",
-                "widget": "dxButton",
-                "options": {
-                    "hint": self.vari[0].REFRESH,
-                    "icon": "refresh",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
                     "onClick": () => {
                         self.refreshData();
                     }
@@ -394,18 +435,17 @@ class ChListController extends ComplaintHandlingController {
 
     ourInitGridStateStoring(gridContainer, genericConfigName) {
         let config = {
-            "enabled": true,
+            "enabled":       true,
             "savingTimeout": 5000,
-            "type": 'custom',
-            "customLoad": () => {
+            "type":          'custom',
+            "customLoad":    () => {
                 return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
             },
             "customSave": (e) => {
-                for (let additionalColumn of this.additionalColumns) {
-                    for (let i = e.columns.length - 1; i >= 0; i--) {
-                        if (additionalColumn.dataField === e.columns[i].dataField) {
-                            e.columns.splice(i, 1);
-                        }
+                // remove custom fields from save.
+                for (let i = 0; i < e.columns.length; i++) {
+                    if ( e.columns[i].name && e.columns[i].name.startsWith("AD-")) {
+                        e.columns.splice(i, 1);
                     }
                 }
                 return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, e);
@@ -429,7 +469,7 @@ class ChListController extends ComplaintHandlingController {
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.chListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
-                            "store": self.chListGridData,
+                            "store":    self.chListGridData,
                             "paginate": false
                         });
                         self.domain.pwAdmin = data.data.chPwadmin;
@@ -439,7 +479,7 @@ class ChListController extends ComplaintHandlingController {
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
-                        if(data.data.chList && data.data.chList.length == 1) {
+                        if (data.data.chList && data.data.chList.length == 1) {
                             this.listGridSelect(data.data.chList[0], true);
                         }
                     }
@@ -469,14 +509,14 @@ class ChListController extends ComplaintHandlingController {
             self.domain.setChType({});
 
             let request = {
-                "loginId": self.userData.loginId,
-                "businessUnit": self.userData.businessUnit,
-                "chsn": rowData.chsn,
-                "chnumber": rowData.chNumber,
+                "loginId":        self.userData.loginId,
+                "businessUnit":   self.userData.businessUnit,
+                "chsn":           rowData.chsn,
+                "chnumber":       rowData.chNumber,
                 "securityGroups": self.userData.securityGroups,
-                "siteCode": self.userData.restrictSupplierSite,
+                "siteCode":       self.userData.restrictSupplierSite,
                 "supplierNumber": self.userData.restrictSupplier,
-                "isChViewOnly": navigateToPage ? rowData.isChViewOnly : true
+                "isChViewOnly":   navigateToPage ? rowData.isChViewOnly : true
             };
             this.dataService.getChRecord(request)
                 .then(data => {
@@ -496,14 +536,14 @@ class ChListController extends ComplaintHandlingController {
         // self.chsn = complainthandlingdomain.selectedListRow.chsn;
         if (selectedListRow) {
             let request = {
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "chsn": selectedListRow.chsn,
-                "chnumber": selectedListRow.chNumber,
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "chsn":           selectedListRow.chsn,
+                "chnumber":       selectedListRow.chNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode": this.userData.restrictSupplierSite,
+                "siteCode":       this.userData.restrictSupplierSite,
                 "supplierNumber": this.userData.restrictSupplier,
-                "isChViewOnly": true
+                "isChViewOnly":   true
             };
             this.dataService.getChRecord(request)
                 .then(data => {
@@ -544,7 +584,7 @@ class ChListController extends ComplaintHandlingController {
 
     /**
      * TODO the commented code in checkoutDisabled, CheckInDisabled and unReleaseDisabled can be removed
-     * once a security group setup is added for this purpose. 
+     * once a security group setup is added for this purpose.
      * We do not want every user in the company to see these buttons.
      */
     checkOutDisabled() {
@@ -608,12 +648,12 @@ class ChListController extends ComplaintHandlingController {
             this.domain.sfeWorkOrder = workOrder;
             let params = {};
             let tempCondition = {};
-            let crit = [tempCondition];
+            let crit = [ tempCondition ];
 
             params.queryType = "CH";
             tempCondition.columnValue = 121;
             tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [this.domain.sfeWorkOrder.workOrder];
+            tempCondition.criteriaValue = [ this.domain.sfeWorkOrder.workOrder ];
             let q = {
                 "conditions": crit
             };

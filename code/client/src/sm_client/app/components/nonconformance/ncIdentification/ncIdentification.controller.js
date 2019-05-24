@@ -1,4 +1,4 @@
-// LINT_TAG 917757A9098E8C36AF6E6C36CC1A3294DA51A49BD3E3F46E9D9E59AF8696213B
+// LINT_TAG A6E6E01DBFAB01F497612EF2DA0B9F4D8DDC30D6E98485E2D55DC630C21BFA57
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -287,7 +287,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
                 this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
                 this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
-                
+
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
                     this.handleLinkedSerializedAssignment(true);
@@ -3768,7 +3768,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && !this.ncRecord.ncsn && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && this.ncRecord.ncsn == null && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -3781,7 +3781,7 @@ class NcIdentificationController extends NonconformanceController {
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
-                        super.unlockNc(this.ncRecord.ncsn);
+                        super.unlockNc(this.ncRecord.ncsn, true);
                     }
                     doLogout = false;
                     break;
@@ -3794,7 +3794,7 @@ class NcIdentificationController extends NonconformanceController {
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveNcDataToDb(true);
-                        super.unlockNc(this.ncRecord.ncsn);
+                        super.unlockNc(this.ncRecord.ncsn, true);
                     }
                     doLogout = false;
                     break;

@@ -95,6 +95,12 @@
                             <label>{{vm.vari[0].PART_STANDARD_COST }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partStdCost"></span>
                         </div>
                     </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</label>
+                            <span><input type="checkbox" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="margin-betn-divs">

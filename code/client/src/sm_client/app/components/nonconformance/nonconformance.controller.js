@@ -1,4 +1,4 @@
-// LINT_TAG 33E309C25410816522A77797A20831C8613883469FEB0D7473A09F62E716F116
+// LINT_TAG 76030073323933E666AC2A10B2EFBB4118DBC756C77BEBE68B14DEFA2B7EC9FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -567,7 +567,7 @@ class NonconformanceController extends ComponentController {
             };
             this.dataService.getNcRecord(request)
                 .then(data => {
-                    if (!data.message || data.messageType === 'INFO') {
+                    if (!data.data.message || data.data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
                         this.setHeaderInfo(data.data.ncRecord, scope);
                         this.ncscope.$broadcast('NC_RECORD_CHANGED');

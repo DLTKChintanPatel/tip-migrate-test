@@ -1,4 +1,4 @@
-// LINT_TAG 8D4652F40B199DE6D1DCA7C644125BACB1D10C4B15A0E2207CC81610FB4D3EEF
+// LINT_TAG E8289EC62A396E1916EB0D517E2C40A83CC94C6866C3007464F97CAB9DBCBCA2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -184,7 +184,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy( this.specificcriteriadomain.modifiedCritRecord ) : angular.copy( this.specificcriteriadomain.selectedListRow );
         if ( this.critRecord ) {
-            this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
             // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
@@ -721,7 +720,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         this.dateExpires = null;
         this.critRecord.critDate = null;
-        this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
@@ -1007,6 +1005,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             this.critRecord.componentPartNumber = rowData[0].partNumber;
+            this.dataChanged();
         }
     }
 }

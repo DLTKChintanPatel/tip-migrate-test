@@ -1,4 +1,4 @@
-// LINT_TAG CFE1137200FAF0204D1BDC7ADBB0356778ABCB863512AA7B62315F59457B95B
+// LINT_TAG E3F851AAFF805956DAEEBBF145D7D4D29A859B01C2142C3061A8F2D271A58D5F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -31,7 +31,6 @@ class NcListController extends NonconformanceController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
-        this.additionalColumns = [];
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -93,6 +92,7 @@ class NcListController extends NonconformanceController {
         this.addCol = {};
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
+        this.addCol.limitToLevelOne = { "val": undefined, "display": "LIMIT_TO_LEVEL_ONE" };
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
@@ -228,47 +228,88 @@ class NcListController extends NonconformanceController {
         return s1[1];
     }
 
-    clearGridColumnsToBase(dataGrid) {
-        if (this.ncListGridConfig && this.ncListGridConfig.columns) {
-            for (let i = (this.ncListGridConfig.columns.length - 1); i >= this.baseColumnCount; i--) {
-                dataGrid.deleteColumn(i);
-            }
-        }
-    }
-
     buildAdditionalGridColumns(self) {
         let dataGrid = getGridInstance(self.ncListGridContainer);
-        self.clearGridColumnsToBase(dataGrid);
 
-        let addon = [];
-        self.additionalColumns = [];
+        let addon;
         if (self.ncListGridData && self.ncListGridData[0] && self.ncListGridData[0].additionalFields) {
             addon = self.ncListGridData[0].additionalFields;
         }
-        for (let i = 0; i < addon.length; i++) {
-            let field = "additionalFields[" + i + "].customValue";
-            let display = self.vari[0][addon[i].displayName];
-            let column = {
-                "alignment": 'center',
-                "dataField": field,
-                "caption":   display
-            };
-            dataGrid.addColumn(column);
-            self.additionalColumns.push(column);
+        if (!addon) {
+            addon = [];
         }
+        let keepList = angular.copy(addon);
+        let visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols: ", visCols);
+
+        dataGrid.beginUpdate();
+        // clear additional data columns not used in the current data set
+        for (let i = visCols.length - 1; i >= 0; i--) {
+            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
+                continue;
+            }
+            let index = visCols[i].index;
+            let dispName = "";
+            if (visCols[i].name) {
+                dispName = visCols[i].name.substring(3);
+            }
+            let idx = keepList.findIndex( item => item.displayName === dispName );
+            if (idx < 0) {
+                // not found, remove column
+                dataGrid.deleteColumn(index);
+                $log.info("delete: ", index);
+            } else {
+                // found, leave it and remove entry from keepList as it's been used.
+                keepList.splice(idx, 1);
+            }
+        }
+        // correctly connect or add columns as needed.
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+            // existing field?
+            let colopt = null;
+            colopt = dataGrid.columnOption(name);
+            if (colopt) {
+                let index = colopt.index;
+                dataGrid.columnOption(index, 'dataField', field);
+                //dataGrid.columnOption(index, 'added.dataField', field);
+                $log.info("connect columns: ", index, field);
+            } else {
+                let display = self.getVariMessage(addon[i].displayName);
+                let type = "string";
+                if (addon[i].name.includes("DATE")) {
+                    type = "datetime";
+                } else if (addon[i].name.includes("NUMBER")) {
+                    type = "number";
+                }
+                let column = {
+                    "name":      name,
+                    "alignment": 'center',
+                    "dataField": field,
+                    "dataType":  type,
+                    "caption":   display
+                };
+                dataGrid.addColumn(column);
+                $log.info("addColumn: ", column);
+            }
+        }
+
+        visCols = dataGrid.getVisibleColumns();
+        $log.info("visCols after: ", visCols);
+        dataGrid.endUpdate();
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
-        self.baseColumnCount = gridConfig.columns.length;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": false
+            "enabled": this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T'
         };
         gridConfig.paging = {
             "enabled": false
@@ -356,8 +397,10 @@ class NcListController extends NonconformanceController {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
+                if (self.domain.getNcData().ncsn == e.currentDeselectedRowKeys[0].ncsn) {
+                    self.domain.clear();
+                }
             }
-            self.domain.clear();
             self.setPhysAcctButtons(e);
         };
         gridConfig.onRowClick = (e) => {
@@ -413,11 +456,10 @@ class NcListController extends NonconformanceController {
                 return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
             },
             "customSave": (e) => {
-                for (let additionalColumn of this.additionalColumns) {
-                    for (let i = e.columns.length - 1; i >= 0; i--) {
-                        if (additionalColumn.dataField === e.columns[i].dataField) {
-                            e.columns.splice(i, 1);
-                        }
+                // remove custom fields from save.
+                for (let i = 0; i < e.columns.length; i++) {
+                    if ( e.columns[i].name && e.columns[i].name.startsWith("AD-")) {
+                        e.columns.splice(i, 1);
                     }
                 }
                 return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, e);
@@ -487,7 +529,7 @@ class NcListController extends NonconformanceController {
                     "securityGroups": self.userData.securityGroups,
                     "siteCode":       self.userData.restrictSupplierSite,
                     "supplierNumber": self.userData.restrictSupplier,
-                    "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
+                    "isNcViewOnly":   rowData.isNcViewOnly
                 };
                 self.dataService.getNcRecord(request, hideLoadPanel)
                     .then(data => {
@@ -717,9 +759,8 @@ class NcListController extends NonconformanceController {
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
                 if ((!super.getGoingToState().includes("app.nonconformance"))) {
-                    let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
-                    if (selectedRows.length > 0) {
-                        super.unlockNc(selectedRows[0].ncsn);
+                    if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                        super.unlockNc(this.domain.getNcData().ncsn, true);
                     }
                 }
                 doLogout = false;
@@ -731,9 +772,8 @@ class NcListController extends NonconformanceController {
             case "tip:logout": {
                 $log.info("unloadHandler");
                 super.cleanup();
-                let selectedRows = getGridInstance(this.ncListGridContainer).getSelectedRowsData();
-                if (selectedRows.length > 0) {
-                    super.unlockNc(selectedRows[0].ncsn);
+                if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
+                    super.unlockNc(this.domain.getNcData().ncsn, true);
                 }
                 doLogout = false;
                 break;

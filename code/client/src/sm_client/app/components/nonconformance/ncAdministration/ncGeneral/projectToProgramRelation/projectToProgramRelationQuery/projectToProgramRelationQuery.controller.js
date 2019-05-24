@@ -1,4 +1,4 @@
-// LINT_TAG 5AD1C53D34378DEB0B94A5709C64DDA9607F18F819421AAF66B6D40586F5B4D
+// LINT_TAG 760DA91CDEC3633FAA810B55C484F3C8C837E9B44C71D5150BB805F93F4DEDCB
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -15,7 +15,11 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = [];
 
-        this.domain.accessType = $stateParams.accessType;
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
+
+        this.domain.screenIsViewOnly = this.domain.accessType != 'E';
 
         var self = this;
         $scope.$on( 'tip:logout', () => {

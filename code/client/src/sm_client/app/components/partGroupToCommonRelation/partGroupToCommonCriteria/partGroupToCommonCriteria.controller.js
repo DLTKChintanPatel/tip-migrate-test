@@ -1,4 +1,4 @@
-// LINT_TAG 4D01A9598E52D89FB2335A3091546AD80AD7E87728D94ACDDBA6CD694DA672BA
+// LINT_TAG CDA977962D56AC40E2666931878579409E685F7A732AAC2BEA6A53D7160FD9F5
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -115,13 +115,13 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode":          'row',
-            "allowUpdating": 'vm.gridcanedit',
-            "allowDeleting": 'vm.gridcanedit',
-            "allowAdding":   'vm.gridcanedit'
+            "mode": 'row',
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit',
+            "editing.allowDeleting": 'vm.gridcanedit',
+            "editing.allowAdding":   'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

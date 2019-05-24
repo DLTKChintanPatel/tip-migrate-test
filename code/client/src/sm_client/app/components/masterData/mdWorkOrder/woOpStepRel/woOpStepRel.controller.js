@@ -1,4 +1,4 @@
-// LINT_TAG 1E78D9DDD9C65326A6FEE04D2B619653CF9A46B8489785DFB372E4F32A0330D6
+// LINT_TAG B51B67C9010DF815CED92C3D94E1C9A4E69662A0749C67247DDFF3E76937EF27
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -7,13 +7,16 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class WOOpStepRelController extends MasterDataController {
     constructor(woOpStepRelService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
         super('woOpStepRel', dataService, mdworkorderdomain, woOpStepRelService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
-        this.$compile = $compile
+        this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.userData = dataService.getUser().getUserData();
         this.domain = mdworkorderdomain;
@@ -40,14 +43,13 @@ class WOOpStepRelController extends MasterDataController {
         //     }
         // });
 
-        // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+        // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){
         //     if(self.domain.recordEdited){
         //         event.preventDefault();
         //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-        //         angular.element('#generalRoutingOpWarningModal').modal('show');   
+        //         angular.element('#generalRoutingOpWarningModal').modal('show');
         //     }
         //  })
-
 
         // var self = this;
         // if (this.vari) {
@@ -60,15 +62,15 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "G",
+            "isViewOnly":          false,
+            "moduleType":          "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.stepOrderAttachSettings);
@@ -91,7 +93,7 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     activate() {
-        if(this.domain.selectedListRow) {
+        if (this.domain.selectedListRow) {
             this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
             this.maxRouteRev = this.domain.selectedListRow.routeRev;
         } else {
@@ -104,9 +106,9 @@ class WOOpStepRelController extends MasterDataController {
         this.operationCodes = [];
         this.getOperationCodes();
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
-            this.allowEditRouteFromHost = false
+            this.allowEditRouteFromHost = false;
         } else {
-            this.allowEditRouteFromHost = true
+            this.allowEditRouteFromHost = true;
         }
         this.opStepListGridData = [];
         this.getRouteCodeData();
@@ -116,7 +118,6 @@ class WOOpStepRelController extends MasterDataController {
         this.continueModel = [];
 
         this.updatedOpSteps = [];
-
     }
 
     addStepRelation() {
@@ -126,36 +127,31 @@ class WOOpStepRelController extends MasterDataController {
         this.opNewRecord = true;
         //gridAddRow(this.workOrderStepGridContainer);
         let params = {
-            stepOrderSub: 1,
+            "stepOrderSub":           1,
             //routeNumber: self.domain.routingData.routeCode.routeNumber,
-            altOperation: "N",
-            launchExternalType: "N",
+            "altOperation":           "N",
+            "launchExternalType":     "N",
             //routingSequenceId: self.domain.routingData.routeCode.routingSequenceId,
-            opControlInspection: 'F',
-            opControlManufacturing: 'F',
-            opControlOsp: 'F',
-            fromHost: 'F',
-            workOrder: this.domain.selectedListRow.workOrder,
-            reworkStep: 'F',
-            businessUnit: this.userData.businessUnit,
-            hostItemId: 0,
-            RStatus: 'A',
-            stepOrderAttachmentGrp: 0,
-            stepOrderMtsn: 0,
-            text: "",
-            textEdited: false,
-            
-
-
-        }
+            "opControlInspection":    'F',
+            "opControlManufacturing": 'F',
+            "opControlOsp":           'F',
+            "fromHost":               'F',
+            "workOrder":              this.domain.selectedListRow.workOrder,
+            "reworkStep":             'F',
+            "businessUnit":           this.userData.businessUnit,
+            "hostItemId":             0,
+            "RStatus":                'A',
+            "stepOrderAttachmentGrp": 0,
+            "stepOrderMtsn":          0,
+            "text":                   "",
+            "textEdited":             false
+        };
         this.opStepListGridData.push(params);
         this.selectedStepIndex = this.opStepListGridData.length - 1;
         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
-
-
     }
 
     RowValidation(data) {
@@ -208,14 +204,12 @@ class WOOpStepRelController extends MasterDataController {
             //needed for only sending over edited records moving record edited and new rec checks to this method
             this.updateSaveStepsList(this.selectedStep);
         }
-
     }
 
     updateSaveStepsList(selectedStep) {
         if (this.newRec == true) {
             this.updatedOpSteps.push(angular.copy(selectedStep));
-        }
-        else {
+        } else {
             let recordAdded = false;
             for (var i = 0; i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
@@ -257,7 +251,6 @@ class WOOpStepRelController extends MasterDataController {
         this.opNewRecord = false;
     }
 
-
     deleteStepRelation() {
         this.domain.recordEdited = true;
         this.selectedStep.RStatus = 'I';
@@ -276,7 +269,6 @@ class WOOpStepRelController extends MasterDataController {
         }
     }
 
-
     applyRequest() {
         this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
         this.continueModel = this.applyStepRelation;
@@ -293,21 +285,20 @@ class WOOpStepRelController extends MasterDataController {
 
         if (allowSave == true) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                isNew: false,
-                workOrderRecord: this.convertDatesForServer(this.domain.selectedListRow),
-                woOperationStepsList: this.updatedOpSteps,
+                "businessUnit":         this.userData.businessUnit,
+                "isNew":                false,
+                "workOrderRecord":      this.convertDatesForServer(this.domain.selectedListRow),
+                "woOperationStepsList": this.updatedOpSteps,
                 //skip adding a template
-                skipSpecificRouting: true,
-            }
+                "skipSpecificRouting":  true,
+            };
             this.dataService.saveOrUpdateWorkOrderData(params)
                 .then(data => {
                     $log.info('operationList: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#generalRoutingOpWarningModal').modal('show');
-                    }
-                    else {
+                    } else {
                         if (this.domain.newRecord == true) {
                             this.domain.currentGridResults.push(data.data.workOrder);
 
@@ -335,7 +326,6 @@ class WOOpStepRelController extends MasterDataController {
                     }
                 });
         }
-
     }
 
     modelClickYes() {
@@ -347,7 +337,6 @@ class WOOpStepRelController extends MasterDataController {
         this.continueModel = this.cancelStepRelation;
         angular.element('#yesRoutingOpWarningModal').modal('show');
     }
-
 
     cancelStepRelation() {
         this.domain.recordEdited = false;
@@ -364,7 +353,7 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": self.domain.active,
         };
         gridConfig.onContentReady = (e) => {
@@ -397,7 +386,7 @@ class WOOpStepRelController extends MasterDataController {
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
                 e.rowElement.addClass('disabled-row');
             }
-        }
+        };
 
         gridConfig.onInitNewRow = (e) => {
             e.data.stepOrderSub = 1;
@@ -409,7 +398,7 @@ class WOOpStepRelController extends MasterDataController {
             e.data.opControlManufacturing = 'F';
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
-        }
+        };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
 
@@ -422,7 +411,6 @@ class WOOpStepRelController extends MasterDataController {
             if ((self.opRecordedEdited == true && index != self.selectedStepIndex) || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)) {
                 e.cancel = true;
             }
-
         };
 
         gridConfig.onCellClick = (e) => {
@@ -432,7 +420,7 @@ class WOOpStepRelController extends MasterDataController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
@@ -444,7 +432,7 @@ class WOOpStepRelController extends MasterDataController {
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
                         ],
-                        "valueExpr": 'key',
+                        "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
                 }
@@ -454,7 +442,7 @@ class WOOpStepRelController extends MasterDataController {
                             { "key": 'Y', "value": 'Y' },
                             { "key": 'N', "value": 'N' },
                         ],
-                        "valueExpr": 'key',
+                        "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
                 }
@@ -462,11 +450,11 @@ class WOOpStepRelController extends MasterDataController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.operationCodes
+                                "store": self.operationCodes
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'operationCode',
+                        "valueExpr":   'operationCode',
                         "displayExpr": 'operationCode'
                     };
                 }
@@ -479,6 +467,42 @@ class WOOpStepRelController extends MasterDataController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.departmentFind(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if (col.dataField === 'processCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.processCode) {
+                            container.append(`${options.data.processCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if (col.dataField === 'toolNum') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.toolNum) {
+                            container.append(`${options.data.toolNum} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if (col.dataField === 'skillLevel') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.skillLevel) {
+                            container.append(`${options.data.skillLevel} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                 }
@@ -533,24 +557,20 @@ class WOOpStepRelController extends MasterDataController {
                     e.setValue(args.value);
                     self.opRecordedEdited = true;
                     self.domain.recordEdited = true;
-                }
+                };
             }
-
         };
 
-        
         return gridConfig;
     }
-
-
 
     getRouteCodeData() {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
             let params = {
-                "workOrder": this.domain.selectedListRow.workOrder,
-                "routeRev": this.auditTrailRouteRev,
+                "workOrder":    this.domain.selectedListRow.workOrder,
+                "routeRev":     this.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
-            }
+            };
 
             this.dataService.getWoOpStepRel(params)
                 .then(data => {
@@ -558,8 +578,7 @@ class WOOpStepRelController extends MasterDataController {
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#generalRoutingOpWarningModal').modal('show');
-                    }
-                    else {
+                    } else {
                         this.opStepListGridData = data.data.woOpStepList;
                     }
                 });
@@ -567,24 +586,21 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     getOperationCodes() {
-
         let params = {
-            businessUnit: this.userData.businessUnit,
-        }
+            "businessUnit": this.userData.businessUnit,
+        };
 
         this.dataService.getRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element('#generalRoutingOpWarningModal').modal('show');
-            }
-            else {
+            } else {
                 this.operationCodes = data.data.operationList;
                 this.gridListConfig = this.getListGridConfigs();
             }
         });
     }
-
 
     getOperationNotesData(data) {
         // if (this.opStepListGridData) {
@@ -607,7 +623,7 @@ class WOOpStepRelController extends MasterDataController {
         // }
         $log.info("getOperationNotesData: ", data);
 
-        if(data) {
+        if (data) {
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
             this.operationNotes = data.text;
         }
@@ -621,10 +637,52 @@ class WOOpStepRelController extends MasterDataController {
 
     departmentFindFormGridClickOK(rows) {
         angular.element('#departmentQuery').modal('hide');
-        if(rows[0].deptCode != this.opStepListGridData[this.index].deptCode) {
+        if (rows[0].deptCode != this.opStepListGridData[this.index].deptCode) {
             this.opStepListGridData[this.index].deptCode = rows[0].deptCode;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
+        }
+    }
+
+    openProcessCodeFindForm (idx) {
+        this.index = idx;
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+    }
+
+    processCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        if (selectedRow[0].processCode != this.opStepListGridData[this.index].processCode) {
+            this.opStepListGridData[this.index].processCode = selectedRow[0].processCode;
+            this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
+        }
+    }
+
+    openAssetNumberFindFormModal(idx) {
+        this.index = idx;
+        angular.element("#assetNumberQuery").modal("show");
+        openAssetNumberFindForm(this, false, null, null);
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#assetNumberQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0].toolNum != this.opStepListGridData[this.index].toolNum) {
+            this.opStepListGridData[this.index].toolNum = selectedRows[0].toolNum;
+            this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
+        }
+    }
+
+    openSkillLevelFindFormModal(idx) {
+        this.index = idx;
+        angular.element("#skillLevelQuery").modal("show");
+        openSkillLevelFindForm(this);
+    }
+
+    skillLevelFindFormGridClickOK(selectedRowData) {
+        if (selectedRowData && selectedRowData.skillLevel && selectedRowData.skillLevel != this.opStepListGridData[this.index].skillLevel) {
+            this.opStepListGridData[this.index].skillLevel = selectedRowData.skillLevel;
         }
     }
 
@@ -635,24 +693,24 @@ class WOOpStepRelController extends MasterDataController {
 
     workCenterFindFormGridClickOK(row) {
         angular.element('#workCenterQuery').modal('show');
-        if(row.workCenter != this.opStepListGridData[this.index].workCenter) {
+        if (row.workCenter != this.opStepListGridData[this.index].workCenter) {
             this.opStepListGridData[this.index].workCenter = row.workCenter;
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
     }
 
-    updateText(){
+    updateText() {
         if (this.opRecordedEdited == false) {
             this.selectedStepCopy = angular.copy(this.selectedStep);
-                    }
+        }
         this.selectedStep.text = this.operationNotes;
         this.selectedStep.textEdited = true;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
-                    }
+    }
 
-    saveAttachments(grp){
+    saveAttachments(grp) {
         if (this.opRecordedEdited == false) {
             this.selectedStepCopy = angular.copy(this.selectedStep);
         }

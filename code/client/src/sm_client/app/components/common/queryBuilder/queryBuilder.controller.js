@@ -1,4 +1,4 @@
-// LINT_TAG B75C98102050E54AD150CB39CC1D1B340109916FBF5942DA5A08822F55A01CBB
+// LINT_TAG 1420BB516AE265E3EA4731304CEF46E633D7433A7C4C97CCC7464A434F885DAE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -557,6 +557,9 @@ class QueryBuilderController extends ComponentController {
             }
             if ( this.qbContext.addCol.showTrace ) {
                 params.showTrace = this.qbContext.addCol.showTrace.val;
+            }
+            if ( this.qbContext.addCol.limitToLevelOne ) {
+                params.limitToLevelOne = this.qbContext.addCol.limitToLevelOne.val;
             }
             if ( this.qbContext.addCol.radio && this.qbContext.addCol.radio.model ) {
                 params.radioChoice = this.qbContext.addCol.radio.model;

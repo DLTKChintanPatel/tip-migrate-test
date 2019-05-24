@@ -49,12 +49,12 @@
             <label class="formText">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
             <input ng-disabled="true"
                    ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" type="text"
-                   class="form-control" style="width:80%">
+                   class="form-control uppercase" style="width:80%">
         </div>
         <div class="form-group name1 col-md-6">
             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
             <input ng-disabled="true" ng-model="vm.domain.currentSelectedIM.inventoryStatus"
-                   type="text" class="form-control" style="width:80%">
+                   type="text" class="form-control uppercase" style="width:80%">
         </div>
     </div>
 
@@ -89,7 +89,7 @@
                     <div class="pull-right">
                         <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
-                        <button type="button" ng-click="vm.saveRequalification()" class="btn-sm bg-primary">
+                        <button type="button" ng-disabled="!vm.canEdit()" ng-click="vm.saveRequalification()" class="btn-sm bg-primary">
                             {{vm.vari[0].OK}}
                         </button>
                     </div>
@@ -105,7 +105,7 @@
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].REQUALIFIED_BY}}</label>
                             <span class="required">*</span>
-                            <input id="requalifiedByInput" type="text" ng-model="vm.domain.requalifiedBy"
+                            <input id="requalifiedByInput" type="text" ng-model="vm.domain.requalifiedBy"  ng-disabled="!vm.canEdit()" 
                                    class="form-control"
                                    style="width:80%">
                             <span
@@ -118,12 +118,12 @@
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].DATE_OF_REQUALIFICATION}}</label>
                             <span class="required">*</span>
-                            <input id="newDateOfRequalification" type="date" ng-model="vm.domain.dateOfRequalification" class="form-control"
+                            <input id="newDateOfRequalification" type="date" ng-model="vm.domain.dateOfRequalification" class="form-control" ng-disabled="!vm.canEdit()" 
                                    style="width:80%">
                         </div>
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].AUTHORIZING_DOCUMENT}}</label>
-                            <input type="text" capitalize="true" class="form-control"
+                            <input type="text" capitalize="true" class="form-control"  ng-disabled="!vm.canEdit()" 
                                    ng-model="vm.domain.authorizingDocument" style="width:80%">
                         </div>
                     </div>
@@ -144,14 +144,14 @@
                         <div class="form-group name2 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
                             <span class="required">*</span>
-                            <input id="newShelfLife" type="date" class="form-control"
+                            <input id="newShelfLife" type="date" class="form-control" ng-disabled="!vm.canEdit()" 
                                    ng-model="vm.domain.newShelfLifeExpirationDate"
                                    style="width:80%">
                         </div>
                         <div class="form-group name1 col-md-6">
                             <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
                             <span class="required">*</span>
-                            <input id="newRoomMinutes" type="number" class="form-control"
+                            <input id="newRoomMinutes" type="number" class="form-control" ng-disabled="!vm.canEdit()" 
                                    ng-model="vm.domain.newRemainingRoomMinutes"
                                    style="width:80%">
                         </div>
@@ -163,7 +163,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
                                     <div id="inventoryMasterMemo" ng-model="vm.domain.requalificationCommentText"
                                          ng-change="vm.requalificationMemoEdit()"
-                                         contenteditable="true"
+                                         contenteditable="!vm.canEdit()"
                                          class="form-control input-md"
                                          style="overflow:auto;resize:both;height:300px;"></div>
                                     <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
@@ -187,7 +187,7 @@
                     <div class="pull-right">
                         <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
-                        <button type="button" class="btn-sm bg-primary" ng-click="vm.changeStatusClickOk()">
+                        <button type="button" class="btn-sm bg-primary" ng-click="vm.changeStatusClickOk()" ng-disabled="!vm.canEdit()" >
                             {{vm.vari[0].OK}}
                         </button>
                     </div>
@@ -212,7 +212,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
-                            <input type="text" capitalize="true"
+                            <input type="text" capitalize="true"  ng-disabled="!vm.canEdit()" 
                                    ng-model="vm.domain.inventoryStatus" class="form-control"
                                    style="width:80%" list="activeStatusList">
                             <datalist id="activeStatusList">
@@ -227,7 +227,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                                         <div ng-model="vm.domain.changeStatusComment"
-                                             contenteditable="true"
+                                             contenteditable="!vm.canEdit()"
                                              class="form-control input-md"
                                              style="overflow:auto;resize:both;height:300px;"></div>
                                         <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"

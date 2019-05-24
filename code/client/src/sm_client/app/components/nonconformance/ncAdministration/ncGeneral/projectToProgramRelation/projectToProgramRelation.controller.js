@@ -1,4 +1,4 @@
-// LINT_TAG EF439957CEF466A26970543F7C823ABA8A06762CD5EE154D87F9649540FFD80F
+// LINT_TAG 49A0287475CDEED2698FED2ADD31C3CACB01D0ACC8DF02E49D039F5E8D91843D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,10 +14,6 @@ class ProjectToProgramRelationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
-
-        if ( this.domain.accessType == "V" || !this.domain.accessType ) {
-            this.domain.screenIsViewOnly = true;
-        }
     }
 
     getProjectData(projectData, onClick) {

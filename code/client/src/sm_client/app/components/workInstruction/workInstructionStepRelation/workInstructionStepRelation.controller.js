@@ -1,4 +1,4 @@
-// LINT_TAG CEC24D5165FBEFBB832BEEF02FA148BFEB8B189D210D3799AB4B6C2C5ED193A0
+// LINT_TAG F209F78496F74A89C27A1AFFB1544BB1D5960DA2AC3B59C0D1FB656E0974A424
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
@@ -7,7 +7,7 @@ import $log from 'hlog';
 
 class WorkInstructionStepRelationController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionStepRelationservice, $state,$stateParams, $q, $scope, $timeout );
+        super( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -18,17 +18,17 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         this.opListGridData = [];
         this.opListGridContainer = 'opListGridContainer';
         this.opListGridConfig = this.opListGridConfig(this);
-        if(this.domain.workInstructions.opListGridData){
+        if (this.domain.workInstructions.opListGridData) {
             this.opListGridData = this.domain.workInstructions.opListGridData;
         }
 
         var self = this;
-        $scope.$on('OP_STEP_CHANGED', function(event,arg){
-           self.opStepChanged();
+        $scope.$on('OP_STEP_CHANGED', function(event, arg) {
+            self.opStepChanged();
         });
 
-        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
-           self.opListGridData = [];
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
+            self.opListGridData = [];
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -44,7 +44,7 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 self.springlogout();
             }
         } );
-
+        this.$timeout = $timeout;
     }
 
     opListGridConfig (self) {
@@ -56,23 +56,26 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.domain.workInstructions.selectedOperationStepIndex) {
-                e.component.selectRowsByIndexes( 0 );
-            }else{
+                e.component.selectRowsByIndexes(0);
+                self.domain.workInstructions.selectedOperationStepIndex = 0;
+                self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[0];
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+            } else {
                 e.component.selectRowsByIndexes( self.domain.workInstructions.selectedOperationStepIndex );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e ); 
-            if(self.opListGridData.length > 0){
+            $log.info( 'onSelectionChanged', e );
+            if (self.opListGridData.length > 0) {
                 self.domain.workInstructions.selectedOperationStepIndex = self.domain.workInstructions.opListGridData.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
-            
+
                 //clear out specific instructions domain
                 //this.clearSpecificInstructionDomain();
-                
+
                 // this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
             }
         };
@@ -81,177 +84,179 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             if (gridDoubleClick(e)) {
                 this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep, true);
             } else {
-                this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+                this.$timeout(() => {
+                    this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+                }, 302); // since double click count if diff between consecutive click is less than 300ms
             }
         };
         return gridConfig;
     }
 
-    getOpListGridColumns(lang){
+    getOpListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center', 
-               dataField: 'stepOrder',
-               caption: lang.STEP_ORDER
-           }, 
-           {            
-                alignment: 'center', 
-                dataField: 'stepOrderDesc',
-                caption: lang.STEP_ORDER_DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
-            {            
-                alignment: 'center', 
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang.STEP_ORDER_DESCRIPTION
             },
-            {            
-                alignment: 'center',  
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
             },
-            // {            
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            // {
             //     alignment: 'center',
             //     dataField: '',
             //     caption: lang.DESCRIPTION,
             //     allowEditing: false,
             //     cssClass:     'readonly',
             //  },
-            {            
-                alignment: 'center',  
-                dataField: 'launchExternalType',
-                caption: lang.OPERATION_METHOD
+            {
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption":   lang.OPERATION_METHOD
             },
-            {            
-                alignment: 'center',   
-                dataField: 'opControlInspection',
-                caption: lang.INSPECTION, 
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang.INSPECTION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',   
-                dataField: 'opControlManufacturing',
-                caption: lang.MANUFACTURING,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang.MANUFACTURING,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',  
-                dataField: 'opControlOsp',
-                caption: lang.OSP,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang.OSP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',  
-                dataField: 'deptCode',
-                caption: lang.DEPARTMENT_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'deptCode',
+                "caption":   lang.DEPARTMENT_CODE
             },
-            {            
-                alignment: 'center',  
-                dataField: 'workCenter',
-                caption: lang.WORK_CENTER
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             },
-            {            
-                alignment: 'center',
-                dataField: 'reworkStep', 
-                caption: lang.REWORK_STEP,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',  
-                dataField: 'reworkType',
-                caption: lang.REWORK_TYPE
+            {
+                "alignment": 'center',
+                "dataField": 'reworkType',
+                "caption":   lang.REWORK_TYPE
             },
-            {            
-                alignment: 'center',  
-                dataField: 'operationHours',
-                caption: lang.OPERATION_HOURS
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
             },
-            {            
-                alignment: 'center',  
-                dataField: 'altOperation',
-                caption: lang.ALTERNATE_OPERATION
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   lang.ALTERNATE_OPERATION
             },
-            {            
-                alignment: 'center',  
-                dataField: 'priorityOverrideType',
-                caption: lang.PRIORITY_OVERRIDE_TYPE
+            {
+                "alignment": 'center',
+                "dataField": 'priorityOverrideType',
+                "caption":   lang.PRIORITY_OVERRIDE_TYPE
             },
-            {            
-                alignment: 'center',
-                dataField: 'opcodeRevision',
-                caption: lang.OPERATION_CODE_REVISION,
-                allowEditing: false,
+            {
+                "alignment":    'center',
+                "dataField":    'opcodeRevision',
+                "caption":      lang.OPERATION_CODE_REVISION,
+                "allowEditing": false,
             },
-            {            
-                alignment: 'center',
-                dataField: 'fromHost',
-                caption: lang.FROM_HOST,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.fromHost == 'T' || data.fromHost == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'fromHost',
+                "caption":            lang.FROM_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
                     return cellvalue;
                 },
-                allowEditing: false,
+                "allowEditing": false,
             },
-            {            
-                alignment: 'center',
-                dataField: 'hostMrpType',
-                caption: lang.HOST_MRP_TYPE,
-                allowEditing: false,
+            {
+                "alignment":    'center',
+                "dataField":    'hostMrpType',
+                "caption":      lang.HOST_MRP_TYPE,
+                "allowEditing": false,
             },
-            {            
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORG,
-                allowEditing: false,
+            {
+                "alignment":    'center',
+                "dataField":    'hostOrganization',
+                "caption":      lang.HOST_ORG,
+                "allowEditing": false,
             },
-            {            
-                alignment: 'center',
-                dataField: 'hostLastImportDate',
-                caption: lang.HOST_IMPORT_DATE,
-                dataType : 'date',
-                allowEditing: false,
+            {
+                "alignment":    'center',
+                "dataField":    'hostLastImportDate',
+                "caption":      lang.HOST_IMPORT_DATE,
+                "dataType":     'date',
+                "allowEditing": false,
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeNumber',
-                caption: lang.ROUTING_NUMBER,
-                allowEditing: false,
+            {
+                "alignment":    'center',
+                "dataField":    'routeNumber',
+                "caption":      lang.ROUTING_NUMBER,
+                "allowEditing": false,
             },
-            {            
-                alignment: 'center',  
-                dataField: 'routingSequenceId',
-                caption: lang.ROUTE_SEQ_ID
-            },                      
-       ];
-       return columns;
-   }
+            {
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption":   lang.ROUTE_SEQ_ID
+            },
+        ];
+        return columns;
+    }
 
-   opStepChanged(){
+    opStepChanged() {
         let dataGrid = getGridInstance( this.opListGridContainer );
         dataGrid.selectRowsByIndexes(this.domain.workInstructions.selectedOperationStepIndex );
-   }
+    }
 
     //navigation
     prevRecord() {
         if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1 && this.domain.workInstructions.selectedOperationStepIndex > 0) {
             this.domain.workInstructions.selectedOperationStepIndex--;
-            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]) 
+            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 
@@ -260,7 +265,6 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             this.domain.workInstructions.selectedOperationStepIndex++;
             this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
-
     }
 
     firstRecord() {
@@ -268,7 +272,6 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             this.domain.workInstructions.selectedOperationStepIndex = 0;
             this.getSpecificInstructionList( this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
-
     }
 
     lastRecord() {
@@ -292,7 +295,7 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         let result = false;
         if ( this.domain.workInstructions.opListGridData ) {
             result =  (this.domain.workInstructions.selectedOperationStepIndex < (this.domain.workInstructions.opListGridData.length - 1) ? true : false);
-        } 
+        }
         return result;
     }
 
@@ -300,11 +303,9 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
         let result = false;
         if ( this.domain.workInstructions.opListGridData ) {
             result =  (this.domain.workInstructions.selectedOperationStepIndex < (this.domain.workInstructions.opListGridData.length - 1) ? true : false);
-        } 
+        }
         return result;
     }
-
-
 }
 
 export default WorkInstructionStepRelationController;
