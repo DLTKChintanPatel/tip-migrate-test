@@ -1,4 +1,4 @@
-// LINT_TAG 67EBDB8DD3515C4D96A264E4E0E309F7F6983E33A628C38DEBFBE4DF704C0985
+// LINT_TAG B89D433A103F101A6031AE7DCA757BE4F7A240B25591F96FE18ABC4F1C41AC9
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -497,7 +497,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.domain.isNcCreating && !this.serialsAlreadyAssigned) {
                 if (pprom) {
                     pprom.then( () => {
-                        if (this.isSfeLinkedSerializedNc() || (this.partInfo &&  this.partInfo.traceBySerialNumber == 'T')) {
+                        if (this.isSfeLinkedSerializedNc()) {
                             this.handleLinkedSerializedAssignment(true);
                         } else {
                             this.popUpTracebilityModal();
@@ -933,48 +933,13 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     popUpTracebilityModal() {
-        if (this.ncRecord.ncPn) {
-            // if part number is populated, get tracebility from part number
-            let self = this;
-            let param = {
-                "partNumber":   self.ncRecord.ncPn,
-                "businessUnit": self.userData.businessUnit
-            };
-            self.ncIdentificationService.getItemMaster(param).then(data => {
-                $log.info("getItemMaster: ", data);
-                if (data.message) {
-                    self.warningMessage = self.getVariMessage(data.message);
-                    angular.element('#warningMessNcIdent').modal('show');
-                } else {
-                    let part = data.itemMaster;
-                    if (part) {
-                        self.setTraceableByPart(self, part);
-                    } else {
-                        self.isTraceBySerial = false;
-                        self.isTraceByLotDateHeat = false;
-                        if (self.isTraceByLotDateHeatDisabled) {
-                            self.isTraceByLotDateHeat = true;
-                            self.isTraceByNone = false;
-                        }
-                        if (self.isTraceBySerialDisabled) {
-                            self.isTraceBySerial = true;
-                            self.isTraceByNone = false;
-                        }
-                    }
-                    if (self.ncType.promptForTraceability == 'T') {
-                        angular.element('#tracebility').modal('show');
-                    } else {
-                        self.clickOkOnTraceModal();
-                    }
-                }
-            });
-        } else if (this.ncRecord.workOrder && !this.clickTracebilityModal) {
+        this.workOrderSerials = [];
+        if (this.ncRecord.workOrder) {
             let foundSerial = false;
             let params = {
                 "workOrder":    this.ncRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.workOrderSerials = [];
             let self = this;
             this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
@@ -994,15 +959,11 @@ class NcIdentificationController extends NonconformanceController {
                         self.isTraceBySerial = true;
                         self.isTraceByLotDateHeat = false;
                         self.isTraceByNone = false;
-                        if (self.ncType.promptForTraceability == 'T') {
-                            angular.element('#tracebility').modal('show');
-                        } else {
-                            self.clickOkOnTraceModal();
-                        }
+                    } else if (this.partInfo) {
+                        this.setTraceableByPart(this, this.partInfo);
                     } else {
                         self.isTraceBySerial = false;
                         self.isTraceByLotDateHeat = false;
-                        self.clickTracebilityModal = false;
                         if (self.isTraceByLotDateHeatDisabled) {
                             self.isTraceByLotDateHeat = true;
                             self.isTraceByNone = false;
@@ -1011,14 +972,21 @@ class NcIdentificationController extends NonconformanceController {
                             self.isTraceBySerial = true;
                             self.isTraceByNone = false;
                         }
-                        if (self.ncType.promptForTraceability == 'T') {
-                            angular.element('#tracebility').modal('show');
-                        } else {
-                            self.clickOkOnTraceModal();
-                        }
+                    }
+                    if (self.ncType.promptForTraceability == 'T') {
+                        angular.element('#tracebility').modal('show');
+                    } else {
+                        self.clickOkOnTraceModal();
                     }
                 }
             });
+        } else if (this.partInfo) {
+            this.setTraceableByPart(this, this.partInfo);
+            if (self.ncType.promptForTraceability == 'T') {
+                angular.element('#tracebility').modal('show');
+            } else {
+                self.clickOkOnTraceModal();
+            }
         } else if (this.clickTracebilityModal) {
             angular.element('#traceByLot').modal('show');
             this.loadTraceByLotGrid();
