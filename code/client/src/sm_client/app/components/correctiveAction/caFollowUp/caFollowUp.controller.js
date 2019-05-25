@@ -1,4 +1,4 @@
-// LINT_TAG F5F49E0CA34AFC4D22C6009ED97C968275CE84BE7B6F843A280F64AE2F681DD8
+// LINT_TAG 3BDC0DE31963648B3B1D08BBC99F2120A89FB79981EBAB64E125AE02324B5040
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -617,16 +617,16 @@ class CaFollowUpController extends CorrectiveActionController {
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
                 this.criticalView = this.criticalView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.quantityView = this.quantityView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.standardView = this.standardView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.partView = this.partView.filter(function (el) {
-                    return el.id != element; 
+                    return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
@@ -734,7 +734,9 @@ class CaFollowUpController extends CorrectiveActionController {
         if ( this.validateRequiredFields() ) {
             this.saveCustomElementsData();
             let coRecordParams = angular.copy( this.caRecord );
+            coRecordParams.correct = angular.copy(this.caRecord);
             this.formatDatesDB ( coRecordParams );
+            this.formatDatesDB ( coRecordParams.correct );
             coRecordParams.loginId = this.userData.loginId;
             coRecordParams.isCaCreating = false;
             coRecordParams.isCaUpdating = true;
@@ -907,8 +909,8 @@ class CaFollowUpController extends CorrectiveActionController {
         let self = scope;
         // if (self.userData.isWebAdmin) {
         // }
-            self.updateCustomElementsValidations(self);
-        }
+        self.updateCustomElementsValidations(self);
+    }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
@@ -1052,21 +1054,21 @@ class CaFollowUpController extends CorrectiveActionController {
 
     setResetVerified () {
         let today = new Date();
-        this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = this.dateToFrmtDate( today ) : this.caRecord.caFlwDate = null;
+        this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = today : this.caRecord.caFlwDate = null;
         this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwWho = this.userData.loginId : this.caRecord.caFlwWho = null;
         this.dataModified();
     }
 
     setResetPca () {
         let today = new Date();
-        this.caRecord.pcaEffectivityVerified === 'T' ? this.caRecord.datePcaVerified = this.dateToFrmtDate( today ) : this.caRecord.datePcaVerified = null;
+        this.caRecord.pcaEffectivityVerified === 'T' ? this.caRecord.datePcaVerified = today : this.caRecord.datePcaVerified = null;
         this.caRecord.pcaEffectivityVerified === 'T' ? this.caRecord.pcaVerifiedBy = this.userData.loginId : this.caRecord.pcaVerifiedBy = null;
         this.dataModified();
     }
 
     setResetEffectiveness () {
         let today = new Date();
-        this.caRecord.effectVerified === 'T' ? this.caRecord.dateEffectVerified = this.dateToFrmtDate( today ) : this.caRecord.dateEffectVerified = null;
+        this.caRecord.effectVerified === 'T' ? this.caRecord.dateEffectVerified = today : this.caRecord.dateEffectVerified = null;
         this.caRecord.effectVerified === 'T' ? this.caRecord.effectVerifiedBy = this.userData.loginId : this.caRecord.effectVerifiedBy = null;
         this.dataModified();
     }
