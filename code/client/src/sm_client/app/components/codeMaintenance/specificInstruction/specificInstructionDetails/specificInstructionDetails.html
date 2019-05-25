@@ -12,10 +12,16 @@
                 <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.whoModified" readonly>    
             </div>
         </div>
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-2 col-sm-2">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.specInstRev" readonly>    
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-2">
+            <div class="equal-margin">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                <input type="number" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
             </div>
         </div>
     </div>

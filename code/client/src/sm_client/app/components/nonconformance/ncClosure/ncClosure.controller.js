@@ -1,4 +1,4 @@
-// LINT_TAG 7155094B6935456467DD3FAD33B6F3518B1B7D383A4B9676F72AE9C495937431
+// LINT_TAG 78D2553876E28C7685E633B9EF1734B358C799A2A782F5B98A71117CFEFAD834
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -414,12 +414,16 @@ class ncClosureController extends NonconformanceController {
                     return false;
                 }
             }
-            if ( this.getLineQtyFromNclineD( this.ncData.nclinesCls[i].letterAndLine ) > this.ncData.nclinesCls[i].physicalQty ) {
-                this.lookUpUIElementById.physicalQty.drawRedBorder = true;
-                this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.ncData.nclinesCls[i].letterAndLine;
-                angular.element( '#warningMessNcClose' ).modal( 'show' );
-                return false;
-            }
+        }
+        //Total physical qty must be equal to nonconforming qty
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if ( physicalQty != this.ncRecord.ncQtyNc ) {
+            this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
+            angular.element( '#warningMessNcClose' ).modal( 'show' );
+            return false;
         }
         this.processToNextNcStatus();
     }
@@ -1195,6 +1199,10 @@ class ncClosureController extends NonconformanceController {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
             this.ncLineItem.physicalQty = quantity;
+            this.updateViews(this);
+        } else if (this.serialAssignGridData && this.serialAssignGridData.length == 0 && !this.isNcNonTraceable) {
+            //Set qty to 0 if user remove all assigned serial numbers
+            this.ncLineItem.physicalQty = 0;
             this.updateViews(this);
         }
     }

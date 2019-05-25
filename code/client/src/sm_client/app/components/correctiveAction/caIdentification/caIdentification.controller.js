@@ -1,4 +1,4 @@
-// LINT_TAG 6F021BF36E77890A4ADF1C20B939D891663B9A86586C674A619DA475F3892528
+// LINT_TAG 67FF8C32BBFA75E82D5A2E2533C3A4D849918018C6E39DAF769AE32101107892
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -512,6 +512,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "workOrder",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openWorkOrderFindForm",
+                "ngBlurEventName":         "getWorkOrder",
                 "isAddButtonEnable":       false,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -2326,6 +2327,31 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caProject = selectedRow.project;
         this.caRecord.caQtyNc = selectedRow.orderQty;
         this.dataModified();
+    }
+
+    getWorkOrder() {
+        if (this.caRecord.workOrder) {
+            let params = {
+                "workOrder":    this.caRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getWorkOrder(params).then(data => {
+                if (data.workOrder) {
+                    this.caRecord.caPn = data.workOrder.partNumber;
+                    this.caRecord.caProject = data.workOrder.project;
+                    this.caRecord.caQtyNc = data.workOrder.orderQty;
+                    let params1 = {
+                        "partNumber":   this.caRecord.caPn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    this.caIdentificationService.getItemMaster(params1).then(data1 => {
+                        if (data1.itemMaster) {
+                            this.caRecord.partDescription = data1.itemMaster.partDesc;
+                        }
+                    });
+                }
+            });
+        }
     }
 
     openWorkCenterFindForm() {

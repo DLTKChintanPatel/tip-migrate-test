@@ -1,4 +1,4 @@
-// LINT_TAG E576C1A85C88C48543403103A899EB7C626FD69099D7CADD17F90CBE4D7A948B
+// LINT_TAG 2E020B52A0656B32ADB408C80DE6FE0966760F8B58F04F12ED209A87402BC314
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1817,6 +1817,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
             this.ncLineItem.ncDesc = angular.copy(this.ncRecord.ncSummary);
             this.ncLineItem.isTextRevised = 'T';
+            this.ncLineItem.addLineAuto = true;
         }
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
             this.getDefectCodeDesc();
@@ -2128,10 +2129,11 @@ class ncDiscrepancyController extends NonconformanceController {
     resetMemoTextFlags () {
         if ( this.ncData.nclines ) {
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
-                this.ncData.nclines[i].isTextRevised = 'F';
+                this.ncData.nclines[i].isTextRevised = this.ncData.nclines[i].addLineAuto ? this.ncData.nclines[i].isTextRevised : 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
+                this.ncData.nclines[i].addLineAuto = false;
             }
         }
     }

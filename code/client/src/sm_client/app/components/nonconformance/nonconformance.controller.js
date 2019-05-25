@@ -1,4 +1,4 @@
-// LINT_TAG 2E356F79C7CF6D9D38A7B17D85930A721FB18E431F0FB90B53C4D16B3CE174BB
+// LINT_TAG 1820E0C8CA869BBE241228EED2D2574D04BC12691B4E80ABF237EC90275A8F40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -746,9 +746,12 @@ class NonconformanceController extends ComponentController {
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
-            ncList[this.domain.currentNcRecordIndex] = row;
+            let index = ncList.indexOf(this.domain.getSelectedListRow());
+            if (index != -1) {
+                ncList[index] = row;
+            }
             this.domain.setNcList(ncList);
-            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
+            //            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
             this.domain.setSelectedListRow(row);
         }
     }
