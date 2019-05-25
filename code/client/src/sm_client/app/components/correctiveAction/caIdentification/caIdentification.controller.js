@@ -1,4 +1,4 @@
-// LINT_TAG 2B6095EF1ABCC65030EF3E1542B922891327FA112D7823727B4195058F236F1C
+// LINT_TAG 532B10717921E7A95C8E51D78B554BD1FB67375FC68C45CC67168AE5C720FC7B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1501,10 +1501,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
                 this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
                 let coRecordParams = angular.copy(this.caRecord);
+                coRecordParams.correct = angular.copy(this.caRecord);
 
                 var siteCodeList = this.caRecord.siteCodeList;
                 var locationCodeList = this.caRecord.locationCodeList;
                 super.formatDatesDB(coRecordParams);
+                super.formatDatesDB(coRecordParams.correct);
 
                 coRecordParams.loginId = this.userData.loginId;
                 coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
