@@ -1,4 +1,4 @@
-// LINT_TAG 532B10717921E7A95C8E51D78B554BD1FB67375FC68C45CC67168AE5C720FC7B
+// LINT_TAG 3C48D08CA5A99B718D811D63BF0B2A734FE2E18F5423965156E048083794C126
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1637,10 +1637,10 @@ class CaIdentificationController extends CorrectiveActionController {
     isElementValid(element) {
         $log.info("isElementValid");
         if (element.isRequired &&
-            (
-                (element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
+            ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
                 (
-                    element.elementType == 'number' &&
+                    !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && this.caRecord[element.bindValue] <= 0) ||
                         (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
@@ -1653,7 +1653,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                if (element.isCustomElement) {
+                    this.warningMessage = this.warningMessage.replace("%1%", element.label);
+                } else {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                }
                 this.focusId = element.id;
             }
         } else {

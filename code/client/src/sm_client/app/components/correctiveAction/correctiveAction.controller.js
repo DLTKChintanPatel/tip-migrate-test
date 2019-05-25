@@ -1,4 +1,4 @@
-// LINT_TAG A512F47C7580AF833C2A67BF50977910A3BA9B680D47BAD8A10AA33F6106C35
+// LINT_TAG FA13FCAF0A59CC33DAAB922A1FB5E3DA409DB009B1F67AB505F9612072379E5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -961,7 +961,10 @@ class CorrectiveActionController extends ComponentController {
         if (self.lookUpUIElementById) {
             for (let key in self.lookUpUIElementById) {
                 if (self.lookUpUIElementById[key].isCustomElement) {
-                    self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                    if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
+                        self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                        self.isCustomElementUpdated = true;
+                    }
                 }
             }
         }
