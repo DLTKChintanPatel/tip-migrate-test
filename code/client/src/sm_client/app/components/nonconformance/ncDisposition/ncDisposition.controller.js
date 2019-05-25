@@ -1,4 +1,4 @@
-// LINT_TAG 5A331778DDFB4D6C17773B0C94E594FB33790B0EF8D7FCBA0CBB64713D292818
+// LINT_TAG AFBDA0676F31FF188B60A9F45805964C3B9A808CF4FA88579CFCCC2E85474334
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -935,6 +935,7 @@ class ncDispositionController extends NonconformanceController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType( scope ) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired ? "T" : "F";
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
         self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;

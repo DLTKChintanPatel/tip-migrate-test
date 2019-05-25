@@ -1,4 +1,4 @@
-// LINT_TAG FE3908526A195DC8B70E3DF8B03D6BBBE37A488FC38AD404CE096974E7F3F761
+// LINT_TAG 347759DD074706F4EBCFD6659E4E5931F045A20793B7D5C714309DB35E783180
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -962,6 +962,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType( scope ) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
 
         self.nctypesetupdomain.saveDataDisable = false;

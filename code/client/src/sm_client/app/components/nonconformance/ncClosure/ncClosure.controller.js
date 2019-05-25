@@ -1,4 +1,4 @@
-// LINT_TAG 33A82F7EDCDFB4545AC351AB5367D3F35B708BD3BB812C81CE245FB512BCCCE7
+// LINT_TAG 7155094B6935456467DD3FAD33B6F3518B1B7D383A4B9676F72AE9C495937431
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -137,7 +137,9 @@ class ncClosureController extends NonconformanceController {
         this.checkIfTaskPlanExist();
     }
 
-    updateNcType() {
+    updateNcType(scope) {
+        let self = scope;
+        self.updateCustomElementValidations(self);
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
