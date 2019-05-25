@@ -1,4 +1,4 @@
-// LINT_TAG A6E6E01DBFAB01F497612EF2DA0B9F4D8DDC30D6E98485E2D55DC630C21BFA57
+// LINT_TAG 43A0ECC333B073169B1E4F34A5C2D6D12C9E1D1052BCD7FFBFCFE749DB3CDFA4
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -481,18 +481,34 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if (this.validateRequiredFields()) {
             // rjw: this was merged from SQM, not sure why we're doing this on save
-            let params = {
-                "partNumber":   this.ncRecord.ncPn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.ncIdentificationService.getPartDetail(params).then(data => {
-                this.partInfo = data;
-            });
+            let pprom = null;
+            if (this.ncRecord.ncPn) {
+                let params = {
+                    "partNumber":   this.ncRecord.ncPn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                pprom = this.ncIdentificationService.getPartDetail(params).then(data => {
+                    this.partInfo = data;
+                });
+            } else {
+                this.partInfo = null;
+            }
+
             if (this.domain.isNcCreating && !this.serialsAlreadyAssigned) {
-                if (this.isSfeLinkedSerializedNc()) {
-                    this.handleLinkedSerializedAssignment(true);
+                if (pprom) {
+                    pprom.then( () => {
+                        if (this.isSfeLinkedSerializedNc() || (this.partInfo &&  this.partInfo.traceBySerialNumber == 'T')) {
+                            this.handleLinkedSerializedAssignment(true);
+                        } else {
+                            this.popUpTracebilityModal();
+                        }
+                    });
                 } else {
-                    this.popUpTracebilityModal();
+                    if (this.isSfeLinkedSerializedNc()) {
+                        this.handleLinkedSerializedAssignment(true);
+                    } else {
+                        this.popUpTracebilityModal();
+                    }
                 }
             } else {
                 this.saveNcDataToDb();
