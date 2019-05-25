@@ -1,4 +1,4 @@
-// LINT_TAG A6E6E01DBFAB01F497612EF2DA0B9F4D8DDC30D6E98485E2D55DC630C21BFA57
+// LINT_TAG C099CA0B339055D323C979199D2E4229EBEA3EA9A8E90FC0FE8FE2A4C8ED03E2
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1846,22 +1846,19 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadPartNumberDetails(partNumber) {
-        let params1 = {
-            "partNumber":   partNumber,
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
-        };
-        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
-            if (data1.message) {
-                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                if (data1.itemMasterList.length > 0) {
-                    let itemMaster = data1.itemMasterList[0];
-                    this.partInfoFromItemMaster(itemMaster);
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
                 }
-            }
-        });
+            });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
     }
 
     checkNcQuantity() {
@@ -1958,9 +1955,9 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workOrder",
-            "ngChangeEventName":       "workOrderModified",
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
+            "ngBlurEventName":         "workOrderModified",
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -3827,7 +3824,9 @@ class NcIdentificationController extends NonconformanceController {
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.partInfoFromItemMaster(selectedRow[0]);
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0]);
+        }
         this.dataModified();
     }
 
@@ -5015,13 +5014,9 @@ class NcIdentificationController extends NonconformanceController {
                     "partNumber":   this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dataService.getPartNumberList( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
-                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
-                    } else {
-                        this.partNumberQueryData = data.data.gItemMasterList[0];
-                        this.partInfoFromItemMaster(this.partNumberQueryData);
+                this.dataService.getItemMaster( params ).then( data =>{
+                    if (data.data.itemMaster) {
+                        this.partInfoFromItemMaster(data.data.itemMaster);
                     }
                 } );
             } else {
