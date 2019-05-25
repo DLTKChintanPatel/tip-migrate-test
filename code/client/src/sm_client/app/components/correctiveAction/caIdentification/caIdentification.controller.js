@@ -1,4 +1,4 @@
-// LINT_TAG C934F357A78190871BC1BF3BFC541861AAA8A057F5EDDCA66D42FB16D1CFD894
+// LINT_TAG 2B6095EF1ABCC65030EF3E1542B922891327FA112D7823727B4195058F236F1C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1507,7 +1507,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 super.formatDatesDB(coRecordParams);
 
                 coRecordParams.loginId = this.userData.loginId;
-                coRecordParams.isCaCreating = coRecordParams.correct.casn ? false : true;
+                coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
                 coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
                 coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                 coRecordParams.businessUnit = this.userData.businessUnit;
@@ -2363,19 +2363,19 @@ class CaIdentificationController extends CorrectiveActionController {
     lookupPartNumber () {
         if (this.caRecord.caPn) {
             let params = {
-                        "partNumber":   this.caRecord.caPn,
-                        "businessUnit": this.userData.businessUnit
-                    };
+                "partNumber":   this.caRecord.caPn,
+                "businessUnit": this.userData.businessUnit
+            };
             this.caIdentificationService.getItemMaster(params).then(data => {
                 if (data.itemMaster) {
                     this.partInfoFromItemMaster(data.itemMaster);
-                        }
+                }
                 this.dataModified();
-                    });
+            });
         } else {
             this.partInfoFromItemMaster({});
-                }
         }
+    }
 
     openWorkCenterFindForm() {
         angular.element('#workCenterQuery').modal('show');
