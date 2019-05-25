@@ -1,4 +1,4 @@
-// LINT_TAG C934F357A78190871BC1BF3BFC541861AAA8A057F5EDDCA66D42FB16D1CFD894
+// LINT_TAG 532B10717921E7A95C8E51D78B554BD1FB67375FC68C45CC67168AE5C720FC7B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1501,13 +1501,15 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
                 this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
                 let coRecordParams = angular.copy(this.caRecord);
+                coRecordParams.correct = angular.copy(this.caRecord);
 
                 var siteCodeList = this.caRecord.siteCodeList;
                 var locationCodeList = this.caRecord.locationCodeList;
                 super.formatDatesDB(coRecordParams);
+                super.formatDatesDB(coRecordParams.correct);
 
                 coRecordParams.loginId = this.userData.loginId;
-                coRecordParams.isCaCreating = coRecordParams.correct.casn ? false : true;
+                coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
                 coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
                 coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                 coRecordParams.businessUnit = this.userData.businessUnit;
@@ -2363,19 +2365,19 @@ class CaIdentificationController extends CorrectiveActionController {
     lookupPartNumber () {
         if (this.caRecord.caPn) {
             let params = {
-                        "partNumber":   this.caRecord.caPn,
-                        "businessUnit": this.userData.businessUnit
-                    };
+                "partNumber":   this.caRecord.caPn,
+                "businessUnit": this.userData.businessUnit
+            };
             this.caIdentificationService.getItemMaster(params).then(data => {
                 if (data.itemMaster) {
                     this.partInfoFromItemMaster(data.itemMaster);
-                        }
+                }
                 this.dataModified();
-                    });
+            });
         } else {
             this.partInfoFromItemMaster({});
-                }
         }
+    }
 
     openWorkCenterFindForm() {
         angular.element('#workCenterQuery').modal('show');
