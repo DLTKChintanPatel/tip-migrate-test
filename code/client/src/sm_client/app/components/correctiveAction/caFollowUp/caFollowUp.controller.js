@@ -1,4 +1,4 @@
-// LINT_TAG 3ECB8965AE504CD16A343A6E2CAEF347A2BC3692C1235740044DA1C8C4D8FC43
+// LINT_TAG F0F29C68F681BC56AA287C5AA53D9F69D0840B1414BBEF847D1FCE9747A0BB0A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -28,7 +28,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.domain.clear();
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
-            
+
             $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
@@ -77,7 +77,7 @@ class CaFollowUpController extends CorrectiveActionController {
         } );
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("CAFollowUpParentId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CAFollowUpParentId", displayAdminPane);
     }
 
     activate () {
@@ -233,14 +233,14 @@ class CaFollowUpController extends CorrectiveActionController {
         ];
         this.followUpView = [
             {
-                "id":                "caFlwOk",
-                "elementType":       "checkbox",
-                "displayLabelID":    "VERIFIED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caFlwOk",
-                "ngChangeEventName": "setResetVerified",
+                "id":                      "caFlwOk",
+                "elementType":             "checkbox",
+                "displayLabelID":          "VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caFlwOk",
+                "ngChangeEventName":       "setResetVerified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -248,13 +248,13 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "caFlwDate",
-                "elementType":    "date",
-                "displayLabelID": "DATE_VERIFIED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caRecord",
-                "bindValue":      "caFlwDate",
+                "id":                      "caFlwDate",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caFlwDate",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -278,14 +278,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "caFlwActionDue",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_ACTION_DUE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caFlwActionDue",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caFlwActionDue",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_ACTION_DUE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caFlwActionDue",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -309,13 +309,13 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "flwDateModified",
-                "elementType":    "date",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caRecord",
-                "bindValue":      "flwDateModified",
+                "id":                      "flwDateModified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "flwDateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -344,14 +344,14 @@ class CaFollowUpController extends CorrectiveActionController {
         ];
         this.reinspectionResultView = [
             {
-                "id":                "caReinOh",
-                "elementType":       "number",
-                "displayLabelID":    "ON_HAND",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caReinOh",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caReinOh",
+                "elementType":             "number",
+                "displayLabelID":          "ON_HAND",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caReinOh",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -359,14 +359,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "caReinAcc",
-                "elementType":       "number",
-                "displayLabelID":    "ACCEPTED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caReinAcc",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caReinAcc",
+                "elementType":             "number",
+                "displayLabelID":          "ACCEPTED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caReinAcc",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -374,14 +374,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "caReinDiscr",
-                "elementType":       "number",
-                "displayLabelID":    "DISCREPANT",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caReinDiscr",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caReinDiscr",
+                "elementType":             "number",
+                "displayLabelID":          "DISCREPANT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caReinDiscr",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -392,14 +392,14 @@ class CaFollowUpController extends CorrectiveActionController {
         ];
         this.effectivityView = [
             {
-                "id":                "caDateEff",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_EFFECTIVE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caDateEff",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caDateEff",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_EFFECTIVE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDateEff",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -407,14 +407,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "caEffectQty",
-                "elementType":       "number",
-                "displayLabelID":    "QUANTITY_EFFECTIVE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caEffectQty",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caEffectQty",
+                "elementType":             "number",
+                "displayLabelID":          "QUANTITY_EFFECTIVE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caEffectQty",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -422,14 +422,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "caEffectUnit",
-                "elementType":       "input",
-                "displayLabelID":    "UNIT_EFFECTIVE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "caEffectUnit",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caEffectUnit",
+                "elementType":             "input",
+                "displayLabelID":          "UNIT_EFFECTIVE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caEffectUnit",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -441,14 +441,14 @@ class CaFollowUpController extends CorrectiveActionController {
 
         this.d6PermanentCorrectiveView = [
             {
-                "id":                "pcaEffectivityVerified",
-                "elementType":       "checkbox",
-                "displayLabelID":    "PCA_EFFECTIVITY_VERI",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "pcaEffectivityVerified",
-                "ngChangeEventName": "setResetPca",
+                "id":                      "pcaEffectivityVerified",
+                "elementType":             "checkbox",
+                "displayLabelID":          "PCA_EFFECTIVITY_VERI",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "pcaEffectivityVerified",
+                "ngChangeEventName":       "setResetPca",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -472,13 +472,13 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "datePcaVerified",
-                "elementType":    "date",
-                "displayLabelID": "DATE_PCA_VERIFIED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caRecord",
-                "bindValue":      "datePcaVerified",
+                "id":                      "datePcaVerified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_PCA_VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "datePcaVerified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -490,14 +490,14 @@ class CaFollowUpController extends CorrectiveActionController {
 
         this.d7EffectivenessView = [
             {
-                "id":                "effectVerified",
-                "elementType":       "checkbox",
-                "displayLabelID":    "CA_EFFECTIVENESS_VERIFIED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caRecord",
-                "bindValue":         "effectVerified",
-                "ngChangeEventName": "setResetEffectiveness",
+                "id":                      "effectVerified",
+                "elementType":             "checkbox",
+                "displayLabelID":          "CA_EFFECTIVENESS_VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "effectVerified",
+                "ngChangeEventName":       "setResetEffectiveness",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -521,13 +521,13 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateEffectVerified",
-                "elementType":    "date",
-                "displayLabelID": "DATE_EFFECTIVITY_VERIFIED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caRecord",
-                "bindValue":      "dateEffectVerified",
+                "id":                      "dateEffectVerified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_EFFECTIVITY_VERIFIED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateEffectVerified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -616,10 +616,18 @@ class CaFollowUpController extends CorrectiveActionController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
-                this.partView = this.partView.filter(function (el) { return el.id != element; });
+                this.criticalView = this.criticalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.quantityView = this.quantityView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -725,9 +733,8 @@ class CaFollowUpController extends CorrectiveActionController {
     saveData ( cleanup ) {
         if ( this.validateRequiredFields() ) {
             this.saveCustomElementsData();
-            let coRecordParams = {};
-            coRecordParams.correct = angular.copy( this.caRecord );
-            this.formatDatesDB ( coRecordParams.correct );
+            let coRecordParams = angular.copy( this.caRecord );
+            this.formatDatesDB ( coRecordParams );
             coRecordParams.loginId = this.userData.loginId;
             coRecordParams.isCaCreating = false;
             coRecordParams.isCaUpdating = true;
@@ -818,14 +825,14 @@ class CaFollowUpController extends CorrectiveActionController {
     loadUILayout () {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caType ? this.caType.type : null;
             let caTypeRev = this.caType ? this.caType.typeRev : null;
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
-                "typeCode": caType,
-                "typeRev": caTypeRev,
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     caType,
+                "typeRev":      caTypeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -833,8 +840,8 @@ class CaFollowUpController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.d7EffectivenessView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.d7EffectivenessView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ]);
                         if (uiLayoutObj.followUpView) {
                             this.followUpView = this.mergeUiLayout(uiLayoutObj.followUpView, this.followUpView, allSavedElements, allDefaultElements);
                         }
@@ -864,7 +871,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
                 this.applyMenuItemAccess();
                 this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -889,7 +896,7 @@ class CaFollowUpController extends CorrectiveActionController {
         });
     }
 
-        /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
@@ -898,19 +905,19 @@ class CaFollowUpController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
-        }
+        // if (self.userData.isWebAdmin) {
+        // }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -932,10 +939,10 @@ class CaFollowUpController extends CorrectiveActionController {
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": caType,
-                    "typeRev": typeRev,
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     caType,
+                    "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };
