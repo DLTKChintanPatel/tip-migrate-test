@@ -1,4 +1,4 @@
-// LINT_TAG D02C0EB547D0BFFCB2990FD3E92CF929C87329EC714773F798AA419B9F19E5CF
+// LINT_TAG 5129C6A5164A4D1FBB92782E67708A19644DBA474BB504FA6CE5B53FFB581760
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -4850,7 +4850,9 @@ class NcIdentificationController extends NonconformanceController {
             this.addLinkedSerials(serialNumbers);
         } else {
             this.woQtyToAdd = this.assignGridData.length;
-            this.assocWo.addedWoQty = this.woQtyToAdd;
+            if ( this.assocWo ) {
+                this.assocWo.addedWoQty = this.woQtyToAdd;
+            }
             this.appendAssocWO(this.assocWo);
             this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
         }
