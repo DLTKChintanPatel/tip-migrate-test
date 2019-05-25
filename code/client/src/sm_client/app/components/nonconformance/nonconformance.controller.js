@@ -1,4 +1,4 @@
-// LINT_TAG E51D62688F3110F760A31BAE4BEB0F089EE77033FD2E8D628FA464025C6D2B85
+// LINT_TAG 5182CB833CF8F003A6FB1FCFF6BA6D77B4DC1DACEC588E31BAAF2D8603881B65
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2075,7 +2075,9 @@ class NonconformanceController extends ComponentController {
                         case 'attachmentbarWithTextarea':
 
                             this.customElementData[elementIdList[i]] = "";
-                            this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            if (this.lookUpUIElementById[key].attachmentSettings) {
+                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            }
                             break;
                         case 'number':
                             this.customElementData[elementIdList[i]] = "";
@@ -2403,7 +2405,7 @@ class NonconformanceController extends ComponentController {
             for (var key in self.lookUpUIElementById) {
                 if (self.lookUpUIElementById[key].isCustomElement) {
                     self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
-}
+                }
             }
         }
     }
