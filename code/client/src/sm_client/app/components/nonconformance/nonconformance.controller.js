@@ -1,4 +1,4 @@
-// LINT_TAG B1185A27FEC719304C00124674595650AC64B7D0CE1EED381EC278AD25091926
+// LINT_TAG E51D62688F3110F760A31BAE4BEB0F089EE77033FD2E8D628FA464025C6D2B85
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -779,7 +779,7 @@ class NonconformanceController extends ComponentController {
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
-            this.domain.currentGridResults.push(row);
+            // this.domain.currentGridResults.push(row);    //36656 - duplicate Nc record are being added in NC list
             this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);
         }
