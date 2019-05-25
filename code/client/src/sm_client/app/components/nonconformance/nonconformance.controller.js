@@ -1,4 +1,4 @@
-// LINT_TAG 5182CB833CF8F003A6FB1FCFF6BA6D77B4DC1DACEC588E31BAAF2D8603881B65
+// LINT_TAG ADF3C1C344F475F0F224BE6ADADF0EF8BCFFA9AC4D2445A6DE5D6353DFA1BDEE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2121,7 +2121,7 @@ class NonconformanceController extends ComponentController {
                                 } else {
                                     this.customElementData[dataFromDb[i].elementId] = "";
                                 }
-                                if (dataFromDb[i].attachmentGrp) {
+                                if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
