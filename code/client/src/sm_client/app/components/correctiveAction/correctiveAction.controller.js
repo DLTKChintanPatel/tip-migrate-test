@@ -1,4 +1,4 @@
-// LINT_TAG 4FBA6F8304FFEFBE8E49B74F6FDD37B3D8314491A25749CD6F4DAA33C66F7D7D
+// LINT_TAG B82A1F89E8DF424C945618A1B1EC20FE457F36480593FF6BAD5EC9C3841A6F4A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -365,6 +365,11 @@ class CorrectiveActionController extends ComponentController {
 
     setCurrentRecord ( record, scope ) {
         // this.setHeaderInfo( record, scope );
+        // if (record != this.domain.getSelectedListRow()) {
+        //     if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+        //         this.unlockCa(this.domain.getSelectedListRow.casn, false, false );
+        //     }
+        // }
         this.domain.setSelectedListRow( record );
         this.domain.setCaRecord( {} );
         this.domain.setCaType( {} );
@@ -880,6 +885,11 @@ class CorrectiveActionController extends ComponentController {
     }
 
     setRecord(record, scope) {
+        if (record != this.domain.getSelectedListRow()) {
+            if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+                this.unlockCa(this.domain.getSelectedListRow.casn, false, false );
+            }
+        }
         this.setHeaderInfo(record, scope);
         this.domain.setCaType([]);
         this.domain.setSelectedListRow(record);
