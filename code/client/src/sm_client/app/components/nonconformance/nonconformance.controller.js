@@ -1,4 +1,4 @@
-// LINT_TAG B1185A27FEC719304C00124674595650AC64B7D0CE1EED381EC278AD25091926
+// LINT_TAG 1820E0C8CA869BBE241228EED2D2574D04BC12691B4E80ABF237EC90275A8F40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1932,6 +1932,14 @@ class NonconformanceController extends ComponentController {
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        if (this.isFromNcUIConfig) {
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateNcType(this);
+            };
+        }
+        elementToView.isRequiredIconVisible = true;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;
@@ -2388,6 +2396,16 @@ class NonconformanceController extends ComponentController {
         textArea.select();
         document.execCommand("copy");
         document.body.removeChild(textArea);
+    }
+
+    updateCustomElementValidations(self) {
+        if (self.lookUpUIElementById) {
+            self.lookUpUIElementById.forEach(function (key) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                }
+            });
+        }
     }
 }
 

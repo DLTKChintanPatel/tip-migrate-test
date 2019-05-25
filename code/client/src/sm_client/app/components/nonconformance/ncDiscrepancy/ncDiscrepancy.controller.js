@@ -1,4 +1,4 @@
-// LINT_TAG F95A192421AB9B7CE4F3DBF96A3AC190313A637D6A4AA967CAB939435A3241EE
+// LINT_TAG 2E020B52A0656B32ADB408C80DE6FE0966760F8B58F04F12ED209A87402BC314
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -942,6 +942,7 @@ class ncDiscrepancyController extends NonconformanceController {
     updateNcType( scope ) {
         $log.info("updateNcType");
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired ? "T" : "F";
         self.ncType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         self.ncType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";
@@ -1816,6 +1817,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
             this.ncLineItem.ncDesc = angular.copy(this.ncRecord.ncSummary);
             this.ncLineItem.isTextRevised = 'T';
+            this.ncLineItem.addLineAuto = true;
         }
         if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.defectCode != '' ) {
             this.getDefectCodeDesc();
@@ -2127,10 +2129,11 @@ class ncDiscrepancyController extends NonconformanceController {
     resetMemoTextFlags () {
         if ( this.ncData.nclines ) {
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
-                this.ncData.nclines[i].isTextRevised = 'F';
+                this.ncData.nclines[i].isTextRevised = this.ncData.nclines[i].addLineAuto ? this.ncData.nclines[i].isTextRevised : 'F';
                 this.ncData.nclines[i].isAttachmentRevised = 'F';
                 this.ncData.nclines[i].isInvestTextRevised = 'F';
                 this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
+                this.ncData.nclines[i].addLineAuto = false;
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 74ED94C4B02C87A07021F70DEC30104FAB1621989E82F4D03E6569F4505F3294
+// LINT_TAG EE0D32DC74DF4E010B33531AB8AEE40C119B162092814BE19145584B68FF1704
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -230,65 +230,46 @@ class ChListController extends ComplaintHandlingController {
         if (!addon) {
             addon = [];
         }
-        let keepList = angular.copy(addon);
-        let visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols: ", visCols);
+
+        let columns = self.chListService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
+        let state = dataGrid.state();
 
         dataGrid.beginUpdate();
-        // clear additional data columns not used in the current data set
-        for (let i = visCols.length - 1; i >= 0; i--) {
-            if (visCols[i].index < 0 || !visCols[i].dataField || !visCols[i].dataField.startsWith("additionalFields")) {
-                continue;
-            }
-            let index = visCols[i].index;
-            let dispName = "";
-            if (visCols[i].name) {
-                dispName = visCols[i].name.substring(3);
-            }
-            let idx = keepList.findIndex( item => item.displayName === dispName );
-            if (idx < 0) {
-                // not found, remove column
-                dataGrid.deleteColumn(index);
-                $log.info("delete: ", index);
-            } else {
-                // found, leave it and remove entry from keepList as it's been used.
-                keepList.splice(idx, 1);
-            }
-        }
-        // correctly connect or add columns as needed.
+
         for (let i = 0; i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
-            // existing field?
-            let colopt = null;
-            colopt = dataGrid.columnOption(name);
+            let display = self.getVariMessage(addon[i].displayName);
+            let type = "string";
+            if (addon[i].name.includes("DATE")) {
+                type = "datetime";
+            } else if (addon[i].name.includes("NUMBER")) {
+                type = "number";
+            }
+            let column = {
+                "name":      name,
+                "alignment": 'center',
+                "dataField": field,
+                "dataType":  type,
+                "caption":   display
+            };
+            columns.push(column);
+        }
+
+        dataGrid.option("columns", columns);
+
+        dataGrid.state(state);
+
+        for (let i = 0; i < addon.length; i++) {
+            let name = "AD-" + addon[i].displayName;
+            let field = "additionalFields[" + i + "].customValue";
+
+            let colopt = dataGrid.columnOption(name);
             if (colopt) {
                 let index = colopt.index;
                 dataGrid.columnOption(index, 'dataField', field);
-                //dataGrid.columnOption(index, 'added.dataField', field);
-                $log.info("connect columns: ", index, field);
-            } else {
-                let display = self.getVariMessage(addon[i].displayName);
-                let type = "string";
-                if (addon[i].name.includes("DATE")) {
-                    type = "datetime";
-                } else if (addon[i].name.includes("NUMBER")) {
-                    type = "number";
-                }
-                let column = {
-                    "name":      name,
-                    "alignment": 'center',
-                    "dataField": field,
-                    "dataType":  type,
-                    "caption":   display
-                };
-                dataGrid.addColumn(column);
-                $log.info("addColumn: ", column);
             }
         }
-
-        visCols = dataGrid.getVisibleColumns();
-        $log.info("visCols after: ", visCols);
         dataGrid.endUpdate();
     }
 
@@ -439,10 +420,12 @@ class ChListController extends ComplaintHandlingController {
             "savingTimeout": 5000,
             "type":          'custom',
             "customLoad":    () => {
+                $log.info("customLoad");
                 return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
             },
             "customSave": (e) => {
                 // remove custom fields from save.
+                $log.info("customSave: ", e);
                 for (let i = 0; i < e.columns.length; i++) {
                     if ( e.columns[i].name && e.columns[i].name.startsWith("AD-")) {
                         e.columns.splice(i, 1);

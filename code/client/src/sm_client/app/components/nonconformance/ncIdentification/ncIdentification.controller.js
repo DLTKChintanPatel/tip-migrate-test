@@ -1,4 +1,4 @@
-// LINT_TAG C099CA0B339055D323C979199D2E4229EBEA3EA9A8E90FC0FE8FE2A4C8ED03E2
+// LINT_TAG C50E95886628AA2C2A9CC925D397DD6F1D6EC489A71940F69C5E4665A86037B7
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1667,6 +1667,7 @@ class NcIdentificationController extends NonconformanceController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
         self.ncType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
         self.ncType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;

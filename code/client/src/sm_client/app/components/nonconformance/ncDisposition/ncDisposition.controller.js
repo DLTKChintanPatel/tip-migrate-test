@@ -1,4 +1,4 @@
-// LINT_TAG 9AF429D5A886861C4A8C6847C22D0E49056BACC0D1DD8B2E47F834ECF08743C
+// LINT_TAG AFBDA0676F31FF188B60A9F45805964C3B9A808CF4FA88579CFCCC2E85474334
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -935,6 +935,7 @@ class ncDispositionController extends NonconformanceController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType( scope ) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired ? "T" : "F";
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
         self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
@@ -2382,7 +2383,7 @@ class ncDispositionController extends NonconformanceController {
             {
                 "alignment": 'center',
                 "dataField": 'closureQty',
-                "caption":   lang.CLAUSER_QUANTITY,
+                "caption":   lang.CLOSURE_QUANTITY,
             },
             {
                 "alignment": 'center',
