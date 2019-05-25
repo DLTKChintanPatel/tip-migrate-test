@@ -1,4 +1,4 @@
-// LINT_TAG D4A9B2DE3F78128DB0DD3B5556581022173BF8122B632DCE07FCB2B458E39957
+// LINT_TAG 2E020B52A0656B32ADB408C80DE6FE0966760F8B58F04F12ED209A87402BC314
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -942,6 +942,7 @@ class ncDiscrepancyController extends NonconformanceController {
     updateNcType( scope ) {
         $log.info("updateNcType");
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired ? "T" : "F";
         self.ncType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         self.ncType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked ? "T" : "F";

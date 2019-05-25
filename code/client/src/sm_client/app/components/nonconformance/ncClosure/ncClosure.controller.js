@@ -1,4 +1,4 @@
-// LINT_TAG A43DBDB8C8FC38FF00736EA8CE1BA07C4AFBB9C1F59390F8B16233BFF7E8388F
+// LINT_TAG 78D2553876E28C7685E633B9EF1734B358C799A2A782F5B98A71117CFEFAD834
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -137,7 +137,9 @@ class ncClosureController extends NonconformanceController {
         this.checkIfTaskPlanExist();
     }
 
-    updateNcType() {
+    updateNcType(scope) {
+        let self = scope;
+        self.updateCustomElementValidations(self);
         self.nctypesetupdomain.saveDataDisable = false;
     }
 
@@ -413,7 +415,7 @@ class ncClosureController extends NonconformanceController {
                 }
             }
         }
-		//Total physical qty must be equal to nonconforming qty
+        //Total physical qty must be equal to nonconforming qty
         let physicalQty = 0;
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
@@ -1387,7 +1389,7 @@ class ncClosureController extends NonconformanceController {
         this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
         this.ncLetterListGridData = this.ncData.viewLetterList;
         angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
-}
+    }
 
     getSelectNcLetterGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -1437,7 +1439,7 @@ class ncClosureController extends NonconformanceController {
             {
                 "alignment": 'center',
                 "dataField": 'closureQty',
-                "caption":   lang.CLAUSER_QUANTITY,
+                "caption":   lang.CLOSURE_QUANTITY,
             },
             {
                 "alignment": 'center',

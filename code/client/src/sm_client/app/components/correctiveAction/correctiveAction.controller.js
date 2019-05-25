@@ -365,6 +365,11 @@ class CorrectiveActionController extends ComponentController {
 
     setCurrentRecord ( record, scope ) {
         // this.setHeaderInfo( record, scope );
+        // if (record != this.domain.getSelectedListRow()) {
+        //     if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+        //         this.unlockCa(this.domain.getSelectedListRow.casn, false, false );
+        //     }
+        // }
         this.domain.setSelectedListRow( record );
         this.domain.setCaRecord( {} );
         this.domain.setCaType( {} );
@@ -880,6 +885,11 @@ class CorrectiveActionController extends ComponentController {
     }
 
     setRecord(record, scope) {
+        if (record != this.domain.getSelectedListRow()) {
+            if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+                this.unlockCa(this.domain.getSelectedListRow.casn, false, false );
+            }
+        }
         this.setHeaderInfo(record, scope);
         this.domain.setCaType([]);
         this.domain.setSelectedListRow(record);

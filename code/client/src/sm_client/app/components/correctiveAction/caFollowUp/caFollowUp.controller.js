@@ -733,9 +733,8 @@ class CaFollowUpController extends CorrectiveActionController {
     saveData ( cleanup ) {
         if ( this.validateRequiredFields() ) {
             this.saveCustomElementsData();
-            let coRecordParams = {};
-            coRecordParams.correct = angular.copy( this.caRecord );
-            this.formatDatesDB ( coRecordParams.correct );
+            let coRecordParams = angular.copy( this.caRecord );
+            this.formatDatesDB ( coRecordParams );
             coRecordParams.loginId = this.userData.loginId;
             coRecordParams.isCaCreating = false;
             coRecordParams.isCaUpdating = true;
@@ -906,10 +905,10 @@ class CaFollowUpController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
-        if (self.userData.isWebAdmin) {
+        // if (self.userData.isWebAdmin) {
+        // }
             self.updateCustomElementsValidations(self);
         }
-    }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {

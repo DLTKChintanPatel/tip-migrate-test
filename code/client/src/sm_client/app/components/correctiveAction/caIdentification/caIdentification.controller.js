@@ -586,6 +586,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "bindValue":               "caPn",
             "ngClickEventName":        "openPartNumberFindForm",
             "ngChangeEventName":       "dataModified",
+            "ngBlurEventName":         "lookupPartNumber",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -1499,12 +1500,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
                 this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
                 this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
-                let coRecordParams = {};
-                coRecordParams.correct = angular.copy(this.caRecord);
+                let coRecordParams = angular.copy(this.caRecord);
 
                 var siteCodeList = this.caRecord.siteCodeList;
                 var locationCodeList = this.caRecord.locationCodeList;
-                super.formatDatesDB(coRecordParams.correct);
+                super.formatDatesDB(coRecordParams);
 
                 coRecordParams.loginId = this.userData.loginId;
                 coRecordParams.isCaCreating = coRecordParams.correct.casn ? false : true;
@@ -2195,12 +2195,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.caRecord.caPn = selectedRow[0].partNumber;
-        this.caRecord.partDescription = selectedRow[0].partDesc;
-        this.caRecord.caPnRev = selectedRow[0].partRevision;
-        this.caRecord.caCommodity = selectedRow[0].commRefNum;
-        this.caRecord.caModelNumber = selectedRow[0].modelNumber;
-        this.caRecord.mslLevel = selectedRow[0].mslLevel;
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0]);
+        }
         this.dataModified();
     }
 
@@ -2324,10 +2321,9 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#WorkOrderFind').modal('hide');
         this.caRecord.workOrder = selectedRow.workOrder;
         this.caRecord.caPn = selectedRow.partNumber;
-        this.caRecord.partDescription = selectedRow.partDesc;
         this.caRecord.caProject = selectedRow.project;
         this.caRecord.caQtyNc = selectedRow.orderQty;
-        this.dataModified();
+        this.lookupPartNumber();
     }
 
     getWorkOrder() {
@@ -2341,19 +2337,45 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.caRecord.caPn = data.workOrder.partNumber;
                     this.caRecord.caProject = data.workOrder.project;
                     this.caRecord.caQtyNc = data.workOrder.orderQty;
-                    let params1 = {
-                        "partNumber":   this.caRecord.caPn,
-                        "businessUnit": this.userData.businessUnit
-                    };
-                    this.caIdentificationService.getItemMaster(params1).then(data1 => {
-                        if (data1.itemMaster) {
-                            this.caRecord.partDescription = data1.itemMaster.partDesc;
-                        }
-                    });
+                    this.lookupPartNumber();
                 }
             });
         }
     }
+
+    partInfoFromItemMaster(rec) {
+        this.caRecord.caBuyer = rec.partBuyer;
+        this.caRecord.caPn = rec.partNumber;
+        this.caRecord.partDescription = rec.partDesc;
+        this.caRecord.caPnRev = rec.partRevision;
+        this.caRecord.caCommodity = rec.commRefNum;
+        this.caRecord.caModelNumber = rec.modelNumber;
+        this.caRecord.caPartCriticality = rec.partCriticalityCode;
+        // this.caRecord.partFamily = rec.partFamily;
+        this.caRecord.mslLevel = rec.mslLevel;
+        // this.caRecord.unitOfMeasure = rec.unitOfMeasure;
+        this.caRecord.productGroup = rec.partGroup;
+        this.caRecord.productSubgroup = rec.productSubgroup;
+        this.caRecord.caEndItemSn = rec.endingSerialNumber;
+        this.caRecord.caDrawNum = rec.drawingNumber;
+    }
+
+    lookupPartNumber () {
+        if (this.caRecord.caPn) {
+            let params = {
+                        "partNumber":   this.caRecord.caPn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+            this.caIdentificationService.getItemMaster(params).then(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster);
+                        }
+                this.dataModified();
+                    });
+        } else {
+            this.partInfoFromItemMaster({});
+                }
+        }
 
     openWorkCenterFindForm() {
         angular.element('#workCenterQuery').modal('show');

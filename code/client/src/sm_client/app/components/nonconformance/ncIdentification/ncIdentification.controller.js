@@ -1,4 +1,4 @@
-// LINT_TAG A6E6E01DBFAB01F497612EF2DA0B9F4D8DDC30D6E98485E2D55DC630C21BFA57
+// LINT_TAG A9A9290DCF42B2E99A25BDE1093AF45E5505B98C609519B3F2B5BD948C1540F5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -855,7 +855,11 @@ class NcIdentificationController extends NonconformanceController {
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                if (element.isCustomElement) {
+                    this.warningMessage = this.warningMessage.replace("%1%", element.label);
+                } else {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                }
                 this.focusId = element.id;
             }
         } else {
@@ -1667,6 +1671,7 @@ class NcIdentificationController extends NonconformanceController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.ncType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
         self.ncType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
         self.ncType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
@@ -1846,22 +1851,17 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadPartNumberDetails(partNumber) {
-        let params1 = {
-            "partNumber":   partNumber,
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
-        };
-        this.ncIdentificationService.getItemMasterList(params1).then(data1 => {
-            if (data1.message) {
-                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                angular.element('#warningMessNcIdent').modal('show');
-            } else {
-                if (data1.itemMasterList.length > 0) {
-                    let itemMaster = data1.itemMasterList[0];
-                    this.partInfoFromItemMaster(itemMaster);
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
                 }
-            }
-        });
+            });
+        }
     }
 
     checkNcQuantity() {
@@ -1958,9 +1958,9 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workOrder",
-            "ngChangeEventName":       "workOrderModified",
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
+            "ngBlurEventName":         "workOrderModified",
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -3827,7 +3827,9 @@ class NcIdentificationController extends NonconformanceController {
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.partInfoFromItemMaster(selectedRow[0]);
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0]);
+        }
         this.dataModified();
     }
 
@@ -5015,13 +5017,9 @@ class NcIdentificationController extends NonconformanceController {
                     "partNumber":   this.ncRecord.ncPn ? ( this.ncRecord.ncPn ).toUpperCase() : this.ncRecord.ncPn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dataService.getPartNumberList( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
-                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
-                    } else {
-                        this.partNumberQueryData = data.data.gItemMasterList[0];
-                        this.partInfoFromItemMaster(this.partNumberQueryData);
+                this.dataService.getItemMaster( params ).then( data =>{
+                    if (data.data.itemMaster) {
+                        this.partInfoFromItemMaster(data.data.itemMaster);
                     }
                 } );
             } else {
