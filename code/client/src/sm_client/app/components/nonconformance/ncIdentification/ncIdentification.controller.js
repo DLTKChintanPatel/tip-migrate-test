@@ -1,4 +1,4 @@
-// LINT_TAG C50E95886628AA2C2A9CC925D397DD6F1D6EC489A71940F69C5E4665A86037B7
+// LINT_TAG 7D49A13D084D55ED4480D96E3688716F7FD8B741F81A39586FB7FD0851AABD79
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -855,7 +855,11 @@ class NcIdentificationController extends NonconformanceController {
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                if (element.isCustomElement) {
+                    this.warningMessage = this.warningMessage.replace("%1%", element.label);
+                } else {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                }
                 this.focusId = element.id;
             }
         } else {
@@ -1857,7 +1861,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                 angular.element('#warningMessNcIdent').modal('show');
             } else {
-                if (data1.itemMasterList.length > 0) {
+                if (data1.itemMasterList && data1.itemMasterList.length > 0) {
                     let itemMaster = data1.itemMasterList[0];
                     this.partInfoFromItemMaster(itemMaster);
                 }

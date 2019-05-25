@@ -1,4 +1,4 @@
-// LINT_TAG 1820E0C8CA869BBE241228EED2D2574D04BC12691B4E80ABF237EC90275A8F40
+// LINT_TAG A4AFC9CF0AD9A80117F0A20E058A617E6727694C7D6A15192A829F2E69141292
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2400,11 +2400,11 @@ class NonconformanceController extends ComponentController {
 
     updateCustomElementValidations(self) {
         if (self.lookUpUIElementById) {
-            self.lookUpUIElementById.forEach(function (key) {
+            for (var key in self.lookUpUIElementById) {
                 if (self.lookUpUIElementById[key].isCustomElement) {
                     self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
                 }
-            });
+            }
         }
     }
 }
