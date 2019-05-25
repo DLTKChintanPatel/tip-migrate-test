@@ -1,4 +1,4 @@
-// LINT_TAG BB320CE1C8AAE7A9FA6C0E88A718134BD0555A3EF0B9E6B432619A5BD7B3BB05
+// LINT_TAG C934F357A78190871BC1BF3BFC541861AAA8A057F5EDDCA66D42FB16D1CFD894
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2002,6 +2002,7 @@ class CaIdentificationController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
+            self.updateCustomElementsValidations(self);
             self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
             self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
             self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;

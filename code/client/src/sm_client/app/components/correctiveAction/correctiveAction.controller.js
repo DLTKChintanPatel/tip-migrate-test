@@ -1,4 +1,4 @@
-// LINT_TAG 4FBA6F8304FFEFBE8E49B74F6FDD37B3D8314491A25749CD6F4DAA33C66F7D7D
+// LINT_TAG A512F47C7580AF833C2A67BF50977910A3BA9B680D47BAD8A10AA33F6106C35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -947,10 +947,28 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
+    updateCustomElementsValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (let key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                }
+            }
+        }
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        if (this.isFromCaUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateCaType(this);
+            };
+        }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;

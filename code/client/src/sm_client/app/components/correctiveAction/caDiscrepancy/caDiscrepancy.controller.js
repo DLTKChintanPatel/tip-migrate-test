@@ -1,4 +1,4 @@
-// LINT_TAG BE92A590AF23CAFA1D5A58A650D2DBDBE3C76BC544D866342F885D718F312712
+// LINT_TAG 7AC5D784C827A822A16B16505766D12A94D3A749409C5204A01DD489C2418B65
 
 'use strict';
 import $log from 'hlog';
@@ -1526,6 +1526,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
+            self.updateCustomElementsValidations(self);
             self.caType.categoryValidate = self.lookUpUIElementById.caCategory.validationType;
             self.caType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
             self.caType.lockCategoryFld = self.lookUpUIElementById.caCategory.isLocked ? "T" : "F";

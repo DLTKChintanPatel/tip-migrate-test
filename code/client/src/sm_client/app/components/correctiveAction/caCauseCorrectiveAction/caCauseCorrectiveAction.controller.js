@@ -1,4 +1,4 @@
-// LINT_TAG 521660DE8B3B6AB9390C7255BC8EA7AD23B0B1901C4908453ABC83B423A7DC55
+// LINT_TAG E7D58EC3970B8C907BEB90750E1C944B6AD53DAE54370A7122D1EBFE7CFDB1E1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1438,6 +1438,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
+            self.updateCustomElementsValidations(self);
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
         }
