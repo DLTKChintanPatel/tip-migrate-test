@@ -1,4 +1,4 @@
-// LINT_TAG E7921137C80614CBA7799089EF040BC109A8090398E9EADB854949F875B977AF
+// LINT_TAG 54737DD296794B167CD77DD5B0ADE4B9D1997600C208CD703A05B9775C5E91B1
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -519,7 +519,7 @@ class InventoryMasterController extends ComponentController {
 
         this.dataService.deleteOrReactivateInventory(params).then(data => {
             if (data.data.message) {
-                let warningMessage = data.data.message;
+                let warningMessage = self.vari[0][data.data.message];
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.removeFromGrid();
