@@ -1,4 +1,4 @@
-// LINT_TAG E2CD7FA76C1CA080C0D8E74478F87836CE8547CB9F9C6F499D139DF43F2A8BB4
+// LINT_TAG 642DD28074427D255A418DEA5510BB8CF59E4F3BF87261432EAB17D0A1F8971F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -13,6 +13,7 @@ class ViewAllocationsController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.viewAllocationsService = viewAllocationsService;
         this.vari = this.dataService.returnLanguage();
+        this.timeout = $timeout;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -34,7 +35,6 @@ class ViewAllocationsController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     prevRecord() {
@@ -76,6 +76,28 @@ class ViewAllocationsController extends ComponentController {
 
     allowNext () {
         return ( this.domain.viewAllocationsListGridData && this.domain.currentRecordIndex < ( this.domain.viewAllocationsListGridData.length - 1 ) ) ? true : false;
+    }
+
+    getPwAdmin(e) {
+        const self = this;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'TCM'
+        };
+
+        this.dataService.getModuleSetupData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.pwAdmin = data.data.tcmPwadmin;
+                    self.timeout(() => {
+                        e.component.option({
+                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
+                        });
+                    }, 0);
+                }
+            });
     }
 }
 
