@@ -1,4 +1,4 @@
-// LINT_TAG 9B283BA1865B659ADA8C83A7AB9C65586314FD2C75C173839646041536BDC119
+// LINT_TAG 9B0DA22D2EBA0043A1D85DCD8B325B58465F9C3B6E6DB8B8BD01086D90B6BDF8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -109,11 +109,11 @@ public class TCMWORelationsService {
                 throw new Conflict("The target combination already exists");
             }
             final TCMWORelation children = relationDAO.getRelationByChildName(child);
-            
+
             if(!Objects.isNull(children)) {
                 throw new Conflict("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
             }
-            
+
             result.setParent(parentWorkOrder);
             result.setChild(childWorkOrder);
             result.setActive("A");
@@ -233,12 +233,12 @@ public class TCMWORelationsService {
 
         sql.add("FROM TCM_WO_RELATION");
 
-        sql.add("INNER JOIN IM_MATERIAL_ALLOCATION ON (")
+        sql.add("LEFT JOIN IM_MATERIAL_ALLOCATION ON (")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME")
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_WO_RELATION.BUSINESS_UNIT)");
 
-        sql.add("INNER JOIN TCM_INVENTORY ON (")
+        sql.add("LEFT JOIN TCM_INVENTORY ON (")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
@@ -248,7 +248,7 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
-        sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
+        sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
                 .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
@@ -284,14 +284,16 @@ public class TCMWORelationsService {
         result.setPartNumber(first.getParentPartNumber());
         results.forEach(result::appendChild);
 
-        if (results.stream().noneMatch(k -> k.getAuthor().isEmpty())) {
+        if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
             result.setCured(true);
             return result;
         }
 
         result.setCured(false);
         result.setEarliestNonCuredAt(results.stream()
+                .filter(k -> !Objects.isNull(k.getAuthor()))
                 .filter(k -> k.getAuthor().isEmpty())
+                .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                 .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                 .map(k -> k.getRoomExpiresAt().getTime())
                 .orElse(0L)
