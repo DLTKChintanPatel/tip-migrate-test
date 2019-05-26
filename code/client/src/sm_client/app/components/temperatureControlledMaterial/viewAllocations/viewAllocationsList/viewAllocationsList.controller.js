@@ -1,10 +1,10 @@
-// LINT_TAG F06860DD266E02C144FB3A39410FCD4ACC7650559FA37E9B8AD6D7F5ADA4EA60
+// LINT_TAG 1B7FC71E3B46927C5F2F3FBCA2DBE89524D591A9132D03B3301809C5AD5ACD96
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
-
+import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
 class ViewAllocationsListController extends ViewAllocationsController {
     constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -38,6 +38,10 @@ class ViewAllocationsListController extends ViewAllocationsController {
         $scope.$on('RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
+
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "SN");
+        });
     }
 
     updateGridRow() {
@@ -83,7 +87,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
                     "disabled": true,
                     "icon":     "fa fa-dashboard",
                     "onClick":  function() {
-                        // pass
+                        openConditionFormat();
                     },
                     "onInitialized": function(e) {
                         self.getPwAdmin(e);
