@@ -1,4 +1,4 @@
-// LINT_TAG ED0BD7BDAC596B71DC87B8EEF671FD4172F05ACE3C9E210DAB67998EF1108730
+// LINT_TAG 39739F46BBE8B07DF33FFF90D9F05C1D9EAB4FE9A95C648000C00B2E1E9ED5D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -169,7 +169,13 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateInventory(TCMInventoryDeleteOrReactivateRequestDTO req) {
+    public BaseDTO deleteOrReactivateInventory(TCMInventoryDeleteOrReactivateRequestDTO req) throws Exception {
+        MaterialAllocationDTO matAlloc = tcmInventoryDAO.getMaterialAllocationByInventoryItemNumber(req.getTcmInventoryPk());
+        
+        if(matAlloc != null) {
+            throw new Exception("INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST");
+        }
+        
         return tcmInventoryDAO.deleteOrReactivateInventory(req.getTcmInventoryPk());
     }
 

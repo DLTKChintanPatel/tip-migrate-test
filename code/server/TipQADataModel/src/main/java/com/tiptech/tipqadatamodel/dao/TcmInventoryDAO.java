@@ -1,4 +1,4 @@
-// LINT_TAG D63D37958B5823482F2DA2E863BEA25A6F9FC6CB9296B3F433173E4DA2125A
+// LINT_TAG 940088865AC2EF3546E952090F3F6C91F67CBAB3F58B1B101E8C06118D56AAC6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -509,6 +509,52 @@ public class TcmInventoryDAO extends BaseDAO{
         }).collect(Collectors.toList());
         
         return response;
+    }
+    
+   
+    @Transactional
+    public MaterialAllocationDTO getMaterialAllocationByInventoryItemNumber(long tcmInventoryPk) {
+        
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("tcmInventoryPk"), tcmInventoryPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<TcmInventory> recordList = session.createQuery(criteria).getResultList();
+        
+        if(!isNull(recordList) && !recordList.isEmpty()) {
+            TcmInventory record = recordList.get(0);
+            String inventoryItemNum = record.getInventoryItemNumber();
+            String rStatus = record.getrStatus();
+            if("I".equals(rStatus)){
+                return null;
+            }
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT *");
+            sql.append("    FROM   IM_MATERIAL_ALLOCATION ");
+            sql.append(" WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber");
+            
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("inventoryItemNumber", inventoryItemNum);
+            
+            
+            List<Object[]> queryResponse = query.list();
+            
+            MaterialAllocationDTO matAlloc = new MaterialAllocationDTO();
+            if(!isNull(queryResponse) && !queryResponse.isEmpty()) {
+                Object item[] = queryResponse.get(0);
+                matAlloc.setInventoryItemNumber((String) item[2]);
+                return matAlloc;
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
     }
     
     @Transactional
