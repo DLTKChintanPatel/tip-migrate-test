@@ -1,4 +1,4 @@
-// LINT_TAG 52FF132C870980B40EE9D2377A4897FDB1E6FD4E5411695BB66AF58F6523D212
+// LINT_TAG 775B881DC4E4984681F8E2A7721DFEDE66C6A045AEBB37F7CF069A63C81EF1B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -153,6 +153,8 @@ class AllocationStatusController extends ComponentController {
         };
 
         delete params.revisedAt;
+        params.defaultForNewAlloc = params.defaultForNewAlloc ? "T" : "F";
+        params.preventMaterialUsage = params.preventMaterialUsage ? "T" : "F";
 
         this.allocationStatusService.deleteOrReactivateAllocationStatusRecord(params).then(data => {
             if (!data.data) {
