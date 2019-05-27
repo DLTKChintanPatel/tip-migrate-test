@@ -1,4 +1,4 @@
-// LINT_TAG A10BD4427A692F2F5EE08CE02684B1B2C00605239978A70D167912BE306D827F
+// LINT_TAG 739C4D2E822A961BE0DF1183CD10A7DF804B13CD784E7EC24B64BF8D0D9838D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -258,6 +258,11 @@ public class TemperatureControlledMaterialService {
         } else {
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                if (invStatus == null) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    break;
+                }
                 if ("T".equals(invStatus.getPreventCheckIn())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");
