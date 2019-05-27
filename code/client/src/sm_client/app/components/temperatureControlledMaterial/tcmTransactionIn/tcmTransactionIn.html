@@ -110,7 +110,7 @@
                             </i>
                         </button>
                         <button type="button" ng-click="vm.reloadForWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| vm.screenReadOnly">
+                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory'|| !vm.currentRecord.workOrder">
                             <i class="fa fa-refresh">
                             </i>
                         </button>
@@ -332,3 +332,4 @@
         </div>
     </div>
 </div>
+<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>

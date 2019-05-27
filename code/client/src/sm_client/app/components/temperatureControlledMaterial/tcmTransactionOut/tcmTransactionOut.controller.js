@@ -281,9 +281,7 @@ class TcmTransactionOutController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else {
                     if (data.transactionSnList) {
-                        data.transactionSnList.forEach(transactionSn => {
-                            this.printSheet(transactionSn);
-                        });
+                        this.printSheetList(data.transactionSnList);
                     }
                     this.resetScreen();
                 }
@@ -504,59 +502,71 @@ class TcmTransactionOutController extends ComponentController {
         return !this.recordEdited && this.visibleItems.length && currentRecordIndex != -1 && currentRecordIndex;
     }
 
+    printSheetList(transactionSnList, index = 0) {
+        if (index < transactionSnList.length) {
+            this.printSheet(transactionSnList[index]).then(() => {
+                this.printSheetList(transactionSnList, index + 1);
+            });
+        }
+    }
+
     printSheet(transactionSn) {
         let params = {
             transactionSn: transactionSn,
             businessUnit: this.userData.businessUnit
         };
         let that = this;
-        this.dataService.getTcmBondingMaterialInfo(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message === null) {
-                    that.labelData = data.data;
-                    let dispositionMapping = {
-                        A: 'ACCEPT',
-                        O: 'SHORT_FORM_OPEN',
-                        R: 'REJECT',
-                        S: 'SCRAP',
-                        D: 'DESTROYED_IN_TEST'
-                    };
-                    let tempKey = dispositionMapping[that.labelData.receiverDisposition];
-                    that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
-                    let labelElement = angular.element('#bonding-material-label')[0];
-                    let opt = {
-                        margin: 0,
-                        filename: that.labelData.workOrder + '.pdf',
-                        image: {
-                            type: 'jpeg',
-                            quality: 1.0
-                        },
-                        html2canvas: {
-                            scale: 2
-                        },
-                        jsPDF: {
-                            unit: 'in',
-                            format: [8.0, 11.0],
-                            orientation: 'portrait'
-                        }
-                    };
+        return new Promise((resolve, reject) => {
+            this.dataService.getTcmBondingMaterialInfo(params)
+                .then(result => result.data)
+                .then(data => {
+                    if (data.message === null) {
+                        that.labelData = data.data;
+                        let dispositionMapping = {
+                            A: 'ACCEPT',
+                            O: 'SHORT_FORM_OPEN',
+                            R: 'REJECT',
+                            S: 'SCRAP',
+                            D: 'DESTROYED_IN_TEST'
+                        };
+                        let tempKey = dispositionMapping[that.labelData.receiverDisposition];
+                        that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
+                        let labelElement = angular.element('#bonding-material-label')[0];
+                        let opt = {
+                            margin: 0,
+                            filename: that.labelData.workOrder + '.pdf',
+                            image: {
+                                type: 'jpeg',
+                                quality: 1.0
+                            },
+                            html2canvas: {
+                                scale: 2
+                            },
+                            jsPDF: {
+                                unit: 'in',
+                                format: [8.0, 11.0],
+                                orientation: 'portrait'
+                            }
+                        };
 
-                    // Build PDF and output to new window
-                    that.$timeout(() => {
-                        JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
-                            format: "CODE39"
-                        });
-                        html2pdf().set(opt).from(labelElement).toPdf()
-                            .get('pdf').then(function (pdf) {
-                                pdf.autoPrint();
-                                window.open(pdf.output('bloburl'), '_blank');
-
-                                that.labelData = {};
+                        // Build PDF and output to new window
+                        that.$timeout(() => {
+                            JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
+                                format: "CODE39"
                             });
-                    });
-                }
-            })
+                            html2pdf().set(opt).from(labelElement).toPdf()
+                                .get('pdf').then(function (pdf) {
+                                    pdf.autoPrint();
+                                    window.open(pdf.output('bloburl'), '_blank');
+                                    that.labelData = {};
+                                    resolve();
+                                });
+                        });
+                    } else {
+                        resolve();
+                    }
+                });
+        });
     }
 
 

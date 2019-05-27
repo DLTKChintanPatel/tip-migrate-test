@@ -7,9 +7,11 @@ import tcmTransactionInService from './tcmTransactionIn.svc';
 import tcmTransactionInDomain from './tcmTransactionIn.domain';
 import tcmTransactionInComponent from './tcmTransactionIn.component';
 import workOrderFindForm from "../../common/workOrderFindForm/workOrderFindForm";
+import inventoryItemNumberFindForm from './../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm';
 
 let tcmTransactionIn = angular.module('tcmTransactionIn', [
-        'ui.router', 'dx', 'ngSanitize', 'app.common', workOrderFindForm.name
+        'ui.router', 'dx', 'ngSanitize', 'app.common', workOrderFindForm.name,
+        inventoryItemNumberFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
