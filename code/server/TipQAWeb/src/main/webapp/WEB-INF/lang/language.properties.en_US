@@ -7888,3 +7888,5 @@ NC_FAIL_CHAIN_GROUP = Failure Chain
 A_DUPLICATE_RECORD_EXISTS_IN_DATABASE = A duplicate record already exists in the database.
 CLOSURE_QUANTITY = Closure quantity
 INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST = The Inventory Record cannot be deleted as one or more Material Allocation Records exist for the Inventory Item Number
+THE_TARGET_RESOURCE_WAS_NOT_FOUND=The target resource was not found
+VALIDATION_FAILED_FOR_ONE_OR_MORE_FIELDS=Validation failed for one or more fields.

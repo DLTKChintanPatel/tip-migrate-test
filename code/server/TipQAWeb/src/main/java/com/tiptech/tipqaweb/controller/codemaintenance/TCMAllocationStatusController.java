@@ -142,7 +142,7 @@ public class TCMAllocationStatusController {
 
         ResponseDTO dto = new ResponseDTO<List<String>>();
 
-        dto.setMessage("Validation failed for one or more fields.");
+        dto.setMessage("VALIDATION_FAILED_FOR_ONE_OR_MORE_FIELDS");
         dto.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         dto.setData(errors);
         return dto;
