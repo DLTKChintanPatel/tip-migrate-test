@@ -1,4 +1,4 @@
-// LINT_TAG 9B0DA22D2EBA0043A1D85DCD8B325B58465F9C3B6E6DB8B8BD01086D90B6BDF8
+// LINT_TAG AED9E62D832F078E9F0DAC17FDE98A0E37150C77906EF710BCFC9CA947C189E8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -68,7 +68,7 @@ public class TCMWORelationsService {
         final GWorkOrdersWithPartDescription workOrder = relationDAO.getGWorkOrderWithPartDetails(uniqueName, true, getBusinessUnits());
 
         if (Objects.isNull(workOrder)) {
-            throw new ResourceNotFound("The target resource was not found");
+            throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
         }
 
         return new TCMWORelationChildDTO(workOrder);
@@ -94,19 +94,19 @@ public class TCMWORelationsService {
             final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(parent, true, units);
 
             if (Objects.isNull(parentWorkOrder)) {
-                throw new ResourceNotFound("The target parent was not found");
+                throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
             }
 
             final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
 
             if (Objects.isNull(childWorkOrder)) {
-                throw new ResourceNotFound("The target child was not found");
+                throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
             }
 
             final TCMWORelation relation = relationDAO.getRelation(parent, child, active, units);
 
             if (!Objects.isNull(relation)) {
-                throw new Conflict("The target combination already exists");
+                throw new Conflict("THE_TARGET_COMBINATION_ALREADY_EXISTS");
             }
             final TCMWORelation children = relationDAO.getRelationByChildName(child);
 
@@ -153,7 +153,7 @@ public class TCMWORelationsService {
                         .map(this::validateBusinessUnit)
                         .forEach(relationDAO::deleteRelation);
             } catch (ConstraintViolationException e) {
-                throw new Conflict("The target child already exists");
+                throw new Conflict("THE_TARGET_CHILD_ALREADY_EXISTS");
             }
         }
     }
@@ -183,7 +183,7 @@ public class TCMWORelationsService {
         final TCMWORelation e = relationDAO.getRelation(c.getParentName(), targetChild, "A".equals(c.getActive()), getBusinessUnits());
 
         if (Objects.isNull(e)) {
-            throw new ResourceNotFound("The target relation does not exist");
+            throw new ResourceNotFound("THE_TARGET_RELATION_DOES_NOT_EXIST");
         }
 
         c.setId(e.getId());
