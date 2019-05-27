@@ -1,9 +1,10 @@
-// LINT_TAG CECEF763AA60F1A68AE8425CCA2631988AFFE34A65079ADD27985D7F6144A7CB
+// LINT_TAG 2E75217C35194971536140171D690204617B8F01E961F69FB25E20327D2B5E88
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class DataSegmentDetailController extends DataSegmentController {
     constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
@@ -572,6 +573,14 @@ class DataSegmentDetailController extends DataSegmentController {
             getToolBarConfig(e, self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    openInventoryItemNumberFindForm() {
+        openInventoryItemNumberFindForm(this);
+    }
+
+    selectInventoryItemNumberFind(data) {
+        this.submitData.invItemNumber = data.inventoryItemNumber;
     }
 
     cleanup(eventType, event) {
