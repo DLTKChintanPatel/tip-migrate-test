@@ -1,4 +1,4 @@
-// LINT_TAG F365E47B7BE9160C0B412EF53D75A1FEEF71758B11860B5A15AD33B4D1206E1E
+// LINT_TAG FE68D4B75DBCCA7D2C5D2F48288CFF3F262BFD40986F044CA3B4C9A65DAAFB01
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1729,7 +1729,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
-            sql.append(" G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER = :traceByInventoryItemNumber ");
+            sql.append(" AND G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER = :traceByInventoryItemNumber ");
         }
         
         if(!isNullorEmpty(request.getModelNumber())){
