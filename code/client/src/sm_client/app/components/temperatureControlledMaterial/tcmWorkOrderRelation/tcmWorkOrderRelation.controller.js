@@ -1,4 +1,4 @@
-// LINT_TAG 55C0310A883E79B761157D75C0673E5EC523BF0F793E26AF2994C17B64A2CF45
+// LINT_TAG BCB598D8D1F75B3925F9CF490145E52AEC3A5ADCD713129EC39BD10232B2C8C8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -287,10 +287,10 @@ class TcmWorkOrderRelationController extends ComponentController {
                     that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
                             if (response == that.enums.MESSAGE_DIALOG_BOX.OK) {
-                                if (warningMessage === "The target parent was not found") {
+                                if (warningMessage === "PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER") {
                                     $("#tcmWorkOrderParentInput").focus();
-                                } else if (warningMessage === "The target child was not found" ||
-                                           warningMessage === "The target combination already exists") {
+                                } else if (warningMessage === "PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER" ||
+                                           warningMessage === "THE_TARGET_COMBINATION_ALREADY_EXISTS") {
                                     $("#tcmWorkOrderChildInput").focus();
                                 }
                             }
