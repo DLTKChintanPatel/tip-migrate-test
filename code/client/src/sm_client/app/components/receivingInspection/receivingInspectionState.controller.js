@@ -272,7 +272,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     riInventoryMasterClickOk(selectedRows) {
         const self = this;
         if (!selectedRows || (selectedRows && selectedRows.length === 0)) {
-            self.resolveInventoryPromise();
+            angular.element('#riinventorymastermodal').modal('hide');
+            return self.resolveInventoryPromise();
         }
         self.validateAndGroupInventories(selectedRows)
             .then(groupedInventories => {

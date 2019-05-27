@@ -30,6 +30,9 @@ class RIInventoryMasterController extends ReceivingInspectionController {
         };
 
         params.lotCodeList = self.domain.riIdentRec.transactList.map(transact => transact.lotCode);
+        if (!params.lotCodeList) {
+            self.parentscope.riInventoryMasterClickOk();
+        }
 
         this.riInventoryListGridConfig = this.getRiInventoryListGridConfig();
 
