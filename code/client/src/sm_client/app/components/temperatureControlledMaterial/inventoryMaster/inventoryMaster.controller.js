@@ -90,6 +90,8 @@ class InventoryMasterController extends ComponentController {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.pwAdmin = data.data.tcmPwadmin;
+                    $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                    $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
                     self.timeout(() => {
                         e.component.option({
                             "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance

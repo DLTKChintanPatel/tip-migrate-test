@@ -195,6 +195,7 @@ class inventoryController extends InventoryMasterController {
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
+        $('#inventoryTabMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
     }
 
     saveInventoryMasterAttachments(attachmentGrp) {

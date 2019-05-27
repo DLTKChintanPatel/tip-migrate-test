@@ -163,7 +163,6 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
                                     <div id="inventoryMasterMemo" ng-model="vm.domain.requalificationCommentText"
                                          ng-change="vm.requalificationMemoEdit()"
-                                         contenteditable="!vm.canEdit()"
                                          class="form-control input-md"
                                          style="overflow:auto;resize:both;height:300px;"></div>
                                     <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
@@ -226,8 +225,8 @@
                                 <div class="row mt50">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                                        <div ng-model="vm.domain.changeStatusComment"
-                                             contenteditable="!vm.canEdit()"
+                                        <div id="changeStatusMemo"
+                                             ng-model="vm.domain.changeStatusComment"
                                              class="form-control input-md"
                                              style="overflow:auto;resize:both;height:300px;"></div>
                                         <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"
