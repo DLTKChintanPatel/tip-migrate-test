@@ -1,13 +1,13 @@
-// LINT_TAG 43A23327FF54A4C24724535DD4B61B6C59BD6756FCDEB623A5A711BAE42820CE
+// LINT_TAG CCA1532F5C00650040A057E00920F9581B656C60C53011BE11B12B723A0A4592
 'use strict';
 import $log from 'hlog';
-import GTMasterController from '../gtMaster.controller'
+import GTMasterController from '../gtMaster.controller';
 import GridController from './../../../grid/grid.controller';
 import { initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class GTMasterToolUsageController extends GTMasterController {
     constructor(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
+        super(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -90,90 +90,93 @@ class GTMasterToolUsageController extends GTMasterController {
     getToolUsageListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'module',
-                caption: lang.MODULE
+                "alignment": 'center',
+                "dataField": 'module',
+                "caption":   lang.MODULE
             },
             {
-                alignment: 'center',
-                dataField: 'moduleSn',
-                caption: lang.SEQUENCE_NUMBER
+                "alignment": 'center',
+                "dataField": 'moduleSn',
+                "caption":   lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'receiverNum',
-                caption: lang.RECEIVED_NUMBER
+                "alignment": 'center',
+                "dataField": 'receiverNum',
+                "caption":   lang.RECEIVED_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'dateUsed',
-                dataType: 'date',
-                caption: lang.DATE_TOOL_USED
+                "alignment": 'center',
+                "dataField": 'dateUsed',
+                "dataType":  'date',
+                "caption":   lang.DATE_TOOL_USED
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.TOOL_USED_BY
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.TOOL_USED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.CRITERIA_CODE
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.CRITERIA_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'operation',
-                caption: lang.OPERATION_CODE
+                "alignment": 'center',
+                "dataField": 'operation',
+                "caption":   lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
-            }, 
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
+            },
             {
-                alignment: 'center',
-                dataField: 'locateCode',
-                caption: lang.LOCATION_CODE
-            }, 
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption":   lang.LOCATION_CODE
+            },
             {
-                alignment: 'center',
-                dataField: 'workCenter',
-                caption: lang.WORK_CENTER
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             }, {
-                alignment: 'center',
-                dataField: 'deptNumber',
-                caption: lang.DEPARTMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'deptNumber',
+                "caption":   lang.DEPARTMENT_NUMBER
             }, {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
             }, {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
-            },{
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
-            },{
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
+            }, {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            }, {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
+            }, {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             }
-        ]
+        ];
         return columns;
     }
-
 }
 
 export default GTMasterToolUsageController;
