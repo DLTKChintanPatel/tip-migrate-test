@@ -7684,9 +7684,6 @@ ENTER_INVENTORY_STATUS = Please enter inventory status before continuing.
 ALLOCATION_STATUS = Allocation Status
 MATERIAL_ALLOCATION = Material Allocation
 PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER = Please enter a valid Work Order Number
-THE_TARGET_COMBINATION_ALREADY_EXISTS = The target combination already exists
-THE_TARGET_CHILD_ALREADY_EXISTS = The target child already exists
-THE_TARGET_RELATION_DOES_NOT_EXIST = The target relation does not exist
 SELECT_ALLOCATION_STATUS = Select Allocation Status
 INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE = Please enter a New Shelf Life Expiration Date value
 INVALID_NEW_REMAINING_ROOM_MINUTES = Please enter a New Remaining
@@ -7893,3 +7890,7 @@ INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST = T
 THE_TARGET_RESOURCE_WAS_NOT_FOUND=The target resource was not found
 VALIDATION_FAILED_FOR_ONE_OR_MORE_FIELDS=Validation failed for one or more fields.
 THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID = The Inventory Item's Inventory Status is invalid
+
+THE_TARGET_COMBINATION_ALREADY_EXISTS = The target combination already exists
+THE_TARGET_CHILD_ALREADY_EXISTS = The target child already exists
+THE_TARGET_RELATION_DOES_NOT_EXIST = The target relation does not exist
