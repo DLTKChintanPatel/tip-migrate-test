@@ -7894,3 +7894,7 @@ THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID = The Inventory Item's Inventory
 THE_TARGET_COMBINATION_ALREADY_EXISTS = The target combination already exists
 THE_TARGET_CHILD_ALREADY_EXISTS = The target child already exists
 THE_TARGET_RELATION_DOES_NOT_EXIST = The target relation does not exist
+WORK_ORDER_PART_NUMBER = Work Order Part Number
+DATE_CURED = Date Cured
+CURE_LOGIN_ID = Cure Login ID
+INVENTORY_PART_NUMBER = Inventory Part Number
