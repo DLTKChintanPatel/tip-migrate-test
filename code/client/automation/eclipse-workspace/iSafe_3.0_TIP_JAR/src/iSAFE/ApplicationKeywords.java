@@ -428,7 +428,7 @@ public class ApplicationKeywords extends GenericKeywords {
 				clickOnSpecialElement(btn_tabName);
 			}
 			else {
-				testStepFailed("\""+tabName+"\" menu failed to display");
+				testStepFailed(""+tabName+" menu failed to display");
 			}
 		}
 		catch (Exception e) {

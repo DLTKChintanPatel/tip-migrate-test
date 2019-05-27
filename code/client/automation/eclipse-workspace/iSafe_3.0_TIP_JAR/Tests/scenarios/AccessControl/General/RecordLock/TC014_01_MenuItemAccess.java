@@ -55,7 +55,6 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Record Lock");
 
-
 		//WR-AC/NC-JMW0001.04
 		testStepInfo("WR-AC/NC-JMW0001.04");
 		clickOnAccessControlTab("Menu Item Access");
@@ -71,9 +70,15 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Record Lock");
-
+		clickOnAccessControlTab("Record Lock");
+		clickOnButton("Ok");
+		accessControl.verifyButtonisDisabled("Delete", "pageContent");
+		administration.clickOnTabs("Record Lock");
+		administration.verifyDivCheckboxsDisabled("Locked For Offline");
+		
 		//WR-AC/NC-JMW0001.03
 		testStepInfo("WR-AC/NC-JMW0001.03");
+		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -88,6 +93,11 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Record Lock");
 		clickOnAccessControlTab("Record Lock");
+		clickOnButton("Ok");
+		administration.verifyFirstRowIsSelected();
+		administration.verifyButtonIsEnabled("pageContent", "Delete");
+		administration.clickOnTabs("Record Lock");
+		administration.verifyDivCheckboxEnabled("Locked For Offline");
 
 
 

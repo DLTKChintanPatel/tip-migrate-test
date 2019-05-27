@@ -4833,4 +4833,18 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 	
+	public void verifyCheckboxisDisplayed(String checkboxValue) {
+		String checkbox = checkboxValue+" CheckBox#xpath=//label[contains(text(),'"+checkboxValue+"')]/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+			if (isElementDisplayed(checkbox)) {
+				testStepPassed(checkbox+" Checkbox is displayed.");
+			} else {
+				testStepFailed(checkbox+" Checkbox is not displayed.");
+			}
+
+		}
+		 catch (Exception e) {
+				testStepFailed(checkbox+" Checkbox is not Present. "+e.getMessage());	
+		}
+	}
 }

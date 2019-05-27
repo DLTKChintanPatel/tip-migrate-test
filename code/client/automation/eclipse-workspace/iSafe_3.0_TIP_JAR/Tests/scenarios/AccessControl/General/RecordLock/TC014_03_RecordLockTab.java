@@ -75,7 +75,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		administration.verifyButtonIsNotDisplayed("//recordlock", "Report");
 		administration.verifyButtonIsNotDisplayed("//recordlock", "Download");
 
-		clickOnAccessControlTab("QUERY");
+		clickOnAccessControlTab("Query");
 		clickOnButton("Clear");
 		clickOnButton("OK");
 

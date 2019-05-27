@@ -33,7 +33,6 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		String cbu = retrieve("CBU");
 		String lockedRecord = retrieve("LockedRecordSequenceNumber");
 		String nonexistentRecord = retrieve("NonexistentRecord");
-		String firstRecord = retrieve("FirstRecord");
 		String recordLockGridId = "recordLockListGridData";
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
@@ -49,20 +48,24 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		//WR-AC/NC-JMW0002.02
 		testStepInfo("WR-AC/NC-JMW0002.02");
 		administration.verifyButtonisDisplayed("Clear");
-		administration.verifyButtonisDisplayed("OK");
+		administration.verifyButtonisDisplayed("Ok");
 		administration.validateInputFieldDisplayed("Sequence Number");
 		administration.validateInputFieldDisplayed("Locked By");
-		administration.validateInputFieldDisplayed("Date Locked");
+		administration.verifyGroupHeaderValue("Date Locked");
 		administration.validateInputFieldDisplayed("Module");
-		administration.validateDivCheckboxDisplayed("Lock Status");
-		administration.validateDivCheckboxDisplayed("Locked For Offline");
+		accessControl.verifyCheckboxisDisplayed("Lock Status");
+		accessControl.verifyCheckboxisDisplayed("Locked For Offline");
+		clickOnButton("Ok");
+		administration.verifyListRecords("Record Lock", recordLockGridId);
 
 		//WR-AC/NC-JMW0002.03
 		testStepInfo("WR-AC/NC-JMW0002.03");
-		administration.verifyDivCheckboxState("Lock Status", "checked");
+		clickOnTab("Query");
+		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+		//administration.clickOnActiveCheckboxI1(fieldName);
 		administration.clickOnDivCheckbox("Lock Status");
 		clickOnButton("Clear");
-		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
 
 		//WR-AC/NC-JMW0002.04
 		testStepInfo("WR-AC/NC-JMW0002.04");
@@ -104,7 +107,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0002.08");
 		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
-		administration.enterDatainInputBox("Sequence Number", nonexistentRecord);
+		administration.enterDatainNumberInputBox("Sequence Number", nonexistentRecord);
 		clickOnButton("OK");
 		administration.verifyTableIsEmpty(recordLockGridId);
 
@@ -112,7 +115,6 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0002.10");
 		administration.clickOnTabs("Query");
 		clickOnButton("Clear");
-		administration.enterDatainInputBox("Sequence Number", firstRecord);
 		clickOnButton("OK");
 		administration.verifyFirstRowIsSelected();
 

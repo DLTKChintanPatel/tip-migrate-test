@@ -8,6 +8,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Random;
 
+import javax.swing.plaf.basic.BasicScrollPaneUI.VSBChangeListener;
+
 import org.apache.commons.lang.StringUtils;
 import org.apache.poi.util.StringUtil;
 import org.hamcrest.core.IsNull;
@@ -3627,22 +3629,42 @@ return actualResult;
 			String fieldPath = "Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
 					+ "']/parent::div/div[@aria-checked]";
 
-			String fieldDisabled = findWebElement(fieldPath).getAttribute("disabled");
+			WebElement fieldDisabled = findWebElement(fieldPath);
+
+			if (fieldDisabled.isEnabled()) {
+				testStepPassed(fieldName + " checkbox is enabled. User Can allow to edit.");
+			} else {
+				testStepFailed(fieldName + " checkbox is disabled. User Can't allow to edit.");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(fieldName + " checkbox is not present.");
+		}
+	}
+	
+	public void verifyDivCheckboxsDisabled(String fieldName) {
+		try {
+
+			String fieldPath = "Checkbox#xpath=//label[normalize-space(text()) ='" + fieldName
+					+ "']/parent::div/div[@aria-checked]";
+
+			String fieldDisabled = findWebElement(fieldPath).getAttribute("aria-disabled");
 			Boolean fieldReadOnly = false;
 			if (findWebElement(fieldPath).getAttribute("readonly") != null) {
 				fieldReadOnly = true;
 			}
 
 			if (fieldDisabled.equals("disabled") || fieldDisabled.equals("true") || fieldReadOnly == true) {
-				testStepFailed(fieldName + " checkbox is disabled.");
+				testStepPassed(fieldName + " checkbox is disabled. User Can't allow to edit.");
 			} else {
-				testStepPassed(fieldName + " checkbox is enabled.");
+				testStepFailed(fieldName + " checkbox is enabled. User Can allow to edit.");
 			}
 
 		} catch (Exception e) {
-			testStepPassed(fieldName + " checkbox is enabled.");
+			testStepFailed(fieldName + " checkbox is not present.");
 		}
 	}
+
 
 	public void verifyDivCheckboxisActive(String fieldName) {
 		try {
@@ -3938,8 +3960,7 @@ return actualResult;
 			List<WebElement> tableRows = getTableRows("Table#xpath=//div[@id='" + id + "']", tableHeader);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow.findElement(By.xpath("//div[@id='" + id
-							+ "']//div[@class='dx-datagrid-headers']//tr//td[" + coloumnheaderIndex + "]")).getText();
+					actualResult = tableRow.findElement(By.xpath("//div[@id='" + id+ "']//div[@class='dx-datagrid-headers']//tr//td[@role='columnheader'][" + coloumnheaderIndex + "]")).getText();
 					if (actualResult.equals(headerName)) {
 						testStepPassed("" + headerName + " is displayed in the column Header");
 						flag = true;
@@ -4389,11 +4410,9 @@ try {
 
 	public void verifyTableIsEmpty(String id) {
 		String tableXpath = "Table#xpath=//div[@id='" + id + "']";
-		String noDataSpan = "NoData#xpath=//span[@class='dx-datagrid-nodata']";
 		WebElement table = findWebElement(tableXpath);
 		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
-		WebElement noData = findWebElement(noDataSpan);
-		if (tableRows.isEmpty() && noData.isDisplayed()) {
+		if (tableRows.isEmpty()) {
 			testStepPassed("As expected, the table does not contain any data.");
 		} else {
 			testStepFailed("Table should be empty, but is displaying data.");
@@ -4404,31 +4423,21 @@ try {
 		boolean flag = false;
 		String selectionValue = null;
 		String gridRow = null;
-		int index =1;
 		try {
 			String tableId = tableIDGetter();
 			String tableLocator = "Table#xpath=//div[@id='" + tableId + "']";
 			WebElement table = findWebElement(tableLocator);
 			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 			if (!tableRows.isEmpty()) {
-				int rowSize = tableRows.size();
-				for (WebElement tableRow : tableRows) {
-					if(index <= rowSize) {
-						gridRow ="Grid Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')]["+ index + "]";
-						selectionValue = findWebElement(gridRow).getAttribute("aria-selected");
-						if (selectionValue.equals("true")) {
-							testStepPassed("First row is currently selected in the table.");
-							flag = true;
-							break;
-						}
-						else {
-							flag = false;
-							index++;
-						}
-						
-					}
-
+				gridRow ="Grid Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')][1]";
+				selectionValue = findWebElement(gridRow).getAttribute("aria-selected");
+				if (selectionValue.equals("true")) {
+					testStepPassed("First row is currently selected in the table.");
+					flag = true;
 				}
+				else {
+					flag = false;
+				}						
 			} else {
 				testStepFailed("No data present in the column");
 			}
@@ -7606,6 +7615,55 @@ public void clickonNewlyCreatedDataPopupButton(String tabName,String popupText, 
 		}
 	} catch (Exception e) {
 		testStepFailed("Pop up with desired text and button could not be found.");
+	}
+}
+
+public void verifyGroupHeaderValue(String fieldName) {
+	try {
+		String headerField = fieldName+" #xpath=//label[text()='"+fieldName+"']";
+		String fieldValue = findWebElement(headerField).getText().trim();
+
+		if (fieldValue.equals(fieldName)) {
+			moveToElement(headerField);
+			testStepPassed(fieldValue + " is displayed.");
+		} else {
+			testStepFailed(fieldValue + " is not displayed.");
+		}
+
+	}
+
+	catch (Exception e) {
+		testStepFailed(fieldName + " is not Present.");
+
+	}
+
+}
+
+public void VerifyACRecordLockCheckboxstatusisTrue(String checkboxValue) {
+	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+	try {
+		String check = findWebElement(checkbox).getAttribute("aria-checked");
+		if (check.equalsIgnoreCase("true")) {
+			testStepPassed(checkboxValue + " checkbox is default to true");
+		} else {
+			testStepFailed(checkboxValue + " checkbox is not default to true");
+		}
+
+	} catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+
+}
+
+
+public void enterDatainNumberInputBox(String fieldName, String inputValues) {
+	try {
+		String fieldLabel = "Text Box#xpath=//label[text()='" + fieldName
+				+ "']/../input[@type='number']";
+		moveToElement(fieldLabel);
+		typeIn(fieldLabel, inputValues);
+	} catch (Exception e) {
+		e.printStackTrace();
 	}
 }
 
