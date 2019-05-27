@@ -1,4 +1,4 @@
-// LINT_TAG 940088865AC2EF3546E952090F3F6C91F67CBAB3F58B1B101E8C06118D56AAC6
+// LINT_TAG 18DB7E9DFDD71A7C51F5333A5A5CCF155ADE62EE2F200C7AAEC4D46EFC1F6A5F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -838,7 +838,6 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("LEFT JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER \n");
         sql.append("and RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE \n");
         sql.append("and RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM \n");
-        sql.append("LEFT JOIN RI_TRANSACT_EXT ON RI_TRANSACT_EXT.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
         sql.append("where RI_PO_LINE_ITEM.PART_NUMBER = :partNumber \n");
         sql.append("and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
         sql.append("and TCM_INVENTORY.PO_LINE = :poLine \n");
@@ -846,7 +845,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("and TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append("and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
         sql.append("and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
-        sql.append("and RI_TRANSACT_EXT.INVENTORY_ITEM_NUMBER is null \n");
+        sql.append("and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT) \n");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
