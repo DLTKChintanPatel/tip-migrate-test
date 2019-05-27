@@ -1,4 +1,4 @@
-// LINT_TAG 7F4E7EE57A198EEAA8FABF879B1C791144CDA03B22F2BECA142E2200B0E31CD4
+// LINT_TAG 6CCE12402643548C47DBEA71E0924F985036CB738395C6D31F5D0CD2665F0891
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -12,6 +12,7 @@ import {
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class MaterialAllocationController extends ComponentController {
     constructor(materialAllocationService, dataService, $state, materialAllocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -37,6 +38,13 @@ class MaterialAllocationController extends ComponentController {
         self.init();
         self.upperGridConfig = self.getListUpperGridConfig(this);
         self.lowerGridConfig = self.getListLowerGridConfig(this);
+    }
+
+    openInventoryItemNumberFindForm() {
+        openInventoryItemNumberFindForm(this);
+    }
+    selectInventoryItemNumberFind(data) {
+        this.submitData.invItemNumber = data.inventoryItemNumber;
     }
 
     setAccess() {
