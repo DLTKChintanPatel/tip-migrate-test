@@ -86,7 +86,8 @@ class inventoryController extends InventoryMasterController {
     }
 
     allowShelfLifeExpirationDate() {
-        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T';
+        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T' &&
+            (typeof this.domain.currentSelectedIM.inventoryItemNumber === 'string');
     }
 
     getMemoText() {
@@ -182,7 +183,7 @@ class inventoryController extends InventoryMasterController {
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || ! this.domain.currentSelectedIM.inventoryItemNumber,
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   1,
