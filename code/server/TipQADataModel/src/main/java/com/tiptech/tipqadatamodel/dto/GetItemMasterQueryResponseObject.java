@@ -132,6 +132,8 @@ public class GetItemMasterQueryResponseObject {
      private String temperatureControlledItem;
      private String manufacturingPlanRequired;
      private String planningApprovalType;
+     private String traceByInventoryItemNumber;
+     
 
     public String getModelLoginId() {
         return modelLoginId;
@@ -244,11 +246,17 @@ public class GetItemMasterQueryResponseObject {
         this.modelLoginId = (String)queryResult[97];
         this.manufacturingPlanRequired = (String) queryResult[98];
         this.planningApprovalType = (String) queryResult[99];
+        this.traceByInventoryItemNumber = (String) queryResult[100];
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
      
-     
-     
-
     public long getGItemMasterPk() {
         return GItemMasterPk;
     }

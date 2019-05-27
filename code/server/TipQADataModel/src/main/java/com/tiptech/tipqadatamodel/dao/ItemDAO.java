@@ -1488,7 +1488,8 @@ public class ItemDAO extends BaseDAO {
                     + "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM,"
                     + "CAST ('xxx' AS NVARCHAR(9)) AS MODEL_LOGINID,"
                     + "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED,"
-                    + "G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE \n" +
+                    + "G_ITEM_MASTER_EXT.PLANNING_APPROVAL_TYPE, \n"
+                    + "G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER \n" +
                                 " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
                     + " WHERE \n");
         } else {
@@ -1725,6 +1726,10 @@ public class ItemDAO extends BaseDAO {
         
         if(!isNullorEmpty(request.getTraceByUid())){
             sql.append(" AND (TRACE_BY_UID = :traceByUid) ");
+        }
+        
+        if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
+            sql.append(" G_ITEM_MASTER_EXT.TRACE_BY_INVENTORY_ITEM_NUMBER = :traceByInventoryItemNumber ");
         }
         
         if(!isNullorEmpty(request.getModelNumber())){
@@ -2150,6 +2155,9 @@ public class ItemDAO extends BaseDAO {
         }
         if(!isNullorEmpty(request.getTraceByUid())){
             query.setParameter("traceByUid", request.getTraceByUid());
+        }
+        if(!isNullorEmpty(request.getTraceByInventoryItemNumber())) {
+            query.setParameter( "traceByInventoryItemNumber", request.getTraceByInventoryItemNumber());
         }
         if(!isNullorEmpty(request.getModelNumber())){
             query.setParameter("modelNumber", request.getModelNumber());

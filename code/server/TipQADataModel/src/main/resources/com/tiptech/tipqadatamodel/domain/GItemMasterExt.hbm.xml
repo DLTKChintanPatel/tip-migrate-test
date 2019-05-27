@@ -45,6 +45,9 @@
         <property name="manufacturingPlanRequired" type="string">
             <column name="MANUFACTURING_PLAN_REQUIRED" length="1"/>
         </property>
+        <property name="traceByInventoryItemNumber" type="string">
+            <column name="TRACE_BY_INVENTORY_ITEM_NUMBER" length="1"/>
+        </property>
     </class>
 </hibernate-mapping>
 

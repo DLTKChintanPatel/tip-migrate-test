@@ -128,8 +128,17 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private String mfgPartNumber;
     private String endUsePartModelNumberLoginId;
     private String emailReceipt;
+    private String traceByInventoryItemNumber;
     
     public GetItemMasterQueryRequestDTO() {
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 
     public String getPartNumber() {

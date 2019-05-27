@@ -16,8 +16,18 @@ public class GItemMasterExt extends DomainBase {
     private long gItemMasterPk;
     private String planningApprovalType;
     private String manufacturingPlanRequired;
+    private String traceByInventoryItemNumber;
 
     public GItemMasterExt() {
+        
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
     }
 
     public Long getShelfLifeWarningDays() {
