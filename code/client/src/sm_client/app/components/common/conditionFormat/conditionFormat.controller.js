@@ -1,4 +1,4 @@
-// LINT_TAG 3C15FE42E5F88182EFA0A4AF68A5B581549759E322C72D144D8A87180CA5452F
+// LINT_TAG D3D2FB14DFA39926524AA7FD028AFAD9F06F4BB1BBDC980BE1F2E814786BF5AF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -841,6 +841,7 @@ class ConditionFormatController extends ComponentController {
     }
 
     enableCF(cf) {
+        this.isNew = false;
         this.saveCFData(cf);
     }
 
