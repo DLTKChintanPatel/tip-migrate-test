@@ -1,4 +1,4 @@
-// LINT_TAG B89D433A103F101A6031AE7DCA757BE4F7A240B25591F96FE18ABC4F1C41AC9
+// LINT_TAG 9963A4C7D42FBABD0B890B8EF2CC5A911E7F86AEDA69222FB0B2003E2E8CC928
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -973,7 +973,7 @@ class NcIdentificationController extends NonconformanceController {
                             self.isTraceByNone = false;
                         }
                     }
-                    if (self.ncType.promptForTraceability == 'T') {
+                    if (self.ncType && self.ncType.promptForTraceability == 'T') {
                         angular.element('#tracebility').modal('show');
                     } else {
                         self.clickOkOnTraceModal();
@@ -982,7 +982,7 @@ class NcIdentificationController extends NonconformanceController {
             });
         } else if (this.partInfo) {
             this.setTraceableByPart(this, this.partInfo);
-            if (self.ncType.promptForTraceability == 'T') {
+            if (self.ncType && self.ncType.promptForTraceability == 'T') {
                 angular.element('#tracebility').modal('show');
             } else {
                 self.clickOkOnTraceModal();
@@ -1001,7 +1001,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.isTraceBySerial = true;
                 this.isTraceByNone = false;
             }
-            if (this.ncType.promptForTraceability == 'T') {
+            if (this.ncType && this.ncType.promptForTraceability == 'T') {
                 angular.element('#tracebility').modal('show');
             } else {
                 this.clickOkOnTraceModal();

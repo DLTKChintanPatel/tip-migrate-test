@@ -1,4 +1,4 @@
-// LINT_TAG EF86350982B9B6C9D1F2D18C4812760BEBC29AC4FDB813396540AF8D9E03FA19
+// LINT_TAG 750A86ED3033A188A946E472D12CF7BA99A0021FCBFC1AF1E1529137823F07D
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -246,6 +246,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.methodElementArrayList = [];
         this.levelList = [];
         this.inspectionLevelList = [];
+        this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.riCommonCriteriaDetailService.getCommCritDescriptionListsData().then( data =>{
             if ( data.message ) {
@@ -262,6 +263,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
+                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 // if(this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
                 //     this.getInspectionLevelListByPlanCode();
                 // }

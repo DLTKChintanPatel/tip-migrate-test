@@ -1,4 +1,4 @@
-// LINT_TAG 10122AAB19ADF4BB1827602D77F7032B1055277EA4B9DA719A4BA1D900184A08
+// LINT_TAG A381FA1945DB7DFDC8E6E94EA9776A4741B69E4DA083FAEF9BCE172EFDE8616E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -17,28 +17,27 @@ import locationFindForm from '../../../../common/locationFindForm/locationFindFo
 import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
 import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFindForm';
-
-
+import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 
 let traceElementStatusQuery = angular.module('traceElementStatusQuery', [
-    'ui.router','dx','ngSanitize','app.common', 
-    'grid', 'partnumberfindform', 'operationfindform','workorderfindform',
-    'factoryfindform','workcenterfind','locationfindform','reassigneefindform',
-    'routecodefindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common',
+    'grid', 'partnumberfindform', 'operationfindform', 'workorderfindform',
+    'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
+    'routecodefindform', 'projectfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.traceelementstatus.traceelementstatusquery', {
-                url: '/traceelementstatusquery',
-                template: '<traceelementstatusquery></traceelementstatusquery>',
-                params: {
-                    accessType : null, 
+                "url":      '/traceelementstatusquery',
+                "template": '<traceelementstatusquery></traceelementstatusquery>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('traceelementstatusquery', traceElementStatusQueryComponent)
-.factory('traceElementStatusQueryService', traceElementStatusQueryService.factory);
+    .directive('traceelementstatusquery', traceElementStatusQueryComponent)
+    .factory('traceElementStatusQueryService', traceElementStatusQueryService.factory);
 
 export default traceElementStatusQuery;

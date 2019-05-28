@@ -1,4 +1,4 @@
-// LINT_TAG E8289EC62A396E1916EB0D517E2C40A83CC94C6866C3007464F97CAB9DBCBCA2
+// LINT_TAG 75CD0BF020AC5E228C55BB95329B2A533C854E11DF1BFD3591DD3E70D3246CBA
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -350,6 +350,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.methodElementArrayList = [];
         this.levelList = [];
         this.inspectionLevelList = [];
+        this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.specificCriteriaDetailService.getDescriptionListsData().then( data =>{
             if ( data.message ) {
@@ -366,6 +367,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
         } );

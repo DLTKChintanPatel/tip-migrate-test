@@ -1,4 +1,4 @@
-// LINT_TAG EB64870A3DE97C8F761199DA39595F95A391E57826DBDFDE42FCF78284DAC623
+// LINT_TAG B44AFF267F6AEBA1CC050789B1C42765B955765F074BAD0CBE7E20C08567E4F4
 
 'use strict';
 import $log from 'hlog';
@@ -73,7 +73,7 @@ class TmCourseTemplateController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord)
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
         this.domain.newRecord = false;
@@ -93,19 +93,17 @@ class TmCourseTemplateController extends ComponentController {
         const tmCourseTemplate = this.domain.currentSelectedRecord;
 
         if ( tmCourseTemplate.followupSurveyReq === 'T' && !tmCourseTemplate.surveyFreq) {
-            this.messageDialogBoxService.show(
-                this.vari[0].FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].FOLLOW_UP_FREQ_VAL_REQUIRED_IF_FOLLOW_UP_IS_CHECKED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( tmCourseTemplate.courseDuration && !tmCourseTemplate.courseDurationType) {
-            this.messageDialogBoxService.show(
-                this.vari[0].DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].DURATION_TYPE_REQUIRED_IF_COURSE_DURATION_POPULATED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             const params = {
                 tmCourseTemplate,
-                businessUnit: this.userData.businessUnit,
-                memoText: this.domain.memoText,
-                memoTextEdited: this.domain.memoTextEdited,
-            }
-    
+                "businessUnit":   this.userData.businessUnit,
+                "memoText":       this.domain.memoText,
+                "memoTextEdited": this.domain.memoTextEdited,
+            };
+
             return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -123,71 +121,66 @@ class TmCourseTemplateController extends ComponentController {
                     }
                     this.domain.saveCancel();
                 }
-            })
-
+            });
         }
     }
 
     deleteData() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params = {
-                        tmCourseTemplate: {...this.domain.originalRecord, rstatus: "I"},
-                        businessUnit: this.userData.businessUnit,
-                        memoTextEdited: false,
-                    }
-            
+                        "tmCourseTemplate": { ...this.domain.originalRecord, "rstatus": "I" },
+                        "businessUnit":     this.userData.businessUnit,
+                        "memoTextEdited":   false,
+                    };
+
                     return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
                         if ( data.message ) {
                             this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.tmCourseTemplateListData.splice(
-                                this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord),
-                                1
-                            );
+                            this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord),
+                                1);
                             this.domain.saveCancel();
                             this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
                         }
-                    })
+                    });
                 }
-            })
+            });
     }
 
     reactivateData() {
         const params = {
-            tmCourseTemplate: {...this.domain.originalRecord, rstatus: "A"},
-            memoTextEdited: false,
-            businessUnit: this.userData.businessUnit
-        }
+            "tmCourseTemplate": { ...this.domain.originalRecord, "rstatus": "A" },
+            "memoTextEdited":   false,
+            "businessUnit":     this.userData.businessUnit
+        };
 
         return this.tmCourseTemplateService.saveUpdateTmCourseTemplate(params).then(data => {
             if ( data.message ) {
                 this.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.tmCourseTemplateListData.splice(
-                    this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord),
-                    1
-                );
+                this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord),
+                    1);
                 this.domain.saveCancel();
                 this.$state.go( "app.tmcoursetemplate.tmcoursetemplatelist", {},  { "reload": 'app.tmcoursetemplate.tmcoursetemplatelist' } );
             }
-        })
+        });
     }
 
     createNew() {
         this.domain.currentSelectedRecord = {
-            tmCourseTemplatesPk: 0,
-            budgetApproved: "F",
-            attachmentGrp: 0,
-            certificateReq: "F",
-            courseId: "",
-            followupSurveyReq: "F",
-            gradeReq: "F",
-            rstatus: "A",
-            surveyReq: "F",
-            testingReq: "F",
-            refresherCourseOnly: "F"
+            "tmCourseTemplatesPk": 0,
+            "budgetApproved":      "F",
+            "attachmentGrp":       0,
+            "certificateReq":      "F",
+            "courseId":            "",
+            "followupSurveyReq":   "F",
+            "gradeReq":            "F",
+            "rstatus":             "A",
+            "surveyReq":           "F",
+            "testingReq":          "F",
+            "refresherCourseOnly": "F"
         };
         this.domain.newRecord = true;
         this.domain.recordEdited = true;

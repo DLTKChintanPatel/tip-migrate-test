@@ -1,4 +1,4 @@
-// LINT_TAG 787492C787687B461E606388D52921824EE6AB747F8E008FE18817F2EA267E80
+// LINT_TAG F2414259B26B0A9968CCE251CC446F71F9FC164C679C20CFFCE1755ECF5F6154
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -415,6 +415,35 @@ class CaListController extends CorrectiveActionController {
     changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.caListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, preserve );
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();
+                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
+                    super.unlockCa(this.domain.selectedListRow.casn);
+                    this.domain.setCaReturnState(null);
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
+                    super.unlockCa(this.domain.selectedListRow.casn);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

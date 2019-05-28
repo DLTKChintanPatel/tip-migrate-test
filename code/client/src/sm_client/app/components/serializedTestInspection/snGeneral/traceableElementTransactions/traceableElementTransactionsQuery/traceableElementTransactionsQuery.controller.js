@@ -1,4 +1,4 @@
-// LINT_TAG 9B7CA448263ABB267EE7B279E697A7DB2DB7BA5776E0DEE8F55568BBA93BD9FC
+// LINT_TAG A6F76FCAFCBA17B67E0C91DEF45F2872E294EA09986C29C75B17004F415CB32
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -13,6 +13,7 @@ import { openRouteCodeFindForm } from '../../../../common/routeCodeFindForm/rout
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
+import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {

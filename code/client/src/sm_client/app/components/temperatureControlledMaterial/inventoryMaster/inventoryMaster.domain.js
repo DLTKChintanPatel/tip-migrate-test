@@ -1,4 +1,4 @@
-// LINT_TAG 1F6E8EC8D0016F399A17572FEE79968C9707C83D73585AE69073B0EA55D8894D
+// LINT_TAG C9870537AC4ACC1DB88A8CBCAA6C4481DDDDFF07206251D328156331C323F4CB
 'use strict';
 
 const AP = new WeakMap();
@@ -17,6 +17,8 @@ class InventoryMasterDomain {
         this.pwAdmin = {};
         this.imSetup = {};
         this.activeStatuses = [];
+        this.statusListForNewRecord = [];
+        this.statusListForChangeStatus = [];
         this.defaultForNewStatus = "";
 
         // List Tab
