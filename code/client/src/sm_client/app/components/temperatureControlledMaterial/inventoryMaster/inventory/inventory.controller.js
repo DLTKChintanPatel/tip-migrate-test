@@ -31,6 +31,7 @@ class inventoryController extends InventoryMasterController {
             self.record.requalificationPerformed = 0;
             self.record.revision = 1;
             self.record.revisedBy = this.userData.loginId;
+            self.record.dateRevised = null;
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
             self.formatForUi(self.record);
@@ -38,6 +39,7 @@ class inventoryController extends InventoryMasterController {
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
+            this.setAttachmentConfig();
             if (this.domain.newRecord) {
                 self.record = {};
                 self.memoText = '';
@@ -48,6 +50,8 @@ class inventoryController extends InventoryMasterController {
                 self.record.revision = 1;
                 self.record.revisedBy = this.userData.loginId;
                 self.record.inventoryStatus = this.domain.defaultForNewStatus;
+                self.inventoryMasterAttachSettings.attachmentGrp = 0;
+                self.record.dateRevised = null;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
@@ -86,8 +90,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     allowShelfLifeExpirationDate() {
-        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T' &&
-            (typeof this.domain.currentSelectedIM.inventoryItemNumber === 'string');
+        return this.domain.imSetup.allowShelfLifeExpirationEntry == 'T';
     }
 
     getMemoText() {
@@ -105,7 +108,9 @@ class inventoryController extends InventoryMasterController {
                         this.scope.$emit('SET_WARNING_MESS', data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.memoText = data.data.memoHtml;
+                        this.timeout(()=>{
+                            this.memoText = data.data.memoHtml;
+                        });
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
@@ -183,7 +188,7 @@ class inventoryController extends InventoryMasterController {
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || ! this.domain.currentSelectedIM.inventoryItemNumber,
+            'isViewOnly':          this.disableEditRecord(),
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   1,
@@ -196,6 +201,10 @@ class inventoryController extends InventoryMasterController {
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
         $('#inventoryTabMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
+    }
+
+    disableEditRecord() {
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
     }
 
     saveInventoryMasterAttachments(attachmentGrp) {
@@ -213,7 +222,7 @@ class inventoryController extends InventoryMasterController {
 
         let params = {
             "inventory": {
-                "inventoryItemNumber": this.record.lotCode + '/' + this.record.container,
+                "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 ...this.record,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
@@ -256,6 +265,11 @@ class inventoryController extends InventoryMasterController {
                                 }
                             }
                             self.clearFlags();
+                            this.domain.allInventoryStatusList.forEach(row => {
+                                if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
+                                    self.domain.currentSelectedIM.statusType = row.status;
+                                }
+                            });
                             self.record = angular.copy(self.domain.currentSelectedIM);
                             self.formatForUi(self.record);
                         }
