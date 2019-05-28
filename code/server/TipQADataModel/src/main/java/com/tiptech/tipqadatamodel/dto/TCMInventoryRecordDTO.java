@@ -1,4 +1,4 @@
-// LINT_TAG E0675A6D13666E8684FB9CD75812097B009B351843DD87A24C846ED1DCB42186
+// LINT_TAG 49A427E846C9F833B761322E8A7288FC701BFDA91C6F0B76EAE17F3DAF077356
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
@@ -35,8 +37,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long commentMtsn;
     private long revision;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;
@@ -71,6 +73,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long roomLifeWarningMinutes;
     private Long attachmentGrp;
     private String cureType;
+    private String statusType;
 
 
     public TCMInventoryRecordDTO() {
@@ -471,6 +474,14 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setCureType(String cureType) {
         this.cureType = cureType;
+    }
+
+    public String getStatusType() {
+        return statusType;
+    }
+
+    public void setStatusType(String statusType) {
+        this.statusType = statusType;
     }
     
 }

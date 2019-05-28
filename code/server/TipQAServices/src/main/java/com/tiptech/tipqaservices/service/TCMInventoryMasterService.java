@@ -1,4 +1,4 @@
-// LINT_TAG 39739F46BBE8B07DF33FFF90D9F05C1D9EAB4FE9A95C648000C00B2E1E9ED5D2
+// LINT_TAG 64804EE7BD4C08D8093ABF66E3BD78D364D3DAAD509D58C7E9A569544E9DF284
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,7 +137,8 @@ public class TCMInventoryMasterService {
             }
             
             inventory.setBusinessUnit(req.getBusinessUnit());
-            
+            inventory.setDateRevised(dateUtils.getCurrentDBDate());
+            inventory.setRevisedBy(userInfo.getLoginId());
             tcmInventoryDAO.saveOrUpdateInventory(inventory, req.isIsNew());
             
             TcmInventoryHist inventoryHist = new TcmInventoryHist();
@@ -158,6 +159,8 @@ public class TCMInventoryMasterService {
             tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
             req.getInventory().setCommentMtsn(inventory.getCommentMtsn());
             req.getInventory().setRevision(inventory.getRevision());
+            req.getInventory().setRevisedBy(inventory.getRevisedBy());
+            req.getInventory().setDateRevised(inventory.getDateRevised());
             response.setInventory(req.getInventory());
         }
         
