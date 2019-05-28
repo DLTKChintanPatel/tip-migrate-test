@@ -80,12 +80,7 @@ class mdRoutingListController extends mdRoutingController {
             $log.info( 'onSelectionChanged', e );  
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];         
-            self.getRouteCodeData(self.domain.selectedRouting,false);  
-            if(self.domain.selectedRouting && self.domain.selectedRouting.planNumber != null){
-                self.domain.screenIsViewOnly = true;
-            }else {
-                self.domain.screenIsViewOnly = false;
-            }          
+            self.getRouteCodeData(self.domain.selectedRouting,false);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

@@ -106,6 +106,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.traceByUid = undefined;
         this.itemmasterdomain.queryObj.traceByReceiverNumber = undefined;
         this.itemmasterdomain.queryObj.traceByShelfLife = undefined;
+        this.itemmasterdomain.queryObj.traceByInventoryItemNumber = undefined;
         this.itemmasterdomain.queryObj.shelfLife = null;
         this.itemmasterdomain.queryObj.modelNumber = "";
         this.itemmasterdomain.queryObj.classCode = "";
@@ -205,6 +206,7 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.traceByTraceCode = (this.itemmasterdomain.queryObj.traceByTraceCode == true || this.itemmasterdomain.queryObj.traceByTraceCode == false) ? ((this.itemmasterdomain.queryObj.traceByTraceCode == true) ? "T" : "F") : undefined   
         queryParam.traceByWorkOrder = (this.itemmasterdomain.queryObj.traceByWorkOrder == true || this.itemmasterdomain.queryObj.traceByWorkOrder == false) ? ((this.itemmasterdomain.queryObj.traceByWorkOrder == true) ? "T" : "F") : undefined   
         queryParam.traceByUid = (this.itemmasterdomain.queryObj.traceByUid == true || this.itemmasterdomain.queryObj.traceByUid == false) ? ((this.itemmasterdomain.queryObj.traceByUid == true) ? "T" : "F") : undefined   
+        queryParam.traceByInventoryItemNumber = (this.itemmasterdomain.queryObj.traceByInventoryItemNumber == true || this.itemmasterdomain.queryObj.traceByInventoryItemNumber == false) ? ((this.itemmasterdomain.queryObj.traceByInventoryItemNumber == true) ? "T" : "F") : undefined
         queryParam.itemMake = (this.itemmasterdomain.queryObj.itemMake == true || this.itemmasterdomain.queryObj.itemMake == false) ? ((this.itemmasterdomain.queryObj.itemMake == true) ? "T" : "F") : undefined   
         queryParam.itemBuy = (this.itemmasterdomain.queryObj.itemBuy == true || this.itemmasterdomain.queryObj.itemBuy == false) ? ((this.itemmasterdomain.queryObj.itemBuy == true) ? "T" : "F") : undefined   
         queryParam.itemCfeGfe = (this.itemmasterdomain.queryObj.itemCfeGfe == true || this.itemmasterdomain.queryObj.itemCfeGfe == false) ? ((this.itemmasterdomain.queryObj.itemCfeGfe == true) ? "T" : "F") : undefined   

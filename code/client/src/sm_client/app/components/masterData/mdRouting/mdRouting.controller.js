@@ -44,6 +44,11 @@ class mdRoutingController extends masterDataController {
             } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
             }
         }
+
+        if(!this.$state.previousState.name.includes("app.masterdata.mdrouting")){
+            this.domain.recordEdited = false;
+            this.domain.newRecord = false;
+        }
     }
 
     getRouteCodeData(routeData,onClick){
@@ -65,6 +70,7 @@ class mdRoutingController extends masterDataController {
                  }
                  else{
                      this.domain.routingData = data.data;
+                     this.setScreenViewOnly(this.domain.routingData.routeCode);
                      if(onClick){
                         this.navigateToRouteTab();
                      }else{
@@ -73,6 +79,17 @@ class mdRoutingController extends masterDataController {
                      
                  }
              });
+    }
+
+    setScreenViewOnly(routeRecord) {
+        if(this.userData.menuAccessMap.SFEtsWORouting834
+            && this.userData.menuAccessMap.SFEtsWORouting834.accessType == "E"
+            && routeRecord
+            && !routeRecord.planNumber){
+                this.domain.screenIsViewOnly = false;
+            } else {
+                this.domain.screenIsViewOnly = true;
+        }
     }
 
     navigateToListTab(){
@@ -158,7 +175,10 @@ class mdRoutingController extends masterDataController {
 
     allowCreate(){
         let result = true;
-        if(this.domain.recordEdited == true || this.domain.active == false){
+        if(!this.userData.menuAccessMap.SFEtsWORouting834 
+            || this.userData.menuAccessMap.SFEtsWORouting834.accessType != "E"
+            || this.domain.recordEdited == true 
+            || this.domain.active == false){
             result = false;
         }
         return result;
@@ -283,7 +303,7 @@ class mdRoutingController extends masterDataController {
             routeNumber: 1,
             planApprovalStatus: "APPROVED"
         }
-
+        this.setScreenViewOnly(this.domain.routingData.routeCode);
         this.Scope.$broadcast('ROUTING_CREATE');
     }
 

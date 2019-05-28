@@ -228,6 +228,7 @@ class ItemMasterController extends ComponentController {
                     cureType: this.domain.modifiedItemMasterRecord.cureType,
                     manufacturingPlanRequired: this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
                     planningApprovalType: this.domain.headerData.planningApprovalType,
+                    traceByInventoryItemNumber: this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == true ? 'T' : 'F'
                 }
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };
