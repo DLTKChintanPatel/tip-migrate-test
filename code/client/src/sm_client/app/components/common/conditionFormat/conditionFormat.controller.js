@@ -1,4 +1,4 @@
-// LINT_TAG D3D2FB14DFA39926524AA7FD028AFAD9F06F4BB1BBDC980BE1F2E814786BF5AF
+// LINT_TAG 874283BC1765735E75C445FF29925C46208288913539865678157A19F2AC6A37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,7 +12,7 @@ class ConditionFormatController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
         super('ConditionFormatController', dataService, $state, $q, $scope);
         $log.info("ConditionFormatController");
-        this.dataService = dataService
+        this.dataService = dataService;
         this.myScope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -41,16 +41,16 @@ class ConditionFormatController extends ComponentController {
         this.initialSetup = true;
 
         this.gridParameters = {
-            containerName: this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER,
-            stateGenericName: this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER,
-            lang: this.vari[0],
-            securityGroups: this.securityGroups,
-            savestate: this.saveGridConfigOkClick,
-            deletestate: this.onGridConfigDeleteClick,
-            selectedgridlayoutconfig:
+            "containerName":            this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER,
+            "stateGenericName":         this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER,
+            "lang":                     this.vari[0],
+            "securityGroups":           this.securityGroups,
+            "savestate":                this.saveGridConfigOkClick,
+            "deletestate":              this.onGridConfigDeleteClick,
+            "selectedgridlayoutconfig":
                 this.selectedGridLayoutConfig[
-                this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER]
-        }
+                    this.vari[0].CONDITIONAL_FORMATTING_GRID_CONTAINER]
+        };
 
         this.gridConfig = this.getListGridConfig(this);
         this.emailRecipientList = [
@@ -71,47 +71,46 @@ class ConditionFormatController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 200;
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-
         };
 
         gridConfig.onRowClick = (e) => {
-            this.currentSelectedRecord = e.data
+            this.currentSelectedRecord = e.data;
             this.cancelDisable = false;
-        }
+        };
         return gridConfig;
     }
 
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: 'Login Id'
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption":   'Login Id'
             },
             {
-                alignment: 'center',
-                dataField: 'firstName',
-                caption: 'First Name'
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   'First Name'
             },
             {
-                alignment: 'center',
-                dataField: 'lastName',
-                caption: 'Last Name'
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   'Last Name'
             },
             {
                 "alignment": 'center',
@@ -191,13 +190,12 @@ class ConditionFormatController extends ComponentController {
         return "{'margin-left':'" + (row.level * 20) + "px'}";
     }
 
-
     getSetup(self) {
         self.lang = self.vari[0];
         this.buildRelations(self);
         let params = {
             "moduleType": "SN"
-        }
+        };
         self.dataService.getConditionalFormatSetup(params).then(data => {
             $log.info("getSetup: ", data);
             if (data.data.message) {
@@ -210,8 +208,8 @@ class ConditionFormatController extends ComponentController {
                 // columns
                 for (let item of setup.fields) {
                     let newc = {
-                        "id": item.id,
-                        "name": this.lang[item.displayKey],
+                        "id":      item.id,
+                        "name":    this.lang[item.displayKey],
                         "opGroup": item.opGroupName
                     };
                     this.columns.push(newc);
@@ -220,16 +218,16 @@ class ConditionFormatController extends ComponentController {
                 // ops
                 for (let item2 of setup.operations) {
                     let newo = {
-                        "id": item2.id,
-                        "name": self.lang[item2.displayKey],
-                        "opGroup": item2.opGroupName,
+                        "id":         item2.id,
+                        "name":       self.lang[item2.displayKey],
+                        "opGroup":    item2.opGroupName,
                         "valAllowed": item2.valueAllowed,
-                        "valType": item2.valueType
+                        "valType":    item2.valueType
                     };
                     if (self.ops.get(item2.opGroupName)) {
                         self.ops.get(item2.opGroupName).push(newo);
                     } else {
-                        self.ops.set(item2.opGroupName, [newo]);
+                        self.ops.set(item2.opGroupName, [ newo ]);
                     }
                     // default?
                     if (item2.opGroupName.startsWith("text")) {
@@ -256,7 +254,7 @@ class ConditionFormatController extends ComponentController {
                         for (let choice of item2.choices) {
                             let newSelect = {
                                 "id": choice.id
-                            }
+                            };
                             if (choice.name && choice.name.length > 0) {
                                 newSelect.name = self.getVariMessage(choice.name);
                             } else {
@@ -276,7 +274,6 @@ class ConditionFormatController extends ComponentController {
                 self.getSavedCF(self);
             }
         });
-
     }
 
     getSavedCF(self) {
@@ -305,13 +302,13 @@ class ConditionFormatController extends ComponentController {
                 let key = item.ownerId + "_" + item.moduleType + "_" + item.formatName;
                 var newq = {
                     "formatName": item.formatName,
-                    "enabled": item.enabled,
-                    "fillColor": item.fillColor,
-                    "textColor": item.textColor,
-                    "sendEmail": item.sendEmail,
-                    "sendSms": item.sendSms,
+                    "enabled":    item.enabled,
+                    "fillColor":  item.fillColor,
+                    "textColor":  item.textColor,
+                    "sendEmail":  item.sendEmail,
+                    "sendSms":    item.sendSms,
                     "recipients": item.recipients,
-                    "details": condDetails
+                    "details":    condDetails
                 };
 
                 newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
@@ -322,7 +319,9 @@ class ConditionFormatController extends ComponentController {
     }
 
     getColumnById(cid) {
-        return this.columns.find(function (o) { return o.id == cid });
+        return this.columns.find(function (o) {
+            return o.id == cid;
+        });
     }
 
     onColumnChange(bindValue, id) {
@@ -352,11 +351,17 @@ class ConditionFormatController extends ComponentController {
 
     getOpById(oid) {
         var iter = this.ops.values();
-        var arr;
-        while (arr = iter.next().value) {
-            var op = arr.find(function (o) { return o.id === oid; });
-            if (op) {
-                return op;
+        if (iter) {
+            var arr = iter.next();
+            while (!arr.done) {
+                var arrVal = arr.value;
+                var op = arrVal.find(function (o) {
+                    return o.id === oid;
+                });
+                if (op) {
+                    return op;
+                }
+                arr = iter.next();
             }
         }
     }
@@ -401,7 +406,6 @@ class ConditionFormatController extends ComponentController {
                         break;
                 }
             }
-
         }
         this.currChanged = true;
     }
@@ -411,7 +415,7 @@ class ConditionFormatController extends ComponentController {
         cc.relation = row.elements[0].dataSource[row.elements[0].bindValue];
         cc.conditions = [];
         this.idx++;
-        this.captureCriteria(cc.conditions, row.level)
+        this.captureCriteria(cc.conditions, row.level);
         return cc;
     }
 
@@ -435,7 +439,7 @@ class ConditionFormatController extends ComponentController {
     captureValue(self, element, op) {
         let result = [];
         switch (op.valType) {
-            case "listtext":
+            case "listtext": {
                 let str = element.dataSource[element.bindValue];
                 $log.info("str: " + str);
                 let temp = str.split(self.sreg);
@@ -446,52 +450,61 @@ class ConditionFormatController extends ComponentController {
                     }
                 });
                 break;
-            case "doubledate":
+            }
+            case "doubledate": {
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue]));
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
                 break;
-            case "doublenumber":
+            }
+            case "doublenumber": {
                 result.push(element.dataSource[element.bindValue]);
                 result.push(element.dataSource[element.bindValue2]);
                 break;
-            case "date":
+            }
+            case "date": {
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue]));
                 break;
-            case "choicemulti":
+            }
+            case "choicemulti": {
                 result = element.dataSource[element.bindValue];
                 break;
-            default:
+            }
+            default: {
                 result.push(element.dataSource[element.bindValue]);
                 break;
+            }
         }
         return result;
     }
 
     captureRow(row) {
-        let tempCondition = {}
+        let tempCondition = {};
         let self = this;
         row.elements.forEach(function (element, index) {
             let key = null;
             switch (index) {
-                case 0:
+                case 0: {
                     key = "columnValue";
                     if (element.dataSource && element.dataSource[element.bindValue]) {
                         tempCondition[key] = element.dataSource[element.bindValue];
                     }
                     break;
-                case 1:
+                }
+                case 1: {
                     key = "operationValue";
                     if (element.dataSource && element.dataSource[element.bindValue]) {
                         tempCondition[key] = element.dataSource[element.bindValue];
                     }
                     break;
-                case 2:
+                }
+                case 2: {
                     key = "criteriaValue";
                     let op = self.getOpById(tempCondition.operationValue);
                     if (op.valAllowed == "T") {
                         tempCondition[key] = self.captureValue(self, element, op);
                     }
                     break;
+                }
                 default:
                     break;
             }
@@ -504,7 +517,7 @@ class ConditionFormatController extends ComponentController {
         this.delim = "[" + this.dataService.getListDelimiters() + "]";
         this.idx = 0;
         $log.info("delim: " + this.delim);
-        this.sreg = new RegExp(this.delim)
+        this.sreg = new RegExp(this.delim);
         $log.info("sreg: " + this.sreg);
 
         let tc = null;
@@ -527,13 +540,13 @@ class ConditionFormatController extends ComponentController {
         $log.info("addCondition");
         this.currCF = {
             "formatName": "",
-            "enabled": 'F',
-            "fillColor": "",
-            "textColor": "",
-            "sendEmail": "F",
-            "sendSms": "F",
+            "enabled":    'F',
+            "fillColor":  "",
+            "textColor":  "",
+            "sendEmail":  "F",
+            "sendSms":    "F",
             "recipients": "",
-            "details": {}
+            "details":    {}
         };
         this.isNew = true;
         this.sendEmailRecipient = false;
@@ -607,7 +620,9 @@ class ConditionFormatController extends ComponentController {
                 columnField.defaultValue = item.columnValue;
                 columnField.dataSource = self.colsrc;
                 columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
-                columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+                columnField.ngChangeEvent = (bindValue, id) => {
+                    self.onColumnChange(bindValue, id);
+                };
 
                 let opGroup = "";
                 if (item.columnValue) {
@@ -623,7 +638,9 @@ class ConditionFormatController extends ComponentController {
                 operationField.defaultValue = String(item.operationValue);
                 operationField.dataSource = self.opsrc;
                 operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
-                operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+                operationField.ngChangeEvent = (bindValue, id) => {
+                    self.onOperationChange(bindValue, id);
+                };
 
                 let op = { "valType": "" };
                 if (item.operationValue) {
@@ -675,7 +692,7 @@ class ConditionFormatController extends ComponentController {
                         break;
                     case "choicemulti":
                         criteriaField.defaultValue = item.criteriaValue;
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     default:
                         if (op.valAllowed == "T") {
@@ -709,39 +726,39 @@ class ConditionFormatController extends ComponentController {
     prepareUIFields(cf) {
         this.column = {
             // id: this.counter++,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "colsrc",
-            dropdownselection: "columns",
-            width: 'col-xs-12 col-sm-6 col-md-3',
+            "elementType":       "QBdropdownOper",
+            "displayLabelID":    "BLANK",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "datasourceName":    "colsrc",
+            "dropdownselection": "columns",
+            "width":             'col-xs-12 col-sm-6 col-md-3',
             // bindValue: "column" + rowCounter,
-            ngChangeEventName: "onColumnChange"
+            "ngChangeEventName": "onColumnChange"
         };
         this.operation = {
             // id: this.counter++,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            width: 'col-xs-12 col-sm-6 col-md-3',
+            "elementType":       "QBdropdownOper",
+            "displayLabelID":    "BLANK",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "width":             'col-xs-12 col-sm-6 col-md-3',
             //dropdownselection: "ops",
             // bindValue: "operation" + rowCounter,
-            ngChangeEventName: "onOperationChange",
+            "ngChangeEventName": "onOperationChange",
         };
         this.criteria = {
             // id: this.counter++,
             //elementType: "QBinput",
-            displayLabelID: "CRITERIA",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            width: 'col-xs-12 col-sm-6 col-md-3'
+            "displayLabelID": "CRITERIA",
+            "isVisible":      true,
+            "isReadOnly":     false,
+            "isRequired":     false,
+            "drawRedBorder":  false,
+            "width":          'col-xs-12 col-sm-6 col-md-3'
             // bindValue: "criteria" + this.rowCounter
         };
 
@@ -754,11 +771,11 @@ class ConditionFormatController extends ComponentController {
         var self = this;
         this.processGroup(this, cf.details, 0);
 
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.cfView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.cfView ]);
     }
 
     buildGroupRow(self, relate, level) {
-        let keyName = "relation" + self.rowCounter
+        let keyName = "relation" + self.rowCounter;
         self.relsrc[keyName] = relate;
         let row = {};
         row.id = self.rowCounter;
@@ -766,16 +783,16 @@ class ConditionFormatController extends ComponentController {
         row.level = level;
         row.elements = [];
         let relement = {
-            elementType: "QBdropdown",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "relsrc",
-            dataSource: self.relsrc,
-            dropdownselection: "relations",
-            bindValue: keyName,
-            width: 'col-xs-12 col-sm-9 col-md-6'
-        }
+            "elementType":       "QBdropdown",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "datasourceName":    "relsrc",
+            "dataSource":        self.relsrc,
+            "dropdownselection": "relations",
+            "bindValue":         keyName,
+            "width":             'col-xs-12 col-sm-9 col-md-6'
+        };
         row.elements.push(relement);
         self.cfView.push(relement);
         return row;
@@ -792,7 +809,7 @@ class ConditionFormatController extends ComponentController {
         var params = {
             "formatName": this.currCF.formatName,
             "moduleType": this.moduleType,
-        }
+        };
         this.dataService.deleteConditionalFormat(params).then(data => {
             $log.info("deleteConditionalFormat: ", data);
             if (data.data.message) {
@@ -809,7 +826,9 @@ class ConditionFormatController extends ComponentController {
     }
 
     getSavedCFByName(name) {
-        return this.savedCF.find(function (o) { return o.formatName == name });
+        return this.savedCF.find(function (o) {
+            return o.formatName == name;
+        });
     }
 
     saveCF() {
@@ -837,7 +856,6 @@ class ConditionFormatController extends ComponentController {
         this.currCF.details = crit;
 
         this.saveCFData(this.currCF);
-
     }
 
     enableCF(cf) {
@@ -847,18 +865,18 @@ class ConditionFormatController extends ComponentController {
 
     saveCFData(cf) {
         var params = {
-            "isNew": this.isNew,
-            "formatName": cf.formatName,
-            "moduleType": this.moduleType,
-            "enabled": cf.enabled,
-            "fillColor": cf.fillColor,
-            "textColor": cf.textColor,
-            "sendEmail": cf.sendEmail,
-            "sendSms": cf.sendSms,
-            "recipients": cf.recipients,
-            "conditions": JSON.stringify(cf.details),
+            "isNew":         this.isNew,
+            "formatName":    cf.formatName,
+            "moduleType":    this.moduleType,
+            "enabled":       cf.enabled,
+            "fillColor":     cf.fillColor,
+            "textColor":     cf.textColor,
+            "sendEmail":     cf.sendEmail,
+            "sendSms":       cf.sendSms,
+            "recipients":    cf.recipients,
+            "conditions":    JSON.stringify(cf.details),
             "recipientList": this.emailRecipientList
-        }
+        };
 
         var self = this;
 
@@ -917,49 +935,53 @@ class ConditionFormatController extends ComponentController {
         $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
         let columnField = {
-            id: this.counter++,
-            elementType: "QBdropdownOper",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "colsrc",
-            dataSource: this.colsrc,
-            dropdownselection: "columns",
-            bindValue: "column" + this.rowCounter,
-            width: 'col-xs-12 col-sm-6 col-md-3',
-            ngChangeEventName: "onColumnChange"
+            "id":                this.counter++,
+            "elementType":       "QBdropdownOper",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "colsrc",
+            "dataSource":        this.colsrc,
+            "dropdownselection": "columns",
+            "bindValue":         "column" + this.rowCounter,
+            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "ngChangeEventName": "onColumnChange"
         };
-        columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+        columnField.ngChangeEvent = (bindValue, id) => {
+            self.onColumnChange(bindValue, id);
+        };
         this.cfView.push(columnField);
 
         let operationField = {
-            id: this.counter++,
-            elementType: "QBdropdownOper",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            dataSource: this.opsrc,
-            dropdownselection: "",
-            bindValue: "operation" + this.rowCounter,
-            width: 'col-xs-12 col-sm-6 col-md-3',
-            ngChangeEventName: "onOperationChange"
+            "id":                this.counter++,
+            "elementType":       "QBdropdownOper",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "dataSource":        this.opsrc,
+            "dropdownselection": "",
+            "bindValue":         "operation" + this.rowCounter,
+            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "ngChangeEventName": "onOperationChange"
         };
-        operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+        operationField.ngChangeEvent = (bindValue, id) => {
+            self.onOperationChange(bindValue, id);
+        };
         this.cfView.push(operationField);
 
         let criteriaField = {
-            id: this.counter++,
-            elementType: "QBinput",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            dataSourceName: "valsrc",
-            dataSource: this.valsrc,
-            bindValue: "criteria" + this.rowCounter,
-            displayLabelID: "BLANK",
-            width: 'col-xs-12 col-sm-6 col-md-3'
+            "id":             this.counter++,
+            "elementType":    "QBinput",
+            "isVisible":      true,
+            "isReadOnly":     false,
+            "isRequired":     false,
+            "drawRedBorder":  false,
+            "dataSourceName": "valsrc",
+            "dataSource":     this.valsrc,
+            "bindValue":      "criteria" + this.rowCounter,
+            "displayLabelID": "BLANK",
+            "width":          'col-xs-12 col-sm-6 col-md-3'
         };
         this.cfView.push(criteriaField);
 
@@ -972,7 +994,7 @@ class ConditionFormatController extends ComponentController {
         row.elements.push(criteriaField);
         this.rows.splice(rindex, 0, row);
 
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.cfView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.cfView ]);
         $log.info('newCriteriaRow:counter: ', this.counter);
     }
 
@@ -1168,7 +1190,6 @@ class ConditionFormatController extends ComponentController {
                     }
                 }
             } //for each criteria row
-
         } catch (e) {
             $log.info("catch block");
             isValid = false;
@@ -1183,7 +1204,7 @@ class ConditionFormatController extends ComponentController {
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
             angular.element('#cfWarningMess').modal('show');
         }
 
