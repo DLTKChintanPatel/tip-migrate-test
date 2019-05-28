@@ -1,4 +1,4 @@
-// LINT_TAG AD7B731748F09E2C1E020D130974AFDB8998B0AED5BFBAE41B7374677121D4A3
+// LINT_TAG 3C15FE42E5F88182EFA0A4AF68A5B581549759E322C72D144D8A87180CA5452F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -114,19 +114,19 @@ class ConditionFormatController extends ComponentController {
                 caption: 'Last Name'
             },
             {
-                alignment: 'center',
-                dataField: 'departmentNumber',
-                caption: 'Department Number'
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   'Department Number'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: 'Revised By'
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   'Revised By'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedAt',
-                caption: 'Date Reviesed'
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   'Date Reviesed'
             }
 
         ];
