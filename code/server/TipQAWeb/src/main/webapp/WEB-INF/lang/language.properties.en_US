@@ -7914,3 +7914,4 @@ DATE_CURED = Date Cured
 CURE_LOGIN_ID = Cure Login ID
 INVENTORY_PART_NUMBER = Inventory Part Number
 DATE_OF_TRANSACTION = Date of Transaction
+DUPLICATE_COURSE_ID = A duplicate Course ID already exists in the database. Please re-enter.
