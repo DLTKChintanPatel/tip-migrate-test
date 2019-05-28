@@ -1688,7 +1688,10 @@ class tcDetailService {
             'llcustText',
             'totalQuantity',
             'lowerLevelComments',
-            'stepOrder'
+            'stepOrder',
+            'container',
+            'inventoryItemNumber',
+            'traceByInventoryItemNumber'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
