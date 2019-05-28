@@ -1,4 +1,4 @@
-// LINT_TAG 36FBB9EB7D117652A84BFCB73CD3ECC4A13E925A865B30A3A71119E354986E04
+// LINT_TAG BB6B9CB4A672CE93EA757CE96A79F821CFD32E64AB6796AD7150EB96D0397AB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -110,7 +110,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.ATTACHMENT_GRP, \n");
-        sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE \n");
+        sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE, \n");
+        sql.append("    TCM_INV_STAT.STATUS \n");
         
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -125,6 +126,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_PO_LINE_ITEM.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) \n");
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -227,6 +229,7 @@ public class TcmInventoryDAO extends BaseDAO{
                 inventory.setAttachmentGrp(((BigDecimal) item[40]).longValue());
             }
             inventory.setCureType((String) item[41]);
+            inventory.setStatusType((String) item[42]);
             results.add(inventory);
         }
         
