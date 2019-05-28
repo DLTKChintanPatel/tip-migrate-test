@@ -1,4 +1,4 @@
-// LINT_TAG 3F53DB3F8D6889E5EECBABA14BFE35644869017962BE04DBB6F4E7096844DFD3
+// LINT_TAG 7D4B2B4745FF566CF0472527296EE3D454E8A09743ECF036846A3B28B53D4B0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -810,7 +810,7 @@ public class ReceivingDAO extends BaseDAO {
     @Transactional
     public void updatePoDetailViewed(String businessUnit, Long risn) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append("updateRelation RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
+        sb.append("update RI_RECORD SET PURCH_DETAIL_VIEWED = 'T' ");
         sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) and (RISN = :risn)");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
