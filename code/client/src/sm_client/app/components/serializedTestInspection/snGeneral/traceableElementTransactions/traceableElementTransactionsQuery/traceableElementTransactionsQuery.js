@@ -1,4 +1,4 @@
-// LINT_TAG 118FEDB1A64D6A220E0653F76F89A4274C84F7BDBE83FCC57E91684FBC191514
+// LINT_TAG 46E34D2ACC55081DC88D233331B7F6B8C154E43E5CD0CE428B39351885E50025
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,14 +17,14 @@ import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFin
 import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
 import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
 import nonconformanceFindForm from '../../../../common/nonconformanceFindForm/nonconformanceFindForm';
-
+import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 
 let traceableelementtransactionsquery = angular.module( 'traceableelementtransactionsquery', [
     'ui.router',
     'ui.bootstrap',
-    'partnumberfindform', 'operationfindform','workorderfindform',
-    'factoryfindform','workcenterfind','locationfindform','reassigneefindform',
-    'routecodefindform','supplierfindform','defectcodefindform','nonconformancefindform'
+    'partnumberfindform', 'operationfindform', 'workorderfindform',
+    'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
+    'routecodefindform', 'supplierfindform', 'defectcodefindform', 'nonconformancefindform', 'projectfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -33,8 +33,8 @@ let traceableelementtransactionsquery = angular.module( 'traceableelementtransac
             .state( 'app.traceableelementtransactions.traceableelementtransactionsquery', {
                 "url":      '/traceableelementtransactionsquery',
                 "template": '<traceableelementtransactionsquery></traceableelementtransactionsquery>',
-                params: {
-                    accessType : null, 
+                "params":   {
+                    "accessType": null,
                 },
             } );
     } )
