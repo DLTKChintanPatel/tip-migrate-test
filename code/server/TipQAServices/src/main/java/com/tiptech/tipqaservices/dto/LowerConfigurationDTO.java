@@ -105,6 +105,35 @@ public class LowerConfigurationDTO {
     private boolean validateReceiverNumber;
     private int id;
     private Long stepOrder;
+    
+    //From snLowerLevelExt
+    private String container;
+    private String inventoryItemNumber;
+    private String traceByInventoryItemNumber;
+
+    public void setContainer(String container) {
+        this.container = container;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public String getContainer() {
+        return container;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
 
     public String getLlCustCode() {
         return llCustCode;
