@@ -99,6 +99,45 @@ class TreeListController{
     }
 }
 
+export function treeListDoubleClick ( e ) {
+    var component = e.component;
+    var idx = e.dataIndex;
+
+    if ( !component.clickCount ) {
+        component.clickCount = 1;
+        component.clickIdx = idx;
+    } else if ( component.clickIdx == idx ) {
+        component.clickCount = component.clickCount + 1;
+    } else {
+        component.clickCount = 1;
+        component.clickIdx = idx;
+    }
+
+    if ( component.clickCount == 1 ) {
+        // Capture clicktime on first click
+        component.clickTime = new Date();
+
+        /* Set a timer to clear the click info if no second click occurs within the interval...
+            should be just longer than your double click interval test */
+        setTimeout( function () {
+            component.clickTime = 0; component.clickCount = 0;
+        }, 350 );
+    } else if ( component.clickCount == 2 ) {
+        // Check your click interval.
+        if ( ( ( new Date() ) - component.clickTime ) < 300 ) {
+            //Double click code
+            component.clickCount = 0;
+            component.clickTime = 0;
+            return true;
+        }
+
+        // Reset your click info
+        component.clickCount = 0;
+        component.clickTime = 0;
+    }
+    return false;
+}
+
 export function getTreeListInstance(containerName) {
     return $('#' + containerName).dxTreeList('instance');
 }
