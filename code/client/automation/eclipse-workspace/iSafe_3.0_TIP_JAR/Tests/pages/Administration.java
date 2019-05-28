@@ -3848,7 +3848,7 @@ return actualResult;
 					actualResult = findWebElement(GridRow).getText().trim();
 					if (actualResult.equals(expectedResult)) {
 						desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
-						clickOn(desiredCell);
+						clickOnSpecialElement(desiredCell);
 						testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
 						flag = true;
 						break;
@@ -3860,7 +3860,7 @@ return actualResult;
 						actualResult = findWebElement(GridRow).getText().trim();
 						if (actualResult.equals(expectedResult)) {
 							desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
-							clickOn(desiredCell);
+							clickOnSpecialElement(desiredCell);
 							testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
 							flag = true;
 							break;
@@ -3914,6 +3914,50 @@ return actualResult;
 
 	}
 
+	public void verifyAllBusinessUnitShallContainsUserAssignData(String businessUnitHeaderName,String businessUnit, String expectedResultHeaderName, String expectedResult, String id) {
+		boolean flag = false;
+		String actualResult = null;
+		String businessUnitText = null;
+		List<WebElement> tableRows =null;
+		String table = "Table#xpath=//div[@id='" + id + "']";
+		try {
+			int businessUnitColoumnheaderIndex = getTableColumnIndex(table, tableHeader, businessUnitHeaderName);
+			int expectedResultcoloumnheaderIndex = getTableColumnIndex(table, tableHeader, expectedResultHeaderName);
+			tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (int index = 1;index<=tableRows.size();index++) {
+					String businessUnitGridColumn = "#xpath=//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + businessUnitColoumnheaderIndex + "]";
+					businessUnitText = findWebElement(businessUnitGridColumn).getText().trim();
+					String expectedResultGridColumn = "#xpath=//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + expectedResultcoloumnheaderIndex + "]";
+					actualResult = findWebElement(expectedResultGridColumn).getText().trim();
+					if (businessUnitText.equals(businessUnit) && actualResult.equals(expectedResult)) {
+						testStepPassed("" + businessUnitHeaderName + " : " + businessUnitText + " is displayed in the list table.");
+						testStepPassed("" + expectedResultHeaderName + " : " + actualResult + " is displayed in the list table.");
+						flag = true;
+						break;
+					}
+					else {
+						tableRows = getTableRows(table, tableRow);
+						moveToElement(businessUnitGridColumn);
+					}
+				}
+			} else {
+				testStepFailed("No data present in the column");
+			}
+			if (!flag) {
+				testStepFailed("" + businessUnitHeaderName + " : " + businessUnit
+						+ " is not displayed in the list table, Instead we get [" + businessUnitText + "]");
+				testStepFailed("" + expectedResultHeaderName + " : " + expectedResult
+						+ " is not displayed in the list table, Instead we get [" + actualResult + "]");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+	
 	public void verifyTableDoesNotContain(String headerName, String expectedResult, String id) {
 		boolean flag = false;
 		String actualResult = null;
@@ -4934,7 +4978,7 @@ try {
 	public void clickonDeletePopupButtoninApprovalGroup(String popupText, String value) {
 
 		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText
-				+ "')]/parent::div//following-sibling::div/button[@title='" + value + "']";
+				+ "')]/parent::div//following-sibling::div/button[normalize-space(text())='" + value + "']";
 
 		if (isElementDisplayed(button)) {
 			clickOn(button);

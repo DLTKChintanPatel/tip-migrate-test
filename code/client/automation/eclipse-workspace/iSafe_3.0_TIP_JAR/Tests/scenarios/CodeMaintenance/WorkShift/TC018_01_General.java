@@ -146,12 +146,12 @@
 			//WR-35484-MK0060.09
 			testStepInfo("WR-35484-MK0060.09");
 			clickOnTab("Query");
-			administration.clickOnDivCheckbox("Active");
-			administration.verifyDivCheckboxState("Active","false");
+			administration.clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
+			//administration.verifyDivCheckboxState("Active","false");
 			administration.clickok("Ok");
 			administration.verifyTableContains("Work Shift", "DAY", "CodeMaintenanceWorkShiftGridContainer");
-	
-	
+			
+			
 			
 			
 			//WR-35484-MK0060.06

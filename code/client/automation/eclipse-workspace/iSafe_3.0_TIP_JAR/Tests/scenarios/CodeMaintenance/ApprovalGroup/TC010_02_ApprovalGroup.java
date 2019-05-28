@@ -45,6 +45,7 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		
 		//WR-V-35484-0310.02
 		testStepInfo("WR-V-35484-0310.02");
+		waitTime(2);
 		administration.clickOnApprovalGroupTab("Approval Group");
 		administration.verifyApprovalGroupHeader(approvalGroup, "col-md-4 col-sm-6");
 		//WR-V-35484-0310.03

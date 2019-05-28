@@ -46,7 +46,7 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		administration.enterDatainInputBox("Description",securityGroupDescription);*/
 		
 		clickOnButton("Ok");
-		waitTime(5);
+		waitTime(2);
 		clickOnTab("DM Type Relation");
 
 		//To delete all existing Rows	

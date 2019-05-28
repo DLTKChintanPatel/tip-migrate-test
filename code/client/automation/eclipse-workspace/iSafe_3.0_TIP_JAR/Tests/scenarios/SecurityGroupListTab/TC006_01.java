@@ -30,7 +30,6 @@ String loginId = retrieve("LoginId");
 String securityGroup = retrieve("SecurityGroupValue");
 String securityGroupDescription = retrieve("SecurityGroupDescription");
 String securityGroupGridValue = retrieve("SecurityGroupGridValue");
-String securityGroupGridDescription = retrieve("SecurityGroupGridDescription");
 String AllBussinessUnitGridId="customElementAllBusinessUnits"; 
 String bussinessUnit=retrieve("BussinessUnit");
 clickOnSideTab("Access Control"); 
@@ -78,7 +77,7 @@ accessControl.verifySecurityGroupColumnValues("Security Group",securityGroupGrid
 
 //WR-V-35484-0008.11
 testStepInfo("WR-V-35484-0008.11");
-accessControl.verifySecurityGroupColumnValues("Description", "Administrator's Security Group");
+accessControl.verifySecurityGroupColumnValues("Description", securityGroupDescription);
 
 //WR-V-35484-0008.12
 testStepInfo("WR-V-35484-0008.12");
@@ -111,6 +110,7 @@ clickOnConfigurationButton("New","reporting");
 accessControl.enterQueryDetailsofProjectAccess("Security Group",securityGroup);
 accessControl.enterQueryDetailsofProjectAccess("Description", securityGroupDescription);
 clickOnButton("Query");
+administration.clickOnExistingRow("Security Group",securityGroup, "findSecurityGroupQueryResult");
 accessControl.clickOnOkButtonForFindProject("findSecurityGroupQueryResult","Ok");
 clickOnConfigurationButton("Save","pageContent");
 
@@ -118,9 +118,10 @@ clickOnConfigurationButton("Save","pageContent");
 //WR-V-35484-0008.17
 testStepInfo("WR-V-35484-0008.17");
 clickOnButton("All Business Units");
-administration.verifyTableContains("Security Group",securityGroup ,AllBussinessUnitGridId );
+/*administration.verifyTableContains("Security Group",securityGroup ,AllBussinessUnitGridId );
 administration.verifyTableContains("Description",securityGroupDescription , AllBussinessUnitGridId);
-administration.verifyTableContains("Business Unit",bussinessUnit , AllBussinessUnitGridId);
+administration.verifyTableContains("Business Unit",bussinessUnit , AllBussinessUnitGridId);*/
+administration.verifyAllBusinessUnitShallContainsUserAssignData("Business Unit",bussinessUnit, "Security Group",securityGroup,AllBussinessUnitGridId);
 accessControl.clickOnOK_btn();
 if(accessControl.testFailure || administration.testFailure) {
 this.testFailure = true;

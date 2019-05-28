@@ -707,11 +707,11 @@ public class AccessControl extends ApplicationKeywords {
 		int index = 1;
 		boolean flag = false;
 		String table = "table#xpath=//div[@id='" + id + "']";
-		List<WebElement> auditTrailtableRow = null;
+		List<WebElement> auditTrailtableRows = null;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
 			int rowheaderIndex = getTableRowIndex(PrjectLabel);
-			List<WebElement> tableRows = getTableRows(table, tableHeader);
+			List<WebElement> tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
 					actualResult = tableRow
@@ -726,15 +726,13 @@ public class AccessControl extends ApplicationKeywords {
 			clickOnButton(buttonName);
 			String auditTrailtable = "table#xpath=//div[@id='" + auditTrailId + "']";
 			int auditTrailColoumnheaderIndex = getTableColumnIndex(auditTrailtable, tableHeader, headerName);
-			auditTrailtableRow = getTableRows(auditTrailtable, tableRow);
+			auditTrailtableRows = getTableRows(auditTrailtable, tableRow);
 			if (!tableRows.isEmpty()) {
 				//int auditTrailRowheaderIndex = getTableRowIndexs(auditTrailId, tableHeader, headerName, actualResult);
-				for (WebElement auditTrailtableRows : auditTrailtableRow) {
-					auditTrailactualResult = auditTrailtableRows
-							.findElement(
-									By.xpath("//div[@id='" + auditTrailId + "']//tr[contains(@class,'dx-data-row')]["
-											+ index + "]/td[" + auditTrailColoumnheaderIndex + "]"))
-							.getText().trim();
+				for (index = 1;index<=auditTrailtableRows.size();index++) {
+					System.out.println(auditTrailtableRows.size());
+					String gridRow ="Audit Trail table Row#xpath=//div[@id='" + auditTrailId + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[" + auditTrailColoumnheaderIndex +"]";
+					auditTrailactualResult=findWebElement(gridRow).getText().trim();
 					if (actualResult.equals(auditTrailactualResult)) {
 						testStepPassed("Audit trail button shall record any changes to the grid");
 						flag = true;
@@ -744,26 +742,27 @@ public class AccessControl extends ApplicationKeywords {
 						((JavascriptExecutor) driver).executeScript(
 								"arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});",
 								scrollBar);
-						auditTrailtableRow = getTableRows(auditTrailtable, tableRow);
-						auditTrailactualResult = auditTrailtableRows
-								.findElement(
-										By.xpath("//div[@id='" + auditTrailId + "']//tr[contains(@class,'dx-data-row')]["
-												+ index + "]/td[" + auditTrailColoumnheaderIndex + "]"))
-								.getText().trim();
+						auditTrailtableRows = getTableRows(auditTrailtable, tableRow);
+						 gridRow ="Audit Trail table Row#xpath=//div[@id='" + auditTrailId + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[" + auditTrailColoumnheaderIndex +"]";
+						auditTrailactualResult=findWebElement(gridRow).getText().trim();						
 						if (actualResult.equals(auditTrailactualResult)) {
 							testStepPassed("Audit trail button shall record any changes to the grid");
 							flag = true;
 							break;
 						} 
 						else {
+							moveToElement(gridRow);
+							auditTrailtableRows = getTableRows(auditTrailtable, tableRow);
 							index++;
 							flag = false;
+							
 						}
 					}else {
+						moveToElement(gridRow);
 						index++;
 						flag = false;
+						auditTrailtableRows = getTableRows(auditTrailtable, tableRow);
 					}
-					auditTrailtableRow = getTableRows(auditTrailtable, tableRow);
 
 				}
 			} else {
@@ -1214,7 +1213,7 @@ public class AccessControl extends ApplicationKeywords {
 					}
 				}
 			} else {
-				testStepFailed("No data present in the column");
+				testStepFailed("No data present in the Grid");
 			}
 			if (!flag) {
 				testStepFailed("" + headerName + " : " + expectedResult
@@ -4588,6 +4587,29 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 	
+	
+	public void uploadImage(String radioButtons) {
+		try {
+			String radioButton = radioButtons+" radio button#xpath=//label[normalize-space()='"+radioButtons+"']/../input[@type='radio']";
+			String OkButton = "Ok Button#xpath=//label[normalize-space()='User Signature Image']/parent::div//fieldset/span/button[normalize-space()='Ok']" ;
+			
+			if(isElementPresent(radioButton)) {
+			clickOnSpecialElement(radioButton);
+			waitTime(5);
+			clickOnSpecialElement(OkButton);
+			String currentDirectory = System.getProperty("user.dir");
+			Process p = Runtime.getRuntime().exec("" + currentDirectory + "\\AutoIt\\fileupload.exe" + " "
+					+ currentDirectory + "\\ToUpload\\indium_software.png");
+			p.waitFor();
+			}
+			else {
+				testStepFailed("Unable to locate the image");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
 	public void validateLoginIDLabelisDisplayed(String labelName) {
 		try {
 			String label = "Input field#xpath=//div[@id='reporting']//label[normalize-space(text()) ='" + labelName + "']";
@@ -4845,6 +4867,22 @@ public class AccessControl extends ApplicationKeywords {
 		}
 		 catch (Exception e) {
 				testStepFailed(checkbox+" Checkbox is not Present. "+e.getMessage());	
+		}
+}
+
+	public void ClickOnCountryCodeAuditTrailOkButton(String popUpMessage, String buttonName) {
+		try {
+			String button = "Ok Button#xpath=(//div[normalize-space()='"+popUpMessage+"'])[1]/parent::div//div[@class='modal-footer']/button[@data-dismiss='modal']/div[text()='"+buttonName+"']";
+			explicitWait(button);
+			if(isElementPresent(button)) {
+				testStepPassed(popUpMessage+" is Displayed");
+				clickOnSpecialElement(button);
+			}
+			else {
+				testStepFailed(buttonName+" Button is not clicked");
+			}
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
 		}
 	}
 }

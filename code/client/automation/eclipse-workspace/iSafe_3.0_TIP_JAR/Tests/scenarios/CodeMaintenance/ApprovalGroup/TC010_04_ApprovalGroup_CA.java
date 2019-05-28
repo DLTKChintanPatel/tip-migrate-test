@@ -50,7 +50,7 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
-		waitTime(5);
+		waitTime(2);
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("CA Login ID Relation");
 

@@ -93,6 +93,9 @@
 			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 			waitTime(3);
 			administration.scrollUpMenuItemAccess();
+			accessControl.SelectValueFromDropdownMenuItemAccess("E");
+			clickOnButton("Default All");
+			clickOnAccessControlButton("Save","tab_identification");
 			administration.clickOnTabs("Menu Item Access");
 			clickOnAccessControlButton("Save","tab_identification");
 			logout();

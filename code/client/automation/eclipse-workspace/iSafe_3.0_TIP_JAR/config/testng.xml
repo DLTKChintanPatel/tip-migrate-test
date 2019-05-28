@@ -90,8 +90,8 @@
         <exclude name="TC015_01_General"/>
         <exclude name="TC016_01_General"/>
         <exclude name="TC017_01_General"/>
-        <exclude name="TC018_01_General"/>
-        <include name="TC_019_01_CountryCode"/>
+        <include name="TC018_01_General"/>
+        <exclude name="TC_019_01_CountryCode"/>
         <exclude name="TC_020_01_ApplicationWide"/>
         <exclude name="TC003_02"/>
         <exclude name="SM_REQ_435"/>

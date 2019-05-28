@@ -1138,7 +1138,7 @@ public String PopupTableIDGetter(String popupHeaderName) {
 	String tableID = null;
 	String id = null;
 	try {
-		tableID = "Run time ID Getter#xpath=//*[text()='"+popupHeaderName+"']/ancestor::div[@class='modal-content']//div[contains(@style,'block')]";
+		tableID = "Run time ID Getter#xpath=//*[text()='"+popupHeaderName+"']/ancestor::div[@class='modal-content']//div[contains(@style,'block')]/ancestor::div[@role='presentation']";
 		id = findWebElement(tableID).getAttribute("id");
 
 	} catch (Exception e) {

@@ -59,7 +59,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.clickOnTabs("Logins");
 		
 
-		/*		//WR-V-35484-0004.18
+		//WR-V-35484-0004.18
 		testStepInfo("WR-V-35484-0004.18");
 		administration.verifyButtonisDisplayed("Modify Password");
 		waitTime(5);
@@ -321,6 +321,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//-----------------------------------------------------------------------------------------------
 		//WR-V-35484-0004.48
 		testStepInfo("WR-V-35484-0004.48");
+		waitTime(2);
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId2);	
@@ -371,9 +372,9 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		//WR-V-35484-0004.57
 		testStepInfo("WR-V-35484-0004.57");		
 		administration.validateDivCheckboxDisplayed("DM");
-		administration.verifyReceivingDocumentCheckboxState("DM", "false");*/
+		administration.verifyReceivingDocumentCheckboxState("DM", "false");
 		//WR-V-35484-0004.58
-/*		testStepInfo("WR-V-35484-0004.58");
+		testStepInfo("WR-V-35484-0004.58");
 		administration.validateDivCheckboxDisplayed("NC");
 		administration.verifyReceivingDocumentCheckboxState("NC", "false");
 		//WR-V-35484-0004.59
@@ -390,7 +391,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyReceivingDocumentCheckboxState("GT", "false");
 
 		//WR-V-35484-0004.62 - Out of Scope since this requires checking for an email to be received 
-		//(or checking a database/backend system for the trigger to send the email being triggered/not triggered). */
+		//(or checking a database/backend system for the trigger to send the email being triggered/not triggered). 
 
 		//WR-V-35484-0004.64
 		testStepInfo("WR-V-35484-0004.64");
@@ -407,8 +408,10 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.71");
 		administration.validateInputFieldDisplayedI2("Remove Attachment");
 		
-	/*	//WR-V-35484-0004.72
+		//WR-V-35484-0004.72
 		testStepInfo("WR-V-35484-0004.72");
+		accessControl.uploadImage("Insert File");
+		accessControl.clickOnUploadAttachment();
 		accessControl.RemoveImage("indium_software.png", "Remove Attachment");
 
 		//WR-V-35484-0004.73
@@ -420,12 +423,11 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 
 		//WR-V-35484-0004.74
 		testStepInfo("WR-V-35484-0004.74");
-		//TODO: Create method to verify a button/field is "inside" a specific grouping like the "Revision" label below
 		administration.validateLabelDisplayed("Revision");
-		administration.verifyButtonisDisplayed("Audit Trail");*/
+		administration.verifyButtonisDisplayed("Audit Trail");
 		
 		//WR-V-35484-0004.75
-/*		testStepInfo("WR-V-35484-0004.75");
+		testStepInfo("WR-V-35484-0004.75");
 		setup.verifyInputFieldisReadonly("Date Revised", "vm.domain.currentSelectedLoginIdDetail.dateModifiedText");
 		setup.verifyInputFieldisReadonly("Revised By", "vm.domain.currentSelectedLoginIdDetail.whoModified");
 
@@ -434,7 +436,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.76");
 		//TODO: Note - Must ensure that one of the steps somewhere above makes a change to the login ID and saves so this test will be accurate!
 		administration.validateInputFieldDisplayed("Revised By");
-		administration.validateInputFieldContains("Revised By", loginId);*/
+		administration.validateInputFieldContains("Revised By", loginId);
 
 		//WR-V-35484-0004.79
 		testStepInfo("WR-V-35484-0004.79");
@@ -452,7 +454,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.82");
 		administration.verifyColumnHeader("Country Name", countryCodeGridId);
 		
-	/*	testStepInfo("WR-V-35484-0004.83");
+		testStepInfo("WR-V-35484-0004.83");
 		administration.clickOnButtonInCountryCodeGroup("Country Code","New");
 		
 		testStepInfo("WR-V-35484-0004.84");
@@ -479,15 +481,65 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		accessControl.validateLoginIDLabelisDisplayed("User Signature Image");
 		accessControl.verifyUserSignatureImageRelationshipWithButton("Maintain Attachments");
 		accessControl.verifyUserSignatureImageRelationshipWithButton("Capture Image");
-		accessControl.verifyUserSignatureImageRelationshipWithButton("List Attachments");*/
+		accessControl.verifyUserSignatureImageRelationshipWithButton("List Attachments");
 		
-		/*testStepInfo("WR-V-35484-0004.88");
+		testStepInfo("WR-V-35484-0004.88");
 		accessControl.clickOnCountryCodeAuditTrailButton(countryCodeName, auditTrialButtoName);
-		accessControl.enterDatainPopupSearchBox("Revised By","Find Country Code", "admin");
-		accessControl.enterDatainDateSearchBox("Date Revised", "Find Country Code");
-		accessControl.enterDatainPopupSearchBox("Country Code","Find Country Code", countryCode);
-		accessControl.enterDatainPopupSearchBox("Record Status","Find Country Code", recordStatus);
-*/
+		accessControl.enterDatainPopupSearchBox("Revised By","Country Code Audit Trail", loginId);
+		accessControl.enterDatainDateSearchBox("Date Revised", "Country Code Audit Trail");
+		accessControl.enterDatainPopupSearchBox("Country Code","Country Code Audit Trail", countryCode);
+		accessControl.enterDatainPopupSearchBox("Record Status","Country Code Audit Trail", recordStatus);
+		accessControl.enterDatainPopupSearchBox("Revised By","Country Code Audit Trail", "");
+		accessControl.enterDatainPopupSearchBox("Date Revised", "Country Code Audit Trail","");
+		accessControl.enterDatainPopupSearchBox("Country Code","Country Code Audit Trail", "");
+		accessControl.enterDatainPopupSearchBox("Record Status","Country Code Audit Trail", "");
+		administration.verifyTableContains("Country Code", countryCode, "loginIdCountryCodeAuditTrailModal");
+		accessControl.ClickOnCountryCodeAuditTrailOkButton("Country Code Audit Trail", "Ok");
+		
+		testStepInfo("WR-V-35484-0004.20");		
+		logout();
+		login("Admin", "admn");
+		login(loginId, password1);
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, "admin");
+		clickOnButton("Ok");
+		administration.clickOnExistingRow("Login ID", "admin", loginListResultsGridId);
+		administration.clickOnTabs("Logins");
+		administration.verifyFailedLoginCount("Failed Login Count");
+		accessControl.buttonIsEnabled("reporting", "Clear Failed Login Count");
+		administration.verifyFailedLoginCount("Failed Login Count");
+		//accessControl.verifyFailedLoginCount("Failed Login Count");
+			
+		/*//WR-V-35484-0004.21
+		testStepInfo("WR-V-35484-0004.21");
+		if(Integer.parseInt(administration.getFieldValue("Failed Login Count")) > 0) {
+			clickOnButton("Clear Failed Login Count");
+			administration.clickonPopupButton("Clear Failed Login Count?", "Yes");
+		}
+		administration.verifyButtonDisabled("Clear Failed Login Count");
+		*/
+		
+		testStepInfo("WR-V-35484-0004.22");		
+		logout();
+		login("Admin", "admn");
+		login("Admin", "admin");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, "admin");
+		clickOnButton("Ok");
+		administration.clickOnExistingRow("Login ID", "admin", loginListResultsGridId);
+		administration.clickOnTabs("Logins");
+		administration.verifyFailedLoginCount("Failed Login Count");
+		accessControl.verifyButtonisNotDisabled("Clear Failed Login Count", "pageContent");
+		
+		testStepInfo("WR-V-35484-0004.24");
+		clickOnButton("Clear Failed Login Count");
+		accessControl.verifypopupisDisplayed("Clear Failed Login Count?");
+		
+		testStepInfo("WR-V-35484-0004.25");
+		accessControl.clickonPopupButton("Clear Failed Login Count?", "Yes");
+		administration.verifyFailedLoginCountisZero("Failed Login Count");
 		
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

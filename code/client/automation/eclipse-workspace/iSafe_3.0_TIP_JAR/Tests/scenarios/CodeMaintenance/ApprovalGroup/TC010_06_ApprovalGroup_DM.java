@@ -46,6 +46,7 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 			administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 			clickOnButton("Ok");
+			waitTime(2);
 			administration.clickOnApprovalGroupTab("Approval Group");
 			clickOnTab("DM Login ID Relation");
 

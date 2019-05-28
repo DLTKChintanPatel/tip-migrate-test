@@ -70,6 +70,7 @@ clickOnConfigurationButton("New","reporting");
 accessControl.enterQueryDetailsofProjectAccess("Supplier",suppilerFieldValue1);
 accessControl.enterQueryDetailsofProjectAccess("Site Code",sitecode1);
 clickOnButton("Query");
+administration.clickOnExistingRow("Number",suppilerFieldValue1, "findSupplierQueryResult");
 accessControl.clickOnOkButtonForFindProject("findSupplierQueryResult","Ok");
 clickOnConfigurationButton("Save","pageContent");
 

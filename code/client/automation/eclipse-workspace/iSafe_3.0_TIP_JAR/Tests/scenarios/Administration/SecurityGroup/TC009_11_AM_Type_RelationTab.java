@@ -45,7 +45,7 @@ public class TC009_11_AM_Type_RelationTab extends ApplicationKeywords{
 		administration.enterDatainInputBox("Security Group",securityGroup);
 		/*administration.enterDatainInputBox("Description",securityGroupDescription);*/
 		clickOnButton("Ok");
-		waitTime(4);
+		waitTime(2);
 		clickOnTab("AM Type Relation");
 
 		//To delete all existing Rows	

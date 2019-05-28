@@ -33,7 +33,8 @@ String projectFieldValue = retrieve("ProjectFieldValue");
 String contactFieldValue = retrieve("ContactFieldValue");
 String priorityFieldName = retrieve("PriorityFieldName");
 String priorityFieldValue = retrieve("PriorityFieldValue");
-
+String bussinessUnit=retrieve("BussinessUnit");
+String AllBussinessUnitGridId= "projectAccessAllBusinessUnits";
 clickOnSideTab("Access Control");
 clickOnAccessControlTab("Login ID");	
 
@@ -62,16 +63,14 @@ accessControl.verifyGridConfigurationFieldLabels("Revised By");
 testStepInfo("WR-V-35484-0007.05");
 accessControl.verifyGridConfigurationFieldLabels("Date Revised");	
 
-//WR-V-35484-0007.06 //WR-V-35484-0007.06//WR-V-35484-0007.09
-testStepInfo("combined of WR-V-35484-0007.06 & WR-V-35484-0007.06");
+//WR-V-35484-0007.06//WR-V-35484-0007.09
+testStepInfo("combined of WR-V-35484-0007.06 & WR-V-35484-0007.09");
 clickOnConfigurationButton("New","reporting");
-accessControl.enterQueryDetailsofProjectAccess(projectFieldName,projectFieldValue);
 //accessControl.enterQueryDetailsofProjectAccess(contractFieldName,contactFieldValue);
 clickOnButton("Query");
-waitTime(2);
+waitTime(4);
 adminstration.clickOnExistingRow("Project", projectFieldValue, "projectQuery");
 accessControl.clickOnOkButtonForFindProject("findProjectQueryResult","Ok");
-waitTime(2);
 clickOnConfigurationButton("Save","pageContent");
 
 //WR-V-35484-0007.10
@@ -88,7 +87,7 @@ accessControl.validateColumnDetails(priorityFieldName, priorityFieldValue);
 
 //WR-V-35484-0007.13
 testStepInfo("WR-V-35484-0007.13");
-accessControl.verifyLoginDetailsforRevisebByField(loginId, "Revised By", "indium");
+accessControl.verifyLoginDetailsforRevisebByField(loginId, "Revised By", loginId);
 
 //WR-V-35484-0007.14
 testStepInfo("WR-V-35484-0007.14");
@@ -123,13 +122,11 @@ accessControl.verifyConfigurationButtonisPresent("Audit Trail");
 testStepInfo("WR-V-35484-0007.21");
 accessControl.verifyConfigurationButtonisPresent("All Business Units");
 
-/*//WR-V-35484-0007.22
+//WR-V-35484-0007.22
 testStepInfo("WR-V-35484-0007.22");
 clickOnButton("All Business Units");
-adminstration.verifyTableContains("Project", projectFieldValue ,AllBussinessUnitGridId );
-adminstration.verifyTableContains("Project Access",projectAccess , AllBussinessUnitGridId);
-adminstration.verifyTableContains("Bussiness Unit",bussinessUnit , AllBussinessUnitGridId);*/
-		
+adminstration.verifyAllBusinessUnitShallContainsUserAssignData("Business Unit",bussinessUnit, projectFieldName,projectFieldValue,AllBussinessUnitGridId);
+accessControl.clickOnOK_btn();
 if(accessControl.testFailure || adminstration.testFailure) {
 this.testFailure = true;
 }

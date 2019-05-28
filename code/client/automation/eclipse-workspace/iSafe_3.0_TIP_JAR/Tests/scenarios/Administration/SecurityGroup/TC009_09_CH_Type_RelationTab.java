@@ -45,6 +45,7 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		//administration.enterDatainInputBox("Security Group",securityGroup);
 		//administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
+		waitTime(2);
 		clickOnTab("CH Type Relation");
 
 		//To delete all existing Rows	

@@ -37,22 +37,20 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		String countryCodeGridId = "countryCodeGridContainer";
 		String countryCodePageID = "pageContent";
 		String countryCode1 = retrieve("CountryCode1");
-		String countryCodeHeaderName = retrieve("CountryCodeHeaderName");
-		String masterBusinessUnit = retrieve("MasterBusinessUnit");
-		String currentBusinessUnit = retrieve("CurrentBusinessUnit");
+		
 		//WR-IV-AC/NC-0007.01
 		testStepInfo("WR-IV-AC/NC-0007.01");
 		clickOnSideTab("Access Control");
-		administration.verifyTabMayPresent(countryCodeHeaderName);
-		clickOnAccessControlTab(countryCodeHeaderName);
+		administration.verifyTabMayPresent("Country Code");
+		clickOnAccessControlTab("Country Code");
 
 		//WR-IV-AC/NC-0008.01
 		testStepInfo("WR-IV-AC/NC-0008.01");
-		administration.verifyQueryTabByDefault("Query", countryCodeHeaderName);
+		administration.verifyQueryTabByDefault("Query", "Country Code");
 
 		//No requirement for these steps???
 		administration.verifyTabMayPresent("Query");
-		administration.validateInputFieldDisplayed(countryCodeHeaderName);
+		administration.validateInputFieldDisplayed("Country Code");
 		administration.validateInputFieldDisplayed("Country Name");
 		administration.verifyButtonisDisplayed("Ok");
 		administration.verifyButtonisDisplayed("Clear");
@@ -62,7 +60,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		testStepInfo("WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03");
 		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 		clickOnButton("Ok");
-		administration.deleteExistingRow(countryCodeHeaderName, inactiveCountryCode, countryCodeGridId, countryCodePageID);
+		administration.deleteExistingRow("Country Code", inactiveCountryCode, countryCodeGridId, countryCodePageID);
 
 
 		//WR-IV-AC/NC-0008.03 - Continued below
@@ -73,16 +71,16 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
 		administration.verifycountryCodeCheckboxStatusisFalse("Active");
 		clickOnButton("Ok");
-		administration.verifyTableContains(countryCodeHeaderName, inactiveCountryCode, countryCodeGridId);
+		administration.verifyTableContains("Country Code", inactiveCountryCode, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.15
 		testStepInfo("WR-IV-AC/NC-0008.15");
-		administration.clickOnExistingRow(countryCodeHeaderName, inactiveCountryCode, countryCodeGridId);
+		administration.clickOnExistingRow("Country Code", inactiveCountryCode, countryCodeGridId);
 		clickOnButton("Reactivate");
 
 		//WR-IV-AC/NC-0008.16
 		testStepInfo("WR-IV-AC/NC-0008.16");
-		administration.verifyTableDoesNotContain(countryCodeHeaderName, inactiveCountryCode, countryCodeGridId);
+		administration.verifyTableDoesNotContain("Country Code", inactiveCountryCode, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.03 - Continued from above
 		testStepInfo("WR-IV-AC/NC-0008.03");
@@ -90,14 +88,14 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 		administration.verifycountryCodeCheckboxStatusisTrue("Active");
 		clickOnButton("Ok");
-		administration.verifyTableContains(countryCodeHeaderName, inactiveCountryCode, countryCodeGridId);
+		administration.verifyTableContains("Country Code", inactiveCountryCode, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.05 & WR-IV-AC/NC-0008.06
 		testStepInfo("WR-IV-AC/NC-0008.05 & WR-IV-AC/NC-0008.06");
 		administration.clickOnTabs("Query");
-		administration.enterDatainInputBox(countryCodeHeaderName, countryCode);
+		administration.enterDatainInputBox("Country Code", countryCode);
 		clickOnButton("Ok");
-		administration.verifyTableContains(countryCodeHeaderName, countryCode, countryCodeGridId);
+		administration.verifyTableContains("Country Code", countryCode, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.02
 		testStepInfo("WR-IV-AC/NC-0008.02");
@@ -108,7 +106,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0008.07
 		testStepInfo("WR-IV-AC/NC-0008.07");
 		clickOnTab("List");
-		administration.verifyColumnHeader(countryCodeHeaderName, countryCodeGridId);
+		administration.verifyColumnHeader("Country Code", countryCodeGridId);
 		administration.verifyColumnHeader("Country Name", countryCodeGridId);
 		administration.verifyColumnHeader("Date Revised", countryCodeGridId);
 		administration.verifyColumnHeader("Revised By", countryCodeGridId);
@@ -123,45 +121,45 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0008.04
 		testStepInfo("WR-IV-AC/NC-0008.04");
 		administration.clickOnTabs("Query");
-		administration.enterDatainInputBox(countryCodeHeaderName, "");
+		administration.enterDatainInputBox("Country Code", "");
 		clickOnButton("Ok");
-		List<String> tableData =administration.getTableRowsData(countryCodeHeaderName);
+		List<String> tableData =administration.getTableRowsData("Country Code");
 		selectFromSettingsDropDown("Change Business Unit");
-		administration.clickOnExistingBusinessUnitRow("Business Unit", masterBusinessUnit, "Submit", "submitBU");
+		administration.clickOnExistingBusinessUnitRow("Business Unit", "OPS", "Submit", "submitBU");
 		clickOnSideTab("Access Control");
-		administration.verifyTabMayPresent(countryCodeHeaderName);
-		clickOnAccessControlTab(countryCodeHeaderName);
+		administration.verifyTabMayPresent("Country Code");
+		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
-		administration.sameDataCanVisibleinAllBusinessUnit(countryCodeHeaderName, tableData, "Master Business Unit");
+		administration.sameDataCanVisibleinAllBusinessUnit("Country Code", tableData, "Master Business Unit");
 		selectFromSettingsDropDown("Change Business Unit");
-		administration.clickonLeftMostSideButton("gridContainerBU", "Business Unit", masterBusinessUnit);
+		administration.clickonLeftMostSideButton("gridContainerBU", "Business Unit", "OPS");
 		administration.clickOnExistingChildBusinessUnitRow("submitBU","Submit");
 		clickOnSideTab("Access Control");
-		administration.verifyTabMayPresent(countryCodeHeaderName);
-		clickOnAccessControlTab(countryCodeHeaderName);
+		administration.verifyTabMayPresent("Country Code");
+		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
-		administration.sameDataCanVisibleinAllBusinessUnit(countryCodeHeaderName, tableData, "Child Business Unit");
+		administration.sameDataCanVisibleinAllBusinessUnit("Country Code", tableData, "Child Business Unit");
 
 		//WR-IV-AC/NC-0010.01 and WR-IV-AC/NC-0010.02
 		testStepInfo("WR-IV-AC/NC-0010.01 and WR-IV-AC/NC-0010.02");
 		selectFromSettingsDropDown("Change Business Unit");
-		administration.clickOnExistingBusinessUnitRow("Business Unit", currentBusinessUnit, "Submit", "submitBU");
+		administration.clickOnExistingBusinessUnitRow("Business Unit", "PRD", "Submit", "submitBU");
 		clickOnSideTab("Access Control");
-		administration.verifyTabMayPresent(countryCodeHeaderName);
-		clickOnAccessControlTab(countryCodeHeaderName);
+		administration.verifyTabMayPresent("Country Code");
+		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
 
-		administration.clickOnExistingRow(countryCodeHeaderName, countryCode, countryCodeGridId);
-		clickOnConfigurationButton("Delete", countryCodePageID);
+		administration.clickOnExistingRow("Country Code", countryCode, countryCodeGridId);
+		clickOnConfigurationButton("Delete", "pageContent");
 		administration.clickonDeletePopupButton("Delete Record?", "No");
-		clickOnConfigurationButton("Cancel", countryCodePageID);
+		clickOnConfigurationButton("Cancel", "pageContent");
 
 		//WR-IV-AC/NC-0008.12
 		testStepInfo("WR-IV-AC/NC-0008.12");
-		administration.verifyTabMayPresent(countryCodeHeaderName);
-		administration.clickOnTabs(countryCodeHeaderName);
-		administration.verifyCurrentTab(countryCodeHeaderName);
-		administration.verifyInputFieldEnabled(countryCodeHeaderName);
+		administration.verifyTabMayPresent("Country Code");
+		administration.clickOnTabs("Country Code");
+		administration.verifyCurrentTab("Country Code");
+		administration.verifyInputFieldEnabled("Country Code");
 		administration.verifyInputFieldEnabled("Country Name");
 		administration.verifyInputFieldEnabled("Date Revised");
 		administration.verifyInputFieldEnabled("Revised By");
@@ -169,14 +167,14 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0008.13
 		testStepInfo("WR-IV-AC/NC-0008.13");	
 		administration.clickOnTabs("List");
-		administration.clickOnExistingRow(countryCodeHeaderName, countryCode, countryCodeGridId);
-		administration.verifyCountryCodeisSameinListAndCountryCode(countryCodeHeaderName, countryCode);
+		administration.clickOnExistingRow("Country Code", countryCode, countryCodeGridId);
+		administration.verifyCountryCodeisSameinListAndCountryCode("Country Code", countryCode);
 
 		//WR-IV-AC/NC-0008.14
 		testStepInfo("WR-IV-AC/NC-0008.14");	
-		String value1 = administration.getFieldValue(countryCodeHeaderName);
-		clickOnConfigurationButton("Forward", countryCodePageID);
-		String value2 = administration.getFieldValue(countryCodeHeaderName);
+		String value1 = administration.getFieldValue("Country Code");
+		clickOnConfigurationButton("Forward", "pageContent");
+		String value2 = administration.getFieldValue("Country Code");
 		if(value1 == value2) {
 			testStepFailed("The currently selected country code remained the same even after navigating through the list.");
 		} else {
@@ -186,79 +184,79 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		//WR-IV-AC/NC-0009.01
 		testStepInfo("WR-IV-AC/NC-0009.01");
 		administration.clickOnTabs("Query");
-		administration.enterDatainInputBox(countryCodeHeaderName, "MEX");
+		administration.enterDatainInputBox("Country Code", "MEX");
 		clickOnButton("Ok");
-		administration.clickOnExistingRow(countryCodeHeaderName, "MEX", countryCodeGridId);
-		administration.clickOnTabs(countryCodeHeaderName);
+		administration.clickOnExistingRow("Country Code", "MEX", countryCodeGridId);
+		administration.clickOnTabs("Country Code");
 		administration.enterDatainInputBox("Country Name", countryName);
-		administration.verifyInputFieldisEditable(countryCodeHeaderName);
-		clickOnConfigurationButton("Cancel", countryCodePageID);
+		administration.verifyInputFieldisEditable("Country Code");
+		clickOnConfigurationButton("Cancel", "pageContent");
 
 		//WR-IV-AC/NC-0009.02
 		testStepInfo("WR-IV-AC/NC-0009.02");
-		clickOnConfigurationButton("New", countryCodePageID);
+		clickOnConfigurationButton("New", "pageContent");
 		String newCountryCodes = "I"+new Random().nextInt(99);
-		administration.enterDatainInputBox(countryCodeHeaderName, newCountryCodes);
+		administration.enterDatainInputBox("Country Code", newCountryCodes);
 		administration.enterDatainInputBox("Country Name", countryName);
-		administration.clickonNewlyCreatedDataPopupButton(countryCodeHeaderName,"A duplicate record exists. Please re-enter.", "Ok");
-		administration.verifyInputFieldEnabled(countryCodeHeaderName);
+		administration.clickonNewlyCreatedDataPopupButton("Country Code","A duplicate record exists. Please re-enter.", "Ok");
+		administration.verifyInputFieldEnabled("Country Code");
 		administration.verifyInputFieldEnabled("Country Name");
-		clickOnConfigurationButton("Save", countryCodePageID);
+		clickOnConfigurationButton("Save", "pageContent");
 
 		//WR-IV-AC/NC-0009.04
 		testStepInfo("WR-IV-AC/NC-0009.04");
 		administration.clickOnTabs("Query"); 
-		administration.enterDatainInputBox(countryCodeHeaderName, "");
+		administration.enterDatainInputBox("Country Code", "");
 		clickOnButton("Ok");
-		accessControl.verifyRecordIsInserted(countryCodeHeaderName, newCountryCodes);
+		accessControl.verifyRecordIsInserted("Country Code", newCountryCodes);
 
 		//WR-IV-AC/NC-0010.08
 		testStepInfo("WR-IV-AC/NC-0010.08");
-		administration.clickOnTabs(countryCodeHeaderName);
+		administration.clickOnTabs("Country Code");
 		administration.verifyInputFieldDisabled("Date Revised");
 		administration.verifyInputFieldDisabled("Revised By");
 
 		//WR-IV-AC/NC-0009.03
 		testStepInfo("WR-IV-AC/NC-0009.03");
-		clickOnConfigurationButton("New", countryCodePageID);
-		administration.validateInputFieldContains(countryCodeHeaderName, "");
+		clickOnConfigurationButton("New", "pageContent");
+		administration.validateInputFieldContains("Country Code", "");
 		administration.validateInputFieldContains("Country Name", "");	
-		administration.enterDatainInputBox(countryCodeHeaderName, alphanumericCountryCode);
+		administration.enterDatainInputBox("Country Code", alphanumericCountryCode);
 		administration.enterDatainInputBox("Country Name", alphanumericCountryName);
-		administration.validateInputFieldContainsAlphaNumeric(countryCodeHeaderName, alphanumericCountryCode);
+		administration.validateInputFieldContainsAlphaNumeric("Country Code", alphanumericCountryCode);
 		administration.validateInputFieldContainsAlphaNumeric("Country Name", alphanumericCountryName);	
-		clickOnConfigurationButton("Cancel", countryCodePageID);
+		clickOnConfigurationButton("Cancel", "pageContent");
 
 		//WR-IV-AC/NC-0010.04
 		testStepInfo("WR-IV-AC/NC-0010.04");
-		clickOnConfigurationButton("New", countryCodePageID);
-		administration.enterDatainInputBox(countryCodeHeaderName, "");
-		clickOnConfigurationButton("Save", countryCodePageID);
+		clickOnConfigurationButton("New", "pageContent");
+		administration.enterDatainInputBox("Country Code", "");
+		clickOnConfigurationButton("Save", "pageContent");
 		administration.clickonPopupButton("Please enter Country Code before continuing.", "Ok");
-		clickOnConfigurationButton("Cancel", countryCodePageID);
+		clickOnConfigurationButton("Cancel", "pageContent");
 
 		//WR-IV-AC/NC-0009.05
 		testStepInfo("WR-IV-AC/NC-0009.05");
 		administration.clickOnTabs("List");
-		administration.verifyTableContains(countryCodeHeaderName, newCountryCodes, countryCodeGridId);
+		administration.verifyTableContains("Country Code", newCountryCodes, countryCodeGridId);
 
 		//WR-IV-AC/NC-0010.09
 		testStepInfo("WR-IV-AC/NC-0010.09");
-		administration.clickOnExistingRow(countryCodeHeaderName, "MEX", countryCodeGridId);
-		administration.clickOnTabs(countryCodeHeaderName);
+		administration.clickOnExistingRow("Country Code", "MEX", countryCodeGridId);
+		administration.clickOnTabs("Country Code");
 		administration.enterDatainInputBox("Country Name", "Mexico");
-		clickOnConfigurationButton("Save", countryCodePageID);
+		clickOnConfigurationButton("Save", "pageContent");
 		administration.validateInputFieldContains("Revised By", loginId);
 		administration.verifyDateLastLoggedIn("Date Revised");
 
 		//WR-IV-AC/NC-0010.06 
 		testStepInfo("WR-IV-AC/NC-0010.06");
-		clickOnConfigurationButton("New", countryCodePageID);
-		administration.enterDatainInputBox(countryCodeHeaderName, newCountryCodes);
+		clickOnConfigurationButton("New", "pageContent");
+		administration.enterDatainInputBox("Country Code", newCountryCodes);
 		administration.enterDatainInputBox("Country Name", countryName);
-		clickOnConfigurationButton("Save", countryCodePageID);
+		clickOnConfigurationButton("Save", "pageContent");
 		administration.verifyPopupMessage("A duplicate record exists. Please re-enter.");
-		administration.clickonNewlyCreatedDataPopupButton(countryCodeHeaderName,"A duplicate record exists. Please re-enter.", "Ok");
+		administration.clickonNewlyCreatedDataPopupButton("Country Code","A duplicate record exists. Please re-enter.", "Ok");
 
 		//WR-IV-AC/NC-0010.10
 		testStepInfo("WR-IV-AC/NC-0010.10");
@@ -268,27 +266,34 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyPopupMessage("Please save or cancel your changes before continuing.");
 
 		//WR-IV-AC/NC-0010.11
-		//testStepInfo("WR-IV-AC/NC-0010.11");
+		testStepInfo("WR-IV-AC/NC-0010.11");
 		administration.verifyPopupMessage("Please save or cancel your changes before continuing.");
 		administration.clickonPopupButton("Please save or cancel your changes before continuing.", "Ok");
-		administration.verifyCurrentTab(countryCodeHeaderName);
+		administration.verifyCurrentTab("Country Code");
 
 		//WR-IV-AC/NC-0009.06	
 		testStepInfo("WR-IV-AC/NC-0009.06");
-		clickOnConfigurationButton("Cancel", countryCodePageID);
-		clickOnConfigurationButton("New", countryCodePageID);
-		administration.enterDatainInputBox(countryCodeHeaderName, countryCode1);
+		clickOnConfigurationButton("Cancel", "pageContent");
+		clickOnConfigurationButton("New", "pageContent");
+		administration.enterDatainInputBox("Country Code", countryCode1);
 		administration.enterDatainInputBox("Country Name", countryName);
-		administration.verifyInputFieldEnabled(countryCodeHeaderName);
+		administration.verifyInputFieldEnabled("Country Code");
 		administration.verifyInputFieldEnabled("Country Name");
-		clickOnConfigurationButton("Cancel", countryCodePageID);
+		clickOnConfigurationButton("Cancel", "pageContent");
 		administration.clickOnTabs("List");
-		administration.verifyTableDoesNotContain(countryCodeHeaderName, countryCode1, countryCodeGridId);
+		administration.verifyTableDoesNotContain("Country Code", countryCode1, countryCodeGridId);
+
+		/*
+		//WR-IV-AC/NC-0010.12
+		testStepInfo("WR-IV-AC/NC-0010.12");
+		administration.verifyButtonIsNotDisplayed("pageContent", "Report");
+		administration.verifyButtonIsNotDisplayed("pageContent", "Download");
+		 */
 
 		//WR-IV-AC/NC-0008.08
 		testStepInfo("WR-IV-AC/NC-0008.08");
 		administration.clickOnTabs("Query");
-		administration.enterDatainInputBox(countryCodeHeaderName, nonexistentCountryCode);
+		administration.enterDatainInputBox("Country Code", nonexistentCountryCode);
 		clickOnButton("Ok");
 		administration.verifyTableIsEmpty(countryCodeGridId);
 
@@ -299,7 +304,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type",countryCodeHeaderName,"tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
@@ -307,7 +312,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayNotPresent(countryCodeHeaderName);
+		administration.verifyACTabMayNotPresent("Country Code");
 
 		//WR-IV-AC/NC-0007.05
 		testStepInfo("WR-IV-AC/NC-0007.05");
@@ -315,7 +320,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type",countryCodeHeaderName,"tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
@@ -323,9 +328,9 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent(countryCodeHeaderName);
-		clickOnAccessControlTab(countryCodeHeaderName);
-		accessControl.verifyButtonisDisabled("New",countryCodePageID);
+		administration.verifyACTabMayPresent("Country Code");
+		clickOnAccessControlTab("Country Code");
+		accessControl.verifyButtonisDisabled("New","pageContent");
 
 		//WR-IV-AC/NC-0007.04
 		testStepInfo("WR-IV-AC/NC-0007.04");
@@ -334,7 +339,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type",countryCodeHeaderName,"tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Country Code","tab_identification","Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
@@ -346,9 +351,9 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		administration.verifyTabMayPresent(countryCodeHeaderName);
-		clickOnTab(countryCodeHeaderName);
-		administration.verifyButtonIsEnabled(countryCodePageID, "New");
+		administration.verifyTabMayPresent("Country Code");
+		clickOnTab("Country Code");
+		administration.verifyButtonIsEnabled("pageContent", "New");
 
 		//WR-IV-AC/NC-0008.10
 		testStepInfo("WR-IV-AC/NC-0008.10");
@@ -356,18 +361,17 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.verifyFirstRowIsSelected();
 
-
-		testStepInfo("To stablize the application we can delete newly created record");
-		administration.clickOnTabs("Query");
-		administration.enterDatainInputBox(countryCodeHeaderName, newCountryCodes);
+		//WR-IV-AC/NC-0008.09
+		testStepInfo("WR-IV-AC/NC-0008.09");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
-		administration.clickOnExistingRow(countryCodeHeaderName, newCountryCodes, countryCodeGridId);
-		clickOnConfigurationButton("Delete", countryCodePageID);
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		clickOnConfigurationButton("Save", countryCodePageID);
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Country Code");
+		clickOnButton("Ok");
+		accessControl.listData();
 
-		
-		
 		//WR-IV-AC/NC-0007.06 - Out of Scope: Has invalid requirement highlight color and marked as "Unable to test" on spreadsheet.
 		//WR-IV-AC/NC-0010.05 - Out of Scope: Invalid requirement
 		//WR-IV-AC/NC-0010.07 - Out of Scope: Invalid requirement

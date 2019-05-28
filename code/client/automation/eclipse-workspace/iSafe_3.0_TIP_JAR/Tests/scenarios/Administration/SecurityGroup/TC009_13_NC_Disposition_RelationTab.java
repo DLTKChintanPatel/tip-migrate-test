@@ -47,7 +47,7 @@ public class TC009_13_NC_Disposition_RelationTab extends ApplicationKeywords{
 		administration.enterDatainInputBox("Description",securityGroupDescription);*/
 		
 		clickOnButton("Ok");
-		waitTime(5);
+		waitTime(2);
 		clickOnTab("NC Disposition Relation");
 
 		//WR-V-35484-210.01

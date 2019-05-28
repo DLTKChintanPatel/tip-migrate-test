@@ -48,6 +48,7 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
+		waitTime(2);
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("TM Login ID Relation");
 
