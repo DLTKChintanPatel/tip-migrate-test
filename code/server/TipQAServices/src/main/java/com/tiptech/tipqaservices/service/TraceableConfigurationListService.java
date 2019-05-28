@@ -1,4 +1,4 @@
-// LINT_TAG 41FDDE427922BCF913D1A6390EB9CDB347AA489FA88D3FF6F8F544E26F39B1AC
+// LINT_TAG E64C8D2C8C4E30269E88A2520AFEF50186D40E87DE32AA2CE71CF96D0D4F6CD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1220,6 +1220,14 @@ public class TraceableConfigurationListService {
                     List<TraceableIndenturedChartView> lastChildren = new ArrayList<>();
                     for(Nonconform nc : ncList) {
                         if(!nc.getNcStatus().equals("VD")) {
+                            TraceableIndenturedTreeView ncTreeListItem = new TraceableIndenturedTreeView();
+                            ncTreeListItem.setSerialNumber("NONCONFORM");
+                            ncTreeListItem.setNcsn(nc.getNcsn());
+                            ncTreeListItem.setNcnumber(nc.getNcnumber());
+                            ncTreeListItem.setNcStatus(nc.getNcStatus());
+                            ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
+                            ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
+                            responseTree.add(ncTreeListItem);
                             TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
                             ncChildChart.setNcCount(ncList.size());
                             ncChildChart.setClassName("CLS".equals(nc.getNcStatus()) ? "isNcButClosed" : "isNcButOpen");
@@ -1278,9 +1286,17 @@ public class TraceableConfigurationListService {
             if(ncList.size() > 0) {
                 for(Nonconform nc : ncList) {
                     if(!nc.getNcStatus().equals("VD")) {
+                        TraceableIndenturedTreeView ncTreeListItem = new TraceableIndenturedTreeView();
+                        ncTreeListItem.setSerialNumber("NONCONFORM");
+                        ncTreeListItem.setNcnumber(nc.getNcnumber());
+                        ncTreeListItem.setNcStatus(nc.getNcStatus());
+                        ncTreeListItem.setNcsn(nc.getNcsn());
+                        ncTreeListItem.setParentId(req.getUlsn());
+                        ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
+                        responseTree.add(0, ncTreeListItem);
                         TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
                         ncChildChart.setNcCount(ncList.size());
-                        ncChildChart.setClassName("isNc");
+                        ncChildChart.setClassName("CLS".equals(nc.getNcStatus()) ? "isNcButClosed" : "isNcButOpen");
                         ncChildChart.setNcnumber(nc.getNcnumber());
                         ncChildChart.setNcsn(nc.getNcsn());
                         ncChildChart.setNcStatus(nc.getNcStatus());
