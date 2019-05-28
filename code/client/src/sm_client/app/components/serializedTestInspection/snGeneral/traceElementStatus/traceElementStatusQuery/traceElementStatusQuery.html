@@ -237,8 +237,8 @@
                             <div class="col-md-4 col-sm-6">
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                             </div>
-                            <div class="col-md-6 col-sm-6">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true">
+                            <div class="col-md-6 col-sm-6 has-feedback">
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -333,6 +333,7 @@
 <tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 <tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="warningMessTraceElementStatusQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -1,4 +1,4 @@
-// LINT_TAG 87E017973C831C279A31CCEDE34EC6731A338EE97AFCAEC8568CD34FA2545ADB
+// LINT_TAG 746A67B256B3B6BC5A26984A22F792DF659A4764C4D69180CE49FEC430F46808
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -241,7 +241,7 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    // angular.element( '#OperationFind' ).modal( 'show' );
+    angular.element( '#OperationFind' ).modal( 'show' );
     // ffo.timeout(() => {
     angular.element('#ffoQueryTab').trigger('click');
     // });
