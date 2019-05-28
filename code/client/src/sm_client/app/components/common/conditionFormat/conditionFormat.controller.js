@@ -1,4 +1,4 @@
-// LINT_TAG AD7B731748F09E2C1E020D130974AFDB8998B0AED5BFBAE41B7374677121D4A3
+// LINT_TAG D3D2FB14DFA39926524AA7FD028AFAD9F06F4BB1BBDC980BE1F2E814786BF5AF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -114,19 +114,19 @@ class ConditionFormatController extends ComponentController {
                 caption: 'Last Name'
             },
             {
-                alignment: 'center',
-                dataField: 'departmentNumber',
-                caption: 'Department Number'
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   'Department Number'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: 'Revised By'
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   'Revised By'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedAt',
-                caption: 'Date Reviesed'
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   'Date Reviesed'
             }
 
         ];
@@ -841,6 +841,7 @@ class ConditionFormatController extends ComponentController {
     }
 
     enableCF(cf) {
+        this.isNew = false;
         this.saveCFData(cf);
     }
 

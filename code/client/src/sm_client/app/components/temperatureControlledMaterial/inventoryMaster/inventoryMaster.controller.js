@@ -49,7 +49,7 @@ class InventoryMasterController extends ComponentController {
     }
 
     disableChangeStatus() {
-        return !this.domain.currentSelectedIM.inventoryItemNumber || !this.domain.activeStatuses.includes(this.domain.currentSelectedIM.inventoryStatus);
+        return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT';
     }
 
     getActiveStatuses() {
@@ -58,6 +58,19 @@ class InventoryMasterController extends ComponentController {
             .then(data => {
                 self.domain.activeStatuses = data.data.statuses.sort();
                 self.domain.defaultForNewStatus = data.data.defaultStatus;
+            });
+
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getInventoryStatusByStatusType(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.allInventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                }
             });
     }
 
@@ -176,7 +189,7 @@ class InventoryMasterController extends ComponentController {
         };
 
         Object.assign(params.inventory, self.domain.currentSelectedIM);
-        params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+        params.inventory.dateRevised = new Date();
         params.inventory.revision = self.domain.currentSelectedIM.revision + 1;
         params.inventory.revisedBy = self.domain.statusChangedBy;
         params.inventory.inventoryStatus = self.domain.inventoryStatus;
@@ -188,14 +201,19 @@ class InventoryMasterController extends ComponentController {
                 Object.assign(self.domain.currentSelectedIM, data.data.inventory);
                 self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
                 self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
-                this.$scope.$broadcast('COMMENT_UPDATED');
+                this.domain.allInventoryStatusList.forEach(row => {
+                    if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
+                        self.domain.currentSelectedIM.statusType = row.status;
+                    }
+                });
+                this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
             });
     }
 
     formateBeforeSaving(params) {
         const self = this;
         if (!params.inventory.dateRevised) {
-            params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+            params.inventory.dateRevised = self.dateToFrmtDateDetailed(new Date());
         }
 
         if (self.domain.recordEdited && !self.domain.newRecord) {
@@ -213,7 +231,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = self.dateToFrmtDate(params.inventory.dateRevised);
+            params.inventory.dateRevised = self.dateToFrmtDateDetailed(params.inventory.dateRevised);
         }
 
         if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
@@ -243,7 +261,7 @@ class InventoryMasterController extends ComponentController {
                     }
                 });
         } else {
-            this.memoText = '';
+            this.domain.changeStatusComment = '';
         }
     }
 
@@ -345,7 +363,7 @@ class InventoryMasterController extends ComponentController {
     createIm() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
-        this.domain.currentSelectedIM.inventoryItemNumber = '';
+        // this.domain.currentSelectedIM.inventoryItemNumber = '';
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
         this.$state.go('app.inventorymaster.inventory');
     }

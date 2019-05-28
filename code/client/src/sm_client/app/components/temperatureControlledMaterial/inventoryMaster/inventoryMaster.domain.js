@@ -17,6 +17,8 @@ class InventoryMasterDomain {
         this.pwAdmin = {};
         this.imSetup = {};
         this.activeStatuses = [];
+        this.statusListForNewRecord = [];
+        this.statusListForChangeStatus = [];
         this.defaultForNewStatus = "";
 
         // List Tab
