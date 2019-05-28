@@ -1,4 +1,4 @@
-// LINT_TAG 87FE2C39793BFBF50070F74CD56389B4BC5169537D80CA7624860B3EB751720C
+// LINT_TAG F916DE6D8A7207D01F28975BDBC2C71451C2E88AA3457EDE2E5CE387F1218A6F
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -329,6 +329,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.methodElementArrayList = [];
         this.levelList = [];
         this.inspectionLevelList = [];
+        this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
             if ( data.message ) {
@@ -345,6 +346,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
         } );
