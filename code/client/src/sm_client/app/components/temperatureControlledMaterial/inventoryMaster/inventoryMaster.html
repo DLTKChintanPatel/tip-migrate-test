@@ -48,12 +48,12 @@
         <div class="form-group name2 col-md-6">
             <label class="formText">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
             <input ng-disabled="true"
-                   ng-model="vm.domain.currentSelectedIM.inventoryItemNumber" type="text"
+                   ng-value="vm.domain.newRecord ? '' : vm.domain.currentSelectedIM.inventoryItemNumber" type="text"
                    class="form-control uppercase" style="width:80%">
         </div>
         <div class="form-group name1 col-md-6">
             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
-            <input ng-disabled="true" ng-model="vm.domain.currentSelectedIM.inventoryStatus"
+            <input ng-disabled="true" ng-value=" vm.domain.newRecord ? '' : vm.domain.currentSelectedIM.inventoryStatus"
                    type="text" class="form-control uppercase" style="width:80%">
         </div>
     </div>
@@ -184,9 +184,9 @@
                         <strong>Change Status</strong>
                     </div>
                     <div class="pull-right">
-                        <button type="button" class="btn-sm bg-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
+                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
-                        <button type="button" class="btn-sm bg-primary" ng-click="vm.changeStatusClickOk()" ng-disabled="!vm.canEdit()" >
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.changeStatusClickOk()" ng-disabled="!vm.canEdit()" >
                             {{vm.vari[0].OK}}
                         </button>
                     </div>
@@ -211,12 +211,10 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
-                            <input type="text" capitalize="true"  ng-disabled="!vm.canEdit()" 
-                                   ng-model="vm.domain.inventoryStatus" class="form-control"
-                                   style="width:80%" list="activeStatusList">
-                            <datalist id="activeStatusList">
-                                <option ng-repeat="status in vm.domain.activeStatuses" value="{{status}}"></option>
-                            </datalist>
+                            <select class="form-control" style="width:80%"
+                                ng-model="vm.domain.inventoryStatus" ng-options="x for x in vm.domain.activeStatuses"
+                                ng-disabled="!vm.canEdit()">
+                            </select>
                         </div>
                     </div>
                     <div class="row">
@@ -226,9 +224,10 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                                         <div id="changeStatusMemo"
-                                             ng-model="vm.domain.changeStatusComment"
-                                             class="form-control input-md"
-                                             style="overflow:auto;resize:both;height:300px;"></div>
+                                            contenteditable="true"
+                                            ng-model="vm.domain.changeStatusComment"
+                                            class="form-control input-md"
+                                            style="overflow:auto;resize:both;height:300px;"></div>
                                         <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"
                                                        save-parent="vm.saveChangeStatusAttachment(attachmentGrp)"></attachmentbar>
                                     </div>

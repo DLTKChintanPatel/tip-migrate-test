@@ -148,7 +148,7 @@
                             <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id="inspectionLevel" ng-change="vm.inspectLevelChanged()" ng-model="vm.domain.selectedListRow.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.inspectionLevelList"
+                                    <select id="inspectionLevel" ng-change="vm.inspectLevelChanged()" ng-model="vm.domain.selectedListRow.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.levelElementArrayList"
                                     ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
                                 </div>
                             </div>
