@@ -1,4 +1,4 @@
-// LINT_TAG B1340B0079CEEA27EAB601E8DEAB2C4965A192BDCE9312BAC1E8FF5BF7B3E182
+// LINT_TAG C928456346A787A1EBE98E6A6BA4F2A592AB421226D8D24192F746327368D519
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -451,9 +451,24 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            e.editorOptions.onFocusOut = (args) => {
-                self.editingField = false;
-            };
+            if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
+                e.editorOptions.onFocusIn = function (e1) {
+                    if (!(e1.component.option("opened"))) {
+                        e1.component.open();
+                        if (!self.validatedCriteria) {
+                            if (self.getInspStatus() != 'C') {
+                                let params = {
+                                    "value":     e.row.data.critCode,
+                                    "valueSn":   e.row.data.riResultPk,
+                                    "valueType": "riCriteria"
+                                };
+                                this.validationData = e.row.data;
+                                checkSkillValidation(self, params);
+                            }
+                        }
+                    }
+                };
+            }
             e.editorOptions.onValueChanged = function (args) {
                 if (self.validatedCriteria) {
                     if (e.dataField == "serialNum") {
@@ -2045,16 +2060,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    getEntriesForAttribute(data) {
-        let dupRows = [];
-        for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-            if (this.domain.RICriteriaListData[i].critCode == data.critCode) {
-                dupRows.push(this.domain.RICriteriaListData[i]);
-            }
-        }
-        return dupRows;
-    }
-
     calculatePassFailQty(data) {
         //Variable Actual
         if (data.measurementType == "V") {
@@ -2070,7 +2075,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let multiComplete = 0;
                     let multiFailed = 0;
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[i].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
+                        if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             multiComplete++;
                             data.isMeasurementFailed = false;
                         } else if (dupRows[j].measure != null) {
@@ -2112,7 +2117,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         //Pass/Fail
         if (data.measurementType == "A") {
-            let dupRows = this.getEntriesForAttribute(data);
+            let dupRows = [];
+            for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
+                    dupRows.push(this.domain.RICriteriaListData[i]);
+                }
+            }
             if (dupRows.length > 1) {
                 //one row per piece
                 if (dupRows.length == data.sampleSize) {
