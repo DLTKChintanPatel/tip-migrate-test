@@ -1,64 +1,64 @@
 // LINT_TAG AA7B6E5CBC8764E2FE2B93D6C5EBDC7BCD3392E79286EEB23E519B879132C947
 'use strict';
 
-class TreeListController{
-	constructor($stateParams, $state, $q, $scope){
-		this.name = 'treeList';
+class TreeListController {
+    constructor($stateParams, $state, $q, $scope) {
+        this.name = 'treeList';
         this.gridDefaultConfig = null;
     }
 
-    getGridDefaultConfig(){
+    getGridDefaultConfig() {
         this.gridDefaultConfig = {
-            allowColumnReordering: true,
-            columnResizingMode :'widget',
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            keyExpr: "keyId",
-            parentIdExpr: "parentId",
-            autoExpandAll: true,
-            showRowLines: true,
-            columnChooser: {
-                visible: true,
-                enabled: true,
-                height: 180,
-                width: 400,
-                mode: 'select',
-                emptyPanelText: 'A place to hide the columns'
+            "allowColumnReordering": true,
+            "columnResizingMode":    'widget',
+            "allowColumnResizing":   true,
+            "columnAutoWidth":       true,
+            "keyExpr":               "keyId",
+            "parentIdExpr":          "parentId",
+            "autoExpandAll":         true,
+            "showRowLines":          true,
+            "columnChooser":         {
+                "visible":        true,
+                "enabled":        true,
+                "height":         180,
+                "width":          400,
+                "mode":           'select',
+                "emptyPanelText": 'A place to hide the columns'
             },
-            bindingOptions: {
-                dataSource: 'vm.results'
+            "bindingOptions": {
+                "dataSource": 'vm.results'
             },
-            export: {
-                enabled: true,
-                fileName: "DataFile",
-                allowExportSelectedData: true
+            "export": {
+                "enabled":                 true,
+                "fileName":                "DataFile",
+                "allowExportSelectedData": true
             },
-            grouping: {
-                autoExpandAll: true,
+            "grouping": {
+                "autoExpandAll": true,
             },
-            groupPanel: {
-                visible: true
+            "groupPanel": {
+                "visible": true
             },
-            headerFilter: {
-                visible: true,
-                allowSearch: true
+            "headerFilter": {
+                "visible":     true,
+                "allowSearch": true
             },
-            sorting: {
-                mode: 'multiple'
+            "sorting": {
+                "mode": 'multiple'
             },
-            rowAlternationEnabled: true,           
-            selection: { 
-                mode: 'single' 
+            "rowAlternationEnabled": true,
+            "selection":             {
+                "mode": 'single'
             },
-            paging: {
-                enabled: false
+            "paging": {
+                "enabled": false
             },
-            scrolling : {
+            "scrolling": {
                 "mode": "virtual"
             },
-            height : 500,
-            wordWrapEnabled: true,
-            onContentReady: (e) => {
+            "height":          500,
+            "wordWrapEnabled": true,
+            "onContentReady":  (e) => {
                 console.info('onContentReady super');
                 //let gridInstance = e.component;
                 let columnChooserView = e.component.getView("columnChooserView");
@@ -66,36 +66,36 @@ class TreeListController{
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
                     columnChooserView._popupContainer.on("shown", function (evt) {
-                        console.info('column chooser open event'+ evt);
+                        console.info('column chooser open event' + evt);
                     });
                 }
             },
-            customizeColumns : (columns) => {
+            "customizeColumns": (columns) => {
                 columns.sort(function(column1, column2) {
                     return column1.visibleIndex - column2.visibleIndex;
                 });
-                for (let i = 0; i < columns.length; i++) { 
+                for (let i = 0; i < columns.length; i++) {
                     columns[i].index = columns[i].visibleIndex;
                 }
             }
         };
         DevExpress.ui.dxTreeView.defaultOptions({
-            options: {
-              onInitialized: function(e) {
-                e.component.on("contentReady", function(args) {
-                  args.element
-                    .find(".dx-scrollable")
-                    .data("dxScrollable")
-                    .option("useNative", true);
-                });
-              }
+            "options": {
+                "onInitialized": function(e) {
+                    e.component.on("contentReady", function(args) {
+                        args.element
+                            .find(".dx-scrollable")
+                            .data("dxScrollable")
+                            .option("useNative", true);
+                    });
+                }
             }
-          });
+        });
         return this.gridDefaultConfig;
     }
 
     closeModal(modal) {
-        angular.element('#'+modal).modal('hide');
+        angular.element('#' + modal).modal('hide');
     }
 }
 
