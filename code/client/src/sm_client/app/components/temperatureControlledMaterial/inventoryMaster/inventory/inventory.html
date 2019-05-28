@@ -37,7 +37,7 @@
                 <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly || !vm.domain.currentSelectedIM.inventoryItemNumber"
+                <input id="toolNumInput" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
                        style="width:80%"><span
                 ng-hide="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
@@ -54,7 +54,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly || !vm.domain.currentSelectedIM.inventoryItemNumber" id="poNumberInput"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly" id="poNumberInput"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.poNumber"
                        style="width:80%"><span
@@ -70,7 +70,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly || !vm.domain.currentSelectedIM.inventoryItemNumber" class="form-control"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly" class="form-control"
                        ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
                        style="width:80%">
             </div>
@@ -81,7 +81,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly || !vm.domain.currentSelectedIM.inventoryItemNumber"
+                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
                        style="width:80%">
             </div>
@@ -317,7 +317,7 @@
                 <label>{{vm.vari[0].CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly || !vm.domain.currentSelectedIM.inventoryItemNumber"
+                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.certificateNumber"
                        style="width:80%">
@@ -328,7 +328,7 @@
                 <label>{{vm.vari[0].PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly || !vm.domain.currentSelectedIM.inventoryItemNumber"
+                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.preReleaseNumber"
                        style="width:80%">
