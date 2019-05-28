@@ -1,4 +1,4 @@
-// LINT_TAG AC82BAA56FBFBB66DD73DA8C2B434F5F97ECE472F34909BC113F565F646E6AC1
+// LINT_TAG 32984B0500A5F6FC1E785C5C77EC70244267B52AB843C4DDE392C9F44B99F80
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -1010,6 +1011,16 @@ public class TraceableConfigurationListService {
                     newSnLowerLevel.setComponentId(componentId);
                     newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
                     newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row. 
+                    SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();
+                    BeanUtils.copyProperties(lowerLevelExt, lowerConfigurationDTO);
+                    lowerLevelExt.setSnLowerLevelPk(0);
+                    newSnLowerLevel.setSnLowerLevelExt(lowerLevelExt);
+                    lowerLevelExt.setSnLowerLevel(newSnLowerLevel);
+                    if(isNullorEmpty(lowerLevelExt.getTraceByInventoryItemNumber())) {
+                        //GD-II-AG-0010.04
+                        //Set F as default when it is null
+                        lowerLevelExt.setTraceByInventoryItemNumber("F");
+                    }
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
@@ -1026,6 +1037,20 @@ public class TraceableConfigurationListService {
                     }
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
                     newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                    SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();
+                    if(newSnLowerLevel.getSnLowerLevelExt() != null) {
+                        BeanUtils.copyProperties(lowerLevelExt, newSnLowerLevel.getSnLowerLevelExt());
+                    } else {
+                        lowerLevelExt.setSnLowerLevelPk(0);
+                    }
+                    BeanUtils.copyProperties(lowerLevelExt, lowerConfigurationDTO);
+                    newSnLowerLevel.setSnLowerLevelExt(lowerLevelExt);
+                    lowerLevelExt.setSnLowerLevel(newSnLowerLevel);
+                    if(isNullorEmpty(lowerLevelExt.getTraceByInventoryItemNumber())) {
+                        //GD-II-AG-0010.04
+                        //Set F as default when it is null
+                        lowerLevelExt.setTraceByInventoryItemNumber("F");
+                    }
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
@@ -1034,6 +1059,9 @@ public class TraceableConfigurationListService {
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
                     oldSnLowerLevel.setLlsn(llsn);
                     oldSnLowerLevel.setSnLowerLevelPk(0);  //Force insert of new row.
+                    if(oldSnLowerLevel.getSnLowerLevelExt() != null) {
+                        oldSnLowerLevel.getSnLowerLevelExt().setSnLowerLevelPk(0);
+                    }
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                 }
             }

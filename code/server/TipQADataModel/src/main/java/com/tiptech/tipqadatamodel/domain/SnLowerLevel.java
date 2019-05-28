@@ -1,4 +1,4 @@
-// LINT_TAG 13849623F004E0A7155157F3A4E1C9987C5AA5E4E551AF8FB38F128F40B1E86C
+// LINT_TAG 1BF524D83C66A938A5389F2FD7BAAD4907A18C6A7A672EA0A275E972C904AC64
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -87,9 +87,18 @@ public class SnLowerLevel  extends DomainBase {
      private String phantomNextAssembly;
      private String ecpNumber;
      private Long stepOrder;
+     private SnLowerLevelExt snLowerLevelExt;
 
     public SnLowerLevel() {
         super();
+    }
+
+    public void setSnLowerLevelExt(SnLowerLevelExt snLowerLevelExt) {
+        this.snLowerLevelExt = snLowerLevelExt;
+    }
+
+    public SnLowerLevelExt getSnLowerLevelExt() {
+        return snLowerLevelExt;
     }
    
     public long getSnLowerLevelPk() {

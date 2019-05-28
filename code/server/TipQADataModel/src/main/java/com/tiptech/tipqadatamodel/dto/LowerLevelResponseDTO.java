@@ -1,4 +1,4 @@
-// LINT_TAG 86499666909F4497F6A59D76E090C4A47EFFE6A9541B2CC8CA694F2D893273DC
+// LINT_TAG C2E7A7B9A20C03DE77F208FDF471CE69BFBB4A19CE0C7887B7154ECD848C4B77
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -116,6 +116,12 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private boolean isDeleted;
     private boolean isModified;
     private boolean isInserted;
+    
+    //From snLowerLevelExt
+    private String container;
+    private String inventoryItemNumber;
+    private String traceByInventoryItemNumber;
+    
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -193,10 +199,13 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.snLowerLevelPk = queryResult[72] != null ? ( (BigDecimal) queryResult[72] ).longValue() : 0L;
         this.partDesc = (String) queryResult[73];
         this.totalQuantity = queryResult[74] != null ? new BigDecimal( ( (Number) queryResult[74] ).toString() ) : null;
-        this.partCriticality = (String) queryResult[75];
-        this.externallyManaged = (String) queryResult[76];
+        this.container = (String) queryResult[75];
+        this.inventoryItemNumber = (String) queryResult[76];
+        this.traceByInventoryItemNumber = (String) queryResult[77];
+        this.partCriticality = (String) queryResult[78];
+        this.externallyManaged = (String) queryResult[79];
 //        this.operationCode = (String) queryResult[77];
-        this.stepOrder = queryResult[77] != null ? ( (BigDecimal) queryResult[77] ).longValue() : null;
+        this.stepOrder = queryResult[80] != null ? ( (BigDecimal) queryResult[80] ).longValue() : null;
 //        this.stepOrderSub = queryResult[79] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
@@ -209,6 +218,30 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setSnLowerLevelPk ( long snLowerLevelPk ) {
         this.snLowerLevelPk = snLowerLevelPk;
+    }
+
+    public void setContainer(String container) {
+        this.container = container;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public String getContainer() {
+        return container;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
     }
 
     public long getLlUlsn () {
