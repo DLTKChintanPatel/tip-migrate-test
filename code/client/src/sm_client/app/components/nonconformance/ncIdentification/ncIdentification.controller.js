@@ -1,4 +1,4 @@
-// LINT_TAG 9963A4C7D42FBABD0B890B8EF2CC5A911E7F86AEDA69222FB0B2003E2E8CC928
+// LINT_TAG A38F9500E699D8396854F70D53DD3B907E0DD9C56BF8C44EDAAF2F82AA337250
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -934,13 +934,13 @@ class NcIdentificationController extends NonconformanceController {
 
     popUpTracebilityModal() {
         this.workOrderSerials = [];
+        let self = this;
         if (this.ncRecord.workOrder) {
             let foundSerial = false;
             let params = {
                 "workOrder":    this.ncRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            let self = this;
             this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
