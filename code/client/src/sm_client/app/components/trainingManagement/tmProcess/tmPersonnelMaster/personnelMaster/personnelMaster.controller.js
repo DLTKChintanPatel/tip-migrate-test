@@ -1,4 +1,4 @@
-// LINT_TAG A6A70204AB25087C476543E6456744B8C8E5DFBCEEAED7C6C4899CA3FFDC556
+// LINT_TAG 6410AA1D6ED782E3C1E2F73B3E8C0262F5D80DBDD1A438A185DA3FEA0F147AAC
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -17,25 +17,25 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.domain = tmpersonnelmasterdomain;
         this.warningMessOkClickAction = null;
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.personnelMasterListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
             this.convertDate(this.record);
             $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-            }
+            };
         }
 
-        if(this.domain.newRecord){
+        if (this.domain.newRecord) {
             this.record = {
-                "businessUnit": this.userData.businessUnit,
-                "RStatus": "A",
-                "validDl": "F",
-                "devPlanCreated": "F", 
-            }
+                "businessUnit":   this.userData.businessUnit,
+                "RStatus":        "A",
+                "validDl":        "F",
+                "devPlanCreated": "F",
+            };
         }
 
         let self = this;
@@ -49,7 +49,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         } );
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
             self.warningMessage = self.vari[0][arg];
-         } );
+        } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
@@ -57,11 +57,11 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                "businessUnit": self.userData.businessUnit,
-                "RStatus": "A",
-                "validDl": "F",
-                "devPlanCreated": "F", 
-            }
+                "businessUnit":   self.userData.businessUnit,
+                "RStatus":        "A",
+                "validDl":        "F",
+                "devPlanCreated": "F",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -76,7 +76,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         } );
     }
 
-    convertDate(record){
+    convertDate(record) {
         this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
         this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
         this.record.dateModified = this.frmtDateToDate( record.dateModified );
@@ -86,21 +86,24 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.domain.setCurrentModified();
     }
 
-    loginIdValModified(){
-        this.domain.loginIdModified = true
+    loginIdValModified() {
+        this.domain.loginIdModified = true;
     }
 
     openLoginIdFindFormModal() {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
     }
-    loginIdFindFormGridClickOK(rowData){
+    loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
         this.record.loginid = rowData[0].loginId;
         // this.loginIdModified();
-        this.domain.loginIdModified = true
+        this.domain.loginIdModified = true;
     }
 
+    auditTrailBtnClicked() {
+        this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
 }
 
 export default PersonnelMasterController;
