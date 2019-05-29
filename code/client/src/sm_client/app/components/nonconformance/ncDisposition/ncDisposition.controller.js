@@ -1,4 +1,4 @@
-// LINT_TAG 3947AE17F5577A96F4C5C45B3D814C4A3298977FF316C0860BBC673C922A878C
+// LINT_TAG 175BFC8DF265BBE9A5FF9CE1B8B3CC32F638C8274E2AD2FA92FC962CB5234C5F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -824,6 +824,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     populateCodes () {
+        this.ncDomainData = this.domain.getNcData();
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
