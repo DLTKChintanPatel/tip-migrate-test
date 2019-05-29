@@ -1,4 +1,4 @@
-// LINT_TAG BF8348BA17C284AAECC193DA7EDF8529331BC961A1F5BD0D86F8C2DDB273DBC4
+// LINT_TAG 58BB9EDA4C7276331F5B2F9B3819F2C0061A7E53FCB0742C07A4D506A1E9BB13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -152,19 +152,19 @@ public class DefectLocationDAO {
              cr.add(Restrictions.eq("appliesToCa", defectLocation.getAppliesToCa()));
         }
         
-        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToIp())){
              cr.add(Restrictions.eq("appliesToIp", defectLocation.getAppliesToIp()));
         }
         
-        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToNc())){
              cr.add(Restrictions.eq("appliesToNc", defectLocation.getAppliesToNc()));
         }
         
-        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToRi())){
              cr.add(Restrictions.eq("appliesToRi", defectLocation.getAppliesToRi()));
         }
         
-        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToSfe())){
              cr.add(Restrictions.eq("appliesToSfe", defectLocation.getAppliesToSfe()));
         }
         cr.addOrder(Order.asc("defectLocation"));
