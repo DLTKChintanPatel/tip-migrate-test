@@ -1,4 +1,4 @@
-// LINT_TAG AC8B5211A13C6137FF7DCB6EC9CB6562754EE0B38CACC852C024BDC6F158468E
+// LINT_TAG CE98F3F82E7F36D2A43E7B2F1F10EE5C87805A7EF49E522829EB9CCA4722D04D
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -42,7 +42,6 @@ class caEscalationListController extends caEscalationController {
         this.activate();
     }
 
-
     activate() {
         if (this.domain.EscalationList) {
             this.EscalationListGridData = this.domain.EscalationList;
@@ -60,13 +59,13 @@ class caEscalationListController extends caEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode":          'row',
+            'allowUpdating': false,
+            'allowDeleting': false,
+            'allowAdding':   false,
         };
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'dataSource': 'vm.results',
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -76,12 +75,11 @@ class caEscalationListController extends caEscalationController {
                 self.domain.selectedEscalationIndex = 0;
                 self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
             } else {
-               // if (self.domain.EscalationList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
-                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
-                    self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
+                // if (self.domain.EscalationList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
+                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
+                self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -100,78 +98,67 @@ class caEscalationListController extends caEscalationController {
         };
         return gridConfig;
     }
-	
-	getListGridColumns ( lang) {
+
+    getListGridColumns ( lang) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'canumber',
-                "caption":      lang.NCNUMBER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'canumber',
+                "caption":   lang.NCNUMBER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'caStatus',
-                "caption":      lang.STATUS,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'caStatus',
+                "caption":   lang.STATUS,
             },
             {
-                "alignment":    'center',
-                "dataField":    'caFlwActionDue',
-                "dataType":     'date',
-                "caption":      lang.DATE_ACTION_DUE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'caFlwActionDue',
+                "dataType":  'date',
+                "caption":   lang.DATE_ACTION_DUE,
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateResponseReceived',
-                "dataType":     'date',
-                "caption":      lang.DATE_RESPONSE_DUE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dateResponseReceived',
+                "dataType":  'date',
+                "caption":   lang.DATE_RESPONSE_DUE,
             },
             {
-                "alignment":    'center',
-                "dataField":    'caExtension',
-                "dataType":     'date',
-                "caption":      lang.DATE_EXTENDED,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'caExtension',
+                "dataType":  'date',
+                "caption":   lang.DATE_EXTENDED,
             },
             {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "dataType":     'date',
-                "caption":      lang.DATE_NEXT_ESC_DUE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_NEXT_ESC_DUE,
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang.LAST_ESC_ID,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption":   lang.LAST_ESC_ID,
             },
             {
-                "alignment":    'center',
-                "dataField":    'caProject',
-                "caption":      lang.PROJECT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'caProject',
+                "caption":   lang.PROJECT,
             },
             {
-                "alignment":    'center',
-                "dataField":    'customerDueDate',
-                "dataType":     'date',
-                "caption":      lang.CUSTOMER_DUE_DATE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'customerDueDate',
+                "dataType":  'date',
+                "caption":   lang.CUSTOMER_DUE_DATE,
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
         ];
         return columns;
     }
-
 }
 
 export default caEscalationListController;
