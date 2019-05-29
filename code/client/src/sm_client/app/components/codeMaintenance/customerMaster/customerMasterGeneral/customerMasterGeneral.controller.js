@@ -1,12 +1,12 @@
-// LINT_TAG 508AD7736CACED5C9DE5CF259CC8318AA750775BCDB0EB2A326BC882FA65CAD2
+// LINT_TAG 90A060F39F65ECD1576D54264AF13374998EB0F76532BE477DBD6D670CACDFF9
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
-import {openCustomerFindForm} from '../../../common/customerFindForm/customerFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class CustomerMasterFormViewController extends CustomerMasterController {
     constructor(customerMasterGeneralService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
-        super(customerMasterGeneralService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
+        super(customerMasterGeneralService, dataService, $state, customermasterdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,35 +17,52 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.domain = customermasterdomain;
         this.userData = this.dataService.getUser().getUserData();
 
+        this.agencyCodeList = [
+            { "id": "D" },
+            { "id": "LB" },
+            { "id": "LD" },
+            { "id": "LH" },
+            { "id": "0" },
+            { "id": "1" },
+            { "id": "2" },
+            { "id": "3" },
+            { "id": "4" },
+            { "id": "5" },
+            { "id": "6" },
+            { "id": "7" },
+            { "id": "8" },
+            { "id": "9" }
+        ];
+
         let self = this;
         self.copyGeneralData = {};
-        if(self.domain.currentSelectedRecord){
+        if (self.domain.currentSelectedRecord) {
             self.gerenarlDataObj = self.domain.currentSelectedRecord;
             self.copyGeneralData = angular.copy(self.domain.currentSelectedRecord);
-        }else{
+        } else {
             self.gerenarlDataObj = {};
         }
 
-    //    if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-    //         this.record = angular.copy(this.domain.currentSelectedRecord);
-    //     }
+        //    if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        //         this.record = angular.copy(this.domain.currentSelectedRecord);
+        //     }
 
-    //     if(this.domain.recordEdited){
-    //         this.record.businessUnit = this.userData.businessUnit;
-    //     }
+        //     if(this.domain.recordEdited){
+        //         this.record.businessUnit = this.userData.businessUnit;
+        //     }
 
         if (self.domain.newRecord) {
             self.gerenarlDataObj = {};
             self.gerenarlDataObj = {
-                    businessUnit: self.userData.businessUnit,
-                }
+                "businessUnit": self.userData.businessUnit,
+            };
         }
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.gerenarlDataObj.customerNumber && self.gerenarlDataObj.customerName != ""){
+            if (self.gerenarlDataObj.customerNumber && self.gerenarlDataObj.customerName != "") {
                 self.saveData(self.gerenarlDataObj);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -58,22 +75,22 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             self.copyGeneralData  = angular.copy(self.gerenarlDataObj);
             self.gerenarlDataObj = {};
             self.gerenarlDataObj = {
-                    businessUnit: self.userData.businessUnit,
-                }
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
             self.gerenarlDataObj = self.domain.currentSelectedRecord;
             self.domain.recordEdited = false;
         });
-    //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
-    //         self.record = angular.copy(self.domain.currentSelectedRecord);
-    //     } );
+        //     $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+        //         self.record = angular.copy(self.domain.currentSelectedRecord);
+        //     } );
 
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -93,22 +110,22 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         });
     }
 
-    dataModified(){
+    dataModified() {
         this.copyGeneralData = angular.copy(this.domain.currentSelectedRecord);
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
 
-    saveData(record){
-        if(record.customerNumber && record.customerName != null){
-            if(!record.GCustomerPk){
+    saveData(record) {
+        if (record.customerNumber && record.customerName != null) {
+            if (!record.GCustomerPk) {
                 record.GCustomerPk = 0;
                 record.appliesToFracas = "F";
                 record.RStatus = "A";
             }
             let params = {
-                gCustomer: record
-            }
+                "gCustomer": record
+            };
 
             this.dataService.saveUpdateGeneralCustomerData( params )
                 .then( data => {
@@ -117,8 +134,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                         if ( data.data.message == "WARRING_DUPLICATE_CUSTOMER_RECORD" ) {
                             this.customerScope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_DUPLICATE_CUSTOMER_RECORD);
                             angular.element('#warningMess').modal('show');
-                        }else{
-                            this.customerScope.$emit("SET_WARNING_MESS",data.data.message);
+                        } else {
+                            this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
                             angular.element('#warningMess').modal('show');
                         }
                     } else {
@@ -133,11 +150,10 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                         this.gerenarlDataObj = this.domain.currentSelectedRecord;
                     }
                 } );
-        }else{
+        } else {
             this.scope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             angular.element('#warningMess').modal('show');
         }
-
     }
 
     //Find Form Start
@@ -154,7 +170,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     }
 
     //Find Form End
-
 }
 
 export default CustomerMasterFormViewController;

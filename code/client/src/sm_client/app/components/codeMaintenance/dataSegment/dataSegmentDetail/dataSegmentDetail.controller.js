@@ -1,4 +1,4 @@
-// LINT_TAG 2E75217C35194971536140171D690204617B8F01E961F69FB25E20327D2B5E88
+// LINT_TAG C41FFC6F0706E3ED550AD985B707FA575A5BC06CB07D36B47A720E390ED341BA
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -54,7 +54,9 @@ class DataSegmentDetailController extends DataSegmentController {
         $scope.$on('DELETE_SEGMENT', function (event, arg) {
             self.deleteCustomElement();
         });
-
+        if ($stateParams.initNew) {
+            self.initNew();
+        }
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true
@@ -332,23 +334,23 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         if (data.message == 'INVALID_SFE_CRIT_CODE') {
                             setTimeout(() => {
-                                $('#label').focus(); 
+                                $('#label').focus();
                             }, 0);
                         } else if (data.message == 'INVALID_MINIMUM') {
                             setTimeout(() => {
-                                $('#spcMinimum').focus(); 
+                                $('#spcMinimum').focus();
                             }, 0);
                         } else if (data.message == 'INVALID_TARGET') {
                             setTimeout(() => {
-                                $('#spcTarget').focus(); 
+                                $('#spcTarget').focus();
                             }, 0);
                         } else if (data.message == 'INVALID_MAXIMUM') {
                             setTimeout(() => {
-                                $('#spcMaximum').focus(); 
+                                $('#spcMaximum').focus();
                             }, 0);
                         } else if (data.message == 'INVALID_SAMPLE_SIZE') {
                             setTimeout(() => {
-                                $('#spcSampleSize').focus(); 
+                                $('#spcSampleSize').focus();
                             }, 0);
                         }
                     });
@@ -504,7 +506,13 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
-                    this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
+                    if (this.newRecord) { 
+                        this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
+                        this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
+                    }
                     this.newRecord = false;
                 }
                 this.domain.saveDataDisable = true;
