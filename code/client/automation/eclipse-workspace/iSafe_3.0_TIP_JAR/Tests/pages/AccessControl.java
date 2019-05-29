@@ -450,8 +450,18 @@ public class AccessControl extends ApplicationKeywords {
 
 	public void clickOnCheckbox() {
 		String checkbox = "Checkbox#xpath=(//span[@class='dx-checkbox-icon'])[2]";
-
-		clickOn(checkbox);
+		try {
+			if(isElementDisplayed(checkbox)) {
+				clickOn(checkbox);
+			}
+			else {
+				testStepFailed("Checkbox is not displayed");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("Checkbox is not present" +e.getMessage());
+			
+		}
 	}
 
 	public void clickOnCheckboxInNC(String fieldName) {
@@ -4835,6 +4845,9 @@ public class AccessControl extends ApplicationKeywords {
 					}
 				}
 			}
+			else {
+				testStepFailed("No row is Present in grid");
+			}
 			if(!flag) {
 				testStepFailed("User can't allow to insert "+expectedResult+" new record.");
 			}
@@ -4859,14 +4872,14 @@ public class AccessControl extends ApplicationKeywords {
 		String checkbox = checkboxValue+" CheckBox#xpath=//label[contains(text(),'"+checkboxValue+"')]/parent::div//following-sibling::div[@role='checkbox']";
 		try {
 			if (isElementDisplayed(checkbox)) {
-				testStepPassed(checkbox+" Checkbox is displayed.");
+				testStepPassed(checkboxValue+" Checkbox is displayed.");
 			} else {
-				testStepFailed(checkbox+" Checkbox is not displayed.");
+				testStepFailed(checkboxValue+" Checkbox is not displayed.");
 			}
 
 		}
 		 catch (Exception e) {
-				testStepFailed(checkbox+" Checkbox is not Present. "+e.getMessage());	
+				testStepFailed(checkboxValue+" Checkbox is not Present. "+e.getMessage());	
 		}
 }
 

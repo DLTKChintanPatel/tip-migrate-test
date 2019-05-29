@@ -1,5 +1,7 @@
 package scenarios.AccessControl.General.RecordLock;
 
+import java.util.List;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -29,6 +31,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		setup = new Setup(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		String inputboxFieldNames = retrieve("InputboxFieldNames");
 		String sequenceNumber = retrieve("SequenceNumber"); //NOTE: This sequence number will need to be from the same Business Unit as the user is currently logged in to for requirement WR-AC/NC-JMW0003.05 to work
 		String lockValue = retrieve("LockValue");
 		String lockedBy = retrieve("LockedBy");
@@ -55,57 +58,43 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Record Lock");
 		clickOnButton("Clear");
-		clickOnButton("OK");
+		clickOnButton("Ok");
 
 		//WR-AC/NC-JMW0003.01
 		testStepInfo("WR-AC/NC-JMW0003.01");
 		administration.verifyTabMayPresent("Record Lock");
-		clickOnAccessControlTab("Record Lock");
+		clickOnTab("Record Lock");
 		administration.verifyCurrentTab("Record Lock");
 		administration.validateInputFieldDisplayed("Sequence Number");
 		administration.validateInputFieldDisplayed("Lock Value");
 		administration.validateInputFieldDisplayed("Locked By");
 		administration.validateInputFieldDisplayed("Date Locked");
 		administration.validateInputFieldDisplayed("Module");
-		administration.validateDivCheckboxDisplayed("Lock Status");
-		administration.validateDivCheckboxDisplayed("Locked For Offline");
+		accessControl.verifyCheckboxisDisplayed("Lock Status");
+		accessControl.verifyCheckboxisDisplayed("Locked For Offline");
 
-		//WR-AC/NC-JMW0003.28
+		/*//WR-AC/NC-JMW0003.28
 		testStepInfo("WR-AC/NC-JMW0003.28");
 		administration.verifyButtonIsNotDisplayed("//recordlock", "Report");
 		administration.verifyButtonIsNotDisplayed("//recordlock", "Download");
-
-		clickOnAccessControlTab("Query");
+		clickOnTab("Query");
 		clickOnButton("Clear");
-		clickOnButton("OK");
+		clickOnButton("OK");*/
 
 		//WR-AC/NC-JMW0003.02
 		testStepInfo("WR-AC/NC-JMW0003.02");
-		administration.clickOnExistingRow("Sequence Number", sequenceNumber, recordLockGridId);
+		clickOnTab("List");
+		administration.doubleClickOnFirstRow();
 		administration.verifyCurrentTab("Record Lock");
 
 		//WR-AC/NC-JMW0003.03
-		testStepInfo("WR-AC/NC-JMW0003.03");
-		administration.validateInputFieldContains("Sequence Number", sequenceNumber);
-		administration.validateInputFieldContains("Lock Value", lockValue);
-		administration.validateInputFieldContains("Locked By", lockedBy);
-		administration.validateInputFieldContains("Date Locked", dateLocked);
-		administration.validateInputFieldContains("Module", module);
-		administration.verifyDivCheckboxState("Lock Status", lockStatus);
-		administration.verifyDivCheckboxState("Locked For Offline", lockedForOffline);
-		//WR-AC/NC-JMW0003.05 & WR-AC/NC-JMW0003.22
-		administration.verifyHeaderButtoninEditMode("Delete");
-
-		//WR-AC/NC-JMW0003.04
-		testStepInfo("WR-AC/NC-JMW0003.04");
-		clickOnButton("Forward");
-		administration.validateInputFieldContains("Sequence Number", sequenceNumber2);
-		administration.validateInputFieldContains("Lock Value", lockValue2);
-		administration.validateInputFieldContains("Locked By", lockedBy2);
-		administration.validateInputFieldContains("Date Locked", dateLocked2);
-		administration.validateInputFieldContains("Module", module2);
-		administration.verifyDivCheckboxState("Lock Status", lockStatus2);
-		administration.verifyDivCheckboxState("Locked For Offline", lockedForOffline2);
+		testStepInfo("WR-AC/NC-JMW0003.03 & WR-AC/NC-JMW0003.04");
+		clickOnTab("List");
+		administration.ClickOnFirstRow();
+		List<String> RowData = administration.getTableRowData();
+		clickOnTab("Record Lock");
+		administration.verifyListTabDataisSameasInRecordLock(RowData, inputboxFieldNames);
+		administration.verifyNavigationbuttonShallAllowtoChangeRecord("Sequence Number", "Forward");
 
 		//WR-AC/NC-JMW0003.06
 		testStepInfo("WR-AC/NC-JMW0003.06");
@@ -126,7 +115,11 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0003.11");
 		administration.verifyInputFieldDisabled("Business Unit");
 
-		//WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24
+		/*	//WR-AC/NC-JMW0003.05 & WR-AC/NC-JMW0003.22
+		testStepInfo("WR-AC/NC-JMW0003.05 & WR-AC/NC-JMW0003.22");
+
+		administration.verifyHeaderButtoninEditMode("Delete");
+			//WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24
 		testStepInfo("WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24");
 		clickOnButton("Delete");
 		administration.clickonDeletePopupButton("Delete Record?", "No");
@@ -193,10 +186,10 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 
 
 		//----------------------------------------------------------------------------------------------------------------------------
-		/* TODO: This test will get rid of all data that is usable for above steps, so before it is uncommented,
+		 TODO: This test will get rid of all data that is usable for above steps, so before it is uncommented,
 		 * we will need to create steps to recreate usable data for the Record Lock test package prior to running it.
 		 * Marking these next three requirements as WIP on our status sheet for now even though they are fully coded below.
-		 */
+		 
 		//----------------------------------------------------------------------------------------------------------------------------
 		//WR-AC/NC-JMW0003.18
 		//testStepInfo("WR-AC/NC-JMW0003.18");
@@ -224,7 +217,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		accessControl.enterDateinInputBox("From:", fromDate, "vm.domain.queryData.lockDateFrom");
 		clickOnButton("OK");
 		//setup.verifyLockedRecordisDisplayed();
-
+*/
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}

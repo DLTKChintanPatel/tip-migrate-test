@@ -123,7 +123,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickOnTabs("Query");
 		administration.enterDatainInputBox("Country Code", "");
 		clickOnButton("Ok");
-		List<String> tableData =administration.getTableRowsData("Country Code");
+		List<String> tableData =administration.getTableColumnData("Country Code");
 		selectFromSettingsDropDown("Change Business Unit");
 		administration.clickOnExistingBusinessUnitRow("Business Unit", "OPS", "Submit", "submitBU");
 		clickOnSideTab("Access Control");
