@@ -1,4 +1,4 @@
-// LINT_TAG 16D10252CB1025C750B5DB24E0781C378CA8DFD69959780521CFB659E5126AE8
+// LINT_TAG 820A4713F0915D03CE94BE471028DE20BB312271336670F03DB84853A4B2F5C0
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -48,15 +48,14 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
         this.loadGrid();
     }
 
-
     loadGrid() {
         this.VoidDocumentListGridData = [];
         if (this.domain.VoidDocumentList) {
             this.VoidDocumentListGridData = this.domain.VoidDocumentList;
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.VoidDocumentListGridData.slice(),
-            paginate: false
+            "store":    this.VoidDocumentListGridData.slice(),
+            "paginate": false
         });
     }
 
@@ -71,14 +70,14 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -97,7 +96,7 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
                     e.component.selectRowsByIndexes(0);
                     self.dmVoidComplaintRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.dmVoidComplaintRowData) {
-                        this.domain.selectedVoidDocument = self.dmVoidComplaintRowData
+                        this.domain.selectedVoidDocument = self.dmVoidComplaintRowData;
                         this.domain.selectedVoidDocumentIndex = 0;
                     }
                 } else if (lastSelectedRow) {
@@ -139,62 +138,53 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
         };
         return gridConfig;
     }
-	
-	getListGridColumns ( lang, userData) {
+
+    getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'dmsn',
-                "caption":      lang.DM_NUMBER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmsn',
+                "caption":   lang.DM_NUMBER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'docTitle',
-                "caption":      lang.TITLE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'docTitle',
+                "caption":   lang.TITLE,
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmReferenceDoc',
-                "caption":      lang.DOCUMENT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmReferenceDoc',
+                "caption":   lang.DOCUMENT,
             },
             {
-                "alignment":    'center',
-                "dataField":    'documentIdentifier',
-                "caption":      lang.IDENTIFIER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'documentIdentifier',
+                "caption":   lang.IDENTIFIER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'docAuthor',
-                "caption":      lang.AUTHOR,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'docAuthor',
+                "caption":   lang.AUTHOR,
             },
             {
-                "alignment":    'center',
-                "dataField":    'owner',
-                "caption":      lang.OWNER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'owner',
+                "caption":   lang.OWNER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmTypeCode',
-                "caption":      lang.DM_TYPE_CODE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "caption":   lang.DM_TYPE_CODE,
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-            
+
         ];
         return columns;
     }
-
 }
 
 export default dmVoidDocumentListController;

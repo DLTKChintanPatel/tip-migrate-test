@@ -1,4 +1,4 @@
-// LINT_TAG 88CBAD58E0EE4759551D322F9DA065DD6AA1AA9B6E585A13B9EB47BC2A480969
+// LINT_TAG C3D0829E1E5AD7E9EBAC7A200139B15978EA9BD0A2682EDD3A464D6142BA69ED
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -353,7 +353,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 } else {
                     let newElementToAdd = angular.copy( selectedElements[i] );
-                    newElementToAdd.isRequired = 'T';
+                    if (newElementToAdd.elementType === 'sectionHeader') {
+                        newElementToAdd.isRequired = 'F';
+                    } else {
+                        newElementToAdd.isRequired = 'T';
+                    }
+                    
                     this.prepareElementToDisplay( newElementToAdd );
                     this.customDataCaptureView.push( newElementToAdd );
                     //Update the Piece Level grid

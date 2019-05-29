@@ -1,4 +1,4 @@
-// LINT_TAG 9FFD5D7685BFEB03E639B630B5AA63E97AA1FA13BB1421A53C88F878343611CB
+// LINT_TAG 20DDE8A869C0C668FA9B656C887ACAF214FBDBFA31E794FB4B0B812167711409
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6863,6 +6863,10 @@ class DataService {
 
     updatePersonnelToSkillRealtionByPrompt(params) {
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
+    }
+
+    getTmPmHistoryList(params) {
+        return this.doPut("tm/getTmPersonnelMasterHistory", params);
     }
 
     validateDocumentAttachment(params) {

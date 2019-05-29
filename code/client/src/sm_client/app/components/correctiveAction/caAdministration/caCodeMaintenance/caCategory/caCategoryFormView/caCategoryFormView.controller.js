@@ -1,10 +1,10 @@
-// LINT_TAG 7EF497BD72548BEC3DF2F452760E299FAC029296565D2D5F3BD47992FE5D2074
+// LINT_TAG 5216F940DD4AC98391582B5281811445C1DB40CC2CC33C1A5CF497EECF7F3CC6
 'use strict';
 import $log from 'hlog';
 import CACategoryController from './../caCategory.controller';
 
 class CACategoryFormViewController extends CACategoryController {
-    constructor(caCategoryFormViewService, dataService, $state, cacategorydomain, $stateParams, $q, $scope, $location,$compile, $timeout, cacategoryservice) {
+    constructor(caCategoryFormViewService, dataService, $state, cacategorydomain, $stateParams, $q, $scope, $location, $compile, $timeout, cacategoryservice) {
         super('caCategoryFormView', dataService, cacategorydomain, caCategoryFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
@@ -34,7 +34,7 @@ class CACategoryFormViewController extends CACategoryController {
                 this.springlogout();
             }
         });
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -44,9 +44,9 @@ class CACategoryFormViewController extends CACategoryController {
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.segmentRecord.caCategory === '' && self.segmentRecord.caCategory === null){
+            if (self.segmentRecord.caCategory === '' && self.segmentRecord.caCategory === null) {
                 let warningMessage = self.vari[0].PLEASE_ENTER_CATEGORY;
-                angular.element("#agWarningModal").modal("show");
+                angular.element("#warningModal").modal("show");
             } else {
                 self.saveFormData();
                 console.log('save: ' + 'caCategoryFormView');
@@ -72,23 +72,22 @@ class CACategoryFormViewController extends CACategoryController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
-                
             } else {
                 this.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
             }
         }
-        
+
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
             this.domain.createNewDisable = true;
@@ -97,32 +96,38 @@ class CACategoryFormViewController extends CACategoryController {
     }
 
     saveRecord(record) {
-        let idx = this.domain.caCategoryGridData.findIndex( function(elem) {
-            return (elem.caCategory == record.caCategory && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        params.isDeleted = false;
-        return this.dataService.saveCaCategoryData(params).then( data => {
-            $log.info("saveCaCategoryData:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.caCategoryGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.caCategoryGridData.length - 1;
+        return this.$q((resolve, reject) => {
+            let idx = this.domain.caCategoryGridData.findIndex(function (elem) {
+                return (elem.caCategory == record.caCategory && elem.businessUnit == record.businessUnit);
+            });
+            let done = false;
+            let params = angular.copy(record);
+            params.isDeleted = false;
+            this.dataService.saveCaCategoryData(params).then(data => {
+                $log.info("saveCaCategoryData:", data);
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningModal").modal("show");
+                    reject([]);
+                } else {
+                    done = data.data.success;
+                    if (done) {
+                        if (idx < 0) {
+                            let newrec = angular.copy(record);
+                            this.domain.caCategoryGridData.push(newrec);
+                            this.domain.currentSelectedRecord = newrec;
+                            this.domain.currentRecordIndex = this.domain.caCategoryGridData.length - 1;
+                        } else {
+                            this.domain.currentSelectedRecord = this.domain.caCategoryGridData[idx];
+                            angular.copy(record, this.domain.currentSelectedRecord);
+                            this.domain.currentRecordIndex = idx;
+                        }
+                        resolve([]);
                     } else {
-                        this.domain.currentSelectedRecord = this.domain.caCategoryGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
+                        reject([]);
                     }
                 }
-            }
+            });
         });
     }
 
@@ -147,13 +152,11 @@ class CACategoryFormViewController extends CACategoryController {
     }
 
     saveFormData() {
-        if (!this.segmentRecord.caCategory) {
-        } else {
+        if (this.segmentRecord.caCategory) {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
-            });
-    
+            }, () => {});
         }
     }
 
@@ -198,8 +201,6 @@ class CACategoryFormViewController extends CACategoryController {
         }
         return doLogout;
     }
-    
-  
 }
 
 export default CACategoryFormViewController;
