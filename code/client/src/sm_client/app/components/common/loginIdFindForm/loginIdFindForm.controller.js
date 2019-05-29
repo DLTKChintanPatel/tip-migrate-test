@@ -1,4 +1,4 @@
-// LINT_TAG B7E18CDE664759E2165EFE6B1639CE40AF8BCFBF290CC6808BABCC178E698152
+// LINT_TAG 401795EAAC7B86C5F0008D6BE7C67D8DD78C382C1E05ED9AC650298CB2F1CD90
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -9,12 +9,12 @@ import Enums from '../../common/enums';
 var parentScope = {};
 var multiSelect = false;
 
-class LoginIdFindFormController{
-	constructor($stateParams, $state, $q, $scope, $compile, dataService){
+class LoginIdFindFormController {
+    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
         this.name = 'loginIdFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.loginIdListGridContainer = 'loginIdListGridContainer'
+        this.loginIdListGridContainer = 'loginIdListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -22,171 +22,171 @@ class LoginIdFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.loginIdListGridConfig = this.getLoginIdListGridConfig();
         this.loginIdListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findLoginIdCodes(){
+    findLoginIdCodes() {
         angular.element('#findlogResult').trigger('click');
         this.loginIdListGridData = [];
-        let params ={
-            loginId: this.findForm.loginId,
-            departmentNumber: this.findForm.departmentNumber,
-            firstName: this.findForm.firstName,
-            lastName: this.findForm.lastName,
-            inspectionStamp: this.findForm.inspectionStamp,
-            countryCode: this.findForm.countryCode,
-            supervisor: this.findForm.supervisor,
-            securityGroup: this.findForm.securityGroup,
-            businessUnit: this.userData.businessUnit,
-        }
+        let params = {
+            "loginId":          this.findForm.loginId,
+            "departmentNumber": this.findForm.departmentNumber,
+            "firstName":        this.findForm.firstName,
+            "lastName":         this.findForm.lastName,
+            "inspectionStamp":  this.findForm.inspectionStamp,
+            "countryCode":      this.findForm.countryCode,
+            "supervisor":       this.findForm.supervisor,
+            "securityGroup":    this.findForm.securityGroup,
+            "businessUnit":     this.userData.businessUnit,
+        };
         this.dataService.getLoginIdList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#loginIdQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.loginIdListGridData = data.data.loginIdList;
-                if(!this.loginIdListGridData || !(this.loginIdListGridData.length > 0) ){
-                    this.isOKDisabled = true
+                if (!this.loginIdListGridData || !(this.loginIdListGridData.length > 0) ) {
+                    this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
             }
         });
     }
 
-    getLoginIdListGridConfig(){
+    getLoginIdListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'single' );
-            }  
+            }
             var dataGrid = getGridInstance(this.loginIdListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.loginIdRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.loginIdRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getLoginIdListGridColumns(lang){
+    getLoginIdListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: 'Login Id',
-                cellTemplate: (container, options) => {
-                    if(options.data.loginId) {
+                "alignment":    'center',
+                "dataField":    'loginId',
+                "caption":      'Login Id',
+                "cellTemplate": (container, options) => {
+                    if (options.data.loginId) {
                         container.append(`${options.data.loginId} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'firstName',
-                caption: 'First Name'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'lastName',
-                caption: 'Last Name'
             },
             {
-                alignment: 'center',
-                dataField: 'inspStamp',
-                caption: 'Inspection Stamp'
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   'First Name'
             },
             {
-                alignment: 'center',
-                dataField: 'phone',
-                caption: 'Phone Number'
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   'Last Name'
             },
             {
-                alignment: 'center',
-                dataField: 'phoneExtension',
-                caption: 'Phone Extension'
+                "alignment": 'center',
+                "dataField": 'inspStamp',
+                "caption":   'Inspection Stamp'
             },
             {
-                alignment: 'center',
-                dataField: 'email',
-                caption: 'Email Address'
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   'Phone Number'
             },
             {
-                alignment: 'center',
-                dataField: 'partBuyer',
-                caption: 'Buyer',
-                cellTemplate: (container, options) => {
-                    if(options.data.partBuyer) {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   'Phone Extension'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   'Email Address'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partBuyer',
+                "caption":      'Buyer',
+                "cellTemplate": (container, options) => {
+                    if (options.data.partBuyer) {
                         container.append(`${options.data.partBuyer} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'partPlanner',
-                caption: 'Planner',
-                cellTemplate: (container, options) => {
-                    if(options.data.partPlanner) {
+                "alignment":    'center',
+                "dataField":    'partPlanner',
+                "caption":      'Planner',
+                "cellTemplate": (container, options) => {
+                    if (options.data.partPlanner) {
                         container.append(`${options.data.partPlanner} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'deptNum',
-                caption: 'Department Number'
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   'Department Number'
             },
-            
+
         ];
         return columns;
     }
 
-    clickLoginIdOkFunction(){
+    clickLoginIdOkFunction() {
         let dataGrid = getGridInstance(this.loginIdListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.loginIdFindFormGridClickOK(selectedRows);
-        
     }
 
-    loginIdGridClickCancel(){
+    loginIdGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.loginIdRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.loginIdRowData = {};
     }
 
     drilldownLoginId(index) {
@@ -208,7 +208,7 @@ class LoginIdFindFormController{
             });
         }
     }
-    
+
     drilldownPlanner(index) {
         let datagrid = getGridInstance(this.loginIdListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
@@ -235,10 +235,9 @@ class LoginIdFindFormController{
             showInfoDrilldown( this, caption, params );
         }
     }
-
 }
 
-export function openLoginIdFindForm(pageScope, selectionModeMultiple){
+export function openLoginIdFindForm(pageScope, selectionModeMultiple) {
     angular.element('#findlogQuery').trigger('click');
     parentScope = pageScope;
 
@@ -251,7 +250,6 @@ export function openLoginIdFindForm(pageScope, selectionModeMultiple){
     } else {
         multiSelect = false;
     }
-    
 }
 
 export default LoginIdFindFormController;
