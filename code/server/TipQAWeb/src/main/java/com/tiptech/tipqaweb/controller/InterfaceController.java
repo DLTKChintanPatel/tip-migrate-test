@@ -1,4 +1,4 @@
-// LINT_TAG F0E9145B1259D7F01CA0F8644B894D300F97C4EF05D5D754561152BA72FAF0DC
+// LINT_TAG 10977CB8F9BE53806F83E0201762AF8C5AB738853DEBB56C6278BE46B65F277F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,9 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -19,7 +21,10 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceService;
+import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -43,6 +48,15 @@ public class InterfaceController {
     @Autowired
     private InterfaceService interfaceService;
 
+    @Autowired
+    private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+
+    @Autowired
+    private InterfaceToTipQaService interfaceToTipQaService;
+
+//    @Autowired
+//    ProcessAgentService processAgentService;
+    
     @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
     public @ResponseBody
     InterfaceProfileListResponseDTO getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
@@ -195,6 +209,93 @@ public class InterfaceController {
             logger.error(e.getMessage(), e);
             response = new AgentLogListResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/pushAgentLog", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO pushAgentLog(@RequestBody AgentLogDTO request) {
+        BaseDTO response = new BaseDTO();
+        long logId = 0L;
+        try {
+            if (request != null && request.validate()) {
+                logId = interfaceService.pushAgentLog(request, false);
+                if (logId > 0L) {
+                    response.setMessage("Log posted: " + logId);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+
+        }
+        catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }    
+
+    @RequestMapping(value = "/interface/pushAgentLogDetail", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO pushAgentLogDetail(@RequestBody AgentLogDTO request) {
+        BaseDTO response = new BaseDTO();
+        long logId = 0L;
+        try {
+            if (request != null && request.validate()) {
+                logId = interfaceService.pushAgentLog(request, true);
+                if (logId > 0L) {
+                    response.setMessage("Log posted: " + logId);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
+        }
+        catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }    
+
+    @RequestMapping(value = "/interface/processAgent", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO processAgent(@RequestBody AgentProcessRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null && request.validate() && (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()))) {
+                if (interfaceOracleToTipQaService.processAgent(request)) {
+                //if (processAgentService.processAgent(request)) {
+                    response.setMessage("processed Agent successfully!");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+                else {
+                    response.setMessage("Error processing agent " + request.getAgentType());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "/interface/processAgentToTipQa", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO processAgentToTipQa(@RequestBody AgentProcessRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null && request.validate()) {
+                if (interfaceToTipQaService.processAgent(request)) {
+                    response.setMessage("processed Agent successfully!");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+                else {
+                    response.setMessage("Error processing agent " + request.getAgentType());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
         }
         return response;
     }
