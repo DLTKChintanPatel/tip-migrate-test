@@ -1,4 +1,4 @@
-// LINT_TAG C430C5FCD13631E2B11B995674F9263488D9A5FB314DA407D76ABEAD903CDBC
+// LINT_TAG A0F19AEA7C7B2BC694CC98F4B4F8892A93D69655B824D020D4535239663C4A86
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -280,14 +280,16 @@ class AlternatePartFindFormController {
 }
 
 export function openAlternatePartFindForm(pageScope, param, scope) {
-    angular.element('#alternatePartQuery').modal('show');
-    angular.element('#alternatePartQueryTab').trigger('click');
     parentScope = pageScope;
     params.partNumber = param;
     childScope = scope;
-    ffo.setup();
+    //ffo.setup();
+
+    angular.element('#alternatePartQuery').modal('show');
+    angular.element('#alternatePartQueryTab').trigger('click');
+
     // if () {
-    openTab(event, 'findAlternatePartQuery');
+    //openTab(event, 'findAlternatePartQuery');
     // }
 
     // angular.element('#alternatePartQueryTab').trigger('click');
