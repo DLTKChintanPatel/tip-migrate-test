@@ -1,4 +1,4 @@
-// LINT_TAG A38F9500E699D8396854F70D53DD3B907E0DD9C56BF8C44EDAAF2F82AA337250
+// LINT_TAG BB85E1400A1D7C6229454C1A2C64CBA6EFC04F4505B29B78F5D92912A75665A4
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -4062,6 +4062,9 @@ class NcIdentificationController extends NonconformanceController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.ncRecord.ncProject = selectedRow[0].project;
+        if (selectedRow[0].contract) {
+            this.ncRecord.ncContract = selectedRow[0].contract;
+        }
     }
 
     openContractFindForm() {
@@ -4072,6 +4075,9 @@ class NcIdentificationController extends NonconformanceController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.ncRecord.ncContract = selectedRow[0].contract;
+        if (selectedRow[0].project) {
+            this.ncRecord.ncProject = selectedRow[0].project;
+        }
     }
 
     drilldownAuthor() {

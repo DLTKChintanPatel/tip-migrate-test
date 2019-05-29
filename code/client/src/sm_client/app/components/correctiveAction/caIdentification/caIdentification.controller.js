@@ -1,4 +1,4 @@
-// LINT_TAG 3C48D08CA5A99B718D811D63BF0B2A734FE2E18F5423965156E048083794C126
+// LINT_TAG 6D7294CDABEED03B370D394179E242C19595FF9118CA0E11A31437D1903D7BB7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2246,6 +2246,9 @@ class CaIdentificationController extends CorrectiveActionController {
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
         this.caRecord.caProject = projectRowData[0].project;
+        if (projectRowData[0].contract) {
+            this.caRecord.caContract = projectRowData[0].contract;
+        }
         this.dataModified();
     }
 
@@ -2304,6 +2307,9 @@ class CaIdentificationController extends CorrectiveActionController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.caRecord.caContract = selectedRow[0].contract;
+        if (selectedRow[0].project) {
+            this.caRecord.caProject = selectedRow[0].project;
+        }
         this.dataModified();
     }
 

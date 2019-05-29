@@ -231,7 +231,7 @@ class SerialAssignController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        gridConfig.height = 400;
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
@@ -1491,24 +1491,30 @@ class SerialAssignController extends ComponentController {
                         self.warningMessage = msg.replace( "%1%", data.data.messageText );
                         break;
                     }
-                    case 2:
+                    case 2: {
                         self.warningMessage = self.vari[0].SN_START_MATCH_PATTERN;
                         break;
-                    case 3:
+                    }
+                    case 3: {
                         self.warningMessage = self.vari[0].SN_END_MATCH_PATTERN;
                         break;
-                    case 4:
+                    }
+                    case 4: {
                         self.warningMessage = self.vari[0].SERIAL_ALREADY_EXISTS;
                         break;
-                    case 5:
+                    }
+                    case 5: {
                         self.warningMessage = data.data.message + " " + data.data.messageText;
                         break;
-                    case 6:
+                    }
+                    case 6: {
                         self.invalidSerialRangeMessage = self.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
-                    default:
+                    }
+                    default: {
                         self.warningMessage = data.data.message;
                         break;
+                }
                 }
                 self.focusId = 'ARM_StartSn';
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
@@ -2074,7 +2080,7 @@ class SerialAssignController extends ComponentController {
                         defer.reject( self.warningMessage );
                     } else {
                         this.softValidateReassignRowFunc = () => {
-                            this.validateReassignRow(row, defer, e); 
+                            this.validateReassignRow(row, defer, e);
                         };
                         this.softValidateReassignRow = true;
                         this.warningMessage = self.vari[0].THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE;
