@@ -40,8 +40,9 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}'
-                    ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"></div>&nbsp;
+                <input type="checkbox" ng-disabled="vm.disabledState.appliesToDmViewer" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"/>
+                <!-- <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}'
+                    ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"></div>&nbsp; -->
                 <label
                     ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}">
                     {{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
