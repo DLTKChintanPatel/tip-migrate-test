@@ -1,4 +1,13 @@
 <div id="">
+    <div class="row">
+        <div class="col-md-1 col-sm-1"></div>
+        <div class="col-md-11 col-sm-11">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.containerOpened"></div>&nbsp;<label
+                ng-attr-title="{{vm.vari[0].CONTAINER_OPENED}}">{{vm.vari[0].CONTAINER_OPENED}}</label>
+            </div>
+        </div>
+    </div>
     <div id="QueryParentId" class="white-bk">
         <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
     </div>
@@ -6,7 +15,7 @@
 </div>
 <div class="row">
     <div class='col-xs-12'>
-        <tipgrid
+        <tipgrid    
             gridcontainer="vm.inventoryMasterListGridContainer"
             gridconfig="vm.inventoryMasterListGridConfig"
             results="vm.domain.inventoryMasterListGridData"

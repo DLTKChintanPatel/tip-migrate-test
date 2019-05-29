@@ -1,8 +1,9 @@
 // LINT_TAG 21093AFC0259A1216AE6653890ADF77F090F5A8565F21F7AB9E1FB1A7486DF9C
 'use strict';
-import InventoryMasterController from './../inventoryMaster.controller';
-import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
+import InventoryMasterController from './../inventoryMaster.controller'
+import {openAssetNumberFindForm} from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import {openPoNumberFindForm} from "../../../common/poNumberFindForm/poNumberFindForm.controller";
+import {openWorkOrderFindForm} from "../../../common/workOrderFindForm/workOrderFindForm.controller";
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -22,6 +23,7 @@ class inventoryController extends InventoryMasterController {
 
         if (this.domain.newRecord) {
             self.record = {};
+            self.record.containerOpened = 'F';
             self.memoText = '';
             self.memoEdited = false;
             self.record.poReleaseNum = 0;
@@ -70,7 +72,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     disableField() {
-        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T';
+        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly;
     }
 
     showToolNumAsterisk() {
@@ -78,7 +80,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     allowShelfLifeExpirationDate() {
-        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T';
+        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T' && !this.domain.isScreenReadOnly;
     }
 
     getMemoText() {
@@ -264,6 +266,10 @@ class inventoryController extends InventoryMasterController {
             record.dateReceiverCompleted = new Date(record.dateReceiverCompleted);
         }
 
+        if (typeof record.dateContainerOpened === 'string') {
+            record.dateContainerOpened = new Date(record.dateContainerOpened);
+        }
+
         self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
     }
 
@@ -368,6 +374,19 @@ class inventoryController extends InventoryMasterController {
     clearFlags() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
+    }
+
+    openWorkOrderFindForm () {
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this);
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element("#WorkOrderFind").modal("hide");
+        this.record.workOrder = selectedRow.workOrder;
+        this.record.customerId = selectedRow.customerId;
+        this.record.project = selectedRow.project;
+        this.dataChanged();
     }
 }
 

@@ -10,7 +10,8 @@
                 <span class="required" ng-show="vm.domain.newRecord">*</span>
             </div>
             <div class="row">
-                <input id="lotCodeInput" class="form-control" capitalize="true" ng-disabled="!vm.domain.newRecord"
+                <input id="lotCodeInput" class="form-control" capitalize="true"
+                       ng-disabled="!vm.domain.newRecord || vm.isScreenReadOnly"
                        type="text"
                        ng-model="vm.record.lotCode" style="width:80%">
             </div>
@@ -25,10 +26,6 @@
                        ng-model="vm.record.container"
                        ng-disabled="vm.disableField()"
                        style="width:70%">
-                <button class="btn btn-default col-xs-2" ng-if="vm.record.lotCode && vm.domain.newRecord"
-                        ng-disabled="!vm.domain.newRecord"
-                        ng-click="vm.getNextContainerVal()" type="button"
-                        style="display:inline-block"><strong>#</strong></button>
             </div>
         </div>
         <div class="col-xs-4">
@@ -37,7 +34,8 @@
                 <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input id="toolNumInput"
+                       ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
                        style="width:80%"><span
                 ng-click="vm.openAssetNumberFindForm()"
@@ -49,14 +47,52 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
+                <label>{{vm.vari[0].WORK_ORDER}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly"
+                       type="text"
+                       ng-model="vm.record.workOrder" style="width:80%"><span
+                ng-click="vm.openWorkOrderFindForm()"
+                style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].PROJECT}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control col-xs-10" type="text" capitalize="true"
+                       ng-model="vm.record.project"
+                       ng-disabled="true"
+                       style="width:70%">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].CUSTOMER}}</label>
+            </div>
+            <div class="row">
+                <input
+                    ng-disabled="true" class="form-control" type="text" ng-model="vm.record.customerId" capitalize="true"
+                    style="width:80%">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <div class="row">
                 <label>{{vm.vari[0].PO_NUMBER}}</label>
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" id="poNumberInput"
-                       ng-change="vm.dataChanged()" class="form-control" type="text"
-                       ng-model="vm.record.poNumber"
-                       style="width:80%"><span
+                <input
+                    ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
+                    id="poNumberInput"
+                    ng-change="vm.dataChanged()" class="form-control" type="text"
+                    ng-model="vm.record.poNumber"
+                    style="width:80%"><span
                 ng-click="vm.openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -68,9 +104,11 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" class="form-control"
-                       ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
-                       style="width:80%">
+                <input
+                    ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
+                    class="form-control"
+                    ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
+                    style="width:80%">
             </div>
         </div>
         <div class="col-xs-4">
@@ -79,9 +117,10 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
-                       class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
-                       style="width:80%">
+                <input
+                    ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
+                    class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
+                    style="width:80%">
             </div>
         </div>
     </div>
@@ -210,7 +249,7 @@
                 <label>{{vm.vari[0].REQUALIFICATION_LIMIT}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" ng-disabled="!vm.domain.newRecord" type="number"
+                <input class="form-control" ng-disabled="true" type="number"
                        ng-model="vm.record.requalificationLimit" style="width:80%">
             </div>
         </div>
@@ -225,7 +264,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vm.vari[0].MSDS_NUMBER}}</label>
+                <label>{{vm.vari[0].SDS_NUMBER}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.msdsNumber"
@@ -241,7 +280,8 @@
                 <label>{{vm.vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate()" type="date" ng-model="vm.record.shelfLifeExpirationDate"
+                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate()" type="date"
+                       ng-model="vm.record.shelfLifeExpirationDate"
                        style="width:80%">
             </div>
         </div>
@@ -254,6 +294,8 @@
                        style="width:80%">
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-xs-4">
             <div class="row">
                 <label>{{vm.vari[0].REQUALIFICATIONS_PERFORMED}}</label>
@@ -262,6 +304,25 @@
                 <input class="form-control" ng-disabled="true" type="number"
                        ng-model="vm.record.requalificationPerformed"
                        style="width:80%">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].DATE_CONTAINER_OPENED}}</label>
+            </div>
+            <div class="row">
+                <input class="form-control" type="date"
+                       ng-model="vm.record.dateContainerOpened"
+                       ng-change="vm.dataChanged()"
+                       style="width:80%">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].CONTAINER_OPENED}}</label>
+                <input type="checkbox"
+                       class="ng-pristine ng-untouched ng-valid ng-empty" ng-change="vm.dataChanged()"
+                       ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.containerOpened">
             </div>
         </div>
     </div>
@@ -311,7 +372,8 @@
                 <label>{{vm.vari[0].CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input capitalize="true"
+                       ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.certificateNumber"
                        style="width:80%">
@@ -322,7 +384,8 @@
                 <label>{{vm.vari[0].PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input capitalize="true"
+                       ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || vm.domain.isScreenReadOnly"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.preReleaseNumber"
                        style="width:80%">
@@ -380,3 +443,4 @@
 <!--findforms-->
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
