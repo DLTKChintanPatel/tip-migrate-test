@@ -1,11 +1,11 @@
-// LINT_TAG 908259C5C1776F18D2AAFCF1097D97FDC13A9D77161B0E2CCDE1B4259946BA0B
+// LINT_TAG BA51F1F0DBFE09E12FB1C9F86D8D32CD594DE5E63E9544A71DEBA4ABEC4AD86A
 'use strict';
 import $log from 'hlog';
-import ManufacturerController from '../manufacturer.controller'
+import ManufacturerController from '../manufacturer.controller';
 import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 class ManufacturerFormViewController extends ManufacturerController {
     constructor(manufacturerFormViewService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerService) {
-        super("manufacturerFormView", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout)
+        super("manufacturerFormView", manufacturerService, dataService, $state, manufacturerDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,13 +15,13 @@ class ManufacturerFormViewController extends ManufacturerController {
         this.manufacturerService = manufacturerService;
         this.timeout = $timeout;
         let newManufacturerRecord = {
-            businessUnit: this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newManufacturerRecord)
+            this.changeRecordTo(newManufacturerRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -50,14 +50,14 @@ class ManufacturerFormViewController extends ManufacturerController {
         });
     }
 
-    isFieldReadOnly(){
-        return this.domain.screenReadOnly 
-                || (this.domain.newRecord == false 
+    isFieldReadOnly() {
+        return this.domain.screenReadOnly
+                || (this.domain.newRecord == false
                     && (this.objectIsEmpty(this.domain.currentSelectedRecord)
                         || this.domain.currentSelectedRecord.RStatus != 'A'
                         || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
-                        )
-                    );
+                    )
+                );
     }
 
     changeRecordTo(record) {
@@ -91,12 +91,12 @@ class ManufacturerFormViewController extends ManufacturerController {
             return;
         }
         let params = {
-            manufacturer: {
+            "manufacturer": {
                 ...this.record,
-                RStatus: this.domain.newRecord ? 'A' : this.record.RStatus
+                "RStatus": this.domain.newRecord ? 'A' : this.record.RStatus
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.manufacturerService.saveOrUpdateRecord(params).then(data => {
@@ -127,22 +127,22 @@ class ManufacturerFormViewController extends ManufacturerController {
                     this.clearDomainFlags();
                 }, 0);
             }
-        })
+        });
     }
 
     openCountryCodeFindForm() {
         angular.element('#countryCodeQuery').modal('show');
         openCountryCodeFindForm(this);
     }
-    
+
     countryCodeFindFormGridClickOK(data) {
         angular.element('#countryCodeQuery').modal('hide');
         this.record.country = data[0].countryCode;
         this.valueChanged();
     }
 
-    warningModalClickOK(){
-        if(this.focusId){
+    warningModalClickOK() {
+        if (this.focusId) {
             $('#' + this.focusId).focus();
             this.focusId = null;
         }
