@@ -1,4 +1,4 @@
-// LINT_TAG 75CD0BF020AC5E228C55BB95329B2A533C854E11DF1BFD3591DD3E70D3246CBA
+// LINT_TAG A2960175C9FFA0B73BADA0B9A6FF7FCBD7C9F735BADF4DDF2ABD65FB5521CEF4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -740,6 +740,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.planCode ) {
             this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
+            this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }
