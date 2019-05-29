@@ -1,4 +1,4 @@
-// LINT_TAG 206903ED5989880CC33A8CFBC15A2710DFF5757C27CCAC968B48D2DE7D1A82CD
+// LINT_TAG BA5E07572EA7D088C86B62EB67E8161DE780A58941193B733971096FB392E308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 /*
 import java.lang.annotation.Annotation;
 import javax.persistence.ColumnResult;
@@ -96,6 +97,22 @@ public class GCommCodeDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GCommCode commCodes = (GCommCode) cr.uniqueResult();   
         return commCodes;
+    }
+    
+    public GCommCode getCommodityCode(String businessUnit, String commodityCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCode.class);
+        cr.add(Restrictions.eq("commRefNum", commodityCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GCommCode commCode = (GCommCode) cr.uniqueResult();   
+        if (Objects.isNull(commCode)) {
+            commCode = new GCommCode();
+            commCode.setCommRefNum(commodityCode);
+            commCode.setBusinessUnit(businessUnit);
+            commCode.setRStatus("A");
+            commCode.setOpportunityCount(1);
+        }
+        return commCode;
     }
     
     public List<CommCodeLoginIdRelationDTO> getCommodityCodeToLoginIdRelationRecords(
@@ -472,7 +489,8 @@ public class GCommCodeDAO {
         return commCodes;
     }
     
-    public void updateSaveCommodityCode(GCommCode commCode, Boolean isNewRecord) throws Exception{
+    public Boolean updateSaveCommodityCode(GCommCode commCode, Boolean isNewRecord) throws Exception{
+        Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -489,6 +507,7 @@ public class GCommCodeDAO {
 
             tx.commit();
             session.close();
+            response = true;
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -496,5 +515,6 @@ public class GCommCodeDAO {
             session.close();
             throw e;
         }
+        return response;
     }
 }
