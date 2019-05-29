@@ -5,7 +5,7 @@
             <div class="col-md-6">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="toolNum">
                     </div>
@@ -13,9 +13,8 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtype" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="gtype">
-                        </span>
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtype" ng-change="vm.domain.recordIsEdited()" capitalize="true" id="gtype">
+                        
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -35,6 +34,8 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_EMP}}">{{vm.vari[0].IN_EMP}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.inEmployee" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="inEmployee">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            ng-click="vm.viewInfoDrilldown(vm.record.inEmployee, vm.vari[0].IN_EMP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -42,6 +43,8 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}">{{vm.vari[0].OUT_EMP}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployee" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="outEmployee">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            ng-click="vm.viewInfoDrilldown(vm.record.outEmployee, vm.vari[0].OUT_EMP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -49,10 +52,10 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP_SUPERVISOR}}">{{vm.vari[0].OUT_EMP_SUPERVISOR}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployeeSupervisor" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="outEmpSupervisor">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            ng-click="vm.viewInfoDrilldown(vm.record.outEmployeeSupervisor, vm.vari[0].OUT_EMP_SUPERVISOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
-    
-    
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
@@ -66,7 +69,7 @@
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
-                                <input type="Date" maxlength="20" class="form-control" ng-model="vm.record.dueDate" ng-change="vm.domain.recordIsEdited()"
+                                <input type="date" class="form-control" ng-model="vm.record.dueDate" ng-change="vm.domain.recordIsEdited()"
                                     id="dateOfExpectedReturn">
                             </div>
                         </div>
@@ -126,21 +129,21 @@
                                     id="parentToolNum">
                             </div>
                         </div>
+                    </fieldset>
                 </div>
-                </fieldset>
             </div>
             <!-- Right col-->
             <div class="col-md-6">
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_OUT}}">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.outDate" capitalize="true" id="outDate" ng-change="vm.domain.recordIsEdited()">
+                        <input type="text" class="form-control" ng-model="vm.record.outDate" id="outDate" ng-change="vm.domain.recordIsEdited()">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_IN}}">{{vm.vari[0].DATE_CHECKED_IN}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.inDate" capitalize="true" id="inDate" ng-change="vm.domain.recordIsEdited()">
+                        <input type="text" class="form-control" ng-model="vm.record.inDate" id="inDate" ng-change="vm.domain.recordIsEdited()">
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -167,17 +170,17 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                            <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.poNumber" capitalize="true" id="poNumber" ng-change="vm.domain.recordIsEdited()">
-                            </div>
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.record.poNumber" capitalize="true" id="poNumber" ng-change="vm.domain.recordIsEdited()">
                         </div>
-                        <div class="col-md-6">
-                                <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.record.lineNumber" capitalize="true" id="lineNumber" ng-change="vm.domain.recordIsEdited()">
-                                </div>
-                            </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.record.lineNumber" capitalize="true" id="lineNumber" ng-change="vm.domain.recordIsEdited()">
+                        </div>
+                    </div>
                 </fieldset>
                 <fieldset class="scheduler-border form-group">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSFERS}}">{{vm.vari[0].TRANSFERS}}</legend>
@@ -198,7 +201,6 @@
                         </div>
                     </div>
                 </fieldset>
-    
             </div>
         </div>
         <div class="row">
@@ -208,11 +210,7 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()"
-                                ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
-                                class="form-control-feedback">
-                                <i class="fa fa-ellipsis-v"></i>
-                            </span>
+                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.screenIsViewOnly">
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -288,3 +286,5 @@
             </div>
         </div>
     </div>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>

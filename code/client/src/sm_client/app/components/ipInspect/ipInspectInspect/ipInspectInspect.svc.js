@@ -1,4 +1,4 @@
-// LINT_TAG 5A9428FDA151FCBBDDB6E1F205C072DC1E4073E5A8F0AC2EAF619ACC42A3F2C8
+// LINT_TAG 64F0ABB7E809EA8B0EA90E865E1A71D3285E7330C43112A3137077AB88EC7645
 'use strict';
 import $log from 'hlog';
 
@@ -41,7 +41,7 @@ class ipInspectInspectService {
 
         if ( dupExits ) {
             validation.validated = false;
-            let message = lang.TOOL_ALREADY_ENTERED_ERROR
+            let message = lang.TOOL_ALREADY_ENTERED_ERROR;
             message = message.replace("%1%", toolNum);
             message = message.replace("%2%", criteriaRow.critCode);
             validation.message = message;
@@ -156,7 +156,7 @@ class ipInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'firstDate',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_OF_FIRST_ARTICLE_INSPECTION
             },
             // {
@@ -255,7 +255,7 @@ class ipInspectInspectService {
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
-                "dataType" : 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_COMPLETED
             },
             {

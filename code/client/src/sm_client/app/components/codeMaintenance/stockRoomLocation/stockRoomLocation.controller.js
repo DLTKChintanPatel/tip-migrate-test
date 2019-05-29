@@ -1,4 +1,4 @@
-// LINT_TAG AA6507AE6F1B8E7670FF05AE1664DC4447931C5C6C15ED7ADEA424B0F23F0071
+// LINT_TAG 3FA8825E5257249468C10FE26E2F4EC427E394B4D77E0515C2D68D9C123E5B7E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,12 +18,12 @@ class StockRoomLocationController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,27 +41,25 @@ class StockRoomLocationController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
     saveData(record) {
-
         let params = {
-            isNew: record.newRecord,
-            location: record.location,
-            locationDesc: record.locationDesc,
-            stockRoom: record.stockRoom,
-            gtype: record.gtype,
-            status:"A",
-            businessUnit: this.userData.businessUnit,
-            primaryGtLocationContact: record.primaryGtLocationContact ? record.primaryGtLocationContact : null,
-            secondaryGtLocationContact: record.secondaryGtLocationContact ? record.secondaryGtLocationContact : null,
-            alternateGtLocationContact: record.alternateGtLocationContact ? record.alternateGtLocationContact : null,
-        }
+            "isNew":                      record.newRecord,
+            "location":                   record.location,
+            "locationDesc":               record.locationDesc,
+            "stockRoom":                  record.stockRoom,
+            "gtype":                      record.gtype,
+            "status":                     "A",
+            "businessUnit":               this.userData.businessUnit,
+            "primaryGtLocationContact":   record.primaryGtLocationContact ? record.primaryGtLocationContact : null,
+            "secondaryGtLocationContact": record.secondaryGtLocationContact ? record.secondaryGtLocationContact : null,
+            "alternateGtLocationContact": record.alternateGtLocationContact ? record.alternateGtLocationContact : null,
+        };
         params.isNew = true;
         if (this.domain.currentSelectedRecord) {
             params.isNew = false;
@@ -85,49 +83,45 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            status : "I",
-            location:  this.domain.currentSelectedRecord.location,
-            locationDesc:  this.domain.currentSelectedRecord.locationDesc,
-            stockRoom:  this.domain.currentSelectedRecord.stockRoom,
-            gtype:  this.domain.currentSelectedRecord.gtype,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "status":       "I",
+            "location":     this.domain.currentSelectedRecord.location,
+            "locationDesc": this.domain.currentSelectedRecord.locationDesc,
+            "stockRoom":    this.domain.currentSelectedRecord.stockRoom,
+            "gtype":        this.domain.currentSelectedRecord.gtype,
 
-        }
-       
+        };
 
         this.deleteStockRoomLocation( params )
             .then( data => {
@@ -136,17 +130,17 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -155,18 +149,17 @@ class StockRoomLocationController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            status : "A",
-            location:  this.domain.currentSelectedRecord.location,
-            locationDesc:  this.domain.currentSelectedRecord.locationDesc,
-            stockRoom:  this.domain.currentSelectedRecord.stockRoom,
-            gtype:  this.domain.currentSelectedRecord.gtype,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "status":       "A",
+            "location":     this.domain.currentSelectedRecord.location,
+            "locationDesc": this.domain.currentSelectedRecord.locationDesc,
+            "stockRoom":    this.domain.currentSelectedRecord.stockRoom,
+            "gtype":        this.domain.currentSelectedRecord.gtype,
 
-        }
+        };
         this.deleteStockRoomLocation( params )
             .then( data => {
                 $log.info( 'deleteStockRoomLocation: ', data );
@@ -174,17 +167,17 @@ class StockRoomLocationController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessStockRoomLocation').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -234,15 +227,15 @@ class StockRoomLocationController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.stockroomlocation.stockroomlocationlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.stockroomlocation.stockroomlocationquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.stockroomlocation.stockroomlocationformview');
     }
 
@@ -255,7 +248,6 @@ class StockRoomLocationController extends CodeMaintenanceController {
             return null;
         }
     }
-   
 
     saveUpdateStockRoomLocation(params) {
         return this.dataService.saveUpdateStockRoomLocation(params).then(result => result.data);
@@ -263,7 +255,6 @@ class StockRoomLocationController extends CodeMaintenanceController {
     deleteStockRoomLocation(params) {
         return this.dataService.deleteStockRoomLocation(params).then(result => result.data);
     }
-
 }
 
 export default StockRoomLocationController;

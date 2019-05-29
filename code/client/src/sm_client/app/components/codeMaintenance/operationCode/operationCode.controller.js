@@ -1,4 +1,4 @@
-// LINT_TAG 2EADD6BA09A33B921833193DB4CB9F83B55E357D6B4569CC95B344BEC1C3AF7E
+// LINT_TAG 93B3031371550F667990A05B4C5A86E3A104C597ED91408780DBEA678859A997
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -129,6 +129,11 @@ class OperationCodeController extends ComponentController {
 
     createNewOperationCode() {
         this.opCodeScope.$broadcast('CREATE_OPERATION_CODE');
+    }
+
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element("#operationCodeDeleteWarningModel").modal("show");
     }
 
     deleteOperationCode() {

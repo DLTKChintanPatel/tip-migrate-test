@@ -1,4 +1,4 @@
-// LINT_TAG 41C4F92C50B6D6020BF9238EAE122872EC3CF36E6DDAEE2863B5B027E91DADFC
+// LINT_TAG E23789F0C287871367C2EA429929F4C8AE3E659A32B6FFF979F5E5E9DFD641EF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -20,7 +20,7 @@ class GTMasterController extends CodeMaintenanceController {
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        } else if(!$stateParams){
+        } else if (!$stateParams) {
             this.domain.viewOnly = !(this.getUserHasEditAccess());
         } else {
             this.domain.viewOnly = true;
@@ -43,7 +43,6 @@ class GTMasterController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     getUserHasEditAccess ( thisScope ) {
@@ -58,7 +57,7 @@ class GTMasterController extends CodeMaintenanceController {
 
     //     let params = record;
     //     params.isNew = this.domain.newRecord;
-        
+
     //     this.saveUpdateGTMaster(params)
     //     .then(data => {
     //         $log.info('saveUpdateGTMaster: ', data);
@@ -95,14 +94,13 @@ class GTMasterController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewSegment() {
         this.domain.createRecord();
         // this.getGtType().then(() => {    //TODO Remove
-            this.navToFormViewTab(true, {creationInitiated : true});
-            // this.segmentScope.$broadcast('CREATE_DATA');
+        this.navToFormViewTab(true, { "creationInitiated": true });
+        // this.segmentScope.$broadcast('CREATE_DATA');
         // })
     }
 
@@ -113,9 +111,9 @@ class GTMasterController extends CodeMaintenanceController {
 
     getGtType() {
         let params = {
-            gtType: this.userData.gtData.gtype,
-            businessUnit: this.userData.businessUnit
-        }
+            "gtType":       this.userData.gtData.gtype,
+            "businessUnit": this.userData.businessUnit
+        };
         var self = this;
         return this.dataService.getGtType(params)
             .then(data => {
@@ -132,10 +130,10 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     getAssetClassificationList() {
-        if(!this.domain.assetClassificationList) {
+        if (!this.domain.assetClassificationList) {
             let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.listAssetClassification( params )
                 .then( data => {
@@ -145,7 +143,7 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.assetClassificationList = data.gtToolClassList;
-                        this.domain.gtMaster.assetClassificationList = data.gtToolClassList
+                        this.domain.gtMaster.assetClassificationList = data.gtToolClassList;
                     }
                 } );
         } else {
@@ -154,10 +152,10 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     getAssetStatusList() {
-        if(!this.domain.assetStatusList) {
+        if (!this.domain.assetStatusList) {
             let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getAssetStatusList( params )
                 .then( data => {
@@ -167,7 +165,7 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.assetStatusList = data.statusList;
-                        this.domain.gtMaster.assetStatusList = data.statusList
+                        this.domain.gtMaster.assetStatusList = data.statusList;
                     }
                 } );
         } else {
@@ -176,10 +174,10 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     getFedSupplyCodeList() {
-        if(!this.domain.fedSupplyCodeList) {
+        if (!this.domain.fedSupplyCodeList) {
             let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.listFederalSupplyCode( params )
                 .then( data => {
@@ -189,7 +187,7 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
-                        this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList
+                        this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList;
                     }
                 } );
         } else {
@@ -198,10 +196,10 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     getFedSupplyClassificationList() {
-        if(!this.domain.fedSupplyClassificationList) {
+        if (!this.domain.fedSupplyClassificationList) {
             let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.listFederalSupplyClassification( params )
                 .then( data => {
@@ -211,19 +209,19 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
-                        this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList
+                        this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList;
                     }
                 } );
         } else {
             this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
         }
     }
-    
+
     getSecurityClassificationList() {
-        if(!this.domain.securityClassificationList) {
+        if (!this.domain.securityClassificationList) {
             let params = {
-                status: "A",
-                businessUnit: this.userData.businessUnit
+                "status":       "A",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.listIndustrialSecurityClassification( params )
                 .then( data => {
@@ -233,21 +231,20 @@ class GTMasterController extends CodeMaintenanceController {
                         angular.element('#warningMessGTMasterIdentification').modal('show');
                     } else {
                         this.domain.securityClassificationList = data.gtIndustrialSecClassList;
-                        this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList
+                        this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList;
                     }
                 } );
         } else {
             this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
         }
     }
-    
-    deleteSegment() {
 
+    deleteSegment() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            toolNum: this.domain.currentSelectedRecord.toolNum,
-            isDeleting: true
-        }
+            "businessUnit": this.userData.businessUnit,
+            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "isDeleting":   true
+        };
 
         this.deleteReactiveGtMaster(params)
             .then(data => {
@@ -276,12 +273,11 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-
         let params = {
-            businessUnit: this.userData.businessUnit,
-            toolNum: this.domain.currentSelectedRecord.toolNum,
-            isReactivating: true,
-        }
+            "businessUnit":   this.userData.businessUnit,
+            "toolNum":        this.domain.currentSelectedRecord.toolNum,
+            "isReactivating": true,
+        };
         this.deleteReactiveGtMaster(params)
             .then(data => {
                 $log.info('deleteReactiveGtMaster: ', data);
@@ -360,7 +356,7 @@ class GTMasterController extends CodeMaintenanceController {
     navToFormViewTab( forceReload, params ) {
         let pagePath = 'app.gtmaster.gtmasteridentification';
         if (forceReload) {
-            this.$state.go(pagePath, params, { reload: pagePath } );
+            this.$state.go(pagePath, params, { "reload": pagePath } );
         } else {
             this.$state.go(pagePath, params);
         }
@@ -407,11 +403,16 @@ class GTMasterController extends CodeMaintenanceController {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
-                        this.lookUpUIElementById[key].drawRedBorder = true;
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]) + '\n';
-                        if (this.focusId == "") {
-                            this.focusId = key;
+                        let item = this.lookUpUIElementById[key];
+                        if (item) {
+                            item.drawRedBorder = true;
+                            str = this.vari[0].ENTER_VALID_VARIABLE;
+                            errorMsg += str.replace("%1%", this.vari[0][item.displayLabelID]) + '\n';
+                            if (this.focusId == "") {
+                                this.focusId = key;
+                            }
+                        } else {
+                            errorMsg += str.replace("%1%", key) + '\n';
                         }
                     }
                 } else {
@@ -473,9 +474,9 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     saveGtMasterDataToDb(cleanup) {
-        if( this.domain.gtMaster && this.domain.gtMaster.gtStatusCode && this.domain.gtMaster.gtStatusCodeUpdated ) {
-            let notAllowdedTransaction = ['OC', 'OE', 'OS', 'TO', 'IC', 'IE', 'IS', 'TI'];
-            if(notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
+        if ( this.domain.gtMaster && this.domain.gtMaster.gtStatusCode && this.domain.gtMaster.gtStatusCodeUpdated ) {
+            let notAllowdedTransaction = [ 'OC', 'OE', 'OS', 'TO', 'IC', 'IE', 'IS', 'TI' ];
+            if (notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
                 this.warningMessage = this.vari[0].ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
                 this.focusId = 'gtStatusCode';
                 angular.element('#warningMessGTMasterIdentification').modal('show');
@@ -516,7 +517,7 @@ class GTMasterController extends CodeMaintenanceController {
                         $log.info('Received: ', data);
                         let message = data.data.message;
                         if (message) {
-                            if(message == "DUPLICATE_GTMASTER") {
+                            if (message == "DUPLICATE_GTMASTER") {
                                 this.focusId = 'toolNum';
                                 angular.element('#warningMessGTMasterIdentification').modal('show');
                             } else {
@@ -549,7 +550,6 @@ class GTMasterController extends CodeMaintenanceController {
         }
         return true;
     }
-
 }
 
 export default GTMasterController;

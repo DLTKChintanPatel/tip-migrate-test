@@ -1,0 +1,34 @@
+<div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+                <div class="col-md-3 col-sm-4">
+                    <label style="text-align: right">{{vm.vari[0].MOTD_IDENTIFIER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-4">
+                    <input type='text' ng-model="vm.domain.queryMotd" class="form-control" ></input>
+                </div>
+                <div class="pull-right flex-box">
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
+                </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-4">
+                <label style="text-align: right">{{vm.vari[0].DESCRIPTION}}</label>
+            </div>
+            <div class="col-md-3 col-sm-4">
+                <input type='text' ng-model="vm.domain.queryDesc" class="form-control" autocomplete="off" ></input>
+            </div>
+        </div>
+        <div class="row">
+            <div class='col-xs-12'>
+                <tipgrid gridcontainer="vm.motdGridContainer" gridconfig="vm.motdGridConfig"
+                    results="vm.domain.motdListGridData" stategenericname="vm.motdGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.motdGridContainer]" lang="vm.vari[0]"
+                    savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>

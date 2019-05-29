@@ -1,4 +1,4 @@
-// LINT_TAG 3CDFDA73CCE9A975A0DCFC93A973775ABBB77FF4AE0E7501A4179A53315CF4B4
+// LINT_TAG 73AB54F9BE247F499982B072DC33C09924230E1A7652109198961A1D2184C4C
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -11,7 +11,7 @@ import {
 
 class ChTypeRelProcessReportTypeController extends ChTypeController {
     constructor(chTypeRelProcessReportTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, chTypeService, messageDialogBoxService) {
-        super("chTypeRelProcessReportType", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chTypeRelProcessReportType", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.chTypeRelProcessReportTypeService = chTypeRelProcessReportTypeService;
         let self = this;
@@ -22,11 +22,11 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
         this.gridContainer = this.enums.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_CONTAINER;
         this.gridGenericName = this.enums.CH_TYPE_REL_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME;
         this.processRepeortTypes = [];
-        this.scope.$on('CH_SHOW_HISTORY_CHANGED',function(event,arg){
+        this.scope.$on('CH_SHOW_HISTORY_CHANGED', function(event, arg) {
             self.setRelationTabAccess();
         });
-        this.scope.$on('CH_TYPE_RECORD_CHANGED',function(event,arg){
-            if(!self.domain.showHistory) {
+        this.scope.$on('CH_TYPE_RECORD_CHANGED', function(event, arg) {
+            if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
             }
         });
@@ -35,7 +35,7 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -43,40 +43,40 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
     }
 
     loadGridData() {
-        if(this.processRepeortTypes.length < 1) {
+        if (this.processRepeortTypes.length < 1) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.chTypeRelProcessReportTypeService.getChProcessReportList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.processRepeortTypes = data.chProcessReportList.map(item => item.chRptType);
                     this.gridConfig = this.getGridConfig();
                 }
-            })
+            });
         } else {
             this.gridConfig = this.getGridConfig();
         }
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
-                chType: this.domain.currentSelectedRecord.chType,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "chType":       this.domain.currentSelectedRecord.chType,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.chTypeRelProcessReportTypeService.getChTypeToProcessReportTypeList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.chTypeRptTypeRelList != null) {
+                    if (data.chTypeRptTypeRelList != null) {
                         this.gridData = data.chTypeRptTypeRelList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -87,23 +87,23 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes(0);
-                    self.selectedRelation = e.component.getSelectedRowsData()[0]
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else {
                     e.component.selectRows(self.selectedRelation, false);
                 }
@@ -112,41 +112,49 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
 
         gridConfig.onCellClick = (e) => {
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRelation = e.data;
                 }
             }
             e.component.selectRows(self.selectedRelation, false);
-            if(self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("chRptType", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("chRptType", "allowEditing", true);
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(self.selectedRelation, false);
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         };
-        
+
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if(self.domain.relationDataEdited == false) {
+            if (self.domain.relationDataEdited == false) {
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             }
             if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
                 e.cancel = true;
             }
         };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            e.editorOptions.onValueChanged = function (args) {
+                if ( e.dataField == "chRptType" ) {
+                    e.row.data.chRptType = args.value;
+                }
+            };
+        };
 
         gridConfig.onRowUpdated = (row) => {
             self.domain.relationDataEdited = true;
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -160,9 +168,9 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            chType: this.domain.currentSelectedRecord.chType,
-            businessUnit: this.userData.businessUnit
-        }
+            "chType":       this.domain.currentSelectedRecord.chType,
+            "businessUnit": this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         let index = this.gridData.length - 1;
@@ -171,10 +179,10 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
-                this.selectedRelation =this.gridData[0];
+            if (this.gridData.length > 0) {
+                this.selectedRelation = this.gridData[0];
             }
         } else {
             let index = this.gridData.indexOf(this.selectedRelation);
@@ -186,27 +194,33 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
     }
 
     saveRelationChanges() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
         let params = {
-            chTypeRptTypeRel: this.selectedRelation,
-            businessUnit: this.userData.businessUnit
+            "chTypeRptTypeRel": selectedRows[0],
+            "businessUnit":     this.userData.businessUnit
         };
 
-        if(params.chTypeRptTypeRel.chRptType) {
-            if(this.gridData.map(item => {return item.chRptType}).indexOf(this.selectedRelation.chRptType) == this.gridData.map(item => {return item.chRptType}).lastIndexOf(this.selectedRelation.chRptType)) {
+        if (params.chTypeRptTypeRel.chRptType) {
+            if (this.gridData.map(item => {
+                return item.chRptType;
+            }).indexOf(this.selectedRelation.chRptType) == this.gridData.map(item => {
+                return item.chRptType;
+            }).lastIndexOf(this.selectedRelation.chRptType)) {
                 this.chTypeRelProcessReportTypeService.saveUpdateChTypeToProcessReportType(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
-                        if(index != -1) {
+                        if (index != -1) {
                             this.selectedRelation = data.chTypeRptTypeRel;
                             this.gridData[index] = this.selectedRelation;
                         }
                         this.isCreatingNewRelation = false;
                         this.domain.relationDataEdited = false;
                     }
-                })
+                });
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_PROCESS_REPORT_TYPE_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -219,36 +233,35 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            chTypeRptTypeRel: this.selectedRelation,
-            businessUnit: this.userData.businessUnit
-        }
+            "chTypeRptTypeRel": this.selectedRelation,
+            "businessUnit":     this.userData.businessUnit
+        };
 
         this.chTypeRelProcessReportTypeService.deleteChTypeToProcessReportType(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
+                if (this.gridData.length > 0) {
                     this.selectedRelation = this.gridData[0];
                 } else {
                     this.selectedRelation = {};

@@ -1,4 +1,4 @@
-// LINT_TAG 6BBC7F98A6F56F4E2253973A374B4FCF60D61430259C4A68CF092A284AF8BA3
+// LINT_TAG 379596376C99956C07A78521B7263209916AD8870FFF164B6AB04D4DEDB5103C
 'use strict';
 
 import $log from 'hlog';
@@ -27,13 +27,13 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
 
         // CLEAR UNSAVED CHANGES ON PAGE CHANGE
         this.domain.currentInputField = {
-            parentWorkOrder: "",
-            childWorkOrder: ""
-        }
+            "parentWorkOrder": "",
+            "childWorkOrder":  ""
+        };
         this.domain.currentBuffer = [];
 
         let self = this;
-
+        this.reLoadData();
         this.Scope.$on('TCM_WORK_ORDER_RECORD_CHANGED', function(evt, arg) {
             self.reLoadData();
             self.changeSelectedRow();
@@ -53,19 +53,23 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
 
     loadData() {
         let params = {
-            rStatus: 'A',
-            parentWorkOrder: this.domain.currentInputField.parentWorkOrder
+            "rStatus":         'A',
+            "parentWorkOrder": this.domain.currentInputField.parentWorkOrder
         };
         this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params)
             .then(data => {
                 if (data.message === null) {
-                    this.domain.originalGridData = data.data;
+                    if (data.data != null) {
+                        this.domain.originalGridData = data.data;
+                    } else {
+                        this.domain.originalGridData = [];
+                    }
                     // check if there is any data in buffer
                     // if there is then add to originalGridData
                     if (this.domain.currentBuffer.length > 0) {
                         let newRecords = this.domain.currentBuffer.filter(function (item) {
                             return item.meta.intent === 'C';
-                        })
+                        });
                         this.domain.originalGridData = this.domain.originalGridData.concat(newRecords);
                     }
                     this.tcmWorkOrderGridData = this.domain.originalGridData;
@@ -85,8 +89,8 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         }
         this.tcmWorkOrderGridConfig = this.listGetGridConfig(this);
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
             this.domain.setBrowseModeButtonState();
@@ -96,55 +100,55 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
     listGetGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = [{
-                                alignment: 'center',
-                                dataField: 'parentWorkOrder',
-                                caption: self.vari[0].PARENT_WORK_ORDER,
-                                allowEditing: false
-                            },
-                            {
-                                alignment: 'center',
-                                dataField: 'childWorkOrder',
-                                caption: self.vari[0].CHILD_WORK_ORDER
-                            },
-                            {
-                                alignment: 'center',
-                                dataField: 'desc',
-                                caption: self.vari[0].DESCRIPTION
-                            },
-                            {
-                                alignment: 'center',
-                                dataField: 'partNumber',
-                                caption: self.vari[0].PART_NUMBER
-                            },
-                            {
-                                alignment: 'center',
-                                dataField: 'orderQuantity',
-                                caption: self.vari[0].ORDER_QUANTITY
-                            },
-                            {
-                                alignment: 'center',
-                                dataField: 'dateReleased',
-                                caption: self.vari[0].DATE_RELEASED
-                            },
-                            {
-                                alignment: 'center',
-                                dataField: 'dateScheduled',
-                                caption: self.vari[0].DATE_SCHEDULED
-                            }
-                            ];
+        gridConfig.columns = [ {
+            "alignment":    'center',
+            "dataField":    'parentWorkOrder',
+            "caption":      self.vari[0].PARENT_WORK_ORDER,
+            "allowEditing": false
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'childWorkOrder',
+            "caption":   self.vari[0].CHILD_WORK_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'desc',
+            "caption":   self.vari[0].DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption":   self.vari[0].PART_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'orderQuantity',
+            "caption":   self.vari[0].ORDER_QUANTITY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateReleased',
+            "caption":   self.vari[0].DATE_RELEASED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateScheduled',
+            "caption":   self.vari[0].DATE_SCHEDULED
+        }
+        ];
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 500
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -180,7 +184,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
                         });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -188,14 +192,14 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
                 let selectedRows = e.selectedRowKeys;
                 e.component.deselectRows(selectedRows);
             }
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (this.domain.mode == this.enums.FROM_MODE_NEW) {
                 return;
             }
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.currentTcmWorkOrderGridResults.indexOf(e.data);
 
             // update input field here because onSelectionChanged is fired before onRowClick.
@@ -208,21 +212,21 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             if (gridDoubleClick(e)) {
                 $log.info(e);
             }
-        }
+        };
 
         gridConfig.onRowInserted = (e) => {
             let newRowData = e.data;
             $log.info(newRowData);
-        }
+        };
         gridConfig.onRowUpdated = (e) => {
             $log.info("Row Updated", e);
-        }
+        };
         gridConfig.onRowRemoved = (e) => {
             $log.info("Row Deleted", e);
-        }
+        };
         gridConfig.onInitNewRow = (e) => {
             $log.info('New row initiated');
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.tcmWorkOrderGridContainer, self.tcmWorkOrderGridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

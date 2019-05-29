@@ -1,4 +1,4 @@
-// LINT_TAG 29EA9F355A48CA7811D88F9CC594FE5B7A541660784AC4481E9DB8EACD56D599
+// LINT_TAG BF7E62A5F0B5C5151B93A5DE77597BC58458C2989084652345B73321DEA71524
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.cont
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -134,6 +135,16 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         if (partNumberSelectedRows.length > 0) {
             this.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
         }
+    }
+
+    openRouteCodeFindForm() {
+        angular.element('#routeCodeQuery').modal('show');
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCode) {
+        angular.element('#routeCodeQuery').modal('hide');
+        this.specificInstructionQuery.routeCode = routeCode.routeCode;
     }
 
     openOperationFindForm() {

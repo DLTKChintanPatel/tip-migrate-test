@@ -1,13 +1,13 @@
-// LINT_TAG 36669021988D8C16E5C218F4371726ADF196C916E6F28D76C28887E8045A7098
+// LINT_TAG 5E5E4C3C6C4AA58933F44D2C3C09152EA06C09D30B240EBBCD9FAC45511E6076
 'use strict';
 import $log from 'hlog';
-import IntervalTypeController from '../intervalType.controller'
+import IntervalTypeController from '../intervalType.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class IntervalTypeListController extends IntervalTypeController {
     constructor(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, $location, $timeout, intervaltypeservice) {
-        super(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope)
+        super(intervalTypeListService, dataService, $state, intervaltypedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -24,8 +24,8 @@ class IntervalTypeListController extends IntervalTypeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -35,10 +35,9 @@ class IntervalTypeListController extends IntervalTypeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -52,14 +51,14 @@ class IntervalTypeListController extends IntervalTypeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -67,14 +66,14 @@ class IntervalTypeListController extends IntervalTypeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -87,51 +86,60 @@ class IntervalTypeListController extends IntervalTypeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-                dataField: 'intervalType',
-                caption: lang.INTERVAL_TYPE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'intervalDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'intervalType',
+                "caption":   lang.INTERVAL_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'intervalDesc',
+                "caption":   lang.DESCRIPTION
 
-           },
+            },
 
-           {            
-            alignment: 'center',
-                dataField: 'alwInterQtyCheckInUpdate',
-                caption: lang.ALW_CUR_INTR_CHK_SCR,
-                calculateCellValue: function (data) {
+            {
+                "alignment":          'center',
+                "dataField":          'alwInterQtyCheckInUpdate',
+                "caption":            lang.ALW_CUR_INTR_CHK_SCR,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.alwInterQtyCheckInUpdate == 'T' || data.alwInterQtyCheckInUpdate == true) ? true : false;
                     return cellvalue;
+                },
+
             },
-
-           },
-
-            {            
-                alignment: 'center',
-                dataField: 'alwInterQtyPmUpdate',
-                caption: lang.ALW_CUR_INTR_PM_SCR ,
-                calculateCellValue: function (data) {
+            {
+                "alignment":          'center',
+                "dataField":          'alwInterQtyPmUpdate',
+                "caption":            lang.ALW_CUR_INTR_PM_SCR,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.alwInterQtyPmUpdate == 'T' || data.alwInterQtyPmUpdate == true) ? true : false;
                     return cellvalue;
+                },
             },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
 
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
 
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default IntervalTypeListController;

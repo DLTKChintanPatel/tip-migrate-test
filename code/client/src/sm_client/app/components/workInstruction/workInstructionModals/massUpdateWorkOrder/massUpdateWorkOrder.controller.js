@@ -1,4 +1,4 @@
-// LINT_TAG FE7CF57F81C4FEE11542D3E34C3FF384375F146B5AC49D93013F2BEB89478419
+// LINT_TAG C46FF037B22413B215A0F3BD9B5B97DB86E08E59BB3775B2EB15139D90EE414D
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -9,7 +9,7 @@ let childScope = {};
 let parentScope = {};
 class MassUpdateWorkOrderController {
     constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
-        this.dataService = dataService
+        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
@@ -24,14 +24,14 @@ class MassUpdateWorkOrderController {
     getSpecificInstructions() {
         let request = {
             "operationCode": this.currentStep.operationCode,
-            "partNumber": this.currentWorkOrder.partNumber,
-            "partRevision": this.currentWorkOrder.partRevision,
-            "workOrder": this.currentStep.workOrder,
-            "stepOrder": this.currentStep.stepOrder,
-            "subStepOrder": this.currentStep.stepOrderSub,
-            "routeCode": this.currentWorkOrder.templateRouteCodeUsed,
-            "routeNumber": this.currentWorkOrder.templateRouteNumberUsed,
-            "businessUnit": this.userData.businessUnit
+            "partNumber":    this.currentWorkOrder.partNumber,
+            "partRevision":  this.currentWorkOrder.partRevision,
+            "workOrder":     this.currentStep.workOrder,
+            "stepOrder":     this.currentStep.stepOrder,
+            "subStepOrder":  this.currentStep.stepOrderSub,
+            "routeCode":     this.currentWorkOrder.templateRouteCodeUsed,
+            "routeNumber":   this.currentWorkOrder.templateRouteNumberUsed,
+            "businessUnit":  this.userData.businessUnit
         };
 
         this.dataService.getSFEInstructionData(request).then(result => result.data)
@@ -58,30 +58,30 @@ class MassUpdateWorkOrderController {
 
     setAttachment() {
         this.attachmentSettings = {
-            "isViewOnly": true,
-            "moduleType": "SN",
+            "isViewOnly":          true,
+            "moduleType":          "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "attachmentGrpList": null,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "attachmentGrpList":   null,
+            "viewingDoc":          false
         };
     }
 
     setStepOrderAttachment(grp, businessUnit) {
         this.stepOrderAttachmentSettings = {
-            "isViewOnly": true,
-            "moduleType": "G",
+            "isViewOnly":          true,
+            "moduleType":          "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": businessUnit,
-            "attachmentGrp": grp,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        businessUnit,
+            "attachmentGrp":       grp,
+            "viewingDoc":          false,
         };
     }
 
@@ -106,8 +106,8 @@ class MassUpdateWorkOrderController {
             "dataSource": 'vm.results'
         };
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: true
+            "mode":          'cell',
+            "allowUpdating": true
         };
         let superContentReady = gridConfig.onContentReady;
         // gridConfig.onContentReady = (e) => {
@@ -138,10 +138,10 @@ class MassUpdateWorkOrderController {
 
     loadWorkOrder() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            stepOrder: this.specificInstruction.stepOrder,
-            stepOrderSub: this.specificInstruction.stepOrderSub,
-            operationCode: this.specificInstruction.operationCode,
+            "businessUnit":  this.userData.businessUnit,
+            "stepOrder":     this.specificInstruction.stepOrder,
+            "stepOrderSub":  this.specificInstruction.stepOrderSub,
+            "operationCode": this.specificInstruction.operationCode,
         };
         return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
             .then(data => {
@@ -152,7 +152,7 @@ class MassUpdateWorkOrderController {
                         row.selected = false;
                         row.updated = false;
                         return row;
-                    }).sort((a,b) => a.workOrder < b.workOrder ? -1 : 1);
+                    }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
                     this.lowerGridData = [];
                     this.upperToLowerMap = {};
                 }
@@ -164,12 +164,12 @@ class MassUpdateWorkOrderController {
             this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
         } else {
             let params = {
-                workOrder: this.currentWorkOrder.workOrder,
-                stepOrder: this.specificInstruction.stepOrder,
-                stepOrderSub: this.specificInstruction.stepOrderSub,
-                routeRev: this.currentWorkOrder.routeRev,
-                operationCode: this.specificInstruction.operationCode,
-                businessUnit: this.userData.businessUnit
+                "workOrder":     this.currentWorkOrder.workOrder,
+                "stepOrder":     this.specificInstruction.stepOrder,
+                "stepOrderSub":  this.specificInstruction.stepOrderSub,
+                "routeRev":      this.currentWorkOrder.routeRev,
+                "operationCode": this.specificInstruction.operationCode,
+                "businessUnit":  this.userData.businessUnit
             };
             this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
@@ -235,9 +235,9 @@ class MassUpdateWorkOrderController {
                 }, 0);
             } else {
                 let params = {
-                    "moduleType": "G",
-                    "rStatus": "A",
-                    "mtsn": mtsn,
+                    "moduleType":   "G",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
                     "businessUnit": businessUnit
                 };
                 this.dataService.getMemo(params).then(result => result.data)
@@ -259,201 +259,201 @@ class MassUpdateWorkOrderController {
     }
 
     getWorkOrderGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'selected',
-                caption: lang.SELECTED,
-                dataType: 'boolean',
-                allowEditing: true
-            },
-            {
-                alignment: 'center',
-                dataField: 'updated',
-                caption: lang.UPDATED,
-                dataType: 'boolean',
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'orderQty',
-                caption: lang.ORDER_QTY,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'workOrderStatus',
-                caption: lang.WO_STATUS,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'jobdate',
-                caption: lang.DATE_RELEASED,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'schCompleteDate',
-                caption: lang.DATE_COMPLETE_SCHED,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'planner',
-                caption: lang.PLANNER,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'customerId',
-                caption: lang.CUSTOMER,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'templateRouteCodeUsed',
-                caption: lang.ROUTING_TEMPLATE_USED,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'templateRouteRevUsed',
-                caption: lang.ROUTE_TEMPLATE_REV,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'woRoutingTemplateRev',
-                caption: lang.WO_TEMPLATE_REV,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false
-            },
+        let columns = [ {
+            "alignment":    'center',
+            "dataField":    'selected',
+            "caption":      lang.SELECTED,
+            "dataType":     'boolean',
+            "allowEditing": true
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'updated',
+            "caption":      lang.UPDATED,
+            "dataType":     'boolean',
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'workOrder',
+            "caption":      lang.WORK_ORDER,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'partNumber',
+            "caption":      lang.PART_NUMBER,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'partRevision',
+            "caption":      lang.PART_REVISION,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'orderQty',
+            "caption":      lang.ORDER_QTY,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'workOrderStatus',
+            "caption":      lang.WO_STATUS,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'project',
+            "caption":      lang.PROJECT,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'jobdate',
+            "caption":      lang.DATE_RELEASED,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'schCompleteDate',
+            "caption":      lang.DATE_COMPLETE_SCHED,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'planner',
+            "caption":      lang.PLANNER,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'customerId',
+            "caption":      lang.CUSTOMER,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'templateRouteCodeUsed',
+            "caption":      lang.ROUTING_TEMPLATE_USED,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'templateRouteRevUsed',
+            "caption":      lang.ROUTE_TEMPLATE_REV,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'woRoutingTemplateRev',
+            "caption":      lang.WO_TEMPLATE_REV,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'productGroup',
+            "caption":      lang.PRODUCT_GROUP,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "dataField":    'businessUnit',
+            "caption":      lang.BUSINESS_UNIT,
+            "allowEditing": false
+        },
         ];
         return columns;
     }
 
     getWorkOrderOperationStepsColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
-            },
-            {
-                alignment: 'center',
-                dataField: 'stepOrderDesc',
-                caption: lang.STEP_ORDER_DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
-            },
-            {
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'operationStatus',
-                caption: lang.OPERATION_STATUS,
-                cellTemplate: function (container, options) {
-                    container[0].innerText = options.data.operationStatus;
-                    if (options.data.operationStatus == 'W') {
-                        container.addClass('tip-light-blue-background');
-                    } else if (options.data.operationStatus == 'S') {
-                        container.addClass('tip-yellow-background');
-                    } else if (options.data.operationStatus == 'C') {
-                        container.addClass('tip-green-background');
-                    }
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'stepOrder',
+            "caption":   lang.STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderDesc',
+            "caption":   lang.STEP_ORDER_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderSub',
+            "caption":   lang.SUB_STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationCode',
+            "caption":   lang.OPERATION_CODE
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'operationStatus',
+            "caption":      lang.OPERATION_STATUS,
+            "cellTemplate": function (container, options) {
+                container[0].innerText = options.data.operationStatus;
+                if (options.data.operationStatus == 'W') {
+                    container.addClass('tip-light-blue-background');
+                } else if (options.data.operationStatus == 'S') {
+                    container.addClass('tip-yellow-background');
+                } else if (options.data.operationStatus == 'C') {
+                    container.addClass('tip-green-background');
                 }
+            }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'launchExternalType',
+            "caption":   lang.OPERATION_METHOD
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'qtyAccepted',
+            "caption":   lang.ACCEPTED_QTY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'qtyScrap',
+            "caption":   lang.SCRAPPED_QTY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'qtyNcr',
+            "caption":   lang.NCR_QTY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'qtyMfg',
+            "caption":   lang.MFG_COMPLETION_QTY
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'launchExternalType',
-                caption: lang.OPERATION_METHOD
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'qtyAccepted',
-                caption: lang.ACCEPTED_QTY
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'qtyScrap',
-                caption: lang.SCRAPPED_QTY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'opcodeRevision',
+            "caption":   lang.OPERATION_CODE_REVISION,
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'preventIfPriorInComplete',
+            "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'qtyNcr',
-                caption: lang.NCR_QTY
-            },
-            {
-                alignment: 'center',
-                dataField: 'qtyMfg',
-                caption: lang.MFG_COMPLETION_QTY
-            },
-            {
-                alignment: 'center',
-                dataField: 'opControlInspection',
-                caption: lang.INSPECTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'opControlManufacturing',
-                caption: lang.MANUFACTURING,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'opControlOsp',
-                caption: lang.OSP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'opcodeRevision',
-                caption: lang.OPERATION_CODE_REVISION,
-            },
-            {
-                alignment: 'center',
-                dataField: 'preventIfPriorInComplete',
-                caption: lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true)? true: false;
-                    return cellvalue;
-                },
-            },
+        },
         ];
         return columns;
     }
@@ -496,9 +496,9 @@ class MassUpdateWorkOrderController {
     applyUpdates() {
         let selectedRows = this.upperGridData.filter(row => row.selected == true);
         let params = {
-            workOrderList: selectedRows,
-            specificInstruction: this.specificInstruction,
-            businessUnit: this.userData.businessUnit
+            "workOrderList":       selectedRows,
+            "specificInstruction": this.specificInstruction,
+            "businessUnit":        this.userData.businessUnit
         };
         this.dataService.massUpdateWorkInstructionForWorkOrder(params).then(result => result.data)
             .then(data => {
@@ -521,7 +521,6 @@ class MassUpdateWorkOrderController {
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
-
 }
 
 export function openMassUpdateWorkOrder(pageScope, specificInstruction) {

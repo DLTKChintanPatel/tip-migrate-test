@@ -1,11 +1,11 @@
-// LINT_TAG AE71FBC074714A84296A8AC2D7CB76FDF3DB061F2F2E1BF3395691BE0AA98AEE
+// LINT_TAG E40A51066369DECA02F693F1D7F34C4D35268F025CF05B52B5AD77EB1A892770
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class SourceInspectionDomain {
-    constructor(){
-        AP.set(this,{});
+    constructor() {
+        AP.set(this, {});
         this.siResults = [];
         this.siAuth = {};
         this.vendorDetail = {};
@@ -29,13 +29,16 @@ class SourceInspectionDomain {
         this.selectedListRow = null;
         this.siConfig = null;
         this.enablePurchaseDetail = false;
-        
+        this.createFlag = false;
+        this.deleteFlag = false;
+        this.saveFlag = false;
+        this.cancelFlag = false;
     }
-     /* MUST BE JSON/OBJECT */
-     addSiData(siData){
-        AP.set(this,angular.merge(AP.get(this),siData));
+    /* MUST BE JSON/OBJECT */
+    addSiData(siData) {
+        AP.set(this, angular.merge(AP.get(this), siData));
 
-        if(this.dateInspected){
+        if (this.dateInspected) {
             $log.info('dateINspected set on riDomain');
             //this.dateInspectedAsDate = new Date(this.dateInspected);
         }
@@ -51,122 +54,126 @@ class SourceInspectionDomain {
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
-        this.highestLetter ='';
+        this.highestLetter = '';
+        this.createFlag = false;
+        this.deleteFlag = false;
+        this.saveFlag = false;
+        this.cancelFlag = false;
     }
 
-    getSiData(){
+    getSiData() {
         return AP.get(this);
     }
 
-    get risn(){
+    get risn() {
         return this.getSiData()['risn'];
     }
 
-    get inspStatus(){
+    get inspStatus() {
         return this.getSiData()['inspStatus'];
     }
 
-    get lotQty(){
+    get lotQty() {
         return this.getSiData()['lotQty'];
     }
 
-    get partNumber(){
+    get partNumber() {
         return this.getSiData()['partNumber'];
     }
 
-    get partDescription(){
+    get partDescription() {
         return this.getSiData()['partDesc'];
     }
 
-    get stepOrder(){
+    get stepOrder() {
         return this.getSiData()['stepOrder'];
     }
-    
-    get subStepOrder(){
+
+    get subStepOrder() {
         return this.getSiData()['subStepOrder'];
     }
 
-    get operationCode(){
+    get operationCode() {
         return this.getSiData()['operation'];
     }
 
-    get commRefNumber(){
+    get commRefNumber() {
         return this.getSiData()['commRefNum'];
     }
 
-    get partCriticalityCode(){
+    get partCriticalityCode() {
         return this.getSiData()['partCriticalityCode'];
     }
 
-    get location(){
+    get location() {
         return this.getSiData()['location'];
     }
 
-    get warehouse(){
+    get warehouse() {
         return this.getSiData()['warehouse'];
     }
 
-    get programCode(){
+    get programCode() {
         return this.getSiData()['programCode'];
     }
 
-    get workOrder(){
+    get workOrder() {
         return this.getSiData()['orderNum'];
     }
 
-    get hostOrderNumber(){
+    get hostOrderNumber() {
         return this.getSiData()['hostOrderNumber'];
     }
 
-    get drawingRev(){
+    get drawingRev() {
         return this.getSiData()['drawingRev'];
     }
 
-    get typeCode(){
+    get typeCode() {
         return this.getSiData()['typeCode'];
     }
 
-    get dateInspected(){
+    get dateInspected() {
         return this.getSiData()['dateInsp'];
     }
 
-    get startedBy(){
+    get startedBy() {
         return this.getSiData()['startedBy'];
     }
 
-    get factoryCode(){
+    get factoryCode() {
         return this.getSiData()['factoryCode'];
     }
 
-    get reinspect(){
+    get reinspect() {
         return this.getSiData()['reinspect'];
     }
 
-    get qtyMrb(){
+    get qtyMrb() {
         return this.getSiData()['qtyMrb'];
     }
 
-    set qtyMrb(qty){
-        this.getSiData()['qtyMrb'] = qty;    
+    set qtyMrb(qty) {
+        this.getSiData()['qtyMrb'] = qty;
     }
 
-    get qtyAccepted(){
+    get qtyAccepted() {
         return this.getSiData()['qtyAccepted'];
     }
-    
-    set qtyAcccepted(qty){
-        this.getSiData()['qtyAccepted'] = qty;    
+
+    set qtyAcccepted(qty) {
+        this.getSiData()['qtyAccepted'] = qty;
     }
-    
-    get openQty(){
+
+    get openQty() {
         return this.lotQty - (this.qtyAccepted + this.qtyMrb);
     }
 
-    get serialList(){
+    get serialList() {
         return this.getSiData()['serialList'];
     }
-    
-    get ipType(){
+
+    get ipType() {
         return this.getSiData()['ipType'];
     }
 
@@ -178,142 +185,141 @@ class SourceInspectionDomain {
         return this.getSiData().readOnly;
     }
 
-    isSiClosed(){
+    isSiClosed() {
         return this.inspStatus == 'C';
         //return angular.Equals(this.inspStatus,'C');
     }
 
-    clearSIdata(){
-        AP.set(this,{});  
+    clearSIdata() {
+        AP.set(this, {});
         $log.info('Clearing SI Domain data.');
     }
 
-    dumpToLog(){
+    dumpToLog() {
         /*
         angular.forEach(this.getTcData(), (value,key) => {
             $log.info('ipDomain [',key,'] [',value,']');
         });
         */
-        $log.info('apDomain ',AP.get(this));
+        $log.info('apDomain ', AP.get(this));
     }
-    setSIAuth(riPwadmin){
+    setSIAuth(riPwadmin) {
         this.siAuth = riPwadmin;
     }
 
-    getSIAuth(){
+    getSIAuth() {
         return this.siAuth;
     }
 
     setSIList(siList) {
         this.siResults = siList;
-    } 
+    }
 
-    getSIList(){
+    getSIList() {
         return this.siResults;
     }
 
     setVendorDetail(Vendor) {
         this.vendorDetail = Vendor;
-    } 
+    }
 
-    getVendorDetail(){
+    getVendorDetail() {
         return this.vendorDetail;
     }
 
     setShipmentList(shipment) {
         this.shipmentList = shipment;
-    } 
+    }
 
-    getShipmentList(){
+    getShipmentList() {
         return this.shipmentList;
     }
-    
+
     setPORecord(poRecord) {
         this.siPoRecord = poRecord;
-    } 
+    }
 
-    getPORecord(){
+    getPORecord() {
         return this.siPoRecord;
     }
-    
+
     setPartRecord(partRecord) {
         this.siPartRecord = partRecord;
-    } 
+    }
 
-    getPartRecord(){
+    getPartRecord() {
         return this.siPartRecord;
     }
 
-    setSiConfig(siConfigData){
-         this.siConfig = siConfigData;
+    setSiConfig(siConfigData) {
+        this.siConfig = siConfigData;
     }
 
-    getSiConfig(){
+    getSiConfig() {
         return this.siConfig;
     }
 
-    setDomainData(initData){
+    setDomainData(initData) {
         this.siInitData = initData;
     }
 
-    getDomainData(){
+    getDomainData() {
         return this.siInitData;
     }
 
-    setResultData(critdata){
+    setResultData(critdata) {
         this.siCritData = critdata;
     }
 
-    getResultData(){
+    getResultData() {
         return this.siCritData;
     }
 
-    setSIRecord(param){
+    setSIRecord(param) {
         this.siRecord = param;
     }
 
-    getSIRecord(){
+    getSIRecord() {
         return this.siRecord;
     }
 
-    setPsPwadmin(param){
+    setPsPwadmin(param) {
         this.psPwadmin = param;
     }
 
-    getPsPwadmin(){
+    getPsPwadmin() {
         return this.psPwadmin;
     }
 
-    setNcType(type){
+    setNcType(type) {
         this.ncType = type;
     }
 
-    getNcType(){
+    getNcType() {
         return this.ncType;
     }
-    
-    
-    setNcData(result){
+
+    setNcData(result) {
         this.ncData = result;
     }
 
-    getNcData(){
+    getNcData() {
         return this.ncData;
     }
 
-    setCurrentGridResults(results){
+    setCurrentGridResults(results) {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
-    
-    setSelectedListRow(selectedListRow){
+
+    setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
     }
 
@@ -321,7 +327,7 @@ class SourceInspectionDomain {
         this.riPwadmin = riPwadmin;
     }
 
-    getRiPwadmin(){
+    getRiPwadmin() {
         return this.riPwadmin;
     }
 

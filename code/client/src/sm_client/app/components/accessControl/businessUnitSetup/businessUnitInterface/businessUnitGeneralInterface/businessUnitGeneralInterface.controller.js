@@ -1,4 +1,4 @@
-// LINT_TAG 6D1B8F3D1D26961D114DB17A664BCC034BAC4E016C246ECD9178100391136849
+// LINT_TAG E4C7DC86BB3C2A7BCB11C177FA6FE32F51BB7E41D54F575445D308B716689EC
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -6,7 +6,7 @@ import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindF
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
     constructor(dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout) {
         super('businessUnitGeneralInterface', dataService, businessUnitSetupDomain, businessUnitGeneralInterfaceService, $state, $stateParams, $q, $scope, $timeout);
-        this.interfaceDBType = ["Oracle", "MSSQL"];
+        this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.queryData = {};
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceProfiles = [];
@@ -25,44 +25,41 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     getInterfaceProfile() {
         this.interfaceProfiles = [];
         let params = {
-            businessUnit: this.userData.businessUnit,
-        }
+            'businessUnit': this.userData.businessUnit
+        };
         this.dataService.getInterFaceProfile(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#interfaceProfileWarningModal").modal("show")
-            }
-            else {
+                angular.element("#interfaceProfileWarningModal").modal("show");
+            } else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
             }
-        })
+        });
     }
 
     getMrpTypes() {
         this.dataService.getMrpTypes().then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-            }
-            else {
+            } else {
                 this.mrpTypes = data.data.mrpTypes;
             }
-        })
+        });
     }
 
     geMrpVersions() {
         let params = {
-            mrpType: this.queryData.mrpType
+            'mrpType': this.queryData.mrpType
         };
         this.dataService.geMrpVersions(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-            }
-            else {
+            } else {
                 this.mrpVersions = data.data.mrpVersions;
                 // angular.element("#interfaceProfileModal").modal("hide");
                 // angular.element("#interfaceProfileModal").modal("show");
             }
-        })
+        });
     }
 
     addInterfaceProfile() {
@@ -82,12 +79,11 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element("#interfaceProfileWarningModal").modal("show");
-                }
-                else {
+                } else {
                     angular.element("#interfaceProfileModal").modal("hide");
                     this.getInterfaceProfile();
                 }
-            })
+            });
         } else {
             this.warningMessage = this.vari[0].PROFILE_NAME;
             angular.element("#interfaceProfileWarningModal").modal("show");
@@ -96,20 +92,19 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     removeQuery(query) {
         let params = {
-            'businessUnit': query.businessUnit,
-            'profileName': query.profileName,
-            'deleteProfile': true,
-        }
+            'businessUnit':  query.businessUnit,
+            'profileName':   query.profileName,
+            'deleteProfile': true
+        };
         this.dataService.deleteInterFaceProfile(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#interfaceProfileWarningModal").modal("show")
-            }
-            else {
+                angular.element("#interfaceProfileWarningModal").modal("show");
+            } else {
                 angular.element("#interfaceProfileModal").modal("hide");
                 this.getInterfaceProfile();
             }
-        })
+        });
     }
 
     editProfile(query) {
@@ -126,8 +121,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         // };
 
         const params = {
-            "dbConnUrl": this.queryData.dbConnUrl,
-            "schemaName": this.queryData.schemaName,
+            "dbConnUrl":      this.queryData.dbConnUrl,
+            "schemaName":     this.queryData.schemaName,
             "schemaPassword": this.queryData.schemaPassword
         };
 
@@ -135,12 +130,10 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#interfaceProfileWarningModal").modal("show");
-            } 
-            else {
+            } else {
                 angular.element("#interfaceProfileModal").modal("hide");
                 this.getInterfaceProfile();
             }
-            
         });
     }
 
@@ -150,7 +143,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     securityGroupFindFormGridClickOK(selectedRows) {
-        if(selectedRows != null && selectedRows[0] != null) {
+        if (selectedRows != null && selectedRows[0] != null) {
             this.domain.currentBuRecord.securityGroupDefault = selectedRows[0].securityGroup;
         }
         angular.element('#securityGroupQuery').modal('hide');
@@ -158,19 +151,19 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     getSrCategoryList() {
         let params = {
-            "loginId": this.userData.loginId,
+            "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
-        }
+        };
         this.dataService.getSupplierList(params).then(data => {
             if (data.data.srCategoryList) {
                 this.srCategoryResults = [];
                 this.srCategoryResults = data.data.srCategoryList;
-                for(var i=0; i < this.srCategoryResults.length; i++){
+                for (var i = 0; i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
             } else {
                 this.srCategoryList = [];
-            }    
+            }
         });
     }
 
@@ -179,20 +172,25 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             if (data.data.types) {
                 this.ipTypeCodeResults = [];
                 this.ipTypeCodeResults = data.data.types;
-                for(var i=0; i < this.ipTypeCodeResults.length; i++){
+                for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
                     this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
                 }
             } else {
                 this.ipTypeCodeList = [];
-            }    
+            }
         });
     }
 
     redirectTo(to, query) {
         let params = query;
-        this.$state.go('app.configurationinterface.agentlog', {'listData': params, 'agentData': null});
+        this.$state.go('app.configurationinterface.agentlog', { 'listData': params, 'agentData': null });
     }
 
+    exportDclDml() {
+        this.exportDefaultDclDml = "T";
+        this.exportOptionalDeletionTracking = "F";
+        angular.element("#interfaceSelectOutputModal").modal("show");
+    }
 }
 
 export default businessUnitGeneralInterfaceController;

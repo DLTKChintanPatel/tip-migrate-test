@@ -1,4 +1,4 @@
-// LINT_TAG A4660A622ADA3465DEF83BDA89BB412EE840E4945CDE61FCF3B18DDDEE457797
+// LINT_TAG 366EC252DDCA0B330D3E175C9218B06150E5D139F3CD08A3F88176DDBBC12792
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -35,9 +35,9 @@ class SfeListController extends ShopFloorExecutionController {
         this.clickTimer = null;
         this.domain.tab = 'LST';
         this.domain.listQuery = {
-            "loadFunction": this.executeQuery,
+            "loadFunction":    this.executeQuery,
             "refreshFunction": this.refreshData,
-            "context": this
+            "context":         this
         };
         this.domain.fullScreenDisable = true;
         let self = this;
@@ -112,12 +112,10 @@ class SfeListController extends ShopFloorExecutionController {
                             if (val[2] == 'T' || val[1] == 'T') {
                                 self.domain.setQueryType("SFE_TI");
                             }
-
                         } else if (clock && clock.transactType === "I") {
                             // Run query to get work order info and operation info and nav to instructions
                             //TODO
                             self.gotoClockedInTask(self);
-
                         } else {
                             runDefault = 'T';
                             // override queryType pref if default query or machine query
@@ -142,35 +140,33 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
         });
-
     }
 
     getTcmImSetup(e)  {
         let params = {
-            securityGroup: this.userData.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: 'TCM'
+            "securityGroup": this.userData.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'TCM'
         };
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
-            if(data) {
-              self.domain.moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
+            if (data) {
+                self.domain.moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
 
-              if(data.tcmPwadmin){
-                self.timeout(()=>{
-                    e.component.option({
-                      "disabled" : !self.domain.moduleSetup
-                    })
-                },0)
-              }
-              else{
-                self.timeout(()=>{
-                    e.component.option({
-                      "disabled" : false
-                    })
-                },0)
-              }
+                if (data.tcmPwadmin) {
+                    self.timeout(()=>{
+                        e.component.option({
+                            "disabled": !self.domain.moduleSetup
+                        });
+                    }, 0);
+                } else {
+                    self.timeout(()=>{
+                        e.component.option({
+                            "disabled": false
+                        });
+                    }, 0);
+                }
             }
         });
     }
@@ -180,11 +176,11 @@ class SfeListController extends ShopFloorExecutionController {
         // run main query
         let params = {};
         let tempCondition = {};
-        let crit = [tempCondition];
+        let crit = [ tempCondition ];
         params.queryType = "SFE_WO";
         tempCondition.columnValue = "165";
         tempCondition.operationValue = "1";
-        tempCondition.criteriaValue = [clock.workOrder];
+        tempCondition.criteriaValue = [ clock.workOrder ];
         if (self.domain.current.queryType !== "SFE_WO") {
             self.domain.setQueryType("SFE_WO");
             self.saveSessionVars();
@@ -230,7 +226,7 @@ class SfeListController extends ShopFloorExecutionController {
 
     listGetGridConfig(self, queryType) {
         this.domain.current.mapSource = new DevExpress.data.DataSource({
-            "store": this.domain.current.gridData,
+            "store":    this.domain.current.gridData,
             "paginate": false
         });
 
@@ -289,9 +285,13 @@ class SfeListController extends ShopFloorExecutionController {
                     self.sfeRowData = e.component.getSelectedRowsData(0)[0];
                     super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
                 } else if (lastSelectedRow >= 0) {
-                    e.component.selectRowsByIndexes(lastSelectedRow);
-                    self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
+                    let currentSelectedRow = self.domain.current.gridData.indexOf(keys[0]);
+                    //Select only if currently not selected
+                    if ( lastSelectedRow != currentSelectedRow) {
+                        e.component.selectRowsByIndexes(lastSelectedRow);
+                        self.sfeRowData = e.component.getSelectedRowsData(0)[0];
+                        super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false, 0);
+                    }
                 }
 
                 self.domain.current.mapSource.filter(filter ? filter : null);
@@ -317,7 +317,6 @@ class SfeListController extends ShopFloorExecutionController {
                 if (lastSelectedRow) {
                     e.component.selectRowsByIndexes(lastSelectedRow);
                 } else {
-
                     let columnCount = dataGrid.columnCount();
                     let hiddenColumns = [];
                     let i;
@@ -398,10 +397,10 @@ class SfeListController extends ShopFloorExecutionController {
             if (!self.internalUserOrAdmin) {
                 let mr = {
                     "location": "before",
-                    "widget": "dxButton",
-                    "options": {
-                        "hint": self.vari[0].QUERY,
-                        "icon": "search",
+                    "widget":   "dxButton",
+                    "options":  {
+                        "hint":    self.vari[0].QUERY,
+                        "icon":    "search",
                         "onClick": function () {
                             self.openQueryPopup();
                         },
@@ -414,35 +413,35 @@ class SfeListController extends ShopFloorExecutionController {
             if ( self.domain.getQueryType() == "SFE_WO") {
                 let settings = {
                     "location": "after",
-                    "widget": "dxButton",
-                    "options": {
-                        "hint": self.vari[0].CONDITIONAL_FORMATTING,
-                        "disabled":true,
-                        "icon": "fa fa-dashboard",
-                        "onClick": function () {
+                    "widget":   "dxButton",
+                    "options":  {
+                        "hint":     self.vari[0].CONDITIONAL_FORMATTING,
+                        "disabled": true,
+                        "icon":     "fa fa-dashboard",
+                        "onClick":  function () {
                             self.openConditionalFormattingModal();
                         },
-                        "onInitialized":function(e){
-                            self.getTcmImSetup(e)
+                        "onInitialized": function(e) {
+                            self.getTcmImSetup(e);
                         },
                     }
-                }
-            
+                };
+
                 e.toolbarOptions.items.unshift(settings);
             }
             //Add checkbox for "Show route operation"
             let routeOperationCheckbox = {
                 "location": "after",
-                "widget": "dxCheckBox",
-                "options": {
-                    "value": self.domain.current.showRouteOperations ? self.domain.current.showRouteOperations : false,
-                    "text": self.vari[0].SHOW_ROUTE_OPERATIONS,
+                "widget":   "dxCheckBox",
+                "options":  {
+                    "value":          self.domain.current.showRouteOperations ? self.domain.current.showRouteOperations : false,
+                    "text":           self.vari[0].SHOW_ROUTE_OPERATIONS,
                     "onValueChanged": function (data) {
                         self.domain.current.showRouteOperations = data.value;
                         self.refreshData();
                     }
                 }
-            }
+            };
             e.toolbarOptions.items.unshift(routeOperationCheckbox);
         };
         gridConfig.onRowPrepared = (e) => {
@@ -481,7 +480,7 @@ class SfeListController extends ShopFloorExecutionController {
             } else {
                 self.domain.current.gridData = data.data.list;
                 self.domain.current.mapSource = new DevExpress.data.DataSource({
-                    "store": self.domain.current.gridData,
+                    "store":    self.domain.current.gridData,
                     "paginate": false
                 });
                 self.domain.current.recordIndex = 0;
@@ -501,7 +500,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
             if (cont) {
-                let customElementDataDTO = []
+                let customElementDataDTO = [];
                 let startTime = null;
                 //Get current db time
                 self.dataService.getCurrentDBTime().then(result => {
@@ -509,7 +508,7 @@ class SfeListController extends ShopFloorExecutionController {
                     startTime = self.frmtDateToDate(result.data.currentDate, true);
                     let data = {};
                     data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
-                    data.elapsedTime = ""
+                    data.elapsedTime = "";
                     if (startTime instanceof Date) {
                         data.startTime = self.frmtDateDetailedToDate(startTime, true);
                     }
@@ -537,7 +536,7 @@ class SfeListController extends ShopFloorExecutionController {
     stopStampClick(row) {
         let self = this;
         let selectedRow = this.domain.current.gridData[row];
-        let customElementDataDTO = []
+        let customElementDataDTO = [];
         let endTime = null;
         self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
             if (cont) {
@@ -674,7 +673,9 @@ class SfeListController extends ShopFloorExecutionController {
                 }
             case "workCenter":
                 if (data.workCenter) {
-                    let obj = arr.find(function (o) { return o == data.workCenter });
+                    let obj = arr.find(function (o) {
+                        return o == data.workCenter;
+                    });
                     switch (crit.operationValue) {
                         case "INLIST3":
                             if (obj) {
@@ -695,7 +696,9 @@ class SfeListController extends ShopFloorExecutionController {
                 return false;
             case "operationCode":
                 if (data.operationCode) {
-                    let obj = arr.find(function (o) { return o == data.operationCode });
+                    let obj = arr.find(function (o) {
+                        return o == data.operationCode;
+                    });
                     switch (crit.operationValue) {
                         case "INLIST4":
                             if (obj) {
@@ -718,7 +721,9 @@ class SfeListController extends ShopFloorExecutionController {
                 return this.numberProcess(data.stepOrder, crit.operationValue, arr);
             case "operationStatus":
                 if (data.operationStatus) {
-                    let obj = arr.find(function (o) { return o == data.operationStatus });
+                    let obj = arr.find(function (o) {
+                        return o == data.operationStatus;
+                    });
                     switch (crit.operationValue) {
                         case "INLIST5":
                             if (obj) {
@@ -883,18 +888,18 @@ class SfeListController extends ShopFloorExecutionController {
         //Save the data
         let params = {
             "customElementsData": customElementDataDTO,
-            "moduleSn": row.minStepSn,
-            "loginId": this.userData.loginId,
-            "workOrder": row.workOrder,
-            "workCenter": row.workCenter,
-            "operationCode": row.operationCode,
-            "stepOrder": row.stepOrder,
-            "operationStatus": row.operationStatus,
-            "partNumber": row.partNumber,
-            "moduleType": "SN",
-            "businessUnit": row.businessUnit,
-            "moduleFk": row.goperationPk,
-            "moduleRev": row.opcodeRevision
+            "moduleSn":           row.minStepSn,
+            "loginId":            this.userData.loginId,
+            "workOrder":          row.workOrder,
+            "workCenter":         row.workCenter,
+            "operationCode":      row.operationCode,
+            "stepOrder":          row.stepOrder,
+            "operationStatus":    row.operationStatus,
+            "partNumber":         row.partNumber,
+            "moduleType":         "SN",
+            "businessUnit":       row.businessUnit,
+            "moduleFk":           row.goperationPk,
+            "moduleRev":          row.opcodeRevision
         };
         return this.sfeListService.saveCustomElementDataForSn(params).then(resp => {
             let message = resp.message;
@@ -942,10 +947,10 @@ class SfeListController extends ShopFloorExecutionController {
                 //Add columns for custom elements
                 for (var key in customDataFields) {
                     let newColumn = {
-                        alignment: 'center',
-                        dataField: 'customDataSegments.' + customDataFields[key].elementId + '.elementValue',
-                        caption: customDataFields[key].displayName
-                    }
+                        "alignment": 'center',
+                        "dataField": 'customDataSegments.' + customDataFields[key].elementId + '.elementValue',
+                        "caption":   customDataFields[key].displayName
+                    };
                     //Add derived column
                     if (key == 'remainingTime') {
                         newColumn.cellTemplate = function (container, options) {
@@ -954,15 +959,15 @@ class SfeListController extends ShopFloorExecutionController {
                                 options.data.customDataSegments.remainingTime = remainingTime < 0 ? 0 : remainingTime;
                                 container[0].innerText = remainingTime < 0 ? 0 : remainingTime;
                             }
-                        }
+                        };
                     }
                     columns.push(newColumn);
                 }
 
                 let timeDurationControl = {
-                    alignment: 'center',
-                    dataField: 'timeDurationControl',
-                    cellTemplate: (container, options) => {
+                    "alignment":    'center',
+                    "dataField":    'timeDurationControl',
+                    "cellTemplate": (container, options) => {
                         if (options.data.operationStatus !== "C" && options.data.customDataSegments && options.data.customDataSegments.startTime && !options.data.customDataSegments.startTime.elementValue) {
                             $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function (evt) {
                                 evt.stopPropagation();
@@ -975,7 +980,7 @@ class SfeListController extends ShopFloorExecutionController {
                             }).appendTo(container);
                         }
                     }
-                }
+                };
                 columns.push(timeDurationControl);
                 //Update the column in grid
                 dataGrid.option("columns", columns);
@@ -988,15 +993,15 @@ class SfeListController extends ShopFloorExecutionController {
 
     getWorkOrderStep() {
         let gWorkOrderStep = {
-            "workOrder": this.domain.selectedWorkOrderData.workOrder,
+            "workOrder":       this.domain.selectedWorkOrderData.workOrder,
             "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
             "whoModifiedStep": this.userData.loginId,
-            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-            "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
-            "businessUnit": this.userData.businessUnit,
-            "routeRev": this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
-            "mfgQty": null,
-            "partNumber": this.domain.selectedWorkOrderData.partNumber
+            "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+            "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
+            "businessUnit":    this.userData.businessUnit,
+            "routeRev":        this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+            "mfgQty":          null,
+            "partNumber":      this.domain.selectedWorkOrderData.partNumber
         };
         return gWorkOrderStep;
     }
@@ -1004,15 +1009,15 @@ class SfeListController extends ShopFloorExecutionController {
     startOperationIfNotStarted(selectedRow) {
         let self = this;
         let gWorkOrderStep = {
-            "workOrder": selectedRow.workOrder,
+            "workOrder":       selectedRow.workOrder,
             "operationStatus": selectedRow.operationStatus,
             "whoModifiedStep": this.userData.loginId,
-            "stepOrder": selectedRow.stepOrder ? selectedRow.stepOrder : 0,
-            "stepOrderSub": selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
-            "businessUnit": this.userData.businessUnit,
-            "routeRev": selectedRow.routeRev ? selectedRow.routeRev : 0,
-            "mfgQty": null,
-            "partNumber": selectedRow.partNumber
+            "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
+            "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
+            "businessUnit":    this.userData.businessUnit,
+            "routeRev":        selectedRow.routeRev ? selectedRow.routeRev : 0,
+            "mfgQty":          null,
+            "partNumber":      selectedRow.partNumber
         };
         if (selectedRow.operationStatus === 'W') {
             return this.sfeListService.startWorkOrderOperation(gWorkOrderStep).then(data => {
@@ -1035,7 +1040,7 @@ class SfeListController extends ShopFloorExecutionController {
 
     navigateToInstructionTab(rowData) {
         let params = {
-            "rowData": rowData,
+            "rowData":   rowData,
             "fromState": this.fromState
         };
         var hasOriginalOperationSteps = (this.domain.originalOperationGridData.length > 0);

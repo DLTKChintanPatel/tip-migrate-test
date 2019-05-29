@@ -1,20 +1,20 @@
-// LINT_TAG 41459BEA21C1B2C341C6BEC5FD0C0FBB7E5C23D083CA5354A41860C0C3A071A2
+// LINT_TAG 83575081CD78019DE72875750030179C7E2404A1E4C10FE47B33D07C565EA6C2
 'use strict';
 import $log from 'hlog';
-import gtTransactionController from '../gttransaction.controller'
+import gtTransactionController from '../gttransaction.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class gtTransactionTransferOutController extends gtTransactionController {
     constructor(gtTransactionTransferOutService, dataService, $state, gttransactiondomain, $stateParams, $q, $scope, $location, $timeout, gttransactionservice) {
-        super(gtTransactionTransferOutService, dataService, $state, gttransactiondomain, $stateParams, $q, $scope)
+        super(gtTransactionTransferOutService, dataService, $state, gttransactiondomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtTransactionTransferOutService = gtTransactionTransferOutService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.gttransactionService = gttransactionservice;
         this.domain = gttransactiondomain;
 
@@ -26,25 +26,25 @@ class gtTransactionTransferOutController extends gtTransactionController {
 
         this.routingListGridData = [];
 
-        let params={
-            businessUnit: this.userData.businessUnit
+        let params = {
+            "businessUnit": this.userData.businessUnit
         };
         this.listTransactionOut( params )
-        .then( data => {
-            $log.info( 'listGTMaster: ', data );
-            if ( data.message ) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessGTMasterQuery').modal('show');
-            } else {
-                this.domain.originalGridData = data.gtCustTransList;
-                this.domain.currentRecordIndex = null;
-                this.domain.currentSelectedRecord = null;
-                this.navToListTab();
-            }
-            if (this.domain.originalGridData) {
-                this.routingListGridData = this.domain.originalGridData;
-            }
-        } );
+            .then( data => {
+                $log.info( 'listGTMaster: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessGTMasterQuery').modal('show');
+                } else {
+                    this.domain.originalGridData = data.gtCustTransList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+                if (this.domain.originalGridData) {
+                    this.routingListGridData = this.domain.originalGridData;
+                }
+            } );
         // if (this.domain.originalGridData) {
         //     this.routingListGridData = this.domain.originalGridData;
         // }
@@ -55,9 +55,8 @@ class gtTransactionTransferOutController extends gtTransactionController {
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-
     }
-    
+
     listTransactionOut( params ) {
         return this.dataService.listTransactionOut(params).then(result => result.data);
     }
@@ -113,35 +112,34 @@ class gtTransactionTransferOutController extends gtTransactionController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.TEST_STATION_NUMBER 
+                "alignment": 'center',
+                "dataField": 'toolNumRev',
+                "caption":   lang.TEST_STATION_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'outQty',
-                caption: lang.OUT_QUANTITY
+                "alignment": 'center',
+                "dataField": 'outQty',
+                "caption":   lang.OUT_QUANTITY
             }
-            
-        ]
+
+        ];
         return columns;
     }
-
 }
 
 export default gtTransactionTransferOutController;

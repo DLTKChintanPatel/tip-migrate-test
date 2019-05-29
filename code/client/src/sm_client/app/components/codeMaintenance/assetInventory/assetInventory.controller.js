@@ -1,11 +1,13 @@
-// LINT_TAG AC60FE6A5B559D834C5841B6035FA4DDCAD969BD8C3027311840A87486005EFA
+// LINT_TAG EE244627491F5B43E70A48D7B31479EFE1563E9D3494D6D3F475BCC57771FF83
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class AssetInventoryController extends CodeMaintenanceController {
     constructor(assetinventoryservice, dataService, $state, assetinventorydomain, $stateParams, $q, $scope) {
         super('assetsStatus', dataService, assetinventorydomain, $state, $stateParams, $q, $scope);
+        this.stateName = $state.current.name;
         this.domain = assetinventorydomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -18,12 +20,12 @@ class AssetInventoryController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,173 +43,54 @@ class AssetInventoryController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
+        $scope.$on('AssetStateChange', function( event, data ) {
+            self.stateName = data;
+        });
     }
 
-    triggerSave(){
-        this.segmentScope.$broadcast('SAVE_DATA');
+    inputToolOption() {
+        this.segmentScope.$broadcast('TOOL_ENTERED');
     }
 
-    saveData(record){
-        let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            toolClass : record.toolClass,
-            toolClassDesc : record.toolClassDesc,
-            status : "A",
-        }
-        
-            this.saveUpdateAssetInventory(params)
-            .then(data => {
-                $log.info('saveUpdateAssetInventory: ', data);
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessassetInventoryFormView').modal('show');
-                } else {
-                    if (this.domain.newRecord == true) {
-                        this.domain.originalGridData.push(data.classificationRecord);
-                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;
-                    }
-                    this.domain.currentSelectedRecord.toolClass = data.toolClass;
-                    this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
-                     //this.domain.viewOnly = true;
-                    this.domain.saveCancel();
-                    this.segmentScope.$broadcast('RECORD_CHANGED');
-                }
-
-            });
-
-                 
-    }
-
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
-                this.domain.saveCancel();
-                this.navToQueryTab();
-            }
-        }else{
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
-        
-    }
-
-    createNewSegment(){
-        this.domain.createRecord();
-        this.navToFormViewTab();
+    createNewSegment() {
+        this.domain.newRecord = true;
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element('#cmWarningDelete').modal('show');
+    deleteSegment() {
+        this.segmentScope.$broadcast('DELETE_DATA');
     }
 
-    deleteSegment(){
-
-        let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolClass : this.domain.currentSelectedRecord.toolClass,
-            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
-            status : "I",
-        }
-      //  params.classificationRecord.RStatus = "I";
-
-        this.deleteAssetInventory( params )
-            .then( data => {
-                $log.info( 'deleteAssetInventory: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessassetInventoryFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
-    }
-
-    reactivateSegment(){
-
-        let params = {
-            isNew: false,
-            toolClass : this.domain.currentSelectedRecord.toolClass,
-            toolClassDesc : this.domain.currentSelectedRecord.toolClassDesc,
-            businessUnit: this.userData.businessUnit,
-            status : "A",
-        }
-
-        this.deleteAssetInventory( params )
-            .then( data => {
-                $log.info( 'deleteAssetInventory: ', data );
-                if ( 1 === 0 ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessassetInventoryFormView').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
-                }
-            } );
+    cancelData() {
+        this.domain.newRecord = false;
+        this.segmentScope.$broadcast('CANCEL_DATA');
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.assetListGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
+            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
         }
     }
 
@@ -217,22 +100,22 @@ class AssetInventoryController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.assetListGridData && !this.domain.newRecord && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.assetListGridData && !this.domain.newRecord && this.domain.currentRecordIndex < ( this.domain.assetListGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.assetinventory.assetinventorylist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.assetinventory.assetinventoryquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.assetinventory.assetinventoryquery');
     }
 
@@ -252,6 +135,30 @@ class AssetInventoryController extends CodeMaintenanceController {
 
     deleteAssetInventory(params) {
         return this.dataService.deleteAssetInventory(params).then(result => result.data);
+    }
+
+    defaultAllDisabled() {
+        if (this.domain.viewOnly) {
+            return true;
+        }
+        if (this.domain.defaultAll == undefined) {
+            return true;
+        }
+        return false;
+    }
+
+    defaultAllStatus() {
+        this.segmentScope.$broadcast('DEFAULT_UPDATE');
+    }
+
+    openPartNumFindForm() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        angular.element( '#productTabId' ).trigger( 'click' );
+        this.domain.partNumber = selectedRow[0].partNumber;
     }
 }
 

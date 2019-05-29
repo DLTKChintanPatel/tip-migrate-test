@@ -1,4 +1,4 @@
-// LINT_TAG 6352DAEC387CADE81D9BA7CBA9A06E6A0E92AAE55C280350B34896C9728784F7
+// LINT_TAG B222CAD604515D79DEE14F1A1F24530AD518EC688A9B170A208AEF9468694B0B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -46,12 +46,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
-            
+
             $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
         }
-        
+
         let self = this;
         $scope.$on( 'tip:logout', () => {
             $log.info( "caCause tip:logout" );
@@ -88,7 +88,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("CACauseParentId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CACauseParentId", displayAdminPane);
     }
 
     activate () {
@@ -316,14 +316,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         ];
         this.generalView = [
             {
-                "id":             "caLetter",
-                "elementType":    "input",
-                "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-2',
-                "dataSourceName": "caLineItem",
-                "bindValue":      "caLetter",
+                "id":                      "caLetter",
+                "elementType":             "input",
+                "displayLabelID":          "LETTER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-2',
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "caLetter",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -331,14 +331,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
-                "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-2',
-                "dataSourceName": "scope",
-                "bindValue":      "letterHighest",
+                "id":                      "letterHighest",
+                "elementType":             "input",
+                "displayLabelID":          "HIGHEST_LETTER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-2',
+                "dataSourceName":          "scope",
+                "bindValue":               "letterHighest",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -362,13 +362,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "revisedDate",
-                "elementType":    "input",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "revisedDate",
+                "id":                      "revisedDate",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "revisedDate",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -376,14 +376,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "actionDueDate",
-                "elementType":       "date",
-                "displayLabelID":    "ACTION_DUE_DATE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "actionDueDate",
-                "ngChangeEventName": "dataModified",
+                "id":                      "actionDueDate",
+                "elementType":             "date",
+                "displayLabelID":          "ACTION_DUE_DATE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "actionDueDate",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -391,58 +391,58 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "causeCode",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "CAUSE_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "causeCodeList",
-                "bindValue":         "causeCode",
+                "id":                      "causeCode",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "CAUSE_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "causeCodeList",
+                "bindValue":               "causeCode",
                 //"inputBindValue":    "causeCodeDescription",
-                "codePropertyName":  "causeCode",
-                "descriptionPropertyName":  "causeLongDesc",
+                "codePropertyName":        "causeCode",
+                "descriptionPropertyName": "causeLongDesc",
 
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "drawRedBorder":     false
+                "drawRedBorder":           false
             },
             {
-                "id":                "correctCode",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "CA_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "correctCodeList",
-                "bindValue":         "correctCode",
+                "id":                      "correctCode",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "CA_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "correctCodeList",
+                "bindValue":               "correctCode",
                 //"inputBindValue":    "correctCodeDescription",
-                "codePropertyName":  "correctCode",
-                "descriptionPropertyName":  "correctLongDesc",
+                "codePropertyName":        "correctCode",
+                "descriptionPropertyName": "correctLongDesc",
 
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "drawRedBorder":     false
+                "drawRedBorder":           false
             },
             {
-                "id":                "costOfQuality",
-                "elementType":       "input",
-                "displayLabelID":    "COST_OF_QUALITY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "costOfQuality",
-                "ngChangeEventName": "dataModified",
+                "id":                      "costOfQuality",
+                "elementType":             "input",
+                "displayLabelID":          "COST_OF_QUALITY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "costOfQuality",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -450,14 +450,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "preventiveAction",
-                "elementType":       "checkbox",
-                "displayLabelID":    "PREVENTIVE_ACTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "preventiveAction",
-                "ngChangeEventName": "dataModified",
+                "id":                      "preventiveAction",
+                "elementType":             "checkbox",
+                "displayLabelID":          "PREVENTIVE_ACTION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "preventiveAction",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -465,14 +465,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "correctiveAction",
-                "elementType":       "checkbox",
-                "displayLabelID":    "CORRECTIVE_ACTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "correctiveAction",
-                "ngChangeEventName": "dataModified",
+                "id":                      "correctiveAction",
+                "elementType":             "checkbox",
+                "displayLabelID":          "CORRECTIVE_ACTION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "correctiveAction",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -480,14 +480,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "detailTaskPlanReq",
-                "elementType":       "checkbox",
-                "displayLabelID":    "DETAIL_TASK_PLAN",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "detailTaskPlanReq",
-                "ngChangeEventName": "activateTaskPlanning",
+                "id":                      "detailTaskPlanReq",
+                "elementType":             "checkbox",
+                "displayLabelID":          "DETAIL_TASK_PLAN",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "detailTaskPlanReq",
+                "ngChangeEventName":       "activateTaskPlanning",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -498,15 +498,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         ];
         this.subTierSupplierView = [
             {
-                "id":                "subtierSupplier",
-                "elementType":       "dropdown",
-                "displayLabelID":    "SUBTIER_SUPPLIER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "subtierSupplierList",
-                "bindValue":         "subtierSupplier",
-                "ngChangeEventName": "dataModified",
+                "id":                      "subtierSupplier",
+                "elementType":             "dropdown",
+                "displayLabelID":          "SUBTIER_SUPPLIER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "subtierSupplierList",
+                "bindValue":               "subtierSupplier",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -586,14 +586,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         this.rootCauseView = [
             {
-                "id":                "rcaDefined",
-                "elementType":       "checkbox",
-                "displayLabelID":    "RCA_DEFINED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "rcaDefined",
-                "ngChangeEventName": "setResetRcaDefined",
+                "id":                      "rcaDefined",
+                "elementType":             "checkbox",
+                "displayLabelID":          "RCA_DEFINED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "rcaDefined",
+                "ngChangeEventName":       "setResetRcaDefined",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -617,13 +617,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateRcaDefined",
-                "elementType":    "input",
-                "displayLabelID": "DATE_RCA_DEFINED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "dateRcaDefined",
+                "id":                      "dateRcaDefined",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_RCA_DEFINED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "dateRcaDefined",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -634,14 +634,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         this.humanFactorView = [
             {
-                "id":                "humanFactorContribution",
-                "elementType":       "checkbox",
-                "displayLabelID":    "HUMAN_FACTOR_CONTRIBUTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "humanFactorContribution",
-                "ngChangeEventName": "humanFactorChanged",
+                "id":                      "humanFactorContribution",
+                "elementType":             "checkbox",
+                "displayLabelID":          "HUMAN_FACTOR_CONTRIBUTION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "humanFactorContribution",
+                "ngChangeEventName":       "humanFactorChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -649,17 +649,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                "humanFactorCategory",
-                "elementType":       "dropdown",
-                "displayLabelID":    "HUMAN_FACTOR_CATEGORY",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "caLineItem",
-                "dropdownselection": "humanFactorCategoryList",
-                "bindValue":         "humanFactorCategory",
-                "ngChangeEventName": "dataModified",
+                "id":                      "humanFactorCategory",
+                "elementType":             "dropdown",
+                "displayLabelID":          "HUMAN_FACTOR_CATEGORY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "dropdownselection":       "humanFactorCategoryList",
+                "bindValue":               "humanFactorCategory",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
-                "isRequiredIconVisible":  false, // true,
+                "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -668,14 +668,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         this.permanentView = [
             {
-                "id":                "pcaDefined",
-                "elementType":       "checkbox",
-                "displayLabelID":    "PCA_DEFINED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "pcaDefined",
-                "ngChangeEventName": "setResetPcaDefined",
+                "id":                      "pcaDefined",
+                "elementType":             "checkbox",
+                "displayLabelID":          "PCA_DEFINED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "pcaDefined",
+                "ngChangeEventName":       "setResetPcaDefined",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -699,13 +699,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "datePcaDefined",
-                "elementType":    "input",
-                "displayLabelID": "DATE_PCA_COMPLETE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "datePcaDefined",
+                "id":                      "datePcaDefined",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_PCA_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "datePcaDefined",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -776,14 +776,30 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter(function (el) { return el.id != element; });
-                this.subTierSupplierView = this.subTierSupplierView.filter(function (el) { return el.id != element; });
-                this.causeDescriptionView = this.causeDescriptionView.filter(function (el) { return el.id != element; });
-                this.correctiveActionDescView = this.correctiveActionDescView.filter(function (el) { return el.id != element; });
-                this.preventiveActionDescView = this.preventiveActionDescView.filter(function (el) { return el.id != element; });
-                this.rootCauseView = this.rootCauseView.filter(function (el) { return el.id != element; });
-                this.humanFactorView = this.humanFactorView.filter(function (el) { return el.id != element; });
-                this.permanentView = this.permanentView.filter(function (el) { return el.id != element; });
+                this.generalView = this.generalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.subTierSupplierView = this.subTierSupplierView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.causeDescriptionView = this.causeDescriptionView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.correctiveActionDescView = this.correctiveActionDescView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.preventiveActionDescView = this.preventiveActionDescView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.rootCauseView = this.rootCauseView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.humanFactorView = this.humanFactorView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.permanentView = this.permanentView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -815,8 +831,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         this.caLineItem.correctCodeList = [];
         if ( this.caData.caCode ) {
-             
-          this.caLineItem.correctCodeList = this.caData.caCode; 
+            this.caLineItem.correctCodeList = this.caData.caCode;
         }
         var i = 0;
         this.caLineItem.subtierSupplierList = [];
@@ -846,9 +861,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
                 let params = {
                     "calineCaCoList": caLineList,
-                    "casn": this.caRecord.casn,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId": this.userData.loginId
+                    "casn":           this.caRecord.casn,
+                    "businessUnit":   this.userData.businessUnit,
+                    "loginId":        this.userData.loginId
                 };
 
                 this.domain.clearMemoText();
@@ -1160,9 +1175,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             if ( !this.caData.calineCaCo[i].causeCode ) {
                 this.warningMessage = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
             }
-            if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && !this.caData.calineCaCo[i].correctCode ) {
-                this.warningMessage = this.vari[0].ENTER_CA_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
-            }
+            // if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && !this.caData.calineCaCo[i].correctCode ) {
+            //     this.warningMessage = this.vari[0].ENTER_CA_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+            // }
             if ( this.caData.calineCaCo[i].rcaDefined === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.vari[0].CHECK_RCA_VERIFIED_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
             }
@@ -1336,14 +1351,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     loadUILayout() {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
-                "typeCode": caType,
-                "typeRev": caTypeRev,
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     caType,
+                "typeRev":      caTypeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1351,8 +1366,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ]);
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
@@ -1391,7 +1406,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
                 this.applyMenuItemAccess();
                 this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -1413,7 +1428,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         });
     }
 
-        /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
@@ -1423,6 +1438,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
+            self.updateCustomElementsValidations(self);
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
         }
@@ -1430,13 +1446,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -1459,10 +1475,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": this.caType.type,
-                    "typeRev": this.caType.typeRev,
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.caType.type,
+                    "typeRev":      this.caType.typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };
@@ -1530,25 +1546,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 } else {
                     this.standardTextGridData = data.standardTexts;
                     let params1 = {
-                        standardText: {
-                            businessUnit: this.userData.businessUnit,
-                            RStatus: 'A'
+                        "standardText": {
+                            "businessUnit": this.userData.businessUnit,
+                            "RStatus":      'A'
                         },
-                        businessUnit: this.userData.businessUnit,
-                        rStatus: 'A'
+                        "businessUnit": this.userData.businessUnit,
+                        "rStatus":      'A'
                     };
                     this.caCauseCorrectiveActionService.getStandardTextList(params1).then(data1 => {
                         if ( data1.message ) {
                             this.$state.go( 'error', { "data": data1.message } );
                         } else {
-                            for(let standardText of data1.standardTextList) {
+                            for (let standardText of data1.standardTextList) {
                                 if (standardText.appliesToCaCause == 'T') {
                                     this.standardTextGridData.push({
-                                        messagenum: standardText.shortDesc,
-                                        standMessMtsn: standardText.standardTextMtsn,
-                                        attachmentGrp: standardText.attachmentGrp,
-                                        attachmentGrpTemmplate: standardText.attachmentGrpTemplate,
-                                        businessUnit: standardText.businessUnit
+                                        "messagenum":             standardText.shortDesc,
+                                        "standMessMtsn":          standardText.standardTextMtsn,
+                                        "attachmentGrp":          standardText.attachmentGrp,
+                                        "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                        "businessUnit":           standardText.businessUnit
                                     });
                                 }
                             }

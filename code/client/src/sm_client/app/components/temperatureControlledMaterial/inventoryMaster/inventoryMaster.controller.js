@@ -1,4 +1,4 @@
-// LINT_TAG E8D21796387D7F1997BBDF3B71E5EBFA7674BBA2A5C1E180DF2D9C916165DC4B
+// LINT_TAG D5DFF2D0A087E625FBA745191879166657CA34251D52B1F38902A9967258B9A1
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -41,7 +41,6 @@ class InventoryMasterController extends ComponentController {
             }
         });
 
-        this.getPwAdmin();
         this.getImSetup();
         this.activate();
         this.setRequalificationAttachmentConfig();
@@ -58,14 +57,35 @@ class InventoryMasterController extends ComponentController {
     }
 
     disableChangeStatus() {
-        return !this.domain.currentSelectedIM.inventoryItemNumber || !this.domain.activeStatuses.includes(this.domain.currentSelectedIM.inventoryStatus);
+        return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT';
     }
 
     getActiveStatuses() {
         const self = this;
         this.dataService.getInvAndInInventoryStatuses({ "businessUnit": self.userData.businessUnit })
             .then(data => {
-                self.domain.activeStatuses = data.data.statuses.sort();
+                self.domain.defaultForNewStatus = data.data.defaultStatus;
+            });
+
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getInventoryStatusByStatusType(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.allInventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                    self.domain.activeStatuses = this.domain.allInventoryStatusList
+                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.INV)
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.statusListForChangeStatus = this.domain.allInventoryStatusList
+                        .filter(row => row.status != this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .map(row => row.title)
+                        .sort();
+                }
             });
     }
 
@@ -85,7 +105,7 @@ class InventoryMasterController extends ComponentController {
             });
     }
 
-    getPwAdmin() {
+    getPwAdmin(e) {
         const self = this;
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -98,6 +118,13 @@ class InventoryMasterController extends ComponentController {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.pwAdmin = data.data.tcmPwadmin;
+                    $('#inventoryMasterMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                    $('#changeStatusMemo').attr('contenteditable', data.data.tcmPwadmin.limitChangeInventoryStatusOnly === 'F');
+                    self.timeout(() => {
+                        e.component.option({
+                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
+                        });
+                    }, 0);
                 }
             });
     }
@@ -112,7 +139,7 @@ class InventoryMasterController extends ComponentController {
 
     setRequalificationAttachmentConfig() {
         this.requalificationAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   2,
@@ -122,7 +149,9 @@ class InventoryMasterController extends ComponentController {
             'attachmentGrp':       0,
             'viewingDoc':          false
         };
-        this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+        if (this.domain.requalificationAttachmentGrp) {
+            this.requalificationAttachSettings.attachmentGrp = this.domain.requalificationAttachmentGrp;
+        }
         this.setupAttachBars(this.requalificationAttachSettings);
     }
 
@@ -132,7 +161,7 @@ class InventoryMasterController extends ComponentController {
 
     setChangeStatusAttachmentConfig() {
         this.changeStatusAttachmentSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T',
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   2,
@@ -175,7 +204,7 @@ class InventoryMasterController extends ComponentController {
         };
 
         Object.assign(params.inventory, self.domain.currentSelectedIM);
-        params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+        params.inventory.dateRevised = new Date();
         params.inventory.revision = self.domain.currentSelectedIM.revision + 1;
         params.inventory.revisedBy = self.domain.statusChangedBy;
         params.inventory.inventoryStatus = self.domain.inventoryStatus;
@@ -183,17 +212,23 @@ class InventoryMasterController extends ComponentController {
         self.formateBeforeSaving(params);
 
         self.dataService.saveOrUpdateInventory(params)
-            .then(() => {
-                Object.assign(self.domain.currentSelectedIM, params.inventory);
+            .then((data) => {
+                Object.assign(self.domain.currentSelectedIM, data.data.inventory);
                 self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
                 self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
+                this.domain.allInventoryStatusList.forEach(row => {
+                    if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
+                        self.domain.currentSelectedIM.statusType = row.status;
+                    }
+                });
+                this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
             });
     }
 
     formateBeforeSaving(params) {
         const self = this;
         if (!params.inventory.dateRevised) {
-            params.inventory.dateRevised = self.dateToFrmtDate(new Date());
+            params.inventory.dateRevised = self.dateToFrmtDateDetailed(new Date());
         }
 
         if (self.domain.recordEdited && !self.domain.newRecord) {
@@ -211,7 +246,7 @@ class InventoryMasterController extends ComponentController {
         }
 
         if (typeof params.inventory.dateRevised === 'object') {
-            params.inventory.dateRevised = self.dateToFrmtDate(params.inventory.dateRevised);
+            params.inventory.dateRevised = self.dateToFrmtDateDetailed(params.inventory.dateRevised);
         }
 
         if (typeof params.inventory.shelfLifeExpirationDate === 'object') {
@@ -241,7 +276,7 @@ class InventoryMasterController extends ComponentController {
                     }
                 });
         } else {
-            this.memoText = '';
+            this.domain.changeStatusComment = '';
         }
     }
 
@@ -303,19 +338,23 @@ class InventoryMasterController extends ComponentController {
     }
 
     canSave() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
     }
 
     canCancel() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+    }
+
+    disableSaveOrCancel() {
+        return !this.domain.recordEdited || this.domain.isScreenReadOnly;
     }
 
     canCreate() {
-        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
     canDelete() {
-        return !this.domain.isScreenReadOnly && this.domain.recordEdited;
+        return !this.domain.isScreenReadOnly && !this.domain.recordEdited;
     }
 
     saveChanges() {
@@ -332,9 +371,14 @@ class InventoryMasterController extends ComponentController {
         this.domain.newRecord = false;
     }
 
+    canEdit() {
+        return !(this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T');
+    }
+
     createIm() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
+        // this.domain.currentSelectedIM.inventoryItemNumber = '';
         this.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
         this.$state.go('app.inventorymaster.inventory');
         if (this.qrImage) {
@@ -344,8 +388,40 @@ class InventoryMasterController extends ComponentController {
 
     openRequalificationPrompt() {
         const self = this;
+        this.dataService.getRequalificationData({
+            "inventoryItemNumber": this.domain.currentSelectedIM.inventoryItemNumber,
+            "businessUnit":        this.userData.businessUnit
+        })
+            .then((data) => {
+                self.domain.requalificationAttachmentGrp = data.data.attachmentGrp;
+                self.requalificationAttachSettings.attachmentGrp = data.data.attachmentGrp ? data.data.attachmentGrp : 0;
+                self.getRequalificationMemoText(data.data.commentMtsn);
+            });
         self.domain.requalifiedBy = this.userData.loginId;
         angular.element('#requalification').modal('show');
+    }
+
+    getRequalificationMemoText(commentMtsn) {
+        this.memoEdited = false;
+        if (commentMtsn && commentMtsn > 0) {
+            let params = {
+                "rStatus":      'A',
+                "mtsn":         commentMtsn,
+                "moduleType":   'TCM',
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getMemo(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.scope.$emit('SET_WARNING_MESS', data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.requalificationCommentText = data.data.memoHtml;
+                    }
+                });
+        } else {
+            this.domain.requalificationCommentText = '';
+        }
     }
 
     openLoginIdFindForm() {
@@ -370,7 +446,7 @@ class InventoryMasterController extends ComponentController {
             "requalificationRecord": {
                 "inventoryItemNumber":            self.domain.currentSelectedIM.inventoryItemNumber,
                 "requalifiedBy":                  self.domain.requalifiedBy,
-                "dateOfRequalification":          self.dateToFrmtDate(new Date()),
+                "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
                 "authorizingDocument":            self.domain.authorizingDocument,
                 "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
                 "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
@@ -378,7 +454,8 @@ class InventoryMasterController extends ComponentController {
                 "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
                 "commentsMtsn":                   0,
                 "rStatus":                        'A',
-                "businessUnit":                   self.userData.businessUnit
+                "businessUnit":                   self.userData.businessUnit,
+                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
             },
             "commentText":    self.domain.requalificationCommentText,
             "commentUpdated": self.domain.requalificationCommentUpdated,
@@ -446,6 +523,9 @@ class InventoryMasterController extends ComponentController {
             } else if (!record.newRemainingRoomMinutes) {
                 let warningMessage = self.vari[0].INVALID_NEW_REMAINING_ROOM_MINUTES;
                 resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
+            } else if (!record.dateOfRequalification) {
+                let warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
+                resolve({ "data": false, warningMessage, "focusElement": '#newDateOfRequalification' });
             } else {
                 resolve({ "data": true });
             }
@@ -477,7 +557,7 @@ class InventoryMasterController extends ComponentController {
 
         this.dataService.deleteOrReactivateInventory(params).then(data => {
             if (data.data.message) {
-                let warningMessage = data.data.message;
+                let warningMessage = self.vari[0][data.data.message];
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.removeFromGrid();

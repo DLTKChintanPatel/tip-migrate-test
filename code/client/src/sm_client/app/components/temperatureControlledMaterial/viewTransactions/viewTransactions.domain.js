@@ -1,4 +1,4 @@
-// LINT_TAG 4AC9CFFE95D57BF982A8B1ED1F217663CFFE8253F74B034A4FDF72F0E50C5001
+// LINT_TAG 672B12A919CB4E51B1F6127898D427DCE15BC2DF6A409592DDD5D8E142250FBF
 'use strict';
 import $log from 'hlog';
 
@@ -10,9 +10,10 @@ class viewTransactionsDomain {
 
     clear () {
         AP.set( this, {} );
+        this.pwAdmin = {};
         this.currentSelectedRecord = {};
         this.currentRecordIndex = 0;
-        this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
+        this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.viewTransactionsListGridData = [];
         this.viewTransactionsListGridDataResult = [];
     }

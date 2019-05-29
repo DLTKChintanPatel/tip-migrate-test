@@ -1,4 +1,4 @@
-// LINT_TAG 9498D9333897638DC0D8C2A3E9278B763DCDF67D558D8E3D123F2A0D9036EB9A
+// LINT_TAG 453F1165741BE1C9A369400172B311A2C9DF09AF010482BAAB8EFA1C67ECB736
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,51 +30,49 @@ class QueryBuilderController extends ComponentController {
         this.counter = 1;
         this.showActive = false;
         this.isQueryViewOnly = false;
-        this.internalUser = (this.userData.restrictSupplier==null? true:false);
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.queryType = null;
         this.useDefault = true;
         this.showList = true;
         this.quickFindCol = null;
         this.sortableOptionsQueryView = {
-            connectWith: '#QueryParentId .tipitem',
+            "connectWith": '#QueryParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.queryView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
-        }
-
+        };
 
         this.qbContext = {};
         var self1 = this;
-        
+
         this.vari = this.dataService.returnLanguage();
         if (this.vari) {
-            this.lang = this.vari[0];  
+            this.lang = this.vari[0];
             this.buildRelations(this);
         } else {
-            
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self1.vari = self1.dataService.returnLanguage();
                 self1.lang = self1.vari[0];
                 self1.buildRelations(self1);
             });
         }
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self1.vari = self1.dataService.returnLanguage();
             self1.lang = self1.vari[0];
             self1.buildRelations(self1);
         });
 
         $scope.$on('PREP_QUERYBUILDER', function(event, arg) {
-            self1.qbContext = arg
-            
+            self1.qbContext = arg;
+
             if ( self1.qbContext.queryType ) {
                 self1.getSetup();
             }
         });
-        $log.info("Ready to receive prep_querybuilder")
+        $log.info("Ready to receive prep_querybuilder");
         $log.info("Broadcast for SEND_QB_PREP");
         $scope.$emit("SEND_QB_PREP", "ready");
         angular.element( '#queryFindTab' ).trigger( 'click' );
@@ -83,8 +81,8 @@ class QueryBuilderController extends ComponentController {
     buildRelations(self) {
         $log.info("buildRelations", self.vari[0].ALL_MET);
         self.relsrc.relations = [];
-        self.relsrc.relations.push({"id":"OR","name":self.vari[0].ANY_MET});
-        self.relsrc.relations.push({"id":"AND","name":self.vari[0].ALL_MET});
+        self.relsrc.relations.push({ "id": "OR", "name": self.vari[0].ANY_MET });
+        self.relsrc.relations.push({ "id": "AND", "name": self.vari[0].ALL_MET });
     }
 
     getSpace(row) {
@@ -93,10 +91,10 @@ class QueryBuilderController extends ComponentController {
 
     addQuery() {
         $log.info("addQuery");
-        this.newQuery = { "id": 0,
-        "name": "",
-        "isDefault": 'F',
-        "details": {}
+        this.newQuery = { "id":        0,
+            "name":      "",
+            "isDefault": 'F',
+            "details":   {}
         };
         this.addGroup();
         this.showList = false;
@@ -111,9 +109,9 @@ class QueryBuilderController extends ComponentController {
 
     quickFind() {
         $log.info("quickFind", this);
-        let crit = { 
-            "relation":"AND",
-            "conditions":[]
+        let crit = {
+            "relation":   "AND",
+            "conditions": []
         };
         let condition = {};
         let element = this.lookUpUIElementById[-3];
@@ -125,7 +123,6 @@ class QueryBuilderController extends ComponentController {
             element = this.lookUpUIElementById[-1];
             condition.criteriaValue = this.captureValue(this, element, op);
             if (!this.validateCriteriaValueBasedOnValidationType(op.valType, condition.criteriaValue)) {
-
                 this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
                 angular.element('#warningMess').modal('show');
                 return;
@@ -136,9 +133,8 @@ class QueryBuilderController extends ComponentController {
         query.id = 0;
         query.name = 'quickFind';
         query.details = crit;
-        
+
         this.runQuery(query);
-        
     }
 
     clearQuickFind() {
@@ -204,7 +200,7 @@ class QueryBuilderController extends ComponentController {
         let newRow = this.buildGroupRow( this, "AND", 0);
         this.rows.push(newRow);
         this.newCriteriaRow(newRow.level, 1);
-        let ignoreProperties = ["column-1", "columns", "quickFields"];
+        let ignoreProperties = [ "column-1", "columns", "quickFields" ];
         //Clear criteria from query builder
         Object.keys(this.colsrc).forEach((key) => ignoreProperties.includes(key) || delete this.colsrc[key]);
         //Clear the operation value from query builder
@@ -239,7 +235,7 @@ class QueryBuilderController extends ComponentController {
                 if (this.rows[rindex].type == "group") {
                     // we were the last criteria in the group, remove the group
                     this.deleteSingleElement(this.rows[rindex].elements[0].id);
-                    this.rows.splice(rindex,1);
+                    this.rows.splice(rindex, 1);
                 }
             } else {
                 // we're in the middle somewhere
@@ -249,7 +245,7 @@ class QueryBuilderController extends ComponentController {
                     if ( this.rows[rindex].type == "group") {
                         // we were the last in group, delete group
                         this.deleteSingleElement(this.rows[rindex].elements[0].id);
-                        this.rows.splice(rindex,1);
+                        this.rows.splice(rindex, 1);
                     }
                 } else {
                     // row at same level?
@@ -270,7 +266,7 @@ class QueryBuilderController extends ComponentController {
     setDefaultQuery(query) {
         $log.info("setDefaultQuery ", query, this.newDefQueryId);
         if ( query.isDefault == 'F') {
-            query.isDefault = 'T'
+            query.isDefault = 'T';
             this.saveQueryData(query);
         }
     }
@@ -295,51 +291,50 @@ class QueryBuilderController extends ComponentController {
                 this.showActive = false;
                 break;
         }
-    
 
         this.dataService.getQuerySetup(params).then(data => {
             $log.info('querySetup Received: ', data);
             if (data.message) {
-                this.$state.go('error', { data: data.message });                    
+                this.$state.go('error', { "data": data.message });
             } else {
                 this.setup = data.data;
-                
+
                 for ( let item of this.setup.fields ) {
                     if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
                         this.supplierField = item.id;
                     }
-                    let newc = { "id": item.id,
-                             "name": this.getVariMessage(item.displayKey),
-                             "group": this.lang[item.groupingKey],
-                             "opGroup": item.qOpGroupName
-                            };
+                    let newc = { "id":      item.id,
+                        "name":    this.getVariMessage(item.displayKey),
+                        "group":   this.lang[item.groupingKey],
+                        "opGroup": item.qOpGroupName
+                    };
                     this.columns.push(newc);
                 }
 
                 let firstQuick = null;
                 for ( let item of this.setup.quickFields ) {
-                    let newc = { "id": item.id,
-                             "name": this.lang[item.displayKey],
-                             "opGroup": item.qOpGroupName
-                            }
+                    let newc = { "id":      item.id,
+                        "name":    this.lang[item.displayKey],
+                        "opGroup": item.qOpGroupName
+                    };
                     this.quickFields.push(newc);
                     if ( !firstQuick ) {
                         firstQuick = item.id;
                     }
                 }
                 this.colsrc["column-1"] = firstQuick;
-                
+
                 for ( var item2 of this.setup.operations ) {
-                    var newo = { "id": item2.id,
-                             "name": this.getVariMessage(item2.displayKey),
-                             "opGroup": item2.qOpGroupName,
-                             "valAllowed": item2.valueAllowed,
-                             "valType": item2.valueType
-                            };
+                    var newo = { "id":         item2.id,
+                        "name":       this.getVariMessage(item2.displayKey),
+                        "opGroup":    item2.qOpGroupName,
+                        "valAllowed": item2.valueAllowed,
+                        "valType":    item2.valueType
+                    };
                     if ( this.ops.get(item2.qOpGroupName) ) {
                         this.ops.get(item2.qOpGroupName).push(newo);
                     } else {
-                        this.ops.set(item2.qOpGroupName, [newo]);
+                        this.ops.set(item2.qOpGroupName, [ newo ]);
                     }
                     // push selection choices into valsrc
                     if ( item2.choices ) {
@@ -348,7 +343,7 @@ class QueryBuilderController extends ComponentController {
                         for ( var choice of item2.choices ) {
                             var newSelect = {
                                 "id": choice.id
-                            }
+                            };
                             if ( choice.name && choice.name.length > 0 ) {
                                 newSelect.name = this.getVariMessage(choice.name);
                             } else {
@@ -383,7 +378,7 @@ class QueryBuilderController extends ComponentController {
                 }
                 //push the maps into opsrc
                 let this_ = this;
-                this.ops.forEach(function(val, key, map){
+                this.ops.forEach(function(val, key, map) {
                     let name = "op" + key;
                     this_.opsrc[name] = val;
                     // if only a single operation, default it
@@ -404,81 +399,87 @@ class QueryBuilderController extends ComponentController {
                         this.runQuery(this.defaultQuery);
                     }
                 }
-            } 
+            }
             this.buildFindElements();
             angular.element( '#queryFindTab' ).trigger( 'click' );
         });
     }
 
     buildFindElements() {
-        $log.info("buildFindElements")
+        $log.info("buildFindElements");
         this.quickFindView = [];
 
         let column = {
-            id: -3,
-            elementType: "QBdropdown",
-            displayLabelID: "BLANK",
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "colsrc",
-            dataSource: this.colsrc,
-            dropdownselection: "quickFields",
-            width: 'col-xs-12 col-sm-6 col-md-2',
-            bindValue: "column-1",
-            ngChangeEventName: "onColumnChange",
-            
+            "id":                -3,
+            "elementType":       "QBdropdown",
+            "displayLabelID":    "BLANK",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "datasourceName":    "colsrc",
+            "dataSource":        this.colsrc,
+            "dropdownselection": "quickFields",
+            "width":             'col-xs-12 col-sm-6 col-md-2',
+            "bindValue":         "column-1",
+            "ngChangeEventName": "onColumnChange",
+
         };
-        column.ngChangeEvent = (bindValue, id) => { this.onColumnChange(bindValue, id) };
+        column.ngChangeEvent = (bindValue, id) => {
+            this.onColumnChange(bindValue, id);
+        };
         let operation = {
-            id: -2,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            dataSource: this.opsrc,
-            width: 'col-xs-12 col-sm-6 col-md-3',
+            "id":                -2,
+            "elementType":       "QBdropdownOper",
+            "displayLabelID":    "BLANK",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "dataSource":        this.opsrc,
+            "width":             'col-xs-12 col-sm-6 col-md-3',
             //dropdownselection: "ops",
-            bindValue: "operation-1",
-            ngChangeEventName: "onOperationChange",
+            "bindValue":         "operation-1",
+            "ngChangeEventName": "onOperationChange",
         };
-        operation.ngChangeEvent = (bindValue, id) => { this.onOperationChange(bindValue, id) };
+        operation.ngChangeEvent = (bindValue, id) => {
+            this.onOperationChange(bindValue, id);
+        };
         let criteria = {
-            id: -1,
-            elementType: "QBinput",
-            displayLabelID: "CRITERIA",
-            isVisible: true,
-            isReadOnly: false,
-            drawRedBorder: false,
-            dataSource: this.valsrc,
-            width: 'col-xs-12 col-sm-6 col-md-3',
-            bindValue: "criteria-1",
-            ngEnterEventName: "quickFind"
+            "id":               -1,
+            "elementType":      "QBinput",
+            "displayLabelID":   "CRITERIA",
+            "isVisible":        true,
+            "isReadOnly":       false,
+            "drawRedBorder":    false,
+            "dataSource":       this.valsrc,
+            "width":            'col-xs-12 col-sm-6 col-md-3',
+            "bindValue":        "criteria-1",
+            "ngEnterEventName": "quickFind"
         };
         criteria.ngEnterEvent = (bindValue, id) => {
-            if(this.lookUpUIElementById[criteria.id] && window.getComputedStyle(this.lookUpUIElementById[criteria.id]) !== 'none') {
-                this.quickFind();
-            }
+            // if(this.lookUpUIElementById[criteria.id] && window.getComputedStyle(this.lookUpUIElementById[criteria.id]) !== 'none') {
+            //     this.quickFind();
+            // }
         };
 
         this.quickFindView.push(column);
         this.quickFindView.push(operation);
-        this.quickFindView.push(criteria)
-        
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
+        this.quickFindView.push(criteria);
+
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
 
         if (column.dataSource[column.bindValue]) {
-            this.onColumnChange("column",-3);
+            this.onColumnChange("column", -3);
         }
     }
 
     waitForDefaultQuery($timeout, loop) {
         $log.info("waitForDefaultQuery", loop );
-        if (!this.defaultQuery && loop < 20){
-            $timeout(() => { this.waitForDefaultQuery($timeout, ++loop);}, 100);
-        } else{
+        if (!this.defaultQuery && loop < 20) {
+            $timeout(() => {
+                this.waitForDefaultQuery($timeout, ++loop);
+            }, 100);
+        } else {
             $log.info("defaultQueryId: " + this.defaultQueryId);
-            if(this.defaultQuery){ 
+            if (this.defaultQuery) {
                 this.runQuery(this.defaultQuery);
             } else {
                 this.loadData();
@@ -489,24 +490,24 @@ class QueryBuilderController extends ComponentController {
     getUserSavedQueries(eid) {
         $log.info("getUserSavedQueries:queryType: " + this.qbContext.queryType);
         let params = { "queryType": this.qbContext.queryType };
-        
+
         this.dataService.getUserSavedQueries(params).then(data => {
             $log.info('getUserSavedQueries Received: ', data);
             if ( data.message ) {
-                this.$state.go('error', { data: data.message });                    
+                this.$state.go('error', { "data": data.message });
             } else {
-                let tempQueries = data.data.queries; 
-                
+                let tempQueries = data.data.queries;
+
                 this.savedQueries = [];
-               
+
                 if ( tempQueries && tempQueries.length > 0 ) {
                     for ( var item of tempQueries ) {
                         let queryDetails = JSON.parse(item.conditions);
-                        var newq = { "id": item.id,
-                                "name": item.name,
-                                "isDefault": item.qDefault,
-                                "details": queryDetails
-                                };
+                        var newq = { "id":        item.id,
+                            "name":      item.name,
+                            "isDefault": item.qDefault,
+                            "details":   queryDetails
+                        };
                         this.savedQueries.push(newq);
                         if ( newq.isDefault == 'T' ) {
                             this.defaultQuery = newq;
@@ -526,21 +527,20 @@ class QueryBuilderController extends ComponentController {
                     this.isDefault = this.currentQuery.isDefault;
                     this.runQuery(this.currentQuery);
                 }
-
-            } 
+            }
         });
     }
 
     applyQuery() {
         $log.info("applyQuery");
-        if( this.validateQueryBuilderRequiredFields() ) {
-            let params = { queryType: this.qbContext.queryType };
+        if ( this.validateQueryBuilderRequiredFields() ) {
+            let params = { "queryType": this.qbContext.queryType };
             $log.info("applyQuery: " + params);
-            let crit = this.captureConditions(); 
+            let crit = this.captureConditions();
             //Add other modules with Active status here &&
-            if(params.queryType == "AM"){
+            if (params.queryType == "AM") {
                 params.rStatus = this.isStatusActive;
-            }else if(params.queryType == "SM"){
+            } else if (params.queryType == "SM") {
                 params.rStatus = this.isStatusActive;
             }
             params.conditions = JSON.stringify(crit);
@@ -558,6 +558,9 @@ class QueryBuilderController extends ComponentController {
             if ( this.qbContext.addCol.showTrace ) {
                 params.showTrace = this.qbContext.addCol.showTrace.val;
             }
+            if ( this.qbContext.addCol.limitToLevelOne ) {
+                params.limitToLevelOne = this.qbContext.addCol.limitToLevelOne.val;
+            }
             if ( this.qbContext.addCol.radio && this.qbContext.addCol.radio.model ) {
                 params.radioChoice = this.qbContext.addCol.radio.model;
             }
@@ -573,33 +576,41 @@ class QueryBuilderController extends ComponentController {
 
     getSupplierQuery() {
         let query = {
-            "id": -1,
-            "name" : "defaultSupplier",
+            "id":        -1,
+            "name":      "defaultSupplier",
             "isDefault": 'F'
         };
-        query.details = {"conditions":[]} ;
+        query.details = { "conditions": [] } ;
         this.defaultQuery = query;
         this.defaultQueryId = -1;
     }
-    
+
     getColumnById(cid) {
-        return this.columns.find(function(o){return o.id == cid});
+        return this.columns.find(function(o) {
+            return o.id == cid;
+        });
     }
 
     getQuickColumnById(cid) {
-        return this.quickFields.find(function(o){return o.id == cid});
+        return this.quickFields.find(function(o) {
+            return o.id == cid;
+        });
     }
 
     getOpByGroupAndId(opGroup, oid) {
         var arr = this.ops.get(opGroup);
-        return arr.find(function(o){return o.id == oid});
+        return arr.find(function(o) {
+            return o.id == oid;
+        });
     }
 
     getOpById(oid) {
         var iter = this.ops.values();
         var arr;
-        while ( arr = iter.next().value ) {
-            var op = arr.find(function(o){return o.id === oid;});
+        while ((arr = iter.next().value)) {
+            var op = arr.find(function(o) {
+                return o.id === oid;
+            });
             if ( op ) {
                 return op;
             }
@@ -621,18 +632,18 @@ class QueryBuilderController extends ComponentController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap[this.qbContext.accessName].accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap[this.qbContext.accessName].accessType == "V") {
             this.setScreenViewOnly();
         }
     }
 
     setScreenViewOnly() {
         this.isQueryViewOnly = true;
-        super.setScreenViewOnly(this.queryView);   
-    }  
-    
+        super.setScreenViewOnly(this.queryView);
+    }
+
     buildGroupRow( self, relate, level) {
-        let keyName = "relation"+self.rowCounter
+        let keyName = "relation" + self.rowCounter;
         self.relsrc[keyName] = relate;
         let row = {};
         row.id = self.rowCounter;
@@ -640,16 +651,16 @@ class QueryBuilderController extends ComponentController {
         row.level = level;
         row.elements = [];
         let relement = {
-            elementType: "QBdropdown",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "relsrc",
-            dataSource: self.relsrc,
-            dropdownselection: "relations",
-            bindValue: keyName,
-            width: 'col-xs-12 col-sm-9 col-md-6'
-        }
+            "elementType":       "QBdropdown",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "datasourceName":    "relsrc",
+            "dataSource":        self.relsrc,
+            "dropdownselection": "relations",
+            "bindValue":         keyName,
+            "width":             'col-xs-12 col-sm-9 col-md-6'
+        };
         row.elements.push(relement);
         self.queryView.push(relement);
         return row;
@@ -676,7 +687,9 @@ class QueryBuilderController extends ComponentController {
                 columnField.defaultValue = item.columnValue;
                 columnField.dataSource = self.colsrc;
                 columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
-                columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+                columnField.ngChangeEvent = (bindValue, id) => {
+                    self.onColumnChange(bindValue, id);
+                };
 
                 let opGroup = "";
                 if ( item.columnValue ) {
@@ -692,9 +705,11 @@ class QueryBuilderController extends ComponentController {
                 operationField.defaultValue = String(item.operationValue);
                 operationField.dataSource = self.opsrc;
                 operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
-                operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+                operationField.ngChangeEvent = (bindValue, id) => {
+                    self.onOperationChange(bindValue, id);
+                };
 
-                let op = {"valType":""};
+                let op = { "valType": "" };
                 if ( item.operationValue ) {
                     op = self.getOpById(item.operationValue);
                 }
@@ -744,7 +759,7 @@ class QueryBuilderController extends ComponentController {
                         break;
                     case "choicemulti":
                         criteriaField.defaultValue = item.criteriaValue;
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     default:
                         if ( op.valAllowed == "T") {
@@ -758,7 +773,7 @@ class QueryBuilderController extends ComponentController {
                 if ( item.criteriaValue ) {
                     $log.info("criteriaValue.length: " + item.criteriaValue.length);
                 }
-                
+
                 let row = {};
                 row.id = self.rowCounter;
                 row.level = level;
@@ -773,48 +788,44 @@ class QueryBuilderController extends ComponentController {
                 self.queryView.push(criteriaField);
             }
         });
-        
-
     }
 
     prepareUIFields(query) {
-        
-        
         this.column = {
             // id: this.counter++,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "colsrc",
-            dropdownselection: "columns",
-            width: 'col-xs-12 col-sm-6 col-md-3',
+            "elementType":       "QBdropdownOper",
+            "displayLabelID":    "BLANK",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "datasourceName":    "colsrc",
+            "dropdownselection": "columns",
+            "width":             'col-xs-12 col-sm-6 col-md-3',
             // bindValue: "column" + rowCounter,
-            ngChangeEventName: "onColumnChange"
+            "ngChangeEventName": "onColumnChange"
         };
         this.operation = {
             // id: this.counter++,
-            elementType: "QBdropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            width: 'col-xs-12 col-sm-6 col-md-3',
+            "elementType":       "QBdropdownOper",
+            "displayLabelID":    "BLANK",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "width":             'col-xs-12 col-sm-6 col-md-3',
             //dropdownselection: "ops",
             // bindValue: "operation" + rowCounter,
-            ngChangeEventName: "onOperationChange",
+            "ngChangeEventName": "onOperationChange",
         };
         this.criteria = {
             // id: this.counter++,
             //elementType: "QBinput",
-            displayLabelID: "CRITERIA",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            width: 'col-xs-12 col-sm-6 col-md-3'
+            "displayLabelID": "CRITERIA",
+            "isVisible":      true,
+            "isReadOnly":     false,
+            "isRequired":     false,
+            "drawRedBorder":  false,
+            "width":          'col-xs-12 col-sm-6 col-md-3'
             // bindValue: "criteria" + this.rowCounter
         };
 
@@ -827,7 +838,7 @@ class QueryBuilderController extends ComponentController {
         var self = this;
         this.processGroup(this, query.details, 0);
 
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
     }
 
     onChangeOfSavedQueryDropdown() {
@@ -836,7 +847,7 @@ class QueryBuilderController extends ComponentController {
         this.runQuery(query);
     }
 
-    onColumnChange(bindValue,id) {
+    onColumnChange(bindValue, id) {
         $log.info("onColumnChange", bindValue, id);
         let menu = this.lookUpUIElementById[id];
         let oid = menu.dataSource[menu.bindValue];
@@ -845,7 +856,7 @@ class QueryBuilderController extends ComponentController {
 
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
-        let opmenu = this.lookUpUIElementById[id+1];
+        let opmenu = this.lookUpUIElementById[id + 1];
         opmenu.dropdownselection = "op" + ogName;
         if ( id < 0 ) {
             let opId = this.ogDefaults[ogName];
@@ -854,25 +865,25 @@ class QueryBuilderController extends ComponentController {
                 this.onOperationChange(opmenu.bindValue, opmenu.id);
                 return;
             }
-        } 
+        }
 
-        let valField = this.lookUpUIElementById[id+2];
+        let valField = this.lookUpUIElementById[id + 2];
         valField.elementType = "QBinput";
         valField.defaultValue = "";
         valField.dataSource[valField.bindValue] = "";
     }
 
-    onOperationChange(bindValue,id) {
+    onOperationChange(bindValue, id) {
         $log.info("onOperationChange", bindValue, id);
         let menu = this.lookUpUIElementById[id];
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onOperationChange.oid = " + oid);
         if ( oid ) {
             let op = this.getOpById(oid);
-            var element = this.lookUpUIElementById[id+1];
+            var element = this.lookUpUIElementById[id + 1];
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
-                element.bindValue = "";
+                element.dataSource[element.bindValue] = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
@@ -902,7 +913,6 @@ class QueryBuilderController extends ComponentController {
                         break;
                 }
             }
-            
         }
     }
 
@@ -911,7 +921,7 @@ class QueryBuilderController extends ComponentController {
         cc.relation = row.elements[0].dataSource[row.elements[0].bindValue];
         cc.conditions = [];
         this.idx++;
-        this.captureCriteria(cc.conditions, row.level)
+        this.captureCriteria(cc.conditions, row.level);
         return cc;
     }
 
@@ -937,11 +947,11 @@ class QueryBuilderController extends ComponentController {
         this.delim = "[" + this.dataService.getListDelimiters() + "]";
         this.idx = 0;
         $log.info("delim: " + this.delim);
-        this.sreg = new RegExp(this.delim)
+        this.sreg = new RegExp(this.delim);
         $log.info("sreg: " + this.sreg);
 
         let tc = null;
-        
+
         let row = this.rows[0];
         if ( row.type == 'group' ) {
             tc = this.captureGroup(row);
@@ -952,17 +962,18 @@ class QueryBuilderController extends ComponentController {
     captureValue(self, element, op) {
         let result = [];
         switch ( op.valType ) {
-            case "listtext":
+            case "listtext": {
                 let str = element.dataSource[element.bindValue];
                 $log.info("str: " + str);
                 let temp = str.split(self.sreg);
-                temp.forEach(function(s){
+                temp.forEach(function(s) {
                     $log.info("s: " + s);
                     if ( s.trim() ) {
                         result.push(s.trim());
                     }
                 });
                 break;
+            }
             case "doubledate":
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue]) );
                 result.push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
@@ -985,7 +996,7 @@ class QueryBuilderController extends ComponentController {
     }
 
     captureRow(row) {
-        let tempCondition = {}
+        let tempCondition = {};
         let self = this;
         row.elements.forEach(function (element, index) {
             let key = null;
@@ -1002,13 +1013,14 @@ class QueryBuilderController extends ComponentController {
                         tempCondition[key] = element.dataSource[element.bindValue];
                     }
                     break;
-                case 2:
+                case 2: {
                     key = "criteriaValue";
                     let op = self.getOpById(tempCondition.operationValue);
                     if ( op.valAllowed == "T" ) {
                         tempCondition[key] = self.captureValue(self, element, op);
                     }
                     break;
+                }
                 default:
                     break;
             }
@@ -1021,49 +1033,53 @@ class QueryBuilderController extends ComponentController {
         $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
         let columnField = {
-            id: this.counter++,
-            elementType: "QBdropdownOper",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "colsrc",
-            dataSource: this.colsrc,
-            dropdownselection: "columns",
-            bindValue: "column" + this.rowCounter,
-            width: 'col-xs-12 col-sm-6 col-md-3',
-            ngChangeEventName: "onColumnChange"    
+            "id":                this.counter++,
+            "elementType":       "QBdropdownOper",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "colsrc",
+            "dataSource":        this.colsrc,
+            "dropdownselection": "columns",
+            "bindValue":         "column" + this.rowCounter,
+            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "ngChangeEventName": "onColumnChange"
         };
-        columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+        columnField.ngChangeEvent = (bindValue, id) => {
+            self.onColumnChange(bindValue, id);
+        };
         this.queryView.push(columnField);
-        
+
         let operationField = {
-            id: this.counter++,
-            elementType: "QBdropdownOper",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            dataSource: this.opsrc,
-            dropdownselection: "",
-            bindValue: "operation" + this.rowCounter,
-            width: 'col-xs-12 col-sm-6 col-md-3',
-            ngChangeEventName: "onOperationChange"
+            "id":                this.counter++,
+            "elementType":       "QBdropdownOper",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "dataSource":        this.opsrc,
+            "dropdownselection": "",
+            "bindValue":         "operation" + this.rowCounter,
+            "width":             'col-xs-12 col-sm-6 col-md-3',
+            "ngChangeEventName": "onOperationChange"
         };
-        operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+        operationField.ngChangeEvent = (bindValue, id) => {
+            self.onOperationChange(bindValue, id);
+        };
         this.queryView.push(operationField);
-        
+
         let criteriaField = {
-            id: this.counter++,
-            elementType: "QBinput",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            dataSourceName: "valsrc",
-            dataSource: this.valsrc,
-            bindValue: "criteria" + this.rowCounter,
-            displayLabelID: "BLANK",
-            width: 'col-xs-12 col-sm-6 col-md-3'               
+            "id":             this.counter++,
+            "elementType":    "QBinput",
+            "isVisible":      true,
+            "isReadOnly":     false,
+            "isRequired":     false,
+            "drawRedBorder":  false,
+            "dataSourceName": "valsrc",
+            "dataSource":     this.valsrc,
+            "bindValue":      "criteria" + this.rowCounter,
+            "displayLabelID": "BLANK",
+            "width":          'col-xs-12 col-sm-6 col-md-3'
         };
         this.queryView.push(criteriaField);
 
@@ -1076,11 +1092,10 @@ class QueryBuilderController extends ComponentController {
         row.elements.push(criteriaField);
         this.rows.splice(rindex, 0, row);
 
-       
-    //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-    //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         //this.assignUILayoutDataSources(this.queryView);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
         $log.info('newCriteriaRow:counter: ', this.counter);
     }
 
@@ -1093,14 +1108,14 @@ class QueryBuilderController extends ComponentController {
                 break;
             }
         }
-        
+
         if (index !== -1) {
-            for (var j = index-2; j <= index; j++) {
+            for (var j = index - 2; j <= index; j++) {
                 if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }
             }
-            this.queryView.splice(index-2, 3);
+            this.queryView.splice(index - 2, 3);
         }
     }
 
@@ -1117,7 +1132,6 @@ class QueryBuilderController extends ComponentController {
     }
 
     saveQuery() {
-
         if ( !this.newQuery.name ) {
             this.warningMessage = this.vari[0].QUERY_NAME_IS_BLANK;
             angular.element('#warningMess').modal('show');
@@ -1137,9 +1151,9 @@ class QueryBuilderController extends ComponentController {
         }
 
         let crit = this.captureConditions();
-        
+
         let qdef = this.newQuery.isDefault;
-        
+
         if ( this.qbContext.useDefault ) {
             if ( !this.savedQueries || this.savedQueries.length == 0 ) {
                 qdef = "T";
@@ -1151,27 +1165,26 @@ class QueryBuilderController extends ComponentController {
                 qdef = 'T';
             }
         } else {
-            qdef = "F"
+            qdef = "F";
         }
 
         this.newQuery.isDefault = qdef;
         this.newQuery.details = crit;
 
         this.saveQueryData(this.newQuery);
-        
     }
 
     saveQueryData(query) {
         var params = {
-            "id": query.id,
-            "name": query.name,
-            "queryType": this.qbContext.queryType,
-            "qDefault":  query.isDefault,
+            "id":         query.id,
+            "name":       query.name,
+            "queryType":  this.qbContext.queryType,
+            "qDefault":   query.isDefault,
             "conditions": JSON.stringify(query.details)
-        }
-       
+        };
+
         var self = this;
-        
+
         this.dataService.saveUserQuery(params).then(data => {
             $log.info('Received: ', data);
             if ( data.data.message ) {
@@ -1180,7 +1193,7 @@ class QueryBuilderController extends ComponentController {
             } else {
                 self.querySaveComplete = true;
                 let savedId = data.data.id;
-                $log.info("savedId: " + savedId)
+                $log.info("savedId: " + savedId);
                 if ( this.internalUser && this.isDefault ) {
                     self.defaultSuppliers();
                 }
@@ -1193,14 +1206,14 @@ class QueryBuilderController extends ComponentController {
     deleteQuery() {
         var self = this;
         var params = {
-            id: this.newQuery.id,
-            queryType: this.qbContext.queryType
-        }
+            "id":        this.newQuery.id,
+            "queryType": this.qbContext.queryType
+        };
         this.dataService.deleteUserQuery(params).then(data => {
-                console.log('query deleted successfully');
-                self.getUserSavedQueries();
-                self.waitForDefaultQuery(this.$timeout, 1);
-            });
+            console.log('query deleted successfully');
+            self.getUserSavedQueries();
+            self.waitForDefaultQuery(this.$timeout, 1);
+        });
     }
 
     defaultSuppliers() {
@@ -1211,20 +1224,20 @@ class QueryBuilderController extends ComponentController {
                 this.dataService.getUser().getUserData().suppliers = data.data.vnumbers;
                 $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
             }
-        }); 
+        });
     }
 
-    drawRedBorders() {        
+    drawRedBorders() {
         this.queryView.forEach(function (element, index) {
-               if (element.isRequired && !element.dataSource[element.bindValue]) {
-                    element.drawRedBorder = true;
-               }
-           }); 
+            if (element.isRequired && !element.dataSource[element.bindValue]) {
+                element.drawRedBorder = true;
+            }
+        });
     }
 
     eraseRedBorders() {
         this.queryView.forEach(function (element, index) {
-                element.drawRedBorder = false;
+            element.drawRedBorder = false;
         });
     }
 
@@ -1232,7 +1245,7 @@ class QueryBuilderController extends ComponentController {
         $log.info("validateQueryBuilderRequiredFields");
         let isValid = true;
         let critCount = 0;
-        try {   
+        try {
             validate:
             for (let i = 0; i < this.rows.length; i++) {
                 let row = this.rows[i];
@@ -1241,7 +1254,7 @@ class QueryBuilderController extends ComponentController {
                 }
 
                 critCount++;
-            
+
                 let columnValue = row.elements[0].dataSource[row.elements[0].bindValue];
                 $log.info("columnValue: " + columnValue);
                 let operationValue = row.elements[1].dataSource[row.elements[1].bindValue];
@@ -1262,20 +1275,19 @@ class QueryBuilderController extends ComponentController {
                     let criteriaValue = this.captureValue(this, row.elements[2], operation);
                     $log.info("criteriaValue: " + criteriaValue);
                     isValid = this.validateCriteriaValueBasedOnValidationType( operation.valType, criteriaValue);
-                    if(!isValid) {
+                    if (!isValid) {
                         break validate;
-                    }               
+                    }
                 }
             } //for each criteria row
-
         } catch (e) {
             $log.info("catch block");
             isValid = false;
         }
-        
-        if(!isValid){
+
+        if (!isValid) {
             try {
-                this.drawRedBorders();    
+                this.drawRedBorders();
             } catch (e) {
                 // do nothing. this catch block is added so that the app doesnt break.
             }
@@ -1291,15 +1303,14 @@ class QueryBuilderController extends ComponentController {
             this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
             angular.element('#warningMess').modal('show');
         }
-        
-        return isValid;    
+
+        return isValid;
     }
 
     validateCriteriaValueBasedOnValidationType(valType, criteriaValue) {
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
         $log.info("validate dateRegExp: " + dateRegExp);
-        
 
         if ( !criteriaValue || criteriaValue.length == 0 ) {
             isValid = false;
@@ -1343,13 +1354,13 @@ class QueryBuilderController extends ComponentController {
                 }
                 if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
                     isValid = false;
-                   // break validate;
+                    // break validate;
                 }
                 break;
             case "date":
                 if ( !criteriaValue[0] ) {
                     isValid = false;
-                   // break validate;
+                    // break validate;
                 }
                 if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
                     if ( !dateRegExp.test(criteriaValue[0]) ) {
@@ -1365,7 +1376,7 @@ class QueryBuilderController extends ComponentController {
                 // covers "text", "listtext", "choice", and "choicemulti"
                 if ( !criteriaValue[0] ) {
                     isValid = false;
-                   // break validate;
+                    // break validate;
                 }
                 if ( criteriaValue[0] == null ) {
                     isValid = false;
@@ -1395,8 +1406,6 @@ class QueryBuilderController extends ComponentController {
         let frmtDate = (month + '/' + day + '/' + year);
         return frmtDate;
     }
-
 }
-
 
 export default QueryBuilderController;

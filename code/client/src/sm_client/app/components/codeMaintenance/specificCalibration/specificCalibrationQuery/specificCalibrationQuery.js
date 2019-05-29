@@ -1,4 +1,4 @@
-// LINT_TAG 22148B9DA5064D1AC67C165FF65FB59B933914554D1F2930A66A059267C1FA36
+// LINT_TAG E5ED83696891848EF16F66CCED4EB897E40A1FFF97FDDBC731033052CA0FE9C6
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -12,22 +12,23 @@ import specificCalibrationQueryComponent from './specificCalibrationQuery.compon
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import toolTypeFindFormModule from '../../../common/toolTypeFindForm/toolTypeFindForm';
+import AssetNumberFindForm  from '../../../common/assetNumberFindForm/assetNumberFindForm';
 
 let SpecificCalibrationQuery = angular.module( 'specificcalibrationquery', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',toolTypeFindFormModule.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', toolTypeFindFormModule.name, AssetNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-        .state('app.specificcalibration.specificcalibrationquery', {
-            url: '/specificcalibrationquery',
-            template: '<specificcalibrationquery></specificcalibrationquery>',
-            params: {
-                accessType : null, 
-            },
-        });
+            .state('app.specificcalibration.specificcalibrationquery', {
+                "url":      '/specificcalibrationquery',
+                "template": '<specificcalibrationquery></specificcalibrationquery>',
+                "params":   {
+                    "accessType": null,
+                },
+            });
     } )
-    .directive('specificcalibrationquery', specificCalibrationQueryComponent)
+    .directive('specificcalibrationquery', specificCalibrationQueryComponent);
 
 export default SpecificCalibrationQuery;

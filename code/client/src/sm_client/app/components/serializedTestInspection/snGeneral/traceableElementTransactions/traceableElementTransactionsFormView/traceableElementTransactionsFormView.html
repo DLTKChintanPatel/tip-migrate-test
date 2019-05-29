@@ -252,7 +252,7 @@
                         <div class="col-md-12 col-sm-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
                             <input type="text"  class="form-control" ng-model="vm.record.defectnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                ng-change="vm.dataModified()"><span ng-click="vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                ng-change="vm.dataModified()"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">

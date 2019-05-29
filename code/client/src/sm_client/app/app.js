@@ -1,4 +1,4 @@
-// LINT_TAG 94043620DB442A9F99D02DE2ABB75C8F027B7B05674EDCDEF6553FAA7C53BDBB
+// LINT_TAG 1ADAD29BB51FD2A6FFBCFEF5ECC7205375D6449BC6BBCB5258ECA36B3E78783F
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -9,7 +9,6 @@ import Components from './components/components';
 import tipSplitter from './components/splitter/splitter';
 import domain from './components/transfer/transfer.domain';
 
-
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
     $httpProvider.defaults.useXDomain = true;
@@ -17,6 +16,9 @@ function ConfigureHttpProvider ( $httpProvider ) {
     delete $httpProvider.defaults.headers.common['X-Requested-With'];
     $httpProvider.defaults.headers.common.Accept = 'application/json';
     $httpProvider.defaults.headers.common['Content-Type'] = 'application/json';
+    //extra
+    // $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache';
+    // $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
 }
 
 let appModule = angular.module( 'app', [
@@ -53,10 +55,10 @@ let appModule = angular.module( 'app', [
                             let bu = url.searchParams.get("businessUnit");
                             if (bu !== "") {
                                 userLoginReq = {
-                                    businessUnit: bu
-                                }
+                                    "businessUnit": bu
+                                };
                             }
-                        }    
+                        }
                         var userObj = dataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
                             let myuser = userService.validateUser( data.data );
@@ -97,9 +99,9 @@ let appModule = angular.module( 'app', [
     } )
     .directive('contenteditable', function() {
         return {
-            require: 'ngModel',
-            restrict: 'A',
-            link: function(scope, elm, attr, ngModel) {
+            "require":  'ngModel',
+            "restrict": 'A',
+            "link":     function(scope, elm, attr, ngModel) {
                 function updateViewValue() {
                     ngModel.$setViewValue(this.innerHTML);
                 }
@@ -110,8 +112,7 @@ let appModule = angular.module( 'app', [
                 });
                 ngModel.$render = function() {
                     elm.html(ngModel.$viewValue);
-                }
-
+                };
             }
         };
     } )

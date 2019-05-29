@@ -1,4 +1,4 @@
-// LINT_TAG 60BDE13BD2A383AAA0E4C9B7D4213F7019CE3E25562FFD4B6CCB286C6BBB0030
+// LINT_TAG 189184C5952708A94D2F52E40908EC1906184081E7485D6FE688908E84D24C88
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -73,6 +73,7 @@ class RiFaiInspectController extends RiFaiController {
         if ( this.domain.isNewRecord ) {
             this.newRecord( this );
         } else {
+            $('#faiScope').attr('contenteditable', !this.userViewOnly);
             this.initAttachmentBars();
             this.getFaiScope();
         }
@@ -101,7 +102,7 @@ class RiFaiInspectController extends RiFaiController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            //var dataGrid = getGridInstance( this.gridContainer ); 
+            //var dataGrid = getGridInstance( this.gridContainer );
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -111,7 +112,6 @@ class RiFaiInspectController extends RiFaiController {
 
         return gridConfig;
     }
-
 
     getFaiScope () {
         if ( this.domain.currentRecord.faiScopeMtsn && this.domain.currentRecord.faiScopeMtsn > 0 && !this.domain.currentRecord.faiScope ) {
@@ -143,14 +143,15 @@ class RiFaiInspectController extends RiFaiController {
         self.domain.setCurrentRecordToNew();
         self.setSelections();
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
+        $('#faiScope').attr('contenteditable', !this.userViewOnly);
         self.initAttachmentBars();
     }
 
     initAttachmentBars () {
         this.faiScopeAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.userViewOnly,
             "moduleType":          "RI",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !this.userViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -262,13 +263,12 @@ class RiFaiInspectController extends RiFaiController {
             param.dateModified = this.dateToFrmtDate( self.domain.currentRecord.dateModified );
             param.firstDate = this.dateToFrmtDate( self.domain.currentRecord.firstDate );
             param.reviewDate = this.dateToFrmtDate( self.domain.currentRecord.reviewDate );
-            if(this.domain.currentRecord.faiComplete == "true" || this.domain.currentRecord.faiComplete == 'T'){
-                param.faiComplete = 'T'
-            }else{
-                param.faiComplete = 'F'
+            if (this.domain.currentRecord.faiComplete == "true" || this.domain.currentRecord.faiComplete == 'T') {
+                param.faiComplete = 'T';
+            } else {
+                param.faiComplete = 'F';
             }
-            
-            
+
             // save
             if ( self.domain.isNewRecord ) {
                 // new record
@@ -454,7 +454,7 @@ class RiFaiInspectController extends RiFaiController {
             case "setReview":
                 this.setReview();
                 break;
-            default:
+            default: {
                 var self = this;
                 let index = this.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.focusId;
@@ -466,6 +466,7 @@ class RiFaiInspectController extends RiFaiController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
         this.ynSelect = "";
     }
@@ -608,14 +609,14 @@ class RiFaiInspectController extends RiFaiController {
             busUnit = this.domain.currentRecord.businessUnit;
         }
         let copyToAttachmentDTO = {
-            moduleType : this.faiScopeAttachSettings.moduleType,
-            rStatus : "A",
-            businessUnit : this.faiScopeAttachSettings.businessUnit,
-            attachmentGrp : this.faiScopeAttachSettings.attachmentGrp
-        }
+            "moduleType":    this.faiScopeAttachSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.faiScopeAttachSettings.businessUnit,
+            "attachmentGrp": this.faiScopeAttachSettings.attachmentGrp
+        };
         openStandardTextFindForm( this, busUnit, "appliesToIpFaiScope", copyToAttachmentDTO );
     }
-    
+
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
         angular.element( '#standardTextQuery' ).modal( 'hide' );
         if ( this.domain.currentRecord.faiScope ) {
@@ -623,7 +624,7 @@ class RiFaiInspectController extends RiFaiController {
         } else {
             this.domain.currentRecord.faiScope = memo;
         }
-        if(attachmentGrpUpdated) {
+        if (attachmentGrpUpdated) {
             this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
             this.saveFaiScopeAttachments(attachmentGrp);
         }
@@ -636,12 +637,12 @@ class RiFaiInspectController extends RiFaiController {
         openZoomMemoForm( this );
     }
 
-    reviewClicked(){
-        if(this.domain.currentRecord.reviewDate || this.domain.currentRecord.reviewedBy){
+    reviewClicked() {
+        if (this.domain.currentRecord.reviewDate || this.domain.currentRecord.reviewedBy) {
             this.isReviewed = true;
             this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
             angular.element( '#reviewWarningMessYesNo' ).modal( 'hide' );
-        }else{
+        } else {
             this.isReviewed = false;
             this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
             angular.element( '#reviewWarningMessYesNo' ).modal( 'hide' );

@@ -68,9 +68,8 @@
                     <input type="checkbox" ng-model="vm.segmentRecord.ovenAutoclaveNeeded" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.updatePreviewElement();"> 
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}">{{vm.vari[0].PROVIDE_OVEN_AUTOCLAVE_ELEMENT}}</label>
                 </div>
-                <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].APPLIES_TO }} :</label>
-                    <br>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToAM"></div>
@@ -113,7 +112,7 @@
                             <label>SN</label>
                         </div>
                     </div>
-                </div>
+                </fieldset>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">  
@@ -135,12 +134,32 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-4 col-sm-4">
+            <!-- <fieldset class="scheduler-border" ng-show="vm.segmentRecord.appliesToOperation == true && vm.segmentRecord.appliesToAM != true && vm.segmentRecord.appliesToDM != true && vm.segmentRecord.appliesToGT != true && vm.segmentRecord.appliesToSN != true && vm.segmentRecord.appliesToCA != true && vm.segmentRecord.appliesToNC != true && vm.segmentRecord.appliesToCH != true && vm.segmentRecord.appliesToRI != true && vm.segmentRecord.appliesToIP != true"> -->
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="O" 
+                                ng-disabled="!vm.canChangeDataCaptureLevel()" ng-change="vm.dataModified(); vm.updatePreviewEvent();"/>
+                        <label>{{vm.vari[0].OPERATION}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="radio" ng-model="vm.segmentRecord.dataCaptureLevel" value="P"
+                                ng-disabled="!vm.canChangeDataCaptureLevel()" ng-change="vm.dataModified(); vm.updatePreviewElement();"/>
+                        <label>{{vm.vari[0].PIECE}}</label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
         <div class="col-md-8 col-sm-8">
             <div class="equal-margin">
                 <div class="row equal-margin">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].DATA_SEGMENT_PREVIEW}}</label>
                 </div>
-                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry'">
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'O'">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
                         <div>
                             <div class="col-sm-12 tipqaui-dotted-border">
@@ -150,15 +169,15 @@
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.minDuration">
                                         <div class="col-sm-6" style="padding-left: 0px">
                                             <input type="text" ng-model="vm.segmentRecord.minDuration" class="form-control col-md-6" readonly/>
-                            </div>
+                                        </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].MINIMUM_DURATION}}</label>	
-                        </div>
-                    </div>
+                                        </div>
+                                    </div>
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.maxDuration">
                                         <div class="col-sm-6" style="padding-left: 0px">
                                             <input type="text" ng-model="vm.segmentRecord.maxDuration" class="form-control col-md-6" readonly/>
-                </div>
+                                        </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].MAXIMUM_DURATION}}</label>	
                                         </div>
@@ -183,7 +202,7 @@
                                                             class="form-control"
                                                             ng-keydown="vm.keypressOnInvItemNumber($event)">
                                                         <span
-                                                            ng-click="" 
+                                                            ng-click="vm.openInventoryItemNumberFindForm()" 
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-ellipsis-v">
@@ -238,6 +257,16 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'P'">
+                    <tipgrid 
+                        gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
+                        gridconfig= "vm.pieceLevelElementsGridConfig" 
+                        results= "vm.pieceLevelElementsGridData" 
+                        gridcanedit= "vm.pieceLevelElementsGridCanEdit"
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">
+                    </tipgrid>
                 </div>
                 <div class="row equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].SAMPLING}}</label>
@@ -346,3 +375,5 @@
         </div>
     </div>
 </div>
+
+<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>

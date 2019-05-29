@@ -1,15 +1,14 @@
-// LINT_TAG ED90A3A3F6D38F27619F5AE6AF584238CB4D9322A3456F1A82230BBD53096292
+// LINT_TAG 3B3EAD957E0A835B388A35ACA83BDFF643D174F85A153026CC5D736854395013
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
 
 class GtProcessToolCriteriaService {
     constructor(dataService) {
         this.dataService = dataService;
     }
 
-    getGtToolCriteriaColumns( lang ){
+    getGtToolCriteriaColumns( lang ) {
         return [
             {
                 "alignment":    "center",
@@ -105,7 +104,7 @@ class GtProcessToolCriteriaService {
                     if ( options.data.measurementType == "A" ) {
                         container.addClass( 'readonly' );
                     } else {
-                        container.css('background-color', 'yellow'); 
+                        container.css('background-color', 'yellow');
                     }
                 }
             },
@@ -118,19 +117,19 @@ class GtProcessToolCriteriaService {
                     if ( options.data.measurementType != "A" ) {
                         container.addClass( 'readonly' );
                     } else {
-                        container.css('background-color', 'yellow'); 
+                        container.css('background-color', 'yellow');
                     }
                 }
             },
             {
-                "alignment":    "center",
-                "dataField":    'actionCode',
-                "caption":      lang.ACTION,
+                "alignment": "center",
+                "dataField": 'actionCode',
+                "caption":   lang.ACTION,
             },
             {
-                "alignment":    "center",
-                "dataField":    'findingCode',
-                "caption":      lang.FINDING,
+                "alignment": "center",
+                "dataField": 'findingCode',
+                "caption":   lang.FINDING,
             },
             {
                 "alignment":    "center",
@@ -140,24 +139,24 @@ class GtProcessToolCriteriaService {
                 "cssClass":     'readonly',
             },
             {
-                "alignment":    "center",
-                "dataField":    'beforeCal',
-                "caption":      lang.BEFORE,
+                "alignment": "center",
+                "dataField": 'beforeCal',
+                "caption":   lang.BEFORE,
             },
             {
-                "alignment":    "center",
-                "dataField":    'afterCal',
-                "caption":      lang.AFTER,
+                "alignment": "center",
+                "dataField": 'afterCal',
+                "caption":   lang.AFTER,
             },
             {
-                "alignment":    "center",
-                "dataField":    'operationStatus',
-                "caption":      lang.CRITERIA_STATUS,
+                "alignment": "center",
+                "dataField": 'operationStatus',
+                "caption":   lang.CRITERIA_STATUS,
             },
             {
-                "alignment":    "center",
-                "dataField":    'passFail',
-                "caption":      lang.PASS_FAIL,
+                "alignment": "center",
+                "dataField": 'passFail',
+                "caption":   lang.PASS_FAIL,
             },
             {
                 "alignment":    "center",
@@ -215,7 +214,7 @@ class GtProcessToolCriteriaService {
             //     "allowEditing": false,
             //     "cssClass":     'readonly',
             // },
-        ]
+        ];
     }
 
     getGtToolUsageColumns ( lang, $scope, $compile ) {
@@ -229,7 +228,7 @@ class GtProcessToolCriteriaService {
             {
                 "alignment":    "center",
                 "allowEditing": false,
-                "caption":      lang.TOOL_NUMBER,
+                "caption":      lang.ASSET_NUMBER,
                 "dataField":    'toolNum'
             },
             {
@@ -265,7 +264,7 @@ class GtProcessToolCriteriaService {
         ];
     }
 
-    getGtCriteriaColumns( lang ){
+    getGtCriteriaColumns( lang ) {
         return [
             {
                 "alignment":    "center",
@@ -293,7 +292,7 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.MIN,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-            },   
+            },
             {
                 "alignment":    "center",
                 "dataField":    'critDesc',
@@ -314,8 +313,8 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.MINIMUM_DECIMAL_PRECISION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-            }  
-        ]
+            }
+        ];
     }
 
     validateToolNumber ( toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate ) {
@@ -386,6 +385,6 @@ class GtProcessToolCriteriaService {
     }
 }
 
-GtProcessToolCriteriaService.factory.$inject = ['dataService'];
+GtProcessToolCriteriaService.factory.$inject = [ 'dataService' ];
 
 export default GtProcessToolCriteriaService;

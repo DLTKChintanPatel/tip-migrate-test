@@ -1,13 +1,15 @@
-// LINT_TAG 4E2F670EB7DDD5FF4AD464323C48D2CE7913038AB9FD6512FACA3A5B5906D8D8
+// LINT_TAG DD7B0A347E64AF0D4A87BCE5BBD9B1F779F14776CBC72E7EFECD15E6B9FC66B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
+import JsBarcode from 'jsbarcode';
 import {
     getGridInstance
 } from './../../grid/grid.controller';
 
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
+import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -279,7 +281,11 @@ class TcmTransactionInController extends ComponentController {
     }
 
     openInventoryItemNumberFindForm() {
+        openInventoryItemNumberFindForm(this);
+    }
 
+    selectInventoryItemNumberFind(data) {
+        this.currentRecord.inventoryItemNumber = data.inventoryItemNumber;
     }
 
     clearInventoryItemNumber() {
@@ -497,7 +503,7 @@ class TcmTransactionInController extends ComponentController {
 
     printSheetList(transactionSnList, index = 0) {
         if (index < transactionSnList.length) {
-            this.printSheet(transactionSnList[index]).then(()=>{
+            this.printSheet(transactionSnList[index]).then(() => {
                 this.printSheetList(transactionSnList, index + 1);
             });
         }
@@ -551,6 +557,7 @@ class TcmTransactionInController extends ComponentController {
                                 .get('pdf').then(function (pdf) {
                                     pdf.autoPrint();
                                     window.open(pdf.output('bloburl'), '_blank');
+
                                     that.labelData = {};
                                     resolve();
                                 });

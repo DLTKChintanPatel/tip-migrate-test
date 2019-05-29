@@ -1,4 +1,4 @@
-// LINT_TAG 4722817BD0F2F5945750A258F791F5985E051269930F1E26847588BE533FA6DF
+// LINT_TAG D421E44A7979C3F1A35AF9E2CB3C8C90852D784702E3E504BFCF16F6641C7845
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,7 +39,7 @@ class PartFamilyFindFormController {
     findPartFamily() {
         this.partFamilyGridData = [];
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getPartFamilies(params).then(data => {
             if (data.data.message) {
@@ -48,7 +48,7 @@ class PartFamilyFindFormController {
             } else {
                 this.partFamilyGridData = data.data.list.map(row => {
                     return {
-                        partFamily: row
+                        "partFamily": row
                     };
                 });
                 this.isOKDisabled = !this.partFamilyGridData || this.partFamilyGridData.length == 0;
@@ -69,10 +69,10 @@ class PartFamilyFindFormController {
     }
 
     getPartFamilyGridColumns(lang) {
-        let columns = [{
+        let columns = [ {
             "alignment": 'center',
             "dataField": 'partFamily',
-            "caption": lang.PART_FAMILY
+            "caption":   this.vari[0].PART_FAMILY
         }, ];
         return columns;
     }
@@ -96,7 +96,7 @@ class PartFamilyFindFormController {
 }
 
 export function openPartFamilyFindForm(pageScope) {
-    angular.element('#part_family_list').trigger('click');
+    // angular.element('#part_family_list').trigger('click');
     parentScope = pageScope;
 }
 

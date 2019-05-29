@@ -1,4 +1,4 @@
-// LINT_TAG 3152E64591E88177B85BFAF5AE5FA6224F11CF4FC494F230C1ABF8E18A4E6C58
+// LINT_TAG E2C0BF72D1E17FD82C1029A6BA1613BD8A658F256B3A0CCE2690326824C203F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,12 +35,12 @@ class CaTypeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.catype")){
+        if (!this.$state.previousState.name.includes("app.catype")) {
             this.domain.clear();
         }
 
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            if(!this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -54,8 +54,8 @@ class CaTypeController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        if(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            if(!this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -114,7 +114,7 @@ class CaTypeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -122,31 +122,31 @@ class CaTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            type: this.domain.currentSelectedRecord.type,
-            businessUnit: this.userData.businessUnit
-        }
+            "type":         this.domain.currentSelectedRecord.type,
+            "businessUnit": this.userData.businessUnit
+        };
         this.caTypeService.deleteCaTypeRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
-        })
+        });
     }
 
     removeFromGrid() {
-        if(this.domain.caTypeGridData.length > 0) {
+        if (this.domain.caTypeGridData.length > 0) {
             let index = this.domain.caTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
-            if(index != -1) {
+            if (index != -1) {
                 this.domain.caTypeGridData.splice(index, 1);
                 index = this.domain.caTypeGridOriginalData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
                 this.domain.caTypeGridOriginalData.splice(index, 1);
                 index = this.domain.caTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
                 this.domain.caTypeGridResults.splice(index, 1);
                 this.domain.createMapSource();
-                if(this.domain.caTypeGridResults.length > 0) {
-                    if(this.domain.caTypeGridResults.length == index) {
+                if (this.domain.caTypeGridResults.length > 0) {
+                    if (this.domain.caTypeGridResults.length == index) {
                         index--;
                     }
                     this.domain.currentRecordIndex = index;
@@ -162,13 +162,13 @@ class CaTypeController extends ComponentController {
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            caTypeRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.newRecord
-        }
-        if(params.caTypeRecord.type && params.caTypeRecord.type != '') {
+            "caTypeRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.newRecord
+        };
+        if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
             this.caTypeService.updateSaveCaTypeRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -179,7 +179,7 @@ class CaTypeController extends ComponentController {
                     this.domain.clearFlags();
                     this.scope.$broadcast("CA_TYPE_RECORD_CHANGED");
                 }
-            })
+            });
         } else {
             this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -193,262 +193,261 @@ class CaTypeController extends ComponentController {
 
     getNewCAType() {
         return {
-            activateFirstPass: "F",
-            activateFirstPassValue: false,
-            activateHumanFactor: "F",
-            activateHumanFactorValue: false,
-            activateParallelEmails: "F",
-            activateParallelEmailsValue: false,
-            activateTaskPlanningDis: "F",
-            activateTaskPlanningDisValue: false,
-            allowCaInSrRptValue: false,
-            allowPopupPrinting: "T",
-            allowPortalViewWoCauseValue: false,
-            allowTypeEditTaskPlanReq: "F",
-            allowTypeEditTaskPlanReqValue: false,
-            alwIdentEdit: "F",
-            alwRvrsFromClsValue: false,
-            alwVdFromClsValue: true,
-            alwVdFromNewValue: true,
-            alwVdFromWaValue: true,
-            alwVdFromWcaValue: true,
-            alwVdFromWclValue: true,
-            alwVdFromWflValue: true,
-            appliesToPsValue: false,
-            appliesToSrValue: false,
-            approveAssignmnt: null,
-            attachmentGrp: 0,
-            autoAssignAuthorWa: "F",
-            autoAssignAuthorWaValue: false,
-            autoAssignAuthorWcl: "F",
-            autoAssignAuthorWclValue: false,
-            autoAssignAuthorWfl: "F",
-            autoAssignAuthorWflValue: false,
-            businessUnit: this.userData.businessUnit,
-            buyerValidate: "O",
-            caShowCaDescValue: false,
-            caShowCcDescValue: false,
-            caTypeClass: "CP",
+            "activateFirstPass":               "F",
+            "activateFirstPassValue":          false,
+            "activateHumanFactor":             "F",
+            "activateHumanFactorValue":        false,
+            "activateParallelEmails":          "F",
+            "activateParallelEmailsValue":     false,
+            "activateTaskPlanningDis":         "F",
+            "activateTaskPlanningDisValue":    false,
+            "allowCaInSrRptValue":             false,
+            "allowPopupPrinting":              "T",
+            "allowPortalViewWoCauseValue":     false,
+            "allowTypeEditTaskPlanReq":        "F",
+            "allowTypeEditTaskPlanReqValue":   false,
+            "alwIdentEdit":                    "F",
+            "alwRvrsFromClsValue":             false,
+            "alwVdFromClsValue":               true,
+            "alwVdFromNewValue":               true,
+            "alwVdFromWaValue":                true,
+            "alwVdFromWcaValue":               true,
+            "alwVdFromWclValue":               true,
+            "alwVdFromWflValue":               true,
+            "appliesToPsValue":                false,
+            "appliesToSrValue":                false,
+            "approveAssignmnt":                null,
+            "attachmentGrp":                   0,
+            "autoAssignAuthorWa":              "F",
+            "autoAssignAuthorWaValue":         false,
+            "autoAssignAuthorWcl":             "F",
+            "autoAssignAuthorWclValue":        false,
+            "autoAssignAuthorWfl":             "F",
+            "autoAssignAuthorWflValue":        false,
+            "businessUnit":                    this.userData.businessUnit,
+            "buyerValidate":                   "O",
+            "caShowCaDescValue":               false,
+            "caShowCcDescValue":               false,
+            "caTypeClass":                     "CP",
             //caTypePk: 44,
-            calcRespWWrkday: "F",
-            calcRespWWrkdayValue: false,
-            calcWflDueWithDefFlwDays: "F",
-            calcWflDueWithDefFlwDaysValue: false,
-            categoryValidate: "O",
-            commentsMtsn: 0,
-            consolidateTaskPlan: "F",
-            consolidateTaskPlanValue: false,
-            containment: "F",
-            containmentValue: false,
-            contractValidate: "O",
-            costValidate: "O",
-            custCaNumberValidate: "O",
-            custDueDateValidate: "O",
-            customerNumberValidate: "O",
-            dateSubmitToCustValidate: "O",
-            defLocValidate: "O",
-            defaultContainDays: null,
-            dfltFollowupDays: null,
-            dfltRespDays: null,
-            disableTaskPlan: "T",
-            enableTaskPlanValue: false,
-            drawingNumValidate: "O",
-            drawingRevValidate: "O",
-            editAssocDocsWoReverseValue: false,
-            editAssocPartsWoReverseValue: false,
-            editCaDescOnCauseTabValue: false,
-            editCaOnCauseTabValue: false,
-            editCaPriorityWoReverseValue: false,
-            editCatOnDiscrepTabValue: false,
-            editCauseDescOnCauseTabValue: false,
-            editCauseOnCauseTabValue: false,
-            editCustDueDateWoReverseValue: false,
-            editDateActDueOnFlwTabValue: false,
-            editDateEffOnFlwTabValue: false,
-            editDateExtendedWoReverseValue: false,
-            editDateRespDueWoReverseValue: false,
-            editDateRespRecWoReverseValue: false,
-            editDateSubCustWoReverseValue: false,
-            editDefLocOnDiscrepTabValue: false,
-            editDiscDescOnDiscrepTabValue: false,
-            editFactoryWoReverseValue: false,
-            editFlwCommOnFlwTabValue: false,
-            editFracasWoReverseValue: false,
-            editLocationCodeWoReverseValue: true,
-            editPartWoReverseValue: false,
-            editPopupWoReverseDiscValue: false,
-            editPopupWoReverseFlwValue: false,
-            editPopupWoReverseId: "F",
-            editPopupWoReverseWcaValue: false,
-            editPrevDescOnCauseTabValue: false,
-            editProcessOnDiscrepTabValue: false,
-            editProjContWoReverseValue: false,
-            editQtyEffOnFlwTabValue: false,
-            editSummaryWoReverseValue: false,
-            editSupplierWoReverseValue: false,
-            editTaskPlanDateComplete: "F",
-            editTaskPlanDateCompleteValue: false,
-            editUnitEffOnFlwTabValue: false,
-            editWorkCenterWoReverseValue: false,
-            editWorkOrderWoReverseValue: false,
-            effectiveness: "F",
-            effectivenessValue: false,
-            emergencyResponse: "F",
-            emergencyResponseValue: false,
-            enableApprovalRelationValue: false,
-            enditemSnValidate: "O",
-            escNotifyNew: null,
-            escNotifyWa: null,
-            escNotifyWca: null,
-            escNotifyWcl: null,
-            escNotifyWfl: null,
-            escOverdueNew: null,
-            escOverdueWa: null,
-            escOverdueWca: null,
-            escOverdueWcl: null,
-            escOverdueWfl: null,
-            factryCdValidate: "O",
-            fillCaWcaValue: false,
-            fillCatNewValue: false,
-            fillCcWcaValue: false,
-            fillPcNewValue: false,
-            flwAssignmnt: null,
-            flwAssignmntCc: null,
-            forceCaDateIdentified: false,
-            forceCaSummary: false,
-            forceCostOfQuality: false,
-            forceDateActionDue: false,
-            forceInspectQty: false,
-            forceLotQty: false,
-            forceNcQty: false,
-            forceProcessDis: null,
-            forceReassignCommentValue: false,
-            forceReverseCommentValue: false,
-            frcCmpltCaPop: "F",
-            frcCmpltDisPop: "F",
-            frcCmpltFlwPop: "F",
-            frcCmpltIdnPop: "F",
-            frcDsplyCaPop: "F",
-            frcDsplyDisPop: "F",
-            frcDsplyFlwPop: "F",
-            frcDsplyIdnPop: "F",
-            ignorePredecessor: "F",
-            limitReassignToAuthorValue: false,
-            locationValidate: "O",
-            lockBuyerFld: "F",
-            lockCaLotQty: "F",
-            lockCaQtyInsp: "F",
-            lockCaQtyNc: "F",
-            lockCategoryFld: "F",
-            lockContractFld: "F",
-            lockCustomerNumber: "F",
-            lockDateCreated: "F",
-            lockDefLocFld: "F",
-            lockHumanFactorCategory: "F",
-            lockLocationFld: "F",
-            lockPlannerFld: "F",
-            lockPnFld: "F",
-            lockPoFld: "F",
-            lockPoLineFld: "F",
-            lockPriorityFld: "F",
-            lockProcessFld: "F",
-            lockProgramFld: "F",
-            lockProjectFld: "F",
-            lockSiteCode: "F",
-            lockSupplierFld: "F",
-            lockWorkCntrFld: "F",
-            lockWorkSupervisorFld: "F",
-            lotNumValidate: "O",
-            manPartNumValidate: "O",
-            mslLevelValidate: "O",
-            mustCompleteAssignTo: "F",
-            mustCompleteAssignToValue: false,
-            mustEnterCaDesc: "N",
-            mustEnterCauseDesc: "N",
-            mustEnterContainmentText: "F",
-            mustEnterContainmentTextValue: false,
-            mustEnterDiscrepancyDesc: "N",
-            mustEnterEffectivenessText: "F",
-            mustEnterEffectivenessTextValue: false,
-            mustEnterPaDesc: "N",
-            partCriticalityValidate: "O",
-            plannerValidate: "O",
-            pnValidate: "O",
-            poNumberValidate: "O",
-            printCaPopup: "F",
-            printDisPopup: "F",
-            printFlwPopup: "F",
-            printIdnPopup: "F",
-            priorityRatingValidate: "N",
-            priorityValidate: "O",
-            processValidate: "O",
-            productGroupValidate: "O",
-            productSubGroupValidate: "O",
-            programValidate: "O",
-            projectValidate: "O",
-            promptDateExtendedComment: false,
-            quantityValidate: "O",
-            reasCmntPrmptValue: false,
-            reqFollowupComment: "N",
-            reqFollowupCommentTask: "N",
-            requireCanumber: "N",
-            requireDateExtendedComment: false,
-            resetEscIfReassignValue: true,
-            restrictClsValue: false,
-            restrictTaskCompletion: "F",
-            restrictTaskCompletionValue: false,
+            "calcRespWWrkday":                 "F",
+            "calcRespWWrkdayValue":            false,
+            "calcWflDueWithDefFlwDays":        "F",
+            "calcWflDueWithDefFlwDaysValue":   false,
+            "categoryValidate":                "O",
+            "commentsMtsn":                    0,
+            "consolidateTaskPlan":             "F",
+            "consolidateTaskPlanValue":        false,
+            "containment":                     "F",
+            "containmentValue":                false,
+            "contractValidate":                "O",
+            "costValidate":                    "O",
+            "custCaNumberValidate":            "O",
+            "custDueDateValidate":             "O",
+            "customerNumberValidate":          "O",
+            "dateSubmitToCustValidate":        "O",
+            "defLocValidate":                  "O",
+            "defaultContainDays":              null,
+            "dfltFollowupDays":                null,
+            "dfltRespDays":                    null,
+            "disableTaskPlan":                 "T",
+            "enableTaskPlanValue":             false,
+            "drawingNumValidate":              "O",
+            "drawingRevValidate":              "O",
+            "editAssocDocsWoReverseValue":     false,
+            "editAssocPartsWoReverseValue":    false,
+            "editCaDescOnCauseTabValue":       false,
+            "editCaOnCauseTabValue":           false,
+            "editCaPriorityWoReverseValue":    false,
+            "editCatOnDiscrepTabValue":        false,
+            "editCauseDescOnCauseTabValue":    false,
+            "editCauseOnCauseTabValue":        false,
+            "editCustDueDateWoReverseValue":   false,
+            "editDateActDueOnFlwTabValue":     false,
+            "editDateEffOnFlwTabValue":        false,
+            "editDateExtendedWoReverseValue":  false,
+            "editDateRespDueWoReverseValue":   false,
+            "editDateRespRecWoReverseValue":   false,
+            "editDateSubCustWoReverseValue":   false,
+            "editDefLocOnDiscrepTabValue":     false,
+            "editDiscDescOnDiscrepTabValue":   false,
+            "editFactoryWoReverseValue":       false,
+            "editFlwCommOnFlwTabValue":        false,
+            "editFracasWoReverseValue":        false,
+            "editLocationCodeWoReverseValue":  true,
+            "editPartWoReverseValue":          false,
+            "editPopupWoReverseDiscValue":     false,
+            "editPopupWoReverseFlwValue":      false,
+            "editPopupWoReverseId":            "F",
+            "editPopupWoReverseWcaValue":      false,
+            "editPrevDescOnCauseTabValue":     false,
+            "editProcessOnDiscrepTabValue":    false,
+            "editProjContWoReverseValue":      false,
+            "editQtyEffOnFlwTabValue":         false,
+            "editSummaryWoReverseValue":       false,
+            "editSupplierWoReverseValue":      false,
+            "editTaskPlanDateComplete":        "F",
+            "editTaskPlanDateCompleteValue":   false,
+            "editUnitEffOnFlwTabValue":        false,
+            "editWorkCenterWoReverseValue":    false,
+            "editWorkOrderWoReverseValue":     false,
+            "effectiveness":                   "F",
+            "effectivenessValue":              false,
+            "emergencyResponse":               "F",
+            "emergencyResponseValue":          false,
+            "enableApprovalRelationValue":     false,
+            "enditemSnValidate":               "O",
+            "escNotifyNew":                    null,
+            "escNotifyWa":                     null,
+            "escNotifyWca":                    null,
+            "escNotifyWcl":                    null,
+            "escNotifyWfl":                    null,
+            "escOverdueNew":                   null,
+            "escOverdueWa":                    null,
+            "escOverdueWca":                   null,
+            "escOverdueWcl":                   null,
+            "escOverdueWfl":                   null,
+            "factryCdValidate":                "O",
+            "fillCaWcaValue":                  false,
+            "fillCatNewValue":                 false,
+            "fillCcWcaValue":                  false,
+            "fillPcNewValue":                  false,
+            "flwAssignmnt":                    null,
+            "flwAssignmntCc":                  null,
+            "forceCaDateIdentified":           false,
+            "forceCaSummary":                  false,
+            "forceCostOfQuality":              false,
+            "forceDateActionDue":              false,
+            "forceInspectQty":                 false,
+            "forceLotQty":                     false,
+            "forceNcQty":                      false,
+            "forceProcessDis":                 null,
+            "forceReassignCommentValue":       false,
+            "forceReverseCommentValue":        false,
+            "frcCmpltCaPop":                   "F",
+            "frcCmpltDisPop":                  "F",
+            "frcCmpltFlwPop":                  "F",
+            "frcCmpltIdnPop":                  "F",
+            "frcDsplyCaPop":                   "F",
+            "frcDsplyDisPop":                  "F",
+            "frcDsplyFlwPop":                  "F",
+            "frcDsplyIdnPop":                  "F",
+            "ignorePredecessor":               "F",
+            "limitReassignToAuthorValue":      false,
+            "locationValidate":                "O",
+            "lockBuyerFld":                    "F",
+            "lockCaLotQty":                    "F",
+            "lockCaQtyInsp":                   "F",
+            "lockCaQtyNc":                     "F",
+            "lockCategoryFld":                 "F",
+            "lockContractFld":                 "F",
+            "lockCustomerNumber":              "F",
+            "lockDateCreated":                 "F",
+            "lockDefLocFld":                   "F",
+            "lockHumanFactorCategory":         "F",
+            "lockLocationFld":                 "F",
+            "lockPlannerFld":                  "F",
+            "lockPnFld":                       "F",
+            "lockPoFld":                       "F",
+            "lockPoLineFld":                   "F",
+            "lockPriorityFld":                 "F",
+            "lockProcessFld":                  "F",
+            "lockProgramFld":                  "F",
+            "lockProjectFld":                  "F",
+            "lockSiteCode":                    "F",
+            "lockSupplierFld":                 "F",
+            "lockWorkCntrFld":                 "F",
+            "lockWorkSupervisorFld":           "F",
+            "lotNumValidate":                  "O",
+            "manPartNumValidate":              "O",
+            "mslLevelValidate":                "O",
+            "mustCompleteAssignTo":            "F",
+            "mustCompleteAssignToValue":       false,
+            "mustEnterCaDesc":                 "N",
+            "mustEnterCauseDesc":              "N",
+            "mustEnterContainmentText":        "F",
+            "mustEnterContainmentTextValue":   false,
+            "mustEnterDiscrepancyDesc":        "N",
+            "mustEnterEffectivenessText":      "F",
+            "mustEnterEffectivenessTextValue": false,
+            "mustEnterPaDesc":                 "N",
+            "partCriticalityValidate":         "O",
+            "plannerValidate":                 "O",
+            "pnValidate":                      "O",
+            "poNumberValidate":                "O",
+            "printCaPopup":                    "F",
+            "printDisPopup":                   "F",
+            "printFlwPopup":                   "F",
+            "printIdnPopup":                   "F",
+            "priorityRatingValidate":          "N",
+            "priorityValidate":                "O",
+            "processValidate":                 "O",
+            "productGroupValidate":            "O",
+            "productSubGroupValidate":         "O",
+            "programValidate":                 "O",
+            "projectValidate":                 "O",
+            "promptDateExtendedComment":       false,
+            "quantityValidate":                "O",
+            "reasCmntPrmptValue":              false,
+            "reqFollowupComment":              "N",
+            "reqFollowupCommentTask":          "N",
+            "requireCanumber":                 "N",
+            "requireDateExtendedComment":      false,
+            "resetEscIfReassignValue":         true,
+            "restrictClsValue":                false,
+            "restrictTaskCompletion":          "F",
+            "restrictTaskCompletionValue":     false,
             //revDate: 1541366198000,
             //revDateText: "11/05/2018 03:16:38 am",
-            rvrsCmntPrmptValue: false,
-            salesOrdLineNumValidate: "O",
-            salesOrdNumValidate: "O",
-            siteCodeValidate: "O",
-            snValidate: "O",
-            subtierSupplierValidate: "N",
-            supplierPartValidate: "O",
-            type: "",
-            typeCaPopup: 0,
-            typeDesc: null,
-            typeDisPopup: 0,
-            typeFlwPopup: 0,
-            typeIdnPopup: 0,
-            typeOrder: null,
+            "rvrsCmntPrmptValue":              false,
+            "salesOrdLineNumValidate":         "O",
+            "salesOrdNumValidate":             "O",
+            "siteCodeValidate":                "O",
+            "snValidate":                      "O",
+            "subtierSupplierValidate":         "N",
+            "supplierPartValidate":            "O",
+            "type":                            "",
+            "typeCaPopup":                     0,
+            "typeDesc":                        null,
+            "typeDisPopup":                    0,
+            "typeFlwPopup":                    0,
+            "typeIdnPopup":                    0,
+            "typeOrder":                       null,
             //typeRev: 1,
-            typeStyle: "S",
-            useCaToCaValue: false,
-            useCaToCategoryValue: false,
-            useCaToCcValue: false,
-            useCaToDefectLocationValue: false,
-            useCaToProcessValue: false,
-            useCaToStdTextValue: false,
-            useCaTypeToFactoryValue: false,
-            useDateResponseReceivedValue: false,
-            useProjectToProgramValue: false,
-            useRiskAssessment: "F",
-            useRiskAssessmentValue: false,
-            validateFracasIdentifier: "O",
-            validateHumanFactorCategory: "O",
-            waitClsAssignmnt: null,
-            waitClsAssignmntCc: null,
-            wcValidate: "O",
-            wcaAssignmnt: null,
-            wcaAssignmntCc: null,
+            "typeStyle":                       "S",
+            "useCaToCaValue":                  false,
+            "useCaToCategoryValue":            false,
+            "useCaToCcValue":                  false,
+            "useCaToDefectLocationValue":      false,
+            "useCaToProcessValue":             false,
+            "useCaToStdTextValue":             false,
+            "useCaTypeToFactoryValue":         false,
+            "useDateResponseReceivedValue":    false,
+            "useProjectToProgramValue":        false,
+            "useRiskAssessment":               "F",
+            "useRiskAssessmentValue":          false,
+            "validateFracasIdentifier":        "O",
+            "validateHumanFactorCategory":     "O",
+            "waitClsAssignmnt":                null,
+            "waitClsAssignmntCc":              null,
+            "wcValidate":                      "O",
+            "wcaAssignmnt":                    null,
+            "wcaAssignmntCc":                  null,
             //whoModified: this.userData.loginId,
-            woValidate: "O",
-            workSupervisorValidate: "O",
-        }
+            "woValidate":                      "O",
+            "workSupervisorValidate":          "O",
+        };
     }
 
-
     toggleHistory () {
-        if(!this.domain.showHistory) {
-            if(this.domain.currentSelectedRecord) {
+        if (!this.domain.showHistory) {
+            if (this.domain.currentSelectedRecord) {
                 let params = {
-                    type: this.domain.currentSelectedRecord.type,
-                    businessUnit: this.domain.currentSelectedRecord.businessUnit
+                    "type":         this.domain.currentSelectedRecord.type,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.caTypeService.getCaTypeHistList(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -491,12 +490,12 @@ class CaTypeController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        let relationTabList = ['caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText'];
-        let caTypeTabListWithoutListAndUiConfigTab = ['activation', 'caTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment'];
-        if(relationTabList.indexOf(this.name) != -1) {
+        let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
+        let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
+        if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
-        } else if(caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = ['app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments'];
+        } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
@@ -506,7 +505,7 @@ class CaTypeController extends ComponentController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -515,7 +514,7 @@ class CaTypeController extends ComponentController {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                doLogout = false;
+                doLogout = false; }
                 break;
         }
         return doLogout;

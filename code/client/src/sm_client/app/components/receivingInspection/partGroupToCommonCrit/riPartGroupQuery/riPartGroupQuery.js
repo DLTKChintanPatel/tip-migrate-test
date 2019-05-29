@@ -1,4 +1,4 @@
-// LINT_TAG A86E5AA5F7BBCB6337A71628714FB87C860E7A3E75FF57A7ABCA181814193B86
+// LINT_TAG 216674CBE77F99F889DFB1B9B72374B63977EC3B4DC67165BF1C24533E586B55
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,18 +13,21 @@ import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 
 let ripartgroupquery = angular.module('ripartgroupquery', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.ripartgrouptocommonrelation.ripartgroupquery', {
-                url: '/ripartgroupquery',
-                template: '<ripartgroupquery></ripartgroupquery>'
+                "url":      '/ripartgroupquery',
+                "template": '<ripartgroupquery></ripartgroupquery>',
+                "params":   {
+                    "accessType": null
+                }
             });
     })
-.directive('ripartgroupquery', riPartGroupQueryComponent)
-.factory('riPartGroupQueryService', riPartGroupQueryService.factory);
+    .directive('ripartgroupquery', riPartGroupQueryComponent)
+    .factory('riPartGroupQueryService', riPartGroupQueryService.factory);
 
 export default ripartgroupquery;

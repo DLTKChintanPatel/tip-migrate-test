@@ -1,4 +1,4 @@
-// LINT_TAG D366777A66C69619DF1CAE02863D1DBCC6260E1AFB99EC84FAA08C4A5007BBA2
+// LINT_TAG 7BCA4153740BB75897850145298556E4940CC40C97A6278309DA9A8B99074CB6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -28,14 +28,23 @@ class CaActionHistoryController extends CorrectiveActionController {
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
             $state.go( this.$state.previousState.name );
-        } else {
-        //if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65!='N')){
-            
-            this.loadData();
-            $scope.$on( 'NC_RECORD_CHANGED', function () {
-                self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-            } );
         }
+        //if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65!='N')){
+
+        if (this.vari) {
+            this.caActionHistoryGridConfig = this.getActionHistoryGridConfig(this);
+        } else {
+            this.$scope.$on('LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.caActionHistoryGridConfig = self.getActionHistoryGridConfig(self);
+            });
+        }
+
+        this.loadData();
+
+        $scope.$on( 'NC_RECORD_CHANGED', function () {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
 
         $scope.$on('tip:logout', () => {
             $log.info("caActionHistory tip:logout");
@@ -55,6 +64,7 @@ class CaActionHistoryController extends CorrectiveActionController {
     loadData () {
         this.screenIsViewOnly = true;
         if ( this.domain.selectedListRow ) {
+            $log.info("loadData with row");
             let params = {
                 "casn":         this.domain.selectedListRow.casn,
                 "businessUnit": this.userData.businessUnit
@@ -71,38 +81,23 @@ class CaActionHistoryController extends CorrectiveActionController {
                     }
                     this.departmentMap = new Map();
                     let params1 = {
-                        businessUnit: this.userData.businessUnit,
-                    }
+                        "businessUnit": this.userData.businessUnit,
+                    };
                     this.dataService.getDepartmentList(params1).then(data1 => {
                         if (data1.data.message) {
                             this.warningMessage = data1.data.message;
                             angular.element( "#warningMessCaAction" ).modal( "show" );
                         } else {
-                            for(let entry of data1.data.departmentList) {
+                            for (let entry of data1.data.departmentList) {
                                 this.departmentMap.set(entry.deptNumber, entry.deptName);
-                            }
-                            if (this.vari) {
-                                this.caActionHistoryGridConfig = this.getActionHistoryGridConfig(this);
-                            } else {
-                                this.$scope.$on('LANGUAGE_READY', function () {
-                                    self.vari = self.dataService.returnLanguage();
-                                    self.caActionHistoryGridConfig = self.getActionHistoryGridConfig(self);
-                                });
                             }
                         }
                     });
                 }
             } );
         } else {
+            log.info("loadData no row");
             this.caActionHistoryData = [];
-            if (this.vari) {
-                this.caActionHistoryGridConfig = this.getActionHistoryGridConfig(this);
-            } else {
-                this.$scope.$on('LANGUAGE_READY', function () {
-                    self.vari = self.dataService.returnLanguage();
-                    self.caActionHistoryGridConfig = self.getActionHistoryGridConfig(self);
-                });
-            }
         }
     }
 

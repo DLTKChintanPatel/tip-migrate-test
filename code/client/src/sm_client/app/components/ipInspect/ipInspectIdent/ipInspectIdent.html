@@ -46,6 +46,7 @@
                 <div style="clear: both;"></div>
             </div>
         </div>
+        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin"></div>
         <div class="fixed-footer-button" ng-show="vm.isFromIpUiConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
@@ -111,6 +112,12 @@
 
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
 
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
+
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
+
+<tipfracasidentifierfindform lang="vm.vari[0]" pagescope="vm"></tipfracasidentifierfindform>
+
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:65%;">
@@ -126,7 +133,7 @@
                         <div class="panel panel-default panel-border" id="panel1{{$index}}">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.auditTrailGridHeaders[$index]}}</a>
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.getVariMessage(vm.auditTrailGridHeaders[$index])}}</a>
                                 </h4>
                             </div>
                             <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">

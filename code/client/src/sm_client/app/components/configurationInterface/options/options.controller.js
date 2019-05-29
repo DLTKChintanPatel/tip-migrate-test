@@ -1,4 +1,4 @@
-// LINT_TAG 5D2BECF2CB01FCD964D59E9DA3F9ABB1E8B92B15700DD77308A8AF7B5C6DCBC1
+// LINT_TAG 600D8FC8754286132C4B81716DD06C0FF3A72B8F4F750B93C0BBC326365ED1BD
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -14,7 +14,7 @@ class optionsController extends configurationInterface {
         this.queryData = {};
         this.interfaceAgentOptionsData = {};
         //this.getActiveRecords();
-        if($stateParams) {
+        if ($stateParams) {
             this.queryData = $stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions.oracleToQAOptionsData)) {
@@ -29,20 +29,21 @@ class optionsController extends configurationInterface {
     getActiveRecords() {
         this.getServerInfo();
     }
+
     optionsdTypesShowhide(value) {
         console.log(this.agentOptions.optionsType);
     }
 
-    getServerInfo() {  
-            this.dataService.getAgentServers().then(data => {
-                if (data.data.agentServers) {
-                    this.interfaceServer = data.data.agentServers;
-                } else {
-                    this.interfaceServer = [];
-                }
-                console.log(JSON.stringify(data.data.agentInfoList));
-            });
-        }
+    getServerInfo() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.interfaceServer = data.data.agentServers;
+            } else {
+                this.interfaceServer = [];
+            }
+            console.log(JSON.stringify(data.data.agentInfoList));
+        });
+    }
 }
 
 export default optionsController;

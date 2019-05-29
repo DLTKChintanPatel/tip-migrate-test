@@ -1,13 +1,13 @@
-// LINT_TAG 17C756B1D6474F22AA23ED0A6BD6FF3E4CF02FC9C16E0961D4E3545D149587DF
+// LINT_TAG CC616A733D27997760C1DDD65B40B022A01904E26DED4EA25A5FA70F7A04C6D0
 'use strict';
 import $log from 'hlog';
-import ProcedureCodeController from '../procedureCode.controller'
+import ProcedureCodeController from '../procedureCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ProcedureCodeListController extends ProcedureCodeController {
     constructor(procedureCodeListService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope, $location, $timeout, procedurecodeservice) {
-        super(procedureCodeListService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope)
+        super(procedureCodeListService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class ProcedureCodeListController extends ProcedureCodeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class ProcedureCodeListController extends ProcedureCodeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -51,14 +50,14 @@ class ProcedureCodeListController extends ProcedureCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -66,14 +65,14 @@ class ProcedureCodeListController extends ProcedureCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -86,44 +85,58 @@ class ProcedureCodeListController extends ProcedureCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'commRefNum',
-               caption: lang.PROCEDURE_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'commDesc',
-                caption: lang.DESCRIPTION
-
-           },
-           {            
-            alignment: 'center',
-            dataField: 'appliesToCalibration',
-            caption: lang.CALIBRATION,
-            calculateCellValue: function (data) {
-                let cellvalue = (data.appliesToCalibration == 'T' || data.appliesToCalibration == true) ? true : false;
-                return cellvalue;
+            {
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.PROCEDURE_CODE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'commDesc',
+                "caption":   lang.DESCRIPTION
 
-           },
-           {            
-            alignment: 'center',
-                dataField: 'appliesToPm',
-                caption: lang.PREVENTIVE_MAINTENANCE,
-                calculateCellValue: function (data) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCalibration',
+                "caption":            lang.CALIBRATION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCalibration == 'T' || data.appliesToCalibration == true) ? true : false;
+                    return cellvalue;
+                },
+
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToPm',
+                "caption":            lang.PREVENTIVE_MAINTENANCE,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToPm == 'T' || data.appliesToPm == true) ? true : false;
                     return cellvalue;
+                },
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
 
-            }
-           
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default ProcedureCodeListController;

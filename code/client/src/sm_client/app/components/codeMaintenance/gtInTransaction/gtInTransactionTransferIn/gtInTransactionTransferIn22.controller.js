@@ -1,20 +1,20 @@
-// LINT_TAG 77CB9B51B5572D89D869268F53FA96F6575F199A414F16C992D50FD1DAEC3685
+// LINT_TAG C7FBED0E2B071AC322916B98FB9AFAA8938B144FDF1773C672854995619FD824
 'use strict';
 import $log from 'hlog';
-import gtInTransactionController from '../gtintransaction.controller'
+import gtInTransactionController from '../gtintransaction.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class gtInTransactionTransferInController extends gtInTransactionController {
     constructor(gtInTransactionTransferInService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope, $location, $timeout, gtintransactionservice) {
-        super(gtInTransactionTransferInService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope)
+        super(gtInTransactionTransferInService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtInTransactionTransferInService = gtInTransactionTransferInService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.gtintransactionService = gtintransactionservice;
         this.domain = gtintransactiondomain;
 
@@ -24,7 +24,7 @@ class gtInTransactionTransferInController extends gtInTransactionController {
 
         let self = this;
 
-        this.routingListGridData = []
+        this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
@@ -35,7 +35,6 @@ class gtInTransactionTransferInController extends gtInTransactionController {
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-
     }
 
     updateGridRow() {
@@ -90,36 +89,35 @@ class gtInTransactionTransferInController extends gtInTransactionController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.TEST_STATION_NUMBER 
+                "alignment": 'center',
+                "dataField": 'toolNumRev',
+                "caption":   lang.TEST_STATION_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_QUANTITY
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.OUT_QUANTITY
             }
-            
-        ]
+
+        ];
         return columns;
     }
-
 }
 
 export default gtInTransactionTransferInController;

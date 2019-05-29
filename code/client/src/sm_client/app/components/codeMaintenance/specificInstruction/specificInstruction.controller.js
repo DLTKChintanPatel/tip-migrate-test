@@ -1,10 +1,11 @@
-// LINT_TAG FE2A2F37B3FE540F25C8193622FA21FE9DAAB63D5703756C97CC8BDCB9CF30AB
+// LINT_TAG 12647CA209091117C1CFC2ACBF434BB53DE4D2ED43C8B57B4957FA7A49F9E03E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -179,6 +180,17 @@ class SpecificInstructionController extends ComponentController {
         this.domain.currentSelectedSpecificInstructionRecord.workOrder = selectedRow.workOrder;
     }
 
+    openRouteCodeFindForm() {
+        angular.element('#routeCodeQuery').modal('show');
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(selectedRow) {
+        angular.element('#routeCodeQuery').modal('hide');
+        this.domain.currentSelectedSpecificInstructionRecord.routeCode = selectedRow.routeCode;
+        this.domain.currentSelectedSpecificInstructionRecord.routeNumber = selectedRow.routeNumber;
+    }
+
     checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
         if ( goingToState == "app.codemaintenance.specificinstruction.specificinstructiondetails" ) {
@@ -205,14 +217,14 @@ class SpecificInstructionController extends ComponentController {
         this.$state.go("app.operationcode.operationcodequery",
             { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
     }
-    
+
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     addSpecificInstructionToPlan() {
         this.showWarningMessage("ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params =  {
                     "snSpecificInstruction": {
                         ...this.domain.currentSelectedSpecificInstructionRecord,
@@ -223,7 +235,7 @@ class SpecificInstructionController extends ComponentController {
                     "isSpecificInstructionDetailUpdated": true,
                     "businessUnit":                       this.userData.businessUnit
                 };
-        
+
                 this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {
                     if (data.message ) {
                         let warningMessage = data.message;
@@ -242,8 +254,7 @@ class SpecificInstructionController extends ComponentController {
                     }
                 });
             }
-        })
-        
+        });
     }
 
     disableAddToPlan () {

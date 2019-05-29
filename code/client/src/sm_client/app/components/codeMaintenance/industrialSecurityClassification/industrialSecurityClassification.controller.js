@@ -1,4 +1,4 @@
-// LINT_TAG 75C443F259CEBF0EC85D90309246882DD9B9063FC5409BAB3F9F01C8A15AECD3
+// LINT_TAG 9F9F03394A414B5F9A9A9F4209B5EFC2C39B68A749F958B5A87C2FD42288B970
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,12 +18,12 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,22 +41,20 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            industrialSecClass: record.industrialSecClass,
-            industrialSecClassDesc: record.industrialSecClassDesc,
-            status: "A"
-        }
+            "isNew":                  this.domain.newRecord,
+            "businessUnit":           this.userData.businessUnit,
+            "industrialSecClass":     record.industrialSecClass,
+            "industrialSecClassDesc": record.industrialSecClassDesc,
+            "status":                 "A"
+        };
         this.saveUpdateIndustrialSecurityClassification( params )
             .then( data => {
                 $log.info( 'saveUpdateIndustrialSecurityClassification: ', data );
@@ -66,60 +64,63 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                 } else {
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.industrialSecClass);
-                        this.domain.originalGridData.push(data.industrialSecClassDesc);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord.industrialSecClass = data.industrialSecClass;
+                        this.domain.currentSelectedRecord.industrialSecClassDesc = data.industrialSecClassDesc;
+                        this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                        this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClass   = data.industrialSecClass;
                         this.domain.originalGridData[this.domain.currentRecordIndex].industrialSecClassDesc   = data.industrialSecClassDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
                     this.domain.currentSelectedRecord.industrialSecClass = data.industrialSecClass;
                     this.domain.currentSelectedRecord.industrialSecClassDesc = data.industrialSecClassDesc;
-                     //this.domain.viewOnly = true;
+                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            industrialSecClass: this.domain.currentSelectedRecord.industrialSecClass,
-            industrialSecClassDesc: this.domain.currentSelectedRecord.industrialSecClassDesc,
-            status: "I"
-        }
+            "isNew":                  false,
+            "businessUnit":           this.userData.businessUnit,
+            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
+            "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
+            "status":                 "I"
+        };
 
         this.deleteIndustrialSecurityClassification(params)
             .then( data => {
@@ -128,17 +129,17 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassificationFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -147,33 +148,32 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            industrialSecClass: this.domain.currentSelectedRecord.industrialSecClass,
-            industrialSecClassDesc: this.domain.currentSelectedRecord.industrialSecClassDesc,
-            status: "A"
-        }
+            "isNew":                  false,
+            "businessUnit":           this.userData.businessUnit,
+            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
+            "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
+            "status":                 "A"
+        };
         this.deleteIndustrialSecurityClassification(params)
             .then( data => {
                 $log.info('deleteIndustrialSecurityClassification: ', data);
-                if (1 === 0) {
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIndustrialSecurityClassification').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -223,15 +223,15 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationformview');
     }
 
@@ -251,7 +251,7 @@ class IndustrialSecurityClassificationController extends CodeMaintenanceControll
 
     deleteIndustrialSecurityClassification(params) {
         return this.dataService.deleteIndustrialSecurityClassification(params).then(result => result.data);
-}
+    }
 }
 
 export default IndustrialSecurityClassificationController;

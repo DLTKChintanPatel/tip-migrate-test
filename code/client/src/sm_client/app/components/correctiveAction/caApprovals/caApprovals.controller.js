@@ -1,4 +1,4 @@
-// LINT_TAG C45336122D0E98519CC557208C7570226FC0DC4B27D9D4668A02FB5176DC7E41
+// LINT_TAG A83BC778E78EEBF0C541E7B0D70AC69CD84015EAA2A57883D0B8327FE021F695
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -159,7 +159,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes( 0 );
                     this.caRowData = e.component.getSelectedRowsData( 0 )[0];
-            	this.selectedRowData = this.caRowData;
+                    this.selectedRowData = this.caRowData;
                 }
             }
             if ( ( this.caPwadmin.alwApprGroupAdd == "T" ) && ( !this.caData.recordAlreadyLocked ) ) {
@@ -347,16 +347,16 @@ class CaApprovalsController extends CorrectiveActionController {
     yesMarkNotAppli () {
         let params = {
 
-            "casn":             this.caRecord.casn,
-            "caType":           this.caType.type,
-            "businessUnit":     this.userData.businessUnit,
-            "groupId":          this.selectedRowData.presp,
-            "caWhoResp":        this.userData.loginId,
-            "approvalStatus":   "N/A",
-            "caApprPk":         this.selectedRowData.caApprPk,
-            "asmntOrder":       this.selectedRowData.asmntOrder,
-            "revision":         this.selectedRowData.revision,
-            "isInsert":         false
+            "casn":           this.caRecord.casn,
+            "caType":         this.caType.type,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        this.selectedRowData.presp,
+            "caWhoResp":      this.userData.loginId,
+            "approvalStatus": "N/A",
+            "caApprPk":       this.selectedRowData.caApprPk,
+            "asmntOrder":     this.selectedRowData.asmntOrder,
+            "revision":       this.selectedRowData.revision,
+            "isInsert":       false
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
@@ -394,6 +394,38 @@ class CaApprovalsController extends CorrectiveActionController {
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                             angular.element( '#markAsApproval' ).modal( 'show' );
                         } else {
+                            this.changeApprovalType = "APR";
+                            angular.element( '#changeApprovalModel' ).modal( 'show' );
+                        }
+                    }
+                } );
+        }
+    }
+
+    markAsReject () {
+        if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+            this.warningMessage = "This approval has already been marked.";
+            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+        } else {
+            let params = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "CA"
+            };
+            this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                    } else {
+                        if ( data.isValid == true ) {
+                            this.markAsApprovalMsg = this.vari[0].MARK_LINE_AS_REJECT;
+                            this.markAsApprovalMsg = this.markAsApprovalMsg.replace("%1%", this.selectedRowData.presp);
+                            angular.element( '#markAsReject' ).modal( 'show' );
+                        } else {
+                            this.changeApprovalType = "REJ";
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
                         }
                     }
@@ -426,8 +458,14 @@ class CaApprovalsController extends CorrectiveActionController {
                     } else {
                         if ( data.isValid == true ) {
                             angular.element( '#changeApprovalModel' ).modal( 'hide' );
-                            this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
-                            angular.element( '#markAsApproval' ).modal( 'show' );
+                            if (this.changeApprovalType == "REJ") {
+                                this.markAsApprovalMsg = this.vari[0].MARK_LINE_AS_REJECT;
+                                this.markAsApprovalMsg = this.markAsApprovalMsg.replace("%1%", this.selectedRowData.presp);
+                                angular.element( '#markAsReject' ).modal( 'show' );
+                            } else {
+                                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
+                                angular.element( '#markAsApproval' ).modal( 'show' );
+                            }
                         } else {
                             this.apprModelClear();
                             angular.element( '#changeApprovalModel' ).modal( 'show' );
@@ -446,16 +484,46 @@ class CaApprovalsController extends CorrectiveActionController {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
-            "casn":             this.caRecord.casn,
-            "caType":           this.caType.type,
-            "businessUnit":     this.userData.businessUnit,
-            "groupId":          selectedRowData.presp,
-            "caWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-            "approvalStatus":   "ACC",
-            "caApprPk":         selectedRowData.caApprPk,
-            "asmntOrder":       selectedRowData.asmntOrder,
-            "revision":         selectedRowData.revision,
-            "isInsert":         false
+            "casn":           this.caRecord.casn,
+            "caType":         this.caType.type,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        selectedRowData.presp,
+            "caWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus": "ACC",
+            "caApprPk":       selectedRowData.caApprPk,
+            "asmntOrder":     selectedRowData.asmntOrder,
+            "revision":       selectedRowData.revision,
+            "isInsert":       false
+        };
+        this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                } else {
+                    this.caData.caResults = data.caRecord;
+                    this.apprModelClear();
+                    super.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                }
+            } );
+    }
+
+    yesMarkAsReject () {
+        var dataGrid = getGridInstance( this.caApprovalsGridContainer );
+        let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        let params = {
+            "casn":           this.caRecord.casn,
+            "caType":         this.caType.type,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        selectedRowData.presp,
+            "caWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+            "approvalStatus": "REJ",
+            "caApprPk":       selectedRowData.caApprPk,
+            "asmntOrder":     selectedRowData.asmntOrder,
+            "revision":       selectedRowData.revision,
+            "isInsert":       false
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {

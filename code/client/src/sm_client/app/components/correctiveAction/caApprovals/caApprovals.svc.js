@@ -1,4 +1,4 @@
-// LINT_TAG A4AB52A3542B93B39C73494902F607C094CC79F260FA336DEC266CD6EDE44D7C
+// LINT_TAG 829506C07546C614A3B8BFA366CF5BABDEE808024B79E9B4D1223852293A091F
 'use strict';
 import $log from 'hlog';
 
@@ -11,11 +11,11 @@ class caApprovalsService {
         return this.dataService.getCAApprovals(param).then(result => result.data);
     }
 
-    markNotApplicable(param){
+    markNotApplicable(param) {
         return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
     }
 
-    validateApprovedGrp(param){
+    validateApprovedGrp(param) {
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
@@ -27,33 +27,33 @@ class caApprovalsService {
         return this.dataService.updateCAApprovalComment(request).then(result => result.data);
     }
 
-    sortApprovals(request){
+    sortApprovals(request) {
         return this.dataService.sortCaApprovals(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
+                "alignment": 'center',
+                "dataField": 'presp',
+                "caption":   lang.RESPONSIBLE_APPRO
             },
             {
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                dataType : 'date',
-                caption: lang.DATE_TIME_APPRO
+                "alignment": 'center',
+                "dataField": 'datetimeAppr',
+                "dataType":  'date',
+                "caption":   lang.DATE_TIME_APPRO
             },
             {
-                alignment: 'center',
-                dataField: 'approvedby',
-                caption: lang.APPROVED_BY,
-                cellTemplate: (container, options) => {
+                "alignment":    'center',
+                "dataField":    'approvedby',
+                "caption":      lang.APPROVED_BY,
+                "cellTemplate": (container, options) => {
                     if (options.data.approvedby) {
                         container.append(`${options.data.approvedby} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
@@ -61,36 +61,36 @@ class caApprovalsService {
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'approvalStatus',
-                caption: lang.N_A,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.approvalStatus == 'N/A') ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'N/A' : null);
-                    this.defaultSetCellValue(rowData, newValue);
-                },
-                width: '10%'
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "caption":   lang.APPROVAL_STATUS,
+                // "dataType":  'boolean',
+                // calculateCellValue: function (data) {
+                //     let cellvalue = (data.approvalStatus == 'N/A') ? true : false;
+                //     return cellvalue;
+                // },
+                // setCellValue: function (rowData, value) {
+                //     var newValue = (value == true ? 'N/A' : null);
+                //     this.defaultSetCellValue(rowData, newValue);
+                // },
+                // width: '10%'
             },
             {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "caption":   lang.TASK_SEQUENCE,
+                "sortOrder": 'asc',
+                "visible":   false
             },
 
         ];
         return columns;
     }
 
-      static factory(dataService) {
+    static factory(dataService) {
         return new caApprovalsService(dataService);
     }
 }
 
-caApprovalsService.factory.$inject = ['dataService'];
+caApprovalsService.factory.$inject = [ 'dataService' ];
 export default caApprovalsService;

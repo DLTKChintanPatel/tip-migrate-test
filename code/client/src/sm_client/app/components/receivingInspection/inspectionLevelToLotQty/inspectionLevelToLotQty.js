@@ -1,4 +1,4 @@
-// LINT_TAG 241B76A6E59481C9AD20E5D7665AC8E0DABE77F81C07C9AB65E26D852A91FE2B
+// LINT_TAG 6A2FF526996BEEEE1931A0F318CAD9914D5B92A26D96EC1DA511184F70930CA5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,25 +14,25 @@ import inspectionLevelToLotQtyDomain from './inspectionLevelToLotQty.domain';
 import InspectionLevelList from './inspectionLevelList/inspectionLevelList';
 import InspectionLevelLotQtyRel from './inspectionLevelLotQtyRel/inspectionLevelLotQtyRel';
 
-let inspectionLevelToLotQty = angular.module('app.inspectionLevelToLotQty', [
-        'ui.router',
-        'ui.bootstrap',
-        messageDialogBox.name,
-        InspectionLevelList.name,
-        InspectionLevelLotQtyRel.name
-    ])
+let inspectionLevelToLotQty = angular.module('app.riinspectionLevelToLotQty', [
+    'ui.router',
+    'ui.bootstrap',
+    messageDialogBox.name,
+    InspectionLevelList.name,
+    InspectionLevelLotQtyRel.name
+])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.inspectionleveltolotqty', {
-                abstract: true,
-                url: '/inspectionleveltolotqty',
-                template: '<inspectionleveltolotqty></inspectionleveltolotqty>'
+            .state('app.riinspectionleveltolotqty', {
+                "abstract": true,
+                "url":      '/riinspectionleveltolotqty',
+                "template": '<riinspectionleveltolotqty></riinspectionleveltolotqty>'
             });
     })
-    .directive('inspectionleveltolotqty', inspectionLevelToLotQtyComponent)
-    .factory('inspectionLevelToLotQtyDomain', inspectionLevelToLotQtyDomain.factory)
-    .factory('inspectionLevelToLotQtyService', inspectionLevelToLotQtyService.factory)
-    
+    .directive('riinspectionleveltolotqty', inspectionLevelToLotQtyComponent)
+    .factory('riinspectionLevelToLotQtyDomain', inspectionLevelToLotQtyDomain.factory)
+    .factory('riinspectionLevelToLotQtyService', inspectionLevelToLotQtyService.factory);
+
 export default inspectionLevelToLotQty;

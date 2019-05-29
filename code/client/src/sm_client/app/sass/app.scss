@@ -3317,6 +3317,18 @@ attachmentbar .noMargin {
   content:"\f023"
 }
 
+.fa-edit:before {
+  content: "\f044"; 
+}
+
+.fa-database:before {
+  content: "\f1c0"; 
+}
+
+.fa-share:before {
+  content:"\f064"
+}
+
 rotate-45deg {
   float: right;
   position: relative;

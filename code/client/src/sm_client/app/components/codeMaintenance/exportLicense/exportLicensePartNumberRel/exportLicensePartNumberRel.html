@@ -2,7 +2,7 @@
     <div id="elPn" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
-                    ng-click="vm.addRow()" ng-attr-title="{{vm.vari[0].NEW}}">
+                    ng-click="vm.openGridSinglePartNumberFieldModal()" ng-attr-title="{{vm.vari[0].NEW}}">
                 <span class="glyphicon glyphicon-plus"></span>
             </button><button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                     ng-click="vm.deleteData()"  ng-attr-title="{{vm.vari[0].DELETE}}">
@@ -30,7 +30,7 @@
         </div>  
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
-                    ng-click="vm.addLowerRow()" ng-attr-title="{{vm.vari[0].NEW}}">
+                    ng-click="vm.openGridLowerPartNumberFieldModal()" ng-attr-title="{{vm.vari[0].NEW}}">
                 <span class="glyphicon glyphicon-plus"></span>
             </button><button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
                     ng-click="vm.deleteLowerData()"  ng-attr-title="{{vm.vari[0].DELETE}}">

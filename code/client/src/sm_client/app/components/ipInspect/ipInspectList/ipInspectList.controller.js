@@ -1,9 +1,9 @@
-// LINT_TAG CE199018B90D0F29973CCD46C12F9D8E5BBC984EF0E7E9C9C8F3E8CD1B1E943A
+// LINT_TAG A26410D5501142C8BB4304B19B5C55AB2D26E034CCFD6279C7A5455F5CE9CF70
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class IpInspectListController extends IpInspectController {
@@ -25,7 +25,7 @@ class IpInspectListController extends IpInspectController {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'IP';
-                if(this.domain.externalDomain.sfeViewOnly) {
+                if (this.domain.externalDomain.sfeViewOnly) {
                     this.domain.IPAccess = 'V';
                 }
             }
@@ -45,12 +45,12 @@ class IpInspectListController extends IpInspectController {
             this.domain.externalDomain = null;
             this.domain.locus = 'IP';
             this.queryArg = {
-                queryType: 'IP',
-                accessName: '',
-                useDefault: true,
-                loadFunction: this.loadIPListGrid,
-                autoLoad: true,
-                ctx: this
+                "queryType":    'IP',
+                "accessName":   '',
+                "useDefault":   true,
+                "loadFunction": this.loadIPListGrid,
+                "autoLoad":     true,
+                "ctx":          this
             };
         }
         $log.info( "locus: ", this.domain.locus );
@@ -141,12 +141,13 @@ class IpInspectListController extends IpInspectController {
                 super.cleanup();
                 doLogout = false;
                 break;
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 let goingTo = super.getGoingToState();
                 $log.info( "goingtostate=", goingTo );
                 doLogout = false;
                 break;
+            }
             case "tip:download":
                 if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
@@ -233,7 +234,7 @@ class IpInspectListController extends IpInspectController {
             if ( e.key ) {
                 self.domain.ipSelectRow = e.key;
                 //self.navigateToTab();
-                this.$scope.$parent.vm.userSelectedIpRow();
+                this.$scope.$parent.vm.userSelectedIpRow(gridDoubleClick(e));
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );
@@ -271,15 +272,13 @@ class IpInspectListController extends IpInspectController {
                     }
                 } );
             }
-        } else if(this.domain.lastQuery) {
+        } else if (this.domain.lastQuery) {
             this.loadIPListGrid(this.domain.lastQuery);
         }
-
-        
     }
 
     loadIPListGrid(params) {
-        if(!params) {
+        if (!params) {
             params = {};
         }
         this.domain.lastQuery = params;
@@ -294,7 +293,7 @@ class IpInspectListController extends IpInspectController {
                 } else {
                     self.domain.ipInspectListGridData = data.records;
                     self.domain.ipMapSource = new DevExpress.data.DataSource({
-                        "store": self.domain.ipInspectListGridData,
+                        "store":    self.domain.ipInspectListGridData,
                         "paginate": false
                     });
                     if (self.domain.ipInspectListGridData.length > 0) {
@@ -306,7 +305,7 @@ class IpInspectListController extends IpInspectController {
         } else {
             self.domain.ipInspectListGridData = [];
             self.domain.ipMapSource = new DevExpress.data.DataSource({
-                "store": self.domain.ipInspectListGridData,
+                "store":    self.domain.ipInspectListGridData,
                 "paginate": false,
             });
             self.domain.ipSelectRow = null;

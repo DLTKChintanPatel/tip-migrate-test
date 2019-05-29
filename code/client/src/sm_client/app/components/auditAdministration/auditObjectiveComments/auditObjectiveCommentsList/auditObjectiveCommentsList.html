@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-lg-3 col-md-4 col-sm-12">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" id="desc" ng-model="vm.domain.descQuery">
+                <input type="text" id="desc" ng-model="vm.domain.descQuery" autocomplete="off" />
             </div>
             <div class="col-lg-3 col-md-4 col-sm-12">
                 <input type="checkbox" ng-model="vm.domain.activeQuery" class="sqm-checkbox">
@@ -12,6 +12,8 @@
             <div class="col-lg-3 col-md-4 col-sm-12"></div>
             <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].QUERY}}"
                 ng-disabled="vm.domain.recordChanged == true" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
+            <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CLEAR}}"
+                    ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}</button>
         </div>
     </div>
     <div class="row">

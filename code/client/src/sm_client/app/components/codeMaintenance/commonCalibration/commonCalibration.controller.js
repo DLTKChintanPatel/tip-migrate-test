@@ -1,4 +1,4 @@
-// LINT_TAG 6965EF2F142D955B43C460C3FC531C8BC3E0D2402558A203FC173275F6DBB09E
+// LINT_TAG 25F27F32B026C5BEAF5C41C71BD874D7CC2611270F76C294F1A2D03F038F28F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -33,7 +33,6 @@ class CommonCalibrationController extends ComponentController {
             } );
         }
     }
-    
 
     //determineAccess() {
     //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';
@@ -254,7 +253,7 @@ class CommonCalibrationController extends ComponentController {
             //         this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
             //         angular.element( "#commonCalibrationParentWarningModal" ).modal( "show" );
             //         return;
-            //     } 
+            //     }
             //     // else if ( this.checkIfHeaderValuesEmpty() ) {
             //     //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
             //     //     angular.element( "#commonCalibrationYesNoParentWarningModal" ).modal( "show" );
@@ -269,14 +268,14 @@ class CommonCalibrationController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            if(key != "critCode"){
+            if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
             }
         } );
         return objToBeMergedWith;
     }
 
-    saveDataToDb () {
+    saveDataToDb (useHist) {
         $log.info( "saveDataToDb" );
         // let params = {
         //     "critRecord":           this.domain.modifiedCritRecord,
@@ -291,6 +290,9 @@ class CommonCalibrationController extends ComponentController {
         } else {
             params.isNew = false;
         }
+        if (useHist) {
+            params.useHist = useHist;
+        }
         this.commonCalibrationService.saveOrUpdateCommonCalibration( params ).then( data =>{
             $log.info( "saveOrUpdateCommonCalibration: ", data );
             if ( data.message ) {
@@ -300,6 +302,9 @@ class CommonCalibrationController extends ComponentController {
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#commonCalibrationParentWarningModal" ).modal( "show" );
+                } else if ( data.message == "USE_COMM_HISTORY") {
+                    this.warningYesNoMessage = this.vari[0].USE_COMM_HISTORY;
+                    angular.element( '#commonCalibrationYesNoParentWarningModal' ).modal( 'show' );
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
@@ -340,7 +345,10 @@ class CommonCalibrationController extends ComponentController {
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
                 this.deleteDataFromDb();
                 break;
-            default:
+            case this.vari[0].USE_COMM_HISTORY:
+                this.saveDataToDb("T");
+                break;
+            default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
@@ -352,12 +360,16 @@ class CommonCalibrationController extends ComponentController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMessage ) {
+        switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                break;
+            case this.vari[0].USE_COMM_HISTORY:
+                this.saveDataToDb("F");
                 break;
             default:
                 this.doFocus();
@@ -454,6 +466,7 @@ class CommonCalibrationController extends ComponentController {
         }
     }
 
+    // eslint-disable-next-line no-dupe-class-members
     checkIfHeaderValuesEmpty () {
         $log.info( "checkIfHeaderValuesEmpty" );
         if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.critCode ) ) {

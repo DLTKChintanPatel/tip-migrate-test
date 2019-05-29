@@ -2,8 +2,8 @@
     <div class="row">
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false || !vm.domain.applyOrCancelShow" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.selectedStep || !vm.opStepListGridData || vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.applyOrCancelShow" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.routingData || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly)" ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
@@ -49,7 +49,20 @@
         </div>
     </div>
 </div>
-
+<!-- Delete warning yes/no model -->
+<div class="modal" id="yesNoDeleteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.deleteStepRelation(true)" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- General routing yes model -->
 <div class="modal" id="yesRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

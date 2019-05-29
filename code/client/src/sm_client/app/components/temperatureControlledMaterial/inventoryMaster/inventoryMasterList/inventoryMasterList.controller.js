@@ -1,4 +1,4 @@
-// LINT_TAG EF5BE73EFB6E1422CBDF188D4023B6AE22870596FE30EBDEAD6B8DF50540B263
+// LINT_TAG 30F66BB2154311006A166CB4F91B94AE2DBBBFF9B8D44D0D504CB5A9BA715B8D
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -8,6 +8,8 @@ import {
     getToolBarConfig,
     gridDoubleClick
 } from './../../../grid/grid.controller';
+
+import { setupConditionFormat, openConditionFormat } from './../../../common/conditionFormat/conditionFormat.controller';
 
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -47,6 +49,10 @@ class InventoryMasterListController extends InventoryMasterController {
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $scope.$broadcast('PREP_QUERYBUILDER', self.queryArg);
+        });
+
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "SN");
         });
     }
 
@@ -134,7 +140,10 @@ class InventoryMasterListController extends InventoryMasterController {
                         .done(function (items) {
                             self.domain.currentInventoryMasterListGridResults = items;
                             self.domain.currentIMIndex = 0;
-                            self.domain.currentSelectedIM = self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex];
+                            if (self.domain.currentInventoryMasterListGridResults.length > 0) {
+                                self.domain.currentSelectedIM =
+                                    self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex];
+                            }
                             self.changeSelectedRow();
                         });
                 }
@@ -143,6 +152,23 @@ class InventoryMasterListController extends InventoryMasterController {
         gridConfig.stateStoring = initGridStateStoring(self, self.inventoryMasterListGridContainer, self.inventoryMasterListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.inventoryMasterListGridContainer, self.inventoryMasterListGenericName, self.gridConfigList, self.vari[0]);
+            //Add conditional formatting icons
+            let settings = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":     self.vari[0].CONDITIONAL_FORMATTING,
+                    "disabled": true,
+                    "icon":     "fa fa-dashboard",
+                    "onClick":  function () {
+                        openConditionFormat();
+                    },
+                    "onInitialized": function (e) {
+                        self.getPwAdmin(e);
+                    },
+                }
+            };
+            e.toolbarOptions.items.unshift(settings);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {

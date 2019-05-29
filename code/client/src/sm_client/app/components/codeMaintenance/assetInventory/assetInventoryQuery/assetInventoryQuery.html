@@ -10,82 +10,105 @@
     </div>
     <div class="row">
         <div class="col-md-8">
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
-                <input type="text" maxlength="5" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+                        <input ng-disabled="vm.domain.queryData.toolOptions != 'E'" type="text" class="form-control" ng-model="vm.domain.queryData.outEmployee" capitalize="true"><span ng-click="vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
+                        <div ng-hide="vm.userData.restrictSupplier == null">
+                            <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.supplierList" class="form-control" ng-model="vm.domain.queryData.supplier"></select>
+                        </div>
+                        <div ng-hide="vm.userData.restrictSupplier != null">
+                            <input ng-disabled="vm.domain.queryData.toolOptions != 'S'" type="text" class="form-control" ng-model="vm.domain.queryData.supplier"><span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                        <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.siteCodeList" class="form-control" ng-model="vm.domain.queryData.siteCode"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                        <input ng-disabled="vm.domain.queryData.toolOptions != 'N'" type="text" class="form-control" ng-model="vm.domain.queryData.stockRoomLocation" capitalize="true"><span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.itemNumber" capitalize="true"><span ng-click="vm.openAssetNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventory" capitalize="true">
+                    </div>
+                </div>
+            </div> -->
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_OF_INVENTORY}}</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventory">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.queryData.dateOfInventoryTo">
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GT_SUPPLIER}}">{{vm.vari[0].GT_SUPPLIER}}</label>
-                <select class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                <select class="form-control" ng-model="vm.domain.queryData.toolClassDesc" id="toolClassDesc">
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                <input type="text" maxlength="5" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                <input type="number" maxlength="5" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.toolClass" capitalize="true">
-            </div>
-        </div>
-    </div>
-    </div>
-    <div class="col-md-4">
+        <div class="col-md-4">
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TOOL_INV_OPTIONS}}">{{vm.vari[0].TOOL_INV_OPTIONS}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <input type="radio" ng-model="vm.record.groupBy" value="A"/>
+                                    <input type="radio" ng-model="vm.domain.queryData.toolOptions" value="E"/>
                                     <label>{{vm.vari[0].CHECKOUT_BY_EMPLOYEE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                    <input type="radio" ng-model="vm.domain.queryData.toolOptions" value="S"/>
                                     <label>{{vm.vari[0].CHECKOUT_TO_SUPPLIER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <input type="radio" ng-model="vm.record.groupBy" value="D"/>
+                                    <input type="radio" ng-model="vm.domain.queryData.toolOptions" value="N"/>
                                     <label>{{vm.vari[0].TOOLS_NOT_CHECKEDOUT}}</label>
                                 </div>
                             </div>
-                        </fieldset>
+                    </fieldset>
                 </div>
             </div>
-    </div>
+        </div>
     </div>
 </div>
 
@@ -101,3 +124,8 @@
         </div>
     </div>
 </div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipstockroomfindform lang="vm.vari[0]" pagescope="vm"></tipstockroomfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

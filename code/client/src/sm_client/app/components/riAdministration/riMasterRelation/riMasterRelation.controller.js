@@ -1,4 +1,4 @@
-// LINT_TAG 4DC6A92911FAF8F9D90A8667029CD69DB26C6E039ED2B60B195A6EA4FBBBE1FB
+// LINT_TAG C2623DBF2C87317358102BD28B52CBFEF7FBE91E61A2D644A1170ADD75F2F014
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,14 +32,13 @@ class RiMasterRelationController extends ComponentController {
         } );
 
         this.getRiSetup();
-        
     }
 
     getRiSetup () {
         if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.dataService.getRiSetup( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -51,9 +50,9 @@ class RiMasterRelationController extends ComponentController {
         }
     }
 
-    isRiMasterViewOnly(){
+    isRiMasterViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E'){
+        if (this.domain.accessType != 'E') {
             isViewOnly = true;
         }
         return isViewOnly;
@@ -80,76 +79,75 @@ class RiMasterRelationController extends ComponentController {
     prevRecord () {
         $log.info( 'prevRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRiMasterRelRecordIndex > 0 ) {
-                this.domain.currentRiMasterRelRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRiMasterRelRecordIndex > 0 ) {
+            this.domain.currentRiMasterRelRecordIndex--;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
+        }
         // }
     }
 
     nextRecord () {
         $log.info( 'nextRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRiMasterRelRecordIndex < this.domain.currentGridResults.length - 1 ) {
-                this.domain.currentRiMasterRelRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRiMasterRelRecordIndex < this.domain.currentGridResults.length - 1 ) {
+            this.domain.currentRiMasterRelRecordIndex++;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
+        }
         // }
     }
 
     firstRecord () {
         $log.info( 'firstRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentRiMasterRelRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentRiMasterRelRecordIndex = 0;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
+        }
         // }
     }
 
     lastRecord () {
         $log.info( 'lastRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentRiMasterRelRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentRiMasterRelRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex], this.Scope );
+        }
         // }
     }
 
-    deleteWarning(){
+    deleteWarning() {
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element( "#riMasterRelationYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true, false);
     }
 
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
-        if(!isDeleting && !isReactivating && this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling"){
+        if (!isDeleting && !isReactivating && this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling") {
             this.riMasterRelationScope.$broadcast( 'SAVE_SAMPLING_DATA' );
-        }
-        else{
-            if(this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk >= 0){
+        } else {
+            if (this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk >= 0) {
                 let params = {
-                    "riMaster":             this.domain.selectedListRow,
-                    "businessUnit":         this.userData.businessUnit,
-                    "isCreating":           ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.riMasterPk > 0 ) ? false : true,
-                    "isUpdating":           !isDeleting && this.domain.selectedListRow.riMasterPk > 0 ? true : false,
-                    "isDeleting" :          isDeleting? true: false,
-                    "isReactivating":       isReactivating? true: false,
-                    "manufacturerDisabled": this.domain.manufacturerDisabled,
-                    "partFamilyDisabled":   this.domain.partFamilyDisabled,
+                    "riMaster":                 this.domain.selectedListRow,
+                    "businessUnit":             this.userData.businessUnit,
+                    "isCreating":               ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.riMasterPk > 0 ) ? false : true,
+                    "isUpdating":               !isDeleting && this.domain.selectedListRow.riMasterPk > 0 ? true : false,
+                    "isDeleting":               isDeleting ? true : false,
+                    "isReactivating":           isReactivating ? true : false,
+                    "manufacturerDisabled":     this.domain.manufacturerDisabled,
+                    "partFamilyDisabled":       this.domain.partFamilyDisabled,
                     "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
-                    "partNumberDisabled":   this.domain.partNumberDisabled
+                    "partNumberDisabled":       this.domain.partNumberDisabled
                 };
-                if(params.isCreating && !this.validateData()){
+                if (params.isCreating && !this.validateData()) {
                     return;
                 }
-                if(params.isCreating || params.isUpdating){
+                if (params.isCreating || params.isUpdating) {
                     params.riMaster.firstDate = this.domain.selectedListRow.firstDate ? this.dateToFrmtDate( this.domain.selectedListRow.firstDate ) : null;
                 }
                 this.dataService.saveUpdateDeleteRiMasterRecord( params ).then( data =>{
@@ -177,10 +175,10 @@ class RiMasterRelationController extends ComponentController {
                     } else {
                         if ( params.isUpdating && !params.isReactivating) {
                             this.domain.currentGridResults[this.domain.currentRiMasterRelRecordIndex] = data.data.riMaster;
-                        } else if(params.isCreating) {
+                        } else if (params.isCreating) {
                             this.domain.riMasterRelGridData.push( data.data.riMaster );
                             this.domain.currentRiMasterRelRecordIndex = this.domain.riMasterRelGridData.length - 1;
-                        } else if(params.isDeleting || params.isReactivating) {
+                        } else if (params.isDeleting || params.isReactivating) {
                             if ( this.domain.riMasterRelGridData && this.domain.riMasterRelGridData.length > 0 ) {
                                 let rowIndex = this.domain.riMasterRelGridData.indexOf( this.domain.selectedListRow );
                                 if ( rowIndex > -1 ) {
@@ -198,7 +196,7 @@ class RiMasterRelationController extends ComponentController {
                             this.$state.go( "app.rimasterrelation.rimasterrelationlist", {},  { "reload": 'app.rimasterrelation.rimasterrelationlist' } );
                             return;
                         }
-                        
+
                         this.setRecord( data.data.riMaster, this.Scope );
                     }
                 });
@@ -206,32 +204,29 @@ class RiMasterRelationController extends ComponentController {
         }
     }
 
-
-    validateData(){
+    validateData() {
         if ( !this.validateHeaderData())  {
-                this.warningMessage = this.vari[0].ENTER_HEADER_DATA;
-                angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
-                return false;
-        }
-        else if(this.domain.selectedListRow.isSkipLotModified && !this.domain.selectedListRow.skipFrequency){
+            this.warningMessage = this.vari[0].ENTER_HEADER_DATA;
+            angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
+            return false;
+        } else if (this.domain.selectedListRow.isSkipLotModified && !this.domain.selectedListRow.skipFrequency) {
             this.warningMessage = this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO;
             angular.element("#riMasterRelationParentWarningModal").modal("show");
             return false;
-        }
-        else if(this.domain.selectedListRow.isSkipLotModified && !this.domain.selectedListRow.skipChngReason){
+        } else if (this.domain.selectedListRow.isSkipLotModified && !this.domain.selectedListRow.skipChngReason) {
             this.warningMessage = this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING;
             angular.element("#riMasterRelationParentWarningModal").modal("show");
             return false;
         }
-        return true
+        return true;
     }
 
-    validateHeaderData(){
-        if((this.isEmptyOrNull( this.domain.selectedListRow.partNumber ) && !this.domain.partNumberDisabled)  ||
+    validateHeaderData() {
+        if ((this.isEmptyOrNull( this.domain.selectedListRow.partNumber ) && !this.domain.partNumberDisabled)  ||
             (this.isEmptyOrNull( this.domain.selectedListRow.manufacturer ) && !this.domain.manufacturerDisabled) ||
             (this.isEmptyOrNull( this.domain.selectedListRow.siteCode ) && this.isEmptyOrNull( this.domain.selectedListRow.supplier ) && !this.domain.supplierSiteCodeDisabled) ||
-            (this.isEmptyOrNull( this.domain.selectedListRow.partFamily ) && !this.domain.partFamilyDisabled)){
-            return false
+            (this.isEmptyOrNull( this.domain.selectedListRow.partFamily ) && !this.domain.partFamilyDisabled)) {
+            return false;
         }
         return true;
     }
@@ -242,26 +237,25 @@ class RiMasterRelationController extends ComponentController {
         }
     }
 
-    riMasterRelationParentWarningModal(){
-        if(this.warningMessage == this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING){
-            setTimeout(function(){
+    riMasterRelationParentWarningModal() {
+        if (this.warningMessage == this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING) {
+            setTimeout(function() {
                 $("#skipLotsFld").focus();
-            },200)
-        }
-        else if(this.warningMessage == this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO){
-            setTimeout(function(){
+            }, 200);
+        } else if (this.warningMessage == this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO) {
+            setTimeout(function() {
                 $("#skipChngReasonFld").focus();
-            },200)
+            }, 200);
         }
     }
 
-    createNewRecord(){
+    createNewRecord() {
         this.domain.recordCreationInProcess = true;
         this.domain.saveDataDisable = false;
-        this.domain.createNewDisable = true
-        this.domain.deleteDisable = true
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
 
-        this.domain.selectedListRow = {}
+        this.domain.selectedListRow = {};
         this.domain.selectedListRow.isSkipLotModified = false;
         this.domain.selectedListRow.isFirstReceiptModified = false;
         this.domain.selectedListRow.isSamplingModified = false;
@@ -281,49 +275,41 @@ class RiMasterRelationController extends ComponentController {
         this.domain.selectedListRow.allowSkipLotTmpl = "T";
         this.domain.selectedListRow.qualLotsReq = 1;
 
-        if(this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling" || this.$state.current.name == "app.rimasterrelation.rimasterrelationlist"){
+        if (this.$state.current.name == "app.rimasterrelation.rimasterrelationsampling" || this.$state.current.name == "app.rimasterrelation.rimasterrelationlist") {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.autoSampKeyRel);
             this.$state.go( "app.rimasterrelation.rimasterrelationsampling", {},  { "reload": 'app.rimasterrelation.rimasterrelationsampling' } );
-        }
-        else if(this.$state.current.name == "app.rimasterrelation.rimasterrelationskiplot"){
+        } else if (this.$state.current.name == "app.rimasterrelation.rimasterrelationskiplot") {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.skipLotKeyRel);
             this.$state.go( "app.rimasterrelation.rimasterrelationskiplot", {},  { "reload": 'app.rimasterrelation.rimasterrelationskiplot' } );
-        }
-        else if(this.$state.current.name == "app.rimasterrelation.rimasterrelationfirstreceipt"){
+        } else if (this.$state.current.name == "app.rimasterrelation.rimasterrelationfirstreceipt") {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.firstRcptKeyRel);
             this.$state.go( "app.rimasterrelation.rimasterrelationfirstreceipt", {},  { "reload": 'app.rimasterrelation.rimasterrelationfirstreceipt' } );
-        }
-        else{
+        } else {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup.autoSampKeyRel);
             this.$state.go( "app.rimasterrelation.rimasterrelationsampling", {},  { "reload": 'app.rimasterrelation.rimasterrelationsampling' } );
         }
-        
     }
 
-    enabledDiabledHeaderFldsBasedOnRiSetup(parameter){
+    enabledDiabledHeaderFldsBasedOnRiSetup(parameter) {
         this.domain.partNumberDisabled = false;
-        if(parameter == "S"){
+        if (parameter == "S") {
             this.domain.supplierSiteCodeDisabled = false;
             this.domain.partFamilyDisabled = true;
             this.domain.manufacturerDisabled = true;
-        }
-        else if(parameter == "M"){
+        } else if (parameter == "M") {
             this.domain.supplierSiteCodeDisabled = true;
             this.domain.partFamilyDisabled = true;
             this.domain.manufacturerDisabled = false;
-        }
-        else if(parameter == "B"){
+        } else if (parameter == "B") {
             this.domain.supplierSiteCodeDisabled = false;
             this.domain.partFamilyDisabled = true;
             this.domain.manufacturerDisabled = false;
-        }
-        else if(parameter == "O"){
+        } else if (parameter == "O") {
             this.domain.partNumberDisabled = true;
             this.domain.supplierSiteCodeDisabled = true;
             this.domain.partFamilyDisabled = true;
             this.domain.manufacturerDisabled = false;
-        }
-        else if(parameter == "F"){
+        } else if (parameter == "F") {
             this.domain.partNumberDisabled = true;
             this.domain.supplierSiteCodeDisabled = false;
             this.domain.partFamilyDisabled = false;
@@ -344,49 +330,46 @@ class RiMasterRelationController extends ComponentController {
         this.riMasterRelationScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    validateSupplier() {
+    validateSupplierAndGetSiteCodes(checkSupplier = false) {
         if (this.domain.selectedListRow && this.domain.selectedListRow.supplier && !this.domain.supplierSiteCodeDisabled) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.domain.selectedListRow.supplier
+                "supplier":     this.domain.selectedListRow.supplier
             };
             this.dataService.getSupplierName(params).then(data => {
-                if(data.data.message == "Invalid Supplier"){
+                if (checkSupplier && data.data.message == "Invalid Supplier") {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_SUPPLIER;
                     angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
-                }
-                else if(data.data.message && data.data.message != "Supplier Name"){
+                } else if (checkSupplier && data.data.message && data.data.message != "Supplier Name") {
                     this.warningMessage = data.data.message ;
                     angular.element( "#riMasterRelationParentWarningModal" ).modal( "show" );
-                }
-                else{
+                } else {
                     this.domain.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
                 }
-
             });
         }
     }
 
     openPartFind () {
-        if(!this.partNumberDisabled){
+        if (!this.partNumberDisabled) {
             openPartNumberFindForm( this, true );
         }
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.domain.selectedListRow.partNumber = rowData[0].partNumber;
             this.domain.selectedListRow.partCriticalityCode = rowData[0].partCriticalityCode;
         }
     }
 
-    partNumberFindFormClickCancel(){
+    partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
 
     openManufacturerFindFormModal() {
-        if(!this.manufacturerDisabled){
+        if (!this.manufacturerDisabled) {
             angular.element('#manufacturerQuery').modal('show');
             openManufacturerFindForm(this);
         }
@@ -398,7 +381,7 @@ class RiMasterRelationController extends ComponentController {
     }
 
     openPartFamilyFindFormModal() {
-        if(!this.partFamilyDisabled){
+        if (!this.partFamilyDisabled) {
             angular.element('#partFamilyQuery').modal('show');
             openPartFamilyFindForm(this);
         }
@@ -409,7 +392,7 @@ class RiMasterRelationController extends ComponentController {
     }
 
     openSupplierFindFormModal() {
-        if(!this.supplierSiteCodeDisabled){
+        if (!this.supplierSiteCodeDisabled) {
             angular.element('#supplierQuery').modal('show');
             openSupplierFindForm(this);
         }
@@ -419,7 +402,6 @@ class RiMasterRelationController extends ComponentController {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.domain.selectedListRow.supplier = supplierRowData.supplierNumber;
     }
-
 
     cleanupHandlerEvent ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -447,7 +429,6 @@ class RiMasterRelationController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default RiMasterRelationController;

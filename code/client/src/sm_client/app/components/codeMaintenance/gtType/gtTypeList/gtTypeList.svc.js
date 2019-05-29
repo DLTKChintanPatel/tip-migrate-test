@@ -1,4 +1,4 @@
-// LINT_TAG C4E84048D7F38848C5EA84257988AEADBED61DC3F36F094BAB441F8BD1B72E31
+// LINT_TAG 32B9F6F4355A2699F8936C7093ACDCC9EA4674462E96B07E9D79D19A69069F35
 'use strict';
 import $log from 'hlog';
 
@@ -73,11 +73,12 @@ class gtTypeListService {
                 "dataField": 'lockNextCalDate',
                 "caption":   lang.DATE_NEXT_CALIBRATION_DUE
             },
-            {
-                "alignment": 'center',
-                "dataField": 'lockCalDueRslt',
-                "caption":   lang.DATE_CALIBRATION_EDITED
-            },
+            // Can not finds requirements for the field
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'lockCalDueRslt',
+            //     "caption":   lang.DATE_CALIBRATION_EDITED
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'dfltNumInvTrans ',
@@ -106,7 +107,7 @@ class gtTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'dfltNumDysCkO',
-                "caption":   lang.CALIBRATION_MESSAGE_BEFORE_CHECK_OUT
+                "caption":   lang.DFLT_NUM_INV_TRANS
             },
             {
                 "alignment": 'center',
@@ -164,7 +165,6 @@ class gtTypeListService {
                 "caption":   lang.BUSINESS_UNIT
             }
 
-
         ];
         return columns;
     }
@@ -174,5 +174,5 @@ class gtTypeListService {
     }
 }
 
-gtTypeListService.factory.$inject = ['dataService'];
+gtTypeListService.factory.$inject = [ 'dataService' ];
 export default gtTypeListService;

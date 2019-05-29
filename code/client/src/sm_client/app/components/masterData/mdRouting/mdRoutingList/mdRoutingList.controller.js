@@ -1,4 +1,4 @@
-// LINT_TAG 605F74CB79132EF2C84DB63D7697F4C01F1E990DCA87BCB61EF83B6B19EB87C5
+// LINT_TAG 79E556111D2E55C193DB8FFD342102B56E8D14A9FFBDBB77EE855E17D8134CD1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -7,7 +7,7 @@ import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
     constructor ( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingListservice, $state,$stateParams, $q, $scope, $timeout );
+        super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
         $scope.name = "mdRoutingList";
@@ -28,23 +28,21 @@ class mdRoutingListController extends mdRoutingController {
 
         var self = this;
 
-        $scope.$on('ROUTING_CREATE', function(event,arg){
+        $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.navigateToRouteTab();
         });
 
-        $scope.$on('ROUTING_CHANGED', function(event,arg){
+        $scope.$on('ROUTING_CHANGED', function(event, arg) {
             self.changeSelectedRow();
         });
 
         this.activate();
-
     }
 
-    activate(){
-        if(this.domain.routingList){
-          this.routingListGridData = this.domain.routingList;  
+    activate() {
+        if (this.domain.routingList) {
+            this.routingListGridData = this.domain.routingList;
         }
-        
     }
 
     // updateGridRow(){
@@ -61,26 +59,20 @@ class mdRoutingListController extends mdRoutingController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 &&  self.domain.selectedRouting == null) {
                 e.component.selectRowsByIndexes( 0 );
                 self.domain.selectedRoutingIndex = 0;
-                self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0]: {};
-                self.getRouteCodeData(self.domain.selectedRouting,false);
-            }else{
-                e.component.selectRowsByIndexes(self.domain.routingList.indexOf(self.domain.selectedRouting));
-                self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(self.domain.selectedRouting);
-                self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(self.domain.selectedRouting)];
-                self.getRouteCodeData(self.domain.selectedRouting,false);
-                this.changeSelectedRow();
+                self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0] : {};
+                self.getRouteCodeData(self.domain.selectedRouting, false);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];         
-            self.getRouteCodeData(self.domain.selectedRouting,false);
+            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
+            self.getRouteCodeData(self.domain.selectedRouting, false);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -91,16 +83,15 @@ class mdRoutingListController extends mdRoutingController {
                 clearTimeout(this.clickTimer);
                 this.clickTimer = null;
                 this.lastRowClickedId = e.rowIndex;
-                self.getRouteCodeData(self.domain.selectedRouting,true);  
+                self.getRouteCodeData(self.domain.selectedRouting, true);
             } else {
                 this.lastRowClickedId = e.rowIndex;
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
                     self.getRouteCodeData(self.domain.selectedRouting, false);
                 }, 350);
-                self.getRouteCodeData(self.domain.selectedRouting,false);  
+                self.getRouteCodeData(self.domain.selectedRouting, false);
             }
-            
         };
         return gridConfig;
     }
@@ -108,7 +99,7 @@ class mdRoutingListController extends mdRoutingController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows( this.domain.selectedRouting, false );
-        this.scrollToSelectedListRow( dataGrid, this.domain.selectedRoutingIndex );
+        // this.scrollToSelectedListRow( dataGrid, this.domain.selectedRoutingIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -122,112 +113,112 @@ class mdRoutingListController extends mdRoutingController {
         }
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'routeCode',
-               caption: lang.ROUTE_CODE
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'routeDesc',
-               caption: lang.DESCRIPTION
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'routeRev',
-               caption: lang.ROUTING_REVISION
-           },
-           {
-                alignment: 'center',
-                dataField: 'routeReleased',
-                caption: lang.ROUTING_RELEASED
+            {
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption":   lang.ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'routeNumber',
-                caption: lang.ROUTING_NUMBER
+                "alignment": 'center',
+                "dataField": 'routeDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'mrpRouteRev',
-                caption: lang.MRP_REVISION
+                "alignment": 'center',
+                "dataField": 'routeRev',
+                "caption":   lang.ROUTING_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'routeType',
-                caption: lang.ROUTING_TYPE
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
             },
             {
-                alignment: 'center',
-                dataField: 'alternate',
-                caption: lang.ALTERNATE
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTING_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORG
+                "alignment": 'center',
+                "dataField": 'mrpRouteRev',
+                "caption":   lang.MRP_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'routingSequenceId',
-                caption: lang.ROUTE_SEQ_ID
+                "alignment": 'center',
+                "dataField": 'routeType',
+                "caption":   lang.ROUTING_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'origRouteCode',
-                caption: lang.ORIGINAL_ROUTE_CODE
+                "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   lang.ALTERNATE
             },
             {
-                alignment: 'center',
-                dataField: 'supersedePrev',
-                caption: lang.SUPERSEDE_PREVIOUS_REVISIONS
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORG
             },
             {
-                alignment: 'center',
-                dataField: 'ncnumber',
-                caption: lang.NC_NUMBER
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption":   lang.ROUTE_SEQ_ID
             },
             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: lang.NCSN
+                "alignment": 'center',
+                "dataField": 'origRouteCode',
+                "caption":   lang.ORIGINAL_ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: lang.NC_LETTER
+                "alignment": 'center',
+                "dataField": 'supersedePrev',
+                "caption":   lang.SUPERSEDE_PREVIOUS_REVISIONS
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.LINE_NUMBER
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NC_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "caption":   lang.NCSN
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.NC_LETTER
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'planNumber',
-                caption: lang.PLAN_NUMBER
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planNumber',
+                "caption":   lang.PLAN_NUMBER
             }
-       ];
-       return columns;
-   }
+        ];
+        return columns;
+    }
 }
 
 export default mdRoutingListController;

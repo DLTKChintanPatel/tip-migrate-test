@@ -1,13 +1,13 @@
-// LINT_TAG 989DED545F80CC2F8B52CE6AF4B39F19276CD0F1944898668CC79339FFC877E5
+// LINT_TAG C8E18FA2AFAD315CB9B3A1B801AEBF6286E10CD8D8E8979214E87DB09AFB2E96
 'use strict';
 import $log from 'hlog';
-import FederalSupplyClassificationController from '../federalSupplyClassification.controller'
+import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FederalSupplyClassificationListController extends FederalSupplyClassificationController {
     constructor(federalSupplyClassificationListService, dataService, $state, federalsupplyclassificationdomain, $stateParams, $q, $scope, $location, $timeout, federalsupplyclassificationservice) {
-        super(federalSupplyClassificationListService, dataService, $state, federalsupplyclassificationdomain, $stateParams, $q, $scope)
+        super(federalSupplyClassificationListService, dataService, $state, federalsupplyclassificationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -51,14 +50,14 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -67,14 +66,14 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -87,29 +86,40 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'fedSupplyClass',
-               caption: lang.FEDERAL_SUPPLY_CLASSIFICATION
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'fedSupplyClassDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'fedSupplyClass',
+                "caption":   lang.FEDERAL_SUPPLY_CLASSIFICATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'fedSupplyClassDesc',
+                "caption":   lang.DESCRIPTION
 
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
 
-           }
-        ]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+
+            }
+        ];
         return columns;
     }
-  
 }
 
 export default FederalSupplyClassificationListController;

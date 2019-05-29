@@ -20,19 +20,19 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingCaTraceValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingCaTraceValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCaValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCaValue"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRelValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRelValue"></div>
                     </div>
                 </div>
             </fieldset>

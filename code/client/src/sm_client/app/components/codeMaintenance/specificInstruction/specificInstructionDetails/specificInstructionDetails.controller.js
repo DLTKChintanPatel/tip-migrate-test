@@ -1,4 +1,4 @@
-// LINT_TAG F90F94939C10D8A612EEEA850772FC9F649D69E179E8277110B057F597B7D1BE
+// LINT_TAG 7B62DE5B91C9C85D5789F1D124563F574B12B2999C39CFB69F5627815B239E33
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -85,9 +85,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 }
             });
         };
+        editorConfig.readOnly = 'vm.screenIsViewOnly';
         editorConfig.bindingOptions = {
-            "readOnly": "vm.screenIsViewOnly",
-            "value":    'vm.specificInstructionRecord.specificInstruction'
+            "value":    'vm.specificInstructionRecord.specificInstruction',
+            "readOnly": 'vm.screenIsViewOnly',
+            "disabled": 'vm.screenIsViewOnly'
         };
         return editorConfig;
     }
@@ -139,7 +141,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrderSub = (initialValues && initialValues.stepOrderSub) ? initialValues.stepOrderSub : null;
         }
         this.initAttachmentBars();
-
+        this.specificInstructionRecord.specificInstruction = '';
         this.domain.isDataModified = false;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
@@ -189,6 +191,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
             this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
+            $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
@@ -513,6 +516,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 } else {
                     this.state.go('app.codemaintenance.specificinstruction.specificinstructionlist');
                 }
+            } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
+                this.domain.currentSelectedSpecificInstructionRecord = {};
+                this.specificInstructionRecord = {};
+                this.$state.go( "app.codemaintenance.specificinstruction.specificinstructionlist" );
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {

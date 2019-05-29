@@ -1,4 +1,4 @@
-// LINT_TAG 5033E5B68F1E89AEEEB2B55C685B66504154063389F23060EF11BA5661B1DF0
+// LINT_TAG 23B8122DDC70A8C8EA7C317EDA3EF57661CBCE8EE30B89C6790315DC7ED8FA33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,18 +49,17 @@ class RiMaintenanceController extends ComponentController {
         if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
             this.getPwAdmin();
         }
-
     }
 
     riSetupData() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getSIConfig(params)
             .then(result => {
                 if (result.data.message) {
                     this.$state.go('error', {
-                        data: result.data.message
+                        "data": result.data.message
                     });
                 } else {
                     this.domain.setRiSetup(result.data.riSetup);
@@ -68,19 +67,18 @@ class RiMaintenanceController extends ComponentController {
             });
     }
 
-
     getPwAdmin() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
 
         return this.dataService.getSiPwAdmin(params)
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.$state.go('error', {
-                        data: data.message
+                        "data": data.message
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
@@ -90,9 +88,9 @@ class RiMaintenanceController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        let tabs = ["rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes"];
-        for(let tab of tabs) {
-            if(super.getGoingToState().includes(tab)) {
+        let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
+        for (let tab of tabs) {
+            if (super.getGoingToState().includes(tab)) {
                 return true;
             }
         }
@@ -161,45 +159,44 @@ class RiMaintenanceController extends ComponentController {
     }
 
     createRecord() {
-        if(!this.domain.isIdentificationTabEdited) {
+        if (!this.domain.isIdentificationTabEdited) {
             this.createInspOrigin = 'R';
             angular.element('#createRiModal').modal('show');
         }
     }
 
     doCreateRecord() {
-        this.$state.go('app.rimaintenance.rimaintenanceidentification', { createNewRecord: true, createInspOrigin: this.createInspOrigin });
+        this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
     }
 
-    
     fillArray(src, dest) {
         dest.splice(0, dest.length, ...src);
     }
-    
-    saveRITransactList(serialOnly = false, deleteMissing = false) {
+
+    saveRITransactList(serialOnly = false, deleteMissing = true) {
         return new Promise((resolve, reject) => {
-          let params = {
-              serialOnly: !!serialOnly,
-              businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-              risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-              transactList: this.transactList,
-              userAcceptedWarnings: this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-              deleteMissing: deleteMissing
-          };
-          this.riMaintenanceService.saveRITransactList(params).then(data => {
-              if (data.message) {
-                  return this.handleTransactListValidation(data.message).then(res => {
-                      res.yes = true;
-                      resolve(res);
+            let params = {
+                "serialOnly":           !!serialOnly,
+                "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
+                "transactList":         this.transactList,
+                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                "deleteMissing":        deleteMissing
+            };
+            this.riMaintenanceService.saveRITransactList(params).then(data => {
+                if (data.message) {
+                    return this.handleTransactListValidation(data.message).then(res => {
+                        res.yes = true;
+                        resolve(res);
                     }).catch(err => reject(err));
-              } else {
-                  this.fillArray(data.transactList, this.domain.modifiedRiIdentRec.transactList);
-                  resolve(data);
-              }
-          });
+                } else {
+                    this.fillArray(data.transactList, this.domain.modifiedRiIdentRec.transactList);
+                    resolve(data);
+                }
+            });
         });
     }
-    
+
     // Transaction Validation part
 
     handleTransactListValidation(message, serialOnly) {
@@ -243,7 +240,7 @@ class RiMaintenanceController extends ComponentController {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     } else {
                         ekey = errors[key][1];
-                        let pair = [key, ekey];
+                        let pair = [ key, ekey ];
                         self.domain.savedDataConfirmMsgs.push(pair);
                     }
                 });
@@ -271,31 +268,31 @@ class RiMaintenanceController extends ComponentController {
 
     showNextTransactionWarningMessage(serialOnly) {
         return new Promise((resolve, reject) => {
-          if (this.domain.savedDataConfirmMsgs.length) {
-              let key = this.domain.savedDataConfirmMsgs[0][0];
-              let ekey = this.domain.savedDataConfirmMsgs[0][1];
-              let dkey = key;
+            if (this.domain.savedDataConfirmMsgs.length) {
+                let key = this.domain.savedDataConfirmMsgs[0][0];
+                let ekey = this.domain.savedDataConfirmMsgs[0][1];
+                let dkey = key;
 
-              this.domain.focusId = key;
-              let createWarningMessage = this.vari[0][ekey];
-              createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-              this.confirmMessage = createWarningMessage;
-              this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                  if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                      reject(response);
-                  } else {
-                      this.userAcceptedWarnings.push(this.domain.focusId);
-                      this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
-                  }
-              });
-          } else {
-              this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
-          }
+                this.domain.focusId = key;
+                let createWarningMessage = this.vari[0][ekey];
+                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                this.confirmMessage = createWarningMessage;
+                this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        reject(response);
+                    } else {
+                        this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                    }
+                });
+            } else {
+                this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+            }
         });
     }
 
     isTraceControlled() {
-        if(!this.domain.currentSelectedRI) return false;
+        if (!this.domain.currentSelectedRI) return false;
         return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
     }
 
@@ -323,32 +320,33 @@ class RiMaintenanceController extends ComponentController {
         data.riRecord.dueDate = data.riRecord.dueDate ? new Date(data.riRecord.dueDate) : null;
         data.riRecord.srcDateInserted = data.riRecord.srcDateInserted ? new Date(data.riRecord.srcDateInserted) : null;
         data.riRecord.dateSourceInspDue = data.riRecord.dateSourceInspDue ? new Date(data.riRecord.dateSourceInspDue) : null;
+        data.riRecord.dateCreated = data.riRecord.dateCreated ? new Date(data.riRecord.dateCreated) : null;
 
         data.trace = {
-            serialFromHost: false,
-            lotFromHost: false,
-            dateFromHost: false,
-            heatFromHost: false,
-            traceFromHost: false,
-            systemLotFromHost: false,
-            defaultDateCode: null,
-            defaultLotCode: null,
-            defaultHeatCode: null
+            "serialFromHost":    false,
+            "lotFromHost":       false,
+            "dateFromHost":      false,
+            "heatFromHost":      false,
+            "traceFromHost":     false,
+            "systemLotFromHost": false,
+            "defaultDateCode":   null,
+            "defaultLotCode":    null,
+            "defaultHeatCode":   null
         };
 
-        if(data.riRecord.traceFromHost) {
-            for(let part of data.riRecord.traceFromHost.split(',')) {
-                if(part == 'SERIAL') {
+        if (data.riRecord.traceFromHost) {
+            for (let part of data.riRecord.traceFromHost.split(',')) {
+                if (part == 'SERIAL') {
                     data.trace.serialFromHost = true;
-                } else if(part == 'LOT') {
+                } else if (part == 'LOT') {
                     data.trace.lotFromHost = true;
-                } else if(part == 'DATE') {
+                } else if (part == 'DATE') {
                     data.trace.dateFromHost = true;
-                } else if(part == 'HEAT') {
+                } else if (part == 'HEAT') {
                     data.trace.heatFromHost = true;
-                } else if(part == 'TRACE') {
+                } else if (part == 'TRACE') {
                     data.trace.traceFromHost = true;
-                } else if(part == 'SYSTEM_LOT') {
+                } else if (part == 'SYSTEM_LOT') {
                     data.trace.systemLotFromHost = true;
                 }
             }
@@ -361,9 +359,9 @@ class RiMaintenanceController extends ComponentController {
 
     loadRiComment() {
         let memoTextReqDto = {
-            "moduleType": "RI",
-            "rStatus": "A",
-            "mtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":         this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {

@@ -68,9 +68,10 @@
         <div class="row margin-btn-rows has-feedback">
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
-                <input type="text" ng-model="vm.critRecord.defectLocation" ng-disabled="vm.isScreenReadOnly" class="form-control"
-                    ng-change="vm.dataChanged()" /><span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
-                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="input-group add-on" style="width: 100%;">
+                    <input type="text" ng-model="vm.critRecord.defectLocation" ng-disabled="vm.isScreenReadOnly" class="form-control input" ng-change="vm.dataChanged()" />
+                    <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
         </div>
         <div class="row margin-btn-rows">

@@ -1,4 +1,4 @@
-// LINT_TAG DC00EEA13456642BA64D5FE8CD19F8A0A6DD0F05B65D84DC4E1985AEB9BA629B
+// LINT_TAG 7AE16F60C93A51387EEC1A19653B24C180AA8D317E5C91947A4338FE99D3F94
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,7 +31,9 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModified = false;
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
-        this.okAction = () => { angular.element('#warningMessNc').modal('hide'); };
+        this.okAction = () => {
+            angular.element('#warningMessNc').modal('hide');
+        };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
@@ -54,12 +56,12 @@ class CorrectiveActionController extends ComponentController {
     loadCustomElements ( ) {
         if (this.domain.getCaType()) {
             let params = {
-                "moduleFk": this.domain.getCaType().caTypePk,
-                "moduleRev": this.domain.getCaType().typeRev,
-                "moduleSn": this.caRecord ? this.caRecord.casn : "",
+                "moduleFk":     this.domain.getCaType().caTypePk,
+                "moduleRev":    this.domain.getCaType().typeRev,
+                "moduleSn":     this.caRecord ? this.caRecord.casn : "",
                 "businessUnit": this.caRecord ? this.caRecord.businessUnit : "",
-                "moduleName": "CA",
-                "screenName": this.name
+                "moduleName":   "CA",
+                "screenName":   this.name
             };
             // this.customDataCaptureView = [];
             this.customElementData = {};
@@ -90,7 +92,7 @@ class CorrectiveActionController extends ComponentController {
     updateRecordsToElementsRelation ( ) {
         let elementIds = {};
         for ( let element in this.lookUpUIElementById) {
-            if( this.lookUpUIElementById[element].isCustomElement ) {
+            if ( this.lookUpUIElementById[element].isCustomElement ) {
                 elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
@@ -141,7 +143,7 @@ class CorrectiveActionController extends ComponentController {
 
     getUserCanViewPage ( thisScope, normalTab ) {
         return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
-       }
+    }
 
     isProcessEnabled () {
         return this.domain.getProcessEnabled();
@@ -152,11 +154,10 @@ class CorrectiveActionController extends ComponentController {
     }
 
     setReassignButton () {
-        this.domain.setReassignEnabled( 
-            this.domain.userHasEditAccess && 
-            this.Scope.name.indexOf( 'calist' ) == -1 && 
-            this.domain.getCaRecord() && 
-            (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) && 
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+            this.Scope.name.indexOf( 'calist' ) == -1 &&
+            this.domain.getCaRecord() &&
+            (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
             this.domain.getCaRecord().caStatus != 'CLS' );
     }
 
@@ -364,6 +365,11 @@ class CorrectiveActionController extends ComponentController {
 
     setCurrentRecord ( record, scope ) {
         // this.setHeaderInfo( record, scope );
+        // if (record != this.domain.getSelectedListRow()) {
+        //     if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+        //         this.unlockCa(this.domain.getSelectedListRow.casn, false, false );
+        //     }
+        // }
         this.domain.setSelectedListRow( record );
         this.domain.setCaRecord( {} );
         this.domain.setCaType( {} );
@@ -376,7 +382,6 @@ class CorrectiveActionController extends ComponentController {
                 }
             } );
     }
-
 
     updateDomainData ( caData, scope ) {
         this.formatDatesUX( caData.caResults );
@@ -470,7 +475,7 @@ class CorrectiveActionController extends ComponentController {
             return true;
         }
         if ( this.domain.getCaPwadmin().alwRvrsRvsOther === 'T' && row.caStatus === 'WCA' &&
-             !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') || this.checkCurrentPage('followup') || 
+             !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') || this.checkCurrentPage('followup') ||
                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
             return true;
         }
@@ -501,7 +506,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     reverseCa () {
-        if(this.isEditingRecord()) {
+        if (this.isEditingRecord()) {
             this.messageDialogBoxService.show(this.vari[0].SAVE_DATA_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -512,7 +517,7 @@ class CorrectiveActionController extends ComponentController {
             angular.element('#documentReversalMess').modal('show');
         }
     }
-        documentReversalClickRestore () {
+    documentReversalClickRestore () {
         $('#documentReversalComments').html('');
     }
 
@@ -521,7 +526,9 @@ class CorrectiveActionController extends ComponentController {
         if ( this.domain.getCaData().caTypes && this.domain.getCaData().caTypes.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getCaData().caTypes.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    setTimeout(() => { $('#documentReversalComments').focus(); }, 0);
+                    setTimeout(() => {
+                        $('#documentReversalComments').focus();
+                    }, 0);
                 });
                 return;
             } else {
@@ -541,21 +548,21 @@ class CorrectiveActionController extends ComponentController {
         if ( documentReversalCaStatus ) {
             let selectedListRow = this.domain.getSelectedListRow();
             let params = {
-                casn: selectedListRow.casn,
-                businessUnit: selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
-                loginId: this.userData.loginId,
-                newCaStatus: documentReversalCaStatus,
-                comments: comments
-            }
+                "casn":         selectedListRow.casn,
+                "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "newCaStatus":  documentReversalCaStatus,
+                "comments":     comments
+            };
             this.correctiveactionservice.reverseCa( params ).then( data => {
-                if( data.message ) {
+                if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let params1 = {
-                        "loginId": this.userData.loginId,
+                        "loginId":      this.userData.loginId,
                         "businessUnit": this.userData.businessUnit,
-                        "casn": this.casn
+                        "casn":         this.casn
                     };
                     this.dataService.getCaRecord(params1).then(data1 => {
                         if (data1.data.message) {
@@ -566,7 +573,6 @@ class CorrectiveActionController extends ComponentController {
                             this.setHeaderInfo(this.domain.getCaData().caRecord, this.Scope);
                             this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                             this.domain.setProcessEnabled();
-                            
                         }
                     });
                     selectedListRow.caStatus = documentReversalCaStatus;
@@ -576,7 +582,6 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-
     saveOrCancelData () {
         let canSave = false;
         // users can save without being able to create a document
@@ -584,7 +589,7 @@ class CorrectiveActionController extends ComponentController {
             canSave = true;
         }
 
-        if ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) {
+        if ( this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) {
             if ( this.Scope.canumber == "CA-NEW" ) {
                 canSave = true;
             }
@@ -596,7 +601,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canCreateCorrectiveAction () {
-        return ( this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) );
+        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) );
     }
 
     //no CA delete functionality
@@ -609,7 +614,7 @@ class CorrectiveActionController extends ComponentController {
             this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
-            //this.scope.$broadcast('CA_RECORD_CHANGED');
+            this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
             // this.domain.setCAList( {} );
@@ -872,32 +877,37 @@ class CorrectiveActionController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+        this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     setRecord(record, scope) {
+        if (record != this.domain.getSelectedListRow()) {
+            if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
+                this.unlockCa(this.domain.getSelectedListRow.casn, false, false );
+            }
+        }
         this.setHeaderInfo(record, scope);
         this.domain.setCaType([]);
         this.domain.setSelectedListRow(record);
     }
 
-    saveCaType(){
+    saveCaType() {
         let defer = $.Deferred();
         let promise = defer.promise();
         this.caTypeDomain.convertDataForServer(this.caTypeDomain.currentSelectedRecord);
         let params = {
-            caTypeRecord: this.caTypeDomain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
-            isNew: this.caTypeDomain.newRecord
-        }
-        if(params.caTypeRecord.type && params.caTypeRecord.type != '') {
+            "caTypeRecord": this.caTypeDomain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.caTypeDomain.newRecord
+        };
+        if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
             this.dataService.updateSaveCaTypeRecord(params).then(result => {
                 let data = result.data;
-                if(data.message) {
+                if (data.message) {
                     defer.resolve(false);
                 } else {
                     this.caTypeDomain.currentSelectedRecordOriginalData = data.caTypeRecord;
@@ -916,20 +926,20 @@ class CorrectiveActionController extends ComponentController {
         }
         return promise;
     }
-    
+
     /**Called when user click on Add Data segment from CA Type setup */
     addDataSegment() {
         let findFormParams = {
-            appliesTo: "CA"
-        }
+            "appliesTo": "CA"
+        };
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
     /**Called when user click on Ok button in data segment find form*/
     dataSegmentFindFormGridClickOK (selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
-        if( selectedElements ) {
-            for(let i=0; i < selectedElements.length; i++){
+        if ( selectedElements ) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
@@ -947,10 +957,31 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
+    updateCustomElementsValidations(self) {
+        if (self.lookUpUIElementById) {
+            for (let key in self.lookUpUIElementById) {
+                if (self.lookUpUIElementById[key].isCustomElement) {
+                    if (self.lookUpUIElementById[key].isRequired != self.lookUpUIElementById[key].forceRequired) {
+                        self.lookUpUIElementById[key].isRequired = self.lookUpUIElementById[key].forceRequired;
+                        self.isCustomElementUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        if (this.isFromCaUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateCaType(this);
+            };
+        }
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;
@@ -1004,7 +1035,7 @@ class CorrectiveActionController extends ComponentController {
 
     returnToParent() {
         let destination = this.domain.getCaReturnState();
-        if(destination) {
+        if (destination) {
             this.domain.setCaReturnState(null);
             this.dataService.setCaReturning(true);
             this.$state.go(destination);
@@ -1015,11 +1046,11 @@ class CorrectiveActionController extends ComponentController {
         if (this.correctiveactionservice.getSubscriptionIdentifierList) {
             this.subscriptionIdentifiers = [];
             let params = {
-                subscriptionIdent: null,
-                subscriptionDesc: null,
-                rStatus: 'A',
-                businessUnit: this.userData.businessUnit,
-                includeChild: false
+                "subscriptionIdent": null,
+                "subscriptionDesc":  null,
+                "rStatus":           'A',
+                "businessUnit":      this.userData.businessUnit,
+                "includeChild":      false
             };
             this.correctiveactionservice.getSubscriptionIdentifierList(params).then(data => {
                 if (data.message) {
@@ -1044,8 +1075,8 @@ class CorrectiveActionController extends ComponentController {
             this.caSubscriptionModifiedRow = null;
             this.caSubscriptionSavedRow = null;
             let params = {
-                casn: this.caSubscriptionCasn,
-                businessUnit: this.userData.businessUnit
+                "casn":         this.caSubscriptionCasn,
+                "businessUnit": this.userData.businessUnit
             };
             this.correctiveactionservice.getCaSubscriptionList(params).then(data => {
                 if (data.message) {
@@ -1061,12 +1092,14 @@ class CorrectiveActionController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.caSubscriptionCasn && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+        return this.caSubscriptionCasn && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     warningClickOk () {
         let okAction = this.okAction;
-        this.okAction = () => { angular.element('#warningMessCa').modal('hide'); };
+        this.okAction = () => {
+            angular.element('#warningMessCa').modal('hide');
+        };
         okAction();
     }
 
@@ -1083,12 +1116,12 @@ class CorrectiveActionController extends ComponentController {
 
     getFilteredCaSubscriptionData () {
         let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
-    
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+
             let query = dx.data.query(this.caSubscriptionGridData);
-            if(filterExpr) {
+            if (filterExpr) {
                 query = query.filter(filterExpr);
             }
             return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
@@ -1104,8 +1137,8 @@ class CorrectiveActionController extends ComponentController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
+            "mode":          'cell',
+            "allowUpdating": this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                            this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -1114,7 +1147,7 @@ class CorrectiveActionController extends ComponentController {
             superOnContentReady( e );
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!this.caSubscriptionModified && !this.caSubscriptionSavedRow) {
+            if (!this.caSubscriptionModified && !this.caSubscriptionSavedRow) {
                 this.caSubscriptionSavedRow = e.oldData;
             }
             e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
@@ -1124,7 +1157,7 @@ class CorrectiveActionController extends ComponentController {
             if ( e.newData.loginId ) {
                 e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
             }
-	    };
+        };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.caSubscriptionModified = true;
@@ -1132,8 +1165,8 @@ class CorrectiveActionController extends ComponentController {
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
-            if(e.parentType === 'dataRow') {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType === 'dataRow') {
                 if ( this.caSubscriptionModified && (e.row.data.casn != this.caSubscriptionModifiedRow.casn ||
                                                      e.row.data.loginId != this.caSubscriptionModifiedRow.loginId ||
                                                      e.row.data.caSubscriptionRelationPk != this.caSubscriptionModifiedRow.caSubscriptionRelationPk) ) {
@@ -1178,12 +1211,12 @@ class CorrectiveActionController extends ComponentController {
                     col.lookup = {
                         "dataSource": options => {
                             let dataSourceConfiguration = {
-                                store: this.subscriptionIdentifiers
+                                "store": this.subscriptionIdentifiers
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'subscriptionIdent',
-                        displayExpr: 'subscriptionIdent'
+                        "valueExpr":   'subscriptionIdent',
+                        "displayExpr": 'subscriptionIdent'
                     };
                 }
             });
@@ -1196,11 +1229,11 @@ class CorrectiveActionController extends ComponentController {
         return gridConfig;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
-            if(!this.caSubscriptionModified && !this.caSubscriptionSavedRow) {
+            if (!this.caSubscriptionModified && !this.caSubscriptionSavedRow) {
                 this.caSubscriptionSavedRow = angular.copy(e.row.data);
             }
             this.caSubscriptionModified = true;
@@ -1216,7 +1249,7 @@ class CorrectiveActionController extends ComponentController {
         } else {
             keys = [];
         }
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
@@ -1232,14 +1265,14 @@ class CorrectiveActionController extends ComponentController {
         } else {
             keys = [];
         }
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
             return false;
         }
     }
-    
+
     allowCaSubscriptionNext () {
         let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
         let keys;
@@ -1248,7 +1281,7 @@ class CorrectiveActionController extends ComponentController {
         } else {
             keys = [];
         }
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredCaSubscriptionData().length - 1;
         } else {
@@ -1263,7 +1296,7 @@ class CorrectiveActionController extends ComponentController {
             keys = dataGrid.getSelectedRowKeys();
         } else {
             keys = [];
-        }if(keys.length > 0) {
+        } if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredCaSubscriptionData().length - 1;
         } else {
@@ -1272,11 +1305,11 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canCreateCaSubscription() {
-        if (!this.caSubscriptionModified && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
-            if(this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
-                for(let row of this.caSubscriptionGridData) {
-                    if(this.userData.loginId === row.loginId) {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+                for (let row of this.caSubscriptionGridData) {
+                    if (this.userData.loginId === row.loginId) {
                         return false;
                     }
                 }
@@ -1288,13 +1321,13 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canDeleteCaSubscription() {
-        if (!this.caSubscriptionModified && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
             let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
-            if( dataGrid ) {
+            if ( dataGrid ) {
                 let keys = dataGrid.getSelectedRowKeys();
-                if(keys.length > 0) {
-                    if(this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+                if (keys.length > 0) {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
                         let index = dataGrid.getRowIndexByKey(keys[0]);
                         let row = this.getFilteredCaSubscriptionData()[index];
                         if (row) {
@@ -1330,7 +1363,7 @@ class CorrectiveActionController extends ComponentController {
     prevCaSubscription () {
         let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
         }
     }
@@ -1338,7 +1371,7 @@ class CorrectiveActionController extends ComponentController {
     nextCaSubscription () {
         let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
         }
     }
@@ -1352,21 +1385,21 @@ class CorrectiveActionController extends ComponentController {
         if (this.canCreateCaSubscription()) {
             let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
             let caSubscription = {
-                casn: this.caSubscriptionCasn,
-                subscriptionIdent: '',
-                loginId: '',
-                firstName: '',
-                lastName: '',
-                deptNum: '',
-                deptName: '',
-                personnelTitle: '',
-                phone: '',
-                phoneExtension: '',
-                email: '',
-                dateModified: null,
-                whoModified: '',
-                caSubscriptionRelationPk: 0,
-                businessUnit: this.userData.businessUnit
+                "casn":                     this.caSubscriptionCasn,
+                "subscriptionIdent":        '',
+                "loginId":                  '',
+                "firstName":                '',
+                "lastName":                 '',
+                "deptNum":                  '',
+                "deptName":                 '',
+                "personnelTitle":           '',
+                "phone":                    '',
+                "phoneExtension":           '',
+                "email":                    '',
+                "dateModified":             null,
+                "whoModified":              '',
+                "caSubscriptionRelationPk": 0,
+                "businessUnit":             this.userData.businessUnit
             };
             if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
                 for (let row of this.caSubscriptionGridData) {
@@ -1383,7 +1416,9 @@ class CorrectiveActionController extends ComponentController {
             this.caSubscriptionModifiedRow = caSubscription;
             this.caSubscriptionSavedRow = null;
             dataGrid.refresh();
-            setTimeout(() => { dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredCaSubscriptionData().length - 1), false); }, 0);
+            setTimeout(() => {
+                dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredCaSubscriptionData().length - 1), false);
+            }, 0);
         }
     }
 
@@ -1391,23 +1426,23 @@ class CorrectiveActionController extends ComponentController {
         if (this.canDeleteCaSubscription()) {
             let dataGrid = getGridInstance(this.caSubscriptionGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
                 let rows = this.getFilteredCaSubscriptionData();
                 let row = rows[rowIndex];
                 let params = {
-                    casn: row.casn,
-                    loginId: row.loginId,
-                    businessUnit: row.businessUnit ? row.businessUnit : this.userData.businessUnit
+                    "casn":         row.casn,
+                    "loginId":      row.loginId,
+                    "businessUnit": row.businessUnit ? row.businessUnit : this.userData.businessUnit
                 };
                 this.correctiveactionservice.deleteCaSubscriptionRelation(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessCa').modal('show');
                         return;
                     } else {
-                        for(let i = 0; i < this.caSubscriptionGridData.length; i++) {
-                            if(this.caSubscriptionGridData[i].loginId == row.loginId) {
+                        for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                            if (this.caSubscriptionGridData[i].loginId == row.loginId) {
                                 this.caSubscriptionGridData.splice(i, 1);
                                 return;
                             }
@@ -1417,19 +1452,19 @@ class CorrectiveActionController extends ComponentController {
             }
         }
     }
-    
+
     saveCaSubscription () {
         if (this.canSaveCaSubscription()) {
-            if(this.caSubscriptionModifiedRow.caSubscriptionRelationPk === 0) {
+            if (this.caSubscriptionModifiedRow.caSubscriptionRelationPk === 0) {
                 let params = {
-                    relation: {
-                        caSubscriptionRelationPk: 0,
-                        casn: this.caSubscriptionModifiedRow.casn,
-                        loginid: this.caSubscriptionModifiedRow.loginId,
-                        businessUnit: this.caSubscriptionModifiedRow.businessUnit,
-                        subscriptionIdent: this.caSubscriptionModifiedRow.subscriptionIdent
+                    "relation": {
+                        "caSubscriptionRelationPk": 0,
+                        "casn":                     this.caSubscriptionModifiedRow.casn,
+                        "loginid":                  this.caSubscriptionModifiedRow.loginId,
+                        "businessUnit":             this.caSubscriptionModifiedRow.businessUnit,
+                        "subscriptionIdent":        this.caSubscriptionModifiedRow.subscriptionIdent
                     },
-                    businessUnit: this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.correctiveactionservice.saveCaSubscriptionRelation(params).then(data => {
                     if (data.message) {
@@ -1442,7 +1477,7 @@ class CorrectiveActionController extends ComponentController {
                         this.caSubscriptionModified = false;
                         this.caSubscriptionModifiedRow = null;
                         this.caSubscriptionSavedRow = null;
-                        if(this.caSubscriptionSaveSuccessAction) {
+                        if (this.caSubscriptionSaveSuccessAction) {
                             this.caSubscriptionSaveSuccessAction();
                             this.caSubscriptionSaveSuccessAction = null;
                         } else {
@@ -1452,10 +1487,10 @@ class CorrectiveActionController extends ComponentController {
                 });
             } else {
                 let params = {
-                    caSubscriptionRelationPk: this.caSubscriptionModifiedRow.caSubscriptionRelationPk,
-                    loginId: this.caSubscriptionModifiedRow.loginId,
-                    subscriptionIdent: this.caSubscriptionModifiedRow.subscriptionIdent,
-                    businessUnit: this.userData.businessUnit
+                    "caSubscriptionRelationPk": this.caSubscriptionModifiedRow.caSubscriptionRelationPk,
+                    "loginId":                  this.caSubscriptionModifiedRow.loginId,
+                    "subscriptionIdent":        this.caSubscriptionModifiedRow.subscriptionIdent,
+                    "businessUnit":             this.userData.businessUnit
                 };
                 this.correctiveactionservice.updateCaSubscriptionRelation(params).then(data => {
                     if (data.message) {
@@ -1468,14 +1503,14 @@ class CorrectiveActionController extends ComponentController {
                         this.caSubscriptionModified = false;
                         this.caSubscriptionModifiedRow = null;
                         this.caSubscriptionSavedRow = null;
-                        if(this.caSubscriptionSaveSuccessAction) {
+                        if (this.caSubscriptionSaveSuccessAction) {
                             this.caSubscriptionSaveSuccessAction();
                             this.caSubscriptionSaveSuccessAction = null;
                         } else {
                             this.getCaSubscription(casn, loginId, businessUnit);
                         }
                     }
-                })
+                });
             }
         } else if (this.caSubscriptionModified && !this.caSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
@@ -1483,8 +1518,8 @@ class CorrectiveActionController extends ComponentController {
             this.okAction = () => {
                 let rows = this.getFilteredCaSubscriptionData();
                 angular.element('#warningMessCa').modal('hide');
-                for(let i = 0; i < rows.length; i++) {
-                    if(rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
+                for (let i = 0; i < rows.length; i++) {
+                    if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
                         getGridInstance(this.caSubscriptionGridContainer).editCell(i, 'loginId');
                         break;
                     }
@@ -1497,8 +1532,8 @@ class CorrectiveActionController extends ComponentController {
             this.okAction = () => {
                 let rows = this.getFilteredCaSubscriptionData();
                 angular.element('#warningMessCa').modal('hide');
-                for(let i = 0; i < rows.length; i++) {
-                    if(rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
+                for (let i = 0; i < rows.length; i++) {
+                    if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
                         getGridInstance(this.caSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
@@ -1518,8 +1553,8 @@ class CorrectiveActionController extends ComponentController {
             if (this.caSubscriptionModifiedRow.caSubscriptionRelationPk === 0) {
                 this.caSubscriptionGridData.splice(this.caSubscriptionGridData.length - 1, 1);
             } else if (this.caSubscriptionSavedRow) {
-                for(let i = 0; i < this.caSubscriptionGridData.length; i++) {
-                    if(this.caSubscriptionGridData[i].caSubscriptionRelationPk === this.caSubscriptionSavedRow.caSubscriptionRelationPk) {
+                for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                    if (this.caSubscriptionGridData[i].caSubscriptionRelationPk === this.caSubscriptionSavedRow.caSubscriptionRelationPk) {
                         this.caSubscriptionGridData[i] = this.caSubscriptionSavedRow;
                     }
                 }
@@ -1532,18 +1567,18 @@ class CorrectiveActionController extends ComponentController {
 
     getCaSubscription(casn, loginId, businessUnit) {
         let params = {
-            casn: casn,
-            loginId: loginId,
-            businessUnit: businessUnit
+            "casn":         casn,
+            "loginId":      loginId,
+            "businessUnit": businessUnit
         };
         this.correctiveactionservice.getCaSubscriptionList(params).then( data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessCa').modal('show');
             } else {
-                if(data.subscriptions.length > 0) {
-                    for(let i = 0; i < this.caSubscriptionGridData.length; i++) {
-                        if(this.caSubscriptionGridData[i].casn === data.subscriptions[0].casn &&
+                if (data.subscriptions.length > 0) {
+                    for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                        if (this.caSubscriptionGridData[i].casn === data.subscriptions[0].casn &&
                            this.caSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
                            this.caSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
                             this.caSubscriptionGridData[i] = data.subscriptions[0];
@@ -1556,7 +1591,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     openLoginIdFindForm (rowIndex) {
-        if(!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
+        if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
             this.loginIdRowIndex = rowIndex;
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
@@ -1570,10 +1605,10 @@ class CorrectiveActionController extends ComponentController {
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
                 for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
                     if (this.caSubscriptionGridData[i].caSubscriptionRelationPk === data.caSubscriptionRelationPk) {
-                        if(!this.caSubscriptionModifiedRow) {
+                        if (!this.caSubscriptionModifiedRow) {
                             this.caSubscriptionModified = true;
                             this.caSubscriptionModifiedRow = this.caSubscriptionGridData[i];
-                            if(!this.caSubscriptionSavedRow) {
+                            if (!this.caSubscriptionSavedRow) {
                                 this.caSubscriptionSavedRow = angular.copy(this.caSubscriptionGridData[i]);
                             }
                         }
@@ -1584,8 +1619,6 @@ class CorrectiveActionController extends ComponentController {
             });
         }
     }
-
-    
 
     /**Get custom element data from DB */
     loadCustomElementsData ( caLetter ) {
@@ -1600,14 +1633,14 @@ class CorrectiveActionController extends ComponentController {
 
         if ( this.domain.getCaRecord() && this.domain.getCaRecord().casn && elementIdList.length > 0) {
             let params = {
-                "elementId": elementIdList,
-                "casn":  this.domain.getCaRecord().casn,
-                "screenName": this.name,
-                "caLetter": caLetter,
+                "elementId":    elementIdList,
+                "casn":         this.domain.getCaRecord().casn,
+                "screenName":   this.name,
+                "caLetter":     caLetter,
                 "businessUnit": this.domain.getCaRecord().businessUnit
             };
             return this.dataService.getSavedCustomElementDataForCa( params ).then( data => {
-				data = data.data;
+                data = data.data;
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1627,7 +1660,7 @@ class CorrectiveActionController extends ComponentController {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch( this.lookUpUIElementById[key].elementType ) {
+                        switch ( this.lookUpUIElementById[key].elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -1636,7 +1669,7 @@ class CorrectiveActionController extends ComponentController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-                                if( dataFromDb[i].textMtsn ) {
+                                if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
@@ -1644,7 +1677,7 @@ class CorrectiveActionController extends ComponentController {
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if( dataFromDb[i].attachmentGrp ) {
+                                if ( dataFromDb[i].attachmentGrp ) {
                                     this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -1683,21 +1716,21 @@ class CorrectiveActionController extends ComponentController {
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         let dataToSave = this.createCustomElementDataDto();
-        if(this.domain.getCaRecord().casn) {
+        if (this.domain.getCaRecord().casn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
                 "businessUnit":       this.userData.businessUnit,
                 "casn":               this.domain.getCaRecord().casn,
                 "screenName":         this.name,
-                "caLetter": caLetter
+                "caLetter":           caLetter
             };
             this.dataService.saveCustomElementDataForCa( params ).then( data => {
-			data = data.data;
+                data = data.data;
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1712,22 +1745,22 @@ class CorrectiveActionController extends ComponentController {
         let customElementDataDTO = [];
         if ( this.customElementData ) {
             //TODO: Time duration element for CA
-            for ( var key in this.customElementData ) {
-                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
-                    let newKey = key.replace('ev2','');
+            for ( let key in this.customElementData ) {
+                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
                     this.customElementData[newKey] = "";
                 }
-                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
-                    let newKey = key.replace('ev3','');
+                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
             }
-            for ( var key in this.customElementData ) {
-                if(!key.includes('ev2') && !key.includes('ev3')) {
+            for ( let key in this.customElementData ) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch( this.lookUpUIElementById[key].elementType ) {
+                    switch ( this.lookUpUIElementById[key].elementType ) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -1737,11 +1770,11 @@ class CorrectiveActionController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if(data.memoText != this.lookUpUIElementById[key].memoTextOriginal){
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ){
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -1749,7 +1782,7 @@ class CorrectiveActionController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;

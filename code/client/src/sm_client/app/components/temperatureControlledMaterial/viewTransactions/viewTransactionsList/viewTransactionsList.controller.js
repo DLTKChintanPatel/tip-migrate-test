@@ -1,10 +1,11 @@
-// LINT_TAG 750F953C8DF03AE5F03FA225A75C47A94229A9FDF00E2D7311162743F266D06
+// LINT_TAG 5F459A9B47465BFCA2CD539BDE78BA1C518CD4B788226F3679F017155930154E
 'use strict';
 import $log from 'hlog';
-import ViewTransactionsController from '../viewTransactions.controller'
+import ViewTransactionsController from '../viewTransactions.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
-
+import JsBarcode from 'jsbarcode';
+import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
 class ViewTransactionsListController extends ViewTransactionsController {
     constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -21,21 +22,20 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.gridListConfig = this.getListGridConfigs(this);
         this.timeout = $timeout;
         this.queryArg = {
-            "queryType": 'TCM_VIEW_TRANS',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'TCM_VIEW_TRANS',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.queryData,
-            "autoLoad": false,
-            "ctx": this,
-            "addCol": this.domain.addCol,
+            "autoLoad":     false,
+            "ctx":          this,
+            "addCol":       this.domain.addCol,
         };
-
 
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
-        
+
         $scope.$on('RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
@@ -43,9 +43,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
             self.printTransactionReport();
         } );
 
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "SN");
+        });
     }
 
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
     }
@@ -59,15 +62,15 @@ class ViewTransactionsListController extends ViewTransactionsController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.viewTransactionsListGridData.length > 0){
+            if (self.domain.viewTransactionsListGridData.length > 0) {
                 if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                 }
                 self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                self.domain.viewTransactionsListGridDataResult = e.component.getDataSource().items();
+                self.domain.viewTransactionsListGridDataResult = e.component.getDataSource().store()._array;
                 self.domain.currentRecordIndex = self.domain.viewTransactionsListGridDataResult.indexOf(self.domain.currentSelectedRecord);
             }
         };
@@ -80,12 +83,51 @@ class ViewTransactionsListController extends ViewTransactionsController {
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+            //Conditional Formatting
+            let settings = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":     self.vari[0].CONDITIONAL_FORMATTING,
+                    "disabled": true,
+                    "icon":     "fa fa-dashboard",
+                    "onClick":  function () {
+                        openConditionFormat();
+                    },
+                    "onInitialized": function (e) {
+                        self.getPwAdmin(e);
+                    },
+                }
+            };
+            e.toolbarOptions.items.unshift(settings);
         };
 
         return gridConfig;
     }
 
-    queryData(params){
+    getPwAdmin(e) {
+        const self = this;
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'TCM'
+        };
+
+        this.dataService.getModuleSetupData(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.pwAdmin = data.data.tcmPwadmin;
+                    self.timeout(() => {
+                        e.component.option({
+                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
+                        });
+                    }, 0);
+                }
+            });
+    }
+
+    queryData(params) {
         if (!params) {
             params = {};
         }
@@ -107,169 +149,169 @@ class ViewTransactionsListController extends ViewTransactionsController {
         } );
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE 
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'container',
-                caption: lang.CONTAINER
+                "alignment": 'center',
+                "dataField": 'container',
+                "caption":   lang.CONTAINER
             },
             {
-                alignment: 'center',
-                dataField: 'inventoryStatus',
-                caption: lang.INVENTORY_STATUS
+                "alignment": 'center',
+                "dataField": 'inventoryStatus',
+                "caption":   lang.INVENTORY_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.STORAGE_LOCATION
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.STORAGE_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'poReleaseNum',
-                caption: lang.PO_RELEASE_NUMBER
+                "alignment": 'center',
+                "dataField": 'poReleaseNum',
+                "caption":   lang.PO_RELEASE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'poLine',
-                caption: lang.PO_LINE_NUMBER
+                "alignment": 'center',
+                "dataField": 'poLine',
+                "caption":   lang.PO_LINE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'vname',
-                caption: lang.SUPPLIER_NAME
+                "alignment": 'center',
+                "dataField": 'vname',
+                "caption":   lang.SUPPLIER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateOfInventory',
-                dataType: 'date',
-                caption: lang.DATE_OF_INVENTORY
+                "alignment": 'center',
+                "dataField": 'dateOfInventory',
+                "dataType":  'date',
+                "caption":   lang.DATE_OF_INVENTORY
             },
             {
-                alignment: 'center',
-                dataField: 'receivedBy',
-                caption: lang.RECEIVED_BY
+                "alignment": 'center',
+                "dataField": 'receivedBy',
+                "caption":   lang.RECEIVED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'partPlanner',
-                caption: lang.PLANNER 
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption":   lang.PLANNER
             },
             {
-                alignment: 'center',
-                dataField: 'partBuyer',
-                caption: lang.BUYER
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption":   lang.BUYER
             },
             {
-                alignment: 'center',
-                dataField: 'mslLevel',
-                caption: lang.MOISTURE_SENSITIVITY_LEVEL
+                "alignment": 'center',
+                "dataField": 'mslLevel',
+                "caption":   lang.MOISTURE_SENSITIVITY_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'cureType',
-                caption: lang.CURE_TYPE
+                "alignment": 'center',
+                "dataField": 'cureType',
+                "caption":   lang.CURE_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'msdsNumber',
-                caption: lang.MSDS_NUMBER
+                "alignment": 'center',
+                "dataField": 'msdsNumber',
+                "caption":   lang.MSDS_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'shelfLife',
-                caption: lang.SHELF_LIFE_DAYS
+                "alignment": 'center',
+                "dataField": 'shelfLife',
+                "caption":   lang.SHELF_LIFE_DAYS
             },
             {
-                alignment: 'center',
-                dataField: 'roomLifeMinutes',
-                caption: lang.ROOM_LIFE_MINUTES
+                "alignment": 'center',
+                "dataField": 'roomLifeMinutes',
+                "caption":   lang.ROOM_LIFE_MINUTES
             },
             {
-                alignment: 'center',
-                dataField: 'shelfLifeExpirationDate',
-                dataType: 'date',
-                caption: lang.SHELF_LIFE_EXPIRATION_DATE
+                "alignment": 'center',
+                "dataField": 'shelfLifeExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'requalificationPerformed',
-                dataType: 'number',
-                caption: lang.REQUALIFICATIONS_PERFORMED
+                "alignment": 'center',
+                "dataField": 'requalificationPerformed',
+                "dataType":  'number',
+                "caption":   lang.REQUALIFICATIONS_PERFORMED
             },
             {
-                alignment: 'center',
-                dataField: 'requalificationsAllowed',
-                dataType: 'boolean',
-                caption: lang.REQUALIFICATIONS_ALLOWED
+                "alignment": 'center',
+                "dataField": 'requalificationsAllowed',
+                "dataType":  'boolean',
+                "caption":   lang.REQUALIFICATIONS_ALLOWED
             },
             {
-                alignment: 'center',
-                dataField: 'remainingRoomMinutes',
-                caption: lang.REMAINING_ROOM_MINUTES
+                "alignment": 'center',
+                "dataField": 'remainingRoomMinutes',
+                "caption":   lang.REMAINING_ROOM_MINUTES
             },
             {
-                alignment: 'center',
-                dataField: 'receiverNumber',
-                caption: lang.RECEIVER_NUMBER
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'dateReceiverCompleted',
-                dataType: 'date',
-                caption: lang.DATE_RECEIVER_COMPLETED
+                "alignment": 'center',
+                "dataField": 'dateReceiverCompleted',
+                "dataType":  'date',
+                "caption":   lang.DATE_RECEIVER_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'inspectedBy',
-                caption: lang.INSPECTED_BY
+                "alignment": 'center',
+                "dataField": 'inspectedBy',
+                "caption":   lang.INSPECTED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'receiverDisposition',
-                caption: lang.RECEIVER_DISPOSITION
+                "alignment": 'center',
+                "dataField": 'receiverDisposition',
+                "caption":   lang.RECEIVER_DISPOSITION
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNumber',
-                caption: lang.CERTIFICATE_NUMBER
+                "alignment": 'center',
+                "dataField": 'certificateNumber',
+                "caption":   lang.CERTIFICATE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'preReleaseNumber',
-                caption: lang.PRE_RELEASE_NUMBER
+                "alignment": 'center',
+                "dataField": 'preReleaseNumber',
+                "caption":   lang.PRE_RELEASE_NUMBER
             }
-        ]
+        ];
         return columns;
     }
 
@@ -280,11 +322,11 @@ class ViewTransactionsListController extends ViewTransactionsController {
             this.printLabel();
         }
     }
-    
+
     printSheet() {
         let params = {
-            transactionSn: this.domain.currentSelectedRecord.transactionSn,
-            businessUnit: this.userData.businessUnit
+            "transactionSn": this.domain.currentSelectedRecord.transactionSn,
+            "businessUnit":  this.userData.businessUnit
         };
         let that = this;
         this.dataService.getTcmBondingMaterialInfo(params)
@@ -293,27 +335,27 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 if (data.message === null) {
                     that.labelData = data.data;
                     let dispositionMapping = {
-                        A: 'ACCEPT',
-                        O: 'SHORT_FORM_OPEN',
-                        R: 'REJECT',
-                        S: 'SCRAP',
-                        D: 'DESTROYED_IN_TEST'
+                        "A": 'ACCEPT',
+                        "O": 'SHORT_FORM_OPEN',
+                        "R": 'REJECT',
+                        "S": 'SCRAP',
+                        "D": 'DESTROYED_IN_TEST'
                     };
                     let tempKey = dispositionMapping[that.labelData.receiverDisposition];
                     that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
                     let labelElement = angular.element('#bonding-material-label')[0];
                     let opt = {
-                        margin: 0,
-                        filename: that.labelData.workOrder + '.pdf',
-                        image: { type: 'jpeg', quality: 1.0 },
-                        html2canvas: { scale: 2 },
-                        jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+                        "margin":      0,
+                        "filename":    that.labelData.workOrder + '.pdf',
+                        "image":       { "type": 'jpeg', "quality": 1.0 },
+                        "html2canvas": { "scale": 2 },
+                        "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
                     };
 
                     // Build PDF and output to new window
                     that.timeout(() => {
                         JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
-                            format: "CODE39"
+                            "format": "CODE39"
                         });
                         html2pdf().set(opt).from(labelElement).toPdf()
                             .get('pdf').then(function (pdf) {
@@ -324,37 +366,33 @@ class ViewTransactionsListController extends ViewTransactionsController {
                             });
                     });
                 }
-            })
+            });
     }
 
-    printLabel()
-    {
+    printLabel() {
         this.materialLabelPdf = this.domain.materialLabelPdf;
 
         let that = this;
 
         JsBarcode("#barcode", this.materialLabelPdf.inventoryItemNumber, {
-            format: "CODE39"
+            "format": "CODE39"
         });
 
         var labelElement = document.querySelector('#material-label');
         let opt = {
-            margin: 0,
-            filename: this.materialLabelPdf.inventoryItemNumber + '.pdf',
-            image: { type: 'jpeg', quality: 1.0 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: [8.0, 11.0], orientation: 'portrait' }
+            "margin":      0,
+            "filename":    this.materialLabelPdf.inventoryItemNumber + '.pdf',
+            "image":       { "type": 'jpeg', "quality": 1.0 },
+            "html2canvas": { "scale": 2 },
+            "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
         };
 
         html2pdf().set(opt).from(labelElement).toPdf()
             .get('pdf').then(function (pdf) {
-            pdf.autoPrint();
-            window.open(pdf.output('bloburl'), '_blank');
-
-        });
-
+                pdf.autoPrint();
+                window.open(pdf.output('bloburl'), '_blank');
+            });
     }
-
 }
 
 export default ViewTransactionsListController;

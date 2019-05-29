@@ -1,13 +1,14 @@
-// LINT_TAG 4DE43C0DA5D297D6190596AF58F98D5B925F96D9E41D9870589F5BBB141FA58F
+// LINT_TAG B22E96F521DDD0EF71AA8E322AD75D317AE4CED8902287FDC3371A91C26B77A1
 'use strict';
 import $log from 'hlog';
-import AssetInventoryController from '../AssetInventory.controller'
+import AssetInventoryController from '../AssetInventory.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class AssetInventoryListController extends AssetInventoryController {
-    constructor(assetInventoryListService, dataService, $state, assetinventorydomain, $stateParams, $q, $scope, $location, $timeout, assetinventoryservice) {
-        super(assetInventoryListService, dataService, $state, assetinventorydomain, $stateParams, $q, $scope)
+    constructor(assetInventoryListService, dataService, $state, assetinventorydomain, $stateParams, $q, $scope, $location, $timeout, assetinventoryservice, messageDialogBoxService) {
+        super(assetInventoryListService, dataService, $state, assetinventorydomain, $stateParams, $q, $scope);
+        this.stateName = $state.current.name;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,130 +17,659 @@ class AssetInventoryListController extends AssetInventoryController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetInventoryService = assetinventoryservice;
         this.domain = assetinventorydomain;
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.gridListContainer = this.enums.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;
         this.gridListGenericName = this.enums.ASSET_CLASSIFICATION_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
-
+        $scope.$emit('AssetStateChange', $state.current.name);
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
-            this.routingListGridData = this.domain.originalGridData;
+        this.domain.assetListGridData = [];
+        if (this.domain.originalGridData) {
+            this.domain.assetListGridData = angular.copy(this.domain.originalGridData);
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
-            self.updateGridRow();
+            self.removeCurrentRow();
+        } );
+        $scope.$on( 'DEFAULT_UPDATE', function ( ) {
+            self.defaultAllUpdate();
+        } );
+        $scope.$on( 'CREATE_DATA', function ( ) {
+            self.addToolRow();
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.removeNewRow();
+        } );
+        $scope.$on( 'TOOL_ENTERED', function ( ) {
+            self.validateEnteredTool();
         } );
 
-    } 
+        $scope.$on('tip:logout', ( ) => {
+            $log.info("assetInventoryList tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+    }
 
-    updateGridRow(){
+    defaultAllUpdate() {
+        let self = this;
+        angular.forEach(this.domain.assetListGridData, function(key) {
+            key.updatedRecord = angular.copy(self.domain.defaultAll);
+        });
+    }
+
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
 
+    cancelChanges() {
+        this.domain.newRecord = false;
+        this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+    }
+
+    removeNewRow() {
+        this.domain.newRecord = false;
+        this.domain.assetListGridData.pop();
+        if (this.domain.assetListGridData.length > 0) {
+            this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
+            this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
+            this.updateGridRow();
+        }
+    }
+
+    toggleApply() {
+        if (this.dateOfInventory != null) {
+            this.applyToolList = [];
+            this.addMissingTools();
+        } else {
+            let warningMessage = this.vari[0].ENTER_DATE_OF_INV_BEFORE_APPLYING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    addMissingTools() {
+        let missingTools = [];
+        var self = this;
+        angular.forEach(this.domain.assetListGridData, function(key) {
+            if (key.updatedRecord == "F") {
+                missingTools.push(key);
+            }
+        });
+        if (missingTools.length > 0) {
+            let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE;
+            warningMessage = warningMessage.replace("%1%", missingTools.length);
+            warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        angular.forEach(missingTools, function(rec) {
+                            self.applyToolList.push(rec);
+                        });
+                    }
+                    self.addAccountedTools();
+                });
+        } else {
+            this.addAccountedTools();
+        }
+    }
+
+    addAccountedTools() {
+        let accountedTools = [];
+        var self = this;
+        angular.forEach(this.domain.assetListGridData, function(key) {
+            if (key.updatedRecord == "T") {
+                accountedTools.push(key);
+            }
+        });
+        if (accountedTools.length > 0) {
+            let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE;
+            warningMessage = warningMessage.replace("%1%", accountedTools.length);
+            warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        angular.forEach(accountedTools, function(rec) {
+                            self.applyToolList.push(rec);
+                        });
+                    }
+                    self.applyChanges();
+                });
+        } else {
+            this.applyChanges();
+        }
+    }
+
+    applyChanges() {
+        if (this.applyToolList.length > 0) {
+            let invDate = this.dateToFrmtDate(this.dateOfInventory);
+            let invRefDocDate = this.dateToFrmtDate(this.dateofAuthorizing);
+            let params = {
+                "inventoryList": this.applyToolList,
+                "invDate":       invDate,
+                "invRefDoc":     this.assetDocumentNumber,
+                "invRefDocDate": invRefDocDate,
+                "businessUnit":  this.userData.businessUnit,
+                "toolOptions":   this.domain.queryData.toolOptions,
+            };
+            this.dataService.saveUpdateAssetinventory( params )
+                .then( data => {
+                    $log.info( 'saveUpdateAssetinventory: ', data );
+                    if ( data.data.message ) {
+                        let warningMessage = data.data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let gtMasterList = data.data.gtMasterList;
+                        for (var i = 0;i < this.domain.assetListGridData.length;i++) {
+                            for (var x = 0;x < gtMasterList.length;x++) {
+                                if (this.domain.assetListGridData[i].toolNum == gtMasterList[x].toolNum) {
+                                    this.domain.assetListGridData[i].invDate = gtMasterList[x].invDate;
+                                    this.domain.assetListGridData[i].invRefDoc = gtMasterList[x].invRefDoc;
+                                    this.domain.assetListGridData[i].invRefDocDate = gtMasterList[x].invRefDocDate;
+                                    this.domain.assetListGridData[i].invLastAccounted = gtMasterList[x].invLastAccounted;
+                                }
+                            }
+                        }
+                        this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
+                    }
+                } );
+        }
+    }
+
+    removeCurrentRow() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.assetListGridData.splice(this.domain.currentRecordIndex, 1);
+                }
+            });
+    }
+
+    addToolRow(data) {
+        let row = {};
+        if (data) {
+            row = {
+                "updatedRecord":    "T",
+                "toolNum":          data.toolNum,
+                "toolNumRev":       data.toolNumRev,
+                "gtStatusCode":     data.gtStatusCode,
+                "VNumber":          data.VNumber,
+                "location":         data.location,
+                "invDate":          data.invDate,
+                "invRefDoc":        data.invRefDoc,
+                "invRefDocDate":    data.invRefDocDate,
+                "invPostDate":      data.invPostDate,
+                "testStationNum":   data.testStationNum,
+                "toolNumDesc":      data.toolNumDesc,
+                "locationCode":     data.locationCode,
+                "businessUnit":     data.businessUnit,
+                "stockRoom":        data.stockRoom,
+                "gtype":            data.gtype,
+                "invLastAccounted": data.invLastAccounted,
+                // toolNumStatus: data.,
+                // outEmployee: data.,
+                // vNumberInv: data.,
+                // siteCode: data.,
+            };
+        } else {
+            row = {
+                "updatedRecord": "T",
+                "toolNum":       "",
+            };
+        }
+        this.domain.assetListGridData.push(row);
+        this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
+        this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
+        //this.updateGridRow();
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.domain.currentRecordIndex);
+    }
+
+    validateEnteredTool() {
+        let params = {
+            "toolNum":      ( this.domain.partNumber ).toUpperCase(),
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.listGTMaster( params ).then( data =>{
+            if ( data.data.message ) {
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.gtMasterResponseList && data.data.gtMasterResponseList.length == 1) {
+                    this.checkDuplicateTool(data.data.gtMasterResponseList[0]);
+                } else {
+                    let warningMessage = this.vari[0].INVALID_ASSET_NUMBER;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        } );
+    }
+
+    checkDuplicateTool(data) {
+        let self = this;
+        let ok = true;
+        angular.forEach(this.domain.assetListGridData, function(key) {
+            if ( key.toolNum == data.toolNum ) {
+                ok = false;
+                if (!self.domain.newRecord) {
+                    key.updatedRecord == "T" ?  key.updatedRecord = "F" : key.updatedRecord = "T";
+                }
+            }
+        });
+        if (ok) {
+            if (this.domain.newRecord) {
+                this.updateNewRecord(data);
+            } else {
+                this.addToolRow(data);
+            }
+            this.domain.newRecord = false;
+        } else if (self.domain.newRecord) {
+            let warningMessage = this.vari[0].DUPLICATE_ASSET_NUMBER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    updateNewRecord(data) {
+        this.domain.assetListGridData[this.domain.currentRecordIndex].toolNum = data.toolNum;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].toolNumRev = data.toolNumRev;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].gtStatusCode = data.gtStatusCode;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].VNumber = data.VNumber;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].location = data.location;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].invDate = data.invDate;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].invRefDoc = data.invRefDoc;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].invRefDocDate = data.invRefDocDate;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].invPostDate = data.invPostDate;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].testStationNum = data.testStationNum;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].toolNumDesc = data.toolNumDesc;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].locationCode = data.locationCode;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].businessUnit = data.businessUnit;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].stockRoom = data.stockRoom;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].gtype = data.gtype;
+        this.domain.assetListGridData[this.domain.currentRecordIndex].invLastAccounted = data.invLastAccounted;
+        this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.domain.currentRecordIndex);
+    }
+
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        if (this.domain.queryData.toolOptions === "E") {
+            gridConfig.columns = this.getListGridColumnsEmployee( this.vari[0] );
+        }
+        if (this.domain.queryData.toolOptions === "S") {
+            gridConfig.columns = this.getListGridColumnsSupplier( this.vari[0] );
+        }
+        if (this.domain.queryData.toolOptions === "N") {
+            gridConfig.columns = this.getListGridColumnsNot( this.vari[0] );
+        }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode":          'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.assetListGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.domain.currentSelectedRecord = (self.domain.assetListGridData && self.domain.assetListGridData.length > 0) ? self.domain.assetListGridData[0] : {};
+                } else {
+                    e.component.selectRowsByIndexes(self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.assetListGridData[self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && !this.domain.newRecord) {
+                self.domain.currentRecordIndex = self.domain.assetListGridData.indexOf(e.selectedRowsData[0]);
+                self.domain.currentSelectedRecord = self.domain.assetListGridData[self.domain.assetListGridData.indexOf(e.selectedRowsData[0])];
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+            if (this.domain.newRecord) {
+                self.updateGridRow();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.assetListGridData.indexOf(e.data);
+            }
+        };
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+            if ( this.domain.newRecord ) {
+                e.component.selectRowsByIndexes( this.domain.currentRecordIndex );
+                if (e.data.toolNum != self.domain.currentSelectedRecord.toolNum) {
+                    e.cancel = true;
+                }
+            }
+        };
+        gridConfig.onCellClick = ( e ) => {
+            $log.info( 'onCellClick', e );
+            if ( !this.domain.newRecord ) {
+                e.component.selectRowsByIndexes( e.rowIndex );
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
         };
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            if ( refreshColumnOnly ) {
+                return;
+            }
+            $.each( columns, function ( index, col ) {
+                if ( col.dataField === 'updatedRecord' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                        ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+            } );
+        };
+        gridConfig.onCellClick = ( e ) => {
+            e.component.selectRowsByIndexes( e.rowIndex );
+        };
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumnsEmployee(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'toolClass',
-               caption: lang.TOOL_NUMBER
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'toolClassDesc',
-                caption: lang.TOOL_STATUS
+            {
+                "alignment": 'center',
+                "dataField": 'updatedRecord',
+                "caption":   lang.UPDATED_RECORD
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNum',
+                "caption":      lang.ASSET_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNumStatus',
+                "caption":      lang.TOOL_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly',
 
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.LOCATION_CODE
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.REQUESTING_EMPLOYEE
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.AUTHORIZING_DOCUMENT_NUMBER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.DATE_OF_AUTHORIZING_DOCUMENT,
-                dataType : 'date'
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.TEST_STATION_NUMBER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION
-           },
-           {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.STOCK_ROOM_LOCATION
-           }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'location',
+                "caption":      lang.LOCATION_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'VNumber',
+                "caption":      lang.REQUESTING_EMPLOYEE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invDate',
+                "caption":      lang.DATE_OF_INVENTORY,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invRefDoc',
+                "caption":      lang.AUTHORIZING_DOCUMENT_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invRefDocDate',
+                "caption":      lang.DATE_OF_AUTHORIZING_DOCUMENT,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testStationNum',
+                "caption":      lang.TEST_STATION_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNumDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stockRoom',
+                "caption":      lang.STOCK_ROOM_LOCATION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            }
 
-        ]
+        ];
         return columns;
     }
-   
+
+    getListGridColumnsSupplier(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'updatedRecord',
+                "caption":   lang.UPDATED_RECORD,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNum',
+                "caption":      lang.ASSET_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNumStatus',
+                "caption":      lang.TOOL_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'supplier',
+                "caption":      lang.SUPPLIER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "caption":      lang.SITE_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'VNumber',
+                "caption":      lang.REQUESTING_EMPLOYEE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invDate',
+                "caption":      lang.DATE_OF_INVENTORY,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invRefDoc',
+                "caption":      lang.AUTHORIZING_DOCUMENT_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invRefDocDate',
+                "caption":      lang.DATE_OF_AUTHORIZING_DOCUMENT,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testStationNum',
+                "caption":      lang.TEST_STATION_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNumDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stockRoom',
+                "caption":      lang.STOCK_ROOM_LOCATION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            }
+
+        ];
+        return columns;
+    }
+
+    getListGridColumnsNot(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'updatedRecord',
+                "caption":   lang.UPDATED_RECORD,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNum',
+                "caption":      lang.ASSET_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNumStatus',
+                "caption":      lang.TOOL_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invDate',
+                "caption":      lang.DATE_OF_INVENTORY,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invRefDoc',
+                "caption":      lang.AUTHORIZING_DOCUMENT_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'invRefDocDate',
+                "caption":      lang.DATE_OF_AUTHORIZING_DOCUMENT,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testStationNum',
+                "caption":      lang.TEST_STATION_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toolNumDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stockRoom',
+                "caption":      lang.STOCK_ROOM_LOCATION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            }
+
+        ];
+        return columns;
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    if (this.domain.newRecord) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.domain.newRecord = false;
+                                    this.$state.go(this.goingToStateWithoutSaving, {});
+                                }
+                            });
+                    }
+                }
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default AssetInventoryListController;

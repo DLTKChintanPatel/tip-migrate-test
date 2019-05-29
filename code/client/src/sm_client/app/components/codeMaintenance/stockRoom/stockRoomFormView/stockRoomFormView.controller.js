@@ -1,10 +1,10 @@
-// LINT_TAG E6E60ABE18A40DF900B65E4CB22B3C13312C9C218C8713ECE3496F06C929A78B
+// LINT_TAG 81470477495310072A040406494A9792F02C08A0595B098DCD9B0EF982D145A3
 'use strict';
-import StockRoomController from '../stockRoom.controller'
+import StockRoomController from '../stockRoom.controller';
 
 class StockRoomFormViewController extends StockRoomController {
     constructor(stockRoomFormViewService, dataService, $state, stockroomdomain, $stateParams, $q, $scope, $location, $timeout, stockroomservice) {
-        super(stockRoomFormViewService, dataService, $state, stockroomdomain, $stateParams, $q, $scope)
+        super(stockRoomFormViewService, dataService, $state, stockroomdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,14 +16,14 @@ class StockRoomFormViewController extends StockRoomController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-            }
+                "businessUnit": this.userData.businessUnit,
+            };
         }
 
         let self = this;
@@ -32,13 +32,15 @@ class StockRoomFormViewController extends StockRoomController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.stockRoom && self.record.stockRoom != ""){
+            if (self.record.stockRoom && self.record.stockRoom != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_STOCK_ROOM;
-                this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#stockRoom').focus(); }, 500);
-                }
+                self.warningMessOkClickAction = () => {
+                    setTimeout(() => {
+                        $('#stockRoom').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessStockRoomFormView').modal('show');
             }
         } );
@@ -48,13 +50,13 @@ class StockRoomFormViewController extends StockRoomController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-            }
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -69,7 +71,7 @@ class StockRoomFormViewController extends StockRoomController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }

@@ -1,7 +1,7 @@
-// LINT_TAG 69B499C818B2D620BF0D5620EA9037676B3855E02CA2E17E3C265E2651FC2DF5
+// LINT_TAG 40F35BB16B831FD39B9A159A226DA1B1998E54B0A046E5E06511AD0259EDF06A
 'use strict';
 import $log from 'hlog';
-import AllocationStatusController from '../allocationStatus.controller'
+import AllocationStatusController from '../allocationStatus.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class AllocationStatusFormViewController extends AllocationStatusController {
     constructor(allocationStatusFormViewService, dataService, $state, allocationStatusDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("allocationStatusFormView",allocationStatusFormViewService, dataService, $state, $timeout, allocationStatusDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("allocationStatusFormView", allocationStatusFormViewService, dataService, $state, $timeout, allocationStatusDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -27,12 +27,12 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         this.allocationStatusGridData = [];
 
         this.newAllocationStatusRecord = {
-            revisedBy: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            "revisedBy":    this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.newAllocationStatusRecord)
+            this.changeRecordTo(this.newAllocationStatusRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -73,22 +73,26 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         this.recordIsEdited();
     }
 
-    validationCheck(){
-        if( !this.record.allocStatus ) {
+    validationCheck() {
+        if ( !this.record.allocStatus ) {
             let warningMessage = this.vari[0].ENTER_ALLOCATION_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
+        } else if (!this.record.desc) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
         }
         return false;
     }
 
-    saveData(){
+    saveData() {
         if ( this.validationCheck() ) {
             return;
         }
         let params = {
-                ...this.record,
-                rStatus: this.domain.newRecord ? 'A' : this.record.rStatus
+            ...this.record,
+            "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus
         };
         delete params.revisedAt;
         delete params.revisedBy;
@@ -96,14 +100,13 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         params.preventMaterialUsage = params.preventMaterialUsage ? 'T' : 'F';
         params.defaultForNewAlloc = params.defaultForNewAlloc ? 'T' : 'F';
 
-
         this.allocationStatusFormViewService.saveOrUpdateAllocationStatus(params).then(data => {
             let self = this;
-            if(data.message){
+            if (data.message) {
                 let message = data.message;
-                let warningMessage = message;
+                let warningMessage = this.vari[0][message];
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.data){
+            } else if (data.data) {
                 let allocationStatusRecord = data.data;
 
                 allocationStatusRecord.preventMaterialUsage = (allocationStatusRecord.preventMaterialUsage == 'T') ? true : false;
@@ -166,6 +169,5 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         return doLogout;
     }
 }
-
 
 export default AllocationStatusFormViewController;

@@ -1,4 +1,4 @@
-// LINT_TAG B7DFF7C2E8915FDEB2DB57958B0B0666D06FB2DCEFB65CEA9E85F6966E2DDD8F
+// LINT_TAG 522F9BE281FA70517A7AFB3CD70F994A44B5744445881A9D13E618E807E420D9
 'use strict';
 import $log from 'hlog';
 
@@ -9,11 +9,10 @@ class fracasListService {
     }
 
     getFracasIdentifierList(params) {
-        return dataService.getgFracasIdentifierList(params).then(result => result.data);
+        return this.dataService.getgFracasIdentifierList(params).then(result => result.data);
     }
 
     getFracasListColumns(lang) {
-       
         return [
             {
                 "alignment": "center",
@@ -32,13 +31,12 @@ class fracasListService {
             }
         ];
     }
- 
 
     static factory(dataService) {
         return new fracasListService(dataService);
     }
 }
 
-fracasListService.factory.$inject = ['dataService'];
+fracasListService.factory.$inject = [ 'dataService' ];
 
 export default fracasListService;

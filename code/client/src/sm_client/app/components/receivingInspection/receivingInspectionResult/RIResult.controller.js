@@ -1,4 +1,4 @@
-// LINT_TAG 6128F9F71E207E2460990FCE521EA091CF9306E208BAA90553B340775F5D97A9
+// LINT_TAG 9BD7E0AD9A0B72F715EBB02F6571BF97F589E41741006F24D1587A94A7A37A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,7 +19,7 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
     constructor(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService) {
-        super(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService);
+        super(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -35,20 +35,20 @@ class RIResultController extends ReceivingInspectionController {
         this.failedCriteriaListGridData = [];
         this.quantities = {};
         this.previousQuantity = {};
-        this.faiPartTypes = [{
-            "id": 'D',
+        this.faiPartTypes = [ {
+            "id":   'D',
             "name": this.vari[0].DETAIL
         }, {
-            "id": 'A',
+            "id":   'A',
             "name": this.vari[0].ASSEMBLY
-        }];
-        this.faiFaiTypes = [{
-            "id": 'P',
+        } ];
+        this.faiFaiTypes = [ {
+            "id":   'P',
             "name": this.vari[0].PARTIAL
         }, {
-            "id": 'F',
+            "id":   'F',
             "name": this.vari[0].FULL
-        }];
+        } ];
 
         let self = this;
 
@@ -81,7 +81,7 @@ class RIResultController extends ReceivingInspectionController {
         this.getAttachmentSettings();
         this.loadUILayout();
 
-        if(!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
                 this.getPwAdmin().then(()=> {
                     this.loadData();
@@ -93,7 +93,9 @@ class RIResultController extends ReceivingInspectionController {
             this.loadUILayout();
             this.loadResultRemarks();
             this.getAttachmentSettings();
-            $timeout(() => { this.clearQuantities(); }, 300);
+            $timeout(() => {
+                this.clearQuantities();
+            }, 300);
         }
     }
 
@@ -102,7 +104,7 @@ class RIResultController extends ReceivingInspectionController {
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
         this.receivingInspectionService.getRIIdent(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
                 data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
@@ -118,7 +120,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     loadUILayout() {
-        if(this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country){
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country) {
             this.domain.modifiedRiIdentRec.riRecord.country = this.domain.riSetup.country;
         }
         this.defaultUiFields();
@@ -132,26 +134,26 @@ class RIResultController extends ReceivingInspectionController {
 
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly": this.fieldReadOnly,
-            "moduleType": "G",
+            "isViewOnly":          this.fieldReadOnly,
+            "moduleType":          "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": this.domain.modifiedRiIdentRec.riRecord ? (this.domain.modifiedRiIdentRec.riRecord.attachmentGrp || 0) : 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.domain.modifiedRiIdentRec.riRecord ? (this.domain.modifiedRiIdentRec.riRecord.attachmentGrp || 0) : 0,
+            "viewingDoc":          false,
         };
         this.faiScopeSettings = {
-            "isViewOnly": this.fieldReadOnly,
-            "moduleType": "RI",
+            "isViewOnly":          this.fieldReadOnly,
+            "moduleType":          "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.setupAttachBars(this.faiScopeSettings);
@@ -166,7 +168,7 @@ class RIResultController extends ReceivingInspectionController {
             });
         }).catch(err => {
             self.showWarningMessages(err);
-        })
+        });
     }
 
     getMemoText(mtsn) {
@@ -178,9 +180,9 @@ class RIResultController extends ReceivingInspectionController {
         return new Promise((res, rej) => {
             if (this.userData) {
                 let riMemoTextRequestDTO = {
-                    "moduleType": "RI",
-                    "rStatus": "A",
-                    "mtsn": mtsn,
+                    "moduleType":   "RI",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
@@ -210,17 +212,17 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     // Fai Completion
-    faiScopeAttachSaveEvent(attachmentGrp){
+    faiScopeAttachSaveEvent(attachmentGrp) {
         this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
     }
 
     openFaiCompletion() {
         let params = {
-            risn: this.domain.currentSelectedRI.risn,
-            businessUnit: this.userData.businessUnit,
+            "risn":         this.domain.currentSelectedRI.risn,
+            "businessUnit": this.userData.businessUnit,
         };
         this.receivingInspectionService.riGetRiFirstArticle(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
                 this.riFirstArticle = data.riFirstArticle ? data.riFirstArticle : {};
@@ -236,14 +238,14 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     inspectionComplete() {
-        if(this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
+        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
             return;
         }
         if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
             "T" == this.domain.riSetup.activateFirstArticle) {
-                // TODO:
+            // TODO:
             this.openFaiCompletion();
         } else {
             this.submitSpcData().then(() => {
@@ -298,39 +300,43 @@ class RIResultController extends ReceivingInspectionController {
                         }
                     };
                     iterate(0);
-                }).catch((err) => { reject(err); });
-            }).catch((err) => { reject(err); });
+                }).catch((err) => {
+                    reject(err);
+                });
+            }).catch((err) => {
+                reject(err);
+            });
         });
     }
 
     initializeSpcSession(result) {
         return new Promise((resolve, reject) => {
             let spcCriteriaParams = {
-                critSn: result.spcCritSn,
-                businessUnit: this.domain.riIdentRec.riRecord.businessUnit
-            }
+                "critSn":       result.spcCritSn,
+                "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
+            };
             this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
                 let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
                 operationCode = operationCode ? operationCode : 'N/A';
                 let params = {
-                    spcSession: {
+                    "spcSession": {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
-                        operationCode: operationCode,
-                        partNumber: this.domain.riIdentRec.riRecord.partNumber,
-                        partRevision: this.domain.riIdentRec.riRecord.partRevision,
-                        machine: 'FROMRI',
-                        businessUnit: this.domain.riIdentRec.riRecord.businessUnit,
-                        modLinkSn: this.domain.riIdentRec.riRecord.risn,
-                        modLinkFrom: 'RI'
+                        "operationCode": operationCode,
+                        "partNumber":    this.domain.riIdentRec.riRecord.partNumber,
+                        "partRevision":  this.domain.riIdentRec.riRecord.partRevision,
+                        "machine":       'FROMRI',
+                        "businessUnit":  this.domain.riIdentRec.riRecord.businessUnit,
+                        "modLinkSn":     this.domain.riIdentRec.riRecord.risn,
+                        "modLinkFrom":   'RI'
                     },
-                    businessUnit: this.userData.businessUnit,
-                    isNew: true
+                    "businessUnit": this.userData.businessUnit,
+                    "isNew":        true
                 };
                 this.receivingInspectionService.saveOrUpdateSpcSession(params).then(data => {
                     if (data.message) {
                         reject(data.message);
                     } else {
-                        resolve({ spcCritSn: result.spcCritSn, sessionSn: data.spcSession.sessionSn });
+                        resolve({ "spcCritSn": result.spcCritSn, "sessionSn": data.spcSession.sessionSn });
                     }
                 });
             });
@@ -341,12 +347,12 @@ class RIResultController extends ReceivingInspectionController {
         return new Promise((resolve, reject) => {
             this.getSpcSetup().then(() => {
                 let params = {
-                    sessionSn: sessionSn,
-                    critSn: critSn,
-                    measure: measure,
-                    endSubgroup: countLeft <= 1,
-                    businessUnit: this.domain.riIdentRec.riRecord.businessUnit,
-                }
+                    "sessionSn":    sessionSn,
+                    "critSn":       critSn,
+                    "measure":      measure,
+                    "endSubgroup":  countLeft <= 1,
+                    "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
+                };
                 this.receivingInspectionService.registerSpcNumResult(params).then(data => {
                     if (data.message) {
                         reject(data.message);
@@ -382,9 +388,9 @@ class RIResultController extends ReceivingInspectionController {
                                 let rulesViolatedText = rulesViolated[0].join(', ');
                                 if (spcSetup.sendShopViolationEmail === 'T' && spcSetup.shopEmailRecipient) {
                                     let params_ = {
-                                        loginid: spcSetup.shopEmailRecipient,
-                                        businessUnit: this.userData.businessUnit
-                                    }
+                                        "loginid":      spcSetup.shopEmailRecipient,
+                                        "businessUnit": this.userData.businessUnit
+                                    };
                                     this.loginIdQueryService.getLoginIdQueryResult(params_).then(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
@@ -435,7 +441,7 @@ class RIResultController extends ReceivingInspectionController {
             if (this.spcSetup) {
                 resolve(true);
             } else {
-                let params = { businessUnit: this.userData.businessUnit };
+                let params = { "businessUnit": this.userData.businessUnit };
                 this.receivingInspectionService.listSpcSetups(params).then(data => {
                     if (data.message) {
                         reject(data.message);
@@ -452,7 +458,42 @@ class RIResultController extends ReceivingInspectionController {
 
     initializeFaiCompletion() {
         angular.element('#faiCompletionModal').modal('show');
-        this.siteCodeList = this.riFirstArticle ? this.getSiteCode(this.riFirstArticle.vnumber) : [];
+        this.updateSiteCode();
+    }
+
+    updateSiteCode () {
+        this.siteCodeList = [ '' ];
+        if (this.riFirstArticle) {
+            if (this.userData.restrictSupplier) {
+                let supplier = this.riFirstArticle.vnumber;
+                for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                    this.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+                }
+                this.initializeFaiCompletionContinue();
+            } else {
+                this.validateSupplierAndGetSiteCodes();
+            }
+        } else {
+            this.initializeFaiCompletionContinue();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.riFirstArticle.vnumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.riFirstArticle.vnumber
+            };
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.initializeFaiCompletionContinue();
+            });
+        } else {
+            this.initializeFaiCompletionContinue();
+        }
+    }
+
+    initializeFaiCompletionContinue () {
         this.initializeFaiMemo();
         if (this.name == 'traceableResultRI') {
             this.initializeFaiCompleteGrid();
@@ -474,12 +515,12 @@ class RIResultController extends ReceivingInspectionController {
         let focusId = '';
         let message = '';
         let softUmMessage = '';
-        
+
         if (this.domain.riSetup.reqInspectorRemarks == 'P' && (!this.domain.modifiedRiIdentRec.riRecord.resultText || this.domain.modifiedRiIdentRec.riRecord.resultText == '')) {
             message += this.getVariMessage('INSPECT_REMARKS_HARD') + '\n';
             focusId = 'lotResult';
         }
-        
+
         if (this.domain.riSetup.reqInspectorRemarks == 'M' && !this.resultAcceptedWarnings.includes('lotResult') && (!this.domain.modifiedRiIdentRec.riRecord.resultText || this.domain.modifiedRiIdentRec.riRecord.resultText == '')) {
             softUmMessage += this.getVariMessage('INSPECT_REMARKS_SOFT') + '\n';
             focusId = 'lotResult';
@@ -514,12 +555,12 @@ class RIResultController extends ReceivingInspectionController {
         }
         this.faiSave = fai ? true : false;
         let params = {
-            risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-            businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            riRecord: this.domain.modifiedRiIdentRec.riRecord,
-            inspectorMemoChanged: false,
-            transactList: this.domain.modifiedRiIdentRec.transactList,
-            userAcceptedWarnings: angular.copy(this.resultAcceptedWarnings),
+            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
+            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "riRecord":             this.domain.modifiedRiIdentRec.riRecord,
+            "inspectorMemoChanged": false,
+            "transactList":         this.domain.modifiedRiIdentRec.transactList,
+            "userAcceptedWarnings": angular.copy(this.resultAcceptedWarnings),
         };
         this.resultAcceptedWarnings = [];
         if (this.isInspectionComplete || fai) {
@@ -534,23 +575,24 @@ class RIResultController extends ReceivingInspectionController {
             params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
             params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
         }
-        params.riRecord.dateInsp = this.dateToFrmtDate(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
         if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
         }
-        if(fai){
+        if (fai) {
             params.riFirstArticle = this.riFirstArticle;
             params.faiScopeMemoChanged = false;
-            if (this.actualScopeMemoText != this.scopeMemoText){
+            if (this.actualScopeMemoText != this.scopeMemoText) {
                 params.faiScopeMemoText = this.scopeMemoText;
                 params.faiScopeMemoChanged = true;
             }
             params.faTransList = this.riFaTrans;
         }
         this.receivingInspectionService.saveRiResult(params).then(data=> {
-            if(data.message) {
-                this.handleValidationErrors(data.message,fai);
+            if (data.message) {
+                this.handleValidationErrors(data.message, fai);
             } else {
                 this.domain.setFlagChange(false);
                 this.scope.$broadcast('RELOAD_RI_RESULT');
@@ -558,7 +600,7 @@ class RIResultController extends ReceivingInspectionController {
         });
     }
 
-    openRiNcHistoryModal(){
+    openRiNcHistoryModal() {
         openRiNcHistoryModal();
     }
 
@@ -612,7 +654,7 @@ class RIResultController extends ReceivingInspectionController {
                     }
                 } else {
                     ekey = errors[key][1];
-                    let pair = [key, ekey];
+                    let pair = [ key, ekey ];
                     self.domain.savedDataConfirmMsgs.push(pair);
                 }
             });
@@ -675,7 +717,7 @@ class RIResultController extends ReceivingInspectionController {
             this.actuallyViewSpcPastResults();
         } else {
             this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
-                if(result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.actuallyViewSpcPastResults();
                 }
             });
@@ -684,38 +726,38 @@ class RIResultController extends ReceivingInspectionController {
 
     actuallyViewSpcPastResults() {
         let params = {
-            partNumber:   this.domain.riIdentRec.riRecord.partNumber,
-            machine:      'FROMRI',
-            businessUnit: this.domain.riIdentRec.riRecord.businessUnit
+            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
+            "machine":      'FROMRI',
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
         openStandaloneSpcPastResultsDetails(params);
     }
 
     allowGenerateNc() {
         return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.getInspStatus() == 'S';
-}
+    }
 
     saveMultiRow(rowData) {
         let deferred = this.$q.defer();
 
-        if(!rowData || rowData.length == 0) {
+        if (!rowData || rowData.length == 0) {
             deferred.resolve([]);
             return deferred;
         }
 
         let RICriteriaListData = angular.copy(this.domain.actualCriteriaGridData);
-                
+
         let saveInspectionRowRequestDTO = {
-            "risn": this.domain.riIdentRec.riRecord.risn,
-            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
-            "riCriteriaRecords": [],
+            "risn":                 this.domain.riIdentRec.riRecord.risn,
+            "businessUnit":         this.domain.riIdentRec.riRecord.businessUnit,
+            "riCriteriaRecords":    [],
             "userAcceptedWarnings": []
         };
         let saveChecks = {
-            "isNewCriteriaRow": false,
-            "isNewMeasurement": false,
-            "isTextRevised": false,
-            "isBlankInstRevised": false,
+            "isNewCriteriaRow":             false,
+            "isNewMeasurement":             false,
+            "isTextRevised":                false,
+            "isBlankInstRevised":           false,
             "isSuppressedCriteriaClearing": false
         };
         for (let i = 0; i < rowData.length; i++) {
@@ -750,12 +792,12 @@ class RIResultController extends ReceivingInspectionController {
 
         this.dataService.riSaveRiCriteriaList(saveInspectionRowRequestDTO).then(data => {
             let result = data.data;
-            if(!result.message){
+            if (!result.message) {
                 if (rowData) {
                     if (angular.isArray(result.riCriteriaRecords)) {
                         for (let i = 0; i < result.riCriteriaRecords.length; i++) {
                             for (let j = 0; j < RICriteriaListData.length; j++) {
-                                if(result.riCriteriaRecords[i].numResultSn) {
+                                if (result.riCriteriaRecords[i].numResultSn) {
                                     if (RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
                                         RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
                                         RICriteriaListData[j].childNcsn = result.riCriteriaRecords[i].childNcsn;
@@ -779,12 +821,12 @@ class RIResultController extends ReceivingInspectionController {
     loadCriteriaData() {
         let deferred = this.$q.defer();
         let params = {
-            businessUnit: this.userData.businessUnit,
-            risn: this.domain.currentSelectedRI.risn
+            "businessUnit": this.userData.businessUnit,
+            "risn":         this.domain.currentSelectedRI.risn
         };
         this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             $log.info("getRiCriteriaList result: ", data);
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject(warningMessage);
@@ -806,11 +848,11 @@ class RIResultController extends ReceivingInspectionController {
                     failedCriteriaMap.set(row.riResultPk, row);
                 }
             }
-            this.failedCriteriaListGridData = []
+            this.failedCriteriaListGridData = [];
             for (let criterion of failedCriteriaMap.values()) {
                 this.failedCriteriaListGridData.push(criterion);
             }
-            if(this.failedCriteriaListGridData.length === 0) {
+            if (this.failedCriteriaListGridData.length === 0) {
                 this.messageDialogBoxService.show(this.vari[0].NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -853,15 +895,15 @@ class RIResultController extends ReceivingInspectionController {
         gridConfig.columns = self.getFailedCriteriaListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 500
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig.selection = {
-            mode: 'multiple'
-        }
+            "mode": 'multiple'
+        };
         gridConfig.editing = {
-            allowUpdating: false
+            "allowUpdating": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -890,24 +932,24 @@ class RIResultController extends ReceivingInspectionController {
     getFailedCriteriaListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.CRITERIA_CODE
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.CRITERIA_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'passQty',
-                caption: lang.PASS_QUANTITY
+                "alignment": 'center',
+                "dataField": 'passQty',
+                "caption":   lang.PASS_QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'failQty',
-                caption: lang.FAIL_QUANTITY
+                "alignment": 'center',
+                "dataField": 'failQty',
+                "caption":   lang.FAIL_QUANTITY
             }
         ];
         return columns;
@@ -935,11 +977,11 @@ class RIResultController extends ReceivingInspectionController {
 
     askAboutQtysForNcGenerate() {
         let mrbSerials = this.getMrbSerials();
-        if(mrbSerials.length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
+        if (mrbSerials.length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
             this.failedCriteriaQtyInsp = this.domain.riIdentRec.riRecord.lotQty || 0;
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
             angular.element('#adjustQtysModal').modal('show');
-        } else if(mrbSerials.length > 0) {
+        } else if (mrbSerials.length > 0) {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, mrbSerials.length);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
@@ -947,13 +989,13 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     adjustQtysForFailedCriteria() {
-        if(!this.failedCriteriaQtyInsp && this.failedCriteriaQtyInsp != 0) {
+        if (!this.failedCriteriaQtyInsp && this.failedCriteriaQtyInsp != 0) {
             this.messageDialogBoxService.show(this.vari[0].QTY_INSP_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if(!this.failedCriteriaQtyMrb && this.failedCriteriaQtyMrb != 0) {
+        } else if (!this.failedCriteriaQtyMrb && this.failedCriteriaQtyMrb != 0) {
             this.messageDialogBoxService.show(this.vari[0].QTY_MRB_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if(this.failedCriteriaQtyInsp > this.domain.riIdentRec.riRecord.lotQty) {
+        } else if (this.failedCriteriaQtyInsp > this.domain.riIdentRec.riRecord.lotQty) {
             this.messageDialogBoxService.show(this.vari[0].QTY_INSP_IS_GREATER_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if(this.failedCriteriaQtyMrb > this.failedCriteriaQtyInsp) {
+        } else if (this.failedCriteriaQtyMrb > this.failedCriteriaQtyInsp) {
             this.messageDialogBoxService.show(this.vari[0].QTY_MRB_IS_GREATER_THAN_QTY_INSP, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#adjustQtysModal').modal('hide');
@@ -962,8 +1004,8 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     getInstructionsText(criterion) {
-        if(this.domain.riSetup.critInstToNc == 'T') {
-            if(this.domain.riSetup.critInstHeaderToNc == 'T') {
+        if (this.domain.riSetup.critInstToNc == 'T') {
+            if (this.domain.riSetup.critInstHeaderToNc == 'T') {
                 return "==== " + this.vari[0].CRIT_INST_HEADER_TO_NC + " ====\n" + criterion.instructionsMemoText;
             } else {
                 return criterion.instructionsMemoText;
@@ -974,12 +1016,12 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     getResultsText(criterion) {
-        if(this.domain.riSetup.critRmrkToNc == 'T') {
+        if (this.domain.riSetup.critRmrkToNc == 'T') {
             let header = '';
-            if(this.getInstructionsText(criterion)) {
+            if (this.getInstructionsText(criterion)) {
                 header = "\n\n";
             }
-            if(this.domain.riSetup.critRmrkHeaderToNc == 'T') {
+            if (this.domain.riSetup.critRmrkHeaderToNc == 'T') {
                 header = header + "==== " + this.vari[0].CRIT_RMRK_HEADER_TO_NC + " ====\n";
             }
             return header + criterion.resultsMemoText;
@@ -990,73 +1032,75 @@ class RIResultController extends ReceivingInspectionController {
 
     actuallyGenerateNc(qtyInsp, qtyMrb) {
         let evaluations = [];
-        for(let i = 0; i < this.selectedFailedCriteria.length; i++) {
+        for (let i = 0; i < this.selectedFailedCriteria.length; i++) {
             evaluations.push({
-                letter: this.getLetterFromNumber(i),
-                defectCode: this.selectedFailedCriteria[i].defectCode,
-                ncDesc: this.getInstructionsText(this.selectedFailedCriteria[i]) + this.getResultsText(this.selectedFailedCriteria[i])
+                "letter":     this.getLetterFromNumber(i),
+                "defectCode": this.selectedFailedCriteria[i].defectCode,
+                "ncDesc":     this.getInstructionsText(this.selectedFailedCriteria[i]) + this.getResultsText(this.selectedFailedCriteria[i])
             });
         }
         let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
         riRecord.qtyInsp = qtyInsp;
         riRecord.qtyMrb = qtyMrb;
         let propertyMap = {
-            ncRecNum: "receiverNum",
-            ncPn: "partNumber",
-            ncPnRev: "partRevision",
-            ncSupplier: "supplier",
-            siteCode: "siteCode",
-            workOrder: "workOrder",
-            ncContract: "contract",
+            "ncRecNum":             "receiverNum",
+            "ncPn":                 "partNumber",
+            "ncPnRev":              "partRevision",
+            "ncSupplier":           "supplier",
+            "siteCode":             "siteCode",
+            "workOrder":            "workOrder",
+            "ncContract":           "contract",
             // ncModelNumber: "productModelNum",
-            ncProject: "wdsProject",
-            ncLocation: "location",
-            ncFactoryCode: "factoryCode",
-            ncProgramCode: "programCode",
-            ncPo: "poNumber",
-            ncLn: "lineNumber",
-            ncSupPn: "supplierPartNumber",
-            mfgPartNumber: "mfgPartNumber",
-            lotNumber: "lotNumber",
-            modLinkSn: "risn",
+            "ncProject":            "wdsProject",
+            "ncLocation":           "location",
+            "ncFactoryCode":        "factoryCode",
+            "ncProgramCode":        "programCode",
+            "ncPo":                 "poNumber",
+            "ncLn":                 "lineNumber",
+            "ncSupPn":              "supplierPartNumber",
+            "mfgPartNumber":        "mfgPartNumber",
+            "lotNumber":            "lotNumber",
+            "modLinkSn":            "risn",
             // productGroup: "productGroup",
             // productSubgroup: "productSubgroup",
-            customerNumber: "customerNumber",
-            salesOrderNumber: "salesOrderNumber",
-            salesOrderLineNumber: "salesOrderLineNumber",
+            "customerNumber":       "customerNumber",
+            "salesOrderNumber":     "salesOrderNumber",
+            "salesOrderLineNumber": "salesOrderLineNumber",
             // workSupervisor: "workSupervisor",
-            ncLotQty: "lotQty",
-            ncQtyNc: "qtyMrb",
-            ncQtyInsp: "qtyInsp",
-            releaseNum: "releaseNum",
-            ncPartCriticality: "partCriticalityCode",
-            ncPriority: "inspPriority"
-        }
+            "ncLotQty":             "lotQty",
+            "ncQtyNc":              "qtyMrb",
+            "ncQtyInsp":            "qtyInsp",
+            "releaseNum":           "releaseNum",
+            "ncPartCriticality":    "partCriticalityCode",
+            "ncPriority":           "inspPriority"
+        };
         let mrbSerials = this.getMrbSerials();
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params = {
-            parentRecord: riRecord,     //Object from where you want to copy data to NC identification
-            parentLines: evaluations,       //Object(s) from where you want to copy data to NC Discrepancy
-            propertyMap: propertyMap,      //Map which map properties of two module
-            currentModule: 'RI',           //Module in which you are currently in
-            letterFieldName: 'letter',    //Filled name of letter eg: ncLetter, chLetter
-            allowLetterSelect: false,     //If you want to create CA using multiple letter then true, else false
-            defaultLine: evaluations[0],     //allowLetterSelect is false than set the current line as default line
-            serialList: mrbSerials && mrbSerials.length > 0 ? mrbSerials.map(assign => { let assignNew = angular.copy(assign); assignNew.sn = assignNew.beginningSn; return assignNew; }) : null,
-            ncDataField: 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
-            isSerialized: mrbSerials && mrbSerials.length > 0,
-            selectLinesNotSerialNumbers: true
-        }
+            "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
+            "parentLines":       evaluations,       //Object(s) from where you want to copy data to NC Discrepancy
+            "propertyMap":       propertyMap,      //Map which map properties of two module
+            "currentModule":     'RI',           //Module in which you are currently in
+            "letterFieldName":   'letter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":       evaluations[0],     //allowLetterSelect is false than set the current line as default line
+            "serialList":        mrbSerials && mrbSerials.length > 0 ? mrbSerials.map(assign => {
+                let assignNew = angular.copy(assign); assignNew.sn = assignNew.beginningSn; return assignNew;
+            }) : null,
+            "ncDataField":                 'riNcsn',       //ncsn or ncnumber in defaultLine/serialList
+            "isSerialized":                mrbSerials && mrbSerials.length > 0,
+            "selectLinesNotSerialNumbers": true
+        };
         openLinkedNcCreationPrompt(this, params);
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
-        for(let assigned of this.getMrbSerials()) {
-            if(!assigned.riNcsn) {
+        for (let assigned of this.getMrbSerials()) {
+            if (!assigned.riNcsn) {
                 assigned.riNcsn = ncRecord.ncsn;
             }
         }
-        for(let criterion of this.selectedFailedCriteria) {
+        for (let criterion of this.selectedFailedCriteria) {
             criterion.childNcsn = ncRecord.ncsn;
         }
         this.saveMultiRow(this.selectedFailedCriteria);

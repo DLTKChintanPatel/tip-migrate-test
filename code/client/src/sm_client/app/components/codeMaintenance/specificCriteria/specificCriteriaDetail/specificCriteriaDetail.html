@@ -52,13 +52,16 @@
             <input type="text" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
-            <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
-            <input type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
+            <div class="input-group" style="width: 100%;">
+                <input type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+                <span ng-click="!vm.isScreenReadOnly && vm.componentPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>  
         </div>
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
             <input type="number" ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
@@ -157,7 +160,7 @@
                         <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                                <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.inspectionLevelList"
+                                <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.levelElementArrayList"
                                 ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
@@ -544,7 +547,7 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
-            <input type="date" ng-model="vm.critDate" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
+            <input ng-model="vm.critRecord.critDate" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
         </div>
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>

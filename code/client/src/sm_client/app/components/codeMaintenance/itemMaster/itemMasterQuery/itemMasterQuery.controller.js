@@ -1,4 +1,4 @@
-// LINT_TAG EA2F2391068A9CB15D2EC0C8BD41E03D2559B105B3DF9D2467B6EBDBF0D627C
+// LINT_TAG 377DFA80B4F8E2787EF8C81F90FC54079C5064B5E5319722EE26FCFBD5AC930B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -68,24 +68,23 @@ class ItemMasterQueryController extends ItemMasterController {
             }
         });
 
-        if($stateParams && $stateParams.accessType){
-            this.itemmasterdomain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.itemmasterdomain.accessType = $stateParams.accessType;
             this.initializeVariables();
         }
-        this.mslLevelArray =['','1','2','3','3a','4','5','5a','6'];
+        this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
         this.itemmasterdomain.deleteDisable = true;
         this.itemmasterdomain.createNewDisable = true;
         this.itemmasterdomain.saveDataDisable = true;
     }
 
-    initializeVariables(){
-        
+    initializeVariables() {
         this.itemmasterdomain.queryObj.activeDeactive = true;
 
-        this.itemmasterdomain.queryObj.partNumber ="";
+        this.itemmasterdomain.queryObj.partNumber = "";
         this.itemmasterdomain.queryObj.partRevision = "";
         this.itemmasterdomain.queryObj.partIsOnHold = undefined;
-        this.itemmasterdomain.queryObj.partBuyer="";
+        this.itemmasterdomain.queryObj.partBuyer = "";
         this.itemmasterdomain.queryObj.partPlanner = "";
         this.itemmasterdomain.queryObj.partDesc = "";
         this.itemmasterdomain.queryObj.prodGroup = "";
@@ -93,7 +92,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.drawingNumber = "";
         this.itemmasterdomain.queryObj.mslLevel = "";
         this.itemmasterdomain.queryObj.partCriticalityCode = "";
-        this.itemmasterdomain.queryObj.commRefNum ="";
+        this.itemmasterdomain.queryObj.commRefNum = "";
         this.itemmasterdomain.queryObj.recevingOpportunityCount = "";
         this.itemmasterdomain.queryObj.timeControlledItem = undefined;
         this.itemmasterdomain.queryObj.lifeCycleDuration = null;
@@ -172,81 +171,81 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.rStatus = "A";
     }
 
-    performQuery(){
-        let params ={
-            itemMasterQueryObj: angular.copy(this.itemmasterdomain.queryObj)
-        }
-        params.itemMasterQueryObj.dateModifiedFrom = this.itemmasterdomain.queryObj.dateModifiedFrom? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedFrom) : this.itemmasterdomain.queryObj.dateModifiedFrom;
-        params.itemMasterQueryObj.dateModifiedTo = this.itemmasterdomain.queryObj.dateModifiedTo? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedTo) : this.itemmasterdomain.queryObj.dateModifiedTo;
+    performQuery() {
+        let params = {
+            "itemMasterQueryObj": angular.copy(this.itemmasterdomain.queryObj)
+        };
+        params.itemMasterQueryObj.dateModifiedFrom = this.itemmasterdomain.queryObj.dateModifiedFrom ? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedFrom) : this.itemmasterdomain.queryObj.dateModifiedFrom;
+        params.itemMasterQueryObj.dateModifiedTo = this.itemmasterdomain.queryObj.dateModifiedTo ? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedTo) : this.itemmasterdomain.queryObj.dateModifiedTo;
+        params.itemMasterQueryObj.maxRecordCount = this.userData.setupObj.maxRecordCount;
         this.convertCheckBoxToValues(params.itemMasterQueryObj);
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show")
-            }
-            else{
+                angular.element("#warningMess").modal("show");
+            } else {
                 this.itemmasterdomain.clear();
                 this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
-                this.itemmasterdomain.newQueryExecuted = true
+                this.itemmasterdomain.newQueryExecuted = true;
                 this.itemmasterdomain.modifiedItemMasterRecord = null;
                 // this.itemmasterdomain.clear();
                 this.$state.go( 'app.itemmaster.itemmasterlist' );
             }
-        })
+        });
     }
 
-    convertCheckBoxToValues(queryParam){
-        queryParam.partIsOnHold = (this.itemmasterdomain.queryObj.partIsOnHold == true || this.itemmasterdomain.queryObj.partIsOnHold == false) ? ((this.itemmasterdomain.queryObj.partIsOnHold == true) ? "T" : "F") : undefined
-        queryParam.allowSnSpecialChars = (this.itemmasterdomain.queryObj.allowSnSpecialChars == true || this.itemmasterdomain.queryObj.allowSnSpecialChars == false) ? ((this.itemmasterdomain.queryObj.allowSnSpecialChars == true) ? "T" : "F") : undefined
-        queryParam.traceBySerialNumber = (this.itemmasterdomain.queryObj.traceBySerialNumber == true || this.itemmasterdomain.queryObj.traceBySerialNumber == false) ? ((this.itemmasterdomain.queryObj.traceBySerialNumber == true) ? "T" : "F") : undefined   
-        queryParam.traceByLotCode = (this.itemmasterdomain.queryObj.traceByLotCode == true || this.itemmasterdomain.queryObj.traceByLotCode == false) ? ((this.itemmasterdomain.queryObj.traceByLotCode == true) ? "T" : "F") : undefined   
-        queryParam.traceByDateCode = (this.itemmasterdomain.queryObj.traceByDateCode == true || this.itemmasterdomain.queryObj.traceByDateCode == false) ? ((this.itemmasterdomain.queryObj.traceByDateCode == true) ? "T" : "F") : undefined   
-        queryParam.traceByReceiverNumber = (this.itemmasterdomain.queryObj.traceByReceiverNumber == true || this.itemmasterdomain.queryObj.traceByReceiverNumber == false) ? ((this.itemmasterdomain.queryObj.traceByReceiverNumber == true) ? "T" : "F") : undefined   
-        queryParam.traceByHeatCode = (this.itemmasterdomain.queryObj.traceByHeatCode == true || this.itemmasterdomain.queryObj.traceByHeatCode == false) ? ((this.itemmasterdomain.queryObj.traceByHeatCode == true) ? "T" : "F") : undefined   
-        queryParam.traceByTraceCode = (this.itemmasterdomain.queryObj.traceByTraceCode == true || this.itemmasterdomain.queryObj.traceByTraceCode == false) ? ((this.itemmasterdomain.queryObj.traceByTraceCode == true) ? "T" : "F") : undefined   
-        queryParam.traceByWorkOrder = (this.itemmasterdomain.queryObj.traceByWorkOrder == true || this.itemmasterdomain.queryObj.traceByWorkOrder == false) ? ((this.itemmasterdomain.queryObj.traceByWorkOrder == true) ? "T" : "F") : undefined   
-        queryParam.traceByUid = (this.itemmasterdomain.queryObj.traceByUid == true || this.itemmasterdomain.queryObj.traceByUid == false) ? ((this.itemmasterdomain.queryObj.traceByUid == true) ? "T" : "F") : undefined   
-        queryParam.traceByInventoryItemNumber = (this.itemmasterdomain.queryObj.traceByInventoryItemNumber == true || this.itemmasterdomain.queryObj.traceByInventoryItemNumber == false) ? ((this.itemmasterdomain.queryObj.traceByInventoryItemNumber == true) ? "T" : "F") : undefined
-        queryParam.itemMake = (this.itemmasterdomain.queryObj.itemMake == true || this.itemmasterdomain.queryObj.itemMake == false) ? ((this.itemmasterdomain.queryObj.itemMake == true) ? "T" : "F") : undefined   
-        queryParam.itemBuy = (this.itemmasterdomain.queryObj.itemBuy == true || this.itemmasterdomain.queryObj.itemBuy == false) ? ((this.itemmasterdomain.queryObj.itemBuy == true) ? "T" : "F") : undefined   
-        queryParam.itemCfeGfe = (this.itemmasterdomain.queryObj.itemCfeGfe == true || this.itemmasterdomain.queryObj.itemCfeGfe == false) ? ((this.itemmasterdomain.queryObj.itemCfeGfe == true) ? "T" : "F") : undefined   
-        queryParam.inspRequired = (this.itemmasterdomain.queryObj.inspRequired == true || this.itemmasterdomain.queryObj.inspRequired == false) ? ((this.itemmasterdomain.queryObj.inspRequired == true) ? "T" : "F") : undefined   
-        queryParam.riPlanningRequired = (this.itemmasterdomain.queryObj.riPlanningRequired == true || this.itemmasterdomain.queryObj.riPlanningRequired == false) ? ((this.itemmasterdomain.queryObj.riPlanningRequired == true) ? "T" : "F") : undefined   
-        queryParam.appliesToFracas = (this.itemmasterdomain.queryObj.appliesToFracas == true || this.itemmasterdomain.queryObj.appliesToFracas == false) ? ((this.itemmasterdomain.queryObj.appliesToFracas == true) ? "T" : "F") : undefined   
-        queryParam.configurationRequired = (this.itemmasterdomain.queryObj.configurationRequired == true || this.itemmasterdomain.queryObj.configurationRequired == false) ? ((this.itemmasterdomain.queryObj.configurationRequired == true) ? "T" : "F") : undefined   
-        queryParam.prvntWoCloseOpenIp = (this.itemmasterdomain.queryObj.prvntWoCloseOpenIp == true || this.itemmasterdomain.queryObj.prvntWoCloseOpenIp == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseOpenIp == true) ? "T" : "F") : undefined   
-        queryParam.prvntWoCloseOpenNc = (this.itemmasterdomain.queryObj.prvntWoCloseOpenNc == true || this.itemmasterdomain.queryObj.prvntWoCloseOpenNc == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseOpenNc == true) ? "T" : "F") : undefined   
-        queryParam.prvntWoCloseMissingConfig = (this.itemmasterdomain.queryObj.prvntWoCloseMissingConfig == true || this.itemmasterdomain.queryObj.prvntWoCloseMissingConfig == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseMissingConfig == true) ? "T" : "F") : undefined   
-        queryParam.prvntWoCloseIncompConfig = (this.itemmasterdomain.queryObj.prvntWoCloseIncompConfig == true || this.itemmasterdomain.queryObj.prvntWoCloseIncompConfig == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseIncompConfig == true) ? "T" : "F") : undefined   
-        queryParam.prvntWoCloseDeviceConfig = (this.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig == true || this.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig == true) ? "T" : "F") : undefined   
-        queryParam.prvntWoCloseRoutedQty = (this.itemmasterdomain.queryObj.prvntWoCloseRoutedQty == true || this.itemmasterdomain.queryObj.prvntWoCloseRoutedQty == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseRoutedQty == true) ? "T" : "F") : undefined   
-        queryParam.allowQtyGreaterThanOne = (this.itemmasterdomain.queryObj.allowQtyGreaterThanOne == true || this.itemmasterdomain.queryObj.allowQtyGreaterThanOne == false) ? ((this.itemmasterdomain.queryObj.allowQtyGreaterThanOne == true) ? "T" : "F") : undefined   
-        queryParam.manageByAssetNumber = (this.itemmasterdomain.queryObj.manageByAssetNumber == true || this.itemmasterdomain.queryObj.manageByAssetNumber == false) ? ((this.itemmasterdomain.queryObj.manageByAssetNumber == true) ? "T" : "F") : undefined   
-        queryParam.externallyManaged = (this.itemmasterdomain.queryObj.externallyManaged == true || this.itemmasterdomain.queryObj.externallyManaged == false) ? ((this.itemmasterdomain.queryObj.externallyManaged == true) ? "T" : "F") : undefined   
-        queryParam.serialNumUniqnessPn = (this.itemmasterdomain.queryObj.serialNumUniqnessPn == true || this.itemmasterdomain.queryObj.serialNumUniqnessPn == false) ? ((this.itemmasterdomain.queryObj.serialNumUniqnessPn == true) ? "P" : "") : undefined   
-        queryParam.serialNumUniqnessSn = (this.itemmasterdomain.queryObj.serialNumUniqnessSn == true || this.itemmasterdomain.queryObj.serialNumUniqnessSn == false) ? ((this.itemmasterdomain.queryObj.serialNumUniqnessSn == true) ? "S" : "") : undefined   
-        queryParam.serialNumUniqnessFamily = (this.itemmasterdomain.queryObj.serialNumUniqnessFamily == true || this.itemmasterdomain.queryObj.serialNumUniqnessFamily == false) ? ((this.itemmasterdomain.queryObj.serialNumUniqnessFamily == true) ? "F" : "") : undefined   
+    convertCheckBoxToValues(queryParam) {
+        queryParam.partIsOnHold = (this.itemmasterdomain.queryObj.partIsOnHold == true || this.itemmasterdomain.queryObj.partIsOnHold == false) ? ((this.itemmasterdomain.queryObj.partIsOnHold == true) ? "T" : "F") : undefined;
+        queryParam.allowSnSpecialChars = (this.itemmasterdomain.queryObj.allowSnSpecialChars == true || this.itemmasterdomain.queryObj.allowSnSpecialChars == false) ? ((this.itemmasterdomain.queryObj.allowSnSpecialChars == true) ? "T" : "F") : undefined;
+        queryParam.traceBySerialNumber = (this.itemmasterdomain.queryObj.traceBySerialNumber == true || this.itemmasterdomain.queryObj.traceBySerialNumber == false) ? ((this.itemmasterdomain.queryObj.traceBySerialNumber == true) ? "T" : "F") : undefined;
+        queryParam.traceByLotCode = (this.itemmasterdomain.queryObj.traceByLotCode == true || this.itemmasterdomain.queryObj.traceByLotCode == false) ? ((this.itemmasterdomain.queryObj.traceByLotCode == true) ? "T" : "F") : undefined;
+        queryParam.traceByDateCode = (this.itemmasterdomain.queryObj.traceByDateCode == true || this.itemmasterdomain.queryObj.traceByDateCode == false) ? ((this.itemmasterdomain.queryObj.traceByDateCode == true) ? "T" : "F") : undefined;
+        queryParam.traceByReceiverNumber = (this.itemmasterdomain.queryObj.traceByReceiverNumber == true || this.itemmasterdomain.queryObj.traceByReceiverNumber == false) ? ((this.itemmasterdomain.queryObj.traceByReceiverNumber == true) ? "T" : "F") : undefined;
+        queryParam.traceByHeatCode = (this.itemmasterdomain.queryObj.traceByHeatCode == true || this.itemmasterdomain.queryObj.traceByHeatCode == false) ? ((this.itemmasterdomain.queryObj.traceByHeatCode == true) ? "T" : "F") : undefined;
+        queryParam.traceByTraceCode = (this.itemmasterdomain.queryObj.traceByTraceCode == true || this.itemmasterdomain.queryObj.traceByTraceCode == false) ? ((this.itemmasterdomain.queryObj.traceByTraceCode == true) ? "T" : "F") : undefined;
+        queryParam.traceByWorkOrder = (this.itemmasterdomain.queryObj.traceByWorkOrder == true || this.itemmasterdomain.queryObj.traceByWorkOrder == false) ? ((this.itemmasterdomain.queryObj.traceByWorkOrder == true) ? "T" : "F") : undefined;
+        queryParam.traceByUid = (this.itemmasterdomain.queryObj.traceByUid == true || this.itemmasterdomain.queryObj.traceByUid == false) ? ((this.itemmasterdomain.queryObj.traceByUid == true) ? "T" : "F") : undefined;
+        queryParam.traceByInventoryItemNumber = (this.itemmasterdomain.queryObj.traceByInventoryItemNumber == true || this.itemmasterdomain.queryObj.traceByInventoryItemNumber == false) ? ((this.itemmasterdomain.queryObj.traceByInventoryItemNumber == true) ? "T" : "F") : undefined;
+        queryParam.itemMake = (this.itemmasterdomain.queryObj.itemMake == true || this.itemmasterdomain.queryObj.itemMake == false) ? ((this.itemmasterdomain.queryObj.itemMake == true) ? "T" : "F") : undefined;
+        queryParam.itemBuy = (this.itemmasterdomain.queryObj.itemBuy == true || this.itemmasterdomain.queryObj.itemBuy == false) ? ((this.itemmasterdomain.queryObj.itemBuy == true) ? "T" : "F") : undefined;
+        queryParam.itemCfeGfe = (this.itemmasterdomain.queryObj.itemCfeGfe == true || this.itemmasterdomain.queryObj.itemCfeGfe == false) ? ((this.itemmasterdomain.queryObj.itemCfeGfe == true) ? "T" : "F") : undefined;
+        queryParam.inspRequired = (this.itemmasterdomain.queryObj.inspRequired == true || this.itemmasterdomain.queryObj.inspRequired == false) ? ((this.itemmasterdomain.queryObj.inspRequired == true) ? "T" : "F") : undefined;
+        queryParam.riPlanningRequired = (this.itemmasterdomain.queryObj.riPlanningRequired == true || this.itemmasterdomain.queryObj.riPlanningRequired == false) ? ((this.itemmasterdomain.queryObj.riPlanningRequired == true) ? "T" : "F") : undefined;
+        queryParam.appliesToFracas = (this.itemmasterdomain.queryObj.appliesToFracas == true || this.itemmasterdomain.queryObj.appliesToFracas == false) ? ((this.itemmasterdomain.queryObj.appliesToFracas == true) ? "T" : "F") : undefined;
+        queryParam.configurationRequired = (this.itemmasterdomain.queryObj.configurationRequired == true || this.itemmasterdomain.queryObj.configurationRequired == false) ? ((this.itemmasterdomain.queryObj.configurationRequired == true) ? "T" : "F") : undefined;
+        queryParam.prvntWoCloseOpenIp = (this.itemmasterdomain.queryObj.prvntWoCloseOpenIp == true || this.itemmasterdomain.queryObj.prvntWoCloseOpenIp == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseOpenIp == true) ? "T" : "F") : undefined;
+        queryParam.prvntWoCloseOpenNc = (this.itemmasterdomain.queryObj.prvntWoCloseOpenNc == true || this.itemmasterdomain.queryObj.prvntWoCloseOpenNc == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseOpenNc == true) ? "T" : "F") : undefined;
+        queryParam.prvntWoCloseMissingConfig = (this.itemmasterdomain.queryObj.prvntWoCloseMissingConfig == true || this.itemmasterdomain.queryObj.prvntWoCloseMissingConfig == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseMissingConfig == true) ? "T" : "F") : undefined;
+        queryParam.prvntWoCloseIncompConfig = (this.itemmasterdomain.queryObj.prvntWoCloseIncompConfig == true || this.itemmasterdomain.queryObj.prvntWoCloseIncompConfig == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseIncompConfig == true) ? "T" : "F") : undefined;
+        queryParam.prvntWoCloseDeviceConfig = (this.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig == true || this.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig == true) ? "T" : "F") : undefined;
+        queryParam.prvntWoCloseRoutedQty = (this.itemmasterdomain.queryObj.prvntWoCloseRoutedQty == true || this.itemmasterdomain.queryObj.prvntWoCloseRoutedQty == false) ? ((this.itemmasterdomain.queryObj.prvntWoCloseRoutedQty == true) ? "T" : "F") : undefined;
+        queryParam.allowQtyGreaterThanOne = (this.itemmasterdomain.queryObj.allowQtyGreaterThanOne == true || this.itemmasterdomain.queryObj.allowQtyGreaterThanOne == false) ? ((this.itemmasterdomain.queryObj.allowQtyGreaterThanOne == true) ? "T" : "F") : undefined;
+        queryParam.manageByAssetNumber = (this.itemmasterdomain.queryObj.manageByAssetNumber == true || this.itemmasterdomain.queryObj.manageByAssetNumber == false) ? ((this.itemmasterdomain.queryObj.manageByAssetNumber == true) ? "T" : "F") : undefined;
+        queryParam.externallyManaged = (this.itemmasterdomain.queryObj.externallyManaged == true || this.itemmasterdomain.queryObj.externallyManaged == false) ? ((this.itemmasterdomain.queryObj.externallyManaged == true) ? "T" : "F") : undefined;
+        queryParam.serialNumUniqnessPn = (this.itemmasterdomain.queryObj.serialNumUniqnessPn == true || this.itemmasterdomain.queryObj.serialNumUniqnessPn == false) ? ((this.itemmasterdomain.queryObj.serialNumUniqnessPn == true) ? "P" : "") : undefined;
+        queryParam.serialNumUniqnessSn = (this.itemmasterdomain.queryObj.serialNumUniqnessSn == true || this.itemmasterdomain.queryObj.serialNumUniqnessSn == false) ? ((this.itemmasterdomain.queryObj.serialNumUniqnessSn == true) ? "S" : "") : undefined;
+        queryParam.serialNumUniqnessFamily = (this.itemmasterdomain.queryObj.serialNumUniqnessFamily == true || this.itemmasterdomain.queryObj.serialNumUniqnessFamily == false) ? ((this.itemmasterdomain.queryObj.serialNumUniqnessFamily == true) ? "F" : "") : undefined;
         queryParam.autoGenSnOff = (this.itemmasterdomain.queryObj.autoGenSnOff == true || this.itemmasterdomain.queryObj.autoGenSnOff == false) ? ((this.itemmasterdomain.queryObj.autoGenSnOff == true) ? "O" : "") : undefined   ;
-        queryParam.autoGenSnScreen = (this.itemmasterdomain.queryObj.autoGenSnScreen == true || this.itemmasterdomain.queryObj.autoGenSnScreen == false) ? ((this.itemmasterdomain.queryObj.autoGenSnScreen == true) ? "S" : "") : undefined; 
-        queryParam.autoGenSnInterface = (this.itemmasterdomain.queryObj.autoGenSnInterface == true || this.itemmasterdomain.queryObj.autoGenSnInterface == false) ? ((this.itemmasterdomain.queryObj.autoGenSnInterface == true) ? "I" : "") : undefined; 
-        queryParam.softwareTypeNa = (this.itemmasterdomain.queryObj.softwareTypeNa == true || this.itemmasterdomain.queryObj.softwareTypeNa == false) ? ((this.itemmasterdomain.queryObj.softwareTypeNa == true) ? "N" : "") : undefined  ; 
-        queryParam.softwareTypeCsc = (this.itemmasterdomain.queryObj.softwareTypeCsc == true || this.itemmasterdomain.queryObj.softwareTypeCsc == false) ? ((this.itemmasterdomain.queryObj.softwareTypeCsc == true) ? "C" : "") : undefined;   
-        queryParam.softwareTypeCsci = (this.itemmasterdomain.queryObj.softwareTypeCsci == true || this.itemmasterdomain.queryObj.softwareTypeCsci == false) ? ((this.itemmasterdomain.queryObj.softwareTypeCsci == true) ? "I" : "") : undefined ;  
-        queryParam.itemTypeEng = (this.itemmasterdomain.queryObj.itemTypeEng == true || this.itemmasterdomain.queryObj.itemTypeEng == false) ? ((this.itemmasterdomain.queryObj.itemTypeEng == true) ? "E" : "") : undefined  ; 
-        queryParam.itemTypeManf = (this.itemmasterdomain.queryObj.itemTypeManf == true || this.itemmasterdomain.queryObj.itemTypeManf == false) ? ((this.itemmasterdomain.queryObj.itemTypeManf == true) ? "M" : "") : undefined;   
-        queryParam.itemTypePhantom = (this.itemmasterdomain.queryObj.itemTypePhantom == true || this.itemmasterdomain.queryObj.itemTypePhantom == false) ? ((this.itemmasterdomain.queryObj.itemTypePhantom == true) ? "P" : "") : undefined;   
-        queryParam.itemTypeRepair = (this.itemmasterdomain.queryObj.itemTypeRepair == true || this.itemmasterdomain.queryObj.itemTypeRepair == false) ? ((this.itemmasterdomain.queryObj.itemTypeRepair == true) ? "R" : "") : undefined ;  
-        queryParam.traceByShelfLife = (this.itemmasterdomain.queryObj.traceByShelfLife == true || this.itemmasterdomain.queryObj.traceByShelfLife == false) ? ((this.itemmasterdomain.queryObj.traceByShelfLife == true) ? "T" : "F") : undefined ;  
-        queryParam.timeControlledItem = (this.itemmasterdomain.queryObj.timeControlledItem == true || this.itemmasterdomain.queryObj.timeControlledItem == false) ? ((this.itemmasterdomain.queryObj.timeControlledItem == true) ? "T" : "F") : undefined;   
-        queryParam.softwareRequired = (this.itemmasterdomain.queryObj.softwareRequired == true || this.itemmasterdomain.queryObj.softwareRequired == false) ? ((this.itemmasterdomain.queryObj.softwareRequired == true) ? "T" : "F") : undefined;   
-        queryParam.hazmatControlled = (this.itemmasterdomain.queryObj.hazmatControlled == true || this.itemmasterdomain.queryObj.hazmatControlled == false) ? ((this.itemmasterdomain.queryObj.hazmatControlled == true) ? "T" : "F") : undefined;   
+        queryParam.autoGenSnScreen = (this.itemmasterdomain.queryObj.autoGenSnScreen == true || this.itemmasterdomain.queryObj.autoGenSnScreen == false) ? ((this.itemmasterdomain.queryObj.autoGenSnScreen == true) ? "S" : "") : undefined;
+        queryParam.autoGenSnInterface = (this.itemmasterdomain.queryObj.autoGenSnInterface == true || this.itemmasterdomain.queryObj.autoGenSnInterface == false) ? ((this.itemmasterdomain.queryObj.autoGenSnInterface == true) ? "I" : "") : undefined;
+        queryParam.softwareTypeNa = (this.itemmasterdomain.queryObj.softwareTypeNa == true || this.itemmasterdomain.queryObj.softwareTypeNa == false) ? ((this.itemmasterdomain.queryObj.softwareTypeNa == true) ? "N" : "") : undefined  ;
+        queryParam.softwareTypeCsc = (this.itemmasterdomain.queryObj.softwareTypeCsc == true || this.itemmasterdomain.queryObj.softwareTypeCsc == false) ? ((this.itemmasterdomain.queryObj.softwareTypeCsc == true) ? "C" : "") : undefined;
+        queryParam.softwareTypeCsci = (this.itemmasterdomain.queryObj.softwareTypeCsci == true || this.itemmasterdomain.queryObj.softwareTypeCsci == false) ? ((this.itemmasterdomain.queryObj.softwareTypeCsci == true) ? "I" : "") : undefined ;
+        queryParam.itemTypeEng = (this.itemmasterdomain.queryObj.itemTypeEng == true || this.itemmasterdomain.queryObj.itemTypeEng == false) ? ((this.itemmasterdomain.queryObj.itemTypeEng == true) ? "E" : "") : undefined  ;
+        queryParam.itemTypeManf = (this.itemmasterdomain.queryObj.itemTypeManf == true || this.itemmasterdomain.queryObj.itemTypeManf == false) ? ((this.itemmasterdomain.queryObj.itemTypeManf == true) ? "M" : "") : undefined;
+        queryParam.itemTypePhantom = (this.itemmasterdomain.queryObj.itemTypePhantom == true || this.itemmasterdomain.queryObj.itemTypePhantom == false) ? ((this.itemmasterdomain.queryObj.itemTypePhantom == true) ? "P" : "") : undefined;
+        queryParam.itemTypeRepair = (this.itemmasterdomain.queryObj.itemTypeRepair == true || this.itemmasterdomain.queryObj.itemTypeRepair == false) ? ((this.itemmasterdomain.queryObj.itemTypeRepair == true) ? "R" : "") : undefined ;
+        queryParam.traceByShelfLife = (this.itemmasterdomain.queryObj.traceByShelfLife == true || this.itemmasterdomain.queryObj.traceByShelfLife == false) ? ((this.itemmasterdomain.queryObj.traceByShelfLife == true) ? "T" : "F") : undefined ;
+        queryParam.timeControlledItem = (this.itemmasterdomain.queryObj.timeControlledItem == true || this.itemmasterdomain.queryObj.timeControlledItem == false) ? ((this.itemmasterdomain.queryObj.timeControlledItem == true) ? "T" : "F") : undefined;
+        queryParam.softwareRequired = (this.itemmasterdomain.queryObj.softwareRequired == true || this.itemmasterdomain.queryObj.softwareRequired == false) ? ((this.itemmasterdomain.queryObj.softwareRequired == true) ? "T" : "F") : undefined;
+        queryParam.hazmatControlled = (this.itemmasterdomain.queryObj.hazmatControlled == true || this.itemmasterdomain.queryObj.hazmatControlled == false) ? ((this.itemmasterdomain.queryObj.hazmatControlled == true) ? "T" : "F") : undefined;
         queryParam.cotsItem = (this.itemmasterdomain.queryObj.cotsItem == true || this.itemmasterdomain.queryObj.cotsItem == false) ? ((this.itemmasterdomain.queryObj.cotsItem == true) ? "T" : "F") : undefined;
         queryParam.lineReplaceableUnit = (this.itemmasterdomain.queryObj.lineReplaceableUnit == true || this.itemmasterdomain.queryObj.lineReplaceableUnit == false) ? ((this.itemmasterdomain.queryObj.lineReplaceableUnit == true) ? "T" : "F") : undefined;
-        queryParam.RStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" :"I";
-        queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" :"I";
+        queryParam.RStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
+        queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
     }
 
-    clear(){
+    clear() {
         this.initializeVariables();
     }
 
@@ -279,12 +278,12 @@ class ItemMasterQueryController extends ItemMasterController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.itemmasterdomain.queryObj.partFamily = rowData[0].partNumber;
         }
     }
 
-    partNumberFindFormClickCancel(){
+    partNumberFindFormClickCancel() {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
 
@@ -298,88 +297,86 @@ class ItemMasterQueryController extends ItemMasterController {
     //     this.itemmasterdomain.queryObj.customer = selectedRow[0].customer;
     // }
 
-    openProdGroupFindForm(){
+    openProdGroupFindForm() {
         angular.element('#productGroupQuery').modal('show');
         openProductGroupFindForm( this );
     }
-    
+
     productGroupFindFormGridClickOK ( selectedRow ) {
         angular.element( '#productGroupQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].productGroup){
+        if (selectedRow && selectedRow[0].productGroup) {
             this.itemmasterdomain.queryObj.prodGroup = selectedRow[0].productGroup;
         }
     }
 
-    productGroupFindFormClickCancel(){
+    productGroupFindFormClickCancel() {
         angular.element( '#productGroupQuery' ).modal( 'hide' );
     }
 
-    openProductSubGroupFindForm(){
+    openProductSubGroupFindForm() {
         angular.element("#productSubGroupQuery").modal('show');
         openProductSubGroupFindForm( this );
     }
 
-    productSubGroupFindFormGridClickOK( selectedRow ){
+    productSubGroupFindFormGridClickOK( selectedRow ) {
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].productSubgroup){
+        if (selectedRow && selectedRow[0].productSubgroup) {
             this.itemmasterdomain.queryObj.productSubgroup = selectedRow[0].productSubgroup;
         }
     }
 
-    openRouteFindForm(){
+    openRouteFindForm() {
         angular.element( '#routeCodeQuery' ).modal( 'show' );
         openRouteCodeFindForm( this );
     }
 
-    routeCodeFindFormGridClickOK( selectedRow ){
+    routeCodeFindFormGridClickOK( selectedRow ) {
         angular.element( '#routeCodeQuery' ).modal( 'hide' );
-        if(selectedRow){
+        if (selectedRow) {
             this.itemmasterdomain.queryObj.routeCodeSn = selectedRow.routeCode;
         }
     }
 
-    openPartGroupForm(){
+    openPartGroupForm() {
         angular.element( '#partGroupQuery' ).modal( 'show' );
         openPartGroupFindForm( this );
     }
 
-    partGroupFindFormGridClickOK( selectedRow ){
+    partGroupFindFormGridClickOK( selectedRow ) {
         angular.element( '#partGroupQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].partGroup){
+        if (selectedRow && selectedRow[0].partGroup) {
             this.itemmasterdomain.queryObj.partGroup = selectedRow[0].partGroup;
         }
     }
 
-    openFactoryForm(){
+    openFactoryForm() {
         angular.element( '#factoryQuery' ).modal( 'show' );
         openFactoryFindForm( this );
     }
-    
-    factoryFindFormGridClickOK( selectedRow ){
+
+    factoryFindFormGridClickOK( selectedRow ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].factoryCode){
+        if (selectedRow && selectedRow[0].factoryCode) {
             this.itemmasterdomain.queryObj.factoryCode = selectedRow[0].factoryCode;
         }
     }
 
-    factoryFindFormClickCancel(){
+    factoryFindFormClickCancel() {
         angular.element( '#factoryQuery' ).modal( 'hide' );
     }
 
-    openCommodityCodeFindForm(){
+    openCommodityCodeFindForm() {
         angular.element( '#commodityQuery' ).modal( 'show' );
         openCommodityFindForm( this );
     }
 
-    commodityFindFormGridClickOK(selectedRow){
+    commodityFindFormGridClickOK(selectedRow) {
         angular.element( '#commodityQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].commRefNum){
+        if (selectedRow && selectedRow[0].commRefNum) {
             this.itemMasterRecord.commRefNum = selectedRow[0].commRefNum;
             this.dataChanged();
         }
     }
-
-  
 }
 
 export default ItemMasterQueryController;

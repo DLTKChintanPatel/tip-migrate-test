@@ -1,14 +1,10 @@
-// LINT_TAG B85256AEE55F377F1197AA76BEB04FC3997ED1DC029741EEBB1CA02B8D78915C
+// LINT_TAG 8345734E001DDA3FC0FFB4CDE69C78353D6860798DB54585DF4703AC3EB8D523
 'use strict';
 import $log from 'hlog';
 
 class amSpecificCriteriaService {
     constructor(dataService) {
         this.dataService = dataService;
-    }
-
-    getIpSetup(params) {
-        return this.dataService.getIpSetup(params).then(data => data.data);
     }
 
     queryAmSpecificCriteria(params) {
@@ -28,5 +24,5 @@ class amSpecificCriteriaService {
     }
 }
 
-amSpecificCriteriaService.factory.$inject = ['dataService'];
+amSpecificCriteriaService.factory.$inject = [ 'dataService' ];
 export default amSpecificCriteriaService;

@@ -1,4 +1,4 @@
-// LINT_TAG EF9ECAD55F69CC66EBA3FDF5144E05754EF1C065148E05FB647A977420F423CB
+// LINT_TAG 4CAD64150F69CC27B63CCDF86B169D930B45E6FF5191D10D3602F749330DFF03
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -17,10 +17,10 @@ class ExportLicenseListController extends LoginIdController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.setMenuItemAccess("ACtsExportLicense319");
         this.exportLicenseListGridContainer = 'exportLicenseListGridContainer';
-        this.exportLicenseListGridCanEdit = !this.domain.isScreenReadOnly;
+        this.exportLicenseListGridCanEdit = false;
 
         this.getExportLicenseList();
-        
+
         var self = this;
         if ( self.vari ) {
             self.exportLicenseListGridConfig = self.listGetGridConfig( self );
@@ -58,7 +58,7 @@ class ExportLicenseListController extends LoginIdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'popup'
         };
         gridConfig.export = {
             "enabled": true
@@ -74,14 +74,14 @@ class ExportLicenseListController extends LoginIdController {
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
         };
         gridConfig.onContentReady = ( e ) => {
 
         };
         gridConfig.onSelectionChanged = ( e ) => {
- 
+
         };
         gridConfig.onRowClick = ( e ) => {
 
@@ -95,28 +95,25 @@ class ExportLicenseListController extends LoginIdController {
         return gridConfig;
     }
 
-
-    getExportLicenseList(){
-        if(this.domain.currentSelectedLoginIdRecord) {
+    getExportLicenseList() {
+        if (this.domain.currentSelectedLoginIdRecord) {
             let request = {
-                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
-                "businessUnit": this.userData.businessUnit, 
+                "loginId":            this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit":       this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit
-            }
+            };
 
             this.exportLicenseListService.getLoginIdExportLicenseList(request)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
-                    } 
-                    else{
+                        self.$state.go('error', { "data": data.message });
+                    } else {
                         this.exportLicenseListGridData = data.exportLicenseList;
                     }
-            });
+                });
         }
     }
-  
 }
 
 export default ExportLicenseListController;

@@ -1,12 +1,12 @@
-// LINT_TAG 2A3CE6A2177EE7FD30FC8987D793F88925FBF900051E9106F7E17BE0A97C5A6B
+// LINT_TAG F7D6FA5F819F94C8286F3388589E9C5BD8BA257DF292DBE2C8AD887EC6AB0826
 'use strict';
 import $log from 'hlog';
-import RiSkipLotGeneralController from '../riSkipLotGeneral.controller'
+import RiSkipLotGeneralController from '../riSkipLotGeneral.controller';
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 
 class RiSkipLotGeneralQueryController extends RiSkipLotGeneralController {
     constructor(riSkipLotGeneralQueryService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $location, $timeout, riSkipLotGeneralService, messageDialogBoxService) {
-        super("riSkipLotGeneralQuery", riSkipLotGeneralService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riSkipLotGeneralQuery", riSkipLotGeneralService, dataService, $state, riSkipLotGeneralDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riSkipLotGeneralQueryService = riSkipLotGeneralQueryService;
@@ -24,23 +24,23 @@ class RiSkipLotGeneralQueryController extends RiSkipLotGeneralController {
                 this.springlogout();
             }
         });
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.query = {
         };
     }
 
-    query(){
+    query() {
         $log.info( 'query' );
         let params = {
-            partGroup: this.domain.query.partGroup,
-            skipFrequency: this.domain.query.skipFrequency,
-            overrideDays: this.domain.query.overrideDays,
-            qualLotsReq: this.domain.query.qualLotsReq,
-            rStatus: 'A',
-            businessUnit: this.userData.businessUnit
+            "partGroup":     this.domain.query.partGroup,
+            "skipFrequency": this.domain.query.skipFrequency,
+            "overrideDays":  this.domain.query.overrideDays,
+            "qualLotsReq":   this.domain.query.qualLotsReq,
+            "rstatus":       'A',
+            "businessUnit":  this.userData.businessUnit
         };
         this.riSkipLotGeneralQueryService.getRiSkipLotTmplList( params )
             .then( data => {
@@ -63,13 +63,12 @@ class RiSkipLotGeneralQueryController extends RiSkipLotGeneralController {
         openPartGroupFindForm(this);
     }
 
-    partGroupFindFormGridClickOK( selectedRow ){
+    partGroupFindFormGridClickOK( selectedRow ) {
         angular.element( '#partGroupQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].partGroup){
+        if (selectedRow && selectedRow[0].partGroup) {
             this.domain.query.partGroup = selectedRow[0].partGroup;
         }
     }
-  
 }
 
 export default RiSkipLotGeneralQueryController;

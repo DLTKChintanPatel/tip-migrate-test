@@ -1,4 +1,4 @@
-// LINT_TAG 60E07E5DA9EBC04C17011A15621FECB88B5CDD323E0DFF69411DDEFA3085CE51
+// LINT_TAG 702CDC5763BDFC7B0FCE736D827BE898599D4C7CF09B1450E44C232B052346B1
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -19,7 +19,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -60,10 +60,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if(this.ipcommoncriteriadomain.doCreateNew) {
+            if (this.ipcommoncriteriadomain.doCreateNew) {
                 this.createNewCrit();
             } else {
-                this.loadDataOnScreen();    
+                this.loadDataOnScreen();
             }
         } );
 
@@ -155,7 +155,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
-            this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             // this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
             // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
@@ -287,7 +286,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F"
+            this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
@@ -330,6 +329,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.methodElementArrayList = [];
         this.levelList = [];
         this.inspectionLevelList = [];
+        this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
             if ( data.message ) {
@@ -346,6 +346,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
         } );
@@ -402,6 +403,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataChanged();
     }
 
+    /*eslint-disable*/
     dependentListPopulateDefault () {
         // dependent on planCode and classification
         let cls = this.critRecord.classification;
@@ -430,7 +432,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     default:
                         break;
                 }
-
                 this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             case "Z14":
@@ -441,7 +442,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 break;
         }
     }
-
+    /*eslint-enable*/
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
@@ -550,8 +551,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    for(let item of data.aqlSampleList) {
-                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                    for (let item of data.aqlSampleList) {
+                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
@@ -693,14 +694,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         // this.critRecord.dateExpires = null;
         // this.dateExpires = null;
         this.critRecord.critDate = null;
-        this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         //$( "#instructionsMemo" ).html( "" );
         this.critRecord.instText = "";
-        this.emptyDescriptionFields()
+        this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -955,11 +955,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         return gridConfig;
     }
 
-    emptyDescriptionFields(){
+    emptyDescriptionFields() {
         this.methodDesc = "";
         this.classificationCodeDesc = "";
         this.skillLevelDesc = "";
-        this.inspectionLevelDesc ="";
+        this.inspectionLevelDesc = "";
     }
 
     cleanup ( eventType, event ) {
@@ -995,22 +995,23 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
 
-    instTextEdited(){
+    instTextEdited() {
         this.critRecord.isInstTextRevised = 'T';
         this.dataChanged();
     }
 
-    toggleSpcCriteria(){
+    toggleSpcCriteria() {
         angular.element("#specCriteriaSpcCritModal").modal("show");
     }
 
-    createSpcCriteria(){
+    createSpcCriteria() {
         this.critRecord.spcCritSn = -1;
         this.dataChanged();
     }
@@ -1018,12 +1019,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownSn": fieldData,
+                "drilldownSn":    fieldData,
                 "drilldownValue": "COM",
-                "businessUnit": this.userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
         }
     }
 }

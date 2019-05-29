@@ -1,9 +1,10 @@
-// LINT_TAG E80AC7CF3226EAA8AA130D91232E139830AB4FB03452A6AB26418FE1226410DC
+// LINT_TAG 7CAE4EF33F51C906C8B86695FD1E3BCD0463715577A9474F5AAA2C641A96F09A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class DataSegmentDetailController extends DataSegmentController {
     constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, messageDialogBoxService) {
@@ -20,13 +21,13 @@ class DataSegmentDetailController extends DataSegmentController {
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
         this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
-        this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME; 
+        this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
         this.submitData = {};
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
-        this.methods = ['%', 'F'];
-        this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE }
+        this.methods = [ '%', 'F' ];
+        this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
         this.methodDesc = '';
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
@@ -60,30 +61,30 @@ class DataSegmentDetailController extends DataSegmentController {
         };
     }
 
-    getListInvItemNumberGridConfig(self){
+    getListInvItemNumberGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.dataSegmentDetailService.getInvItemNumberGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-       
+
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
-        
+
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
-            if(self.invItemNumberGridData.length > 0){
+            if (self.invItemNumberGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.currentInvItemNumberSelectedRecord;
-                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else{
+                } else {
                     e.component.selectRows(this.currentInvItemNumberSelectedRecord, false);
                 }
             }
@@ -99,31 +100,30 @@ class DataSegmentDetailController extends DataSegmentController {
         return gridConfig;
     }
 
-    getInvItemNumberGridDataList(){
+    getInvItemNumberGridDataList() {
         let params = {
-            inventoryItemNumber: this.submitData.invItemNumber,
-            businessUnit: this.userData.businessUnit
+            "inventoryItemNumber": this.submitData.invItemNumber,
+            "businessUnit":        this.userData.businessUnit
         };
         this.dataSegmentDetailService.getInventoryItemNumberRecords(params).then(result => {
-            if(result.message){
+            if (result.message) {
                 let msg = result.message;
                 let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if(this.objectIsEmpty(result.inventoryRecords)){
+            } else if (this.objectIsEmpty(result.inventoryRecords)) {
                 this.showWarningMessage(this.vari[0].PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else{
+            } else {
                 this.invItemNumberGridData = result.inventoryRecords;
             }
             this.clearInventoryItemNumber();
         });
-        
     }
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
-    clearInventoryItemNumber(){
+    clearInventoryItemNumber() {
         this.submitData.invItemNumber = '';
     }
 
@@ -152,7 +152,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.screenIsViewOnly = true;
         if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
-        } 
+        }
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
@@ -179,7 +179,6 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToCH = ((this.domain.currentSelectedDataSegment.appliesToCH == true || this.domain.currentSelectedDataSegment.appliesToCH == 'T') ? true : false);
             this.segmentRecord.appliesToRI = ((this.domain.currentSelectedDataSegment.appliesToRI == true || this.domain.currentSelectedDataSegment.appliesToRI == 'T') ? true : false);
             this.segmentRecord.appliesToIP = ((this.domain.currentSelectedDataSegment.appliesToIP == true || this.domain.currentSelectedDataSegment.appliesToIP == 'T') ? true : false);
-            
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
             this.updatePreviewElement();
@@ -206,9 +205,10 @@ class DataSegmentDetailController extends DataSegmentController {
                 Badri 04/14 : Temporary solution to prevent the bad preview of radio group
                 till an engineer addresses it.
             */
-            if ('radiogroup' != this.previewElement.elementType) { 
+            if ('radiogroup' != this.previewElement.elementType) {
                 this.customDataCaptureView.push(this.previewElement);
             }
+            this.loadPieceLevelDataCaptureGrid();
         }
     }
 
@@ -228,6 +228,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToCH = false;
         this.segmentRecord.appliesToRI = false;
         this.segmentRecord.appliesToIP = false;
+        this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
     }
@@ -244,8 +245,8 @@ class DataSegmentDetailController extends DataSegmentController {
     deleteCustomElement(confirm) {
         let params = {
             "guiElementsPk": this.segmentRecord.guiElementsPk,
-            "loginId": this.userData.loginId,
-            "businessUnit": this.segmentRecord.businessUnit
+            "loginId":       this.userData.loginId,
+            "businessUnit":  this.userData.businessUnit
         };
         if (confirm) {
             this.dataSegmentService.deleteCustomElement(params).then(data => {
@@ -330,15 +331,25 @@ class DataSegmentDetailController extends DataSegmentController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         if (data.message == 'INVALID_SFE_CRIT_CODE') {
-                            setTimeout(() => { $('#label').focus(); }, 0);
+                            setTimeout(() => {
+                                $('#label').focus();
+                            }, 0);
                         } else if (data.message == 'INVALID_MINIMUM') {
-                            setTimeout(() => { $('#spcMinimum').focus(); }, 0);
+                            setTimeout(() => {
+                                $('#spcMinimum').focus();
+                            }, 0);
                         } else if (data.message == 'INVALID_TARGET') {
-                            setTimeout(() => { $('#spcTarget').focus(); }, 0);
+                            setTimeout(() => {
+                                $('#spcTarget').focus();
+                            }, 0);
                         } else if (data.message == 'INVALID_MAXIMUM') {
-                            setTimeout(() => { $('#spcMaximum').focus(); }, 0);
+                            setTimeout(() => {
+                                $('#spcMaximum').focus();
+                            }, 0);
                         } else if (data.message == 'INVALID_SAMPLE_SIZE') {
-                            setTimeout(() => { $('#spcSampleSize').focus(); }, 0);
+                            setTimeout(() => {
+                                $('#spcSampleSize').focus();
+                            }, 0);
                         }
                     });
                 } else {
@@ -365,6 +376,53 @@ class DataSegmentDetailController extends DataSegmentController {
         }
     }
 
+    loadPieceLevelDataCaptureGrid() {
+        this.pieceLevelElementsGridData = [];
+        this.pieceLevelDataCaptureGridContainer = "pieceLevelDataCaptureGridContainer";
+        this.pieceLevelElementsGridCanEdit = false;
+        this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+        let gridInstance = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+        if (gridInstance) {
+            gridInstance.option("columns", this.pieceLevelElementsGridConfig.columns);
+        }
+    }
+
+    getPieceLevelElementsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.generateColumnsFromElements();
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        gridConfig['height'] = 100;
+        return gridConfig;
+    }
+
+    generateColumnsFromElements() {
+        let customDataCaptureView = this.customDataCaptureView;
+        let columns = [
+            {
+                "alignment":       'center',
+                "dataField":       'serialNum',
+                "allowReordering": false,
+                "caption":         this.vari[0].PIECE
+            }
+        ];
+        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                let column = {
+                    "alignment": 'center',
+                    "dataField": customDataCaptureView[i].elementId,
+                    "caption":   customDataCaptureView[i].label,
+                };
+                columns.push(column);
+            }
+        }
+        return columns;
+    }
+
     continueCreateOrUpdateCustomElement() {
         let newElement = {};
         newElement.moduleName = "SN";
@@ -385,7 +443,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToCH = ((this.segmentRecord.appliesToCH == true || this.segmentRecord.appliesToCH == 'T') ? 'T' : 'F');
         newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
         newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
-
+        newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start
@@ -458,11 +516,30 @@ class DataSegmentDetailController extends DataSegmentController {
         });
     }
 
+    canChangeDataCaptureLevel() {
+        return !(this.segmentRecord.appliesToOperation != true ||
+                                this.segmentRecord.appliesToAM == true ||
+                                this.segmentRecord.appliesToDM == true ||
+                                this.segmentRecord.appliesToGT == true ||
+                                this.segmentRecord.appliesToSN == true ||
+                                this.segmentRecord.appliesToCA == true ||
+                                this.segmentRecord.appliesToNC == true ||
+                                this.segmentRecord.appliesToCH == true ||
+                                this.segmentRecord.appliesToRI == true ||
+                                this.segmentRecord.appliesToIP == true ||
+                                this.selectedElementType.id == 'textarea' ||
+                                this.selectedElementType.id == 'attachmentbarWithTextarea' ||
+                                this.selectedElementType.id == 'timeControlled' ||
+                                this.selectedElementType.id == 'sectionHeader' ||
+                                this.selectedElementType.id == 'radiogroup' ||
+                                this.selectedElementType.id == 'spcDataEntry');
+    }
+
     openAuditTrailModal() {
         this.dataSegmentHistoryGridConfig = this.auditTrailGridConfig();
         let params = {
-            elementId: this.segmentRecord.elementId
-        }
+            "elementId": this.segmentRecord.elementId
+        };
         this.dataSegmentHistoryData = [];
         this.dataSegmentDetailService.customElementAuditTrail(params).then(data => {
             let message = data.message;
@@ -494,8 +571,16 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.stateStoring = initGridStateStoring(self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
+    }
+
+    openInventoryItemNumberFindForm() {
+        openInventoryItemNumberFindForm(this);
+    }
+
+    selectInventoryItemNumberFind(data) {
+        this.submitData.invItemNumber = data.inventoryItemNumber;
     }
 
     cleanup(eventType, event) {
@@ -525,8 +610,6 @@ class DataSegmentDetailController extends DataSegmentController {
         }
         return doLogout;
     }
-
-
 }
 
 export default DataSegmentDetailController;

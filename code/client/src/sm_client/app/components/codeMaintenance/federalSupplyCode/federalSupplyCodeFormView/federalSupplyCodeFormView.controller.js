@@ -1,10 +1,10 @@
-// LINT_TAG 92691A574BB3C9ACFF181FDEEA8877321013F34A7312A8CE1DF6582AC097C570
+// LINT_TAG DD57959ABCCA2CDC2D7B1A0793F5E5C8CDEB81FC00BAA10514B224230036C8C6
 'use strict';
-import FederalSupplyCodeController from '../federalSupplyCode.controller'
+import FederalSupplyCodeController from '../federalSupplyCode.controller';
 
 class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
     constructor(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, $location, $timeout, federalsupplycodeservice) {
-        super(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope)
+        super(federalSupplyCodeFormViewService, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,14 +16,14 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
         }
 
         let self = this;
@@ -32,13 +32,15 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.fedSupplyCode && self.record.fedSupplyCode != ""){
+            if (self.record.fedSupplyCode && self.record.fedSupplyCode != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_FEDERAL_SUPPLY_CODE;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#fedSupplyCode').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#fedSupplyCode').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
             }
         } );
@@ -48,15 +50,15 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                fedSupplyCode: self.userData.fedSupplyCode,
-                fedSupplyCodeDesc: self.userData.fedSupplyCodeDesc,
-                businessUnit: self.userData.businessUnit
-             }
+                "fedSupplyCode":     self.userData.fedSupplyCode,
+                "fedSupplyCodeDesc": self.userData.fedSupplyCodeDesc,
+                "businessUnit":      self.userData.businessUnit
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -71,7 +73,7 @@ class FederalSupplyCodeFormViewController extends FederalSupplyCodeController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }

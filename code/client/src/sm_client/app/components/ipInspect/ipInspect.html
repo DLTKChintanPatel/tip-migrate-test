@@ -1,40 +1,44 @@
 <div class="row">
-    <h4 class="header-contents" style="margin: 0px;">
-        <div class="hidden-xs" style="display: inline-block;">
-            <span><i class="glyphicon glyphicon-remove-circle"></i></span>
-        </div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
-
-        <div class="pull-right">
-            <!-- <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
-                {{ vm.vari[0].INITIATE }}
-            </button> -->
-            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
-                <i class="glyphicon glyphicon-step-backward noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.prevIP()">
-                <i class="glyphicon glyphicon-backward noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.nextIP()">
-                <i class="glyphicon glyphicon-forward noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.lastIP()">
-                <i class="glyphicon glyphicon-step-forward noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
-                <i class="glyphicon glyphicon-plus noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
-                <i class="glyphicon glyphicon-ok noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
-                <i class="glyphicon glyphicon-remove noMargin"></i>
-            </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' " ng-click="vm.reverseIP()">
-                {{ vm.vari[0].REVERSE }}
-            </button>
-        </div>
-    </h4>
+    <div class="col-md-12">
+        <h4 class="header-contents" style="margin: 0px;">
+            <div class="hidden-xs" style="display: inline-block;">
+                <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+            </div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}
+                : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
+        
+            <div class="pull-right">
+                <!-- <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
+                        {{ vm.vari[0].INITIATE }}
+                    </button> -->
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.prevIP()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.nextIP()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.lastIP()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
+                    ng-click="vm.reverseIP()">
+                    {{ vm.vari[0].REVERSE }}
+                </button>
+            </div>
+        </h4>
+    </div>
 </div>
 
 <div class="row">

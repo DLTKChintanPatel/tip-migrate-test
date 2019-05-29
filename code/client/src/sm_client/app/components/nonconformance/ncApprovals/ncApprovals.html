@@ -29,7 +29,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                 </div>
             </div>
             <div class="row">
@@ -53,7 +53,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12">
-                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -222,6 +222,28 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- loginIdModal model -->
+<div class="modal" id="forceLoginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" ng-click="vm.forceLoginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

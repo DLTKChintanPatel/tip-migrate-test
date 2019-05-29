@@ -1,4 +1,4 @@
-// LINT_TAG FE17472D93CBFE6DCA3501D9054E2007997590784CE4C6CA2A358669E58E3295
+// LINT_TAG B76EAA2566EA272459978676519B2A00B6227C222191124B8FC8EDB6A3FD44D1
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -319,6 +319,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             "llComponentReleaseDate":     null,
             "llComponentRelease":         'T',
             "llComponentLnNumber":        0,
+            "businessUnit":               this.userData.businessUnit,
             "traceByInventoryItemNumber": 'F'
         };
         this.domain.traceableBOMLowerRelGridData.push(newRecord);

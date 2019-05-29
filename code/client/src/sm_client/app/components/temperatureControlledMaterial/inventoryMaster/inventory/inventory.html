@@ -33,13 +33,14 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vm.vari[0].STORAGE_LOCATION}}</label>
+                <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
                 <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input id="toolNumInput" ng-disabled="vm.disableEditRecord()"
                        ng-change="vm.dataChanged()" class="form-control" type="text" ng-model="vm.record.toolNum"
                        style="width:80%"><span
+                ng-hide="vm.disableEditRecord()"
                 ng-click="vm.openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -53,10 +54,11 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" id="poNumberInput"
+                <input ng-disabled="vm.disableEditRecord()" id="poNumberInput"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.poNumber"
                        style="width:80%"><span
+                ng-hide="vm.disableEditRecord()"
                 ng-click="vm.openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -68,7 +70,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" class="form-control"
+                <input ng-disabled="vm.disableEditRecord()" class="form-control"
                        ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
                        style="width:80%">
             </div>
@@ -79,7 +81,7 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input ng-disabled="vm.disableEditRecord()"
                        class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
                        style="width:80%">
             </div>
@@ -91,9 +93,11 @@
                 <label>{{vm.vari[0].INVENTORY_STATUS}}</label>
             </div>
             <div class="row">
-                <input class="form-control" type="text" ng-model="vm.record.inventoryStatus"
-                       ng-disabled="vm.disableField()"
-                       style="width:80%">
+                <input class="form-control" ng-if="!vm.domain.newRecord" type="text" ng-model="vm.record.inventoryStatus"
+                    ng-disabled="vm.disableField()"
+                    style="width:80%">
+                <select ng-if="vm.domain.newRecord" class="form-control" style="width:80%" ng-model="vm.record.inventoryStatus" ng-options="x for x in vm.domain.activeStatuses" ng-disabled="vm.disableField()">
+                </select>    
             </div>
         </div>
         <div class="col-xs-4">
@@ -145,95 +149,97 @@
         </div>
     </div>
 </div>
-<div class="container-fluid" style="padding-right:0px; padding-left:40px; border:1px solid black">
-    <div class="row">
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].PART_NUMBER}}</label>
+<fieldset class="scheduler-border" style="padding-right:0px; padding-left:40px; border:1px solid black">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partNumber"
+                        style="width:80%">
+                </div>
             </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partNumber"
-                       style="width:80%">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partDesc"
+                        style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].BUYER}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partBuyer"
+                        style="width:80%">
+                </div>
             </div>
         </div>
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].DESCRIPTION}}</label>
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].PLANNER}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" type="text" ng-disabled="true" ng-model="vm.record.partPlanner"
+                        style="width:80%">
+                </div>
             </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partDesc"
-                       style="width:80%">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].SHELF_LIFE_DAYS}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.shelfLife"
+                        style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].ROOM_LIFE_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeMinutes"
+                        style="width:80%">
+                </div>
             </div>
         </div>
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].BUYER}}</label>
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].REQUALIFICATION_LIMIT}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" ng-disabled="!vm.domain.newRecord" type="number"
+                        ng-model="vm.record.requalificationLimit" style="width:80%">
+                </div>
             </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partBuyer"
-                       style="width:80%">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.mslLevel"
+                        style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{vm.vari[0].MSDS_NUMBER}}</label>
+                </div>
+                <div class="row">
+                    <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.msdsNumber"
+                        style="width:80%">
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].PLANNER}}</label>
-            </div>
-            <div class="row">
-                <input class="form-control" type="text" ng-disabled="true" ng-model="vm.record.partPlanner"
-                       style="width:80%">
-            </div>
-        </div>
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].SHELF_LIFE_DAYS}}</label>
-            </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.shelfLife"
-                       style="width:80%">
-            </div>
-        </div>
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].ROOM_LIFE_HOURS}}</label>
-            </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="number" ng-model="vm.record.roomLifeHours"
-                       style="width:80%">
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].REQUALIFICATION_LIMIT}}</label>
-            </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" ng-disabled="!vm.domain.newRecord" type="number"
-                       ng-model="vm.record.requalificationLimit" style="width:80%">
-            </div>
-        </div>
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
-            </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.mslLevel"
-                       style="width:80%">
-            </div>
-        </div>
-        <div class="col-xs-4">
-            <div class="row">
-                <label>{{vm.vari[0].MSDS_NUMBER}}</label>
-            </div>
-            <div class="row">
-                <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.msdsNumber"
-                       style="width:80%">
-            </div>
-        </div>
-    </div>
-</div>
+</fieldset>
 <div class="container">
     <div class="row">
         <div class="col-xs-4">
@@ -241,8 +247,8 @@
                 <label>{{vm.vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate()" type="date" ng-model="vm.record.shelfLifeExpirationDate"
-                       style="width:80%">
+                <input class="form-control" ng-disabled="!vm.allowShelfLifeExpirationDate() || vm.disableEditRecord()" type="date" ng-model="vm.record.shelfLifeExpirationDate"
+                       ng-change="vm.dataChanged()" style="width:80%">
             </div>
         </div>
         <div class="col-xs-4">
@@ -272,7 +278,7 @@
             </div>
             <div class="row">
                 <input capitalize="true"
-                       ng-disabled="vm.disableField()"
+                       ng-disabled="true"
                        class="form-control" type="text"
                        ng-model="vm.record.receiverNumber" style="width:80%">
             </div>
@@ -311,7 +317,7 @@
                 <label>{{vm.vari[0].CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input capitalize="true" ng-disabled="vm.disableEditRecord()"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.certificateNumber"
                        style="width:80%">
@@ -322,9 +328,20 @@
                 <label>{{vm.vari[0].PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" ng-disabled="vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'"
+                <input capitalize="true" ng-disabled="vm.disableEditRecord()"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.preReleaseNumber"
+                       style="width:80%">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vm.vari[0].STATUS_CHANGED_BY}}</label>
+            </div>
+            <div class="row">
+                <input capitalize="true" ng-disabled="true"
+                       ng-change="vm.dataChanged()" class="form-control" type="text"
+                       ng-model="vm.record.receivedBy"
                        style="width:80%">
             </div>
         </div>
@@ -336,7 +353,7 @@
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                <div id="inventoryMasterMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true"
+                <div id="inventoryTabMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="{{vm.disableEditRecord() ? 'false':'true'}}"
                      class="form-control input-md"
                      style="overflow:auto;resize:both;height:300px;"></div>
                 <attachmentbar class="dropup" settings="vm.inventoryMasterAttachSettings"
@@ -352,7 +369,7 @@
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.dateRevised"
+                <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDateDetailed(vm.record.dateRevised)"
                        style="width:80%">
             </div>
         </div>
@@ -362,7 +379,10 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revisedBy"
-                       style="width:80%">
+                       style="width:80%"><span
+                       ng-click="vm.viewInfoDrilldown()"
+                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                       class="form-control-feedback"><i class="glyphicon glyphicon-question-sign"></i></span>
             </div>
         </div>
         <div class="col-xs-4">

@@ -1,4 +1,4 @@
-// LINT_TAG 7CAAEBF14051711418D3DA6F9E4D0677DD799C56E2626146A813743CAB0C6CF2
+// LINT_TAG B7DC4076DDD0836535E1548BC899056A6BDF6D40ECEEE7DCE62C093A98568C66
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -41,7 +41,6 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     triggerSave() {
@@ -49,14 +48,14 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
     }
     saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            toolCriticalityCode: record.toolCriticalityCode,
-            toolCriticalityDesc: record.toolCriticalityDesc,
-            priority: record.priority,
-            status: "A",
-            isDefault: record.isDefault
-        }
+            "isNew":               this.domain.newRecord,
+            "businessUnit":        this.userData.businessUnit,
+            "toolCriticalityCode": record.toolCriticalityCode,
+            "toolCriticalityDesc": record.toolCriticalityDesc,
+            "priority":            record.priority,
+            "status":              "A",
+            "isDefault":           record.isDefault
+        };
         this.saveUpdateAssetCriticality(params)
             .then(data => {
                 $log.info('saveUpdateAssetCriticality: ', data);
@@ -69,10 +68,14 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolCriticalityDesc = data.toolCriticalityDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised = data.dateRevised;
                     }
-                    this.domain.currentSelectedRecord = this.domain.currentSelectedRecord? this.domain.currentSelectedRecord : {};
+                    this.domain.currentSelectedRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
                     this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
                     this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
+                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
 
                     this.domain.currentSelectedRecord.isDefault = data.isDefault == "T" ? "T" : "F";
                     //this.domain.currentSelectedRecord.isDefault = data.isDefault;
@@ -97,7 +100,6 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewSegment() {
@@ -112,18 +114,16 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
     }
 
     deleteSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolCriticalityCode: this.domain.currentSelectedRecord.toolCriticalityCode,
-            toolCriticalityDesc: this.domain.currentSelectedRecord.toolCriticalityDesc,
-            status: "I",
-            isDefault: this.domain.currentSelectedRecord.isDefault,
-            priority: this.domain.currentSelectedRecord.priority,
+            "isNew":               false,
+            "businessUnit":        this.userData.businessUnit,
+            "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
+            "status":              "I",
+            "isDefault":           this.domain.currentSelectedRecord.isDefault,
+            "priority":            this.domain.currentSelectedRecord.priority,
 
-        }
-
+        };
 
         this.deleteAssetCriticality(params)
             .then(data => {
@@ -153,20 +153,20 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
 
     reactivateSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolCriticalityCode: this.domain.currentSelectedRecord.toolCriticalityCode,
-            toolCriticalityDesc: this.domain.currentSelectedRecord.toolCriticalityDesc,
-            status: "A",
-            isDefault: this.domain.currentSelectedRecord.isDefault,
-            priority: this.domain.currentSelectedRecord.priority,
-        }
+            "isNew":               false,
+            "businessUnit":        this.userData.businessUnit,
+            "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
+            "status":              "A",
+            "isDefault":           this.domain.currentSelectedRecord.isDefault,
+            "priority":            this.domain.currentSelectedRecord.priority,
+        };
 
         this.deleteAssetCriticality(params)
             .then(data => {
                 $log.info('deleteCriticalitycode: ', data);
                 // if ( data.data.message )
-                if (1 === 0) {
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessAssetCriticality').modal('show');
                 } else {

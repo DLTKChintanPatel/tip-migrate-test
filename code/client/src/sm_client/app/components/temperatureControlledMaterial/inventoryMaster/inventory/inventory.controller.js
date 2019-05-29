@@ -1,8 +1,9 @@
-// LINT_TAG 21093AFC0259A1216AE6653890ADF77F090F5A8565F21F7AB9E1FB1A7486DF9C
+// LINT_TAG 14D85ECCCA214FFBDDF24324520D8146A1CD88416C70D1C22486DE802A18D99D
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
+import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -26,8 +27,11 @@ class inventoryController extends InventoryMasterController {
             self.memoEdited = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
+            self.record.inventoryStatus = this.domain.defaultForNewStatus;
             self.record.requalificationPerformed = 0;
             self.record.revision = 1;
+            self.record.revisedBy = this.userData.loginId;
+            self.record.dateRevised = null;
         } else {
             self.record = angular.copy(this.domain.currentSelectedIM);
             self.formatForUi(self.record);
@@ -37,6 +41,7 @@ class inventoryController extends InventoryMasterController {
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
+            this.setAttachmentConfig();
             if (this.domain.newRecord) {
                 self.record = {};
                 self.memoText = '';
@@ -45,10 +50,17 @@ class inventoryController extends InventoryMasterController {
                 self.record.receivedBy = this.userData.loginId;
                 self.record.requalificationPerformed = 0;
                 self.record.revision = 1;
+                self.record.revisedBy = this.userData.loginId;
+                self.record.inventoryStatus = this.domain.defaultForNewStatus;
+                self.inventoryMasterAttachSettings.attachmentGrp = 0;
+                self.record.dateRevised = null;
             } else {
                 self.record = angular.copy(this.domain.currentSelectedIM);
                 self.formatForUi(self.record);
                 self.getMemoText();
+                if (self.inventoryMasterAttachSettings) {
+                    self.inventoryMasterAttachSettings.attachmentGrp = self.record.attachmentGrp;
+                }
 
                 self.updateQRImage(this.domain.currentSelectedIM);
             }
@@ -66,11 +78,15 @@ class inventoryController extends InventoryMasterController {
             self.saveData();
         });
 
+        $scope.$on('COMMENT_UPDATED', function(event) {
+            self.memoText = self.domain.changeStatusComment;
+        });
+
         this.setAttachmentConfig();
     }
 
     disableField() {
-        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T';
+        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly;
     }
 
     showToolNumAsterisk() {
@@ -78,7 +94,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     allowShelfLifeExpirationDate() {
-        return this.domain.imSetup.allowShelfLifeExpirationEntry === 'T';
+        return this.domain.imSetup.allowShelfLifeExpirationEntry == 'T';
     }
 
     getMemoText() {
@@ -96,12 +112,28 @@ class inventoryController extends InventoryMasterController {
                         this.scope.$emit('SET_WARNING_MESS', data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.memoText = data.data.memoHtml;
+                        this.timeout(()=>{
+                            this.memoText = data.data.memoHtml;
+                        });
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
         } else {
             this.memoText = '';
+        }
+    }
+
+    viewInfoDrilldown() {
+        let caption = this.vari[0].LOGIN_ID;
+        let type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+        let value = this.record.revisedBy;
+        if (!this.isNullOrEmpty(value) && type != null) {
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   this.record.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
         }
     }
 
@@ -124,8 +156,20 @@ class inventoryController extends InventoryMasterController {
                 self.record.roomLifeMinutes = data.data.roomLifeMinutes;
                 self.record.requalificationLimit = data.data.requalificationLimit;
                 self.record.shelfLifeWarningDays = data.data.shelfLifeWarningDays;
+                self.record.mslLevel = data.data.mslLevel;
                 if (self.record.shelfLifeWarningDays) {
                     self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
+                }
+                if (self.record.shelfLife) {
+                    self.record.shelfLifeExpirationDate = new Date();
+                    self.record.shelfLifeExpirationDate.setDate(self.record.shelfLifeExpirationDate.getDate() + self.record.shelfLife);
+                } else {
+                    self.record.shelfLifeExpirationDate = "";
+                }
+                if (self.record.roomLifeMinutes) {
+                    self.record.remainingRoomMinutes = self.record.roomLifeMinutes;
+                } else {
+                    self.record.remainingRoomMinutes = "";
                 }
             });
 
@@ -148,7 +192,7 @@ class inventoryController extends InventoryMasterController {
 
     setAttachmentConfig() {
         this.inventoryMasterAttachSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly,
+            'isViewOnly':          this.disableEditRecord(),
             'moduleType':          'TCM',
             'canInsertAttachment': true,
             'maxAttachmentSize':   1,
@@ -160,6 +204,11 @@ class inventoryController extends InventoryMasterController {
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
+        $('#inventoryTabMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
+    }
+
+    disableEditRecord() {
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
     }
 
     saveInventoryMasterAttachments(attachmentGrp) {
@@ -177,7 +226,7 @@ class inventoryController extends InventoryMasterController {
 
         let params = {
             "inventory": {
-                "inventoryItemNumber": this.record.lotCode + '/' + this.record.container,
+                "inventoryItemNumber": this.domain.newRecord ? this.record.lotCode + '/' + this.record.container : this.record.inventoryItemNumber,
                 ...this.record,
                 "rStatus":             this.domain.newRecord ? 'A' : this.record.rStatus,
             },
@@ -202,7 +251,7 @@ class inventoryController extends InventoryMasterController {
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
-                            data.data.inventory = Object.assign(data.data.inventory, self.record);
+                            data.data.inventory = Object.assign(self.record, data.data.inventory);
                             self.domain.currentSelectedIM = data.data.inventory;
                             let index = self.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == self.domain.currentSelectedIM.inventoryItemNumber);
                             if (self.domain.addCol.showLine.val) {
@@ -220,14 +269,21 @@ class inventoryController extends InventoryMasterController {
                                 }
                             }
                             self.clearFlags();
+                            this.domain.allInventoryStatusList.forEach(row => {
+                                if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
+                                    self.domain.currentSelectedIM.statusType = row.status;
+                                }
+                            });
                             self.record = angular.copy(self.domain.currentSelectedIM);
                             self.formatForUi(self.record);
                             self.updateQRImage(self.domain.currentSelectedIM);
                         }
                     });
                 } else {
-                    let warningMessage = validationData.warningMessage;
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (validationData.warningMessage) {
+                        let warningMessage = validationData.warningMessage;
+                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                     angular.element(validationData.focusElement).focus();
                 }
             });
@@ -242,10 +298,6 @@ class inventoryController extends InventoryMasterController {
         const self = this;
         if (record.shelfLifeWarningDays) {
             record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
-        }
-
-        if (record.roomLifeMinutes) {
-            record.roomLifeHours = record.roomLifeMinutes / 60;
         }
 
         if (typeof record.dateOfInventory === 'string') {
@@ -296,27 +348,30 @@ class inventoryController extends InventoryMasterController {
                 this.dataService.validatePoData(poValidationParam)
                     .then(data => {
                         if (data.data.validData === true) {
-                            resolve({ "data": true });
+                            return self.dataService.toolNumLookUp({
+                                "toolNum":      inventory.toolNum,
+                                "businessUnit": self.userData.businessUnit
+                            });
                         } else {
                             let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                             resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
                         }
-                        return self.dataService.toolNumLookUp({
-                            "toolNum":      inventory.toolNum,
-                            "businessUnit": self.userData.businessUnit
-                        });
                     })
                     .then(data => {
                         if (data.data.valid === false) {
                             if (self.domain.imSetup.toolNumValidate === 'V') {
-                                let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
+                                let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
                                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
+                            } else if (self.domain.imSetup.toolNumValidate === 'O') {
+                                resolve({ "data": true });
                             } else {
                                 let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             resolve({ "data": true });
+                                        } else {
+                                            resolve({ "data": false, "focusElement": '#toolNumInput' });
                                         }
                                     });
                             }

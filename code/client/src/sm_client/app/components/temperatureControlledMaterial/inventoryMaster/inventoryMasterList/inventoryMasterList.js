@@ -1,4 +1,4 @@
-// LINT_TAG 1D8CBFACCE9566D02FBF1A6CF688156727922EA464E84DB5B356D11C91528209
+// LINT_TAG E7B4E4254424E69E70CB13E2D3E1E13B14BC0A45B40CE10587B4F9264BD212DB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,18 +6,19 @@ import 'angular-sanitize';
 import inventoryMasterListService from './inventoryMasterList.svc';
 import inventoryMasterListComponent from './inventoryMasterList.component';
 import queryBuilder from './../../../common/queryBuilder/queryBuilder';
+import conditionalFormatting from './../../../common/conditionFormat/conditionFormat';
 
 let inventoryMasterList = angular.module('inventoryMasterList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid' , queryBuilder.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', queryBuilder.name, conditionalFormatting.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.inventorymaster.inventorymasterlist', {
-                url: '/inventorymasterlist',
-                template: '<inventorymasterlist></inventorymasterlist>',
-                params: {data: null}
+                "url":      '/inventorymasterlist',
+                "template": '<inventorymasterlist></inventorymasterlist>',
+                "params":   { "data": null }
             });
     })
     .directive('inventorymasterlist', inventoryMasterListComponent)

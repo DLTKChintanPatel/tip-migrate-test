@@ -1,4 +1,4 @@
-// LINT_TAG A0CDF4FA921F50FBB0D222CA62CB8DAAFE90F34710E4E7B51705B12BFE7059F1
+// LINT_TAG 5B16B5FDFCF00B13F1288FB8F59ADCB6F6485A83F4F63FD506920913FB78E66B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,10 +11,11 @@ var ffo;
 var multiSelect = false;
 
 class OperationFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, dataService, $timeout ) {
         super( 'OperationFindFormController', dataService, $state, $q, $scope );
         // this.name = 'operationFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.operationListGridContainer = 'operationListGridContainer';
         this.methodTypes = [];
@@ -22,12 +23,13 @@ class OperationFindFormController extends ComponentController {
         this.isOKDisabled = true;
         this.vari = this.dataService.returnLanguage();
         ffo = this;
-        
     }
 
     setup () {
         this.userData = this.dataService.getUser().getUserData();
-        // this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.vari = this.dataService.returnLanguage();
+        }
         this.findForm = {};
         this.operationListGridData = [];
         if ( !this.setupDone ) {
@@ -58,44 +60,44 @@ class OperationFindFormController extends ComponentController {
 
     findOperation () {
         $log.info( "findOperation" );
-        try{
-            angular.element('#findOperationQueryResultTab').trigger('click');
-        }catch(e){console.log(e)}
-       
-        this.operationListGridData = [];
+        this.timeout(() => {
+            angular.element('#ffoResultTab').trigger('click');
 
-        if ( this.findForm.operationCode ) {
-            this.dataService.addMRUEntry( "operationMRU", this.findForm.operationCode );
-        }
-        let params = {
-            "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
-            "operationCode":          this.findForm.operationCode,
-            "operationDesc":          this.findForm.operationDesc,
-            "launchExternalType":     this.findForm.launchExternalType,
-            "reworkStep":             this.findForm.reworkStep == true ? 'T' : ( this.findForm.reworkStep == false ? 'F' : this.findForm.reworkStep ),
-            "opControlInspection":    this.findForm.opControlInspection == true ? 'T' : ( this.findForm.opControlInspection == false ? 'F' : this.findForm.opControlInspection ),
-            "opControlManufacturing": this.findForm.opControlManufacturing == true ? 'T' : ( this.findForm.opControlManufacturing == false ? 'F' : this.findForm.opControlManufacturing ),
-            "opControlOsp":           this.findForm.opControlOsp == true ? 'T' : ( this.findForm.opControlOsp == false ? 'F' : this.findForm.opControlOsp ),
-            "appliesTo":              lookupParams.appliesTo,
-            "useFactoryToOperation":  ( lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T" ) ? "T" : "F",
-            "factory":                ( lookupParams.factory ) ? lookupParams.factory : "",
-            "filterOpcodeFindForm":   ( lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T" ) ? "T" : "F",
-            "workOrder":              ( lookupParams.workOrder ) ? lookupParams.workOrder : "",
-            "onlyLBURecord":          lookupParams.onlyLBURecord
-        };
+            this.operationListGridData = [];
 
-        this.dataService.findOperationList( params ).then( data => {
-            if ( data.data.message ) {
-                parentScope.warningMessage = data.data.message;
-                angular.element( '#OperationQuery' ).modal( 'hide' );
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                this.operationListGridData = data.data.operationList;
-                if ( !this.operationListGridData || !( this.operationListGridData.length > 0 ) ) {
-                    this.isOKDisabled = true;
-                }
+            if (this.findForm.operationCode) {
+                this.dataService.addMRUEntry("operationMRU", this.findForm.operationCode);
             }
-        } );
+            let params = {
+                "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
+                "operationCode":          this.findForm.operationCode,
+                "operationDesc":          this.findForm.operationDesc,
+                "launchExternalType":     this.findForm.launchExternalType,
+                "reworkStep":             this.findForm.reworkStep == true ? 'T' : (this.findForm.reworkStep == false ? 'F' : this.findForm.reworkStep),
+                "opControlInspection":    this.findForm.opControlInspection == true ? 'T' : (this.findForm.opControlInspection == false ? 'F' : this.findForm.opControlInspection),
+                "opControlManufacturing": this.findForm.opControlManufacturing == true ? 'T' : (this.findForm.opControlManufacturing == false ? 'F' : this.findForm.opControlManufacturing),
+                "opControlOsp":           this.findForm.opControlOsp == true ? 'T' : (this.findForm.opControlOsp == false ? 'F' : this.findForm.opControlOsp),
+                "appliesTo":              lookupParams.appliesTo,
+                "useFactoryToOperation":  (lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T") ? "T" : "F",
+                "factory":                (lookupParams.factory) ? lookupParams.factory : "",
+                "filterOpcodeFindForm":   (lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T") ? "T" : "F",
+                "workOrder":              (lookupParams.workOrder) ? lookupParams.workOrder : "",
+                "onlyLBURecord":          lookupParams.onlyLBURecord
+            };
+
+            this.dataService.findOperationList(params).then(data => {
+                if (data.data.message) {
+                    parentScope.warningMessage = data.data.message;
+                    angular.element('#OperationQuery').modal('hide');
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.operationListGridData = data.data.operationList;
+                    if (!this.operationListGridData || !(this.operationListGridData.length > 0)) {
+                        this.isOKDisabled = true;
+                    }
+                }
+            });
+        }, 0);
     }
 
     getOperationListGridConfig () {
@@ -115,7 +117,7 @@ class OperationFindFormController extends ComponentController {
                 getGridInstance( this.operationListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.operationListGridContainer ).option( 'selection.mode', 'single' );
-            }   
+            }
             var dataGrid = getGridInstance( this.operationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -239,10 +241,10 @@ export function openOperationFindForm ( pageScope, params,  selectionModeMultipl
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    // angular.element( '#OperationFind' ).modal( 'show' );
-    try{
-        angular.element('#findOperationQueryTab').trigger('click');
-    }catch(e){console.log(e)}
+    angular.element( '#OperationFind' ).modal( 'show' );
+    // ffo.timeout(() => {
+    angular.element('#ffoQueryTab').trigger('click');
+    // });
 }
 
 export default OperationFindFormController;

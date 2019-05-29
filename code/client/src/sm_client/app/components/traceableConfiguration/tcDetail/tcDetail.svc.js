@@ -1,4 +1,4 @@
-// LINT_TAG ECE779EE664BC399AC190A0397FF5612CE7FD1C5040D374C5B233EC874468A32
+// LINT_TAG 596A1BBF48A9C189CB6765420A62C1ACAA74D858E6298BD8D86368954CA8FE75
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -85,6 +85,10 @@ class tcDetailService {
 
     deleteTcRecord(request) {
         return this.dataService.deleteTcRecord( request ).then( result => result.data );
+    }
+
+    getWorkOrder ( params ) {
+        return this.dataService.getWorkOrder( params ).then( result => result.data );
     }
 
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {

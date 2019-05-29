@@ -1,4 +1,4 @@
-// LINT_TAG C88914C584FAC2AD2D65AD9CC98311B247A5AB8EBE5E0E268C166A3BF5F6A7C9
+// LINT_TAG 8AA65184C06452B5C408A8586452BE8169D545023BCAB76783CB048A8B6628E3
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -80,7 +80,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -88,13 +88,12 @@ class LocationCodeBinLocationController extends LocationCodeController {
             $log.info( 'onContentReady' );
             let dataGrid = getGridInstance( self.locationCodeBinLocationListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
-           
+
             if ( selectedRows && selectedRows.length > 0 ) {
                 dataGrid.selectRows( selectedRows[0], false );
             } else {
                 e.component.selectRowsByIndexes( 0 );
             }
-            
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -103,7 +102,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if(col.dataField === 'binLocationCode'){
+                if (col.dataField === 'binLocationCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.binLocationCode) {
                             container.append(`${options.data.binLocationCode} `);
@@ -128,20 +127,18 @@ class LocationCodeBinLocationController extends LocationCodeController {
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             var index = self.locationCodeBinLocationListData.indexOf( e.data );
-            if(self.domain.recordEdited == true && index != self.locationCodeBinLocationListData.indexOf( self.selectedRelationKey )){
-               e.cancel = true;
+            if (self.domain.recordEdited == true && index != self.locationCodeBinLocationListData.indexOf( self.selectedRelationKey )) {
+                e.cancel = true;
             }
-            
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if(self.domain.recordEdited == false){
+            if (self.domain.recordEdited == false) {
                 e.component.selectRowsByIndexes(e.rowIndex);
-            }else{
+            } else {
                 e.cancel = true;
             }
-            
-        }
+        };
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
@@ -150,7 +147,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                     e.row.data.binLocationCode = args.value;
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
-                }
+                };
             }
 
             if ( e.parentType == 'dataRow' ) {
@@ -160,15 +157,13 @@ class LocationCodeBinLocationController extends LocationCodeController {
             }
         };
 
-
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (!self.domain.recordEdited) {
-                let key = e.selectedRowKeys.length > 0? e.selectedRowKeys[0] : null;
+                let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 self.selectedRelationKey = key;
-            }
-            else{
-                 e.component.selectRowsByIndexes( self.locationCodeBinLocationListData.indexOf(self.selectedRelationKey) );
+            } else {
+                e.component.selectRowsByIndexes( self.locationCodeBinLocationListData.indexOf(self.selectedRelationKey) );
             }
         };
         gridConfig.onRowRemoved = (e) => {
@@ -176,7 +171,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
             self.domain.saveDataDisable = true;
             self.selectedRelationKey = null;
             self.deleteRelation(e.data);
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.locationCodeBinLocationListGridContainer, self.locationCodeBinLocationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.locationCodeBinLocationListGridContainer, self.locationCodeBinLocationListGenericName, self.locationCodeBinLocationListGridConfig, self.vari[0], self.qyeryButton );
@@ -194,7 +189,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode ) {
             let params = {
                 "locationCode": this.domain.currentSelectedRecord.locateCode,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.listLocationCodeBinLocations( params ).then( data =>{
                 if ( data.message ) {
@@ -212,19 +207,19 @@ class LocationCodeBinLocationController extends LocationCodeController {
         }
     }
 
-    openBinLocationFindForm(rowIndex){
+    openBinLocationFindForm(rowIndex) {
         let grid = getGridInstance(this.locationCodeBinLocationListGridContainer);
         let binKey = grid.getKeyByRowIndex(rowIndex);
-        if(!this.domain.recordEdited || binKey == this.selectedRelationKey) {
+        if (!this.domain.recordEdited || binKey == this.selectedRelationKey) {
             this.binKey = binKey;
-            angular.element("#binLocationQuery").modal("show")
+            angular.element("#binLocationQuery").modal("show");
             openBinLocationFindForm(this);
         }
     }
 
-    binLocFindFormGridClickOK(selectedRow){
+    binLocFindFormGridClickOK(selectedRow) {
         angular.element('#binLocationQuery').modal('hide');
-        if(selectedRow && selectedRow[0].binLocationCode){
+        if (selectedRow && selectedRow[0].binLocationCode) {
             let grid = getGridInstance(this.locationCodeBinLocationListGridContainer);
             let rows = grid.getVisibleRows();
             rows[grid.getRowIndexByKey(this.binKey)].data.binLocationCode = selectedRow[0].binLocationCode;
@@ -232,12 +227,12 @@ class LocationCodeBinLocationController extends LocationCodeController {
     }
 
     createNewRelation () {
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode) {
             let entry = {
-                locateCode: this.domain.currentSelectedRecord.locateCode,
-                binLocationCode: '',
-                businessUnit: this.userData.businessUnit,
-            }
+                "locateCode":      this.domain.currentSelectedRecord.locateCode,
+                "binLocationCode": '',
+                "businessUnit":    this.userData.businessUnit,
+            };
             this.locationCodeBinLocationListData.push(entry);
             this.selectedRelationKey = entry;
             this.newRelation = true;
@@ -254,18 +249,18 @@ class LocationCodeBinLocationController extends LocationCodeController {
                 let locList = [];
                 locList.push(keyData);
                 let params = {
-                    "isDeleting": false,
-                    "locationCode": this.domain.currentSelectedRecord,
+                    "isDeleting":     false,
+                    "locationCode":   this.domain.currentSelectedRecord,
                     "locToBinLocRel": locList,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit":   this.userData.businessUnit
                 };
                 let repeatCount = 0;
-                for(var i = 0; i < this.locationCodeBinLocationListData.length; i++){
-                    if(this.locationCodeBinLocationListData[i].binLocationCode == keyData.binLocationCode){
+                for (var i = 0; i < this.locationCodeBinLocationListData.length; i++) {
+                    if (this.locationCodeBinLocationListData[i].binLocationCode == keyData.binLocationCode) {
                         repeatCount++;
                     }
                 }
-                if(repeatCount <= 1){ 
+                if (repeatCount <= 1) {
                     this.saveUpdateLocationCodeBinLocation(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -279,13 +274,17 @@ class LocationCodeBinLocationController extends LocationCodeController {
                             this.newRelation = false;
                         }
                     });
-                }
-                else{
+                } else {
                     this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
                     angular.element("#locationCodeBinLocationWarningModal").modal("show");
                 }
             });
         }
+    }
+
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#warningDelete').modal('show');
     }
 
     triggerDeleteRelation () {
@@ -308,22 +307,22 @@ class LocationCodeBinLocationController extends LocationCodeController {
             let locList = [];
             locList.push(record);
             let params = {
-                "isDeleting": true,
-                "locationCode": this.domain.currentSelectedRecord,
+                "isDeleting":     true,
+                "locationCode":   this.domain.currentSelectedRecord,
                 "locToBinLocRel": locList,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit":   this.userData.businessUnit
             };
             this.saveUpdateLocationCodeBinLocation(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                }else{
-                        this.locationCodeBinLocationListData = data.locToBinLocRel;
-                        this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
-                        this.domain.recordEdited = false;
-                        this.domain.saveDataDisable = true;
-                        this.selectedRelationKey = null;
-                        this.newRelation = false;
+                } else {
+                    this.locationCodeBinLocationListData = data.locToBinLocRel;
+                    this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
+                    this.domain.recordEdited = false;
+                    this.domain.saveDataDisable = true;
+                    this.selectedRelationKey = null;
+                    this.newRelation = false;
                 }
             });
         }
@@ -346,47 +345,47 @@ class LocationCodeBinLocationController extends LocationCodeController {
     warningModalOkClick() {
         let action = this.clickOkAction;
         this.clickOkAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
-    listLocationCodeBinLocations(params){
+    listLocationCodeBinLocations(params) {
         return this.dataService.listLocationCodeBinLocations(params).then(result => result.data);
     }
 
-    saveUpdateLocationCodeBinLocation(params){
+    saveUpdateLocationCodeBinLocation(params) {
         return this.dataService.saveUpdateLocationCodeBinLocation(params).then(result => result.data);
     }
-    
+
     getLocationCodeBinLocationGridColumns(lang) {
         let columns = [
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'binLocationCode',
-                caption: lang.BIN_LOCATION
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'binLocationCode',
+                "caption":      lang.BIN_LOCATION
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

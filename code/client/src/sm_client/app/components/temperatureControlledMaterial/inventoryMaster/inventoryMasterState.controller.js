@@ -1,4 +1,4 @@
-// LINT_TAG 54D85759C5C95B8CC8AEB6737CDFDDB14E710791D1F27EE85251694275815C58
+// LINT_TAG AB784EB34C0EA2041EA874289ECCA798E98F72A8A9FE46B98D5966835CB35DA0
 'use strict';
 import InventoryMasterController from './inventoryMaster.controller';
 
@@ -7,6 +7,8 @@ class InventoryMasterStateController extends InventoryMasterController {
         super('inventorymaster', dataService, $state, $q, $scope, inventoryMasterDomain, inventoryMasterService, $stateParams, $compile, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
+
+        inventoryMasterDomain.clear();
     }
 
     activate() {

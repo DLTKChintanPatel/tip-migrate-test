@@ -1,4 +1,4 @@
-// LINT_TAG 2DDFA66521AD1617F241808EAA9E5C108F4A98C9423EA9AC698D3662D1271ABF
+// LINT_TAG 9A56F509AF5F4D49CE91F9C930D347838D73476FC743AF04C0A5A5F087F88514
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -31,13 +31,13 @@ class CaClosureController extends CorrectiveActionController {
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
-            
+
             $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
         }
 
-         if ( this.userData.restrictSupplier ) {
+        if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
         this.parentScope = $scope.$parent.$parent.vm;
@@ -68,7 +68,7 @@ class CaClosureController extends CorrectiveActionController {
         } );
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("CAClosureParentId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CAClosureParentId", displayAdminPane);
 
         this.activate();
     }
@@ -138,14 +138,14 @@ class CaClosureController extends CorrectiveActionController {
         ];
         this.generalView = [
             {
-                "id":             "caLetter",
-                "elementType":    "input",
-                "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "caLetter",
-                "width":          "col-xs-6 col-sm-3 col-md-2",
+                "id":                      "caLetter",
+                "elementType":             "input",
+                "displayLabelID":          "LETTER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "caLetter",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -153,15 +153,15 @@ class CaClosureController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
-                "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "scope",
-                "bindValue":      "letterHighest",
-                "width":          "col-xs-6 col-sm-3 col-md-2",
-                "cssClass":       "uppercase",
+                "id":                      "letterHighest",
+                "elementType":             "input",
+                "displayLabelID":          "HIGHEST_LETTER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "scope",
+                "bindValue":               "letterHighest",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
+                "cssClass":                "uppercase",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -186,14 +186,14 @@ class CaClosureController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "revisedDate",
-                "elementType":    "input",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "revisedDate",
-                "width":          "col-xs-6 col-sm-3 col-md-2",
+                "id":                      "revisedDate",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "revisedDate",
+                "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -222,14 +222,14 @@ class CaClosureController extends CorrectiveActionController {
         ];
         this.teamRecognitionView = [
             {
-                "id":                "teamRecognized",
-                "elementType":       "checkbox",
-                "displayLabelID":    "TEAM_RECOGNIZED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "caLineItem",
-                "bindValue":         "teamRecognized",
-                "ngChangeEventName": "setResetTeamRecognition",
+                "id":                      "teamRecognized",
+                "elementType":             "checkbox",
+                "displayLabelID":          "TEAM_RECOGNIZED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "teamRecognized",
+                "ngChangeEventName":       "setResetTeamRecognition",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -237,13 +237,13 @@ class CaClosureController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "dateTeamRecognized",
-                "elementType":    "input",
-                "displayLabelID": "DATE_RECOGNITION_COMPLETE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "caLineItem",
-                "bindValue":      "dateTeamRecognized",
+                "id":                      "dateTeamRecognized",
+                "elementType":             "input",
+                "displayLabelID":          "DATE_RECOGNITION_COMPLETE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "dateTeamRecognized",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -297,11 +297,6 @@ class CaClosureController extends CorrectiveActionController {
         this.assignUILayoutDataSources( adminDrawerView );
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( teamRecognitionView );
-    }
-
-    /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
-    bindDataToScreen () {
-        this.loadUILayout();
     }
 
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -572,7 +567,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.caRecord = data.caRecord;
                 this.setScreenViewOnly();
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                if(this.domain.getCaReturnState()) {
+                if (this.domain.getCaReturnState()) {
                     super.returnToParent();
                 }
             }
@@ -583,12 +578,12 @@ class CaClosureController extends CorrectiveActionController {
     loadUILayout() {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": this.name,
-                "typeCode": this.caType ? this.caType.type : null,
-                "typeRev": this.caType ? this.caType.typeRev : null,
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.caType ? this.caType.type : null,
+                "typeRev":      this.caType ? this.caType.typeRev : null,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -596,8 +591,8 @@ class CaClosureController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.teamRecognitionView, this.adminDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.teamRecognitionView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -616,7 +611,7 @@ class CaClosureController extends CorrectiveActionController {
                     }
                 }
                 this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -635,7 +630,7 @@ class CaClosureController extends CorrectiveActionController {
         });
     }
 
-        /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
@@ -644,6 +639,7 @@ class CaClosureController extends CorrectiveActionController {
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateCaType(scope) {
         let self = scope;
+        self.updateCustomElementsValidations(self);
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -671,10 +667,10 @@ class CaClosureController extends CorrectiveActionController {
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": this.caType.type,
-                    "typeRev": this.caType.typeRev,
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     this.caType.type,
+                    "typeRev":      this.caType.typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };

@@ -1,4 +1,4 @@
-// LINT_TAG 6D2060253962D88E26F8589EDCA49003A4E2CB085A71A1917C4FFBB30B0F838B
+// LINT_TAG 4AEF5E7C30AD02773D7F8F2C66CCAC6720366130751C50D71793573DC24CA555
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class CriteriaClassificationController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.criteriaclassification")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.criteriaclassification")) {
             this.domain.clear();
         }
 
@@ -46,7 +46,7 @@ class CriteriaClassificationController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmCriteriaClassification953 && this.userData.menuAccessMap.MDfrmCriteriaClassification953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -91,7 +91,7 @@ class CriteriaClassificationController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
                 }
             });
@@ -99,13 +99,12 @@ class CriteriaClassificationController extends ComponentController {
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            classCode: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
-            },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "classCode":    this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
+
+        params.classCode.RStatus = rStatus;
 
         this.criteriaClassificationService.updateSaveClassCode(params).then(data => {
             if (data.message) {

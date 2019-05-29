@@ -1,4 +1,4 @@
-// LINT_TAG 3D98F31C4F5D0D6B233A10458B4BCAC9B0EB681777A18119AF1D23DB916936E
+// LINT_TAG 61855A5FEA23D365386B9E1664BA6A17E95075C5FEE1921F913043C5142E5511
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,12 +12,20 @@ import workInstructionSpecificInstructionsService from './workInstructionSpecifi
 import workInstructionSpecificInstructionsList from './workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList';
 import workInstructionSpecificInstructionsData from './workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData';
 
+import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import operationFindForm from '../../common/operationFindForm/operationFindForm';
+import workOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import routeCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
 import 'angular-ui-sortable';
 
 let workInstructionSpecificInstructions = angular.module('workinstructionspecificinstructions', [
     'ui.router',
     'ui.bootstrap',
     workInstructionSpecificInstructionsList.name, workInstructionSpecificInstructionsData.name,
+    partNumberFindForm.name,
+    operationFindForm.name,
+    workOrderFindForm.name,
+    routeCodeFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -25,10 +33,10 @@ let workInstructionSpecificInstructions = angular.module('workinstructionspecifi
         $stateProvider
             .state('app.workinstruction.workinstructionspecificinstructions', {
                 //abstract: true,
-                url: '/workinstructionspecificinstructions',
-                template: '<workinstructionspecificinstructions></workinstructionspecificinstructions>'
+                "url":      '/workinstructionspecificinstructions',
+                "template": '<workinstructionspecificinstructions></workinstructionspecificinstructions>'
             });
     })
-.directive('workinstructionspecificinstructions', workInstructionSpecificInstructionsComponent)
-.factory('workinstructionspecificinstructionsservice', workInstructionSpecificInstructionsService.factory);
+    .directive('workinstructionspecificinstructions', workInstructionSpecificInstructionsComponent)
+    .factory('workinstructionspecificinstructionsservice', workInstructionSpecificInstructionsService.factory);
 export default workInstructionSpecificInstructions;

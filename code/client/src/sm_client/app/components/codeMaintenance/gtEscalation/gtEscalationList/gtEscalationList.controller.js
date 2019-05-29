@@ -1,4 +1,4 @@
-// LINT_TAG 96920CA9F7ECF8F35094B5E0927029140E0A950499A3ECDBFDD0737F0E45F8B9
+// LINT_TAG 6D0B87099BEC24ED4D3A9953441F4FE264E0335D3403B7730A91CB1839D3C2D7
 'use strict';
 import $log from 'hlog';
 import gtEscalationController from '../gtEscalation.controller';
@@ -42,7 +42,6 @@ class gtEscalationListController extends gtEscalationController {
         this.activate();
     }
 
-
     activate() {
         if (this.domain.EscalationList) {
             this.EscalationListGridData = this.domain.EscalationList;
@@ -76,12 +75,11 @@ class gtEscalationListController extends gtEscalationController {
                 self.domain.selectedEscalationIndex = 0;
                 self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
             } else {
-               // if (self.domain.EscalationList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
-                    self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
-                    self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
+                // if (self.domain.EscalationList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
+                self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
+                self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
                 //}
-
             }
         };
         /*new grid for testing
@@ -89,7 +87,7 @@ class gtEscalationListController extends gtEscalationController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -118,41 +116,41 @@ class gtEscalationListController extends gtEscalationController {
         };
         return gridConfig;
     }
-	
-	getListGridColumns ( lang, userData) {
+
+    getListGridColumns ( lang, userData) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'toolNum',
-                "caption":      lang.TOOL_NUMBER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "caption":      lang.DATE_NEXT_CALIBRATION_EXCALATION_DUE,
-                "cssClass":     'readonly',
-                "dataType" : 'date'
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "caption":   lang.DATE_NEXT_CALIBRATION_EXCALATION_DUE,
+                "cssClass":  'readonly',
+                "dataType":  'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'escCalibLoginid',
-                "caption":      lang.LAST_DATE_NEXT_CALIBRATION_EXCALATION_ID,
-                "cssClass":     'readonly',
-                "dataType" : 'date'
+                "alignment": 'center',
+                "dataField": 'escCalibLoginid',
+                "caption":   lang.LAST_DATE_NEXT_CALIBRATION_EXCALATION_ID,
+                "cssClass":  'readonly',
+                "dataType":  'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'escTransDate',
-                "caption":      lang.DATE_NEXT_TRANSACTION_EXCALATION_DUE,
-                "cssClass":     'readonly',
-                "dataType" : 'date'
+                "alignment": 'center',
+                "dataField": 'escTransDate',
+                "caption":   lang.DATE_NEXT_TRANSACTION_EXCALATION_DUE,
+                "cssClass":  'readonly',
+                "dataType":  'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'escTransLoginid',
-                "caption":      lang.LAST_NEXT_TRANSACTION_EXCALATION_ID,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'escTransLoginid',
+                "caption":   lang.LAST_NEXT_TRANSACTION_EXCALATION_ID,
+                "cssClass":  'readonly'
             },
             // {
             //     "alignment":    'center',
@@ -163,7 +161,6 @@ class gtEscalationListController extends gtEscalationController {
         ];
         return columns;
     }
-
 }
 
 export default gtEscalationListController;

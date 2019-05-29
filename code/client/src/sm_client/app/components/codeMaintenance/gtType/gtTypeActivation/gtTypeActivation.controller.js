@@ -1,10 +1,10 @@
-// LINT_TAG 6069930D3DE2BFF9919AC871E798AA57265FAD7E1A499F71279FE1CF9443B7A9
+// LINT_TAG 76096730B161171DD36AA8550AB67A81AAE2756A6C1ED1678576A724971775D4
 'use strict';
 import $log from 'hlog';
-import GtTypeController from '../gtType.controller'
+import GtTypeController from '../gtType.controller';
 
 class GtTypeActivationController extends GtTypeController {
-	constructor(gtTypeActivationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService){
+    constructor(gtTypeActivationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('gtTypeActivation', dataService, gttypedomain, gtTypeActivationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
@@ -13,11 +13,12 @@ class GtTypeActivationController extends GtTypeController {
         this.gtTypeActivationService = gtTypeActivationService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.domain.gttypelistGridData
+        this.domain.gttypelistGridData;
         this.manageScreenAccess();
+        this.alwChkoutLtZeroList = [ 'N', 'M', 'P' ];
 
         let self = this;
-        if (this.domain.currentSelectedRecord){// && this.domain.recordEdited == false) {
+        if (this.domain.currentSelectedRecord) {// && this.domain.recordEdited == false) {
             //this.record.priority = (this.domain.currentSelectedRecord.priority).toString();
             //this.record.isDefault = this.domain.currentSelectedRecord.isDefault;
             // this.record = angular.copy(this.domain.currentSelectedRecord);
@@ -48,14 +49,13 @@ class GtTypeActivationController extends GtTypeController {
         } );
     }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         // this.screenIsViewOnly= false;
         // if(this.isNcTypeModuleViewOnly()){
         //     this.screenIsViewOnly = true;
         // }
     }
 }
-
 
 export default GtTypeActivationController;
 

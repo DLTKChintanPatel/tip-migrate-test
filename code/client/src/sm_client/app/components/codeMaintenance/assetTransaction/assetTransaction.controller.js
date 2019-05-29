@@ -1,4 +1,4 @@
-// LINT_TAG 370AD73A17E7DB0AB1A9FDC15E94D4E8C8496CCE8B8770BBA0F9758AC41D7CDC
+// LINT_TAG 1DB517538A816701BDAF32216BB33A83BE31D042D8B774797686EA0A86A7C21A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,8 +18,9 @@ class AssetTransactionController extends CodeMaintenanceController {
             this.initLanguage($timeout);
         }
 
+        //this screen is always just read only
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = false;
+            this.domain.viewOnly = true;
         } else {
             this.domain.viewOnly = true;
         }
@@ -41,7 +42,6 @@ class AssetTransactionController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     triggerSave() {
@@ -49,15 +49,14 @@ class AssetTransactionController extends CodeMaintenanceController {
     }
 
     saveData(record) {
-
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            category: record.category,
-            categoryDesc: record.categoryDesc,
-            status: "A"
-        }
-            this.saveUpdateAssetTransaction(params)
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "category":     record.category,
+            "categoryDesc": record.categoryDesc,
+            "status":       "A"
+        };
+        this.saveUpdateAssetTransaction(params)
             .then(data => {
                 $log.info('saveUpdateAssetTransaction: ', data);
                 if (data) {
@@ -97,7 +96,6 @@ class AssetTransactionController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewSegment() {
@@ -112,14 +110,13 @@ class AssetTransactionController extends CodeMaintenanceController {
     }
 
     deleteSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
-            status: "I"
-        }
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "category":     this.domain.currentSelectedRecord.category,
+            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
+            "status":       "I"
+        };
 
         this.deleteAssetTransaction(params)
             .then(data => {
@@ -150,14 +147,13 @@ class AssetTransactionController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
-            status: "A"
-        }
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "category":     this.domain.currentSelectedRecord.category,
+            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
+            "status":       "A"
+        };
         this.deleteAssetTransaction(params)
             .then(data => {
                 $log.info('deleteAssetTransaction: ', data);

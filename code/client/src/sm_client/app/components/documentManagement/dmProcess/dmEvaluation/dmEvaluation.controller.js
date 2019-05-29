@@ -1,4 +1,4 @@
-// LINT_TAG 48A28A2BF35BEA70730C642E1BB82022B47166AD825FC2BD4D016C143850C78F
+// LINT_TAG 3BDA2FA27020D0F94F666A86D0714D96B5840737623486A3CC3CD83C767FB021
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -35,18 +35,17 @@ class DmEvaluationController extends dmProcessController {
         this.repaintGrid = false;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
-        
+
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
-    } 
-    
-        
+    }
+
     /**Called when user click on Add Data segment from AM Type setup */
     addDataSegment() {
         let findFormParams = {
-            appliesTo: "DM"
-        }
+            "appliesTo": "DM"
+        };
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
@@ -75,12 +74,12 @@ class DmEvaluationController extends dmProcessController {
     /**Load custom element in screen */
     loadCustomElements() {
         let params = {
-            "moduleFk": this.domain.dmData.dmType.dmTypePk,
-            "moduleRev": this.domain.dmData.dmType.revision,
-            "moduleSn": this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
+            "moduleFk":     ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
+            "moduleRev":    ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 0),
+            "moduleSn":     this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
             "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
-            "screenName": this.name,
-            "moduleName": "AM"
+            "screenName":   this.name,
+            "moduleName":   "DM"
         };
         // this.customDataCaptureView = [];
         this.customElementData = {};
@@ -157,7 +156,7 @@ class DmEvaluationController extends dmProcessController {
             "viewingDoc":          false
         };
         this.setupAttachBars(attachmentSetting);
-        return attachmentSetting
+        return attachmentSetting;
     }
 
     /**Get custom element data from DB */
@@ -173,10 +172,10 @@ class DmEvaluationController extends dmProcessController {
 
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && elementIdList.length > 0) {
             let params = {
-                "elementId": elementIdList,
-                "dmsn": this.domain.dmData.dmRecord.dmsn,
+                "elementId":    elementIdList,
+                "dmsn":         this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.domain.amRecord.businessUnit,
-                "screenName": this.name,
+                "screenName":   this.name,
             };
             return this.dmEvaluationService.getSavedCustomElementDataForAm(params).then(data => {
                 let message = data.message;
@@ -198,7 +197,7 @@ class DmEvaluationController extends dmProcessController {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch( this.lookUpUIElementById[key].elementType ) {
+                        switch ( this.lookUpUIElementById[key].elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -207,7 +206,7 @@ class DmEvaluationController extends dmProcessController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-                                if( dataFromDb[i].textMtsn ) {
+                                if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
@@ -215,7 +214,7 @@ class DmEvaluationController extends dmProcessController {
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if( dataFromDb[i].attachmentGrp ) {
+                                if ( dataFromDb[i].attachmentGrp ) {
                                     this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -244,9 +243,9 @@ class DmEvaluationController extends dmProcessController {
     getMemoTextByMtsn(mtsn) {
         let chParams = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType": 'DM',
-            "rStatus": 'A',
-            "mtsn": mtsn
+            "moduleType":   'DM',
+            "rStatus":      'A',
+            "mtsn":         mtsn
         };
         return this.dataService.getMemoText(chParams).then(data => {
             if (data.data) {
@@ -261,10 +260,10 @@ class DmEvaluationController extends dmProcessController {
         if (this.domain.dmData.dmRecord.dmsn) {
             let params = {
                 "customElementsData": dataToSave,
-                "loginId": this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "dmsn": this.domain.dmData.dmRecord.dmsn,
-                "screenName": this.name,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "dmsn":               this.domain.dmData.dmRecord.dmsn,
+                "screenName":         this.name,
             };
             this.dmEvaluationService.saveCustomElementDataForAm(params).then(data => {
                 let message = data.message;
@@ -291,7 +290,7 @@ class DmEvaluationController extends dmProcessController {
                     this.customElementData[newKey] = "";
                 }
             }
-            for (var key in this.customElementData) {
+            for (key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
@@ -310,7 +309,7 @@ class DmEvaluationController extends dmProcessController {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -346,13 +345,13 @@ class DmEvaluationController extends dmProcessController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk": this.domain.dmData.dmType.dmTypePk,
-                "moduleRev": this.domain.dmData.dmType.revision,
-                "moduleName": "DM",
-                "loginId": this.userData.loginId,
-                "elementIds": elementIds,
-                "businessUnit": this.userData.businessUnit,
-                "screenName": this.name,
+                "moduleFk":          this.domain.dmData.dmType.dmTypePk,
+                "moduleRev":         this.domain.dmData.dmType.revision,
+                "moduleName":        "DM",
+                "loginId":           this.userData.loginId,
+                "elementIds":        elementIds,
+                "businessUnit":      this.userData.businessUnit,
+                "screenName":        this.name
             };
             this.dmEvaluationService.updateRecordsToElementsRelation(params).then(data => {
                 let message = data.message;

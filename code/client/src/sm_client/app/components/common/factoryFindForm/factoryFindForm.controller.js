@@ -1,3 +1,4 @@
+// LINT_TAG DB4E93A0DC378AB7F3F38FC69686DC2BF723FDAB1DB68003A931BD1D52414B00
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -72,7 +73,7 @@ class FactoryFindFormController {
                 getGridInstance( this.factoryListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.factoryListGridContainer ).option( 'selection.mode', 'single' );
-            }   
+            }
             var dataGrid = getGridInstance( this.factoryListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -87,52 +88,52 @@ class FactoryFindFormController {
         return gridConfig;
     }
 
-    getFactoryListGridColumns () {
+    getFactoryListGridColumns (lang) {
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   'Factory Code'
+                "caption":   lang.FACTORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryDesc',
-                "caption":   'Description'
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   'Business Unit'
+                "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToAm',
-                "caption":   'Applies to AM'
+                "caption":   lang.APPLIES_TO_AM
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToIp',
-                "caption":   'Applies to IP'
+                "caption":   lang.APPLIES_TO_IP
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToRi',
-                "caption":   'Applies to RI'
+                "caption":   lang.APPLIES_TO_RI
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToNc',
-                "caption":   'Applies to NC'
+                "caption":   lang.APPLIES_TO_NC
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCa',
-                "caption":   'Applies to CA'
+                "caption":   lang.APPLIES_TO_CA
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToDm',
-                "caption":   'Applies to DM'
+                "caption":   lang.APPLIES_TO_DM
             },
 
         ];
@@ -159,8 +160,8 @@ class FactoryFindFormController {
 }
 
 export function openFactoryFindForm ( pageScope, type, selectionModeMultiple ) {
-    angular.element('#factoryQuery').modal("show")
-    
+    angular.element('#factoryQuery').modal("show");
+
     parentScope = pageScope;
     moduleType = type;
 

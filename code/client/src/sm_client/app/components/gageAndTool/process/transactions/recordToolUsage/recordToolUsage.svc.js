@@ -1,4 +1,4 @@
-// LINT_TAG F12CC70F9E949D4877C6D4B5CEF1BAECCAD95D4DF0B6DF81EEF1AF2F2F47E2D3
+// LINT_TAG E573EE9DC95D016DE7EA3ABA2BE72FE99EB3C119F0365E34A4F202F1C358389D
 'use strict';
 
 class recordToolUsageService {
@@ -9,16 +9,16 @@ class recordToolUsageService {
     getGridColumns(lang) {
         return [
             {
-                alignment: 'center',
-                dataField: 'toolNumber',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNumber',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
         ];
     }
@@ -28,5 +28,5 @@ class recordToolUsageService {
     }
 }
 
-recordToolUsageService.factory.$inject = ['dataService'];
+recordToolUsageService.factory.$inject = [ 'dataService' ];
 export default recordToolUsageService;

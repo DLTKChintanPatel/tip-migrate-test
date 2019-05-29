@@ -1,7 +1,8 @@
-// LINT_TAG 77BD71A1700CE15A16CFBF58E86331581629EC0E050561823C2FC0AC44AAA54
+// LINT_TAG 4908A94AB8D8D6358236A5A1F95035193322B361A39CAA7CEA7A7E069C7A4F47
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class SpecificCalibrationController extends ComponentController {
     constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -43,6 +44,7 @@ class SpecificCalibrationController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = false;
         this.domain.createNewDisable = false;
+        this.domain.toolNum = record.toolNum;
         //this.domain.createNewDisable = false;
         this.updateButtons();
         this.updateHeaderInfo( record );
@@ -228,13 +230,12 @@ class SpecificCalibrationController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     return;
-                } 
+                }
                 if (!this.domain.modifiedCritRecord.toolNum || this.domain.modifiedCritRecord.toolNum.trim() == '' ) {
                     this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     return;
-                } 
-                
+                }
             }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
@@ -244,20 +245,23 @@ class SpecificCalibrationController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            if(key != "critCode"){
+            if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
             }
         } );
         return objToBeMergedWith;
     }
 
-    saveDataToDb () {
+    saveDataToDb (useHist) {
         $log.info( "saveDataToDb" );
         let params = angular.copy(this.domain.modifiedCritRecord);
         if (params.critSn == 0) {
             params.isNew = true;
         } else {
             params.isNew = false;
+        }
+        if (useHist) {
+            params.useHist = useHist;
         }
         //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
         this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
@@ -269,6 +273,9 @@ class SpecificCalibrationController extends ComponentController {
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
                     angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                } else if ( data.message == "USE_COMM_HISTORY" ) {
+                    this.warningYesNoMessage = this.vari[0].USE_COMM_HISTORY;
+                    angular.element( '#specificCalibrationYesNoParentWarningModal' ).modal( 'show' );
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
@@ -309,7 +316,10 @@ class SpecificCalibrationController extends ComponentController {
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
                 this.deleteDataFromDb();
                 break;
-            default:
+            case this.vari[0].USE_COMM_HISTORY:
+                this.saveDataToDb("T");
+                break;
+            default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
@@ -321,12 +331,16 @@ class SpecificCalibrationController extends ComponentController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMessage ) {
+        switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                break;
+            case this.vari[0].USE_COMM_HISTORY:
+                this.saveDataToDb("F");
                 break;
             default:
                 this.doFocus();
@@ -423,13 +437,13 @@ class SpecificCalibrationController extends ComponentController {
         }
     }
 
-    checkIfHeaderValuesEmpty () {
-        $log.info( "checkIfHeaderValuesEmpty" );
-        if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.critCode ) ) {
-            return true;
-        }
-        return false;
-    }
+    // checkIfHeaderValuesEmpty () {
+    //     $log.info( "checkIfHeaderValuesEmpty" );
+    //     if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.critCode ) ) {
+    //         return true;
+    //     }
+    //     return false;
+    // }
 
     isEmptyOrNull ( fieldValue ) {
         if ( !fieldValue || fieldValue.trim() == "" ) {
@@ -451,6 +465,26 @@ class SpecificCalibrationController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    openAssetFindForm() {
+        if (this.domain.recordCreationInProcess) {
+            angular.element('#assetNumberQuery').modal('show');
+            let gtData = {
+                "gtype":       this.userData.gtData.gtype,
+                "stockRoom":   this.userData.gtData.stockRoom,
+                "calStandard": true,
+                "readOnly":    false
+            };
+            openAssetNumberFindForm(this, false, gtData, null);
+        }
+    }
+
+    assetNumberFindFormGridClickOK(dataList) {
+        angular.element('#assetNumberQuery').modal('hide');
+        if (dataList.length > 0) {
+            this.domain.toolNum = dataList[0].toolNum;
+        }
     }
 }
 

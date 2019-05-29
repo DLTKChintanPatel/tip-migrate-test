@@ -1,4 +1,4 @@
-// LINT_TAG 9DD34015C95377993E892141D995145E344BD2F9045C228510E1738ECFCEF2DE
+// LINT_TAG 75C0F9BAF1DBF52DA940ADCEB91EA03F1B31CDB10B913063BD8B13156D433CED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,7 +42,7 @@ class RiSkipLotGeneralController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 && this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.RIfrmRISkipLotTmpl70 && this.userData.menuAccessMap.RIfrmRISkipLotTmpl70.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +87,7 @@ class RiSkipLotGeneralController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -95,13 +95,13 @@ class RiSkipLotGeneralController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            riSkipLotTmplRecord: {
+            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
+            "riSkipLotTmplRecord": {
                 ...this.domain.currentSelectedRecord
             },
-            isNew: false
+            "isNew": false
         };
-        params.riSkipLotTmplRecord.rStatus = "I";
+        params.riSkipLotTmplRecord.rstatus = "I";
         this.riSkipLotGeneralService.updateSaveRiSkipLotTmpl(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;

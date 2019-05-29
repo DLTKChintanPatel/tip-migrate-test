@@ -1,4 +1,4 @@
-// LINT_TAG 881EE646CDEF09EE14517A5A4C9EB4BB65CFE8DD701D24FAC80A1B2C1CAA5A4C
+// LINT_TAG 54A5734A3998716335220F9B0A61445455E44B68FB5E83E18204775713196750
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -13,14 +13,14 @@ class scheduleController extends configurationInterface {
         this.scheduleService = scheduleService;
         this.userData = this.dataService.getUser().getUserData();
         this.interfaceServer = [];
-        this.scheduledTypes = ["", "Minutes", "Hours", "Daily", "Weekly", "Monthly"];
-        this.daysList = ["", "MON", "TUE", "WED", "THURS", "FRI", "SAT", "SUN"];
-        this.monthList = [0, 1, 2, 3, 4, 5, 6, 7];
-        this.loggingLevel = ["Errors", "Warnings", "Detailed", "Debugging"];
+        this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
+        this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
+        this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
+        this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
         this.queryData = {};
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
-        if($stateParams) {
+        if ($stateParams) {
             this.queryData = $stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
@@ -41,23 +41,23 @@ class scheduleController extends configurationInterface {
     }
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        this.queryData.loginId = rows[0].loginId;
+        this.interfaceAgentOptionsData.AdminLoginId = rows[0].loginId;
     }
 
     scheduledTypesShowhide(value) {
         console.log(this.agentOptions.ScheduleType);
     }
 
-    getServerInfo() {  
-            this.dataService.getAgentServers().then(data => {
-                if (data.data.agentServers) {
-                    this.interfaceServer = data.data.agentServers;
-                } else {
-                    this.interfaceServer = [];
-                }
-                console.log(JSON.stringify(data.data.agentInfoList));
-            });
-        }
+    getServerInfo() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.interfaceServer = data.data.agentServers;
+            } else {
+                this.interfaceServer = [];
+            }
+            console.log(JSON.stringify(data.data.agentInfoList));
+        });
+    }
 }
 
 export default scheduleController;

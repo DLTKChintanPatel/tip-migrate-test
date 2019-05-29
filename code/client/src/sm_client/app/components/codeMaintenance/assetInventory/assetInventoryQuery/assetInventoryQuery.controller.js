@@ -1,7 +1,11 @@
-// LINT_TAG DCFCE65B78B9E82007EF29041305671110F69894CFDCA8FA4D0BA2EA7C2D97DB
+// LINT_TAG CF0D57CF87A439A74AD8B93ADF3A98A27C3CDE0381D0F2D4BF5A52C51E2FC31
 'use strict';
 import $log from 'hlog';
-import AssetInventoryController from '../assetInventory.controller'
+import AssetInventoryController from '../assetInventory.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openStockRoomFindForm } from '../../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 
 class AssetInventoryQueryController extends AssetInventoryController {
     constructor(assetInventoryQueryService, dataService, $state, assetinventorydomain, $stateParams, $q, $scope, $location, $timeout, assetinventoryservice) {
@@ -13,24 +17,41 @@ class AssetInventoryQueryController extends AssetInventoryController {
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetInventoryService = assetinventoryservice;
+        this.domain.queryData.supplierList = [];
+        if (this.userData.suppliers) {
+            for (var i = 0; i < this.userData.suppliers.length; i++) {
+                this.domain.queryData.supplierList.push(this.userData.suppliers[i]);
+            }
+        }
+        $scope.$emit('AssetStateChange', $state.current.name);
         this.domain = assetinventorydomain;
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
-        this.domain.queryData = [];
+        this.domain.queryData = {
+            "toolOptions": "E",
+        };
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
+        let dateOfInventory = this.dateToFrmtDate(this.domain.queryData.dateOfInventory);
+        let dateOfInventoryTo = this.dateToFrmtDate(this.domain.queryData.dateOfInventoryTo);
         let params = {
-            //toolClass: this.domain.queryData.toolClass,
-            //toolClassDesc: this.domain.queryData.toolClassDesc,
-            //status: this.domain.active == true ? "A" : "I",
-            //businessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
+            "itemNumber":        this.domain.queryData.itemNumber,
+            "outEmployee":       this.domain.queryData.outEmployee,
+            "supplier":          this.domain.queryData.supplier,
+            "siteCode":          this.domain.queryData.siteCode,
+            "stockRoomLocation": this.domain.queryData.stockRoomLocation,
+            "dateOfInventory":   dateOfInventory,
+            "dateOfInventoryTo": dateOfInventoryTo,
+            "businessUnit":      this.userData.businessUnit,
+            "toolOptions":       this.domain.queryData.toolOptions,
+            "stockRoom":         this.userData.gtData.stockRoom,
+            "gtype":             this.userData.gtData.gtype,
         };
         this.dataService.listAssetInventory( params )
             .then( data => {
@@ -39,16 +60,92 @@ class AssetInventoryQueryController extends AssetInventoryController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistAssetInventoryQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.data.gtInventoryList;
+                    this.domain.originalGridData = data.data.inventoryList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
                 }
             } );
-    }  
+    }
 
     listAssetInventory( params ) {
         return this.dataService.listAssetInventory(params).then(result => result.data);
+    }
+
+    openLoginIdFind() {
+        if (this.domain.queryData.toolOptions == "E") {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (rows.length > 0) {
+            this.domain.queryData.outEmployee = rows[0].loginId;
+        }
+    }
+
+    openStockRoomFind() {
+        if (this.domain.queryData.toolOptions == "N") {
+            angular.element('#stockRoomFindFormQuery').modal('show');
+            openStockRoomFindForm(this);
+        }
+    }
+
+    stockRoomFindFormGridClickOK(rows) {
+        angular.element('#stockRoomFindFormQuery').modal('hide');
+        if (rows.length > 0) {
+            this.domain.queryData.stockRoomLocation = rows[0].stockRoom;
+        }
+    }
+
+    openAssetNumberFind() {
+        angular.element('#assetNumberQuery').modal('show');
+        let gtData = {
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": true,
+            "readOnly":    false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
+    }
+
+    assetNumberFindFormGridClickOK(dataList) {
+        angular.element('#assetNumberQuery').modal('hide');
+        if (dataList.length > 0) {
+            this.domain.queryData.itemNumber = dataList[0].toolNum;
+        }
+    }
+
+    openSupplierFind() {
+        if (this.domain.queryData.toolOptions == "S") {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        angular.element('#assetNumberQuery').modal('hide');
+        this.domain.queryData.supplier = supplierRowData.supplierNumber;
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        //Some how siteCode was getting cleared on this server request
+        let siteCode = this.domain.queryData.siteCode;
+        if (this.domain.queryData.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.domain.queryData.supplier
+            };
+            this.dataService.getSupplierName(params).then(data=>{
+                data = data.data;
+                this.domain.queryData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.queryData.siteCode = siteCode;
+            });
+        } else {
+            this.domain.queryData.siteCodeList = [];
+        }
     }
 }
 

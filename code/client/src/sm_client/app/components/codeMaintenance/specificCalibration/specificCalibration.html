@@ -1,12 +1,22 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
         <div class="row margin-btn-rows">
-            <div class="col-md-4 col-sm-4">
-                <h4>{{vm.vari[0].SPECIFIC__CALIBRATION}}</h4>
+            <div class="col-md-3 col-sm-3">
+                <h4>{{vm.vari[0].SPECIFIC_CALIBRATION}}</h4>
+            </div>
+            <div class="col-md-2">
+                <div class="pull-right">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                </div>
             </div>
             <div class="col-md-4 col-sm-4">
+                <input type="text" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.toolNum" class="form-control" capitalize="true"  /><span
+                    ng-click="vm.openAssetFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                    class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>
             </div>
-            <div id="buttonbar" class="col-md-4 col-sm-4">
+            <div id="buttonbar" class="col-md-3 col-sm-3">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -90,3 +100,5 @@
         </div>
     </div>
 </div>
+
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>

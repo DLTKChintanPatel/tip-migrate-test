@@ -1,4 +1,4 @@
-// LINT_TAG 49C481A72D826E9B671F575ABD526AACA53192E84A9A8736584692CF495A232B
+// LINT_TAG 4DD338476EDF64857D0070F590228B5ACCA6CC7E2874902D9234898C74158E3D
 'use strict';
 import $log from 'hlog';
 
@@ -15,18 +15,18 @@ class AssetStatusDomain {
         this.originalGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +38,7 @@ class AssetStatusDomain {
 
     dumpToLog () {
         $log.info( 'AssetStatusDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetStatusDomain();

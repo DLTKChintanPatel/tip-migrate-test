@@ -1,4 +1,4 @@
-// LINT_TAG 757DEE8EF7288D232FC6749A005FD1C5BF5DB58C85589BDDDF0254A14D9BA88E
+// LINT_TAG B57A528A594E24F407CE08F4AA7D7AD8285CCC3608BDCA081EF92C1FD22628B6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,34 +8,34 @@ import { openManufacturerFindForm } from '../common/manufacturerFindForm/manufac
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../grid/grid.controller';
 
-class SourceInspectionController extends ComponentController{
-    constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout){
+class SourceInspectionController extends ComponentController {
+    constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
-        this.domain = sourceinspectiondomain;   
+        this.domain = sourceinspectiondomain;
         this.dataService = dataService;
         this.sourceInspectionService = sourceinspectionservice;
         this.userData = this.dataService.getUser().getUserData();
         this.siscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
-        this.getPwadmin(); 
+        this.getPwadmin();
         if (this.domain.siConfig == null) {
             this.riSetupData();
         }
-        
+
         this.lang = this.vari[0];
         this.state = $state;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-       // this.siInspection = siInspection;        
+        // this.siInspection = siInspection;
         this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
-        if (!this.vari){
+        if (!this.vari) {
             this.initLanguage($timeout);
         }
         if (this.domain.getSIAuth()) {
             this.siUserAuth = this.domain.getSIAuth();
         }
-        this.poDetailGridContainer = 'poDetailGridContainer'
+        this.poDetailGridContainer = 'poDetailGridContainer';
         this.poDetailGridConfig = this.getPoDetailGridConfig();
         this.poDetailGridData = [];
         this.defaultContacts = [];
@@ -50,22 +50,18 @@ class SourceInspectionController extends ComponentController{
         this.inspQty = null;
         this.siPoPartRevision = null;
         this.releaseNum = 0;
-        this.createFlag = false;
-        this.deleteFlag = false;
-        this.saveFlag = false;
-        this.cancelFlag = false;
         this.createHide = false;
         this.deleteHide = false;
         this.saveHide = false;
-        this.cancelHide = false;         
+        this.cancelHide = false;
         this.userData = this.dataService.getUser().getUserData();
         this.poResolve = null;
         this.poReject = null;
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
-        });      
-        
+        });
+
         $scope.$on('tip:logout', (event) => {
             $log.info("sourceinspection tip:logout");
             this.removeOrAddListeners(false);
@@ -81,33 +77,33 @@ class SourceInspectionController extends ComponentController{
         });
 
         this.poDetailAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "RI",
+            "isViewOnly":          true,
+            "moduleType":          "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.poLineAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "RI",
+            "isViewOnly":          true,
+            "moduleType":          "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
-                          
+
         this.setupAttachBars(this.poDetailAttachSettings);
         this.setupAttachBars(this.poLineAttachSettings);
     }
-    //Set the header information. 
+    //Set the header information.
     setHeaderInfo(rowData, thisScope) {
         thisScope.receiverNum = rowData.receiverNum;
         thisScope.inspStatus = rowData.inspStatus;
@@ -120,39 +116,38 @@ class SourceInspectionController extends ComponentController{
 
     riSetupData() {
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getSIConfig(params)
-        .then(result => {
-            $log.info('Received: ', result.data);
-            if (result.data.message) {
-                this.$state.go('error', { data: result.data.message });
-            } else {
-                this.siConfigData = result.data.riSetup;
-                this.domain.enablePurchaseDetail = this.siConfigData.activatePurchDetail === 'D' ? false : true;  //D-disabled;O-pptional;R-required 
-                this.domain.setSiConfig(this.siConfigData);
-            }
+            .then(result => {
+                $log.info('Received: ', result.data);
+                if (result.data.message) {
+                    this.$state.go('error', { "data": result.data.message });
+                } else {
+                    this.siConfigData = result.data.riSetup;
+                    this.domain.enablePurchaseDetail = this.siConfigData.activatePurchDetail === 'D' ? false : true;  //D-disabled;O-pptional;R-required
+                    this.domain.setSiConfig(this.siConfigData);
+                }
             });
     }
 
-
-    getPwadmin(){
+    getPwadmin() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.getSiPwAdmin(params)
             .then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.domain.setRiPwadmin(data.data.riPwAdmin);
                     this.domain.setPsPwadmin(data.data.psPwAdmin);
                     this.canCreate = false;
-                    if(this.domain.getPsPwadmin().allowCreateSi == 'T'){
-                    this.canCreate = true;
+                    if (this.domain.getPsPwadmin().allowCreateSi == 'T') {
+                        this.canCreate = true;
                     }
                 }
             });
@@ -164,12 +159,12 @@ class SourceInspectionController extends ComponentController{
             //Auto select supplier if there is only one in list
             this.supplier = this.userData.suppliers[0];
             //Disable the supplier select field if businessunit is not manage by sitecode
-            if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'F'){
+            if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') {
                 this.disableSupplierField = true;
-            }else{
+            } else {
                 this.updateSiteCode();
             }
-        }else{
+        } else {
             //Auto select default supplier and site code if there is multiple available in list
             this.supplier = this.userData.restrictSupplier;
             this.siteCode  = this.userData.restrictSupplierSite;
@@ -239,10 +234,10 @@ class SourceInspectionController extends ComponentController{
     getDefaultContacts() {
         this.invalidSiteCode = false;
         let params = {
-            "supplier": this.supplier,
-            "siteCode": this.siteCode,
+            "supplier":     this.supplier,
+            "siteCode":     this.siteCode,
             "businessUnit": this.userData.businessUnit
-        }
+        };
         this.dataService.getSupplierDefaultContacts(params).then(data => {
             if (data.data.message) {
                 //
@@ -263,18 +258,17 @@ class SourceInspectionController extends ComponentController{
         } else if (this.siPoLineLock && this.poNumber != null) {
             this.populateData();
         }
-
     }
 
     populateData() {
         this.siConfigData = this.domain.getSiConfig();
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
-            poNumber: angular.uppercase(this.poNumber),
-            poLineNumber: this.poLineNumber,
-            releaseNum: this.releaseNum,
-            reqPoLineNumSi: this.poLineReq
-        }
+            "poNumber":       angular.uppercase(this.poNumber),
+            "poLineNumber":   this.poLineNumber,
+            "releaseNum":     this.releaseNum,
+            "reqPoLineNumSi": this.poLineReq
+        };
         this.siPoRecord = this.sourceInspectionService.getSIRecordData(requestData)
             .then(data => {
                 $log.info('Received: ', data);
@@ -293,12 +287,12 @@ class SourceInspectionController extends ComponentController{
                     this.domain.setPORecord(this.siPoRecord);
                     this.siPartRecord = data.siPartRecord;
                     this.domain.setPartRecord(this.siPartRecord);
-                    this.setSerialization();               
+                    this.setSerialization();
                     this.siPoPartNumber = this.siPoRecord.partNumber;
                     this.shipmentList = data.shipmentList;
                     this.createdQty = data.createdQty;
                     this.domain.setShipmentList(this.shipmentList);
-                    this.siScheduleDate = this.siScheduleDate? this.siScheduleDate : this.siPoRecord.scheduleDate;
+                    this.siScheduleDate = this.siScheduleDate ? this.siScheduleDate : this.siPoRecord.scheduleDate;
                     this.formatDate();
                     if (this.siPoRecord.partRevision) {
                         this.siPoPartRevision = this.siPoRecord.partRevision;
@@ -315,13 +309,12 @@ class SourceInspectionController extends ComponentController{
                     this.supplier = this.siPoRecord.supplier;
                     this.siteCode = this.siPoRecord.siteCode;
                     this.updateSiteCode();
-                    if(this.supplier){
+                    if (this.supplier) {
                         this.disableSupplierField = true;
                     }
                 }
                 $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord, this.vendorDetail);
             });
-
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -330,16 +323,16 @@ class SourceInspectionController extends ComponentController{
     }
 
     setSerialization() {
-        if(this.siPartRecord.traceBySerialNumber == "T"){
-        switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
-            case "M":
-                this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
-                this.disPartTraceBySerialNumber = false;
-                break;
-            case "P":
-                this.siPartTraceBySerialNumber = "T";
-                this.disPartTraceBySerialNumber = true;
-                break;
+        if (this.siPartRecord.traceBySerialNumber == "T") {
+            switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
+                case "M":
+                    this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
+                    this.disPartTraceBySerialNumber = false;
+                    break;
+                case "P":
+                    this.siPartTraceBySerialNumber = "T";
+                    this.disPartTraceBySerialNumber = true;
+                    break;
             }
         }
     }
@@ -414,77 +407,77 @@ class SourceInspectionController extends ComponentController{
 
     siCreate() {
         this.siValidate().then(() => this.siDbCreate()).catch(() => {});
-        }
+    }
 
-    siDbCreate(){
+    siDbCreate() {
         let params = {
-                supplier: this.supplier,
-                siteCode: this.siteCode,
-                poNumber: angular.uppercase(this.poNumber),
-                lineNumber: this.poLineNumber,
-                partNumber: this.siPoPartNumber,
-                dueDate: this.siScheduleDate,
-                partRevision: this.siPoPartRevision,
-                lotQty: this.inspQty,
-                manufacturer: this.siPomfgPartNumber,
-                isSerialized: this.siPartTraceBySerialNumber,
-                whoResp: this.internalContact,
-                releaseNum: this.releaseNum
-            }
-            this.siCreated = this.sourceInspectionService.setSICreateData(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element("#warnMess").modal('show');             
-                    } else {
-                        if (data.isSuccess) {
-                            angular.element("#siCreate").modal('hide');
-                            this.domain.setSIRecord(data);
-                            this.clearModelFields();
-                            this.identificationOnCreate();
-                        }
+            "supplier":     this.supplier,
+            "siteCode":     this.siteCode,
+            "poNumber":     angular.uppercase(this.poNumber),
+            "lineNumber":   this.poLineNumber,
+            "partNumber":   this.siPoPartNumber,
+            "dueDate":      this.siScheduleDate,
+            "partRevision": this.siPoPartRevision,
+            "lotQty":       this.inspQty,
+            "manufacturer": this.siPomfgPartNumber,
+            "isSerialized": this.siPartTraceBySerialNumber,
+            "whoResp":      this.internalContact,
+            "releaseNum":   this.releaseNum
+        };
+        this.siCreated = this.sourceInspectionService.setSICreateData(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#warnMess").modal('show');
+                } else {
+                    if (data.isSuccess) {
+                        angular.element("#siCreate").modal('hide');
+                        this.domain.setSIRecord(data);
+                        this.clearModelFields();
+                        this.identificationOnCreate();
                     }
-                    $log.info('SI CREATE RESULTS: ', this.successCreate);
-                });
+                }
+                $log.info('SI CREATE RESULTS: ', this.successCreate);
+            });
     }
 
     siValidate() {
         return new Promise((resolve, reject) => {
-        let isValid = true;
-        if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
-            this.manufactureReq = true;
-            isValid = false;
-        } else {
-            this.manufactureReq = false;
-        }
+            let isValid = true;
+            if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
+                this.manufactureReq = true;
+                isValid = false;
+            } else {
+                this.manufactureReq = false;
+            }
             if (!this.siPoLineLock && this.reqPoLineSI && this.poLineNumber == null && this.appliesToSiPoNumber) {
                 this.invalidPOLine = true;
-            isValid = false;
-        } 
+                isValid = false;
+            }
             // if (this.releaseNum == null || this.releaseNum === '') {
             //     this.invalidPO = true;
             //     isValid = false;
             // }
-        if (this.inspQty == null || this.inspQty === '') {
-            this.requiredInspQty = true;
-            isValid = false;
-        } else {
-            this.requiredInspQty = false;
-        }
-        this.validateInspQty();
-        if ( this.invalidInput ) {
-            isValid = false;
-            this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
-            angular.element("#modalQtyWarn").modal('show');
-        }
+            if (this.inspQty == null || this.inspQty === '') {
+                this.requiredInspQty = true;
+                isValid = false;
+            } else {
+                this.requiredInspQty = false;
+            }
+            this.validateInspQty();
+            if ( this.invalidInput ) {
+                isValid = false;
+                this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
+                angular.element("#modalQtyWarn").modal('show');
+            }
             if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
                 if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
                     let params = {
                         "businessUnit": this.userData.businessUnit,
-                        "poNumber": this.poNumber.toUpperCase(),
-                        "poLine": this.poLineNumber,
-                        "releaseNum": this.ncRecord.releaseNum
+                        "poNumber":     this.poNumber.toUpperCase(),
+                        "poLine":       this.poLineNumber,
+                        "releaseNum":   this.ncRecord.releaseNum
                     };
                     this.sourceInspectionService.validatePO(params).then(data => {
                         let message = data.message;
@@ -493,7 +486,7 @@ class SourceInspectionController extends ComponentController{
                             reject(this.warningMessage);
                         } else {
                             resolve(true);
-    }
+                        }
                     });
                 }
             } else {
@@ -540,75 +533,72 @@ class SourceInspectionController extends ComponentController{
             for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
                 this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
             }
-            if(this.supplierLength && this.supplierLength ==1 && this.siteCodeList.length == 1){
+            if (this.supplierLength && this.supplierLength == 1 && this.siteCodeList.length == 1) {
                 this.disableSupplierField = true;
             }
-            if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
+            if (!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0) {
                 this.siteCode = this.siteCodeList[0];
             }
             //Remove the site code if it doesn't exist in populated list
-            if(this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0){
+            if (this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0) {
                 this.siteCode = "";
             }
             this.invalidSupplier = false;
-        }
-        else {
-            this.validateSupplierAndGetSiteCodes()
+        } else {
+            this.validateSupplierAndGetSiteCodes();
         }
     }
 
     validateSupplierAndGetSiteCodes() {
         if (this.supplier) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                supplier: this.supplier
-            }
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.supplier
+            };
             this.sourceInspectionService.validateSupplier(params).then(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
+                if (!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0) {
                     this.siteCode = this.siteCodeList[0];
                 }
                 //Remove the site code if it doesn't exist in populated list
-                if(this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0){
+                if (this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0) {
                     this.siteCode = "";
                 }
-            })
+            });
         }
-
     }
 
     identificationOnCreate() {
         let siRecord = this.domain.getSIRecord();
         let reqParams = {
-            risn: siRecord.risn,
-            supplier: siRecord.supplier,
-            lotQty: siRecord.lotQty,
-            poNumber: angular.uppercase(siRecord.poNumber),
-            poLine: siRecord.lineNumber,
-            partNumber: siRecord.partNumber,
-            manufacturer: siRecord.manufacturer,
-            inspStatus: siRecord.inspStatus,
-        }
+            "risn":         siRecord.risn,
+            "supplier":     siRecord.supplier,
+            "lotQty":       siRecord.lotQty,
+            "poNumber":     angular.uppercase(siRecord.poNumber),
+            "poLine":       siRecord.lineNumber,
+            "partNumber":   siRecord.partNumber,
+            "manufacturer": siRecord.manufacturer,
+            "inspStatus":   siRecord.inspStatus,
+        };
         let defer = this.getSiIdentification(reqParams, true);
         defer.then(data => {
             $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.$state.go('error', { data: data.message });
+                this.$state.go('error', { "data": data.message });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
                     this.siResultData = data;
                     this.domain.setResultData(this.siResultData);
-                    var params = { auditDTO: siRecord, fromState: this.fromState };
+                    var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord, this.Scope);
                     $log.info('navigateToAuditIdentification', params);
                     this.$state.go('app.sourceinspection.sourceidentification', params);
                 }
             }
         });
-
     }
-    
+
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
     getSiIdentification(rowData, lockRecord) {
         if (rowData) {
@@ -625,17 +615,15 @@ class SourceInspectionController extends ComponentController{
                     break;
             }
         }
-
     }
 
-    setDefaultTraceBySerial(){
+    setDefaultTraceBySerial() {
         this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
     }
 
     insertPoNumber() {
         angular.element('#poNumberQuery').modal('show');
         openPoNumberFindForm(this);
-
     }
 
     supplierFindFormGridClickOK(supplier) {
@@ -652,7 +640,6 @@ class SourceInspectionController extends ComponentController{
         this.populateFields();
     }
 
-    
     allowFirst() {
         let result = (this.domain.currentSiRecordIndex > 0 ? true : false);
         return result;
@@ -667,7 +654,7 @@ class SourceInspectionController extends ComponentController{
         let result = false;
         if ( this.domain.currentGridResults ) {
             result =  (this.domain.currentSiRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        } 
+        }
         return result;
     }
 
@@ -675,7 +662,7 @@ class SourceInspectionController extends ComponentController{
         let result = false;
         if ( this.domain.currentGridResults ) {
             result =  (this.domain.currentSiRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        } 
+        }
         return result;
     }
 
@@ -695,7 +682,6 @@ class SourceInspectionController extends ComponentController{
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
             this.scope.$broadcast('SI_RECORD_CHANGED');
         }
-
     }
 
     firstRecord() {
@@ -705,7 +691,6 @@ class SourceInspectionController extends ComponentController{
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
             this.scope.$broadcast('SI_RECORD_CHANGED');
         }
-
     }
 
     lastRecord() {
@@ -731,36 +716,43 @@ class SourceInspectionController extends ComponentController{
     }
 
     canCreate() {
-        var result = (this.createFlag ? true : false);
+        var result = (this.domain.createFlag ? true : false);
         return result;
     }
     setCanCreate(val) {
-        this.createFlag = val;
+        this.domain.createFlag = val;
     }
     canDelete() {
-        var result = (this.deleteFlag ? true : false);
+        var result = (this.domain.deleteFlag ? true : false);
         return result;
     }
     setCanDelete(val) {
-        this.deleteFlag = val;
+        this.domain.deleteFlag = val;
     }
     canSave() {
-        var result = (this.saveFlag ? true : false);
+        var result = (this.domain.saveFlag ? true : false);
         return result;
     }
     setCanSave(val) {
-        this.saveFlag = val;
+        this.domain.saveFlag = val;
     }
     canCancel() {
-        var result = (this.cancelFlag ? true : false);
+        var result = (this.domain.cancelFlag ? true : false);
         return result;
     }
     setCanCancel(val) {
-        this.cancelFlag = val;
+        this.domain.cancelFlag = val;
+    }
+
+    saveData () {
+        this.scope.$broadcast('SAVE_SI_RECORD');
+    }
+
+    cancelData () {
+        this.scope.$broadcast('CANCEL_CHANGES');
     }
 
     setRecord(record, scope) {
-
         let defer = this.getSiIdentificationData(record, true);
         defer.then(data => {
             $log.info('Received Selected Row Data: ', data);
@@ -776,32 +768,30 @@ class SourceInspectionController extends ComponentController{
         });
     }
 
-    
-    getSiIdentificationData(params, lockRecord){
+    getSiIdentificationData(params, lockRecord) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "risn": params.risn,
-            "supplier": params.supplier,
-            "businessUnit": userData.businessUnit,
-            "masterBusinessUnit": userData.masterBusinessUnit,
-            "lotQty": params.lotQty,
-            "whoModified":userData.loginId,
-            "poNumber": params.poNumber,
-            "poLine": params.lineNumber,
-            "partNumber": params.partNumber,
-            "manufacturer": params.manufacturer,
-            "inspStatus": params.inspStatus,
+            "risn":                     params.risn,
+            "supplier":                 params.supplier,
+            "businessUnit":             userData.businessUnit,
+            "masterBusinessUnit":       userData.masterBusinessUnit,
+            "lotQty":                   params.lotQty,
+            "whoModified":              userData.loginId,
+            "poNumber":                 params.poNumber,
+            "poLine":                   params.lineNumber,
+            "partNumber":               params.partNumber,
+            "manufacturer":             params.manufacturer,
+            "inspStatus":               params.inspStatus,
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
-            "securityGroups": userData.securityGroups,
-            "lockRecord": lockRecord 
-        }
-        
-        return this.dataService.getSiIdentiData(request).then(result => result.data);    
+            "securityGroups":           userData.securityGroups,
+            "lockRecord":               lockRecord
+        };
+
+        return this.dataService.getSiIdentiData(request).then(result => result.data);
     }
 
-    
-    downloadReport(){
-        if(this.validateRequestData()){
+    downloadReport() {
+        if (this.validateRequestData()) {
             let form = this.constructDownloadForm();
             form.submit();
             document.body.removeChild(form);
@@ -812,9 +802,9 @@ class SourceInspectionController extends ComponentController{
     validateRequestData() {
         let isValid = true;
         //Todo
-        if(!this.risn){
+        if (!this.risn) {
             $log.info("Select Source Inspection before continue.");
-            isValid= false
+            isValid = false;
             // this.warningMessage = "Select Source Inspection before continue."
             // angular.element('#warningMess').modal('show');
         }
@@ -838,7 +828,7 @@ class SourceInspectionController extends ComponentController{
 
     addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
-        
+
         Object.keys(params).forEach(function (key) {
             var value = params[key];
 
@@ -846,12 +836,12 @@ class SourceInspectionController extends ComponentController{
             hiddenField.setAttribute("type", "hidden");
             hiddenField.setAttribute("name", key);
             hiddenField.setAttribute("value", value);
-            
+
             form.appendChild(hiddenField);
         });
     }
 
-    prepParamsForReport(){
+    prepParamsForReport() {
         let params = {};
         params.risn = this.risn;
         params.businessUnit = this.businessUnit;
@@ -869,14 +859,14 @@ class SourceInspectionController extends ComponentController{
     getPoDetailGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'clauseCode',
-                caption: lang.CLAUSE_ID
+                "alignment": 'center',
+                "dataField": 'clauseCode',
+                "caption":   lang.CLAUSE_ID
             },
             {
-                alignment: 'center',
-                dataField: 'clauseDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'clauseDesc',
+                "caption":   lang.DESCRIPTION
             },
         ];
         return columns;
@@ -890,8 +880,8 @@ class SourceInspectionController extends ComponentController{
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 200;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
-        }
+            "dataSource": 'vm.results'
+        };
         // let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -908,7 +898,7 @@ class SourceInspectionController extends ComponentController{
             $log.info('onRowClick', e);
             let index = self.poDetailGridData.indexOf(e.data);
             self.poDetailObj = self.poDetailGridData[index];
-            if(self.poDetailObj) {
+            if (self.poDetailObj) {
                 self.setSelctedRowData(self.poDetailObj);
             }
         };
@@ -931,18 +921,17 @@ class SourceInspectionController extends ComponentController{
         }
         if (insp != null) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                risn: this.risn,
-                poNumber: insp.poNumber,
-                releaseNum: insp.releaseNum,
-                poLine: insp.lineNumber
-            }
+                "businessUnit": this.userData.businessUnit,
+                "risn":         this.risn,
+                "poNumber":     insp.poNumber,
+                "releaseNum":   insp.releaseNum,
+                "poLine":       insp.lineNumber
+            };
             this.dataService.getPoClauseDetailData(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#warnMess').modal('show');
-                }
-                else {
+                } else {
                     this.setPoData(data.data);
                     this.poDetailGridData = data.data.poClauseDetailList;
                     angular.element('#poDetail').modal('show');
@@ -957,7 +946,6 @@ class SourceInspectionController extends ComponentController{
         this.poLineNotes = data.poLineMemoText;
         this.poHeaderNotes = data.poHeaderMemoText;
     }
-
 }
 
 export default SourceInspectionController;

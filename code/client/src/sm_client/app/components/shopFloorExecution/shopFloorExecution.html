@@ -151,19 +151,19 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li> -->
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-class="{'active': vm.$state.current.name.includes('app.shopfloorexecution.sfetestinspect')}" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeIPInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
+        <li id="sfeIPInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-class="{'active': vm.$state.current.name.includes('app.shopfloorexecution.sfeipinspect')}" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
             <a id="ipInspect" ng-attr-title="{{vm.vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_IP_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userHasSkill && vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-class="{'active': vm.$state.current.name.includes('app.shopfloorexecution.sfenonconformance')}" ng-if="vm.domain.userHasSkill && vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
             <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NONCONFORMANCE}}
@@ -209,7 +209,7 @@
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
@@ -498,7 +498,7 @@
                             <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}">
                                 <span>
                                     <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
-                                    <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    <label ng-click="vm.openZoomMemoFindForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
                                 <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete"></textarea>
                                 <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
@@ -540,10 +540,16 @@
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style="display:inline-block; margin-left:10px">
+                            <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
+                    <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
+                    <hr style="margin-top: 0px;"/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
                             <div>
@@ -583,6 +589,25 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div ng-if="vm.enableCustomDataCapture && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
+                        <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
+                        <hr style="margin-top: 0px;"/>
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <tipgrid 
+                                gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
+                                gridconfig= "vm.pieceLevelElementsGridConfig" 
+                                results= "vm.pieceLevelElementsGridData" 
+                                gridcanedit= "vm.pieceLevelElementsGridCanEdit"
+                                stategenericname= "vm.pieceLevelElementsConfigGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.pieceLevelDataCaptureGridContainer]" 
+                                lang= "vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm">
+                            </tipgrid>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -712,10 +737,6 @@
                 <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.allocateSerialNumbers()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
-    </div>
-</div>
-<!-- info Model -->
-<div class="modal3" id="
     </div>
 </div>
 <!-- info Model -->
@@ -906,7 +927,7 @@
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
                         <span>
                         <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
-                            <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoFindForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span><span class="required">*</span>
                         <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>
                         <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" ng-disabled="!vm.witnessAuthenticated" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
@@ -1133,6 +1154,20 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNo()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYes()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Yes No warning model for serial validation -->
+<div class="modal3" id="serialValidationYesNoModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.serialValidateYesClick()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

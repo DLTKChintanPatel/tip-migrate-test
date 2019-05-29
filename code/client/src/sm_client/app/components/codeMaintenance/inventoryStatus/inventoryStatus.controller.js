@@ -1,3 +1,4 @@
+// LINT_TAG 9CC9DDCB4374AF810532E9C63D7D688173C724373400E4E6F542900C51337346
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,7 +12,7 @@ class InventoryStatusController extends ComponentController {
         this.scope = $scope;
         this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryStatusService = inventoryStatusService;
-        this.readOnly = this.userData.menuAccessMap.TCMfrmInventoryStatus1006.accessType == 'E' ? false : true;
+        this.readOnly = this.userData.menuAccessMap.TCMfrmInventoryStatus1007.accessType == 'E' ? false : true;
     }
 
     firstRecord() {
@@ -41,7 +42,6 @@ class InventoryStatusController extends ComponentController {
         this.updateBtnStateAndSendBroadCast();
     }
 
-
     newRecord() {
         this.domain.setEditModeBtnState();
         this.domain.newRecord = true;
@@ -52,7 +52,7 @@ class InventoryStatusController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-                id : this.domain.currentSelectedRecord.id,
+            "id": this.domain.currentSelectedRecord.id,
         };
 
         this.inventoryStatusService.deleteOrReactivateInventoryStatusRecord(params).then(response => {
@@ -71,10 +71,9 @@ class InventoryStatusController extends ComponentController {
     }
 
     removeFromGrid(response) {
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item.id,response.data.id));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item.id, response.data.id));
         this.domain.gridData = this.domain.originalGridData;
 
-       
         this.setRecord( this.domain.originalGridData[this.domain.currentRecordIndex]);
     }
 
@@ -82,7 +81,7 @@ class InventoryStatusController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -104,7 +103,6 @@ class InventoryStatusController extends ComponentController {
         this.domain.setBrowseModeBtnState();
         this.scope.$broadcast('INVENTORY_STATUS_RECORD_CHANGED');
     }
-
 }
 
 export default InventoryStatusController;

@@ -1,4 +1,4 @@
-// LINT_TAG 21E52733BF6A8A3C2974881E1C2379B56D698ECAED51D2BAD4E0419E6F56670E
+// LINT_TAG C92074754FD2AEE064C645D9BEF4F2C62839EA0115553CF09D4996A401C4FA68
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -28,11 +28,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.ipcommoncriteriadomain.deleteDisable = true;
-        if(this.ipcommoncriteriadomain.accessType != "E"){
+        if (this.ipcommoncriteriadomain.accessType != "E") {
             this.ipcommoncriteriadomain.createNewDisable = true;
             this.ipcommoncriteriadomain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.ipcommoncriteriadomain.createNewDisable = false;
             this.ipcommoncriteriadomain.deleteDisable = false;
         }
@@ -84,7 +83,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.newQueryExecuted = false;
             this.ipcommoncriteriadomain.currentRecordIndex = 0;
         }
-        if(!this.ipCommonCriteriaList || this.ipCommonCriteriaList.length == 0){
+        if (!this.ipCommonCriteriaList || this.ipCommonCriteriaList.length == 0) {
             this.ipcommoncriteriadomain.deleteDisable = true;
         }
     }
@@ -184,7 +183,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -274,7 +273,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -323,9 +322,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "caption":   lang.POSITIVE_TOLERANCE
             },
             {
-               alignment: 'center',
-               dataField: 'measurementType',
-               caption: lang.ATTRIBUTE_VARIABLE
+                "alignment": 'center',
+                "dataField": 'measurementType',
+                "caption":   lang.ATTRIBUTE_VARIABLE
             },
             {
                 "alignment": 'center',
@@ -385,7 +384,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  "date",
+                "dataType":  "datetime",
                 "caption":   lang.DATE_APPROVED
             },
             {
@@ -396,13 +395,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  "date",
+                "dataType":  "datetime",
                 "caption":   lang.DATE_COMPLETED
             },
             {
-               alignment: 'center',
-               dataField: 'preloadQtyType',
-               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+                "alignment": 'center',
+                "dataField": 'preloadQtyType',
+                "caption":   lang.PRELOAD_DATA_CAPTURE_GRID
             },
             {
                 "alignment": 'center',
@@ -420,9 +419,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
             {
-               alignment: 'center',
-               dataField: 'showMeasurementLimits',
-               caption: lang.SHOW_MEASUREMENT_LIMITS
+                "alignment": 'center',
+                "dataField": 'showMeasurementLimits',
+                "caption":   lang.SHOW_MEASUREMENT_LIMITS
             },
             {
                 "alignment": 'center',

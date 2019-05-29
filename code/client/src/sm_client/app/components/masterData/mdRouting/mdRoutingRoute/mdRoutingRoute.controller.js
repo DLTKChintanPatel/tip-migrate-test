@@ -1,7 +1,8 @@
-// LINT_TAG A1AFD4B40A6130D744612DD9390B318719B7466FA2727B699367B1CB8B1C6DAB
+// LINT_TAG 5D28A78853CDB320C1AE188418AF17FC52BE3F91CB235AFD346BEEC3A45BDDD4
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
+import { openMassUpdateWorkOrder } from '../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class mdRoutingRouteController extends mdRoutingController {
     constructor ( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -48,10 +49,10 @@ class mdRoutingRouteController extends mdRoutingController {
             // a 'transition prevented' error
         } );
 
-        this.appyMenuAccess()
+        this.appyMenuAccess();
     }
 
-    appyMenuAccess(){
+    appyMenuAccess() {
         // if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
         //     this.domain.screenIsViewOnly = true;
         //     // this.domain.deleteDisable = true;
@@ -86,7 +87,7 @@ class mdRoutingRouteController extends mdRoutingController {
     }
 
     doFocus () {
-        if ( this.focusId ) { 
+        if ( this.focusId ) {
             $( '#' + this.focusId ).focus();
             this.focusId = "";
         }
@@ -109,6 +110,7 @@ class mdRoutingRouteController extends mdRoutingController {
             "routeCode":      this.routeCode,
             "operationSteps": this.domain.routingData.operationSteps,
         };
+        this.oldRouteCode = angular.copy(this.domain.routingData.routeCode); // for mass update
         this.dataService.saveUpdateRouting( params )
             .then( data => {
                 $log.info( 'routingList: ', data );
@@ -139,6 +141,7 @@ class mdRoutingRouteController extends mdRoutingController {
                     this.routeCode = data.data.routeCode;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
+                    this.openMassUpdate();
                 }
             } );
     }
@@ -167,6 +170,10 @@ class mdRoutingRouteController extends mdRoutingController {
                     this.domain.recordEdited = false;
                 }
             } );
+    }
+
+    openMassUpdate() {
+        openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
     }
 }
 

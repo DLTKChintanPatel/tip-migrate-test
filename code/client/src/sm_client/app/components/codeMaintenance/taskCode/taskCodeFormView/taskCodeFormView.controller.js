@@ -1,12 +1,12 @@
-// LINT_TAG 5ED7AB84151A8F721C4C15E0E95FF575BE6B70052CA0F30DC78CF705831F3DA5
+// LINT_TAG 8C56E611C28A59BB89D67218887AFDEB48827520DD957C2ACAC08717304C7888
 'use strict';
 import $log from 'hlog';
-import TaskCodeController from '../taskCode.controller'
+import TaskCodeController from '../taskCode.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TaskCodeFormViewController extends TaskCodeController {
     constructor(taskCodeFormViewService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
-        super(taskCodeFormViewService, dataService, $state, taskcodedomain, $stateParams, $q, $scope)
+        super(taskCodeFormViewService, dataService, $state, taskcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -19,33 +19,37 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.record = {};
         this.memoTextEdited = false;
         this.taskCodeAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "NC",
+            "isViewOnly":          false,
+            "moduleType":          "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": true,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  true,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.taskCodeAttachSettings);
 
         $( "#taskCodeMemo" ).prop('contenteditable', false );
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if ($stateParams.createData) {
+            this.domain.createRecord();
+            this.createRecord();
+        }
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.recordChange();
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                taskPlanMtsn: 0,
-                attachGrpTaskPlan: 0,
-                taskPlanType:  "B",
-                preventPriorTaskEditSeq: "N",
-            }
+                "businessUnit":            this.userData.businessUnit,
+                "taskPlanMtsn":            0,
+                "attachGrpTaskPlan":       0,
+                "taskPlanType":            "B",
+                "preventPriorTaskEditSeq": "N",
+            };
             this.memoTextEdited = false;
             this.memoText = "";
             $( "#taskCodeMemo" ).prop('contenteditable', true );
@@ -57,44 +61,41 @@ class TaskCodeFormViewController extends TaskCodeController {
             self.recordChange();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.taskCode && self.record.taskCode != ""){
-               self.saveData(self.record, self.memoText, self.memoTextEdited);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE_VALID);
+            if (self.record.taskCode && self.record.taskCode != "") {
+                self.saveData(self.record, self.memoText, self.memoTextEdited);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_TASK_CODE_VALID);
                 angular.element('#warningMess').modal('show');
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.recordChange();
         } );
-        if($stateParams.createData) {
-            this.domain.createRecord();
-            this.createRecord();
-        }
+
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.recordChange();
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
     }
-    
+
     createRecord() {
         this.record = [];
         this.record = {
-            businessUnit: this.userData.businessUnit,
-            taskPlanMtsn: 0,
-            attachGrpTaskPlan: 0,
-            taskPlanType: "B",
-            preventPriorTaskEditSeq: "N",
-        }
+            "businessUnit":            this.userData.businessUnit,
+            "taskPlanMtsn":            0,
+            "attachGrpTaskPlan":       0,
+            "taskPlanType":            "B",
+            "preventPriorTaskEditSeq": "N",
+        };
         $("#taskCodeMemo").prop('contenteditable', true);
         this.memoTextEdited = false;
         this.memoText = "";
@@ -102,60 +103,57 @@ class TaskCodeFormViewController extends TaskCodeController {
         this.domain.currentSelectedRecord = this.record;
     }
 
-    recordChange(){
+    recordChange() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.taskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
-        if(this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
+        if (this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit) {
             $( "#taskCodeMemo" ).prop('contenteditable', false );
-        }else{
+        } else {
             $( "#taskCodeMemo" ).prop('contenteditable', true );
         }
         this.memoTextEdited = false;
-        if(this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0){
+        if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
-                rStatus: "A",
-                mtsn: this.record.taskPlanMtsn,
-                moduleType: "NC",
-                businessUnit: this.userData.businessUnit
+                "rStatus":      "A",
+                "mtsn":         this.record.taskPlanMtsn,
+                "moduleType":   "NC",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemoText: ', data );
                     if ( data.data.message ) {
-                        this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                         this.memoText = data.data.memoHtml;
+                        this.memoText = data.data.memoHtml;
                     }
                 } );
-            }
-            else{
-                this.memoText = "";
-            }
-        
+        } else {
+            this.memoText = "";
+        }
     }
-    
+
     saveTaskCodeAttachments ( attachmentGrp ) {
         this.record.attachGrpTaskPlan = attachmentGrp;
         this.domain.recordIsEdited();
     }
 
-    memoEdit(){
+    memoEdit() {
         this.memoTextEdited = true;
         this.domain.recordIsEdited();
     }
 
-    findSkillLevel(){
-        if(this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
-
-        }else{
-            openSkillLevelFindForm(this)
-            angular.element("#skillLevelQuery").modal("show"); 
+    findSkillLevel() {
+        if (this.domain.viewOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit) {
+            //Do nothing
+        } else {
+            openSkillLevelFindForm(this);
+            angular.element("#skillLevelQuery").modal("show");
         }
-        
     }
 
-    skillLevelFindFormGridClickOK(result){
+    skillLevelFindFormGridClickOK(result) {
         this.record.skillLevel = result.skillLevel;
         angular.element("#skillLevelQuery").modal("hide");
     }

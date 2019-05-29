@@ -1,4 +1,4 @@
-// LINT_TAG A403A698462064B0D3B8FEF13740838E89FF13BE3CA32B8E5A2D8FEB452F2E69
+// LINT_TAG A9B320802F94AA817EC1D87FCD9867F06A86A42911F059C3016261FA2E7CEE17
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,15 +23,15 @@ let assetRepair = angular.module('app.assetrepair', [
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.assetrepair', {
-                abstract: false,
-                url: '/assetrepair',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/assetrepair',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<assetrepair></assetrepair>'
+                "template": '<assetrepair></assetrepair>'
             });
     })
-.directive('assetrepair', assetRepairComponent)
-.factory('assetrepairdomain', assetRepairDomain.factory)
-.factory('assetrepairservice', assetRepairService.factory);
+    .directive('assetrepair', assetRepairComponent)
+    .factory('assetrepairdomain', assetRepairDomain.factory)
+    .factory('assetrepairservice', assetRepairService.factory);
 export default assetRepair;

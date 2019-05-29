@@ -1,4 +1,4 @@
-// LINT_TAG 3453F56DA2DE1BBC6BC85C886BCC6CFB54FA290B8C21A4CCEAE5730D7FF51B22
+// LINT_TAG 5A350476BDB2338A5608A0D5945F79CE6A0958C2869548C2CA011C54F25B31B6
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -26,8 +26,9 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 365)
+        fromDate.setDate(fromDate.getDate() - 365);
         this.record.dateCreatedFrom = fromDate;
+        this.siteCodeMRUList = this.dataService.getMRUList('siteCodeMRU');
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
@@ -47,11 +48,11 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         });
     }
 
-    activate(){
+    activate() {
         this.auditTypes = [];
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.auditScheduleCalendarReportService.AmTypeToCommCritAuditList( params )
             .then( data => {
                 $log.info( 'Received: ', data );
@@ -64,6 +65,19 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
             } );
     }
 
+    clearFields() {
+        this.record = {};
+        this.record.waitingAudit = true;
+        this.record.startedAudit = false;
+        this.record.completedAudit = false;
+        this.record.groupBy = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 365);
+        this.record.dateCreatedFrom = fromDate;
+    }
+
     monthDiff(d1, d2) {
         var months;
         months = (d2.getFullYear() - d1.getFullYear()) * 12;
@@ -72,16 +86,15 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         return months <= 0 ? 0 : months;
     }
 
-    triggerReport(){
+    triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);
-        if(month > 0 && month <= 12){
+        if (month > 0 && month <= 12) {
             this.downloadReport();
-        }else{
-            this.scope.$emit("SET_WARNING_MESS","Enter valid date range");
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
         }
-        
     }
 
     downloadReport () {
@@ -90,7 +103,6 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         document.body.removeChild( form );
         return;
     }
-
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
@@ -107,7 +119,6 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         return form;
     }
 
-    
     addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
 
@@ -127,31 +138,31 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         let status = [];
 
         let type = [];
-        for(var i = 0; i < this.record.auditType.length; i++){
+        for (var i = 0; i < this.record.auditType.length; i++) {
             type.push(this.record.auditType[i].auditTypeCode);
         }
 
         let params = {
-            auditType: type,
-            amSn: this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            supplier: this.record.supplier ? this.record.supplier : "",
-            siteCode: this.record.siteCode ? this.record.siteCode : "",
-            location: this.record.location ? this.record.location : "",
-            project: this.record.project ? this.record.project : "",
-            factoryCode: this.record.factoryCode ? this.record.factoryCode : "",
-            assignedTo: this.record.assignedTo ? this.record.assignedTo : "",
-            toBeAudited: this.record.toBeAudited ? this.record.toBeAudited : "",
-            partNumber: this.record.partNumber ? this.record.partNumber : "",
-            processCode: this.record.processCode ? this.record.processCode : "",
-            programCode: this.record.programCode ? this.record.programCode : "",
-            toDate: this.record.dateCreatedTo,
-            fromDate: this.record.dateCreatedFrom,
-            waitingAudit: this.record.waitingAudit,
-            startedAudit: this.record.startedAudit,
-            completedAudit: this.record.completedAudit,
-            showInactive: this.record.showInactive,
-            businessUnit: this.userData.businessUnit,
-            groupBy: this.record.groupBy,
+            "auditType":      type,
+            "amSn":           this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
+            "supplier":       this.record.supplier ? this.record.supplier : "",
+            "siteCode":       this.record.siteCode ? this.record.siteCode : "",
+            "location":       this.record.location ? this.record.location : "",
+            "project":        this.record.project ? this.record.project : "",
+            "factoryCode":    this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":     this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":    this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":     this.record.partNumber ? this.record.partNumber : "",
+            "processCode":    this.record.processCode ? this.record.processCode : "",
+            "programCode":    this.record.programCode ? this.record.programCode : "",
+            "toDate":         this.record.dateCreatedTo,
+            "fromDate":       this.record.dateCreatedFrom,
+            "waitingAudit":   this.record.waitingAudit,
+            "startedAudit":   this.record.startedAudit,
+            "completedAudit": this.record.completedAudit,
+            "showInactive":   this.record.showInactive,
+            "businessUnit":   this.userData.businessUnit,
+            "groupBy":        this.record.groupBy,
         };
 
         return params;
@@ -207,15 +218,14 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if(this.loginIdFind == "assignedTo"){
+        if (this.loginIdFind == "assignedTo") {
             this.record.assignedTo = data[0].loginId;
-        }
-        else{
+        } else {
             this.record.toBeAudited = data[0].loginId;
         }
     }
 
-    openToBeAuditedFindForm(){
+    openToBeAuditedFindForm() {
         this.loginIdFind = "toBe";
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
@@ -227,7 +237,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.record.partNumber = rowData[0].partNumber;
         }
     }
@@ -251,7 +261,6 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         angular.element( '#programQuery' ).modal( 'hide' );
         this.record.programCode = selectedRow[0].programCode;
     }
-
 }
 
 export default auditScheduleCalendarReportController;

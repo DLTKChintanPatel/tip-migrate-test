@@ -1,4 +1,4 @@
-// LINT_TAG 1D99461FA0B3E36DAAA99BACE9B9BEFA796E7C9DAA4F41274CF63BF99A9C0FBF
+// LINT_TAG C6CAB958CC8BF6132B48C88DFC65703BA41409B5411E4F4BCA60A35CD30ABE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -19,12 +19,12 @@ class TcListController extends TraceableConfigurationController {
         this.tcListConfigGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
         var self = this;
 
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         //user to navigate between Traceable Configuration records using the navigation function
-        $scope.$on('OPERATION_CHANGED',function(event,arg){
+        $scope.$on('OPERATION_CHANGED', function(event, arg) {
             $log.info("getTcList OPERATION_CHANGED");
             self.getTcList();
         });
@@ -64,21 +64,21 @@ class TcListController extends TraceableConfigurationController {
         }
 
         this.queryArg = {
-            queryType: 'SN_TC',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.getTcList,
-            autoLoad: true,
-            ctx: this
+            "queryType":    'SN_TC',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.getTcList,
+            "autoLoad":     true,
+            "ctx":          this
         };
 
         if (this.domain.externalDomain) {
             this.getTcList();
         } else if (this.domain.tcList) {
-            this.queryArg.autoload = false;
+            this.queryArg.autoLoad = false;
             this.traceableConfigList = this.domain.tcList;
         } else if (this.domain.lastQuery) {
-            this.queryArg.autoload = false;
+            this.queryArg.autoLoad = false;
             this.getTcList(this.domain.lastQuery);
         }
 
@@ -113,7 +113,7 @@ class TcListController extends TraceableConfigurationController {
                 self.domain.tcSelectedRow = e.key;
                 this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
                 this.domain.partNumberList.push( e.key.ulPartNumber );
-                this.domain.partList.push({ partNo: e.key.ulPartNumber, ulsn: e.key.ulsn });
+                this.domain.partList.push({ "partNo": e.key.ulPartNumber, "ulsn": e.key.ulsn });
                 this.navigateDetailsPage();
             }
         };
@@ -128,7 +128,7 @@ class TcListController extends TraceableConfigurationController {
         if (this.domain.externalDomain) {
             if (this.domain.externalDomain.selectedWorkOrderData) {
                 let wparams = {
-                    "workOrder": this.domain.externalDomain.selectedWorkOrderData.workOrder,
+                    "workOrder":    this.domain.externalDomain.selectedWorkOrderData.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.tcListService.getTraceableConfigList(wparams).then(data => {
@@ -138,7 +138,7 @@ class TcListController extends TraceableConfigurationController {
                         angular.element('#warningMessageTcList').modal('show');
                     } else {
                         this.traceableConfigList = data.tcList;
-                        this.domain.tcList = this.traceableConfigList
+                        this.domain.tcList = this.traceableConfigList;
                     }
                 });
             }
@@ -152,18 +152,17 @@ class TcListController extends TraceableConfigurationController {
                         angular.element('#warningMessageTcList').modal('show');
                     } else {
                         this.traceableConfigList = data.tcList;
-                        this.domain.tcList = this.traceableConfigList
+                        this.domain.tcList = this.traceableConfigList;
                     }
                 });
             }
         }
     }
 
-    navigateDetailsPage(){
-        if(this.domain.isShopFloorTc ){
+    navigateDetailsPage() {
+        if (this.domain.isShopFloorTc ) {
             this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
-        }
-        else{
+        } else {
             this.$state.go( 'app.traceableconfiguration.tcdetail' );
         }
     }

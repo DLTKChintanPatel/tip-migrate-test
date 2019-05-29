@@ -1,20 +1,20 @@
-// LINT_TAG 57AEE1092FA9613D9B4BB5A081F89FDE91FF3144C36CABB0566A87D49F7208BC
+// LINT_TAG CFCFCB080B0C2D4E9EA25A11A5A09878681D9DBD5B0AB94818A809ACFA2113B6
 'use strict';
 import $log from 'hlog';
-import gtTransactionController from '../gttransaction.controller'
+import gtTransactionController from '../gttransaction.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class gtTransactionOutByEmployeeController extends gtTransactionController {
     constructor(gtTransactionOutByEmployeeService, dataService, $state, gttransactiondomain, $stateParams, $q, $scope, $location, $timeout, gttransactionservice) {
-        super(gtTransactionOutByEmployeeService, dataService, $state, gttransactiondomain, $stateParams, $q, $scope)
+        super(gtTransactionOutByEmployeeService, dataService, $state, gttransactiondomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.gtTransactionOutByEmployeeService = gtTransactionOutByEmployeeService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.gttransactionService = gttransactionservice;
         this.domain = gttransactiondomain;
 
@@ -23,27 +23,24 @@ class gtTransactionOutByEmployeeController extends gtTransactionController {
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
-        this.transEmp=true;
-        this.routingListGridData = []
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-            let params={
-                toolNum:this.domain.currentSelectedRecord.toolNum,
+        this.transEmp = true;
+        this.routingListGridData = [];
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            let params = {
+                "toolNum":      this.domain.currentSelectedRecord.toolNum,
                 //businessUnit:this.userData.businessUnit
-                businessUnit: this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.getgtTransEmployeeData(params)
-            .then(data=>{
-                if(data.message)
-                {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTMasterQuery').modal('show');
-                }
-                else
-                {
+                .then(data=>{
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTMasterQuery').modal('show');
+                    } else {
                     //this.record=data.gtCustTransResposesList[0];
-                    this.routingListGridData = data.gtCustTransResposesList;     
-                }
-            })
+                        this.routingListGridData = data.gtCustTransResposesList;
+                    }
+                });
         }
         // if (this.domain.originalGridData) {
         //     this.routingListGridData = this.domain.originalGridData;
@@ -55,9 +52,8 @@ class gtTransactionOutByEmployeeController extends gtTransactionController {
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-        if(this.domain.TransEmpcurrentSelectedRecord)
-        {
-            this.record=this.domain.TransEmpcurrentSelectedRecord;
+        if (this.domain.TransEmpcurrentSelectedRecord) {
+            this.record = this.domain.TransEmpcurrentSelectedRecord;
         }
     }
     getgtTransEmployeeData( params ) {
@@ -102,7 +98,7 @@ class gtTransactionOutByEmployeeController extends gtTransactionController {
                 self.navToFormViewTab();
             } else {
                 this.domain.TransEmpcurrentSelectedRecord = e.data;
-                this.record=this.domain.TransEmpcurrentSelectedRecord;
+                this.record = this.domain.TransEmpcurrentSelectedRecord;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
         };
@@ -116,69 +112,68 @@ class gtTransactionOutByEmployeeController extends gtTransactionController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.TEST_STATION_NO
+                "alignment": 'center',
+                "dataField": 'toolNumRev',
+                "caption":   lang.TEST_STATION_NO
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.QUANTITY
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.STOCK_ROOM_LOCATION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PART_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PART_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'gaugeIdentity',
-                caption: lang.UNIT_OF_MEASURE
+                "alignment": 'center',
+                "dataField": 'gaugeIdentity',
+                "caption":   lang.UNIT_OF_MEASURE
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.QUANTITY_ON_HAND
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.QUANTITY_ON_HAND
             },
             {
-                alignment: 'center',
-                dataField: 'lastActivityDate',
-                caption: lang.TOOL_STATUS
+                "alignment": 'center',
+                "dataField": 'lastActivityDate',
+                "caption":   lang.TOOL_STATUS
             }
-        ]
+        ];
         return columns;
     }
-
 }
 
 export default gtTransactionOutByEmployeeController;

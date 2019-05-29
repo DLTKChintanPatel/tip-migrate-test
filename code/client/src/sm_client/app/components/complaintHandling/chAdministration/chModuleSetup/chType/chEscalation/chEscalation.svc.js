@@ -1,4 +1,4 @@
-// LINT_TAG B7122B53E89A421A4759F40D1AFB7928E2B48D595CA11F3CF4DE60C850B52D5F
+// LINT_TAG 3FB36BC4A339AF91EE1A927EE1FC1E700DCA98A20F9E9351F7FF1A1CB9D5989E
 'use strict';
 
 class EscalationService {
@@ -11,5 +11,5 @@ class EscalationService {
     }
 }
 
-EscalationService.factory.$inject = ['dataService'];
+EscalationService.factory.$inject = [ 'dataService' ];
 export default EscalationService;

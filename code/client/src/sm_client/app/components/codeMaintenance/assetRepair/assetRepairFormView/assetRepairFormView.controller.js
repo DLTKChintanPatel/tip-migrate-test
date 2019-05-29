@@ -1,16 +1,16 @@
-// LINT_TAG 2ACC61C8CC4A071A7B01953FFD6C97C4982322471F6ADDD21551053A66415919
+// LINT_TAG F30F41B682C2A2DD834CCF1529BF3DF0E15854C5EFAB088A2987DD77253EAB30
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import {openWorkOrderFindForm} from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openCaCategoryFindForm} from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openCaCategoryFindForm } from '../../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class assetRepairFormViewController extends AssetRepairController {
     constructor(assetRepairFormViewService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, $location, $timeout, assetrepairservice) {
-        super(assetRepairFormViewService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope)
+        super(assetRepairFormViewService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,24 +20,24 @@ class assetRepairFormViewController extends AssetRepairController {
         this.assetRepairService = assetrepairservice;
         this.domain = assetrepairdomain;
         this.warningMessOkClickAction = null;
-        this.DisToolNum=false;
-        this.GenerateNc=true;
+        this.DisToolNum = false;
+        this.GenerateNc = true;
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-           // this.domain.saveDataDisable=false;
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            // this.domain.saveDataDisable=false;
             //this.domain.viewOnly=false;
             //this.domain.newRecord=true;
-            this.DisToolNum=true;
+            this.DisToolNum = true;
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.updateDateFormatsToJSFormat(this);
         }
 
         $( "#commentsText" ).prop('contenteditable', !this.domain.viewOnly );
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit
-             }
+                "businessUnit": this.userData.businessUnit
+            };
         }
 
         this.commentAttachmentSetting = {
@@ -61,13 +61,15 @@ class assetRepairFormViewController extends AssetRepairController {
             self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.toolNum && self.record.toolNum != ""){
+            if (self.record.toolNum && self.record.toolNum != "") {
                 self.saveDataAsset(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#toolClass').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#toolClass').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessassetRepairFormView').modal('show');
             }
         } );
@@ -79,14 +81,14 @@ class assetRepairFormViewController extends AssetRepairController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit
-            }
+                "businessUnit": self.userData.businessUnit
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.updateDateFormatsToJSFormat(self);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -102,67 +104,66 @@ class assetRepairFormViewController extends AssetRepairController {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
     }
-    loginIdFindFormGridClickOK(rowData){
+    loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-       this.record.loginid=rowData[0].loginId;
-       this.recordEdited();
-        
+        this.record.loginid = rowData[0].loginId;
+        this.recordEdited();
     }
-    openWorkOrderFindForm(){
+    openWorkOrderFindForm() {
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
-    selectWorkOrderFind(rowData){
+    selectWorkOrderFind(rowData) {
         angular.element('#WorkOrderFind').modal('hide');
         this.record.workOrder = rowData.workOrder;
         this.recordEdited();
     }
-    openCaCategoryFindForm(){
+    openCaCategoryFindForm() {
         angular.element('#caCategoryQuery').modal('show');
         openCaCategoryFindForm(this);
     }
-    caCategoryFindFormGridClickOK(rowData){
+    caCategoryFindFormGridClickOK(rowData) {
         angular.element('#caCategoryQuery').modal('hide');
-        this.record.categoryCode=rowData.caCategory;
+        this.record.categoryCode = rowData.caCategory;
         this.recordEdited();
     }
-    openPoNumberFindForm(){
+    openPoNumberFindForm() {
         angular.element('#poNumberQuery').modal('show');
         openPoNumberFindForm(this);
     }
 
-    poNumberFindFormGridClickOK(rows){
+    poNumberFindFormGridClickOK(rows) {
         angular.element('#poNumberQuery').modal('hide');
         this.record.poNumber = rows[0].poNumber;
         this.recordEdited();
     }
 
-    openToolNumberFindForm(){
+    openToolNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         openAssetNumberFindForm(this);
     }
 
-    assetNumberFindFormGridClickOK(rows, multi){
+    assetNumberFindFormGridClickOK(rows, multi) {
         angular.element('#assetNumberQuery').modal('hide');
         this.record.toolNum = rows[0].toolNum;
         this.recordEdited();
     }
 
-    commentAttachmentSaveEvent(attachment){
+    commentAttachmentSaveEvent(attachment) {
         this.recordEdited();
         this.record.attachmentGrp = attachment;
     }
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
-    recordEdited(){
-         this.domain.saveDataDisable = false;
-         this.domain.recordEdited = true;
+    recordEdited() {
+        this.domain.saveDataDisable = false;
+        this.domain.recordEdited = true;
     }
 
     updateDateFormatsToJSFormat(selfRef) {
@@ -170,33 +171,33 @@ class assetRepairFormViewController extends AssetRepairController {
         selfRef.record.repairEndDate = selfRef.frmtDateToDate(selfRef.record.repairEndDate);
     }
 
-    saveDataAsset(record){
+    saveDataAsset(record) {
         let params = {
-            isNew: this.domain.newRecord,
+            "isNew":            this.domain.newRecord,
             //isNew: false,
-            businessUnit: this.userData.businessUnit,
-            toolNum: this.record.toolNum,
-            repairStartDate: this.record.repairStartDate,
-            repairHrs: this.record.repairHrs,
-            repairEndDate: this.record.repairEndDate,
-            repairCost:this.record.repairCost,
-            repairCode:this.record.repairCode,
-            loginid:this.record.loginid,
-            repairMtsn:this.record.repairMtsn,
-            ncsn:this.record.ncsn,
-            repairedBy:this.record.repairedBy,
-            repairSn:this.record.repairSn,
-            workOrder: this.record.workOrder,
-            attachmentGrp:this.record.attachmentGrp,
-            gtype:this.record.gtype,
-            replaceByToolNum: this.record.replaceByToolNum,
-            purchaseOrder:this.record.purchaseOrder,
-            ncRequired:this.record.ncRequired,
-            replaceAction:this.record.replaceAction,
+            "businessUnit":     this.userData.businessUnit,
+            "toolNum":          this.record.toolNum,
+            "repairStartDate":  this.record.repairStartDate,
+            "repairHrs":        this.record.repairHrs,
+            "repairEndDate":    this.record.repairEndDate,
+            "repairCost":       this.record.repairCost,
+            "repairCode":       this.record.repairCode,
+            "loginid":          this.record.loginid,
+            "repairMtsn":       this.record.repairMtsn,
+            "ncsn":             this.record.ncsn,
+            "repairedBy":       this.record.repairedBy,
+            "repairSn":         this.record.repairSn,
+            "workOrder":        this.record.workOrder,
+            "attachmentGrp":    this.record.attachmentGrp,
+            "gtype":            this.record.gtype,
+            "replaceByToolNum": this.record.replaceByToolNum,
+            "purchaseOrder":    this.record.purchaseOrder,
+            "ncRequired":       this.record.ncRequired,
+            "replaceAction":    this.record.replaceAction,
 
-        }
-        
-            this.saveUpdateAssetRepair(params)
+        };
+
+        this.saveUpdateAssetRepair(params)
             .then(data => {
                 $log.info('saveUpdateAssetRepair: ', data);
                 if (data.message) {
@@ -208,16 +209,12 @@ class assetRepairFormViewController extends AssetRepairController {
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = data.gtrepair;
-
                     }
                     this.domain.currentSelectedRecord = data.gtrepair;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             });
-
-                 
     }
 
     saveUpdateAssetRepair(params) {

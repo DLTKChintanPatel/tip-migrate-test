@@ -28,6 +28,7 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
@@ -70,8 +71,17 @@
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.standardView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
+            <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.childView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
             <div style="clear: both;"></div>
         </div>
+        <!-- <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsChildView" ng-model="vm.childView">
+            <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.childView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div> -->
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
         <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
@@ -466,6 +476,32 @@
             </div>
         </div>    
     </div> 
+</div>
+
+<!--NC Letter Select Modal model -->
+<div class="modal" id="selectDispositionNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].NC_LETTER_LIST}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.selectDispositionNcLetterContainer" gridconfig="vm.selectDispositionNcLetterGridConfig"
+                            results="vm.ncLetterListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLOSE }}" data-dismiss="modal"
+                    ng-click="vm.closeLetterListModal()">
+                    <div class="fixed-length">{{ vm.vari[0].CLOSE }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- NC Type Select -->

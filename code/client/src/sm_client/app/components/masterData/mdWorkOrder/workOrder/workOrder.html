@@ -4,9 +4,6 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
                 <input id="workOrder" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord" ng-model="vm.workOrderData.workOrder" capitalize="true">
-                <span ng-click="vm.queryWorkOrder()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
             </div> 
             <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrderStatus">{{vm.vari[0].WO_STATUS}}</label>
@@ -167,6 +164,10 @@
                 <label for="warehouse">{{vm.vari[0].WAREHOUSE}}</label>
                 <select ng-model="vm.workOrderData.warehouse" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm" ng-options="warehouseList for warehouseList in vm.gWarehouseList"></select>
             </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label>{{vm.vari[0].CONF_EFFECTIVE_DATE}}</label>
+                <input type="date" ng-model="vm.workOrderData.configEffDate" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm"></select>
+            </div>
             <!-- Should not be on Form View tab only on query -->
             <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].SERIAL_NUMBER}}</label>
@@ -181,15 +182,15 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partStdCost">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partStdCost" capitalize="true">
+                <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partStdCost">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="actualCost">{{vm.vari[0].ACTUAL_COST}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.actualCost" capitalize="true">
+                <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.actualCost">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="totalIncurredCost">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
-                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost" capitalize="true">
+                <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost">
             </div>
         </div>
         <div class="grooveBorder row" style="margin-top: 10px;">
@@ -228,10 +229,13 @@
                     <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">
                     <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <div class="col-sm-12 col-md-2 col-lg-2">
                     <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
                     <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
-<!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">-->
+                </div>
+                <div class="col-sm-12 col-md-2 col-lg-2">
+                    <label for="mrpRouteRev">{{vm.vari[0].ROUTING_HEADER_REVISION}}</label>
+                    <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.routeRev">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -340,6 +344,8 @@
                 <input type="text" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.whoModifiedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.businessUnit">
             </div>
         </div>
     </div>

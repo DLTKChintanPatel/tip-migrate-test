@@ -1,7 +1,7 @@
-// LINT_TAG C9A57A89B1BD6B486E91CD9331D1EC641956626AA67ECC12322C3D005E7E36C8
+// LINT_TAG 46D4428C66918E682FE1A6AE913FC0CA9683A6E9CB011FA8774909F6548DAAA0
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import GridController, {getGridInstance} from '../../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../../grid/grid.controller';
 
 let childscope;
 
@@ -22,14 +22,17 @@ class RIInventoryMasterController extends ReceivingInspectionController {
     getAssociatedInventory() {
         const self = this;
         const params = {
-            businessUnit: this.userData.businessUnit,
-            poNumber: this.domain.currentSelectedRI.poNumber,
-            poLine: this.domain.currentSelectedRI.lineNumber,
-            poReleaseNum: this.domain.currentSelectedRI.releaseNum,
-            partNumber: this.domain.currentSelectedRI.partNumber
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     this.domain.currentSelectedRI.poNumber,
+            "poLine":       this.domain.currentSelectedRI.lineNumber,
+            "poReleaseNum": this.domain.currentSelectedRI.releaseNum,
+            "partNumber":   this.domain.currentSelectedRI.partNumber
         };
 
         params.lotCodeList = self.domain.riIdentRec.transactList.map(transact => transact.lotCode);
+        if (!params.lotCodeList) {
+            self.parentscope.riInventoryMasterClickOk();
+        }
 
         this.riInventoryListGridConfig = this.getRiInventoryListGridConfig();
 
@@ -48,10 +51,10 @@ class RIInventoryMasterController extends ReceivingInspectionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.selection.mode = 'multiple';

@@ -1,4 +1,4 @@
-// LINT_TAG 4B0424A53B82B76B1597AC37AD07754658D8907B37A00F838E1913B93308B741
+// LINT_TAG 7662E749A0821CD4E9FE48F9F6C7CCD69051096B13923E7592AAA77A017E7B7E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -41,7 +41,6 @@ class CustomerMasterController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     triggerSave() {
@@ -61,13 +60,14 @@ class CustomerMasterController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.customerScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewCustomer() {
         this.domain.createRecord();
-        this.navToGeneralTab();
+        // let self = this;
+        // setTimeout(function(){self.customerScope.$broadcast('CREATE_DATA')},150);
         this.customerScope.$broadcast('CREATE_DATA');
+        this.navToGeneralTab();
     }
 
     triggerDelete() {
@@ -77,11 +77,11 @@ class CustomerMasterController extends CodeMaintenanceController {
 
     inactiveCustomer() {
         let params = {
-            gCustomerPk: this.domain.currentSelectedRecord.gCustomerPk,
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            businessUnit: this.userData.businessUnit,
-            RStatus: "I"
-        }
+            "gCustomerPk":    this.domain.currentSelectedRecord.gCustomerPk,
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "RStatus":        "I"
+        };
 
         this.dataService.inactivateOrActiveCustomer(params)
             .then(data => {
@@ -109,13 +109,12 @@ class CustomerMasterController extends CodeMaintenanceController {
     }
 
     reactivateCustomer() {
-
         let params = {
-            gCustomerPk: this.domain.currentSelectedRecord.gCustomerPk,
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            businessUnit: this.userData.businessUnit,
-            RStatus: "A"
-        }
+            "gCustomerPk":    this.domain.currentSelectedRecord.gCustomerPk,
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "RStatus":        "A"
+        };
 
         this.dataService.inactivateOrActiveCustomer(params)
             .then(data => {
@@ -142,13 +141,12 @@ class CustomerMasterController extends CodeMaintenanceController {
             });
     }
 
-
     loadCustomerSiteData(onClick) {
         $log.info('loadCustomerSiteData');
         let params = {
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            RStatus: this.domain.currentSelectedRecord.RStatus,
-            businessUnit: this.userData.businessUnit
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "RStatus":        this.domain.currentSelectedRecord.RStatus,
+            "businessUnit":   this.userData.businessUnit
         };
         this.dataService.getCustomerSites(params)
             .then(data => {
@@ -219,8 +217,6 @@ class CustomerMasterController extends CodeMaintenanceController {
     navToGeneralTab() {
         this.$state.go('app.codemaintenance.customermaster.customermastergeneral');
     }
-
-
 }
 
 export default CustomerMasterController;

@@ -1,4 +1,4 @@
-// LINT_TAG FC70FCCFD72B3E66515A5CA2B75EEC7F02B579CF1CFBB9536B9AE04E2B41F3A7
+// LINT_TAG 873EEDEA2CF3E3CFBC3AE7A249A5F2CD2AE05C7FF6982DBE0D1A82BC5115E65A
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -22,13 +22,11 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.$compile = $compile;
         this.domain.createNewDisable = true;
         // this.screenIsViewOnly = this.domain.accessType != 'E' && !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
-        if(this.domain.accessType != 'E'){
+        if (this.domain.accessType != 'E') {
             this.screenIsViewOnly = true;
-        }
-        else{
+        } else {
             this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
         }
-
 
         this.loadData();
         this.gridClean = true;
@@ -87,6 +85,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig.columns = this.operationToCommonCriteriaService.getCriteriaGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.errorRowEnabled = false;
         gridConfig.editable = false;
         gridConfig.export = {
             "enabled": true
@@ -97,13 +96,13 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'row',
+            "mode":          'row',
             "allowUpdating": !this.screenIsViewOnly,
             "allowDeleting": !this.screenIsViewOnly,
-            "allowAdding": !this.screenIsViewOnly
+            "allowAdding":   !this.screenIsViewOnly
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
+            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -163,7 +162,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode') {
-                if(!e.row.inserted ) {
+                if (!e.row.inserted ) {
                     //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
@@ -179,7 +178,6 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
             e.cancel = defer.promise();
-            
         };
         gridConfig.onRowInserted = ( e ) => {
             e.component.columnOption( "criteriaCode", "allowEditing", false );
@@ -210,9 +208,9 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
             if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element("#operationToCommonRelWarningModal").modal("show")
-                defer.reject( this.warningMessage );
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element("#operationToCommonRelWarningModal").modal("show");
+                defer.reject('');
             } else {
                 let params2 = {
                     "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
@@ -242,11 +240,11 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
     }
 
     insertRow ( row, defer, e ) {
-        if(!row.criteriaCode){
+        if (!row.criteriaCode) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-            defer.reject ( this.warningMessage);
-        }
-        else{
+            defer.reject('');
+            angular.element("#operationToCommonRelWarningModal").modal("show");
+        } else {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                 "criteriaCode":  row.criteriaCode.toUpperCase(),
@@ -262,16 +260,15 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 if ( data.data.message ) {
                     if ( data.data.message == "Criteria Relation Exists" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                        row.criteriaCode =""
+                        row.criteriaCode = "";
                     } else if ( data.data.message == "No Active Criteria Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                        row.criteriaCode =""
+                        row.criteriaCode = "";
+                    } else {
+                        this.warningMessage = this.getVariMessage(data.data.message);
                     }
-                    else{
-                        this.warningMessage = data.data.message;
-                    }
-                    defer.reject( this.warningMessage );
-                    angular.element("#operationToCommonRelWarningModal").modal("show")
+                    defer.reject('');
+                    angular.element("#operationToCommonRelWarningModal").modal("show");
                 } else {
                     let params2 = {
                         "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
@@ -310,9 +307,9 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         this.dataService.deleteOperationToCommonCriteria( params ).then( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
-                defer.reject( this.warningMessage );
-                e.cancel();
+                this.warningMessage = this.getVariMessage(data.message);
+                defer.reject('');
+                angular.element("#operationToCommonRelWarningModal").modal("show");
             } else {
                 defer.resolve();
             }
@@ -332,7 +329,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
     openCommonCriteriaForm (isNew) {
         this.isNewRow = isNew;
         angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        if(isNew) {
+        if (isNew) {
             openCommonCriteriaFindForm( this, "IP", false );
         } else {
             openCommonCriteriaFindForm( this, "IP", true );
@@ -345,7 +342,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         let params = {
             "opToCritList": []
         };
-        if(this.isNewRow) {
+        if (this.isNewRow) {
             let exists = false;
             for ( let j = 0; j < this.operationToCommonCriteriaGridData.length; j++ ) {
                 if ( this.operationToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
@@ -353,16 +350,15 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     break;
                 }
             }
-            if(exists) {
+            if (exists) {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element("#operationToCommonRelWarningModal").modal("show")
+                angular.element("#operationToCommonRelWarningModal").modal("show");
             } else {
                 // add to row
                 let gi = getGridInstance( this.operationToCommonCriteriaGridContainer );
                 gi.cellValue(0, 'criteriaCode', data[0].critCode);
                 gi.cellValue(0, 'description', data[0].critDesc);
             }
-            
         } else {
             for ( let i = 0; i < data.length; i++ ) {
                 let exists = false;
@@ -381,10 +377,9 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                         "loginId":       this.userData.loginId
                     };
                     params.opToCritList.push( opToCrit );
-                }
-                else {
+                } else {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    angular.element("#operationToCommonRelWarningModal").modal("show")
+                    angular.element("#operationToCommonRelWarningModal").modal("show");
                 }
             }
             this.dataService.saveMultipleOperationToCommonCriteria( params ).then( data2 =>{

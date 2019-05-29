@@ -58,14 +58,14 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ncStatusRate" class="form-control"
-                            ng-options="type for type in vm.ncStatusRateOptions"></select>
+                            ng-options="type for type in vm.ncStatusRateOptions" style="width: 15%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="true" class="form-control"
-                            max-length="3" ng-model="vm.domain.currentSelectedRevision.autoSampRunDate" ng-change="vm.valueChanged()" />
+                            max-length="3" ng-model="vm.domain.currentSelectedRevision.autoSampRunDate" ng-change="vm.valueChanged()" style="width: 25%;" />
                     </div>
                 </div>
             </div>
@@ -86,7 +86,7 @@
                             <label>{{vm.vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION}}</label>
                             <input type="number" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="3" ng-model="vm.domain.currentSelectedRevision.numGoodRiSampOverride"
-                                ng-change="vm.valueChanged()" />
+                                ng-change="vm.valueChanged()" style="width: 10%;" />
                         </div>
                     </div>
                     <div class="row" style="">
@@ -94,7 +94,7 @@
                             <label>{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
                             <input type="number" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="1" ng-model="vm.domain.currentSelectedRevision.numNcStopSampOverride"
-                                ng-change="vm.valueChanged()" />
+                                ng-change="vm.valueChanged()" style="width: 10%;" />
                         </div>
                     </div>
                     <div class="row" style="">
@@ -102,7 +102,7 @@
                             <label>{{vm.vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
                             <input type="number" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="2" ng-model="vm.domain.currentSelectedRevision.numBadRiStopSampOverride"
-                                ng-change="vm.valueChanged()" />
+                                ng-change="vm.valueChanged()" style="width: 10%;" />
                         </div>
                     </div>
                 </fieldset>

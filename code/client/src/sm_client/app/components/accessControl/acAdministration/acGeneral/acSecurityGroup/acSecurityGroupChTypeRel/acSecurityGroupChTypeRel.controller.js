@@ -1,4 +1,4 @@
-// LINT_TAG E163B11434456875AFBAD0A296DF80AC6BD6998C6F4F4A2302D9206C75096A10
+// LINT_TAG 8A4E5F31D118D99EB81B36652068EF9BDDC712AC3E0EB3014CCBE24446F95A4
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -37,7 +37,6 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
@@ -45,9 +44,9 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             }
             self.relationDataEdited = false;
         });
-        
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.domain.currentSelectedRecord.securityGroup) {
+            if (self.domain.currentSelectedRecord.securityGroup) {
                 self.saveSecurityGroup(self.domain.currentSelectedRecord);
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
@@ -66,23 +65,22 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
 
     loadSecGrpToChTypeRelationGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+        };
         this.dataService.getSecGrpToChTypeRelList(params)
             .then(data => {
                 $log.info('secGrpToChTypeRelationGridData: ', data);
                 if (data.data.message) {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     if (data.data.securityGrpToChTypeRelList) {
                         this.secGrpToChTypeRelationGridData = data.data.securityGrpToChTypeRelList;
                     } else {
                         this.secGrpToChTypeRelationGridData = [];
                     }
-                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToChTypeRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToChTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -92,16 +90,16 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            denyCreate: "T",
-            denyViewEdit: "F",
-            allowCreate: "F",
-            allowEdit: "F",
-            allowView: "F",
-            allowClose: "F",
-            gsecToChTypePk: 0
-        }
+            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":   this.userData.businessUnit,
+            "denyCreate":     "T",
+            "denyViewEdit":   "F",
+            "allowCreate":    "F",
+            "allowEdit":      "F",
+            "allowView":      "F",
+            "allowClose":     "F",
+            "gsecToChTypePk": 0
+        };
         this.secGrpToChTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToChTypeRelationGridData.length - 1;
         this.selectedRelation = this.secGrpToChTypeRelationGridData[this.selectedRelationIndex];
@@ -114,7 +112,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
             });
@@ -127,9 +125,9 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
     deleteRelation() {
         let params = {
             "secGrpToChTypeRelList": [],
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit" : this.userData.businessUnit,
-            "isDeleting" : true
+            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":          this.userData.businessUnit,
+            "isDeleting":            true
         };
         params.secGrpToChTypeRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToChTypeRel(params).then(data => {
@@ -194,7 +192,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -221,7 +219,6 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -242,20 +239,19 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.secGrpToChTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
-                if(e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose'){
+                if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
                     e.cancel = true;
                 }
-                if(self.relationDataEdited == true) {
+                if (self.relationDataEdited == true) {
                     e.cancel = true;
                 }
-            } else if(index == self.selectedRelationIndex){
+            } else if (index == self.selectedRelationIndex) {
                 self.oldRecord.gsecToChTypePk = e.data.gsecToChTypePk;
             }
             // self.gridDataCopyBeforeInserting = angular.copy(self.secGrpToChTypeRelationGridData);
@@ -263,6 +259,9 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+            if (!e.row) {
+                return;
+            }
             self.selectedRelationIndex = e.row.rowIndex;
             self.selectedRow = self.secGrpToChTypeRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
@@ -312,15 +311,15 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                 return;
             }
             $.each( columns, function ( index, col ) {
-                if(col.dataField === 'chType'){
+                if (col.dataField === 'chType') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.chTypeList
+                                "store": self.chTypeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'chType',
+                        "valueExpr":   'chType',
                         "displayExpr": 'chType'
                     };
                 }
@@ -335,12 +334,12 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         this.relationNewRecord = newRecord;
     }
 
-    updateDesc(row){
-        for(var i = 0; i < this.chTypeList.length ; i++){
-            if(row.chType == this.chTypeList[i].chType){
+    updateDesc(row) {
+        for (var i = 0; i < this.chTypeList.length ; i++) {
+            if (row.chType == this.chTypeList[i].chType) {
                 row.chTypeDesc = this.chTypeList[i].typeDesc;
                 break;
-            }else{
+            } else {
                 row.chTypeDesc = "";
             }
         }
@@ -351,20 +350,19 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
 
         let params = {
             "secGrpToChTypeRelList": [],
-            "securityGroup": null,
-            "businessUnit": this.userData.businessUnit
+            "securityGroup":         null,
+            "businessUnit":          this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].chType){
+            if (data[i].chType) {
                 var exists = false;
                 for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
-    
+
                     if (this.gridDataCopyBeforeInserting[j].chType && (this.gridDataCopyBeforeInserting[j].chType == data[i].chType) && this.relationNewRecord) {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     let secGrpToChTypeRel = angular.copy(data[i]);
@@ -374,18 +372,16 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                     params.secGrpToChTypeRelList.push(secGrpToChTypeRel);
                     params.isDeleting = false;
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_REL_EXIST
+                    let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToChTypePk == 0) {
-                        this.setParamOnError();    
+                        this.setParamOnError();
                     } else {
                         this.multiSelectFindForm = false;
                     }
-    
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-
-            }else{
+            } else {
                 let warningMessage = this.vari[0].ENTER_VALID_CH_TYPE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 exists = true;
@@ -405,7 +401,6 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                         let warningMessage = result.data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-
                 } else {
                     if (this.multiSelectFindForm) {
                         this.multiSelectFindForm = false;
@@ -413,18 +408,18 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     this.secGrpToChTypeRelationGridData = result.data.securityGrpToChTypeRelList;
-                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToChTypeRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToChTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
         }
     }
 
-    getChTypeList(){ 
+    getChTypeList() {
         let params = {
-            typeIdentifier: "ChType",   //Must be same as class name in java domain
-            businessUnit: this.userData.businessUnit
-        }
+            "typeIdentifier": "ChType",   //Must be same as class name in java domain
+            "businessUnit":   this.userData.businessUnit
+        };
         this.dataService.getActiveTypeList(params)
             .then( result => {
                 $log.info( 'Received: ', result );
@@ -437,7 +432,7 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
             } );
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

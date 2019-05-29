@@ -1,4 +1,4 @@
-// LINT_TAG EC6CEA9A28CF9F74BD34ED5EF28001F11286B132D8A0420FD0B3137835EBDBFA
+// LINT_TAG 812F5E6587F9F1170FB59070B5050334351D14876636F0BEC5466A58D5735D0D
 'use strict';
 
 class DmEvaluationService {
@@ -6,10 +6,14 @@ class DmEvaluationService {
         this.dataService = dataService;
     }
 
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
     static factory(dataService) {
         return new DmEvaluationService(dataService);
     }
 }
 
-DmEvaluationService.factory.$inject = ['dataService'];
+DmEvaluationService.factory.$inject = [ 'dataService' ];
 export default DmEvaluationService;

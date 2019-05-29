@@ -1,4 +1,4 @@
-// LINT_TAG 5EB471B13AD85A67BB85A8A855A85816C7B4E13DEEC594C79979879C2DEA9E70
+// LINT_TAG 778AF7475BA470F5C885430C2069AAF40605B3437946D65B7E22A7ADFA7E788E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -435,7 +435,8 @@ class WorkOrderController extends MasterDataController {
                 this.dataService.getWorkOrder(params).then(data1 => {
                     data = data1.data;
                     if (data.message) {
-                        // error
+                        self.warningMessage = self.getVariMessage(data.message);
+                        angular.element('#warningMessWorkOrder').modal('show');
                     } else if (data.workOrder) {
                         let woData = data.workOrder;
                         self.domain.currentWorkOrderData.woRoutingTemplate = woData.workOrder;
@@ -542,7 +543,7 @@ class WorkOrderController extends MasterDataController {
     // End Find Form
 
     convertDate() {
-        this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
+        this.dateModifiedRouting = this.dateToFrmtDateDetailed(this.workOrderData.dateModifiedRouting);
     }
 
     drilldownSupervisor() {

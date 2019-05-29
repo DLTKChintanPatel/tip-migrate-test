@@ -1,21 +1,26 @@
-// LINT_TAG F941347469D15FA2EE806605A4BC51816CA7DBFCC385000768586834DA1E40E0
+// LINT_TAG 320C3166CD234444717610D4B63EC9AA4B25E8829FD6F9D936C9015F682D9AD5
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
+import GridController, { getGridInstance } from '../../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCustomDataCaptureController extends OperationCodeController {
-    constructor ( operationCustomDataCaptureService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService ) {
+    constructor ( operationCustomDataCaptureService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService, $compile ) {
         super( 'operationCustomDataCapture', dataService, operationcodedomain, operationCustomDataCaptureService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
         super.activate();
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
         this.domain = operationcodedomain;
         this.$timeout = $timeout;
+        this.$compile = $compile;
         let self = this;
+        this.scope = $scope;
         this.enableCustomDataCapture = false;
         this.dateModified = "";
         this.whoModified = "";
+        this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
         this.customRecordRev = "";
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -92,6 +97,11 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
     }
 
+    openModalForPieceLevelElements(elementId) {
+        this.clickedElement = this.customDataCaptureView.find(x => x.elementId === elementId);
+        angular.element('#askForRequireModal').modal('show');
+    }
+
     loadElements () {
         let params = {
             "moduleFk":   this.operationRecord.goperationPk,
@@ -119,6 +129,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             this.prepareElementToDisplay(this.customDataCaptureView[i]);
                         }
                         this.loadUILayout();
+                        this.loadPieceLevelDataCaptureGrid();
                     }
                     this.applyUserAccess();
                     let self = this;
@@ -133,12 +144,85 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.initUISortingOptions();
     }
 
+    loadPieceLevelDataCaptureGrid() {
+        this.pieceLevelElementsGridData = [];
+        this.pieceLevelElementsGridCanEdit = false;
+        this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + this.operationRecord.operationCode;
+        this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+    }
+
+    getPieceLevelElementsGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.generateColumnsFromElements();
+        gridConfig['stateStoring'] = initGridStateStoring(self, self.pieceLevelDataCaptureGridContainer, self.pieceLevelElementsConfigGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, self, self.pieceLevelDataCaptureGridContainer, self.pieceLevelElementsConfigGenericName, self.gridConfigList, self.vari[0]);
+        };
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        return gridConfig;
+    }
+
+    generateColumnsFromElements() {
+        let self = this;
+        let customDataCaptureView = this.customDataCaptureView;
+        let columns = [
+            {
+                "alignment":       'center',
+                "dataField":       'serialNum',
+                "allowReordering": false,
+                "caption":         this.vari[0].PIECE
+            }
+        ];
+        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                let column = {
+                    "alignment":          'center',
+                    "dataField":          customDataCaptureView[i].elementId,
+                    "caption":            customDataCaptureView[i].label,
+                    "dataType":           'boolean',
+                    "headerCellTemplate": (columnHeader, headerInfo) => {
+                        columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
+                    }
+                };
+                columns.push(column);
+            }
+        }
+        return columns;
+    }
+
+    getColumnDataTypeByElement(elementType) {
+        let columnType = null;
+        switch (elementType) {
+            case "date":
+                columnType = elementType;
+                break;
+            case "datetime":
+                columnType = elementType;
+                break;
+            case "number":
+                columnType = elementType;
+                break;
+            case "checkbox":
+                columnType = "boolean";
+                break;
+            default:
+                columnType = "string";
+                break;
+        }
+        return columnType;
+    }
+
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = false;
-        elementToView.isVisible = true;
+        elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
@@ -226,6 +310,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         angular.element( '#addCustomElement' ).modal( 'show' );
     }
 
+    deleteElementGridClick(elementId) {
+        for ( var i = 0; i < this.customDataCaptureView.length; i++ ) {
+            if ( this.customDataCaptureView[i] && this.customDataCaptureView[i].elementId === elementId ) {
+                this.deleteElement(this.customDataCaptureView[i]);
+                break;
+            }
+        }
+    }
+
     deleteElement ( element, confirm ) {
         if ( confirm ) {
             for ( var i = 0; i < this.customDataCaptureView.length; i++ ) {
@@ -235,6 +328,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 }
             }
             angular.element( '#customElementDeleteConfirm' ).modal( 'hide' );
+            //Update the Piece Level grid
+            let updatedColumns = this.generateColumnsFromElements();
+            let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+            dataGrid.option("columns", updatedColumns);
             this.dataModified();
         } else {
             this.elemetToDelete = element;
@@ -259,6 +356,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay( newElementToAdd );
                     this.customDataCaptureView.push( newElementToAdd );
+                    //Update the Piece Level grid
+                    let updatedColumns = this.generateColumnsFromElements();
+                    let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                    dataGrid.option("columns", updatedColumns);
                     this.dataModified();
                 }
             }
@@ -358,6 +459,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     cancelChanges () {
         this.enableCustomDataCapture = angular.copy( this.enableCustomDataCaptureOriginal );
         this.customDataCaptureView = angular.copy( this.originalCustomDataCaptureView );
+        this.loadPieceLevelDataCaptureGrid();
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
         if ( angular.equals( this.operationRecord, {} ) ) {

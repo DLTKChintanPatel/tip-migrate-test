@@ -1,4 +1,4 @@
-// LINT_TAG 69A380CB6A2453746F906671BDFDC8A7CD8D0DEE3DB6F27364FE4BE943589943
+// LINT_TAG 9A97AE77A905CDF9C886667B0446D6E458CDD103F9B8B02C3641FC4BA87C3C6A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,7 +12,7 @@ import chTypeComponent from './chType.component';
 import chTypeService from './chType.svc';
 import chTypeDomain from './chType.domain';
 import chTypeList from './chTypeList/chTypeList';
-import activation from './chActivation/chActivation'
+import activation from './chActivation/chActivation';
 import chIntegration from './chIntegration/chIntegration';
 import chCodeUsage from './chCodeUsage/chCodeUsage';
 import chGeneralCodeUsage from './chCodeUsage/chGeneralCodeUsage/chGeneralCodeUsage';
@@ -35,43 +35,43 @@ import chTypeUiConfig from './chTypeUiConfig/chTypeUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let chType = angular.module('app.chType', [
-        'ui.router',
-        'ui.bootstrap',
-        chTypeList.name,
-        activation.name,
-        chIntegration.name,
-        chCodeUsage.name,
-        chGeneralCodeUsage.name,
-        chForceCodeusage.name,
-        chVoidRevisionReassignment.name,
-        chEscalation.name,
-        chDefaults.name,
-        chTypeComments.name,
-        chTypeRelations.name,
-        chTypeRelCaType.name,
-        chTypeRelCauseCode.name,
-        chTypeRelSourceCode.name,
-        chTypeRelComplaintCode.name,
-        chTypeRelProcessReportType.name,
-        chTypeRelProductGroup.name,
-        chTypeRelProductSubGroup.name,
-        chTypeRelProgramCode.name,
-        chTypeRelApprovalGroup.name,
-        chTypeUiConfig.name,
-        messageDialogBox.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    chTypeList.name,
+    activation.name,
+    chIntegration.name,
+    chCodeUsage.name,
+    chGeneralCodeUsage.name,
+    chForceCodeusage.name,
+    chVoidRevisionReassignment.name,
+    chEscalation.name,
+    chDefaults.name,
+    chTypeComments.name,
+    chTypeRelations.name,
+    chTypeRelCaType.name,
+    chTypeRelCauseCode.name,
+    chTypeRelSourceCode.name,
+    chTypeRelComplaintCode.name,
+    chTypeRelProcessReportType.name,
+    chTypeRelProductGroup.name,
+    chTypeRelProductSubGroup.name,
+    chTypeRelProgramCode.name,
+    chTypeRelApprovalGroup.name,
+    chTypeUiConfig.name,
+    messageDialogBox.name
+])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.chtype', {
-                abstract: true,
-                url: '/chtype',
-                template: '<chtype></chtype>'
+                "abstract": true,
+                "url":      '/chtype',
+                "template": '<chtype></chtype>'
             });
     })
     .directive('chtype', chTypeComponent)
     .factory('chTypeDomain', chTypeDomain.factory)
-    .factory('chTypeService', chTypeService.factory)
-    
+    .factory('chTypeService', chTypeService.factory);
+
 export default chType;

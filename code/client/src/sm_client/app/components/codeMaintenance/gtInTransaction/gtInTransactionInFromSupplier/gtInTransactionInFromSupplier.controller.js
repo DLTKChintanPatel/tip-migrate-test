@@ -1,13 +1,13 @@
-// LINT_TAG 8FAE11F0FDDE03062AA3F2D7201A2DA26CD6629F7731698981D6BD44B479E834
+// LINT_TAG 5E4240A2DAC34F97BB7A3176E6FFA59C7B91D31BD2FAB1D580A57289CE566D11
 'use strict';
 import $log from 'hlog';
-import gtTransactionController from '../gtintransaction.controller'
+import gtTransactionController from '../gtintransaction.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class gtInTransactionInFromSupplierController extends gtTransactionController {
     constructor(gtInTransactionInFromSupplierService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope, $location, $timeout, gtintransactionservice) {
-        super(gtInTransactionInFromSupplierService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope)
+        super(gtInTransactionInFromSupplierService, dataService, $state, gtintransactiondomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,7 +15,7 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
         this.gtInTransactionInFromSupplierService = gtInTransactionInFromSupplierService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.gtintransactionService = gtintransactionservice;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.domain = gtintransactiondomain;
 
         this.gridListContainer = this.enums.GT_MASTER_LIST_GRID_CONTAINER;
@@ -24,7 +24,7 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
 
         let self = this;
 
-        this.routingListGridData = []
+        this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
@@ -35,7 +35,6 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
         });
-
     }
 
     updateGridRow() {
@@ -90,158 +89,157 @@ class gtInTransactionInFromSupplierController extends gtTransactionController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.TOOL_STATION_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.TOOL_STATION_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolNumRev',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.OUT_STOCK_ROOM_LOCATION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.OUT_STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.SUPPLIER_NAME
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.SUPPLIER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                caption: lang.DATE_OF_SHIPPER_DOCUMENT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.DATE_OF_SHIPPER_DOCUMENT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PART_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PART_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'gaugeIdentity',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'gaugeIdentity',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.DATE_LAST_CALIBRATED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.DATE_LAST_CALIBRATED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'lastActivityDate',
-                caption: lang.PO_NUMBER
+                "alignment": 'center',
+                "dataField": 'lastActivityDate',
+                "caption":   lang.PO_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PO_LINE_NUMBER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PO_LINE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.DATE_OF_EXPECTED_RETURN,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.DATE_OF_EXPECTED_RETURN,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturerSn',
-                caption: lang.DATE_SENT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'manufacturerSn',
+                "caption":   lang.DATE_SENT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'frequency',
-                caption: lang.OUT_STOCK_ROOM
+                "alignment": 'center',
+                "dataField": 'frequency',
+                "caption":   lang.OUT_STOCK_ROOM
             },
             {
-                alignment: 'center',
-                dataField: 'frequencyType',
-                caption: lang.OUT_EMPLOYEE
+                "alignment": 'center',
+                "dataField": 'frequencyType',
+                "caption":   lang.OUT_EMPLOYEE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.CERTIFICATION_NUMBER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.CERTIFICATION_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.AUTORIZING_DOCUMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.AUTORIZING_DOCUMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IN_STOCK_ROOM_LOCATION
-        
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.IN_STOCK_ROOM_LOCATION
+
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_AUTHORIZING_DOCUMENT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_AUTHORIZING_DOCUMENT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.CALIBRATION_COST
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.CALIBRATION_COST
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.MAINTENANCE_DETAILS_NEEDED
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.MAINTENANCE_DETAILS_NEEDED
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.MAINTENANCE_DETAILS_UPDATED
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.MAINTENANCE_DETAILS_UPDATED
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.TOOL_STATUS
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.TOOL_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.DATE_CALIBRATION_COMPLETED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.DATE_CALIBRATION_COMPLETED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.IS_DATE_CALIBRATION_COMPLETED_CHANGED
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.IS_DATE_CALIBRATION_COMPLETED_CHANGED
             }
-             
-        ]
+
+        ];
         return columns;
     }
-
 }
 
 export default gtInTransactionInFromSupplierController;

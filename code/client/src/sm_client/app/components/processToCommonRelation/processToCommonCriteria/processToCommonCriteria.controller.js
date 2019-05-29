@@ -1,4 +1,4 @@
-// LINT_TAG F3504E597583D59B199AC08AFE7D5A1F204CC7B9917B8D9D1B4FF45F6D75579B
+// LINT_TAG F6B011F2FCA971210506F895C6CFA070F6E8055D923C0BA9A1AECBE6E66F4949
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -24,10 +24,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         //this.screenIsViewOnly = this.domain.accessType != "E";
-        if(this.domain.accessType != 'E'){
+        if (this.domain.accessType != 'E') {
             this.screenIsViewOnly = true;
-        }
-        else{
+        } else {
             this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedProcessRecord.businessUnit);
         }
 
@@ -96,6 +95,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.errorRowEnabled = false;
         gridConfig.editable = false;
         gridConfig.export = {
             "enabled": true
@@ -105,6 +105,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
@@ -130,7 +133,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            
+
             if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
@@ -168,7 +171,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 return;
             }
             if ( e.column.dataField === 'criteriaCode') {
-                if(!e.row.inserted ) {
+                if (!e.row.inserted ) {
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
                     e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaFindFormSingle()"></i>`)(self.$scope));
@@ -214,10 +217,11 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                 row.operationCode = this.currentCriteriaRecord.operationCode;
-                defer.reject( this.warningMessage );
+                defer.reject('');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let params2 = {
-                    "processCode":      this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                    "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                     "criteriaCode": row.criteriaCode.toUpperCase(),
                     "businessUnit": this.userData.businessUnit
                 };
@@ -243,10 +247,11 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
     }
 
     insertRow ( row, defer, e ) {
-        if(!row.criteriaCode){
+        if (!row.criteriaCode) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-            defer.reject ( this.warningMessage);
-        }else{
+            defer.reject ('');
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
             let params = {
                 "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                 "criteriaCode":  row.criteriaCode.toUpperCase(),
@@ -262,7 +267,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                     row.operationCode = this.currentCriteriaRecord.operationCode;
-                    defer.reject( this.warningMessage );
+                    defer.reject('');
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let params2 = {
                         "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
@@ -303,8 +309,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.processToCommonCriteriaService.deleteProcessToCommonCriteria( params ).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                defer.reject( this.warningMessage );
-                e.cancel();
+                defer.reject('');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 defer.resolve();
             }
@@ -335,7 +341,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
 
     commonCriteriaFindFormGridClickOK ( data ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
-        if( this.criteriaFindFormOpen = "multiple") {
+        if ( this.criteriaFindFormOpen == "single") {
             let exists = false;
             for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
                 if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
@@ -343,7 +349,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     break;
                 }
             }
-            if(exists) {
+            if (exists) {
                 let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -352,7 +358,6 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 gi.cellValue(0, 'criteriaCode', data[0].critCode);
                 gi.cellValue(0, 'description', data[0].critDesc);
             }
-            
         } else {
             let params = {
                 "processToCritList": []
@@ -369,6 +374,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 if ( exists ) {
                     let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
                 } else {
                     let processToCrit = {
                         "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
@@ -382,6 +388,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria( params ).then( data2 =>{
                 if ( data2.message ) {
                     this.warningMessage = data2.message;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.loadProcessCommonCriteriaList();
                     getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();

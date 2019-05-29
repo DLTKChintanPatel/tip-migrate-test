@@ -1,4 +1,4 @@
-// LINT_TAG 5B1AD4E6F4B951336058DD77FB4E7B948A1B75CF006E16D9B2DC5A83E47BED66
+// LINT_TAG BD1E4B44AA0377D90008AD8ECCA55E723ACC3A6678609FE1A400CB42503BA093
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -41,7 +41,6 @@ class AssetCategoryController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     triggerSave() {
@@ -49,15 +48,14 @@ class AssetCategoryController extends CodeMaintenanceController {
     }
 
     saveData(record) {
-
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            category: record.category,
-            categoryDesc: record.categoryDesc,
-            status: "A"
-        }
-            this.saveUpdateAssetCategory(params)
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "category":     record.category,
+            "categoryDesc": record.categoryDesc,
+            "status":       "A"
+        };
+        this.saveUpdateAssetCategory(params)
             .then(data => {
                 $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
@@ -66,22 +64,23 @@ class AssetCategoryController extends CodeMaintenanceController {
                 } else {
                     if (this.domain.newRecord == true) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.category);
-                        this.domain.originalGridData.push(data.categoryDesc);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
                         this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
+                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
                     this.domain.currentSelectedRecord.category = data.category;
                     this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
-                     //this.domain.viewOnly = true;
+                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             });
-
     }
 
     cancelData() {
@@ -97,7 +96,6 @@ class AssetCategoryController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewSegment() {
@@ -112,14 +110,13 @@ class AssetCategoryController extends CodeMaintenanceController {
     }
 
     deleteSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
-            status: "I"
-        }
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "category":     this.domain.currentSelectedRecord.category,
+            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
+            "status":       "I"
+        };
 
         this.deleteAssetCategory(params)
             .then(data => {
@@ -148,14 +145,13 @@ class AssetCategoryController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
-            status: "A"
-        }
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "category":     this.domain.currentSelectedRecord.category,
+            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
+            "status":       "A"
+        };
         this.deleteAssetCategory(params)
             .then(data => {
                 $log.info('deleteAssetCategory: ', data);

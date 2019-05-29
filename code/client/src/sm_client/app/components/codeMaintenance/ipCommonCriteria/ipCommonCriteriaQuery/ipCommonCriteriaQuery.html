@@ -22,7 +22,10 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
-                        <input type="text" class="form-control input uppercase" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true"/>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true" />
+                            <span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
@@ -94,6 +97,12 @@
                                     <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
+                            <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved" ></div><label> {{vm.vari[0].APPROVED}}</label>
+                            </div>
+                            <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                                <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -131,3 +140,4 @@
 <tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipskilllevelfindform>
 <tipcommoncriteriafindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipcommoncriteriafindform>
+<tipcriteriaclasscodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcriteriaclasscodefindform>

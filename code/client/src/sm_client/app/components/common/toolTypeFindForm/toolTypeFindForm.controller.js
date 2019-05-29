@@ -1,4 +1,4 @@
-// LINT_TAG 4925EA3AA828994AF11E7F2BFF395ECF2EF4DC3A13CB9451BEF38DA4B9B8EC3E
+// LINT_TAG 42CF3129B8E8CAAB9F5EA51666B3A31ABD6A6A2D66A0D4F227229DD5C15B20F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -12,9 +12,9 @@ var multiSelect = false;
 class ToolTypeFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService) {
         this.name = 'toolTypeFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.toolTypeListGridContainer = 'toolTypeListGridContainer'
+        this.toolTypeListGridContainer = 'toolTypeListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -26,34 +26,33 @@ class ToolTypeFindFormController {
     initialize() {
         this.toolTypeListGridConfig = this.getToolTypeListGridConfig();
         this.toolTypeListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findToolTypeCodes() {
-        angular.element('#findToolTypeQueryResultTab').trigger('click');
+        angular.element('#toolTypeQueryResultTab').trigger('click');
         this.toolTypeListGridData = [];
         let params = {
-            gtype: this.findForm.gtype,
-            gtypeDesc: this.findForm.gtypeDesc,
-        }
+            "gtype":     this.findForm.gtype,
+            "gtypeDesc": this.findForm.gtypeDesc,
+        };
         this.dataService.getToolTypeList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#toolTypeFindFormQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.toolTypeListGridData = data.data.gtTypeList;
                 if (!this.toolTypeListGridData || !(this.toolTypeListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -65,9 +64,9 @@ class ToolTypeFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -83,11 +82,11 @@ class ToolTypeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.toolTypeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.toolTypeRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
@@ -96,17 +95,17 @@ class ToolTypeFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption": lang.GT_TYPE
+                "caption":   lang.GT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtypeDesc',
-                "caption": lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT
+                "caption":   lang.BUSINESS_UNIT
             }
 
         ];
@@ -117,7 +116,6 @@ class ToolTypeFindFormController {
         let dataGrid = getGridInstance(this.toolTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.toolTypeFindFormGridClickOK(selectedRows);
-
     }
 
     toolTypeGridClickCancel() {
@@ -125,8 +123,8 @@ class ToolTypeFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.toolTypeRowData = {}
+        this.findForm = {};
+        this.toolTypeRowData = {};
     }
 
     drilldownToolType(index) {
@@ -169,17 +167,16 @@ class ToolTypeFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openToolTypeFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#findToolTypeQueryTab').trigger('click');
+    angular.element('#toolTypeQueryTab').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

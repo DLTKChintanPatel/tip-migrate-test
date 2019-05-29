@@ -1,9 +1,10 @@
-// LINT_TAG 277694EE1FB11F2FE93B7965E7CC89493E413DD08C8C8B751DCD34C73235E1A8
+// LINT_TAG A8419F90D028BF9D46180411A1AB6A418385F8F449D952AF22DE36A7CA0AEA20
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
+import { treeListDoubleClick } from '../../treeList/treeList.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
     constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -23,17 +24,17 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.pageWidth = "hide";
         this.showChartView = "true";
 
-        this.tcIndenturedGridContainer = "tcIndenturedGridContainer";               
+        this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
 
         this.treeListOptions = this.getTreeListGridConfig();
-         this.nodeView = new NodeViewController();
-         this.showNc = "show";
-        if(this.tcIndenturedNodeList){
+        this.nodeView = new NodeViewController();
+        this.showNc = "show";
+        if (this.tcIndenturedNodeList) {
             this.ncNodeView(this.showNc);
         }
-        
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcManageIndenture tip:logout" );
             self.removeOrAddListeners( false );
@@ -49,138 +50,153 @@ class TcManageIndentureController extends TraceableConfigurationController {
         } );
     }
 
-    ncNodeView(value){
-        if(value == "show"){
-            
+    ncNodeView(value) {
+        if (value == "show") {
             this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true);
             //$(".hasNc").css("background-color", "#ff3333");
             $(".isNcButOpen").css("background-color", "#ff3333");
             $(".isNcButClosed").css("background-color", "#33ff33");
             $(".isNc").addClass("ncOrgchart");
-        }else{
-            if(this.tcIndenturedNodeList){
+        } else {
+            if (this.tcIndenturedNodeList) {
                 this.removeNcNode(this.tcIndenturedNodeList);
             }
             //$(".hasNc").css("background-color", "steelblue");
-
         }
     }
 
-    removeNcNode(listData){
+    removeNcNode(listData) {
         let temp = angular.copy(listData);
         let tcIndenturedNodeListWithoutNc = this.removeNcFromChild(temp);
         this.nodeView.nodeViewConfig(temp, this.state, true);
     }
 
     removeNcFromChild(nodes) {
-        if(nodes.children) {
-            var filtered = nodes.children.filter(function(value, index, arr){
+        if (nodes.children) {
+            var filtered = nodes.children.filter(function(value, index, arr) {
                 return value.ncnumber == null;
             });
             nodes.children = filtered;
-            if(nodes.children) {
-                for(let i=0; i< nodes.children.length; i++) {
+            if (nodes.children) {
+                for (let i = 0; i < nodes.children.length; i++) {
                     this.removeNcFromChild(nodes.children[i]);
                 }
             }
-        } 
+        }
     }
 
-    getTreeListGridConfig(){
+    getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0]);
-        gridConfig['height'] = 550
+        gridConfig['height'] = 550;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
         gridConfig['parentIdExpr'] = "parentId";
-        gridConfig['showRowLines'] = true;    
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            this.traceableIndenturedListsData(e.selectedRowsData[0]);
-            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
-
-        }
-        gridConfig['onRowClick'] = (e) => {
-                $log.info( 'onRowClick', e );
-
+        gridConfig['showRowLines'] = true;
+        gridConfig['onSelectionChanged'] = (e) => {
+            if (e.selectedRowsData[0] && !e.selectedRowsData[0].ncnumber) {
+                this.traceableIndenturedListsData(e.selectedRowsData[0]);
+                this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0];
+            } else if (e.selectedRowsData[0] && e.selectedRowsData[0].ncsn) {
+                if (treeListDoubleClick(e)) {
+                    let params = {
+                        "ncsn": e.selectedRowsData[0].ncsn
+                    };
+                    state.go('app.nonconformance.ncidentification', params);
+                }
             }
-
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info( 'onRowClick', e );
+        };
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                if (e.data.ncnumber) {
+                    if (e.data.ncStatus && e.data.ncStatus == 'CLS') {
+                        e.rowElement.css('background', '#33ff33');
+                        e.rowElement.removeClass("dx-row-alt");
+                    } else if (e.data.ncStatus && e.data.ncStatus != 'CLS') {
+                        e.rowElement.css('background', '#ff3333');
+                        e.rowElement.removeClass("dx-row-alt");
+                    }
+                }
+            }
+        };
         return gridConfig;
     }
 
-    traceableIndenturedListsData(data){
+    traceableIndenturedListsData(data) {
         let params = [];
-        if(data.ulsn){
-           params = {
-                ulsn: data.ulsn,
-                businessUnit: this.userData.businessUnit
-            } 
-        }else{
+        if (data.ulsn) {
             params = {
-                llPartNumber: data.llPartNumber,
-                llSerialNumber: data.llSerialNumber,
-                lotCode: data.lotCode,
-                heatCode: data.heatCode,
-                dateCode: data.dateCode,
-                businessUnit: data.businessUnit,
-            }
+                "ulsn":         data.ulsn,
+                "businessUnit": this.userData.businessUnit
+            };
+        } else {
+            params = {
+                "llPartNumber":   data.llPartNumber,
+                "llSerialNumber": data.llSerialNumber,
+                "lotCode":        data.lotCode,
+                "heatCode":       data.heatCode,
+                "dateCode":       data.dateCode,
+                "businessUnit":   data.businessUnit,
+            };
         }
-        
+
         this.tcManageIndentureService.getTraceableIndenturedLists(params)
-        .then(data1 => {
-            if (data1.message) {
-                this.warningMessage = data1.message;
-                angular.element('#warningMessageTcDetail').modal('show');
-            } else {
-                this.traceableconfigurationdomain.manageIndenturedListsData = data1;
-                if(data1.serialRelation){
-                    this.getMemoData();
-                }else{
-                    this.traceableconfigurationdomain.manageIndenturedMemoText = "";
-                    this.scope.$broadcast('tcManageIndentureRowChange');
+            .then(data1 => {
+                if (data1.message) {
+                    this.warningMessage = data1.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    this.traceableconfigurationdomain.manageIndenturedListsData = data1;
+                    if (data1.serialRelation) {
+                        this.getMemoData();
+                    } else {
+                        this.traceableconfigurationdomain.manageIndenturedMemoText = "";
+                        this.scope.$broadcast('tcManageIndentureRowChange');
+                    }
                 }
-            }
-        });
+            });
     }
 
-    getMemoData(){
+    getMemoData() {
         let params = {
-            moduleType: "SN",
-            rStatus: "A",
-            mtsn: this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.custSnMtsn,
-            businessUnit: this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.businessUnit
-        }
+            "moduleType":   "SN",
+            "rStatus":      "A",
+            "mtsn":         this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.custSnMtsn,
+            "businessUnit": this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.businessUnit
+        };
         this.tcManageIndentureService.getMemoText(params)
-        .then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element('#warningMessageTcDetail').modal('show');
-            } else {
-                this.traceableconfigurationdomain.manageIndenturedMemoText = data;
-                this.scope.$broadcast('tcManageIndentureRowChange');
-            }
-        });
-
-
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    this.traceableconfigurationdomain.manageIndenturedMemoText = data;
+                    this.scope.$broadcast('tcManageIndentureRowChange');
+                }
+            });
     }
 
     //toggle widths
-    toggleCharts(){
-        if(this.pageWidth == "hide"){
+    toggleCharts() {
+        if (this.pageWidth == "hide") {
             this.pageWidth = "col-md-8";
             this.chartWidth = "col-md-4";
-        }else{
+        } else {
             this.pageWidth = "hide";
             this.chartWidth = "col-md-12";
         }
     }
 
     //sets tab width when tab is selected
-    openPage(){
+    openPage() {
         this.pageWidth = "col-md-8";
         this.chartWidth = "col-md-4";
     }

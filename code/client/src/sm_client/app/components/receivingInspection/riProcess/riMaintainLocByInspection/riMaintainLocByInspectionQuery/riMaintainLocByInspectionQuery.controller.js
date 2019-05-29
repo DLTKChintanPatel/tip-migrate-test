@@ -1,4 +1,4 @@
-// LINT_TAG A6119270133B1AB610FC618768FDE99C56DF91DDF27D378A332258843D173BEF
+// LINT_TAG 725DE6077EAD2CE70612CB0461BA4AE2D6DDE2E5E82DD115FE734AA25FBF8940
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -19,16 +19,16 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         this.riMaintainLocByInspectionQueryService = riMaintainLocByInspectionQueryService;
         this.riMaintainLocByInspectionService = rimaintainlocbyinspectionservice;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.siteCodes = [''];
-        this.inspStatuses = ['', 'W', 'S', 'C'];
-        this.inspPriorities = ['', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        this.siteCodes = [ '' ];
+        this.inspStatuses = [ '', 'W', 'S', 'C' ];
+        this.inspPriorities = [ '', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
         this.updateSiteCode();
         super.activate();
         this.domain = rimaintainlocbyinspectiondomain;
-        if(this.fromState && !this.fromState.includes('app.rimaintainlocbyinspection')) {
+        if (this.fromState && !this.fromState.includes('app.rimaintainlocbyinspection')) {
             this.domain.clear();
         }
-        this.warningMessage = ""
+        this.warningMessage = "";
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
         this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
@@ -42,68 +42,66 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
         this.domain.query.dateRecTo = null;
     }
 
-    performQuery(){
+    performQuery() {
         this.updateMRUs();
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            receiverNum: this.domain.query.receiverNum,
-            poNumber: this.domain.query.poNumber,
-            partNumber: this.domain.query.partNumber,
-            supplier: this.domain.query.supplier,
-            siteCode: this.domain.query.siteCode,
-            location: this.domain.query.location,
-            warehouse: this.domain.query.warehouse,
-            factoryCode: this.domain.query.factoryCode,
-            dateRecFrom: this.dateToFrmtDate(this.domain.query.dateRecFrom),
-            dateRecTo: this.dateToFrmtDate(this.domain.query.dateRecTo)
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "receiverNum":  this.domain.query.receiverNum,
+            "poNumber":     this.domain.query.poNumber,
+            "partNumber":   this.domain.query.partNumber,
+            "supplier":     this.domain.query.supplier,
+            "siteCode":     this.domain.query.siteCode,
+            "location":     this.domain.query.location,
+            "warehouse":    this.domain.query.warehouse,
+            "factoryCode":  this.domain.query.factoryCode,
+            "dateRecFrom":  this.dateToFrmtDate(this.domain.query.dateRecFrom),
+            "dateRecTo":    this.dateToFrmtDate(this.domain.query.dateRecTo)
         };
         this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#warningModal").modal("show");
-            }
-            else{
-                if(data.riMaintainLocByInspList){
+            } else {
+                if (data.riMaintainLocByInspList) {
                     this.domain.riMaintainLocByInspectionGridData = data.riMaintainLocByInspList;
-                }
-                else{
+                } else {
                     this.domain.riMaintainLocByInspectionGridData = [];
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
                 this.$state.go("app.rimaintainlocbyinspection.rimaintainlocbyinspectionlist");
             }
-        })
+        });
     }
 
-    clear(){
+    clear() {
         this.domain.query = {};
     }
 
     updateMRUs () {
-        if(this.domain.query.partNumber) {
+        if (this.domain.query.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
         }
-        if(this.domain.query.supplier) {
+        if (this.domain.query.supplier) {
             this.dataService.addMRUEntry('supplierMRU', this.domain.query.supplier);
         }
-        if(this.domain.query.poNumber) {
+        if (this.domain.query.poNumber) {
             this.dataService.addMRUEntry('poNumberMRU', this.domain.query.poNumber);
         }
-        if(this.domain.query.location) {
+        if (this.domain.query.location) {
             this.dataService.addMRUEntry('locationMRU', this.domain.query.location);
         }
-        if(this.domain.query.warehouse) {
+        if (this.domain.query.warehouse) {
             this.dataService.addMRUEntry('warehouseMRU', this.domain.query.warehouse);
         }
-        if(this.domain.query.factoryCode) {
+        if (this.domain.query.factoryCode) {
             this.dataService.addMRUEntry('factoryCodeMRU', this.domain.query.factoryCode);
         }
     }
 
     updateSiteCode () {
-        this.siteCodes = [''];
-        if(this.userData.restrictSupplier) {
+        this.siteCodes = [ '' ];
+        if (this.userData.restrictSupplier) {
             let supplier = this.domain.query.supplier;
             for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                 this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
@@ -111,18 +109,17 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
             if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
                 this.domain.query.siteCode = "";
             }
-        }
-        else{
-            this.validateSupplierAndGetSiteCodes()
+        } else {
+            this.validateSupplierAndGetSiteCodes();
         }
     }
 
-    validateSupplierAndGetSiteCodes(){
-        if(this.domain.query && this.domain.query.supplier){
-            let params ={
-                businessUnit: this.userData.businessUnit,
-                supplier: this.domain.query.supplier
-            }
+    validateSupplierAndGetSiteCodes() {
+        if (this.domain.query && this.domain.query.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.domain.query.supplier
+            };
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodes = data.data.siteCodeList ? data.data.siteCodeList : [];
                 if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
@@ -138,7 +135,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0] && rowData[0].partNumber){
+        if (rowData && rowData[0] && rowData[0].partNumber) {
             this.domain.query.partNumber = rowData[0].partNumber;
         }
     }
@@ -150,7 +147,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow.receiverNum) {
+        if (selectedRow && selectedRow.receiverNum) {
             this.domain.query.receiverNum = selectedRow.receiverNum;
         }
     }
@@ -162,7 +159,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow.supplierNumber) {
+        if (selectedRow && selectedRow.supplierNumber) {
             this.domain.query.supplier = selectedRow.supplierNumber;
             this.updateSiteCode();
         }
@@ -175,7 +172,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
             this.domain.query.poNumber = selectedRow[0].poNumber;
         }
     }
@@ -183,13 +180,13 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     openLocationFindForm() {
         angular.element('#locationQuery').modal('show');
         let findFormParams = {};
-        findFormParams.moduleType = "AM";
+        findFormParams.moduleType = "RI";
         openLocationFindForm(this, findFormParams, false);
     }
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if(data && data[0] && data[0].locateCode) {
+        if (data && data[0] && data[0].locateCode) {
             this.domain.query.location = data[0].locateCode;
         }
     }
@@ -201,7 +198,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     warehouseFindFormGridClickOK(rowData) {
         angular.element('#warehouseQuery').modal('hide');
-        if(rowData && rowData.warehouse) {
+        if (rowData && rowData.warehouse) {
             this.domain.query.warehouse = rowData.warehouse;
         }
     }
@@ -213,11 +210,10 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
 
     factoryFindFormGridClickOK ( selectedRow ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
             this.domain.query.factoryCode = selectedRow[0].factoryCode;
         }
     }
-
 }
 
 export default RiMaintainLocByInspectionQueryController;

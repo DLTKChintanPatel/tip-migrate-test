@@ -1,4 +1,4 @@
-// LINT_TAG 9FCD3360D4F38E1449D99D5B7B97ADCE87372410D73438DEFC94051C3009BE8B
+// LINT_TAG 14C6E2251DA11E2486F8C0A34E0C625160419F8D8B86FB237E14F093D5ADDABB
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -7,7 +7,7 @@ import $log from 'hlog';
 
 class WorkInstructionSpecificInstructionsDataController extends WorkInstructionSpecificInstructionsController {
     constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state,$stateParams, $q, $scope, $timeout );
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -16,52 +16,52 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
 
         this.visibleAttachSettings = {
-            isViewOnly: false,
-            moduleType: "SN",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
-            viewingDoc: false
+            "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
+            "viewingDoc":          false
         };
 
         this.specificAttachSettings = {
-            isViewOnly: false,
-            moduleType: "SN",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
-            viewingDoc: false
+            "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
+            "viewingDoc":          false
         };
 
         this.auditTrailVisibleAttachmentSettings = {
-            isViewOnly:          true,
-            moduleType:          "SN",
-            canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        "",
-            attachmentGrp:       0,
-            viewingDoc:          false
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.specificInstructionAuditTrailAttachmentSettings = {
-            isViewOnly:          true,
-            moduleType:          "SN",
-            canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        "",
-            attachmentGrp:       0,
-            viewingDoc:          false
-        }
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
 
         this.setupAttachBars(this.visibleAttachSettings);
         this.setupAttachBars(this.specificAttachSettings);
@@ -69,43 +69,44 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.setupAttachBars(this.specificInstructionAuditTrailAttachmentSettings);
 
         var self = this;
-        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
-           self.setSpecificInstructionData();
+        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
+            self.setSpecificInstructionData();
+            self.visibleAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
+            self.specificAttachSettings.isViewOnly = !self.canEditOrDeleteSpecificInstruction();
             // if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
             //     self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-            //     angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
+            //     angular.element('#generalWorkInstructionDataWarningModal').modal('show');
             // }
         });
 
-        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-            if(self.domain.workInstructions.recordEdited == true){
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
+            if (self.domain.workInstructions.recordEdited == true) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#generalWorkInstructionDataWarningModal').modal('show');   
+                angular.element('#generalWorkInstructionDataWarningModal').modal('show');
             }
-            // transitionTo() promise will be rejected with 
+            // transitionTo() promise will be rejected with
             // a 'transition prevented' error
-         })
+        });
 
-         $scope.$on( 'tip:logout', () => {
-             $log.info( " tip:logout" );
-             self.removeOrAddListeners( false );
-             var doLogout = self.cleanup( "tip:logout" );
-             if ( angular.isUndefined( doLogout ) ) {
-                 doLogout = true;
-             }
-             if ( doLogout ) {
-                 self.logout( true );
-             } else {
-                 self.springlogout();
-             }
-         } );
-         $("#workInstructionSpecificInstructions").addClass("active");
-
+        $scope.$on( 'tip:logout', () => {
+            $log.info( " tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+        $("#workInstructionSpecificInstructions").addClass("active");
     }
 
     getEditorConfig() {
-        let self = this; 
+        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
@@ -118,11 +119,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     self.updateSpecificInstructionText();
                 }
             });
-        }
+        };
         editorConfig.bindingOptions = {
-            value: 'vm.domain.workInstructions.specificInstructionsHeaderText',
-            disabled: '!vm.canEditOrDeleteSpecificInstruction()'
-        }
+            "value":    'vm.domain.workInstructions.specificInstructionsHeaderText',
+            "disabled": '!vm.canEditOrDeleteSpecificInstruction()'
+        };
         return editorConfig;
     }
 
@@ -130,12 +131,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.editRecord();
     }
 
-    editRecord(){
+    editRecord() {
         this.domain.workInstructions.recordEdited = true;
         this.domain.workInstructions.textEdited = true;
     }
 
-    setSpecificInstructionData(){
+    setSpecificInstructionData() {
         this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
         this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
 
@@ -143,20 +144,20 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
     }
 
-    savespecificAttachments(group){
+    savespecificAttachments(group) {
         this.specificAttachSettings.attachmentGrp = group;
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
         this.domain.workInstructions.recordEdited = true;
     }
 
-    saveVisibleAttachments(group){
+    saveVisibleAttachments(group) {
         this.visibleAttachSettings.attachmentGrp = group;
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
         this.domain.workInstructions.recordEdited = true;
     }
 
     openAuditTrailModal () {
-        if(this.domain.workInstructions.specificInstructions.specInstSn && this.domain.workInstructions.specificInstructions.specInstSn > 0 ) {
+        if (this.domain.workInstructions.specificInstructions.specInstSn && this.domain.workInstructions.specificInstructions.specInstSn > 0 ) {
             let self = this;
             this.specificInstructionAuditTrailListGridContainer = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
             this.specificInstructionAuditTrailListGenericName = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
@@ -167,14 +168,14 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             this.qyeryButton = false;
             this.auditTrailFirstLoad = true;
             this.mapSource = new DevExpress.data.DataSource({
-                store: this.specificInstructionAuditTrailListGridData,
-                paginate: false
-            })
+                "store":    this.specificInstructionAuditTrailListGridData,
+                "paginate": false
+            });
 
             angular.element( "#specificInstructionAuditTrailWarningModal" ).modal( "show" );
             let params = {
-                "businessUnit":  this.domain.workInstructions.specificInstructions.businessUnit,
-                "specInstSn": this.domain.workInstructions.specificInstructions.specInstSn,
+                "businessUnit":       this.domain.workInstructions.specificInstructions.businessUnit,
+                "specInstSn":         this.domain.workInstructions.specificInstructions.specInstSn,
                 "includeAllRevision": true
             };
             this.dataService.getSpecificInstructionQueryResult( params ).then( data =>{
@@ -216,55 +217,54 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.specificInstructionAuditTrailListGridContainer);
 
-            if(self.specificInstructionAuditTrailListGridData.length > 0){
+            if (self.specificInstructionAuditTrailListGridData.length > 0) {
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData(0)[0];
-                    if(self.specificInstructionAuditTrailRowData){
-                        this.specificInstructionAuditTrailSelectedRecord = self.specificInstructionAuditTrailRowData
+                    if (self.specificInstructionAuditTrailRowData) {
+                        this.specificInstructionAuditTrailSelectedRecord = self.specificInstructionAuditTrailRowData;
                     }
-                } else if ( lastSelectedRow ){
+                } else if ( lastSelectedRow ) {
                     this.changeAuditTrailSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
                 self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()._array;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self.currentSpecificInstructionAuditTrailGridResults = items;
-                        if(!self.auditTrailFirstLoad){
-                            self.currentRecordIndex = 0;
-                            self.specificInstructionAuditTrailSelectedRecord = self.currentSpecificInstructionAuditTrailGridResults[self.currentRecordIndex];
-                            self.changeAuditTrailSelectedRow();
-                        }
-                        else{
-                            self.auditTrailFirstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.currentSpecificInstructionAuditTrailGridResults = items;
+                            if (!self.auditTrailFirstLoad) {
+                                self.currentRecordIndex = 0;
+                                self.specificInstructionAuditTrailSelectedRecord = self.currentSpecificInstructionAuditTrailGridResults[self.currentRecordIndex];
+                                self.changeAuditTrailSelectedRow();
+                            } else {
+                                self.auditTrailFirstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
 
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.specificInstructionAuditTrailSelectedRecord = e.data
+            this.specificInstructionAuditTrailSelectedRecord = e.data;
             this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf(e.data);
             this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
             this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
             this.loadSpecificInstrucionForAuditTrail();
-        }
+        };
 
         return gridConfig;
     }
@@ -289,74 +289,73 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
     }
 
-    changeAuditTrailSelectedRow(){
+    changeAuditTrailSelectedRow() {
         let dataGrid = getGridInstance(this.specificInstructionAuditTrailListGridContainer);
         dataGrid.selectRows(this.specificInstructionAuditTrailSelectedRecord, false);
     }
 
-    getAuditTrailListGridColumns(lang){
+    getAuditTrailListGridColumns(lang) {
         let self = this;
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstOrder',
-                caption: lang.DISPLAY_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'specInstOrder',
+                "caption":   lang.DISPLAY_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'subStepOrder',
-                caption: lang.SUB_STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "caption":   lang.SUB_STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstRev',
-                caption: lang.REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'specInstRev',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
         ];
         return columns;
     }
-
 }
 
 export default WorkInstructionSpecificInstructionsDataController;

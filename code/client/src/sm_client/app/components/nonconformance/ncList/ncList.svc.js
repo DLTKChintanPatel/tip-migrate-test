@@ -1,4 +1,4 @@
-// LINT_TAG 262FEA4BA4B47F5B0277B976ABB48523FACE2BF610B676F4B6A27F474021CC48
+// LINT_TAG DDA2E3E9637E9B58BB0C851B6B3F4BE48F4A0D3DD76355057107E20301873CC5
 'use strict';
 import $log from 'hlog';
 
@@ -11,36 +11,35 @@ class ncListService {
     getNcListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            loginId: userData.loginId,
-            suppliers: userData.suppliers,
-            businessUnit: userData.businessUnit,
-            securityGroups: userData.securityGroups,
-        }
+            "loginId":        userData.loginId,
+            "suppliers":      userData.suppliers,
+            "businessUnit":   userData.businessUnit,
+            "securityGroups": userData.securityGroups,
+        };
         return this.dataService.getNcList(request).then(result => result.data);
     }
 
     getNcTypeList() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            businessUnit: userData.businessUnit,
-            modLinkFrom: 'NC'
-        }
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  'NC'
+        };
         return this.dataService.getNcTypeList(request).then(result => result.data);
     }
-
 
     getNcData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            loginId: userData.loginId,
-            businessUnit: userData.businessUnit,
-            ncsn: data.ncsn,
-            ncnumber: data.ncNumber,
-            securityGroups: userData.securityGroups,
-            siteCode: userData.restrictSupplierSite,
-            supplierNumber: userData.restrictSupplier,
-            isNcViewOnly: data.isNcViewOnly
-        }
+            "loginId":        userData.loginId,
+            "businessUnit":   userData.businessUnit,
+            "ncsn":           data.ncsn,
+            "ncnumber":       data.ncNumber,
+            "securityGroups": userData.securityGroups,
+            "siteCode":       userData.restrictSupplierSite,
+            "supplierNumber": userData.restrictSupplier,
+            "isNcViewOnly":   data.isNcViewOnly
+        };
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
@@ -48,77 +47,77 @@ class ncListService {
         let columns = [
 
             {
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'workCenter',
-                caption: lang.WORK_CENTER
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             },
             {
-                alignment: 'center',
-                dataField: 'ncSupplier',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'ncSupplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncNumber',
-                caption: lang.NC_NUMBER
+                "alignment": 'center',
+                "dataField": 'ncNumber',
+                "caption":   lang.NC_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supplierName',
-                caption: lang.SUPPLIER_NAME
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "caption":   lang.SUPPLIER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'ncType',
-                caption: lang.TYPE
+                "alignment": 'center',
+                "dataField": 'ncType',
+                "caption":   lang.TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'ncStatus',
-                caption: lang.STATUS
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption":   lang.STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'ncPartNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'ncPartNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partDescription',
-                caption: lang.PART_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'partDescription',
+                "caption":   lang.PART_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateCreated',
-                dataType: "date",
-                caption: lang.DATE_CREATED
+                "alignment": 'center',
+                "dataField": 'ncDateCreated',
+                "dataType":  "date",
+                "caption":   lang.DATE_CREATED
             },
             {
-                alignment: 'center',
-                dataField: 'delayMin',
-                caption: lang.DELAY_HOURS,
-                format: {
-                    formatter: function (value) {
+                "alignment": 'center',
+                "dataField": 'delayMin',
+                "caption":   lang.DELAY_HOURS,
+                "format":    {
+                    "formatter": function (value) {
                         let hours = Math.trunc(value / 60);
                         let mins = value % 60;
                         return hours + " " + lang.HOUR_ABBREV + " " + mins + " " + lang.MIN_ABBREV;
@@ -126,57 +125,57 @@ class ncListService {
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'delayMin',
-                caption: lang.DELAY_DAYS,
-                format: {
-                    formatter: function (value) {
+                "alignment": 'center',
+                "dataField": 'delayMin',
+                "caption":   lang.DELAY_DAYS,
+                "format":    {
+                    "formatter": function (value) {
                         let days = Math.trunc(value / (24 * 60));
-                        let remmin = value - (days * 24 * 60)
+                        let remmin = value - (days * 24 * 60);
                         let dayHours = Math.round(remmin / 60);
                         return days + " " + lang.DAY_ABBREV + " " + dayHours + " " + lang.HOUR_ABBREV;
                     }
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateClosed',
-                dataType: "date",
-                caption: lang.NC_DATE_CLOSED
+                "alignment": 'center',
+                "dataField": 'ncDateClosed',
+                "dataType":  "date",
+                "caption":   lang.NC_DATE_CLOSED
             },
             {
-                alignment: 'center',
-                dataField: 'ncSummary',
-                caption: lang.NC_SUMMARY
+                "alignment": 'center',
+                "dataField": 'ncSummary',
+                "caption":   lang.NC_SUMMARY
             },
             {
-                alignment: 'center',
-                dataField: 'ncPo',
-                caption: lang.NC_PO
+                "alignment": 'center',
+                "dataField": 'ncPo',
+                "caption":   lang.NC_PO
             },
             {
-                alignment: 'center',
-                dataField: 'ncLn',
-                caption: lang.NC_PO_LN
+                "alignment": 'center',
+                "dataField": 'ncLn',
+                "caption":   lang.NC_PO_LN
             },
             {
-                alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.RELEASE_NUM
+                "alignment": 'center',
+                "dataField": 'releaseNum',
+                "caption":   lang.RELEASE_NUM
             },
 
             {
-                alignment: 'center',
-                dataField: 'dateCheckedOut',
-                dataType : 'date',
-                caption: lang.DATE_CHECKED_OUT,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'dateCheckedOut',
+                "dataType":  'date',
+                "caption":   lang.DATE_CHECKED_OUT,
+                "visible":   false,
             },
             {
-                alignment: 'center',
-                dataField: 'checkedOutBy',
-                caption: lang.CHECKED_OUT_BY,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'checkedOutBy',
+                "caption":   lang.CHECKED_OUT_BY,
+                "visible":   false,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.checkedOutBy) {
                 //         container.append(`${options.data.checkedOutBy} `);
@@ -185,17 +184,17 @@ class ncListService {
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'dateCheckedIn',
-                dataType : 'date',
-                caption: lang.DATE_CHECKED_IN,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'dateCheckedIn',
+                "dataType":  'date',
+                "caption":   lang.DATE_CHECKED_IN,
+                "visible":   false,
             },
             {
-                alignment: 'center',
-                dataField: 'checkedInBy',
-                caption: lang.CHECKED_IN_BY,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'checkedInBy',
+                "caption":   lang.CHECKED_IN_BY,
+                "visible":   false,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.checkedInBy) {
                 //         container.append(`${options.data.checkedInBy} `);
@@ -204,17 +203,17 @@ class ncListService {
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'dateReleased',
-                dataType : 'date',
-                caption: lang.DATE_RELEASED,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'dateReleased',
+                "dataType":  'date',
+                "caption":   lang.DATE_RELEASED,
+                "visible":   false,
             },
             {
-                alignment: 'center',
-                dataField: 'releasedBy',
-                caption: lang.RELEASED_BY,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'releasedBy',
+                "caption":   lang.RELEASED_BY,
+                "visible":   false,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.releasedBy) {
                 //         container.append(`${options.data.releasedBy} `);
@@ -223,31 +222,31 @@ class ncListService {
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'checkedStatus',
-                caption: lang.PHYSICAL_ACCOUNTABILITY_STATUS,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'checkedStatus',
+                "caption":   lang.PHYSICAL_ACCOUNTABILITY_STATUS,
+                "visible":   false,
             },
             {
-                alignment: 'center',
-                dataField: 'physicalAccountability',
-                caption: lang.PHYSICAL_ACCOUNTABILITY,
-                visible: false,
+                "alignment": 'center',
+                "dataField": 'physicalAccountability',
+                "caption":   lang.PHYSICAL_ACCOUNTABILITY,
+                "visible":   false,
             },
             {
-                alignment: 'center',
-                dataField: 'ncLotQty',
-                caption: lang.LOT_QUANTITY
+                "alignment": 'center',
+                "dataField": 'ncLotQty',
+                "caption":   lang.LOT_QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'ncQtyNc',
-                caption: lang.QUANTITY_NC
+                "alignment": 'center',
+                "dataField": 'ncQtyNc',
+                "caption":   lang.QUANTITY_NC
             },
             {
-                alignment: 'center',
-                dataField: 'ncWhoResp',
-                caption: lang.ASSIGNED_TO,
+                "alignment": 'center',
+                "dataField": 'ncWhoResp',
+                "caption":   lang.ASSIGNED_TO,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.ncWhoResp) {
                 //         container.append(`${options.data.ncWhoResp} `);
@@ -256,14 +255,14 @@ class ncListService {
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'assignedToName',
-                caption: lang.ASSIGNED_TO_NAME
+                "alignment": 'center',
+                "dataField": 'assignedToName',
+                "caption":   lang.ASSIGNED_TO_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'ncInspector',
-                caption: lang.AUTHOR,
+                "alignment": 'center',
+                "dataField": 'ncInspector',
+                "caption":   lang.AUTHOR,
                 // cellTemplate: (container, options) => {
                 //     if(options.data.ncInspector) {
                 //         container.append(`${options.data.ncInspector} `);
@@ -272,151 +271,161 @@ class ncListService {
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'authorName',
-                caption: lang.AUTHOR_NAME
+                "alignment": 'center',
+                "dataField": 'authorName',
+                "caption":   lang.AUTHOR_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'ncPnRev',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'ncPnRev',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'ncBuyer',
-                caption: lang.Buyer
+                "alignment": 'center',
+                "dataField": 'ncBuyer',
+                "caption":   lang.Buyer
             },
             {
-                alignment: 'center',
-                dataField: 'ncRecNum',
-                caption: lang.RECEIVER_NUMBER
+                "alignment": 'center',
+                "dataField": 'ncRecNum',
+                "caption":   lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'ncCommodity',
-                caption: lang.COMMODITY_CODE
+                "alignment": 'center',
+                "dataField": 'ncCommodity',
+                "caption":   lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncFactoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'ncFactoryCode',
+                "caption":   lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncLocation',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'ncLocation',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncContract',
-                caption: lang.CONTRACT
+                "alignment": 'center',
+                "dataField": 'ncContract',
+                "caption":   lang.CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'ncPnCost',
-                caption: lang.PART_COST
+                "alignment": 'center',
+                "dataField": 'ncPnCost',
+                "caption":   lang.PART_COST
             },
             {
-                alignment: 'center',
-                dataField: 'partExtendedCost',
-                caption: lang.PART_EXTENDED_COST
+                "alignment": 'center',
+                "dataField": 'partExtendedCost',
+                "caption":   lang.PART_EXTENDED_COST
             },
             {
-                alignment: 'center',
-                dataField: 'ncProject',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'ncProject',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'ncPriority',
-                caption: lang.PRIORITY_RATING
+                "alignment": 'center',
+                "dataField": 'ncPriority',
+                "caption":   lang.PRIORITY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'ncProgramcode',
-                caption: lang.PROGRAM_CODE
+                "alignment": 'center',
+                "dataField": 'ncProgramcode',
+                "caption":   lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncRev',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'ncRev',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'planner',
-                caption: lang.PLANNER
+                "alignment": 'center',
+                "dataField": 'planner',
+                "caption":   lang.PLANNER
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.MANUFACTURER
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.MANUFACTURER
             },
             {
-                alignment: 'center',
-                dataField: 'lastEscLoginid',
-                caption: lang.LAST_ESC_ID
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption":   lang.LAST_ESC_ID
             },
             {
-                alignment: 'center',
-                dataField: 'nextEscDate',
-                dataType: "date",
-                caption: lang.DATE_NEXT_ESC_DUE
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "dataType":  "date",
+                "caption":   lang.DATE_NEXT_ESC_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.CUSTOMER_NUM
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER_NUM
             },
             {
-                alignment: 'center',
-                dataField: 'customerName',
-                caption: lang.CUSTOMER_NAME
+                "alignment": 'center',
+                "dataField": 'customerName',
+                "caption":   lang.CUSTOMER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateCca',
-                dataType: "date",
-                caption: lang.DATE_NC_CCA
+                "alignment": 'center',
+                "dataField": 'ncDateCca',
+                "dataType":  "date",
+                "caption":   lang.DATE_NC_CCA
             },
             {
-                alignment: 'center',
-                dataField: 'ncDatePre',
-                dataType: "date",
-                caption: lang.DATE_NC_PRE
+                "alignment": 'center',
+                "dataField": 'ncDatePre',
+                "dataType":  "date",
+                "caption":   lang.DATE_NC_PRE
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateAppr',
-                dataType: "date",
-                caption: lang.DATE_APPROVED
+                "alignment": 'center',
+                "dataField": 'ncDateAppr',
+                "dataType":  "date",
+                "caption":   lang.DATE_APPROVED
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: "date",
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  "date",
+                "caption":   lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'dueDate',
-                dataType: "date",
-                caption: lang.DUE_DATE
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "dataType":  "date",
+                "caption":   lang.DUE_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'ncDocumentPriority',
-                caption: lang.NC_DOCUMENT_PRIORITY
+                "alignment": 'center',
+                "dataField": 'ncDocumentPriority',
+                "caption":   lang.NC_DOCUMENT_PRIORITY
             },
             {
-                alignment: 'center',
-                dataField: 'customerNcnumber',
-                caption: lang.CUSTOMER_NC_NUMBER
+                "alignment": 'center',
+                "dataField": 'customerNcnumber',
+                "caption":   lang.CUSTOMER_NC_NUMBER
             },
+            {
+                "alignment": 'center',
+                "dataField": 'ncFailChain',
+                "caption":   lang.FAIL_CHAIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncFailChainLvl',
+                "caption":   lang.FAIL_CHAIN_LEVEL
+            }
         ];
         return columns;
     }
@@ -424,19 +433,19 @@ class ncListService {
     getNcTypeListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'typeCode',
-                caption: lang.NC_TYPE
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.NC_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.NC_TYPE_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.NC_TYPE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'typeSrClass',
-                caption: lang.TYPE_CLASSIFICATION
+                "alignment": 'center',
+                "dataField": 'typeSrClass',
+                "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;
@@ -447,5 +456,5 @@ class ncListService {
     }
 }
 
-ncListService.factory.$inject = ['dataService'];
+ncListService.factory.$inject = [ 'dataService' ];
 export default ncListService;

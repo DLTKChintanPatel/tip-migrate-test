@@ -1,11 +1,11 @@
-// LINT_TAG 3CB486500F2A951C853ABD6D01F98E13ADA3E4EA25A9CF312FB49F9ABE3121C2
+// LINT_TAG F6E88EED3A371AC3EBBE024E804CE5F88C3A54DD6ADB6A9ABFEC212B10DD90C
 'use strict';
-import StockRoomLocationController from '../stockRoomLocation.controller'
+import StockRoomLocationController from '../stockRoomLocation.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class StockRoomLocationFormViewController extends StockRoomLocationController {
     constructor(stockRoomLocationFormViewService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope, $location, $timeout, stockroomlocationservice) {
-        super(stockRoomLocationFormViewService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope)
+        super(stockRoomLocationFormViewService, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,20 +17,19 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
         this.warningMessOkClickAction = null;
         this.flag = '';
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
-            debugger;
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.domain.queryData.businessUnit,
-                location : this.domain.queryData.location,
-                locationDesc : this.domain.queryData.locationDesc,
-                stockRoom : this.domain.queryData.stockRoom,
-                gtype : this.domain.queryData.gtype,
-                
-            }
+                "businessUnit": this.domain.queryData.businessUnit,
+                "location":     this.domain.queryData.location,
+                "locationDesc": this.domain.queryData.locationDesc,
+                "stockRoom":    this.domain.queryData.stockRoom,
+                "gtype":        this.domain.queryData.gtype,
+
+            };
         }
 
         let self = this;
@@ -39,13 +38,15 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.location && self.record.location != ""){
+            if (self.record.location && self.record.location != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_STOCK_ROOM_LOCATION;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#stockRoomLocation').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#stockRoomLocation').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessStockRoomLocationFormView').modal('show');
             }
         } );
@@ -55,13 +56,13 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-            }
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -83,7 +84,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
         let request = {
             "businessUnit": this.userData.businessUnit
         };
-       return this.dataService.listStockRoom(request)
+        return this.dataService.listStockRoom(request)
             .then(data => {
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
@@ -121,7 +122,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }

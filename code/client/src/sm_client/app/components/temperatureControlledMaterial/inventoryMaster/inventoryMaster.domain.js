@@ -1,4 +1,4 @@
-// LINT_TAG FE7EA4D7DC26F9B6EC08388E6EAF2D0594C3BADD2C3483A70350F5AE98F23286
+// LINT_TAG F1B53E06A0A946B311213ADCF450B407B87D19B39111729A1D3C07BB3BF27AD2
 'use strict';
 
 const AP = new WeakMap();
@@ -17,6 +17,9 @@ class InventoryMasterDomain {
         this.pwAdmin = {};
         this.imSetup = {};
         this.activeStatuses = [];
+        this.allInventoryStatusList = [];
+        this.statusListForChangeStatus = [];
+        this.defaultForNewStatus = "";
 
         // List Tab
         this.inventoryMasterListGridData = [];
@@ -31,7 +34,7 @@ class InventoryMasterDomain {
 
         this.clearRequalificationData();
 
-        this.addCol = {showLine: {'val': true, 'display': 'ACTIVE'}};
+        this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
     }
 
     clearRequalificationData() {
@@ -51,8 +54,8 @@ class InventoryMasterDomain {
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.inventoryMasterListGridData.slice(),
-            paginate: false
+            "store":    this.inventoryMasterListGridData.slice(),
+            "paginate": false
         });
     }
 

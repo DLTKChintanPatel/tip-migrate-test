@@ -1,13 +1,9 @@
-// LINT_TAG 4E3D28635A3C74B25B4E6A0E7611D379015501A43424DC1C21555EE37D7F8BB1
+// LINT_TAG F2316818C65A230FE883759449F3BBE75E398527431F5887077774AC0589A295
 'use strict';
 
 class ReceivingInspectionService {
     constructor ( dataService ) {
         this.dataService = dataService;
-    }
-
-    getRIIdent(params) {
-        return this.dataService.getRIIdent(params).then(result => result.data);
     }
 
     updateRiIdentificationRecord(params) {
@@ -59,66 +55,66 @@ class ReceivingInspectionService {
     }
 
     getPurchasingDetailsColumns(lang) {
-        let columns = [{
-                "alignment": 'center',
-                "dataField": 'clauseCode',
-                "caption": lang.CLAUSE_ID
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'clauseDesc',
-                "caption": lang.DESCRIPTION
-            },
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'clauseCode',
+            "caption":   lang.CLAUSE_ID
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'clauseDesc',
+            "caption":   lang.DESCRIPTION
+        },
         ];
         return columns;
     }
 
-   getModifyKeyDataColumns(lang, $compile, $scope) {
-        return [{
-                "alignment": "center",
-                "dataField": "beginningSn",
-                "caption": lang.SERIAL_NUMBER,
-                "allowEditing": true
-            }, 
-            {
-                "alignment": "center",
-                "dataField": "dateCode",
-                "caption": lang.DATE_CODE,
-                "allowEditing": true,
-                "customizeText": function (cell) {
-                    return cell.valueText.toUpperCase();
-                }
-            },
-            {
-                "alignment": "center",
-                "dataField": "lotCode",
-                "caption": lang.LOT_CODE,
-                "allowEditing": true,
-                "customizeText": function (cell) {
-                    return cell.valueText.toUpperCase();
-                }
-            },
-            {
-                "alignment": "center",
-                "dataField": "heatCode",
-                "caption": lang.HEAT_CODE,
-                "allowEditing": true,
-                "customizeText": function (cell) {
-                    return cell.valueText.toUpperCase();
-                }
-            },
-            {
-                "alignment": "center",
-                "dataField": "manufacturer",
-                "caption": lang.MANUFACTURER,
-                "allowEditing": true
-            },
-            {
-                "alignment": "center",
-                "dataField": "manufacturerDesc",
-                "caption": lang.MANUFACTURER_DESCRIPTION,
-                "allowEditing": false
-            },
+    getModifyKeyDataColumns(lang, $compile, $scope) {
+        return [ {
+            "alignment":    "center",
+            "dataField":    "beginningSn",
+            "caption":      lang.SERIAL_NUMBER,
+            "allowEditing": true
+        },
+        {
+            "alignment":     "center",
+            "dataField":     "dateCode",
+            "caption":       lang.DATE_CODE,
+            "allowEditing":  true,
+            "customizeText": function (cell) {
+                return cell.valueText.toUpperCase();
+            }
+        },
+        {
+            "alignment":     "center",
+            "dataField":     "lotCode",
+            "caption":       lang.LOT_CODE,
+            "allowEditing":  true,
+            "customizeText": function (cell) {
+                return cell.valueText.toUpperCase();
+            }
+        },
+        {
+            "alignment":     "center",
+            "dataField":     "heatCode",
+            "caption":       lang.HEAT_CODE,
+            "allowEditing":  true,
+            "customizeText": function (cell) {
+                return cell.valueText.toUpperCase();
+            }
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "manufacturer",
+            "caption":      lang.MANUFACTURER,
+            "allowEditing": true
+        },
+        {
+            "alignment":    "center",
+            "dataField":    "manufacturerDesc",
+            "caption":      lang.MANUFACTURER_DESCRIPTION,
+            "allowEditing": false
+        },
         ];
     }
 

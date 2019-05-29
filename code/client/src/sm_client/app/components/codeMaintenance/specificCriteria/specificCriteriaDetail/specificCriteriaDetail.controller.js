@@ -1,11 +1,11 @@
-// LINT_TAG C1FDA14CC673371633BDB3CB093B4D1165A0FB374904243DB4E0356774AEF9CB
+// LINT_TAG B1C06D4D7DD286249A3D0932C33381C2D74C4A578B46DA3D717958707B75512D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
-
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
@@ -20,8 +20,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.$state = $state
-        this.gdtPrimaryList = ["~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";" ,"[", "]", "\\"];
+        this.$state = $state;
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -60,7 +60,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             self.loadDataOnScreen();
         } );
 
-        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
             self.isDataModified = false;
             self.specificcriteriadomain.criteriaGridData = [];
             self.specificcriteriadomain.selectedListRow = {};
@@ -70,25 +70,25 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             self.specificcriteriadomain.saveDataDisable = true;
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
-         });
+        });
 
-         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event, arg) {
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
             self.updateHeaderInfo();
-         });
+        });
 
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
 
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
-            this.isDataModified = false
+            this.isDataModified = false;
             this.loadDataOnScreen();
         } );
 
-        this.specificcriteriadomain.createNewDisable = false
-        this.specificcriteriadomain.deleteDisable = false
+        this.specificcriteriadomain.createNewDisable = false;
+        this.specificcriteriadomain.deleteDisable = false;
 
         // $('#instructionsMemo').on("DOMSubtreeModified",function(){
         //     console.log("DOMSubtreeModified: instructionsMemo")
@@ -123,11 +123,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
         });
 
-        this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
-        this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
-        this.specificCriteriaHistoryList = []
+        this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.specificCriteriaHistoryList = [];
 
-        if(this.$state.current.name.includes("workinstruction")){
+        if (this.$state.current.name.includes("workinstruction")) {
             $("#workInstructionIpSpecificCriteria").addClass("active");
         }
 
@@ -148,19 +148,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "useDmTemplate":       true
         };
 
-        this.visibleAttachmentSettings ={
-            "isViewOnly":          false,
-            "moduleType":          "IP",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+        this.visibleAttachmentSettings = {
+            "isViewOnly":             false,
+            "moduleType":             "IP",
+            "canInsertAttachment":    false,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           "",
+            "attachmentGrp":          0,
+            "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff","PNG"]
-        }
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+        };
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
@@ -184,7 +184,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy( this.specificcriteriadomain.modifiedCritRecord ) : angular.copy( this.specificcriteriadomain.selectedListRow );
         if ( this.critRecord ) {
-            this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
             // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
@@ -202,20 +201,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
-            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable
+            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
             this.classCodeChanged();
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
-            if(!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F"){
+            if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
+            } else {
+                // $("#instructionsMemo").html(this.critRecord.instText);
             }
-            else{
-               // $("#instructionsMemo").html(this.critRecord.instText);
-            }
-            this.updateHeaderInfo(this.critRecord)
+            this.updateHeaderInfo(this.critRecord);
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -229,19 +227,18 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
         if ( this.specificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
+            $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
+            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
-            this.specificcriteriadomain.deleteDisable = true
-            if(this.specificcriteriadomain.accessType != "E"){
-                this.specificcriteriadomain.createNewDisable = true
-                this.specificcriteriadomain.deleteDisable = true
+            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
+            this.specificcriteriadomain.deleteDisable = true;
+            if (this.specificcriteriadomain.accessType != "E") {
+                this.specificcriteriadomain.createNewDisable = true;
+                this.specificcriteriadomain.deleteDisable = true;
             }
-        }
-        else if(this.specificcriteriadomain.modifiedCritRecord){
-            this.specificcriteriadomain.createNewDisable = true
-            this.specificcriteriadomain.deleteDisable = true
+        } else if (this.specificcriteriadomain.modifiedCritRecord) {
+            this.specificcriteriadomain.createNewDisable = true;
+            this.specificcriteriadomain.deleteDisable = true;
         }
     }
 
@@ -353,6 +350,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.methodElementArrayList = [];
         this.levelList = [];
         this.inspectionLevelList = [];
+        this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.specificCriteriaDetailService.getDescriptionListsData().then( data =>{
             if ( data.message ) {
@@ -369,6 +367,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode" );
+                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
                 deferred.resolve();
             }
         } );
@@ -404,10 +403,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
 
-    frequencyChanged(val){
+    frequencyChanged(val) {
         console.log(val);
-        if(this.critRecord.frequency < 0 || this.critRecord.frequency > 9999){
-            return false
+        if (this.critRecord.frequency < 0 || this.critRecord.frequency > 9999) {
+            return false;
         }
         this.dataChanged();
     }
@@ -432,7 +431,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
@@ -453,9 +452,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     default:
                         break;
                 }
-
                 this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
+            }
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
@@ -504,14 +503,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     defaultPreloadDataCaptureInfo () {
-        if(!this.dataLoading){
+        if (!this.dataLoading) {
             if ( this.critRecord.measurementType == "A" ) {
                 this.critRecord.preloadQtyType = "1";
             } else if ( this.critRecord.measurementType == "V" ) {
                 this.critRecord.preloadQtyType = "M";
             }
         }
-
     }
 
     requiredToolChanged () {
@@ -535,28 +533,26 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit": this.critRecord.businessUnit
         };
 
-            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.specificCriteriaDetailService.getMemoText(memoTextReqDto)
-                    .then(data => {
-                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                            this.instructionMemoText = data.memoHtml;
-                            this.dataLoading = true;
-                            this.critRecord.instText = this.instructionMemoText;
-                            //$("#instructionsMemo").html(this.instructionMemoText);
-                        }
-                        else{
-                            this.critRecord.instText = "";
-                            //$("#instructionsMemo").html("");
-                        }
-                        this.dataLoading = false;
-                        deferred.resolve();
-                    });
-            }
-            else{
-                this.critRecord.instText = "";
-                //$("#instructionsMemo").html("");
-                deferred.resolve();
-            }
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            return this.specificCriteriaDetailService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                        this.instructionMemoText = data.memoHtml;
+                        this.dataLoading = true;
+                        this.critRecord.instText = this.instructionMemoText;
+                        //$("#instructionsMemo").html(this.instructionMemoText);
+                    } else {
+                        this.critRecord.instText = "";
+                        //$("#instructionsMemo").html("");
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                });
+        } else {
+            this.critRecord.instText = "";
+            //$("#instructionsMemo").html("");
+            deferred.resolve();
+        }
 
         return deferred.promise;
     }
@@ -575,8 +571,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    for(let item of data.aqlSampleList) {
-                        if(this.aqlArrayList.indexOf(item.aql) == -1) {
+                    for (let item of data.aqlSampleList) {
+                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
@@ -618,10 +614,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this[descToBeSet] = value;
         this.dataChanged();
     }
-    
-    visibleAttachmentSaveEvent(attachmentGrp){
-        this.critRecord.attachmentGrpViewable = attachmentGrp
-        this.critRecord.isVisibleAttachmentRevised = "T"
+
+    visibleAttachmentSaveEvent(attachmentGrp) {
+        this.critRecord.attachmentGrpViewable = attachmentGrp;
+        this.critRecord.isVisibleAttachmentRevised = "T";
         this.dataChanged();
     }
 
@@ -642,9 +638,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.specificcriteriadomain.modifiedCritRecord = this.critRecord;
-            }
-            else{
-                this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord? this.specificcriteriadomain.modifiedCritRecord: null;
+            } else {
+                this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord ? this.specificcriteriadomain.modifiedCritRecord : null;
             }
         }
     }
@@ -670,19 +665,19 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.isDataModified = true;
             this.specificcriteriadomain.saveDataDisable = false;
             this.specificcriteriadomain.createNewDisable = true;
-            this.specificcriteriadomain.deleteDisable = true
+            this.specificcriteriadomain.deleteDisable = true;
         }
     }
 
     createNewCrit (isFromCopyHeader) {
         this.specificcriteriadomain.recordCreationInProcess = true;
-        if(isFromCopyHeader){
-            this.specificcriteriadomain.headerDisable = true
+        if (isFromCopyHeader) {
+            this.specificcriteriadomain.headerDisable = true;
         }
         this.specificcriteriadomain.deleteDisable = true;
         this.specificcriteriadomain.createNewDisable = true;
         this.critRecord = {};
-        if(this.workinstructiondomain && this.workinstructiondomain.workInstructions) {
+        if (this.workinstructiondomain && this.workinstructiondomain.workInstructions) {
             let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
             let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
             this.critRecord.operationCode = selectedOperationStep ? selectedOperationStep.operationCode : null;
@@ -727,12 +722,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         this.dateExpires = null;
         this.critRecord.critDate = null;
-        this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        if(isFromCopyHeader){
+        if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
         }
         //$( "#instructionsMemo" ).html( "" );
@@ -756,7 +750,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.manageScreenAccess();
     }
 
-    copyHeaderFromCurrentRecord(){
+    copyHeaderFromCurrentRecord() {
         this.critRecord.operationCode = this.specificcriteriadomain.selectedListRow.operationCode;
         this.critRecord.partNumber = this.specificcriteriadomain.selectedListRow.partNumber;
         this.critRecord.processCode = this.specificcriteriadomain.selectedListRow.processCode;
@@ -836,9 +830,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
 
-    calculateToleranceFieldValues(){
-        if(!this.dataLoading){
-            if(this.critRecord.toleranceType == "B" && this.critRecord.target != null){
+    calculateToleranceFieldValues() {
+        if (!this.dataLoading) {
+            if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
                 this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.bilateralTolerance);
                 this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.bilateralTolerance);
                 this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
@@ -847,7 +841,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
                 this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             }
-            if(this.critRecord.toleranceType == "U" && this.critRecord.target != null){
+            if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
                 this.critRecord.specMin = parseFloat(this.critRecord.target) - parseFloat(this.critRecord.negativeTolerance);
                 this.critRecord.specMax = parseFloat(this.critRecord.target) + parseFloat(this.critRecord.positiveTolerance);
                 this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
@@ -859,8 +853,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
-    emptyCharecteristicFields(){
-        if(!this.dataLoading){
+    emptyCharecteristicFields() {
+        if (!this.dataLoading) {
             this.critRecord.specMin = null;
             this.critRecord.specMax = null;
             this.critRecord.negativeTolerance = null;
@@ -870,38 +864,35 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
-    convertToDecimalPlaces(fieldValue){
-        if(fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0){
-            return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision)
+    convertToDecimalPlaces(fieldValue) {
+        if (fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0) {
+            return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
         }
-        return fieldValue
+        return fieldValue;
     }
 
-    openIpCriteriaHistory(){
-        if(this.critRecord && this.critRecord.critSn > 0){
-            let params ={
-                critSn: this.critRecord.critSn,
-                businessUnit: this.critRecord.businessUnit
-            }
+    openIpCriteriaHistory() {
+        if (this.critRecord && this.critRecord.critSn > 0) {
+            let params = {
+                "critSn":       this.critRecord.critSn,
+                "businessUnit": this.critRecord.businessUnit
+            };
             this.specificCriteriaDetailService.getIpCriteriaHistory(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#specCriteriaDetailWarningModal").modal("show");
-                }
-                else{
+                } else {
                     angular.element("#criteriaAuditTrailModal").modal("show");
                     this.specificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
                     this.specificCriteriaHistoryList = [];
-                    if(data.ipCriteriaHistList){
-                        this.specificCriteriaHistoryList = data.ipCriteriaHistList
+                    if (data.ipCriteriaHistList) {
+                        this.specificCriteriaHistoryList = data.ipCriteriaHistList;
                     }
                 }
-            })
+            });
         }
-
     }
 
-    
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.specificCriteriaDetailService.getListGridColumns( this.vari[0] );
@@ -916,7 +907,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -926,7 +917,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         };
         return gridConfig;
     }
-    
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -961,37 +951,38 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
         this.okExecute = null;
     }
 
-    emptyDescriptionFields(){
-        this.methodDesc = ""
-        this.classificationCodeDesc =""
-        this.skillLevelDesc=""
-        this.inspectionLevelDesc = ""
+    emptyDescriptionFields() {
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
+        this.inspectionLevelDesc = "";
     }
 
-    getPartNumberBasedOnState(){
+    getPartNumberBasedOnState() {
         let partNumber = null;
-        if(this.$state.current.name.includes("workinstruction")){
-            partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber)?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
+        if (this.$state.current.name.includes("workinstruction")) {
+            partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber) ?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
         }
         return partNumber;
     }
 
-    instTextEdited(){
+    instTextEdited() {
         this.critRecord.isInstTextRevised = 'T';
         this.dataChanged();
     }
 
-    toggleSpcCriteria(){
+    toggleSpcCriteria() {
         angular.element("#specCriteriaSpcCritModal").modal("show");
     }
 
-    createSpcCriteria(){
+    createSpcCriteria() {
         this.critRecord.spcCritSn = -1;
         this.dataChanged();
     }
@@ -999,15 +990,26 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownSn": fieldData,
+                "drilldownSn":    fieldData,
                 "drilldownValue": "SPEC",
-                "businessUnit": this.userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
         }
     }
 
+    componentPartFind () {
+        openPartNumberFindForm( this, true );
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
+            this.critRecord.componentPartNumber = rowData[0].partNumber;
+            this.dataChanged();
+        }
+    }
 }
 
 export default SpecificCriteriaDetailController;

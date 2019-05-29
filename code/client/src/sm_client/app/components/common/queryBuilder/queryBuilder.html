@@ -35,6 +35,10 @@
                                 <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="!vm.qbContext.addCol.showLine.val" />
                                 <label for="cb2">{{vm.lang[vm.qbContext.addCol.showTrace.display]}}</label>
                             </div>
+                            <div style="display:inline-block" ng-if="vm.qbContext.addCol.limitToLevelOne.display">
+                                <input id="cb3" type="checkbox" ng-model="vm.qbContext.addCol.limitToLevelOne.val"/>
+                                <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
+                            </div>
                             <div style="display:inline-block" ng-if="vm.qbContext.addCol.radio.model">
                                 <label>
                                     <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>

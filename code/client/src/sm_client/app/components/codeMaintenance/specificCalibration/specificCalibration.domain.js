@@ -1,4 +1,4 @@
-// LINT_TAG 1FBBF0CDBFCE2AD67A959BB82704BAE3F967CEA34300CE0C89A7A5F00C73CCF3
+// LINT_TAG EC578A86D7A0F8E72AB301CDBA0DBBF542E2D3C40877B88828BBC48C09734FFB
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ class SpecificCalibrationDomain {
         this.recordCreationInProcess = false;
 
         this.doCreateNew = false;
-
+        this.queryData = {};
         this.mapSource = [];
         this.criteriaGridData = [];
         this.originalSelectedListRow = null;

@@ -3,7 +3,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.specificcriteriadomain.queryObject.critCode" maxlength="15">
+                <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.critCode" maxlength="15" capitalize="true">
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
@@ -18,18 +18,21 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PART_NUMBER }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <!-- <select ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.specificcriteriadomain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEFECT_LOCATION }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.defectLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <div class="input-group" style="width: 100%;">
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.defectLocation" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/><span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            
+                </div>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
@@ -41,8 +44,11 @@
         </div>
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.specificcriteriadomain.queryObject.skillLevel" maxlength="15">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
+                <div class="input-group" style="width: 100%;">
+                    <input type="text" class="form-control uppercase" ng-model="vm.specificcriteriadomain.queryObject.skillLevel" maxlength="15">
+                    <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>    
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
@@ -51,24 +57,27 @@
             <div class=" equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.processCode" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.processCode" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/>
                 <!-- <select ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.specificcriteriadomain.queryObject.element.isReadOnly" ng-change="vm.specificcriteriadomain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:180px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.refrenceLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.refrenceLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true"/>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
                 <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
-            <div>
+            <div class="equal-margin">
                 <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+            </div>
+            <div class="equal-margin">
+                <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp" ></div><label> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
             </div>
             <!-- <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
@@ -101,6 +110,9 @@
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED }}</label>
                     <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateCompleted" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
                 </div>
+                <div class="equal-margin">
+                    <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.approved" ></div><label> {{vm.vari[0].APPROVED}}</label>
+                </div>
             </div>
             <div class="col-sm-4">
                 <div class="equal-margin">
@@ -121,12 +133,18 @@
                         <input type="text" ng-model="vm.specificcriteriadomain.queryObject.completedBy" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openLoginIdFindForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
+                <div class="equal-margin">
+                    <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>
+                </div>
+                <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                    <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>
+                </div> -->
             </div>
         </div>
     </div>
 </div>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+<!-- <tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform> -->
 
 <tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
 
@@ -135,6 +153,10 @@
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
+
+<tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipdefectlocationfindform>
+
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

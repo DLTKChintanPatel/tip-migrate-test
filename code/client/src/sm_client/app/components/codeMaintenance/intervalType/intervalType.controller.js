@@ -1,4 +1,4 @@
-// LINT_TAG B063CF02F20D28DE374BB0F86ED518384A79928FCAFB402DFA7ACF366ED29E13
+// LINT_TAG 4F8D208BD2B67013F8BE07F7F3EFF762806BE7A624A89385530B6181D5AB9E9F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,12 +18,12 @@ class IntervalTypeController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,26 +41,23 @@ class IntervalTypeController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            intervalType: record.intervalType,
-            intervalDesc: record.intervalDesc,
-            status: "A",
-            alwInterQtyCheckInUpdate : record.alwInterQtyCheckInUpdate,
-            alwInterQtyPmUpdate : record.alwInterQtyPmUpdate
+            "isNew":                    this.domain.newRecord,
+            "businessUnit":             this.userData.businessUnit,
+            "intervalType":             record.intervalType,
+            "intervalDesc":             record.intervalDesc,
+            "status":                   "A",
+            "alwInterQtyCheckInUpdate": record.alwInterQtyCheckInUpdate,
+            "alwInterQtyPmUpdate":      record.alwInterQtyPmUpdate
 
-            
-        }
+        };
         this.saveUpdateIntervalType( params )
             .then( data => {
                 $log.info( 'saveUpdateIntervalType: ', data );
@@ -76,55 +73,53 @@ class IntervalTypeController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord.intervalType = data.intervalType;
                     this.domain.currentSelectedRecord.intervalDesc = data.intervalDesc;
-                    
+                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
+
                     this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate = data.alwInterQtyCheckInUpdate == "T" ? "T" : "F";
                     this.domain.currentSelectedRecord.alwInterQtyPmUpdate = data.alwInterQtyPmUpdate == "T" ? "T" : "F";
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            intervalType: this.domain.currentSelectedRecord.intervalType,
-            intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
-            status: "I",
-            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
-            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
-        }
+            "isNew":                    false,
+            "businessUnit":             this.userData.businessUnit,
+            "intervalType":             this.domain.currentSelectedRecord.intervalType,
+            "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
+            "status":                   "I",
+            "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
+        };
 
         this.deleteIntervalType(params)
             .then( data => {
@@ -133,17 +128,17 @@ class IntervalTypeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalTypeFormView').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -152,35 +147,34 @@ class IntervalTypeController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            intervalType: this.domain.currentSelectedRecord.intervalType,
-            intervalDesc: this.domain.currentSelectedRecord.intervalDesc,
-            status: "A",
-            alwInterQtyCheckInUpdate : this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
-            alwInterQtyPmUpdate : this.domain.currentSelectedRecord.alwInterQtyPmUpdate
-        }
+            "isNew":                    false,
+            "businessUnit":             this.userData.businessUnit,
+            "intervalType":             this.domain.currentSelectedRecord.intervalType,
+            "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
+            "status":                   "A",
+            "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
+            "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
+        };
         this.deleteIntervalType(params)
             .then( data => {
                 $log.info('deleteIntervalType: ', data);
-                if (1 === 0) {
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessIntervalType').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -230,15 +224,15 @@ class IntervalTypeController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.intervaltype.intervaltypelist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.intervaltype.intervaltypequery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.intervaltype.intervaltypeformview');
     }
 
@@ -258,7 +252,7 @@ class IntervalTypeController extends CodeMaintenanceController {
 
     deleteIntervalType(params) {
         return this.dataService.deleteIntervalType(params).then(result => result.data);
-}
+    }
 }
 
 export default IntervalTypeController;

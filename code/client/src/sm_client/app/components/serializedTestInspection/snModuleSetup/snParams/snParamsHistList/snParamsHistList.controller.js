@@ -1,4 +1,4 @@
-// LINT_TAG 98A55EAD13AD57BD9607469039B76029DF344B07721ED593ECD5B5AED5D1B8B
+// LINT_TAG 1604C55BAD840851FE16656E05845FFC7CCD4DD429BC988F445AFE494CF2E212
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -7,20 +7,15 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SnParamsHistListController extends SnParamsController {
     constructor(snParamsHistListService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('snParamsHistList', dataService, snparamsdomain,snParamsHistListService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('snParamsHistList', dataService, snparamsdomain, snParamsHistListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.$state = $state;
-        this.domain = snparamsdomain;
         this.snParamsHistListService = snParamsHistListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService;
 
-        this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.snParamsHistListGridContainer = this.enums.SN_SETUP_LIST_GRID_CONTAINER;
@@ -56,52 +51,48 @@ class SnParamsHistListController extends SnParamsController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-         $scope.$on('NAV_TO_VALIDATION', function(event,arg){
+        $scope.$on('NAV_TO_VALIDATION', function(event, arg) {
             self.navigateToValidationPage();
-         });
+        });
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        if(this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.$state.previousState.name.includes("snparams")){
-            this.snParamsHistList = this.domain.snParamsGridData? this.domain.snParamsGridData: [];
+    loadListData() {
+        if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.$state.previousState.name.includes("snparams")) {
+            this.snParamsHistList = this.domain.snParamsGridData ? this.domain.snParamsGridData : [];
             this.resetGridSettings();
-        }
-        else{
+        } else {
             this.snParamsHistListService.getSnParamsHistList().then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#snParamsHistListWarningModal").modal("show");
-                }
-                else{
+                } else {
                     this.domain.snParamsGridData = data.snSetupList || [];
                     this.snParamsHistList = this.domain.snParamsGridData;
                     this.resetGridSettings();
                 }
-            })
+            });
         }
     }
 
-    resetGridSettings(){
+    resetGridSettings() {
         this.pivotGridConfig = updatePivotGridConfig( this.snParamsHistList );
         let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.snParamsHistList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -120,7 +111,7 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.headerFilter = { "visible": false }
+        gridConfig.headerFilter = { "visible": false };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -132,7 +123,7 @@ class SnParamsHistListController extends SnParamsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
@@ -156,15 +147,14 @@ class SnParamsHistListController extends SnParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-                if (gridDoubleClick(e)) {
-                    this.navigateToValidationPage();
-                } else {
-                    this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
-                }
-
+            if (gridDoubleClick(e)) {
+                this.navigateToValidationPage();
+            } else {
+                this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( e.data );
+                this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
+                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                this.changeSelectedRow();
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.snParamsHistListGridContainer, self.snParamsHistListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -193,9 +183,8 @@ class SnParamsHistListController extends SnParamsController {
         }
     }
 
-    
-    navigateToValidationPage(){
-        this.$state.go( 'app.snparams.snparamsvalidation' ); 
+    navigateToValidationPage() {
+        this.$state.go( 'app.snparams.snparamsvalidation' );
     }
 
     cleanup ( eventType, event ) {
@@ -205,7 +194,7 @@ class SnParamsHistListController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -225,8 +214,7 @@ class SnParamsHistListController extends SnParamsController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnParamsHistListController;

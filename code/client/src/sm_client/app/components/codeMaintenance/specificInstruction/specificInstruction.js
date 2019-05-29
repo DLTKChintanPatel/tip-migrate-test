@@ -1,4 +1,4 @@
-// LINT_TAG F40A90C867F4DDBA77EC231E2C57F0FA7E0F382D37F432D5F40C2A8EE3545959
+// LINT_TAG DAFAA3EC8DED94F1FD65096D69530DCAAAA62BC132ED63E3F908D6CC5E1587FD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import specificInstructionQuery from './specificInstructionQuery/specificInstruc
 import specificInstructionList from './specificInstructionList/specificInstructionList';
 import specificInstructionDetails from './specificInstructionDetails/specificInstructionDetails';
 import specificInstructionApprovals from './specificInstructionApprovals/specificInstructionApprovals';
+import routeCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
 
 let specificInstruction = angular.module('app.codemaintenance.specificinstruction', [
     'ui.router',
@@ -23,7 +24,8 @@ let specificInstruction = angular.module('app.codemaintenance.specificinstructio
     specificInstructionQuery.name,
     specificInstructionList.name,
     specificInstructionDetails.name,
-    specificInstructionApprovals.name
+    specificInstructionApprovals.name,
+    routeCodeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

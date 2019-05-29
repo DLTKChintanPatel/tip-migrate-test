@@ -1,4 +1,4 @@
-// LINT_TAG 19DA189C91B5FE1747917C577182A91BA396705ECF929488464D2329886E86C7
+// LINT_TAG 7ED317656B478C4221B218E14E322A1CAA573D912E618627550B2D720CF7FFCF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,12 +8,11 @@ import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../grid
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
-import { hideFirstPane, showFirstPane } from '../splitter/splitter'
+import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import * as dx from 'DevExpress';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
-
 
 class ComplaintHandlingController extends ComponentController {
     constructor ( name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
@@ -46,13 +45,19 @@ class ComplaintHandlingController extends ComponentController {
         this.keyDataGridConfig = null;
         this.keyDataGridData = [];
         this.keyDataCurrentData = [];
-        this.keyDataOriginalData = []
+        this.keyDataOriginalData = [];
         this.keyDataModified = false;
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
-        this.yesAction = () => { angular.element('#warnignMessYesNoCh').modal('hide'); };
-        this.noAction = () => { angular.element('#warnignMessYesNoCh').modal('hide'); };
-        this.okAction = () => { angular.element('#warningMessCh').modal('hide'); };
+        this.yesAction = () => {
+            angular.element('#warnignMessYesNoCh').modal('hide');
+        };
+        this.noAction = () => {
+            angular.element('#warnignMessYesNoCh').modal('hide');
+        };
+        this.okAction = () => {
+            angular.element('#warningMessCh').modal('hide');
+        };
         this.chSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
@@ -77,7 +82,6 @@ class ComplaintHandlingController extends ComponentController {
         if ( this.objectIsEmpty( this.userData.menuAccessMap.CHfrmChProcess502 ) || this.userData.menuAccessMap.CHfrmChProcess502 == 'N' ) {
             $state.go( this.$state.previousState.name );
         }
-        
     }
 
     getUserHasEditAccess ( thisScope ) {
@@ -128,12 +132,12 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     getPwadmin () {
-        if(this.objectIsEmpty(this.domain.getPwadmin())) {
+        if (this.objectIsEmpty(this.domain.getPwadmin())) {
             let params = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-    
+
             this.dataService.getChPwAdmin( params )
                 .then( data => {
                     $log.info( 'get pwadmin: ', data );
@@ -147,9 +151,9 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     getCaPwadmin() {
-        if(this.objectIsEmpty(this.domain.caPwadmin)) {
+        if (this.objectIsEmpty(this.domain.caPwadmin)) {
             let params = {
-                "loginId": this.userData.loginId,
+                "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getCaPwAdmin(params).then(data => {
@@ -164,9 +168,9 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     getNcPwadmin() {
-        if(this.objectIsEmpty(this.domain.ncPwadmin)) {
+        if (this.objectIsEmpty(this.domain.ncPwadmin)) {
             let params = {
-                "loginId": this.userData.loginId,
+                "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getNcPwAdmin(params)
@@ -435,29 +439,29 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.chSubscriptionChsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+        return this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     allowNcCreate () {
         let result = false;
-        if(this.domain.getProcessEnabled() && 
-            this.domain.ncPwadmin && 
-            this.domain.ncPwadmin.allowDocumentCreation == 'T' && 
+        if (this.domain.getProcessEnabled() &&
+            this.domain.ncPwadmin &&
+            this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
             this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
-            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') && 
+            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
             this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
-                result = true;
-            } 
+            result = true;
+        }
         return result;
     }
 
     allowCaCreate () {
         return (
-            (this.domain.getProcessEnabled() && 
-            this.domain.caPwadmin && 
-            this.domain.caPwadmin.allowDocumentCreation == 'T' && 
+            (this.domain.getProcessEnabled() &&
+            this.domain.caPwadmin &&
+            this.domain.caPwadmin.allowDocumentCreation == 'T' &&
             this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
-            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') && 
+            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
             this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
     }
 
@@ -480,9 +484,9 @@ class ComplaintHandlingController extends ComponentController {
         //since the nc tab should always be available, but the create button should be disabled if the current record launchExternalType != "N"
         //if this is not coming from shop floor, just default allowChCreation to "true"
         let allowChCreation = false;
-        if(this.domain.isShopFloorCh){
+        if (this.domain.isShopFloorCh) {
             allowChCreation = (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType') ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false);
-        }else{
+        } else {
             allowChCreation = true;
         }
         return ( this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowChCreation );
@@ -618,7 +622,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reverseCh () {
-        if(this.isEditingRecord()) {
+        if (this.isEditingRecord()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#warningMessCh').modal('show');
             return;
@@ -633,19 +637,25 @@ class ComplaintHandlingController extends ComponentController {
 
     warningClickOk () {
         let okAction = this.okAction;
-        this.okAction = () => { angular.element('#warningMessCh').modal('hide'); };
+        this.okAction = () => {
+            angular.element('#warningMessCh').modal('hide');
+        };
         okAction();
     }
 
     clickWarningYes () {
         let yesAction = this.yesAction;
-        this.yesAction = () => { angular.element('#warningMessYesNoCh').modal('hide'); };
+        this.yesAction = () => {
+            angular.element('#warningMessYesNoCh').modal('hide');
+        };
         yesAction();
     }
 
     clickWarningNo () {
         let noAction = this.noAction;
-        this.noAction = () => { angular.element('#warningMessYesNoCh').modal('hide'); };
+        this.noAction = () => {
+            angular.element('#warningMessYesNoCh').modal('hide');
+        };
         noAction();
     }
 
@@ -659,9 +669,11 @@ class ComplaintHandlingController extends ComponentController {
             if ( this.domain.getChData().chTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
                 this.okAction = () => {
-                    setTimeout(() => { $('#documentReversalComments').focus(); }, 0);
+                    setTimeout(() => {
+                        $('#documentReversalComments').focus();
+                    }, 0);
                     angular.element('#warningMessCh').modal('hide');
-                }
+                };
                 angular.element('#warningMessCh').modal('show');
                 return;
             } else {
@@ -681,21 +693,21 @@ class ComplaintHandlingController extends ComponentController {
         if ( documentReversalChStatus ) {
             let selectedListRow = this.domain.getSelectedListRow();
             let params = {
-                chsn: selectedListRow.chsn,
-                businessUnit: selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
-                loginId: this.userData.loginId,
-                newChStatus: documentReversalChStatus,
-                comments: comments
-            }
+                "chsn":         selectedListRow.chsn,
+                "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "newChStatus":  documentReversalChStatus,
+                "comments":     comments
+            };
             this.complainthandlingservice.reverseCh( params ).then( data => {
-                if( data.message ) {
+                if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessCh').modal('show');
                 } else {
                     let params1 = {
-                        "loginId": this.userData.loginId,
-                        "businessUnit": this.userData.businessUnit,
-                        "chsn": this.chsn,
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "chsn":           this.chsn,
                         "securityGroups": this.userData.securityGroups,
                     };
                     this.dataService.getChRecord(params1).then(data1 => {
@@ -720,21 +732,21 @@ class ComplaintHandlingController extends ComponentController {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
             let row = {
-                "chsn": chRecord.chsn,
-                "businessUnit": chRecord.businessUnit,
-                "chSupplier": chRecord.chSupplier,
-                "siteCode": chRecord.siteCode,
-                "chNumber": chRecord.chnumber,
-                "chType": chRecord.chType,
-                "chStatus": chRecord.chStatus,
-                "chPartNumber": chRecord.chPn,
+                "chsn":          chRecord.chsn,
+                "businessUnit":  chRecord.businessUnit,
+                "chSupplier":    chRecord.chSupplier,
+                "siteCode":      chRecord.siteCode,
+                "chNumber":      chRecord.chnumber,
+                "chType":        chRecord.chType,
+                "chStatus":      chRecord.chStatus,
+                "chPartNumber":  chRecord.chPn,
                 "chDateCreated": chRecord.chDateCreat ? this.frmtDateToDate(chRecord.chDateCreat) : null,
-                "chDateClosed": chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
-                "chSummary": chRecord.chSummary,
-                "chPo": chRecord.chPo,
-                "chLn": chRecord.chLn,
-                "releaseNum": chRecord.releaseNum,
-                "isChViewOnly": false
+                "chDateClosed":  chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
+                "chSummary":     chRecord.chSummary,
+                "chPo":          chRecord.chPo,
+                "chLn":          chRecord.chLn,
+                "releaseNum":    chRecord.releaseNum,
+                "isChViewOnly":  false
             };
             let chList = this.domain.getChList();
             chList[this.domain.currentChRecordIndex] = row;
@@ -748,21 +760,21 @@ class ComplaintHandlingController extends ComponentController {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
             let row = {
-                "chsn": chRecord.chsn,
-                "businessUnit": chRecord.businessUnit,
-                "chSupplier": chRecord.chSupplier,
-                "siteCode": chRecord.siteCode,
-                "chNumber": chRecord.chnumber,
-                "chType": chRecord.chType,
-                "chStatus": chRecord.chStatus,
-                "chPartNumber": chRecord.chPn,
+                "chsn":          chRecord.chsn,
+                "businessUnit":  chRecord.businessUnit,
+                "chSupplier":    chRecord.chSupplier,
+                "siteCode":      chRecord.siteCode,
+                "chNumber":      chRecord.chnumber,
+                "chType":        chRecord.chType,
+                "chStatus":      chRecord.chStatus,
+                "chPartNumber":  chRecord.chPn,
                 "chDateCreated": chRecord.chDateCreat ? this.frmtDateToDate(chRecord.chDateCreat) : null,
-                "chDateClosed": chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
-                "chSummary": chRecord.chSummary,
-                "chPo": chRecord.chPo,
-                "chLn": chRecord.chLn,
-                "releaseNum": chRecord.releaseNum,
-                "isChViewOnly": false
+                "chDateClosed":  chRecord.chDateCls ? this.frmtDateToDate(chRecord.chDateCls) : null,
+                "chSummary":     chRecord.chSummary,
+                "chPo":          chRecord.chPo,
+                "chLn":          chRecord.chLn,
+                "releaseNum":    chRecord.releaseNum,
+                "isChViewOnly":  false
             };
             let chList = this.domain.getChList();
             chList.push(row);
@@ -877,7 +889,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.isChUpdating) {
             return false;
         }
-        this.chRecord = (this.domain.chData && this.domain.chData.chRecord)? this.domain.chData.chRecord : this.chRecord;
+        this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
         if (this.domain.pwAdmin && this.chRecord) {
             if (this.domain.pwAdmin.allowProcWc == "F" && (this.chRecord.chStatus == 'NEW' || this.chRecord.chStatus == 'WC')) {
                 return false;
@@ -891,7 +903,7 @@ class ComplaintHandlingController extends ComponentController {
             if (this.domain.pwAdmin.allowProcWcl == "F" && this.chRecord.chStatus == 'WCL') {
                 return false;
             }
-        } 
+        }
         return this.domain.getProcessEnabled();
     }
 
@@ -900,8 +912,8 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     reassignChPrompt () {
-        this.chRecord = (this.domain.chData && this.domain.chData.chRecord)? this.domain.chData.chRecord : this.chRecord;
-        this.chType =  (this.domain.chData && this.domain.chData.chTypeObject)? this.domain.chData.chTypeObject : this.chType;
+        this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
+        this.chType =  (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chType;
         if ( !this.isNullOrEmpty( this.chRecord.chsn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
@@ -910,7 +922,7 @@ class ComplaintHandlingController extends ComponentController {
                 angular.element( '#reassignModel' ).modal( 'show' );
                 openReassignModal( this.chType, this, "CH" );
             }
-        } 
+        }
     }
 
     reassignCh ( newWhoResp, reassignComntText ) {
@@ -954,14 +966,14 @@ class ComplaintHandlingController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
-            if(this.$state.current.name.includes("app.shopfloorexecution.sfecomplainthandling")) {
+            if (this.$state.current.name.includes("app.shopfloorexecution.sfecomplainthandling")) {
                 showFirstPane("ShopFloorSplitter");
-            }                
+            }
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
-            if(this.$state.current.name.includes("app.shopfloorexecution.sfecomplainthandling")) {
+            if (this.$state.current.name.includes("app.shopfloorexecution.sfecomplainthandling")) {
                 hideFirstPane("ShopFloorSplitter");
             }
         }
@@ -1018,8 +1030,8 @@ class ComplaintHandlingController extends ComponentController {
             this.chSubscriptionModifiedRow = null;
             this.chSubscriptionSavedRow = null;
             let params = {
-                chsn: this.chSubscriptionChsn,
-                businessUnit: this.userData.businessUnit
+                "chsn":         this.chSubscriptionChsn,
+                "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.getChSubscriptionList(params).then(data => {
                 if (data.message) {
@@ -1047,12 +1059,12 @@ class ComplaintHandlingController extends ComponentController {
 
     getFilteredChSubscriptionData () {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
-    
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+
             let query = dx.data.query(this.chSubscriptionGridData);
-            if(filterExpr) {
+            if (filterExpr) {
                 query = query.filter(filterExpr);
             }
             return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
@@ -1064,20 +1076,20 @@ class ComplaintHandlingController extends ComponentController {
     getChSubscriptionGridConfig () {
         this.subscriptionIdentifiers = [];
         let params = {
-            subscriptionIdent: null,
-            subscriptionDesc: null,
-            rStatus: 'A',
-            businessUnit: this.userData.businessUnit,
-            includeChild: false
+            "subscriptionIdent": null,
+            "subscriptionDesc":  null,
+            "rStatus":           'A',
+            "businessUnit":      this.userData.businessUnit,
+            "includeChild":      false
         };
         let self = this;
         this.complainthandlingservice.getSubscriptionIdentifierList(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessCh').modal('show');
             } else {
                 this.subscriptionIdentifiers = [];
-                for(let subscriptionIdentifier of data.subscriptionIdentifierList) {
+                for (let subscriptionIdentifier of data.subscriptionIdentifierList) {
                     this.subscriptionIdentifiers.push(subscriptionIdentifier);
                 }
             }
@@ -1088,8 +1100,8 @@ class ComplaintHandlingController extends ComponentController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+            "mode":          'cell',
+            "allowUpdating": this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                            this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -1098,7 +1110,7 @@ class ComplaintHandlingController extends ComponentController {
             superOnContentReady( e );
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!this.chSubscriptionModified && !this.chSubscriptionSavedRow) {
+            if (!this.chSubscriptionModified && !this.chSubscriptionSavedRow) {
                 this.chSubscriptionSavedRow = e.oldData;
             }
             e.newData.subscriptionIdent = e.newData.subscriptionIdent ? e.newData.subscriptionIdent.toUpperCase() : null;
@@ -1110,8 +1122,8 @@ class ComplaintHandlingController extends ComponentController {
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
-            if(e.parentType === 'dataRow') {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType === 'dataRow') {
                 if ( this.chSubscriptionModified && (e.row.data.chsn != this.chSubscriptionModifiedRow.chsn ||
                                                      e.row.data.loginId != this.chSubscriptionModifiedRow.loginId ||
                                                      e.row.data.chSubscriptionRelationPk != this.chSubscriptionModifiedRow.chSubscriptionRelationPk) ) {
@@ -1155,12 +1167,12 @@ class ComplaintHandlingController extends ComponentController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.subscriptionIdentifiers
+                                "store": self.subscriptionIdentifiers
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'subscriptionIdent',
-                        displayExpr: 'subscriptionIdent'
+                        "valueExpr":   'subscriptionIdent',
+                        "displayExpr": 'subscriptionIdent'
                     };
                 }
             });
@@ -1171,7 +1183,7 @@ class ComplaintHandlingController extends ComponentController {
         return gridConfig;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
@@ -1186,7 +1198,7 @@ class ComplaintHandlingController extends ComponentController {
         } else {
             keys = [];
         }
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
@@ -1202,14 +1214,14 @@ class ComplaintHandlingController extends ComponentController {
         } else {
             keys = [];
         }
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
             return false;
         }
     }
-    
+
     allowChSubscriptionNext () {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys;
@@ -1218,7 +1230,7 @@ class ComplaintHandlingController extends ComponentController {
         } else {
             keys = [];
         }
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredChSubscriptionData().length - 1;
         } else {
@@ -1233,7 +1245,7 @@ class ComplaintHandlingController extends ComponentController {
             keys = dataGrid.getSelectedRowKeys();
         } else {
             keys = [];
-        }if(keys.length > 0) {
+        } if (keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredChSubscriptionData().length - 1;
         } else {
@@ -1242,11 +1254,11 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     canCreateChSubscription() {
-        if (!this.chSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.chSubscriptionModified && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
-            if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
-                for(let row of this.chSubscriptionGridData) {
-                    if(this.userData.loginId === row.loginId) {
+            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                for (let row of this.chSubscriptionGridData) {
+                    if (this.userData.loginId === row.loginId) {
                         return false;
                     }
                 }
@@ -1258,13 +1270,13 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     canDeleteChSubscription() {
-        if (!this.chSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if (!this.chSubscriptionModified && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
-            if( dataGrid ) {
+            if ( dataGrid ) {
                 let keys = dataGrid.getSelectedRowKeys();
-                if(keys.length > 0) {
-                    if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                if (keys.length > 0) {
+                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
                         let index = dataGrid.getRowIndexByKey(keys[0]);
                         let row = this.getFilteredChSubscriptionData()[index];
                         if (row) {
@@ -1300,7 +1312,7 @@ class ComplaintHandlingController extends ComponentController {
     prevChSubscription () {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
         }
     }
@@ -1308,7 +1320,7 @@ class ComplaintHandlingController extends ComponentController {
     nextChSubscription () {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
         }
     }
@@ -1322,21 +1334,21 @@ class ComplaintHandlingController extends ComponentController {
         if (this.canCreateChSubscription()) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
             let chSubscription = {
-                chsn: this.chSubscriptionChsn,
-                subscriptionIdent: '',
-                loginId: '',
-                firstName: '',
-                lastName: '',
-                deptNum: '',
-                deptName: '',
-                personnelTitle: '',
-                phone: '',
-                phoneExtension: '',
-                email: '',
-                dateModified: null,
-                whoModified: '',
-                chSubscriptionRelationPk: 0,
-                businessUnit: this.userData.businessUnit
+                "chsn":                     this.chSubscriptionChsn,
+                "subscriptionIdent":        '',
+                "loginId":                  '',
+                "firstName":                '',
+                "lastName":                 '',
+                "deptNum":                  '',
+                "deptName":                 '',
+                "personnelTitle":           '',
+                "phone":                    '',
+                "phoneExtension":           '',
+                "email":                    '',
+                "dateModified":             null,
+                "whoModified":              '',
+                "chSubscriptionRelationPk": 0,
+                "businessUnit":             this.userData.businessUnit
             };
             if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
                 for (let row of this.chSubscriptionGridData) {
@@ -1361,23 +1373,23 @@ class ComplaintHandlingController extends ComponentController {
         if (this.canDeleteChSubscription()) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
                 let rows = this.getFilteredChSubscriptionData();
                 let row = rows[rowIndex];
                 let params = {
-                    chsn: row.chsn,
-                    loginId: row.loginId,
-                    businessUnit: row.businessUnit ? row.businessUnit : this.userData.businessUnit
+                    "chsn":         row.chsn,
+                    "loginId":      row.loginId,
+                    "businessUnit": row.businessUnit ? row.businessUnit : this.userData.businessUnit
                 };
                 this.complainthandlingservice.deleteChSubscriptionRelation(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessCh').modal('show');
                         return;
                     } else {
-                        for(let i = 0; i < this.chSubscriptionGridData.length; i++) {
-                            if(this.chSubscriptionGridData[i].loginId == row.loginId) {
+                        for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                            if (this.chSubscriptionGridData[i].loginId == row.loginId) {
                                 this.chSubscriptionGridData.splice(i, 1);
                                 return;
                             }
@@ -1387,19 +1399,19 @@ class ComplaintHandlingController extends ComponentController {
             }
         }
     }
-    
+
     saveChSubscription () {
         if (this.canSaveChSubscription()) {
-            if(this.chSubscriptionModifiedRow.chSubscriptionRelationPk === 0) {
+            if (this.chSubscriptionModifiedRow.chSubscriptionRelationPk === 0) {
                 let params = {
-                    relation: {
-                        chSubscriptionRelationPk: 0,
-                        chsn: this.chSubscriptionModifiedRow.chsn,
-                        loginid: this.chSubscriptionModifiedRow.loginId,
-                        businessUnit: this.chSubscriptionModifiedRow.businessUnit,
-                        subscriptionIdent: this.chSubscriptionModifiedRow.subscriptionIdent
+                    "relation": {
+                        "chSubscriptionRelationPk": 0,
+                        "chsn":                     this.chSubscriptionModifiedRow.chsn,
+                        "loginid":                  this.chSubscriptionModifiedRow.loginId,
+                        "businessUnit":             this.chSubscriptionModifiedRow.businessUnit,
+                        "subscriptionIdent":        this.chSubscriptionModifiedRow.subscriptionIdent
                     },
-                    businessUnit: this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.complainthandlingservice.saveChSubscriptionRelation(params).then(data => {
                     if (data.message) {
@@ -1412,7 +1424,7 @@ class ComplaintHandlingController extends ComponentController {
                         this.chSubscriptionModified = false;
                         this.chSubscriptionModifiedRow = null;
                         this.chSubscriptionSavedRow = null;
-                        if(this.chSubscriptionSaveSuccessAction) {
+                        if (this.chSubscriptionSaveSuccessAction) {
                             this.chSubscriptionSaveSuccessAction();
                             this.chSubscriptionSaveSuccessAction = null;
                         } else {
@@ -1422,10 +1434,10 @@ class ComplaintHandlingController extends ComponentController {
                 });
             } else {
                 let params = {
-                    chSubscriptionRelationPk: this.chSubscriptionModifiedRow.chSubscriptionRelationPk,
-                    loginId: this.chSubscriptionModifiedRow.loginId,
-                    subscriptionIdent: this.chSubscriptionModifiedRow.subscriptionIdent,
-                    businessUnit: this.userData.businessUnit
+                    "chSubscriptionRelationPk": this.chSubscriptionModifiedRow.chSubscriptionRelationPk,
+                    "loginId":                  this.chSubscriptionModifiedRow.loginId,
+                    "subscriptionIdent":        this.chSubscriptionModifiedRow.subscriptionIdent,
+                    "businessUnit":             this.userData.businessUnit
                 };
                 this.complainthandlingservice.updateChSubscriptionRelation(params).then(data => {
                     if (data.message) {
@@ -1438,14 +1450,14 @@ class ComplaintHandlingController extends ComponentController {
                         this.chSubscriptionModified = false;
                         this.chSubscriptionModifiedRow = null;
                         this.chSubscriptionSavedRow = null;
-                        if(this.chSubscriptionSaveSuccessAction) {
+                        if (this.chSubscriptionSaveSuccessAction) {
                             this.chSubscriptionSaveSuccessAction();
                             this.chSubscriptionSaveSuccessAction = null;
                         } else {
                             this.getChSubscription(chsn, loginId, businessUnit);
                         }
                     }
-                })
+                });
             }
         } else if (this.chSubscriptionModified && !this.chSubscriptionModifiedRow.loginId) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_LOGIN_ID;
@@ -1453,8 +1465,8 @@ class ComplaintHandlingController extends ComponentController {
             this.okAction = () => {
                 let rows = this.getFilteredChSubscriptionData();
                 angular.element('#warningMessCh').modal('hide');
-                for(let i = 0; i < rows.length; i++) {
-                    if(rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
+                for (let i = 0; i < rows.length; i++) {
+                    if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
                         getGridInstance(this.chSubscriptionGridContainer).editCell(i, 'loginId');
                         break;
                     }
@@ -1467,8 +1479,8 @@ class ComplaintHandlingController extends ComponentController {
             this.okAction = () => {
                 let rows = this.getFilteredChSubscriptionData();
                 angular.element('#warningMessCh').modal('hide');
-                for(let i = 0; i < rows.length; i++) {
-                    if(rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
+                for (let i = 0; i < rows.length; i++) {
+                    if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
                         getGridInstance(this.chSubscriptionGridContainer).editCell(i, 'subscriptionIdent');
                         break;
                     }
@@ -1488,8 +1500,8 @@ class ComplaintHandlingController extends ComponentController {
             if (this.chSubscriptionModifiedRow.chSubscriptionRelationPk === 0) {
                 this.chSubscriptionGridData.splice(this.chSubscriptionGridData.length - 1, 1);
             } else if (this.chSubscriptionSavedRow) {
-                for(let i = 0; i < this.chSubscriptionGridData.length; i++) {
-                    if(this.chSubscriptionGridData[i].chSubscriptionRelationPk === this.chSubscriptionSavedRow.chSubscriptionRelationPk) {
+                for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                    if (this.chSubscriptionGridData[i].chSubscriptionRelationPk === this.chSubscriptionSavedRow.chSubscriptionRelationPk) {
                         this.chSubscriptionGridData[i] = this.chSubscriptionSavedRow;
                     }
                 }
@@ -1502,18 +1514,18 @@ class ComplaintHandlingController extends ComponentController {
 
     getChSubscription(chsn, loginId, businessUnit) {
         let params = {
-            chsn: chsn,
-            loginId: loginId,
-            businessUnit: businessUnit
+            "chsn":         chsn,
+            "loginId":      loginId,
+            "businessUnit": businessUnit
         };
         this.complainthandlingservice.getChSubscriptionList(params).then( data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessCh').modal('show');
             } else {
-                if(data.subscriptions.length > 0) {
-                    for(let i = 0; i < this.chSubscriptionGridData.length; i++) {
-                        if(this.chSubscriptionGridData[i].chsn === data.subscriptions[0].chsn &&
+                if (data.subscriptions.length > 0) {
+                    for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                        if (this.chSubscriptionGridData[i].chsn === data.subscriptions[0].chsn &&
                            this.chSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
                            this.chSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
                             this.chSubscriptionGridData[i] = data.subscriptions[0];
@@ -1535,15 +1547,15 @@ class ComplaintHandlingController extends ComponentController {
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
             let params = {
-                chsn: this.keyDataChsn,
-                businessUnit: this.userData.businessUnit
+                "chsn":         this.keyDataChsn,
+                "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.getChKeyData(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessCh').modal('show');
                 } else {
-                    for(let i = 0; i < data.keyData.length; i++) {
+                    for (let i = 0; i < data.keyData.length; i++) {
                         data.keyData[i].index = i;
                     }
                     this.keyDataOriginalData = angular.copy(data.keyData);
@@ -1557,19 +1569,19 @@ class ComplaintHandlingController extends ComponentController {
 
     modifyKeyDataClickOk () {
         this.saveKeyData();
-        for(let row of this.keyDataCurrentData) {
-            if(row.fromHost) {
+        for (let row of this.keyDataCurrentData) {
+            if (row.fromHost) {
                 this.warningMessage = this.vari[0].FROM_HOST_WARNING;
                 this.yesAction = () => {
-                    angular.element('#warningMessYesNoCh').modal('hide')
+                    angular.element('#warningMessYesNoCh').modal('hide');
                     this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
                     this.okAction = () => {
                         angular.element('#warningMessCh').modal('hide');
                         this.saveKeyDataToDb();
-                    }
+                    };
                     angular.element('#warningMessCh').modal('show');
                 };
-                angular.element('#warningMessYesNoCh').modal('show')
+                angular.element('#warningMessYesNoCh').modal('show');
                 return;
             }
         }
@@ -1587,12 +1599,12 @@ class ComplaintHandlingController extends ComponentController {
 
     getFilteredKeyDataGridData () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if(dataGrid) {
+        if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
             let query = dx.data.query(this.keyDataGridData);
-            if(filterExpr) {
+            if (filterExpr) {
                 query = query.filter(filterExpr);
             }
             return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
@@ -1607,8 +1619,8 @@ class ComplaintHandlingController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: true
+            "mode":          'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -1616,7 +1628,7 @@ class ComplaintHandlingController extends ComponentController {
             superOnContentReady( e );
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!this.keyDataModified && !this.keyDataSavedRow) {
+            if (!this.keyDataModified && !this.keyDataSavedRow) {
                 this.keyDataSavedRow = e.oldData;
             }
         };
@@ -1627,8 +1639,8 @@ class ComplaintHandlingController extends ComponentController {
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
-            if(e.parentType === 'dataRow') {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType === 'dataRow') {
                 if ( this.keyDataModified && e.row.data.index != this.keyDataModifiedRow.index ) {
                     e.editorOptions.disabled = true;
                 } else {
@@ -1644,9 +1656,9 @@ class ComplaintHandlingController extends ComponentController {
 
     allowKeyDataFirst () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index > 0;
             } else {
@@ -1655,14 +1667,13 @@ class ComplaintHandlingController extends ComponentController {
         } else {
             return false;
         }
-        
     }
 
     allowKeyDataPrev () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index > 0;
             } else {
@@ -1672,12 +1683,12 @@ class ComplaintHandlingController extends ComponentController {
             return false;
         }
     }
-    
+
     allowKeyDataNext () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index < this.getFilteredKeyDataGridData().length - 1;
             } else {
@@ -1690,9 +1701,9 @@ class ComplaintHandlingController extends ComponentController {
 
     allowKeyDataLast () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
                 return index < this.getFilteredKeyDataGridData().length - 1;
             } else {
@@ -1719,7 +1730,7 @@ class ComplaintHandlingController extends ComponentController {
     prevKeyData () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
         }
     }
@@ -1727,7 +1738,7 @@ class ComplaintHandlingController extends ComponentController {
     nextKeyData () {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        if (keys.length > 0) {
             dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
         }
     }
@@ -1736,11 +1747,11 @@ class ComplaintHandlingController extends ComponentController {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
-    
+
     saveKeyData () {
         if (this.canSaveKeyData()) {
-            for(let i = 0; i < this.keyDataCurrentData.length; i++) {
-                if(this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
+            for (let i = 0; i < this.keyDataCurrentData.length; i++) {
+                if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
                     this.keyDataCurrentData[i] = angular.copy(this.keyDataModifiedRow);
                 }
             }
@@ -1755,8 +1766,8 @@ class ComplaintHandlingController extends ComponentController {
             if (this.keyDataModifiedRow.chSubscriptionRelationPk === 0) {
                 this.keyDataGridData.splice(this.keyDataGridData.length - 1, 1);
             } else if (this.keyDataSavedRow) {
-                for(let i = 0; i < this.keyDataGridData.length; i++) {
-                    if(this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
+                for (let i = 0; i < this.keyDataGridData.length; i++) {
+                    if (this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
                         this.keyDataGridData[i] = this.keyDataSavedRow;
                     }
                 }
@@ -1769,28 +1780,28 @@ class ComplaintHandlingController extends ComponentController {
 
     saveKeyDataToDb () {
         let params = {
-            updates: [],
-            businessUnit: this.userData.businessUnit
+            "updates":      [],
+            "businessUnit": this.userData.businessUnit
         };
-        for(let row1 of this.keyDataOriginalData) {
-            for(let row2 of this.keyDataCurrentData) {
-                if(row1.index === row2.index) {
+        for (let row1 of this.keyDataOriginalData) {
+            for (let row2 of this.keyDataCurrentData) {
+                if (row1.index === row2.index) {
                     let different = false;
-                    for(let name of Object.getOwnPropertyNames(row1)) {
-                        if(row1[name] !== row2[name]) {
+                    for (let name of Object.getOwnPropertyNames(row1)) {
+                        if (row1[name] !== row2[name]) {
                             different = true;
                             break;
                         }
                     }
-                    if(different) {
+                    if (different) {
                         let saveRow = {
-                            chsn: row2.chsn,
-                            oldSerialNum: row1.serialNum,
-                            newSerialNum: row2.serialNum,
-                            dateCode: row2.dateCode,
-                            heatCode: row2.heatCode,
-                            lotCode: row2.lotCode,
-                            traceCode: row2.traceCode
+                            "chsn":         row2.chsn,
+                            "oldSerialNum": row1.serialNum,
+                            "newSerialNum": row2.serialNum,
+                            "dateCode":     row2.dateCode,
+                            "heatCode":     row2.heatCode,
+                            "lotCode":      row2.lotCode,
+                            "traceCode":    row2.traceCode
                         };
                         params.updates.push(saveRow);
                     }
@@ -1800,7 +1811,7 @@ class ComplaintHandlingController extends ComponentController {
         }
         console.log(`STUFF: ${JSON.stringify(params)}`);
         this.complainthandlingservice.updateChKeyData(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessCh').modal('show');
             } else {
@@ -1819,7 +1830,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     openLoginIdFindForm (rowIndex) {
-        if(!this.chSubscriptionModified || this.getFilteredChSubscriptionData()[rowIndex].chSubscriptionRelationPk == this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
+        if (!this.chSubscriptionModified || this.getFilteredChSubscriptionData()[rowIndex].chSubscriptionRelationPk == this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
             this.loginIdRowIndex = rowIndex;
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
@@ -1829,8 +1840,8 @@ class ComplaintHandlingController extends ComponentController {
     /**Called when user click on Add Data segment from CH Type setup */
     addDataSegment() {
         let findFormParams = {
-            appliesTo: "CH"
-        }
+            "appliesTo": "CH"
+        };
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
@@ -1841,9 +1852,9 @@ class ComplaintHandlingController extends ComponentController {
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
                 for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
                     if (this.chSubscriptionGridData[i].chSubscriptionRelationPk === data.chSubscriptionRelationPk) {
-                        if(!this.chSubscriptionModifiedRow) {
+                        if (!this.chSubscriptionModifiedRow) {
                             this.chSubscriptionModified = true;
-                            this.chSubscriptionModifiedRow = this.chSubscriptionGridData[i]; 
+                            this.chSubscriptionModifiedRow = this.chSubscriptionGridData[i];
                         }
                         this.chSubscriptionGridData[i].loginId = rows[0].loginId;
                         this.chSubscriptionModifiedRow.loginId = rows[0].loginId;
@@ -1856,8 +1867,8 @@ class ComplaintHandlingController extends ComponentController {
     /**Called when user click on Ok button in data segment find form*/
     dataSegmentFindFormGridClickOK (selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
-        if( selectedElements ) {
-            for(let i=0; i < selectedElements.length; i++){
+        if ( selectedElements ) {
+            for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
@@ -1927,18 +1938,18 @@ class ComplaintHandlingController extends ComponentController {
             "viewingDoc":          false
         };
         this.setupAttachBars(attachmentSetting);
-        return attachmentSetting
+        return attachmentSetting;
     }
 
     /**Load custom element in screen */
     loadCustomElements ( ) {
         let params = {
-            "moduleFk":  this.chType.chTypePk,
-            "moduleRev": this.chType.typeRev,
-            "moduleSn": this.chRecord? this.chRecord.chsn : "",
-            "businessUnit": this.chRecord? this.chRecord.businessUnit : "",
-            "moduleName": "CH",
-            "screenName": this.name
+            "moduleFk":     this.chType.chTypePk,
+            "moduleRev":    this.chType.typeRev,
+            "moduleSn":     this.chRecord ? this.chRecord.chsn : "",
+            "businessUnit": this.chRecord ? this.chRecord.businessUnit : "",
+            "moduleName":   "CH",
+            "screenName":   this.name
         };
         // this.customDataCaptureView = [];
         this.customElementData = {};
@@ -1952,7 +1963,7 @@ class ComplaintHandlingController extends ComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for(let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.CHDrawerView.push(data.elements[i]);
@@ -1976,11 +1987,11 @@ class ComplaintHandlingController extends ComponentController {
 
         if ( this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
             let params = {
-                "elementId": elementIdList,
-                "chsn":  this.chRecord.chsn,
-                "screenName": this.name,
-                "chLetter": chLetter,
-                "chLine": chLine,
+                "elementId":    elementIdList,
+                "chsn":         this.chRecord.chsn,
+                "screenName":   this.name,
+                "chLetter":     chLetter,
+                "chLine":       chLine,
                 "businessUnit": this.chRecord.businessUnit
             };
             return this.complainthandlingservice.getSavedCustomElementDataForCh( params ).then( data => {
@@ -2003,7 +2014,7 @@ class ComplaintHandlingController extends ComponentController {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch( this.lookUpUIElementById[key].elementType ) {
+                        switch ( this.lookUpUIElementById[key].elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -2012,7 +2023,7 @@ class ComplaintHandlingController extends ComponentController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-                                if( dataFromDb[i].textMtsn ) {
+                                if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
@@ -2020,7 +2031,7 @@ class ComplaintHandlingController extends ComponentController {
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if( dataFromDb[i].attachmentGrp ) {
+                                if ( dataFromDb[i].attachmentGrp ) {
                                     this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -2059,18 +2070,18 @@ class ComplaintHandlingController extends ComponentController {
             }
         } );
     }
-    
+
     /**Save custom element data in DB*/
     saveCustomElementsData ( chLetter ) {
         let dataToSave = this.createCustomElemenetDataDto();
-        if(this.chRecord.chsn) {
+        if (this.chRecord.chsn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
                 "businessUnit":       this.userData.businessUnit,
                 "chsn":               this.chRecord.chsn,
                 "screenName":         this.name,
-                "chLetter": chLetter
+                "chLetter":           chLetter
             };
             this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
                 let message = data.message;
@@ -2087,22 +2098,22 @@ class ComplaintHandlingController extends ComponentController {
         let customElementDataDTO = [];
         if ( this.customElementData ) {
             //TODO: Time duration element for CH
-            for ( var key in this.customElementData ) {
-                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
-                    let newKey = key.replace('ev2','');
+            for ( let key in this.customElementData ) {
+                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
                     this.customElementData[newKey] = "";
                 }
-                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
-                    let newKey = key.replace('ev3','');
+                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
             }
-            for ( var key in this.customElementData ) {
-                if(!key.includes('ev2') && !key.includes('ev3')) {
+            for ( let key in this.customElementData ) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch( this.lookUpUIElementById[key].elementType ) {
+                    switch ( this.lookUpUIElementById[key].elementType ) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -2112,11 +2123,11 @@ class ComplaintHandlingController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if(data.memoText != this.lookUpUIElementById[key].memoTextOriginal){
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ){
-                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp
+                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
@@ -2124,7 +2135,7 @@ class ComplaintHandlingController extends ComponentController {
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
@@ -2141,12 +2152,11 @@ class ComplaintHandlingController extends ComponentController {
         return customElementDataDTO;
     }
 
-
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation ( ) {
         let elementIds = {};
         for ( let element in this.lookUpUIElementById) {
-            if( this.lookUpUIElementById[element].isCustomElement ) {
+            if ( this.lookUpUIElementById[element].isCustomElement ) {
                 elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
@@ -2174,18 +2184,17 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    saveChType(){
+    saveChType() {
         let params = {
-            chType: this.chType,
-            businessUnit: this.userData.businessUnit
-        }
+            "chType":       this.chType,
+            "businessUnit": this.userData.businessUnit
+        };
         return this.dataService.saveUpdateChType(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.displayErrorMessage( data.data.message );
                 return false;
-            }
-            else{
-                if(data.data.chType){
+            } else {
+                if (data.data.chType) {
                     this.domain.setChType( data.data.chType );
                     this.chType = this.domain.getChType();
                     this.chTypeDomain.currentSelectedRecordOriginalData = this.chType;
@@ -2196,7 +2205,7 @@ class ComplaintHandlingController extends ComponentController {
                 }
                 return true;
             }
-        })
+        });
     }
 
     getChProductComplaint ( index ) {
@@ -2224,18 +2233,18 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     createLinkedCaCallback(caRecord, selectedLetters) {
-        for(let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
+        for (let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
             for (let i = 0; i < selectedLetters.length; i++) {
-                if(this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter){
+                if (this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
                     this.domain.chData.chProductComplaint[j].product.casn = caRecord.casn;
                 }
             }
         }
         let params_C = {
-            "chProductComplaint":   this.domain.chData.chProductComplaint,
-            "chsn":         this.domain.chData.chRecord.chsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "chProductComplaint": this.domain.chData.chProductComplaint,
+            "chsn":               this.domain.chData.chRecord.chsn,
+            "businessUnit":       this.userData.businessUnit,
+            "loginId":            this.userData.loginId
         };
         return this.dataService.saveChProductComplaint( params_C )
             .then( data2 => {
@@ -2244,7 +2253,7 @@ class ComplaintHandlingController extends ComponentController {
                     this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                     angular.element('#warningMessCh').modal('show');
                 } else {
-                    this.$state.go('app.correctiveaction.caidentification', { casn: caRecord.casn, caReturnState: this.$state.current.name });
+                    this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
                 }
             });
     }
@@ -2261,49 +2270,49 @@ class ComplaintHandlingController extends ComponentController {
         let chRecord = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
 
         let propertyMap = {
-            caPn: "partNumber",
-            workOrder: "workOrder",
-            caContract: "contract",
-            caModelNumber: "productModelNum",
-            caProject: "project",
-            caLocation: "locationCode",
-            caProgramCode: "programCode",
-            caSupPn: "supplierPartNumber",
-            mfgPartNumber: "mfgPartNumber",
-            lotNumber: "lotNumber",
-            modLinkSn: "chsn",
-            productGroup: "productGroup",
-            productSubgroup: "productSubgroup",
-            customerNumber: "customerNumber",
-            salesOrderNumber: "orgSalesOrderNumber",
-            salesOrderLineNumber: "orgSalesOrderLineNumber",
-            workSupervisor: "workSupervisor",
-            caLotQty: "chQtyCh"
-        }
+            "caPn":                 "partNumber",
+            "workOrder":            "workOrder",
+            "caContract":           "contract",
+            "caModelNumber":        "productModelNum",
+            "caProject":            "project",
+            "caLocation":           "locationCode",
+            "caProgramCode":        "programCode",
+            "caSupPn":              "supplierPartNumber",
+            "mfgPartNumber":        "mfgPartNumber",
+            "lotNumber":            "lotNumber",
+            "modLinkSn":            "chsn",
+            "productGroup":         "productGroup",
+            "productSubgroup":      "productSubgroup",
+            "customerNumber":       "customerNumber",
+            "salesOrderNumber":     "orgSalesOrderNumber",
+            "salesOrderLineNumber": "orgSalesOrderLineNumber",
+            "workSupervisor":       "workSupervisor",
+            "caLotQty":             "chQtyCh"
+        };
         let params = {
-            parentRecord : chRecord,     //Object from where you want to copy data to CA identification
-            parentLines : chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy
-            propertyMap : propertyMap,      //Map which map properties of two module
-            currentModule : 'CH',           //Module in which you are currently in
-            letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-            allowLetterSelect: false,     //If you want to create CA using multiple letter then true, else false
-            defaultLine: currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-            caDataField: 'casn'       //casn or canumber in defaultLine/parentLines
-        }
+            "parentRecord":      chRecord,     //Object from where you want to copy data to CA identification
+            "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to CA Discrepancy
+            "propertyMap":       propertyMap,      //Map which map properties of two module
+            "currentModule":     'CH',           //Module in which you are currently in
+            "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect": false,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+            "caDataField":       'casn'       //casn or canumber in defaultLine/parentLines
+        };
         openLinkedCaCreationPrompt( this, params);
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
-        if(this.chRecord.chSerials == "T") {
+        if (this.chRecord.chSerials == "T") {
             // for(let j = 0; j < this.serialToCreateNc.length; j++) {
-                for (let i = 0; i < selectedLetters.length; i++) {
-                    // if(this.serialToCreateNc[j].chLetter == selectedLetters[i].chLetter){
-                        selectedLetters[i].ncsn = ncRecord.ncsn;
-                    // }
-                }
+            for (let i = 0; i < selectedLetters.length; i++) {
+                // if(this.serialToCreateNc[j].chLetter == selectedLetters[i].chLetter){
+                selectedLetters[i].ncsn = ncRecord.ncsn;
+                // }
+            }
             // }
             let params_C = {
-                "chSerialEvaluationList":   selectedLetters
+                "chSerialEvaluationList": selectedLetters
             };
             return this.dataService.updateChSerialEvaluation( params_C )
                 .then( data2 => {
@@ -2312,20 +2321,20 @@ class ComplaintHandlingController extends ComponentController {
                         this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                         angular.element('#warningMessCh').modal('show');
                     } else {
-                        this.$state.go('app.nonconformance.ncidentification', { ncsn: ncRecord.ncsn });
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn });
                     }
                 });
         } else {
-            for(let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
+            for (let j = 0; j < this.domain.chData.chEvaluation.length; j++) {
                 for (let i = 0; i < selectedLetters.length; i++) {
-                    if(this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter){
+                    if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter) {
                         this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
                     }
                 }
             }
             let chEvaluationList = angular.copy( this.domain.chData.chEvaluation );
             for ( let i = 0; i < chEvaluationList.length; i++ ) {
-                if(chEvaluationList[i].dateActualReturn instanceof Date) {
+                if (chEvaluationList[i].dateActualReturn instanceof Date) {
                     chEvaluationList[i].dateActualReturn = this.dateToFrmtDate( chEvaluationList[i].dateActualReturn );
                 }
             }
@@ -2342,7 +2351,7 @@ class ComplaintHandlingController extends ComponentController {
                         this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                         angular.element('#warningMessCh').modal('show');
                     } else {
-                        this.$state.go('app.nonconformance.ncidentification', { ncsn: ncRecord.ncsn });
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn });
                     }
                 });
         }
@@ -2359,7 +2368,7 @@ class ComplaintHandlingController extends ComponentController {
             .then( data => {
                 data = data.data;
                 if ( data.message ) {
-
+                    //
                 } else {
                     if ( data.chSerialEvaluationList ) {
                         self.serialToCreateNc = data.chSerialEvaluationList;
@@ -2376,7 +2385,7 @@ class ComplaintHandlingController extends ComponentController {
         let self = this;
         let promiseList = [];
         let currentChEvaluation = this.getChEvaluation(currentNumber);
-        if(this.chRecord.chSerials == "T") {
+        if (this.chRecord.chSerials == "T") {
             let promise = this.getSerialsForNc(currentChEvaluation.chLetter);
             promiseList.push(promise);
         }
@@ -2386,44 +2395,43 @@ class ComplaintHandlingController extends ComponentController {
         let chRecord = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
 
         let propertyMap = {
-            ncPn: "partNumber",
-            workOrder: "workOrder",
-            ncContract: "contract",
-            ncModelNumber: "productModelNum",
-            ncProject: "project",
-            ncLocation: "locationCode",
-            ncProgramCode: "programCode",
-            ncSupPn: "supplierPartNumber",
-            mfgPartNumber: "mfgPartNumber",
-            lotNumber: "lotNumber",
-            modLinkSn: "chsn",
-            productGroup: "productGroup",
-            productSubgroup: "productSubgroup",
-            customerNumber: "customerNumber",
-            salesOrderNumber: "orgSalesOrderNumber",
-            salesOrderLineNumber: "orgSalesOrderLineNumber",
-            workSupervisor: "workSupervisor",
-            ncLotQty: "chQtyCh",
-            ncQtyNc: "chQtyCh"
-        }
+            "ncPn":                 "partNumber",
+            "workOrder":            "workOrder",
+            "ncContract":           "contract",
+            "ncModelNumber":        "productModelNum",
+            "ncProject":            "project",
+            "ncLocation":           "locationCode",
+            "ncProgramCode":        "programCode",
+            "ncSupPn":              "supplierPartNumber",
+            "mfgPartNumber":        "mfgPartNumber",
+            "lotNumber":            "lotNumber",
+            "modLinkSn":            "chsn",
+            "productGroup":         "productGroup",
+            "productSubgroup":      "productSubgroup",
+            "customerNumber":       "customerNumber",
+            "salesOrderNumber":     "orgSalesOrderNumber",
+            "salesOrderLineNumber": "orgSalesOrderLineNumber",
+            "workSupervisor":       "workSupervisor",
+            "ncLotQty":             "chQtyCh",
+            "ncQtyNc":              "chQtyCh"
+        };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         Promise.all( promiseList ).then( function () {
             let params = {
-                parentRecord : chRecord,     //Object from where you want to copy data to NC identification
-                parentLines : chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
-                propertyMap : propertyMap,      //Map which map properties of two module
-                currentModule : 'CH',           //Module in which you are currently in
-                letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-                allowLetterSelect: self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
-                defaultLine: currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
-                serialList: self.serialToCreateNc,
-                ncDataField: 'ncsn',       //ncsn or ncnumber in defaultLine/serialList
-                isSerialized: self.chRecord.chSerials == "T",
-            }
+                "parentRecord":      chRecord,     //Object from where you want to copy data to NC identification
+                "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
+                "propertyMap":       propertyMap,      //Map which map properties of two module
+                "currentModule":     'CH',           //Module in which you are currently in
+                "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+                "allowLetterSelect": self.chRecord.chSerials == "T",     //If you want to create CA using multiple letter then true, else false
+                "defaultLine":       currentChEvaluation,     //allowLetterSelect is false than set the current line as default line
+                "serialList":        self.serialToCreateNc,
+                "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+                "isSerialized":      self.chRecord.chSerials == "T",
+            };
             openLinkedNcCreationPrompt( self, params);
         } );
     }
-    
 }
 
 export default ComplaintHandlingController;

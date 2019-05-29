@@ -1,4 +1,4 @@
-// LINT_TAG DA919B11D6D82A353681F6E4E870F03D18A1819D179BBDF3D5DE849F06AB89CA
+// LINT_TAG EDD05557C135A32ABB4EE87CB31BC445521B7C4A117CE2D224226EA707F1492B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -6,12 +6,14 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 import $log from 'hlog';
 
 class mdRoutingQueryController extends mdRoutingController {
     constructor ( dataService, mdroutingdomain, mdroutingQueryservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingQueryservice, $state,$stateParams, $q, $scope, $timeout );
+        super( dataService, mdroutingdomain, mdroutingQueryservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;
@@ -42,46 +44,45 @@ class mdRoutingQueryController extends mdRoutingController {
             }
         });
 
-        $scope.$on('ROUTING_CREATE', function(event,arg){
+        $scope.$on('ROUTING_CREATE', function() {
             self.navigateToRouteTab();
         });
-
     }
 
-    queryRouting(){
+    queryRouting() {
         this.domain.selectedRouting = null;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            routeCode: this.queryData.routeCode? this.queryData.routeCode.toUpperCase(): "",
-            description: this.queryData.description ,
-            routingNumber: this.queryData.routingNumber ,
-            routingReleased: this.queryData.routingReleased ,
-            routeRev: this.queryData.routeRev ,
-            mrpRevision: this.queryData.mrpRevision ,
-            alternate: this.queryData.alternate ,
-            hostOrganization: this.queryData.hostOrganization ,
-            orgRouteCode: this.queryData.orgRouteCode?  this.queryData.orgRouteCode.toUpperCase():"",
-            ncNumber: this.queryData.ncNumber? this.queryData.ncNumber.toUpperCase() : "",
-            dateRevised: this.queryData.dateRevised? this.queryData.dateRevised : null,
-            whoModified: this.queryData.whoModifiedwhoModified ,
-            routingType: this.queryData.routingType ,
-            operationCode: this.queryData.operationCode? this.queryData.operationCode.toUpperCase():"",
-            workCenter: this.queryData.workCenter? this.queryData.workCenter.toUpperCase() :"" ,
-            departmentCode: this.queryData.departmentCode? this.queryData.departmentCode.toUpperCase() :"",
-            processCode: this.queryData.processCode? this.queryData.processCode.toUpperCase(): "" ,
-            toolNumber: this.queryData.toolNumber? this.queryData.toolNumber.toUpperCase() : "" ,
-            skillLevel: this.queryData.skillLevel? this.queryData.skillLevel.toUpperCase(): "",
-            rStatus: (this.active == true ? "A" : "I"),
-            planNumber: this.queryData.planNumber
-        }
+            "businessUnit":     this.userData.businessUnit,
+            "routeCode":        this.queryData.routeCode ? this.queryData.routeCode.toUpperCase() : "",
+            "description":      this.queryData.description,
+            "routingNumber":    this.queryData.routingNumber,
+            "routingReleased":  this.queryData.routingReleased,
+            "routeRev":         this.queryData.routeRev,
+            "mrpRevision":      this.queryData.mrpRevision,
+            "alternate":        this.queryData.alternate,
+            "hostOrganization": this.queryData.hostOrganization,
+            "orgRouteCode":     this.queryData.orgRouteCode ?  this.queryData.orgRouteCode.toUpperCase() : "",
+            "ncNumber":         this.queryData.ncNumber ? this.queryData.ncNumber.toUpperCase() : "",
+            "dateRevisedFrom":  this.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.queryData.dateRevisedFrom) : null,
+            "dateRevisedTo":    this.queryData.dateRevisedTo ? this.dateToFrmtDate(this.queryData.dateRevisedTo) : null,
+            "whoModified":      this.queryData.revisedBy,
+            "routingType":      this.queryData.routingType,
+            "operationCode":    this.queryData.operationCode ? this.queryData.operationCode.toUpperCase() : "",
+            "workCenter":       this.queryData.workCenter ? this.queryData.workCenter.toUpperCase() : "",
+            "departmentCode":   this.queryData.departmentCode ? this.queryData.departmentCode.toUpperCase() : "",
+            "processCode":      this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
+            "toolNumber":       this.queryData.toolNumber ? this.queryData.toolNumber.toUpperCase() : "",
+            "skillLevel":       this.queryData.skillLevel ? this.queryData.skillLevel.toUpperCase() : "",
+            "rStatus":          (this.active == true ? "A" : "I"),
+            "planNumber":       this.queryData.planNumber
+        };
         this.dataService.getRoutingList(params)
             .then(data => {
                 $log.info('routingList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalRoutingWarningModal').modal('show');
-                }
-                else{
+                } else {
                     this.domain.routingList = data.data.routeList;
                     this.domain.active = this.active;
                     this.navigateToListTab();
@@ -89,54 +90,30 @@ class mdRoutingQueryController extends mdRoutingController {
             });
     }
 
-    clearRouting(){
-        this.queryData = [];
-        this.queryRouteType = [];
+    clearRouting() {
+        let self = this;
+        self.queryData = {};
+        self.queryRouteType = {};
     }
 
-    queryRouteTypeChange(type){
-        if(type == 'primary'){
-            this.queryRouteType.standard = false;
-            this.queryRouteType.rework = false;
-            this.queryRouteType.other = false;
-            if(this.queryRouteType.primary == true){
-              this.queryData.routeType = "P";  
-            }else{
-                this.queryRouteType.primary = null;
-                this.queryRouteType = null;
-                this.queryData.routeType = null;
-            }   
-        }else if(type == 'standard'){
-            this.queryRouteType.primary = false;
-            this.queryRouteType.rework = false;
-            this.queryRouteType.other = false;
-            if(this.queryRouteType.standard == true){
-                this.queryData.routeType = "S";  
-            }else{
-                this.queryRouteType = null;
-                this.queryData.routeType = null;
-            }  
-        }else if(type == 'rework'){
-            this.queryRouteType.primary = false;
-            this.queryRouteType.standard = false;
-            this.queryRouteType.other = false;
-            if(this.queryRouteType.rework == true){
-                this.queryData.routeType = "R";  
-            }else{
-                this.queryRouteType = null;
-                this.queryData.routeType = null;
-            }  
-        }else if(type == 'other'){
-            this.queryRouteType.primary = false;
-            this.queryRouteType.rework = false;
-            this.queryRouteType.standard = false;
-            if(this.queryRouteType.other == true){
-                this.queryData.routeType = "O";  
-            }else{
-                this.queryRouteType = null;
-                this.queryData.routeType = null;
-            }  
-        }else{
+    queryRouteTypeChange(type) {
+        if (type == 'primary') {
+            if (this.queryRouteType.primary == true) {
+                this.queryData.routingType = "P";
+            }
+        } else if (type == 'standard') {
+            if (this.queryRouteType.standard == true) {
+                this.queryData.routingType = "S";
+            }
+        } else if (type == 'rework') {
+            if (this.queryRouteType.rework == true) {
+                this.queryData.routingType = "R";
+            }
+        } else if (type == 'other') {
+            if (this.queryRouteType.other == true) {
+                this.queryData.routingType = "O";
+            }
+        } else {
             this.queryRouteType = null;
             this.queryData.routeType = null;
         }
@@ -147,21 +124,21 @@ class mdRoutingQueryController extends mdRoutingController {
         openNonconformanceFindForm(this);
     }
 
-    nonconformanceFindFormGridClickOK(rowData){
+    nonconformanceFindFormGridClickOK(rowData) {
         angular.element('#nonconformanceQuery').modal('hide');
         this.queryData.ncNumber = rowData.ncnumber;
     }
 
-    openOperation(){
+    openOperation() {
         var params = {
-            appliesTo: ["APPLIES_TO_ROUTING"] ,
-        }
-        angular.element('#operationQuery').modal('show');
-        openOperationFindForm(this,params);
+            "appliesTo": [ "APPLIES_TO_ROUTING" ],
+        };
+        angular.element('#OperationFind').modal('show');
+        openOperationFindForm(this, params);
     }
 
-    selectOperationFind(rowData){
-        angular.element('#operationQuery').modal('hide');
+    selectOperationFind(rowData) {
+        angular.element('#OperationFind').modal('hide');
         this.queryData.operationCode = rowData[0].operationCode;
     }
 
@@ -170,7 +147,7 @@ class mdRoutingQueryController extends mdRoutingController {
         openWorkCenterFindForm(this);
     }
 
-    workCenterFindFormGridClickOK(rowData){
+    workCenterFindFormGridClickOK(rowData) {
         angular.element('#workCenterQuery').modal('hide');
         this.queryData.workCenter = rowData.workCenter;
     }
@@ -180,7 +157,7 @@ class mdRoutingQueryController extends mdRoutingController {
         openDepartmentFindForm(this);
     }
 
-    departmentFindFormGridClickOK(rowData){
+    departmentFindFormGridClickOK(rowData) {
         angular.element('#departmentQuery').modal('hide');
         this.queryData.departmentCode = rowData[0].deptCode;
     }
@@ -190,12 +167,29 @@ class mdRoutingQueryController extends mdRoutingController {
         openProcessCodeFindForm(this);
     }
 
-    processCodeFindFormGridClickOK(rowData){
+    processCodeFindFormGridClickOK(rowData) {
         angular.element('#processCodeQuery').modal('hide');
         this.queryData.processCode = rowData[0].processCode;
     }
 
+    openAssetNumberFindForm() {
+        angular.element( '#assetNumberQuery' ).modal( 'show' );
+        openAssetNumberFindForm( this );
+    }
+    assetNumberFindFormGridClickOK(data) {
+        angular.element( '#assetNumberQuery' ).modal( 'hide' );
+        this.queryData.toolNumber = data[0].toolNum;
+    }
 
+    findSkillLevel() {
+        openSkillLevelFindForm(this);
+        angular.element("#skillLevelQuery").modal("show");
+    }
+
+    skillLevelFindFormGridClickOK(result) {
+        this.queryData.skillLevel = result.skillLevel;
+        angular.element("#skillLevelQuery").modal("hide");
+    }
 }
 
 export default mdRoutingQueryController;

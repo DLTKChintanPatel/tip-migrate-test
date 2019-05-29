@@ -4,7 +4,7 @@
         <div class="col-sm-12">
             <div class="pull-right">
                 <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || !vm.domain.currentSelectedRecord || !vm.domain.currentSelectedRecord.locateCode || vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
@@ -32,6 +32,20 @@
 <!-- Find -->
 <tipbinlocationfindform lang='vm.vari[0]' pagescope='vm'></tipbinlocationfindform>
 
+<!-- Delete Warning -->
+<div class="modal" id="warningDelete" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.triggerDeleteRelation()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="locationCodeBinLocationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

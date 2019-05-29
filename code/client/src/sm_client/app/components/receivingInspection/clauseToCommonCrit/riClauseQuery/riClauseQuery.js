@@ -1,4 +1,4 @@
-// LINT_TAG 74BE3A9E7E25BF99BC935ED6B559383BCE8FD465895895FA3C9E742A48EF2F08
+// LINT_TAG 807C4C5CD338B188D2F21B92B3DBD47EF74B6657DBEBC83B784A1500FA254983
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,18 +13,21 @@ import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 
 let riclausetocritclausequery = angular.module('riclausetocritclausequery', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.riclausetocommonrelation.riclausetocritclausequery', {
-                url: '/riclausetocritclausequery',
-                template: '<riclausetocritclausequery></riclausetocritclausequery>'
+                "url":      '/riclausetocritclausequery',
+                "template": '<riclausetocritclausequery></riclausetocritclausequery>',
+                "params":   {
+                    "accessType": null
+                }
             });
     })
-.directive('riclausetocritclausequery', riClauseQueryComponent)
-.factory('riClauseQueryService', riClauseQueryService.factory);
+    .directive('riclausetocritclausequery', riClauseQueryComponent)
+    .factory('riClauseQueryService', riClauseQueryService.factory);
 
 export default riclausetocritclausequery;

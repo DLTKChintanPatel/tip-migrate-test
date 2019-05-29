@@ -1,17 +1,17 @@
-// LINT_TAG 16DD551FD13118805A10259664EC76C1E45C4362169C545A90D063FD3C5F720C
+// LINT_TAG 9727CB6B86F9F2A9D2379497CB0C25AA700F8F9F62ECF4FB12A048104622D15
 'use strict';
 import template from './assetRepairQuery.html!text';
 import controller from './assetRepairQuery.controller';
 
-let assetRepairQueryComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let assetRepairQueryComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default assetRepairQueryComponent;

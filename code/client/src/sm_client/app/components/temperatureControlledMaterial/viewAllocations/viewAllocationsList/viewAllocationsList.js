@@ -1,24 +1,25 @@
-// LINT_TAG 6C363A7D8E2A27A1F661B40950A18794640739180C2F46445AB5429D438F5A10
+// LINT_TAG 4B34B0ACBE3C971BBABAB19A425EF6B02A730FE9F117095CE941508D64A35E7E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import viewAllocationsListComponent from './viewAllocationsList.component';
 import viewAllocationsListService from './viewAllocationsList.svc';
+import conditionalFormatting from '../../../common/conditionFormat/conditionFormat';
 
 let viewAllocationsList = angular.module('viewAllocationsList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', conditionalFormatting.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.viewallocations.viewallocationslist', {
-                url: '/viewallocationslist',
-                template: '<viewallocationslist></viewallocationslist>'
+                "url":      '/viewallocationslist',
+                "template": '<viewallocationslist></viewallocationslist>'
             });
     })
-.directive('viewallocationslist', viewAllocationsListComponent)
-.factory('viewAllocationsListService', viewAllocationsListService.factory);
+    .directive('viewallocationslist', viewAllocationsListComponent)
+    .factory('viewAllocationsListService', viewAllocationsListService.factory);
 
 export default viewAllocationsList;

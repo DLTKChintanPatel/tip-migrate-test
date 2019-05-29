@@ -1,4 +1,4 @@
-// LINT_TAG 72C65FA4AFA9FDB90F03C0145278FBEE97647DCD29BBDAFD49AEA9EDC13DC84E
+// LINT_TAG 3EE0492CA5DAD6B0ACC26C123056A63529CF2116D49771064199810C0884EE2A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -73,16 +73,21 @@ class ncClosureController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
+        $scope.$on( 'CANCEL_DATA', () => {
+            $log.info("CANCEL_DATA");
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
+
         $scope.$on( 'NC_MODIFY_KEY_DATA_UPDATED', () => {
             this.getAllocatedBasedOnLetter();
         } );
-        
+
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
-//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
-//            self.reverseRecord( args.newNcStatus );
-//        } );
+        //        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+        //            self.reverseRecord( args.newNcStatus );
+        //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -95,13 +100,13 @@ class ncClosureController extends NonconformanceController {
         };
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("NCClosureId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("NCClosureId", displayAdminPane);
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
-        if( self.vari ) {
+        if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
     }
@@ -132,13 +137,19 @@ class ncClosureController extends NonconformanceController {
         this.checkIfTaskPlanExist();
     }
 
+    updateNcType(scope) {
+        let self = scope;
+        self.updateCustomElementValidations(self);
+        self.nctypesetupdomain.saveDataDisable = false;
+    }
+
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive": () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -148,12 +159,12 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper":      'clone'
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper":      'clone'
         };
 
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
@@ -264,15 +275,15 @@ class ncClosureController extends NonconformanceController {
                 "bindValue":      "highestLine",
             },
             {
-                "id":             "loginId",
-                "elementType":    "mixedcaseinput",
-                "displayLabelID": "REVISED_BY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName": "ncLineItem",
-                "bindValue":      "loginid",
-                "isDrilldown":    true,
+                "id":                      "loginId",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":          "ncLineItem",
+                "bindValue":               "loginid",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy"
             },
             {
@@ -403,12 +414,16 @@ class ncClosureController extends NonconformanceController {
                     return false;
                 }
             }
-            if ( this.getLineQtyFromNclineD( this.ncData.nclinesCls[i].letterAndLine ) > this.ncData.nclinesCls[i].physicalQty ) {
-                this.lookUpUIElementById.physicalQty.drawRedBorder = true;
-                this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.ncData.nclinesCls[i].letterAndLine;
-                angular.element( '#warningMessNcClose' ).modal( 'show' );
-                return false;
-            }
+        }
+        //Total physical qty must be equal to nonconforming qty
+        let physicalQty = 0;
+        for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
+        }
+        if ( physicalQty != this.ncRecord.ncQtyNc ) {
+            this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
+            angular.element( '#warningMessNcClose' ).modal( 'show' );
+            return false;
         }
         this.processToNextNcStatus();
     }
@@ -469,8 +484,7 @@ class ncClosureController extends NonconformanceController {
             this.$state.go( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-        }
-        else if(this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
@@ -533,18 +547,23 @@ class ncClosureController extends NonconformanceController {
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.userAcceptedAllWarnings = false;
-                    this.warningMessage = this.vari[0][data.message];
-                    if ( this.isNullOrEmpty( this.warningMessage ) ) {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                    }
+                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                        this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.userAcceptedAllWarnings = false;
+                        this.warningMessage = this.vari[0][data.message];
+                        if ( this.isNullOrEmpty( this.warningMessage ) ) {
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        }
 
-                    let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoNcClose' : '#warningMessNcClose';
-                    angular.element( msgElement ).modal( 'show' );
+                        let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoNcClose' : '#warningMessNcClose';
+                        angular.element( msgElement ).modal( 'show' );
+                    }
                 } else {
-                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
-                        this.ncScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                        angular.element('#warningMess').modal('show'); 
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show');
                     }
                     let reqParams = {
                         "ncnumber":       data.ncRecord.ncnumber,
@@ -558,7 +577,8 @@ class ncClosureController extends NonconformanceController {
                     this.ncClosureService.getNcRecord( reqParams )
                         .then( ncData => {
                             if ( ncData.message ) {
-
+                                this.ncScope.$emit("SET_WARNING_MESS", ncData.message);
+                                angular.element('#warningMess').modal('show');
                             } else {
                                 this.domain.setNcData( ncData );
                                 this.ncRecord = ncData.ncRecord;
@@ -582,6 +602,9 @@ class ncClosureController extends NonconformanceController {
                 this.$state.go( 'app.sourceinspection.sourceresults' );
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
                 this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+            }
+            if (this.domain.isShopFloorNc) {
+                this.ncScope.$emit('UPDATE_STEP_NC_STATUS');
             }
         }
     }
@@ -705,7 +728,7 @@ class ncClosureController extends NonconformanceController {
             "mtsn":         self.ncLineItem.closeMtsn,
             "businessUnit": self.ncLineItem.businessUnit
         };
-        
+
         let deferred = this.$q.defer();
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             let clMemoText = self.domain.getMemoText( descriptionMemoReqDto.mtsn );
@@ -761,8 +784,8 @@ class ncClosureController extends NonconformanceController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
-        if(this.isStatusViewOnly) {
-            if(this.ncRecord && this.ncRecord.ncsn > 0) {
+        if (this.isStatusViewOnly) {
+            if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
             }
         }
@@ -847,9 +870,9 @@ class ncClosureController extends NonconformanceController {
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 }
-				if (!this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
-					this.setScreenViewOnly();
-				}
+                if (!this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
+                    this.setScreenViewOnly();
+                }
                 // this.updateViews();
                 this.drawAsterisks();
             } );
@@ -899,7 +922,7 @@ class ncClosureController extends NonconformanceController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         this.saveNcType().then( success => {
-            if(success) {
+            if (success) {
                 this.updateRecordsToElementsRelation();
                 let ncType = this.ncType.typeCode;
                 let typeRev = this.ncType.typeRev;
@@ -947,7 +970,7 @@ class ncClosureController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -1091,7 +1114,8 @@ class ncClosureController extends NonconformanceController {
             self.ncClosureService.getAllocatedBasedOnLetterForCls( params )
                 .then( data => {
                     if ( data.message ) {
-
+                        this.ncScope.$emit("SET_WARNING_MESS", data.message);
+                        angular.element('#warningMess').modal('show');
                     } else {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
@@ -1102,7 +1126,7 @@ class ncClosureController extends NonconformanceController {
                     }
                     self.updateQuantityBasedOnGrid();
                     if ( notUpdateViews ) {
-
+                        //comment empyty block
                     } else {
                         self.updateViews(self);
                     }
@@ -1131,7 +1155,8 @@ class ncClosureController extends NonconformanceController {
         this.ncClosureService.saveNcSerialClsPerLetterPerTracebility( params )
             .then( data => {
                 if ( data.message ) {
-
+                    this.ncScope.$emit("SET_WARNING_MESS", data.message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     self.getAllocatedBasedOnLetter(self, true);
                     self.moveData = [];
@@ -1158,7 +1183,8 @@ class ncClosureController extends NonconformanceController {
         this.ncClosureService.deleteNcSerialCls( params )
             .then( data => {
                 if ( data.message ) {
-
+                    this.ncScope.$emit("SET_WARNING_MESS", data.message);
+                    angular.element('#warningMess').modal('show');
                 } else {
                     self.getAllocatedBasedOnLetter(self, true);
                     self.moveData = [];
@@ -1173,6 +1199,10 @@ class ncClosureController extends NonconformanceController {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
             this.ncLineItem.physicalQty = quantity;
+            this.updateViews(this);
+        } else if (this.serialAssignGridData && this.serialAssignGridData.length == 0 && !this.isNcNonTraceable) {
+            //Set qty to 0 if user remove all assigned serial numbers
+            this.ncLineItem.physicalQty = 0;
             this.updateViews(this);
         }
     }
@@ -1200,7 +1230,7 @@ class ncClosureController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -1274,7 +1304,7 @@ class ncClosureController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -1316,7 +1346,7 @@ class ncClosureController extends NonconformanceController {
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();
                     if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
-                        super.unlockNc( this.ncRecord.ncsn );
+                        super.unlockNc(this.ncRecord.ncsn, true);
                     } else {
                         this.updateMemosTextForLetter();
                     }
@@ -1334,7 +1364,7 @@ class ncClosureController extends NonconformanceController {
                     super.cleanup();
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
-                        super.unlockNc( this.ncRecord.ncsn );
+                        super.unlockNc(this.ncRecord.ncsn, true);
                     }
                     doLogout = false;
                     break;
@@ -1352,6 +1382,86 @@ class ncClosureController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcClose' ).modal( 'show' );
+    }
+
+    openNcLetterModal() {
+        this.selectClosureNcLetterContainer = this.enums.SELECT_CLOSURE_NCLETTER_CONTAINER;
+        this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
+        this.ncLetterListGridData = this.ncData.viewLetterList;
+        angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
+    }
+
+    getSelectNcLetterGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSelectClosureNcLetterGridColumns(this.vari[0]);
+        gridConfig.height = 300;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    getSelectClosureNcLetterGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disposition',
+                "caption":   lang.DESPOSITION_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'disLongDesc',
+                "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'predispositionQty',
+                "caption":   lang.PREDISPOSION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption":   lang.DISPOSITION_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'closureQty',
+                "caption":   lang.CLOSURE_QUANTITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE,
+            },
+        ];
+        return columns;
+    }
+
+    closeLetterListModal() {
+        angular.element( "#selectClosureNcLetterModal" ).modal( 'hide' );
     }
 }
 

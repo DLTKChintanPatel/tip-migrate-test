@@ -34,7 +34,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.getSupplier()" capitalize="true"><span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true"><span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -76,7 +76,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partCriticalityCode">
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partCriticalityCode"><span ng-click="vm.openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -243,7 +243,7 @@
 </div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
-
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="riMasterRelationQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

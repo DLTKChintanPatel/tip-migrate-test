@@ -1,4 +1,4 @@
-// LINT_TAG B5DB69EE08E2E4CB0800C7D566123F3EA0D9FBE61C9C6F9A98A118880ED4D863
+// LINT_TAG EF6BE4FC196320059D4D367F69A29CF3EE5D502419BFAA554F0915A323C5DCF7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,21 +11,21 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
-import reassigneeFIndForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 
 let businessUnitIntegration = angular.module('businessUnitIntegration', [
-        'ui.router',
-        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable','reassigneefindform','skilllevelfindform'
-    ])
+    'ui.router',
+    'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable', 'loginidfindform', 'skilllevelfindform'
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.accesscontrol.businessunitsetup.businessunitintegration', {
-                url: '/businessunitintegration',
-                abstract: false,
-                template: '<businessunitintegration></businessunitintegration>'
+                "url":      '/businessunitintegration',
+                "abstract": false,
+                "template": '<businessunitintegration></businessunitintegration>'
             });
     })
     .directive('businessunitintegration', businessUnitIntegrationComponent)

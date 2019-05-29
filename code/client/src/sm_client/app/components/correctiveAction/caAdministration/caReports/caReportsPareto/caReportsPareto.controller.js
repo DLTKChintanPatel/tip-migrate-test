@@ -1,4 +1,4 @@
-// LINT_TAG 9909FEE3CFADF703261BECAA76D78E949080816F122E476D4FEA9CBA3DC0E01C
+// LINT_TAG 4040633CD08DC2637AF1A6DC420F91429E0FBCB6F0A1BAE8FE777AFCA086BDB7
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -27,13 +27,13 @@ class caReportsParetoController extends caReportsController {
         this.record = [];
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 180)
+        fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
         this.setupReport();
         this.activate();
     }
 
-    activate(){
+    activate() {
         this.caNumberMRUValues = this.dataService.getMRUList('caNumberMRU');
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
@@ -60,18 +60,19 @@ class caReportsParetoController extends caReportsController {
             } );
     }
 
-    triggerReport(){
+    triggerReport() {
         this.updateMRUs();
         this.downloadReport();
     }
 
     downloadReport () {
         let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+        if (form) {
+            form.submit();
+            document.body.removeChild( form );
+        }
         return;
     }
-
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
@@ -81,16 +82,20 @@ class caReportsParetoController extends caReportsController {
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+        if (this.addFieldsToDownloadForm( form )) {
+            document.body.appendChild( form );
 
-        document.body.appendChild( form );
-
-        return form;
+            return form;
+        } else {
+            return null;
+        }
     }
 
-    
     addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
+        if (!params) {
+            return false;
+        }
 
         Object.keys( params ).forEach( function ( key ) {
             var value = params[key];
@@ -102,105 +107,112 @@ class caReportsParetoController extends caReportsController {
 
             form.appendChild( hiddenField );
         } );
+        return true;
+    }
+
+    warningClickOk() {
+        angular.element("#warningMessCaPareto").modal("hide");
     }
 
     updateMRUs () {
-        if(this.record.caPn) {
+        if (this.record.caPn) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.caPn);
         }
-        if(this.record.caSupplier) {
+        if (this.record.caSupplier) {
             this.dataService.addMRUEntry('supplierMRU', this.record.caSupplier);
         }
-        if(this.record.caContract) {
+        if (this.record.caContract) {
             this.dataService.addMRUEntry('contractMRU', this.record.caContract);
         }
-        if(this.record.caWhoResp) {
+        if (this.record.caWhoResp) {
             this.dataService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
         }
-        if(this.record.caProject) {
+        if (this.record.caProject) {
             this.dataService.addMRUEntry('projectMRU', this.record.caProject);
         }
-        if(this.record.caProgramcode) {
+        if (this.record.caProgramcode) {
             this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
         }
-        if(this.record.canumber) {
-           this.dataService.addMRUEntry('caNumberMRU', this.record.canumber);
+        if (this.record.canumber) {
+            this.dataService.addMRUEntry('caNumberMRU', this.record.canumber);
         }
-        if(this.record.caCommodity) {
+        if (this.record.caCommodity) {
             this.dataService.addMRUEntry('commodityCodeMRU', this.record.caCommodity);
         }
-        if(this.record.caPo) {
+        if (this.record.caPo) {
             this.dataService.addMRUEntry('poNumberMRU', this.record.caPo);
         }
-        if(this.record.caLocation) {
+        if (this.record.caLocation) {
             this.dataService.addMRUEntry('locationMRU', this.record.caLocation);
         }
-        if(this.record.customerNumber) {
+        if (this.record.customerNumber) {
             this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
         }
-        if(this.record.caFactoryCode) {
+        if (this.record.caFactoryCode) {
             this.dataService.addMRUEntry('factoryCodevMRU', this.record.caFactoryCode);
         }
-        if(this.record.workCenter) {
+        if (this.record.workCenter) {
             this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
     }
 
     prepParamsForReport () {
         let status = [];
-        for(var i = 0; i < this.record.caStatus.length; i++){
+        for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
         }
 
-        let type = [];
-        for(var i = 0; i < this.record.caType.length; i++){
-            type.push(this.record.caType[i].type);
+        let types = [];
+        if (this.record.caType) {
+            for (let i = 0; i < this.record.caType.length; i++) {
+                types.push(this.record.caType[i].type);
+            }
         }
-        if(type.length == 0){
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE
+        if (types.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaPareto").modal("show");
             return;
         }
         let params = {
-            caType: type,
-            dateCreatedFrom: this.record.dateCreatedFrom,
-            dateCreatedTo: this.record.dateCreatedTo,
+            "caType":          types,
+            "dateCreatedFrom": this.record.dateCreatedFrom,
+            "dateCreatedTo":   this.record.dateCreatedTo,
             //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             //dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
-            caNumber: this.record.caNumber != undefined ? this.record.caNumber : "",
-            caPn: this.record.caPn != undefined ? this.record.caPn : "",
-            caCommodity: this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            caLocation: this.record.caLocation != undefined ? this.record.caLocation : "",
-            caWhoResp: this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            caDeptResp: this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
-            caRecNum: this.record.caRecNum != undefined ? this.record.caRecNum : "",
-            caPo: this.record.caPo != undefined ? this.record.caPo : "",
+            "caNumber":        this.record.caNumber != undefined ? this.record.caNumber : "",
+            "caPn":            this.record.caPn != undefined ? this.record.caPn : "",
+            "caCommodity":     this.record.caCommodity != undefined ? this.record.caCommodity : "",
+            "caLocation":      this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":       this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "caDeptResp":      this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
+            "caRecNum":        this.record.caRecNum != undefined ? this.record.caRecNum : "",
+            "caPo":            this.record.caPo != undefined ? this.record.caPo : "",
             //caLn: this.record.caLn != undefined ? this.record.caLn : null,
-            caSupplier: this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            caFactoryCode: this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            customerNumber: this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            minPareto: this.record.minPareto,
-            caContract: this.record.caContract != undefined ? this.record.caContract : "",
-            caProject: this.record.caProject != undefined ? this.record.caProject : "",
-            caPriority: this.record.caPriority != undefined ? this.record.caPriority : "",
-            caProgramcode: this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            workCenter: this.record.workCenter != undefined ? this.record.workCenter : "",
-            caStatus: status,
-            paretoOption: this.record.paretoOption,
-            groupBy: this.record.groupBy,
-            showBlank: this.record.showBlank,
+            "caSupplier":      this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caFactoryCode":   this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "customerNumber":  this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "minPareto":       this.record.minPareto,
+            "caContract":      this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":       this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":      this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode":   this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "workCenter":      this.record.workCenter != undefined ? this.record.workCenter : "",
+            "caStatus":        status,
+            "paretoOption":    this.record.paretoOption,
+            "groupBy":         this.record.groupBy,
+            "showBlank":       this.record.showBlank,
             //includeInactive: this.record.includeInactive,
-            businessUnit: this.userData.businessUnit,
+            "businessUnit":    this.userData.businessUnit,
         };
 
-        if(this.record.caLn != undefined && this.record.caLn != null) {
+        if (this.record.caLn != undefined && this.record.caLn != null) {
             params.caLn = this.record.caLn;
         }
 
         return params;
     }
 
-    setupReport(){
+    setupReport() {
         //this.record.reportStyle = "R";
         this.record.paretoOption = "N";
         this.record.groupBy = "partNumber";
@@ -209,23 +221,23 @@ class caReportsParetoController extends caReportsController {
         this.record.showBlank = false;
         //this.record.includeInactive = "F";
         this.record.caStatus = [
-            {value: 'NEW', text:'{{vm.vari[0].NEW_CA_MULTI_SELECT}}'},
-            {value: 'WCA', text:'{{vm.vari[0].WCA_MULTI_SELECT}}'},
-            {value: 'WA', text:'{{vm.vari[0].WA_MULTI_SELECT}}'},
-            {value: 'WFL', text:'{{vm.vari[0].WFL_MULTI_SELECT}}'},
-            {value: 'WCL', text:'{{vm.vari[0].WCL_MULTI_SELECT}}'},
-            {value: 'CLS', text:'{{vm.vari[0].CLS_MULTI_SELECT}}'},
-            {value: 'VD', text:'{{vm.vari[0].VD_MULTI_SELECT}}'}
+            { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+            { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' },
+            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
+            { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
+            { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
     }
 
     allOpenCaStatus() {
         this.record.caStatus = [
-            {value: 'NEW', text:'{{vm.vari[0].NEW_CA_MULTI_SELECT}}'},
-            {value: 'WCA', text:'{{vm.vari[0].WCA_MULTI_SELECT}}'},
-            {value: 'WA', text:'{{vm.vari[0].WA_MULTI_SELECT}}'},
-            {value: 'WFL', text:'{{vm.vari[0].WFL_MULTI_SELECT}}'},
-            {value: 'WCL', text:'{{vm.vari[0].WCL_MULTI_SELECT}}'}
+            { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+            { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' },
+            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' }
         ];
     }
 
@@ -233,12 +245,11 @@ class caReportsParetoController extends caReportsController {
         this.record.caStatus = [];
     }
 
-    minQuantity(){
-        if(!this.record.minPareto){
+    minQuantity() {
+        if (!this.record.minPareto) {
             this.record.minPareto = 0;
         }
     }
-
 
     openLocationFindForm() {
         angular.element('#locationQuery').modal('show');
@@ -249,7 +260,7 @@ class caReportsParetoController extends caReportsController {
 
     locationFindFormGridClickOK(selectedRow) {
         angular.element('#locationQuery').modal('hide');
-        if(selectedRow && selectedRow[0] && selectedRow[0].locateCode) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].locateCode) {
             this.record.caLocation = selectedRow[0].locateCode;
         }
     }
@@ -260,7 +271,7 @@ class caReportsParetoController extends caReportsController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0] && rowData[0].partNumber){
+        if (rowData && rowData[0] && rowData[0].partNumber) {
             this.record.caPn = rowData[0].partNumber;
         }
     }
@@ -272,7 +283,7 @@ class caReportsParetoController extends caReportsController {
 
     programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].programCode) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].programCode) {
             this.record.caProgramcode = selectedRow[0].programCode;
         }
     }
@@ -284,7 +295,7 @@ class caReportsParetoController extends caReportsController {
 
     factoryFindFormGridClickOK ( selectedRow ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
             this.record.caFactoryCode = selectedRow[0].factoryCode;
         }
     }
@@ -296,7 +307,7 @@ class caReportsParetoController extends caReportsController {
 
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].project) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].project) {
             this.record.caProject = selectedRow[0].project;
         }
     }
@@ -308,7 +319,7 @@ class caReportsParetoController extends caReportsController {
 
     contractFindFormGridClickOK ( selectedRow ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].contract) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].contract) {
             this.record.caContract = selectedRow[0].contract;
         }
     }
@@ -320,11 +331,11 @@ class caReportsParetoController extends caReportsController {
 
     commodityFindFormGridClickOK ( selectedRow ) {
         angular.element( '#commodityQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].commRefNum) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].commRefNum) {
             this.record.caCommodity = selectedRow[0].commRefNum;
         }
     }
-    
+
     openReceiverFindForm () {
         angular.element( '#receiverQuery' ).modal( 'show' );
         openReceiverFindForm( this );
@@ -332,7 +343,7 @@ class caReportsParetoController extends caReportsController {
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow.receiverNum) {
+        if (selectedRow && selectedRow.receiverNum) {
             this.record.caRecNum = selectedRow.receiverNum;
         }
     }
@@ -344,7 +355,7 @@ class caReportsParetoController extends caReportsController {
 
     departmentFindFormGridClickOK ( selectedRow ) {
         angular.element( '#departmentQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].deptNumber) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].deptNumber) {
             this.record.caDeptResp = selectedRow[0].deptNumber;
         }
     }
@@ -356,7 +367,7 @@ class caReportsParetoController extends caReportsController {
 
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
             this.record.caPo = selectedRow[0].poNumber;
         }
     }
@@ -368,7 +379,7 @@ class caReportsParetoController extends caReportsController {
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow.supplierNumber) {
+        if (selectedRow && selectedRow.supplierNumber) {
             this.record.caSupplier = selectedRow.supplierNumber;
         }
     }
@@ -380,7 +391,7 @@ class caReportsParetoController extends caReportsController {
 
     customerFindFormGridClickOK ( selectedRow ) {
         angular.element( '#customerQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].customer) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].customer) {
             this.record.customerNumber = selectedRow[0].customer;
         }
     }
@@ -392,21 +403,21 @@ class caReportsParetoController extends caReportsController {
 
     workCenterFindFormGridClickOK ( selectedRow ) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow.workCenter) {
+        if (selectedRow && selectedRow.workCenter) {
             this.record.workCenter = selectedRow.workCenter;
         }
     }
 
-    openPersonApprovalGroupFindForm(){
+    openPersonApprovalGroupFindForm() {
         openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
     }
 
-    approvalGroupFindFormGridClickOK(selectedRow){
+    approvalGroupFindFormGridClickOK(selectedRow) {
         angular.element('#findAssigneeModel').modal('hide');
-        if(selectedRow && selectedRow[0]) {
-            if(selectedRow[0].apprGrp || selectedRow[0].description) {
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
                 this.record.caWhoResp = selectedRow[0].apprGrp;
-            } else if(selectedRow[0].loginId) {
+            } else if (selectedRow[0].loginId) {
                 this.record.caWhoResp = selectedRow[0].loginId;
             }
         }

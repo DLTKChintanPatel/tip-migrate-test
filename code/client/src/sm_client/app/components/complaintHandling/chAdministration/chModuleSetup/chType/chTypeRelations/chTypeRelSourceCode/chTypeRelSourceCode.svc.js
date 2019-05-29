@@ -1,4 +1,4 @@
-// LINT_TAG 9865A11FCD571BC435FE104E466AAC666DAA8ACBD459293CF29AFF4603C28016
+// LINT_TAG 6EE8443DDBF04701148B38084579187A2A3681B8F8316EF0264BC4F2CF23EEA8
 'use strict';
 
 class ChTypeRelSourceCodeService {
@@ -21,32 +21,32 @@ class ChTypeRelSourceCodeService {
     getGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'sourceCode',
-                caption: lang.CAUSE_CODE
+                "alignment": 'center',
+                "dataField": 'sourceCode',
+                "caption":   lang.SOURCE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -55,5 +55,5 @@ class ChTypeRelSourceCodeService {
     }
 }
 
-ChTypeRelSourceCodeService.factory.$inject = ['dataService'];
+ChTypeRelSourceCodeService.factory.$inject = [ 'dataService' ];
 export default ChTypeRelSourceCodeService;

@@ -1,9 +1,10 @@
-// LINT_TAG 18D37835D9C7FEF270334853DA9B7AF3A710340655EBC795913E43605AC499FF
+// LINT_TAG 2355FD02A7801A0B240FADBA4EB1E14E6A13AE6E4BCEEF18DBA8B928A29F3961
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
-import {openToolTypeFindForm} from '../../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { openToolTypeFindForm } from '../../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 //import { classificationCodeFindForm } from '../../../common/classificationCodeFindForm/classificationCodeFindForm.controller';
 
 class SpecificCalibrationQueryController extends SpecificCalibrationController {
@@ -14,7 +15,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
         if ($stateParams && $stateParams.accessType) {
-            this.specificcalibrationdomain.accessType = $stateParams.accessType
+            this.specificcalibrationdomain.accessType = $stateParams.accessType;
         }
         this.skillLevelMRUValues = this.dataService.getMRUList("skillLevelMRU");
         this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
@@ -22,8 +23,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
 
         if (this.specificcalibrationdomain.accessType != "E") {
             this.specificcalibrationdomain.createNewDisable = true;
-        }
-        else {
+        } else {
             this.specificcalibrationdomain.createNewDisable = false;
         }
         this.specificcalibrationdomain.saveDataDisable = true;
@@ -49,29 +49,30 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     }
 
     queryOk() {
+        this.domain.toolNum = "";
         /* if (this.specificcalibrationdomain.query.skillLevel) {
             this.dataService.addMRUEntry("skillLevelMRU", this.specificcalibrationdomain.query.skillLevel);
         }
         if (this.specificcalibrationdomain.query.defectLocation) {
             this.dataService.addMRUEntry("defectLocationMRU", this.specificcalibrationdomain.query.defectLocation);
-        }*/ 
-        this.domain.queryData = this.domain.queryData? this.domain.queryData : {};
+        }*/
+        this.domain.queryData = this.domain.queryData ? this.domain.queryData : {};
         let params = {
-            "businessUnit" : this.userData.businessUnit,
-            "toolNum": this.domain.queryData.toolNum,
-            "skillLevel": this.domain.queryData.skillLevel,
-            "classification": this.domain.queryData.classification,
-            "critCode": this.domain.queryData.critCode,
-            "critDesc": this.domain.queryData.critDesc,
-            "newArticle": this.domain.queryData.newArticle,
-            "calArticle": this.domain.queryData.calArticle,
+            "businessUnit":          this.userData.businessUnit,
+            "toolNum":               this.domain.queryData.toolNum,
+            "skillLevel":            this.domain.queryData.skillLevel,
+            "classification":        this.domain.queryData.classification,
+            "critCode":              this.domain.queryData.critCode,
+            "critDesc":              this.domain.queryData.critDesc,
+            "newArticle":            this.domain.queryData.newArticle,
+            "calArticle":            this.domain.queryData.calArticle,
             "appliesToPmNewArticle": this.domain.queryData.appliesToPmNewArticle == true ? 'T' : (this.domain.queryData.appliesToPmNewArticle == false ? 'F' : this.domain.queryData.appliesToPmNewArticle),
-            "appliesToPmQuarterly": this.domain.queryData.appliesToPmQuarterly == true ? 'T' : (this.domain.queryData.appliesToPmQuarterly == false ? 'F' : this.domain.queryData.appliesToPmQuarterly),
-            "appliesToPmUses": this.domain.queryData.appliesToPmUses == true ? 'T' : (this.domain.queryData.appliesToPmUses == false ? 'F' : this.domain.queryData.appliesToPmUses),
-            "appliesToPmWeekly": this.domain.queryData.appliesToPmWeekly == true ? 'T' : (this.domain.queryData.appliesToPmWeekly == false ? 'F' : this.domain.queryData.appliesToPmWeekly),
+            "appliesToPmQuarterly":  this.domain.queryData.appliesToPmQuarterly == true ? 'T' : (this.domain.queryData.appliesToPmQuarterly == false ? 'F' : this.domain.queryData.appliesToPmQuarterly),
+            "appliesToPmUses":       this.domain.queryData.appliesToPmUses == true ? 'T' : (this.domain.queryData.appliesToPmUses == false ? 'F' : this.domain.queryData.appliesToPmUses),
+            "appliesToPmWeekly":     this.domain.queryData.appliesToPmWeekly == true ? 'T' : (this.domain.queryData.appliesToPmWeekly == false ? 'F' : this.domain.queryData.appliesToPmWeekly),
             "appliesToPmSemiAnnual": this.domain.queryData.appliesToPmSemiAnnual == true ? 'T' : (this.domain.queryData.appliesToPmSemiAnnual == false ? 'F' : this.domain.queryData.appliesToPmSemiAnnual),
-            "appliesToPmMonthly": this.domain.queryData.appliesToPmMonthly == true ? 'T' : (this.domain.queryData.appliesToPmMonthly == false ? 'F' : this.domain.queryData.appliesToPmMonthly),
-            "appliesToPmAnnual": this.domain.queryData.appliesToPmAnnual == true ? 'T' : (this.domain.queryData.appliesToPmAnnual == false ? 'F' : this.domain.queryData.appliesToPmAnnual)
+            "appliesToPmMonthly":    this.domain.queryData.appliesToPmMonthly == true ? 'T' : (this.domain.queryData.appliesToPmMonthly == false ? 'F' : this.domain.queryData.appliesToPmMonthly),
+            "appliesToPmAnnual":     this.domain.queryData.appliesToPmAnnual == true ? 'T' : (this.domain.queryData.appliesToPmAnnual == false ? 'F' : this.domain.queryData.appliesToPmAnnual)
         };
         this.specificCalibrationService.getSpecificCalibrationList(params).then(data => {
             if (data.message) {
@@ -94,33 +95,33 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     }
 
     queryClear() {
-        this.specificcalibrationdomain.query = {
-            "toolNum": "",
-            "skillLevel": "",
-            "classification": "",
-            "critCode": "",
-            "critDesc": "",
-            "newArticle": "",
-            "calArticle": "",
+        this.domain.queryData = {
+            "toolNum":               "",
+            "skillLevel":            "",
+            "classification":        "",
+            "critCode":              "",
+            "critDesc":              "",
+            "newArticle":            "",
+            "calArticle":            "",
             "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly": undefined,
-            "appliesToPmUses": undefined,
-            "appliesToPmWeekly": undefined,
+            "appliesToPmQuarterly":  undefined,
+            "appliesToPmUses":       undefined,
+            "appliesToPmWeekly":     undefined,
             "appliesToPmSemiAnnual": undefined,
-            "appliesToPmMonthly": undefined,
-            "appliesToPmAnnual": undefined
+            "appliesToPmMonthly":    undefined,
+            "appliesToPmAnnual":     undefined
         };
     }
 
     /** openSkillLevelFindForm */
     openSkillLevelFindForm() {
-       angular.element('#skillLevelQuery').modal('show');
-       openSkillLevelFindForm(this);
+        angular.element('#skillLevelQuery').modal('show');
+        openSkillLevelFindForm(this);
     }
 
-    skillLevelFindFormGridClickOK(rowData){
+    skillLevelFindFormGridClickOK(rowData) {
         angular.element('#skillLevelQuery').modal('hide');
-        this.queryData.skillLevel = rowData[0].skillLevel;
+        this.domain.queryData.skillLevel = rowData[0].skillLevel;
     }
 
     // /** classificationCodeFindForm */
@@ -128,21 +129,39 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
     //     angular.element('#classificationCodeQuery').modal('show');
     //     classificationCodeFindForm(this);
     //  }
- 
+
     //  classificationCodeGridClickOK()(rowData){
     //      angular.element('#classificationCodeQuery').modal('hide');
     //      //this.queryData.skillLevel = rowData[0].skillLevel;
     //  }
-    openToolTypeFindForm(){
+    openToolTypeFindForm() {
         angular.element('#toolTypeFindFormQuery').modal('show');////
         openToolTypeFindForm(this);
     }
-    toolTypeFindFormGridClickOK(res){
+    toolTypeFindFormGridClickOK(res) {
         angular.element('#toolTypeFindFormQuery').modal('hide');
-        this.domain.toolNum=res.toolNum;
+        this.domain.toolNum = res.toolNum;
     }
 
     clickWarningOk() {
+    }
+
+    openAssetFindFormQuery() {
+        angular.element('#assetNumberQuery').modal('show');
+        let gtData = {
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": true,
+            "readOnly":    false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
+    }
+
+    assetNumberFindFormGridClickOK(dataList) {
+        angular.element('#assetNumberQuery').modal('hide');
+        if (dataList.length > 0) {
+            this.domain.queryData.toolNum = dataList[0].toolNum;
+        }
     }
 }
 

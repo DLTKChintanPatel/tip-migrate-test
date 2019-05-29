@@ -1,17 +1,17 @@
-// LINT_TAG A6856BE93072BCFD6D6911FD54CCBA36FAA2ECFC57AE25E1FCB2AA9BFE9E3993
+// LINT_TAG 66D7016AB8CBE1F319035949DB9A63F9DBD2863D6ACDC3B95A8B2CF36A01C856
 'use strict';
 import template from './chEscalation.html!text';
 import controller from './chEscalation.controller';
 
-let chEscalationComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let chEscalationComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default chEscalationComponent;

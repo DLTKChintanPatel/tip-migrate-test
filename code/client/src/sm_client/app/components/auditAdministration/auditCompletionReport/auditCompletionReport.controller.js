@@ -1,4 +1,4 @@
-// LINT_TAG 7B31A674A7E698C431C972FADDF4796A98D72D5B1B112564F7816626B0081849
+// LINT_TAG D68DFF00CF9DCBF7457BFEAFEBCF19991BCB64CB57E8034EBCE3DD13B34536E3
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -24,7 +24,7 @@ class auditCompletionReportController extends auditAdministrationController {
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 180)
+        fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -45,11 +45,22 @@ class auditCompletionReportController extends auditAdministrationController {
         });
     }
 
-    activate(){
+    clearFields() {
+        this.record = [];
+        this.record.reportOption = "S";
+        this.record.groupBy = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
+    }
+
+    activate() {
         this.auditTypes = [];
         let params = {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
         this.auditCompletionReportService.AmTypeToCommCritAuditList( params )
             .then( data => {
                 $log.info( 'Received: ', data );
@@ -62,7 +73,7 @@ class auditCompletionReportController extends auditAdministrationController {
             } );
     }
 
-    triggerReport(){
+    triggerReport() {
         this.downloadReport();
     }
 
@@ -72,7 +83,6 @@ class auditCompletionReportController extends auditAdministrationController {
         document.body.removeChild( form );
         return;
     }
-
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
@@ -89,7 +99,6 @@ class auditCompletionReportController extends auditAdministrationController {
         return form;
     }
 
-    
     addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
 
@@ -109,29 +118,29 @@ class auditCompletionReportController extends auditAdministrationController {
         let status = [];
 
         let type = [];
-        for(var i = 0; i < this.record.auditType.length; i++){
+        for (var i = 0; i < this.record.auditType.length; i++) {
             type.push(this.record.auditType[i].auditTypeCode);
         }
 
         let params = {
-            auditType: type,
-            amSn: this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            supplier: this.record.supplier ? this.record.supplier : "",
-            siteCode: this.record.siteCode ? this.record.siteCode : "",
-            location: this.record.location ? this.record.location : "",
-            project: this.record.project ? this.record.project : "",
-            factoryCode: this.record.factoryCode ? this.record.factoryCode : "",
-            assignedTo: this.record.assignedTo ? this.record.assignedTo : "",
-            toBeAudited: this.record.toBeAudited ? this.record.toBeAudited : "",
-            partNumber: this.record.partNumber ? this.record.partNumber : "",
-            processCode: this.record.processCode ? this.record.processCode : "",
-            programCode: this.record.programCode ? this.record.programCode : "",
-            toDate: this.record.dateCreatedTo,
-            fromDate: this.record.dateCreatedFrom,
-            reportOption: this.record.reportOption,
-            showInactive: this.record.showInactive,
-            businessUnit: this.userData.businessUnit,
-            groupBy: this.record.groupBy,
+            "auditType":    type,
+            "amSn":         this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
+            "supplier":     this.record.supplier ? this.record.supplier : "",
+            "siteCode":     this.record.siteCode ? this.record.siteCode : "",
+            "location":     this.record.location ? this.record.location : "",
+            "project":      this.record.project ? this.record.project : "",
+            "factoryCode":  this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo":   this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited":  this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber":   this.record.partNumber ? this.record.partNumber : "",
+            "processCode":  this.record.processCode ? this.record.processCode : "",
+            "programCode":  this.record.programCode ? this.record.programCode : "",
+            "toDate":       this.record.dateCreatedTo,
+            "fromDate":     this.record.dateCreatedFrom,
+            "reportOption": this.record.reportOption,
+            "showInactive": this.record.showInactive,
+            "businessUnit": this.userData.businessUnit,
+            "groupBy":      this.record.groupBy,
         };
 
         return params;
@@ -187,15 +196,14 @@ class auditCompletionReportController extends auditAdministrationController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if(this.loginIdFind == "assignedTo"){
+        if (this.loginIdFind == "assignedTo") {
             this.record.assignedTo = data[0].loginId;
-        }
-        else{
+        } else {
             this.record.toBeAudited = data[0].loginId;
         }
     }
 
-    openToBeAuditedFindForm(){
+    openToBeAuditedFindForm() {
         this.loginIdFind = "toBe";
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
@@ -207,7 +215,7 @@ class auditCompletionReportController extends auditAdministrationController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0].partNumber){
+        if (rowData && rowData[0].partNumber) {
             this.record.partNumber = rowData[0].partNumber;
         }
     }
@@ -231,7 +239,6 @@ class auditCompletionReportController extends auditAdministrationController {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.record.programCode = selectedRow[0].programCode;
     }
-
 }
 
 export default auditCompletionReportController;

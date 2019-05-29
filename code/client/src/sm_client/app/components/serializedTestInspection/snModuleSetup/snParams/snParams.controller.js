@@ -1,4 +1,4 @@
-// LINT_TAG 1CFA5A2790A360B20653D4E4E6995C28C6378C22A9A85A3F94C6A8D78CE06DC4
+// LINT_TAG 393D7B5DAB07FD89D4B7122FB17A0435A287B9F4FC4A9C8086F37154D0D93EBC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -76,21 +76,21 @@ class SnParamsController extends ComponentController {
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
     }
 
-    dataChanged(){
-        this.domain.dataChanged = true
+    dataChanged() {
+        this.domain.dataChanged = true;
         this.domain.saveDataDisable = false;
         this.domain.recordNotEditing = false;
         this.snParamsScope.$broadcast('RECORD_EDITABLE');
     }
 
-    cancelEdit(){
+    cancelEdit() {
         this.resetFlags();
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' ); 
+        this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    resetFlags(){
-        this.domain.dataChanged = false
+    resetFlags() {
+        this.domain.dataChanged = false;
         this.domain.saveDataDisable = true;
         this.domain.recordNotEditing = true;
     }
@@ -107,48 +107,182 @@ class SnParamsController extends ComponentController {
         return ( this.domain.snParamsGridData && this.domain.currentViewDpmResultsRecordIndex < ( this.domain.snParamsGridData.length - 1 ) ) ? true : false;
     }
 
-    createNewRevision(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0){
-            if(this.domain.selectedListRow.isActive == 'F'){
-                this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_REVERT
+    createNewRevision() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
+            if (this.domain.selectedListRow.isActive == 'F') {
+                this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
                 angular.element("#snParamsYesNoParentWarningModal").modal("show");
                 this.softWarningMessageClickYes = this.dataChanged;
                 this.softWarningMessageClickNo = null;
-            }
-            else{
+            } else {
                 this.dataChanged();
             }
-            
+        } else {
+            this.domain.selectedListRow = {
+                "snValidate":                  "V",
+                "pnValidate":                  "O",
+                "woValidate":                  "O",
+                "defectValidate":              "O",
+                "cnfgUSnValidate":             "V",
+                "cnfgLSnValidate":             "V",
+                "componentValidate":           "O",
+                "supplierValidate":            "O",
+                "custSnValidate":              "V",
+                "snPrefix":                    null,
+                "snUniqueOrSnPn":              "P",
+                "csnUniqOrSnPn":               "P",
+                "dfltWaveOpCode":              "WAVE",
+                "dfltLabelOpCode":             "ASSIGN",
+                "dfltStockOpCode":             "STOCK",
+                "dfltScrapOpCode":             "SCRAP",
+                "dfltReAsgnOpcde":             "REASSIGN",
+                "skipDefectNoPF":              "T",
+                "usingNcTrace":                "T",
+                "updtNxtRtedOpcd":             "T",
+                "updtQueTimeHrs":              "T",
+                "updtWoStatus":                "T",
+                "reqCnfmDfctInfo":             "T",
+                "snGtrThanWoQty":              "P",
+                "firstShiftStart":             null,
+                "firstShiftEnd":               null,
+                "secondShiftStart":            null,
+                "secondShiftEnd":              null,
+                "thirdShiftStart":             null,
+                "thirdShiftEnd":               null,
+                "snEnterOrSnAss":              null,
+                "employeeValidate":            "O",
+                "licensedUsers":               null,
+                "operationValidate":           "O",
+                "allowDupLl":                  "F",
+                "setRetstReinspct":            "T",
+                "alwRetstReinspct":            "T",
+                "dfltEssOpCode":               "ESS",
+                "checkPartRev":                "F",
+                "dfltUnAsgnOpcde":             "UNASSIGN",
+                "useSnFromRi":                 "T",
+                "lockPartRev":                 "F",
+                "revFromBomRecv":              "R",
+                "businessUnit":                "PRD",
+                "lockUlConfgCmnt":             "F",
+                "substPartRev":                "N/A",
+                "usingSpecInstructions":       "T",
+                "invokeTraceControl":          "P",
+                "invokeTraceControlDevice":    "T",
+                "clearAllTiFields":            "F",
+                "commentsMtsn":                null,
+                "attachmentGrp":               0,
+                "receiverValidate":            "O",
+                "dateCodeValidate":            "O",
+                "lotCodeValidate":             "O",
+                "substPartNumber":             "N/A",
+                "useOperationToDefectRel":     "F",
+                "workCenterValidate":          "O",
+                "allowDateCodeEntry":          "T",
+                "disableCompDetails":          "F",
+                "suppressNonTraceItems":       "T",
+                "incrementBomRevisionTrace":   "F",
+                "updateBomFromItemMaster":     "T",
+                "validateConfigAfterChange":   "F",
+                "allowCommentWithZeroDefect":  "T",
+                "promptTestInspPrint":         "F",
+                "heatCodeValidate":            "O",
+                "traceCodeValidate":           "O",
+                "activateTraceItemConfig":     "F",
+                "allowMultipleTiEntry":        "F",
+                "enableConfigUpdate":          "T",
+                "useEffDateToCreateConfig":    "F",
+                "woConfigEffDate":             null,
+                "useRefdesigCompFromBom":      "F",
+                "lowerWorkOrderValidate":      "O",
+                "defaultAllowRevDiffValue":    "F",
+                "substWorkOrder":              "N/A",
+                "moveOpcodeAfterPart":         "T",
+                "updateOpcodeInConfigChain":   "T",
+                "filterOpcodeFindForm":        "F",
+                "updateConfigFromBom":         "D",
+                "autoCreateConfiguration":     "T",
+                "allowPhantomSnAssign":        "F",
+                "defaultOpcodeConfig":         "ASBLT",
+                "activateRevDiffCheck":        "T",
+                "ignoreTraceByUid":            "T",
+                "validateLowerLevelComplete":  "P",
+                "enableLowerQaConfirm":        "F",
+                "useAllRevsWhenUsingBom":      "T",
+                "useDevHistRecsOnly":          "T",
+                "gageValidate":                "O",
+                "toolNumbersEntered":          "M",
+                "requireGotoUsesSnpn":         "F",
+                "removeFailChainChildRecs":    "F",
+                "lockOpcodeOnFailChain":       "F",
+                "warnIfRetestInsp":            "T",
+                "lowerRevFromBomRecv":         "T",
+                "forceCompDetailsByDefect":    "F",
+                "componentSnValidate":         "O",
+                "componentHeatValidate":       "O",
+                "componentDateValidate":       "O",
+                "componentLotValidate":        "O",
+                "componentTraceValidate":      "O",
+                "componentRefDesigValidate":   "O",
+                "validatePhantomNextAssembly": "O",
+                "deviceApprSkillLevel":        null,
+                "showAllNcViewConfig":         "T",
+                "allowDevApprOpenNc":          "M",
+                "allowSuppressExtParts":       "T",
+                "showItemMasterPartRev":       "F",
+                "showInspectionPartRev":       "T",
+                "showWoInfoOnInspection":      "F",
+                "useAltOpDeviceApproval":      "F",
+                "contractValidate":            "O",
+                "lockContractFld":             "F",
+                "projectValidate":             "O",
+                "lockProjectFld":              "F",
+                "requireStepOrder":            "F",
+                "requireStepOrderSub":         "F",
+                "turnOffPartRevSpecInst":      "F",
+                "substPartRevSpecInst":        "N/A",
+                "alwDvaprSerialAccept":        "F",
+                "showAllNonUniqTraceByRi":     "F",
+                "pvtDvaprSerialNoAcptRidis":   "F",
+                "showAllNonUniqTraceByIp":     "F",
+                "pvtDvaprSerialNoAcptIpdis":   "F",
+                "showSerialSntestInspFail":    "F",
+                "evlNonroutSpcFailAsExcept":   "F",
+                "prvntDevApprIncompWoRoute":   null,
+                "evalLlLotCodeAsWo":           null,
+                "isActive":                    "T",
+                "commentsText":                null,
+                "isCommentRevised":            null,
+                "rnmbrValidate":               "M"
+            };
+            this.dataChanged();
         }
     }
 
-    saveWarningPrompt(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0){
+    saveWarningPrompt() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
             this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
             angular.element("#snParamsYesNoParentWarningModal").modal("show");
             this.softWarningMessageClickYes = this.saveDataToDb;
             this.softWarningMessageClickNo = null;
-        }
-        else{
-            this.warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING
+        } else {
+            this.warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
             angular.element("#snParamsParentWarningModal").modal("show");
         }
     }
 
-    saveDataToDb(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0){
+    saveDataToDb() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
             this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
-            let params ={
-                snSetupRecord: this.domain.selectedListRow,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
+            let params = {
+                "snSetupRecord": this.domain.selectedListRow,
+                "businessUnit":  this.domain.selectedListRow.businessUnit
+            };
             this.dataService.updateSnSetup(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
                     angular.element("#snParamsParentWarningModal").modal("show");
-                }
-                else{
-                    if(data.data.snSetupRecord){
+                } else {
+                    if (data.data.snSetupRecord) {
                         this.resetFlags();
                         this.domain.selectedListRow.isActive = "F";
                         data.data.snSetupRecord.isActive = "T";
@@ -157,13 +291,12 @@ class SnParamsController extends ComponentController {
                         this.domain.selectedListRow = data.data.snSetupRecord;
                         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
                         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                        this.domain.snParamsGridData.splice(0,0,this.domain.selectedListRow);
+                        this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
                     }
                 }
-            })
+            });
         }
     }
-
 }
 export default SnParamsController;

@@ -1,4 +1,4 @@
-// LINT_TAG E0755577207DA164376DA05EE4359D5509EACB6931BF9D68C89163D2403B5741
+// LINT_TAG 9FFD5D7685BFEB03E639B630B5AA63E97AA1FA13BB1421A53C88F878343611CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -263,6 +263,12 @@ class DataService {
             }
         }
     }
+
+    forceHideLoadingModal() {
+        this.xhr = 0;
+        this.updateReponses(true);
+    }
+
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
     doSyncPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
@@ -630,9 +636,11 @@ class DataService {
     getIpInspectionDetailsMemo(qryParms) {
         return this.doPut('IPInspection/memotext', qryParms, true);
     }
+
     getOperation(qryParms) {
         return this.doPut('getOperationCode', qryParms);
     }
+
     getSupplierFromReceiver(params) {
         return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
     }
@@ -1169,9 +1177,9 @@ class DataService {
         // return this.doPut('sqm/getSQMDashboardPreferences', params);
     }
 
-    getDataForDashboardQuery(params) {
-        return this.doPut('/sqm/getDataForDashboardQuery', params);
-    }
+    // getDataForDashboardQuery(params) {
+    //     return this.doPut('/sqm/getDataForDashboardQuery', params);
+    // }
 
     updateDashboardPrefs(params) {
         return this.doPut('sqm/updateSQMDashboardPreferences', params);
@@ -2909,6 +2917,10 @@ class DataService {
         return this.doPut('Si/createBegin', params);
     }
 
+    // getRiSetup(params) {
+    //     return this.getSIConfig(params); // This is re-added because code relied upon this function but this got removed, rather than track down every place it is used.
+    // }
+
     getSiIdentiData(params) {
         return this.doPut('Si/getSiIdentification', params);
     }
@@ -3498,7 +3510,7 @@ class DataService {
         return this.doPut('find/getLoginIdList', params);
     }
 
-    getProductGroupList(params) {
+    findProductGroupList(params) {
         return this.doPut('find/getProductGroupList', params);
     }
 
@@ -3721,6 +3733,7 @@ class DataService {
     getSfeClock(params) {
         return this.doPut('sf/getClockedTime', params);
     }
+
     saveSFEWitnessData(params) {
         return this.doPut('sf/saveWitnessTrans', params);
     }
@@ -3734,6 +3747,10 @@ class DataService {
 
     updateCompletionQuantities(params) {
         return this.doPut('sf/woOperationStepCompletionQtyUpdate', params);
+    }
+
+    getSnTransHistForWoStep(params) {
+        return this.doPut('getSnTransHistForWoStep', params);
     }
 
     completeWorkOrderAfterCompeteAllWoSteps(params) {
@@ -3759,10 +3776,6 @@ class DataService {
 
     getSFSavedQueries() {
         return this.doPut('sfquery/getSavedQueries');
-    }
-
-    getSfeClock(params) {
-        return this.doPut('sf/getClockedTime', params);
     }
 
     getSfeClockState(params) {//can grab other loginId clock states, ex: witnesses.
@@ -3859,6 +3872,10 @@ class DataService {
     // Find Forms
     findWorkOrderList(params) {
         return this.doPut('sf/findWorkOrderList', params);
+    }
+
+    findInventoryItemNumberList(params) {
+        return this.doPut('tcm/TcmInventoryListFindForm', params);
     }
 
     getShopRecordToolsData(params) {
@@ -3988,10 +4005,6 @@ class DataService {
     }
 
     // Opearation Code Maintenance
-    getOperation(params) {
-        return this.doPut('/getOperationCode', params);
-    }
-
     getOperationCodeQueryResult(params) {
         return this.doPut('/getOperationCodeQueryResult', params);
     }
@@ -4249,6 +4262,14 @@ class DataService {
         return this.doPut('ca/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForRi(params) {
+        return this.doPut('ri/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRi(params) {
+        return this.doPut('ri/dataCapture/saveData', params);
+    }
+
     //Data segments
     findCustomElement(params) {
         return this.doPut('dataCapture/findElements', params);
@@ -4435,9 +4456,9 @@ class DataService {
         return this.doPut('ri/queryRiFai', params);
     }
 
-    getIpSetup() {
-        return this.doPut('ip/ipSetup');
-    }
+    // getIpSetup() {
+    //     return this.doPut('ip/ipSetup');
+    // }
 
     saveFirstReceipt(params) {
         return this.doPut('fai/saveFirstReceipt', params);
@@ -5325,8 +5346,8 @@ class DataService {
         return this.doPut("gSetup/update", params);
     }
 
-    getGSetupHist(params) {
-        return this.doPut("gSetup/hist", params);
+    getGSetupHist() {
+        return this.doPut("gSetup/hist");
     }
 
     // Warehouse
@@ -5352,9 +5373,6 @@ class DataService {
 
     saveUpdateCustomerAddress(params) {
         return this.doPut("cm/saveUpdateCustomerAddress", params);
-    }
-    saveOrUpdateSecurityGroup(params) {
-        return this.doPut("securityGroup/saveOrUpdate", params);
     }
 
     getSecGrpToLoginIdList(params) {
@@ -5636,14 +5654,6 @@ class DataService {
         return this.doPut('ri/updateRiRecordLocation', params);
     }
 
-    saveRiSetup(params) {
-        return this.doPut('ri/saveRiSetup', params);
-    }
-
-    getRiSetupVersion(params) {
-        return this.doPut('ri/getRiSetupVersion', params);
-    }
-
     saveUpdateAssetStatus(params) {
         return this.doPut('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
@@ -5903,10 +5913,6 @@ class DataService {
         return this.doPut("cm/deleteGtSpecificCrit", params);
     }
 
-    getDmTypeDocumentList(params) {
-        return this.doPut("dm/getDmTypeDocumentList", params);
-    }
-
     getCommonCalibrationHist(params) {
         return this.doPut("cm/getCommonCalibrationHist", params);
     }
@@ -5958,9 +5964,7 @@ class DataService {
     getGTTypeList(params) {
         return this.doPut('cm/getGtType', params);
     }
-    getLoginIdList(params) {
-        return this.doPut('find/getLoginIdList', params);
-    }
+
     gtTypeHistoryList(params) {
         return this.doPut('cm/getGtTypeHist', params);
     }
@@ -6036,6 +6040,9 @@ class DataService {
     }
     listAssetInventory(params) {
         return this.doPut("gt/getInventory", params);
+    }
+    saveUpdateAssetinventory(params) {
+        return this.doPut("gt/saveOrUpdateInventory", params);
     }
     listAssetTransaction(params) {
         return this.doPut("cm/getGtCustTransList", params);
@@ -6250,10 +6257,6 @@ class DataService {
 
     riSaveRiCriteriaList(params) {
         return this.doPut("ri/saveRiCriteriaList", params);
-    }
-
-    riAddBlankCriteria(params) {
-        return this.doPut("ri/addBlankCritToInspect", params);
     }
 
     riDeleteCriteria(params) {
@@ -6854,9 +6857,6 @@ class DataService {
     updateDMCatToApproval(params) {
         return this.doPut('dm/updateDMCatToApproval', params);
     }
-    deleteDMCatToApprovalRecord(params) {
-        return this.doPut('dm/deleteDMCatToApprovalRecord', params);
-    }
 
     fetchDmVoidDocumentList(params) {
         return this.doPut('dm/fetchDmVoidDocumentList', params);
@@ -7115,6 +7115,10 @@ class DataService {
 
     getDmProcessReportList(params) {
         return this.doPut('dm/getDmProcessReportList', params);
+    }
+
+    getDmProcessHeaderList(params) {
+        return this.doPut('dm/getDmProcessHeaderList', params);
     }
 
     deleteDmHeaderPage(params) {
@@ -7476,6 +7480,38 @@ class DataService {
 
     getTcmBondingMaterialInfo(params) {
         return this.doPut("label/getTcmBondingMaterialInfo", params);
+    }
+
+    getProductGroupList(params) {
+        return this.doPut("ch/getProductGroupList", params);
+    }
+
+    saveUpdateProductGroup(params) {
+        return this.doPut("ch/saveUpdateProductGroup", params);
+    }
+
+    getProductSubgroupList(params) {
+        return this.doPut("ch/getProductSubgroupList", params);
+    }
+
+    saveUpdateProductSubgroup(params) {
+        return this.doPut("ch/saveUpdateProductSubgroup", params);
+    }
+
+    getNcValidateDispositionCodes(params) {
+        return this.doPut("nc/getNcValidateDispositionCodes", params);
+    }
+
+    getPartInfo(params) {
+        return this.doPut("/SupplierManagement/getPartInfo", params);
+    }
+
+    getSupplierData(params) {
+        return this.doPut("/SupplierManagement/getSupplierData", params);
+    }
+
+    getRequalificationData(params) {
+        return this.doPut("tcm/getRequalificationData", params);
     }
 
     // MD save/update

@@ -1,4 +1,4 @@
-// LINT_TAG 8DF1B0A960F4F957F6A2740E2823F84F8F6B1415ABC5567B801DE882DAEACD82
+// LINT_TAG 63BD0217DAB43E74A8EE953F100B8171764570C81B18A6931F55108B2596649E
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -12,8 +12,8 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
         this.domain = partgrouptocommonrelationdomain;
         this.warningMessage = "";
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.partGroup = "";
         this.partGroupDesc = "";
@@ -43,7 +43,7 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
     // }
     performQuery () {
         let params = {
-            "partGroup":     this.partGroup ? this.partGroup.toUpperCase() : "",
+            "partGroup":   this.partGroup ? this.partGroup.toUpperCase() : "",
             "description": this.partGroupDesc
             //"businessUnit": this.userData.businessUnit, //not needed as server is doing all the checks
             //"allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint //not needed as server call is apparently doing all the security checks

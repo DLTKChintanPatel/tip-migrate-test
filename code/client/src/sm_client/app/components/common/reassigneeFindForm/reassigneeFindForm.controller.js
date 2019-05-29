@@ -1,4 +1,4 @@
-// LINT_TAG CD6C1410AD57523CBD80F770E0063011D3E4DCD30DCD900A50931FBE83D0064E
+// LINT_TAG CEEBBA0948D9080358E0E2ACB1FFF51E19FFE969AAA595EC9D5D3E8BB5F0EAC7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,8 +19,8 @@ var thisScope;
 class ReassigneeFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, $timeout) {
         this.name = 'assigneeFindForm';
-        this.dataService = dataService
-        this.assigneeListGridContainer = 'assigneeListGridContainer'
+        this.dataService = dataService;
+        this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.enums = new Enums();
@@ -31,16 +31,15 @@ class ReassigneeFindFormController {
         timeout = $timeout;
         thisScope = this;
         this.initialize();
-
     }
 
     initialize() {
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.assigneeListGridData = [];
-        this.assigneeFindForm = {}
+        this.assigneeFindForm = {};
         this.searchBy = 'person';
-        this.isNewAssigneeValid = false
-        this.errorShow = false
+        this.isNewAssigneeValid = false;
+        this.errorShow = false;
     }
 
     loadContacts() {
@@ -68,72 +67,66 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT")) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") || (fromModuleScreen == "LOGIN_ID")) {
             angular.element('#reassignModel').modal('hide');
-        }
-        else {
+        } else {
             angular.element('#reassignModel').modal('show');
         }
-
-
     }
 
     queryToFindAssignee() {
         angular.element('#approvalGroupListTab').trigger('click');
-        this.assigneeRowData = {}
+        this.assigneeRowData = {};
         let apprGroup;
         if (this.assigneeFindForm.apprGrp) {
-            apprGroup = this.assigneeFindForm.apprGrp.toUpperCase()
+            apprGroup = this.assigneeFindForm.apprGrp.toUpperCase();
         }
         let params = {
-            isSearchByPerson: this.searchBy == 'person' ? true : false,
-            isSearchByApprGrp: this.searchBy == 'apprGroup' ? true : false,
-            isSearchByCommCode: this.searchBy == 'commCode' ? true : false,
-            isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum' ? true : false,
-            departmentNumber: this.assigneeFindForm.departmentNumber,
-            loginId: this.assigneeFindForm.loginId,
-            apprGrp: apprGroup,
-            description: this.assigneeFindForm.description,
-            firstName: this.assigneeFindForm.firstName,
-            lastName: this.assigneeFindForm.lastName,
-            email: this.assigneeFindForm.email,
-            businessUnit: this.userData.businessUnit,
-            commodityCode: this.assigneeFindForm.commodityCode,
-            title: this.assigneeFindForm.title,
-            endUsePartNum: this.assigneeFindForm.endUsePartNum,
-        }
+            "isSearchByPerson":                this.searchBy == 'person' ? true : false,
+            "isSearchByApprGrp":               this.searchBy == 'apprGroup' ? true : false,
+            "isSearchByCommCode":              this.searchBy == 'commCode' ? true : false,
+            "isSearchByEndUsePartModelNumber": this.searchBy == 'endUsePartOrModelNum' ? true : false,
+            "departmentNumber":                this.assigneeFindForm.departmentNumber,
+            "loginId":                         this.assigneeFindForm.loginId,
+            "apprGrp":                         apprGroup,
+            "description":                     this.assigneeFindForm.description,
+            "firstName":                       this.assigneeFindForm.firstName,
+            "lastName":                        this.assigneeFindForm.lastName,
+            "email":                           this.assigneeFindForm.email,
+            "businessUnit":                    this.userData.businessUnit,
+            "commodityCode":                   this.assigneeFindForm.commodityCode,
+            "title":                           this.assigneeFindForm.title,
+            "endUsePartNum":                   this.assigneeFindForm.endUsePartNum,
+        };
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'loginId' ) {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
-                }
-                else if (viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
+                } else if (viewApprovalGroupOnly || this.searchBy === 'apprGroup') {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.apprGrp ? true : false;
                     });
                 }
-
             }
-        })
+        });
     }
 
     getAssigneeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = []
+        gridConfig.columns = [];
         gridConfig.columns = this.getAssigneeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
-        }
-        gridConfig.height = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -149,11 +142,11 @@ class ReassigneeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
@@ -188,10 +181,10 @@ class ReassigneeFindFormController {
     getAssigneeListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.LOGIN_ID,
-                cellTemplate: (container, options) => {
+                "alignment":    'center',
+                "dataField":    'loginId',
+                "caption":      lang.LOGIN_ID,
+                "cellTemplate": (container, options) => {
                     if (options.data.loginId) {
                         container.append(`${options.data.loginId} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
@@ -199,15 +192,15 @@ class ReassigneeFindFormController {
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'forceLoginIdUse',
-                caption: lang.FORCE_LOGINID_USE,
+                "alignment": 'center',
+                "dataField": 'forceLoginIdUse',
+                "caption":   lang.FORCE_LOGINID_USE,
             },
             {
-                alignment: 'center',
-                dataField: 'apprGrp',
-                caption: lang.APPR_GRP,
-                cellTemplate: (container, options) => {
+                "alignment":    'center',
+                "dataField":    'apprGrp',
+                "caption":      lang.APPR_GRP,
+                "cellTemplate": (container, options) => {
                     if (options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
@@ -215,130 +208,125 @@ class ReassigneeFindFormController {
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'departmentCode',
-                caption: lang.DEPARTMENT_CODE,
+                "alignment": 'center',
+                "dataField": 'departmentCode',
+                "caption":   lang.DEPARTMENT_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'departmentName',
-                caption: lang.DEPARTMENT_NAME,
+                "alignment": 'center',
+                "dataField": 'departmentName',
+                "caption":   lang.DEPARTMENT_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'departmentNumber',
-                caption: lang.DEPARTMENT_NUMBER,
+                "alignment": 'center',
+                "dataField": 'departmentNumber',
+                "caption":   lang.DEPARTMENT_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'modelNumber',
-                caption: lang.MODEL_NUMBER,
+                "alignment": 'center',
+                "dataField": 'modelNumber',
+                "caption":   lang.MODEL_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'commodityCode',
-                caption: lang.COMMODITY_CODE,
+                "alignment": 'center',
+                "dataField": 'commodityCode',
+                "caption":   lang.COMMODITY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'groupName',
-                caption: lang.GRP_NAME,
+                "alignment": 'center',
+                "dataField": 'groupName',
+                "caption":   lang.GRP_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'ncEscalationEmailUser',
-                caption: lang.NC_ESCALATION_EMAIL_USER,
+                "alignment": 'center',
+                "dataField": 'ncEscalationEmailUser',
+                "caption":   lang.NC_ESCALATION_EMAIL_USER,
             },
             {
-                alignment: 'center',
-                dataField: 'firstName',
-                caption: lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'lastName',
-                caption: lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME,
             },
 
             {
-                alignment: 'center',
-                dataField: 'telephone',
-                caption: lang.TELEPHONE_NUMBER,
+                "alignment": 'center',
+                "dataField": 'telephone',
+                "caption":   lang.TELEPHONE_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'email',
-                caption: lang.EMAIL,
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
             },
             {
-                alignment: 'center',
-                dataField: 'titleOccupation',
-                caption: lang.TITLE_OCCUPATION,
+                "alignment": 'center',
+                "dataField": 'titleOccupation',
+                "caption":   lang.TITLE_OCCUPATION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-        ]
+        ];
 
         return columns;
-
     }
 
     reassignCmntOkClick() {
         if (fromModuleScreen == "NC" && parentScope.ncType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
-                return
+                return;
             }
-        }
-        else if (fromModuleScreen == "CH" && parentScope.chType.forceReassignComment == 'T') {
+        } else if (fromModuleScreen == "CH" && parentScope.chType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
-                return
+                return;
             }
-        }
-        else if (fromModuleScreen == "CA" && parentScope.caType.forceReassignComment == 'T') {
+        } else if (fromModuleScreen == "CA" && parentScope.caType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
-                return
+                return;
             }
         }
         if (!this.userData.restrictSupplier && !this.newWhoResp) {
             $("#newAssigneeId").css("border-color", "red");
-            this.errorShow = true
-            return
+            this.errorShow = true;
+            return;
         }
 
         angular.element('#reassignModel').modal('hide');
-        if(this.appGroup && this.appGroup.forceLoginidUse === 'T'){
+        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
             this.getAppIds();
         } else {
             this.reassign();
         }
-
     }
 
-    getAppIds(){
+    getAppIds() {
         let params = {
-            approvalGroup: this.appGroup.approvalGroup,
-            businessUnit: this.userData.businessUnit,
-            module: funcModule,
-            approval: isApproval
-        }
+            "approvalGroup": this.appGroup.approvalGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "module":        funcModule,
+            "approval":      isApproval
+        };
         this.dataService.getApprGroupsIds(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#reassignWarnMess').modal('show');
-            }
-            else {
-                if(data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0){
+            } else {
+                if (data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0) {
                     this.approvalIdsListGridContainer = 'approvalIdsListGridContainer';
                     this.approvalIdsListGridConfig = this.getApprovalIdsListGridConfig();
                     this.approvalIdsListGridData = data.data.approvalGroupRelOverview;
@@ -353,14 +341,14 @@ class ReassigneeFindFormController {
 
     getApprovalIdsListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = []
+        gridConfig.columns = [];
         gridConfig.columns = this.getApprovalIdsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
-        }
-        gridConfig.height = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -371,69 +359,68 @@ class ReassigneeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
     getApprovalIdsListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID,
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID,
             },
             {
-                alignment: 'center',
-                dataField: 'firstname',
-                caption: lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'lastname',
-                caption: lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME,
             },
             {
-                alignment: 'center',
-                dataField: 'personnelTitle',
-                caption: lang.PERSONNEL_TITLE,
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption":   lang.PERSONNEL_TITLE,
             },
             {
-                alignment: 'center',
-                dataField: 'phone',
-                caption: lang.TELEPHONE_NUMBER,
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.TELEPHONE_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'phoneExtension',
-                caption: lang.TELEPHONE_NUMBER_EXTENSION,
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.TELEPHONE_NUMBER_EXTENSION,
             },
             {
-                alignment: 'center',
-                dataField: 'email',
-                caption: lang.EMAIL,
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-        ]
+        ];
 
         return columns;
-
     }
 
-    approvalIdsOkClick(){
+    approvalIdsOkClick() {
         var dataGrid = getGridInstance(this.approvalIdsListGridContainer);
         let assigneeRowData = dataGrid.getSelectedRowsData()[0];
         if (assigneeRowData) {
             angular.element('#approvalIds').modal('hide');
             this.newWhoResp = assigneeRowData.loginid;
-            switch(fromModuleScreen) {
+            switch (fromModuleScreen) {
                 case "NC_APPROVALS":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
                         parentScope.createNCApprovalGroup(this.newWhoResp);
@@ -456,20 +443,17 @@ class ReassigneeFindFormController {
             if (parentScope.userData.restrictSupplier) {
                 if (this.reassignComntText) {
                     this.isNewAssigneeValid = true;
-                }
-                else {
+                } else {
                     this.isNewAssigneeValid = false;
                 }
             } else {
                 if (this.reassignComntText) {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
-                    }
-                    else {
+                    } else {
                         this.isNewAssigneeValid = false;
                     }
-                }
-                else {
+                } else {
                     this.isNewAssigneeValid = true;
                 }
             }
@@ -478,9 +462,9 @@ class ReassigneeFindFormController {
 
     reassignCmntCancelClick() {
         this.reassignComntText = "";
-        this.newWhoResp = ""
+        this.newWhoResp = "";
         this.isNewAssigneeValid = false;
-        this.errorShow = false
+        this.errorShow = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
     }
@@ -499,22 +483,21 @@ class ReassigneeFindFormController {
         let multiResults = [];
         if (assigneeRowData) {
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
-                for(let i = 0; i < rows.length; i++) {
+                for (let i = 0; i < rows.length; i++) {
                     let row = rows[i];
-                    multiResults.push({"approver": row.apprGrp, "businessUnit": row.businessUnit});
+                    multiResults.push({ "approver": row.apprGrp, "businessUnit": row.businessUnit });
                 }
                 this.newWhoResp = assigneeRowData.apprGrp;
-            }
-            else {
-                for(let i = 0; i < rows.length; i++) {
+            } else {
+                for (let i = 0; i < rows.length; i++) {
                     let row = rows[i];
-                    multiResults.push({"approver": row.loginId, "businessUnit": row.businessUnit});
+                    multiResults.push({ "approver": row.loginId, "businessUnit": row.businessUnit });
                 }
                 this.newWhoResp = assigneeRowData.loginId;
             }
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
-                this.errorShow = false
+                this.errorShow = false;
                 if (fromModuleScreen == "AM_IDENTIFICATION") {
                     parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                     angular.element('#findAssigneeModel').modal('hide');
@@ -522,22 +505,19 @@ class ReassigneeFindFormController {
                     let dataGridApp = getGridInstance(this.assigneeListGridContainer);
                     let selectedRows = dataGridApp.getSelectedRowsData();
                     parentScope.approvalGroupFindFormGridClickOK(selectedRows);
-                }
-                else if (parentScope.isCreateApprovalGroup) {
+                } else if (parentScope.isCreateApprovalGroup) {
                     if (fromModuleScreen == "CA_APPROVALS") {
                         parentScope.createCAApprovalGroup(this.newWhoResp);
-                    }
-                    else if (fromModuleScreen == "NC_APPROVALS") {
+                    } else if (fromModuleScreen == "NC_APPROVALS") {
                         parentScope.createNCApprovalGroup(this.newWhoResp);
-                    }
-                    else if (fromModuleScreen == "CH_APPROVALS") {
+                    } else if (fromModuleScreen == "CH_APPROVALS") {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
                 } else if (parentScope.addApprovalGrp) {
                     if (fromModuleScreen == "CA_APPROVALS") {
                         parentScope.createCAApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "NC_APPROVALS") {
-                        if(this.appGroup && this.appGroup.forceLoginidUse === 'T'){
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
                             this.getAppIds();
                         } else {
                             parentScope.createNCApprovalGroup(this.newWhoResp);
@@ -556,27 +536,25 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == 'RI') {
                     parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                     angular.element('#findAssigneeModel').modal('hide');
-                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT') {
+                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
-                } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT" || fromModuleScreen == "DM_ESC"){
+                } else if (fromModuleScreen == "MASS_DOC_REASSIGNMENT" || fromModuleScreen == "DM_ESC") {
                     let assignedToValue = "";
-                    if(assigneeRowData){
-                        if(this.searchBy == "person"){
+                    if (assigneeRowData) {
+                        if (this.searchBy == "person") {
                             assignedToValue = assigneeRowData.loginId;
-                        }
-                        else if(this.searchBy == "apprGroup"){
+                        } else if (this.searchBy == "apprGroup") {
                             assignedToValue = assigneeRowData.apprGrp;
                         }
                     }
                     parentScope.approvalGroupFindFormGridClickOK(assignedToValue);
                     angular.element('#findAssigneeModel').modal('hide');
-                } else if (fromModuleScreen == "DM_DEPT_TO_APPROVAL"){
+                } else if (fromModuleScreen == "DM_DEPT_TO_APPROVAL") {
                     parentScope.approverFindFormGridClickOK(multiResults);
                     angular.element('#findAssigneeModel').modal('hide');
-                }
-                else {
+                } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
                     }
@@ -585,20 +563,18 @@ class ReassigneeFindFormController {
                 }
                 this.clearFieldsForAssigneeFindForm();
             } );
-            
         }
-        
     }
 
     reassign() {
         switch (fromModuleScreen) {
             case "NC":
             case "NC_APPROVALS":
-                parentScope.reassignNc(this.newWhoResp, this.reassignComntText);    
+                parentScope.reassignNc(this.newWhoResp, this.reassignComntText);
                 break;
             case "CH":
             case "CH_APPROVALS":
-                parentScope.reassignCh(this.newWhoResp, this.reassignComntText);    
+                parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
                 break;
             case "NC_TYPE_FIELD":
                 parentScope.reassignNcTypeId(this.newWhoResp, this.reassignComntText);
@@ -633,29 +609,27 @@ class ReassigneeFindFormController {
 
     validateAssignee() {
         let params = {
-            loginId: this.newWhoResp,
-        }
+            "loginId": this.newWhoResp,
+        };
         //check for mixed case, which is instant fail without the need for a server call.
         let msg = this.isSingleCase(this.newWhoResp);
         if (msg) {
             parentScope.warningMessage = msg;
             $("#newAssigneeId").css("border-color", "red");
-            this.isNewAssigneeValid = false
-            this.errorShow = true
+            this.isNewAssigneeValid = false;
+            this.errorShow = true;
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
-
                 if (data.data.message) {
                     parentScope.warningMessage = data.data.message;
                     $("#newAssigneeId").css("border-color", "red");
-                    this.isNewAssigneeValid = false
-                    this.errorShow = true
-                }
-                else {
+                    this.isNewAssigneeValid = false;
+                    this.errorShow = true;
+                } else {
                     $("#newAssigneeId").css("border-color", "");
                     this.appGroup = data.data.appGroup;
-                    this.isNewAssigneeValid = true
-                    this.errorShow = false
+                    this.isNewAssigneeValid = true;
+                    this.errorShow = false;
                 }
             });
         }
@@ -663,9 +637,9 @@ class ReassigneeFindFormController {
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     viewInfoDrilldown(value, caption, type) {
@@ -674,8 +648,8 @@ class ReassigneeFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
@@ -684,7 +658,7 @@ class ReassigneeFindFormController {
 
 export function openReassignModal(parentType, pageScope, fromModule) {
     parentScope = pageScope;
-    fromModuleScreen = fromModule
+    fromModuleScreen = fromModule;
     isApproval = false;
     funcModule = fromModule;
     if (pageScope.userData.restrictSupplier) {
@@ -697,7 +671,7 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             if (pageScope.ncType.reasCmntPrmpt != 'T') {
                 $('#commentSection').hide();
             } else {
-                $('#commentSection').show()
+                $('#commentSection').show();
             }
             break;
         case "NC_TYPE_FIELD":
@@ -707,14 +681,14 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             if (pageScope.caType.reasCmntPrmpt != 'T') {
                 $('#commentSection').hide();
             } else {
-                $('#commentSection').show()
+                $('#commentSection').show();
             }
             break;
         case "CH":
             if (pageScope.chType.reasCmntPrmpt != 'T') {
                 $('#commentSection').hide();
             } else {
-                $('#commentSection').show()
+                $('#commentSection').show();
             }
             break;
         case "AM":
@@ -733,7 +707,7 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     isApproval = true;
-    switch(fromModule) {
+    switch (fromModule) {
         case "NC_APPROVALS":
             funcModule = "NC";
             break;
@@ -745,12 +719,11 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
             break;
     }
     viewApprovalGroupOnly = approvalOnly;
-    if(approvalOnly){
-
+    if (approvalOnly) {
         timeout(()=>{
-                thisScope.searchBy = "apprGroup";
-                thisScope.hideSearchOn = true;
-            }, 0);
+            thisScope.searchBy = "apprGroup";
+            thisScope.hideSearchOn = true;
+        }, 0);
     }
     if (selectionModeMultiple) {
         if (selectionModeMultiple == true) {
@@ -763,7 +736,7 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     }
     $log.info("openPersonApprovalGroupModal: ", fromModule, approvalOnly, multiSelect);
     angular.element('#findAssigneeModel').modal('show');
-    angular.element('#approvalGroupQueryTab').trigger('click');    
+    angular.element('#approvalGroupQueryTab').trigger('click');
 }
 
 export default ReassigneeFindFormController;

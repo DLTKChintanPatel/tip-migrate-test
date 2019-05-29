@@ -1,4 +1,4 @@
-// LINT_TAG 7605E9D59BF02CA469068656B39113EC3E40A34FE35CD14F928F9D2FE92721AD
+// LINT_TAG 31CACCCF5DC68FC4E2C672DD1B4CDB9B9C75441929C160573FB111FCE9FCA56D
 'use strict';
 
 class defaultCalibrationDetailService {
@@ -6,11 +6,11 @@ class defaultCalibrationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -21,8 +21,11 @@ class defaultCalibrationDetailService {
     getIpCommonCriteriaHistory(request) {
         return this.dataService.getIpCommonCriteriaHistory(request).then(result => result.data);
     }
-    getDefaultCalibrationList(req){
+    getDefaultCalibrationList(req) {
         return this.dataService.getSpecificCalibrationList(req).then(result=>result.data);
+    }
+    getSpecificCalibrationHist(request) {
+        return this.dataService.getSpecificCalibrationHist(request).then(result => result.data);
     }
     getListGridColumns ( lang ) {
         let columns = [

@@ -1,6 +1,6 @@
-// LINT_TAG 5EA3619510552364D8935C167FE72BC6C829851541BFD88E2789A8D88BE289A
+// LINT_TAG 75ABA5D658B7CF44C302EBDC24E89F7D0C1EF46FF4A4545C55492579F2D072B1
 'use strict';
-//import $log from 'hlog';
+import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
@@ -13,8 +13,8 @@ class globalProductParametersActivationController extends globalProductParameter
         this.globalProductParametersActivationService = globalProductParametersActivationService;
         this.userData = this.dataService.getUser().getUserData();
         let self = this;
-        
-        if( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn){
+
+        if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             this.getGSetup();
         }
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -29,26 +29,26 @@ class globalProductParametersActivationController extends globalProductParameter
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
         } );
 
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.viewOnly = $stateParams.accessType != "E";
         }
     }
 
     getGSetup() {
         let params = {
-        }
+        };
         this.dataService.getGSetup(params)
             .then(result => {
+                $log.info("getGSetup results: ", result);
                 if (result.data.message) {
                     this.warningMessage = result.data.message;
                     angular.element('#globalActivationWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (result.data.gsetupSn) {
                         this.domain.currentSelectedRecord = result.data;
                     } else {
@@ -59,15 +59,15 @@ class globalProductParametersActivationController extends globalProductParameter
             });
     }
 
-    openLoginIdForm(){
+    openLoginIdForm() {
         angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this,false)
+        openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData){
+    loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
-        if(selectedRowsData && selectedRowsData.length > 0){
-            this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId;
             this.domain.recordIsEdited();
         }
     }
@@ -78,7 +78,6 @@ class globalProductParametersActivationController extends globalProductParameter
             angular.element('#globalActivationWarningModal').modal('show');
         }
     }
-
 }
 
 export default globalProductParametersActivationController;

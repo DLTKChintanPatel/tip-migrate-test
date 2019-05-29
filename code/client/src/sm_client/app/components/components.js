@@ -1,4 +1,4 @@
-// LINT_TAG 9587DFD99693A6F2426AB5069BB606949153B193BBD99FFE7D91F4346C4C1043
+// LINT_TAG 8BA5E94DCA4069427BCEC35104469973DD3E41B0B30E3264CE4EB2B549ACFB51
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -50,7 +50,7 @@ import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
-import './supplierManagement/supplierManagement'
+import './supplierManagement/supplierManagement';
 // import './deviceApproval/deviceApproval'
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
@@ -165,6 +165,7 @@ import './configurationInterface/configurationInterface';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
+import './fracas/fracas';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -325,6 +326,7 @@ export default angular.module('app.components', [
     "app.serialnumassignments",
     "app.traceconfigmassdataentry",
     "app.gagerr",
-    riSkipLotGeneral.name
+    riSkipLotGeneral.name,
+    "app.fracas"
 ])
     .controller('ComponentController', ComponentController);

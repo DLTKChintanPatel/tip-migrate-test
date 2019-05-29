@@ -130,11 +130,15 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
                         <input type="number" class="form-control" ng-model="vm.operationRecord.revision" readonly>    
                     </div>
-                    <div class="col-md-6" style="padding-top: 20px">
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" ng-model="vm.operationRecord.businessUnit" readonly>    
+                    </div>
+                    <div class="col-md-3" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>

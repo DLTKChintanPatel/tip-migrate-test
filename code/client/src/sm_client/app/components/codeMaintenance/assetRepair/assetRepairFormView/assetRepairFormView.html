@@ -2,7 +2,7 @@
     <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                     <input type="text" ng-change="vm.recordEdited()" maxlength="32" class="form-control" ng-model="vm.record.toolNum" ng-disabled="vm.domain.newRecord != true" capitalize="true"><span ng-click="vm.openToolNumberFindForm()" ng-disabled="vm.DisToolNum" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -71,7 +71,7 @@
             </div>
             <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}">{{vm.vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_ASSET_NUMBER}}">{{vm.vari[0].REPLACED_BY_ASSET_NUMBER}}</label>
                         <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true">
                     </div>
                 </div>
@@ -146,6 +146,26 @@
                     </div>
                 </div>
             </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-3">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-3">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-3">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                </div>
             </div>
         </div>
         <div class="row">

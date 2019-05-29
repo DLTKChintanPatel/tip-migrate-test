@@ -1,4 +1,4 @@
-// LINT_TAG 44B804FEC2E614258A8D4689F8C1D03072ED974B21600FBDDE9DCDB2789EB94E
+// LINT_TAG 2FB80D09B197AC49388D1BDF13C3E05AAA20F0B2D1CBEC30619030FD31465625
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -54,8 +54,8 @@ class WorkInstructionController extends ComponentController {
         this.routeCodeMRUValues = this.dataService.getMRUList( 'routeCodeMRU' );
         this.partNumberMRUValues = this.dataService.getMRUList( 'partNumberMRU' );
         this.dataService.getPlanningApprovalTypeList({
-            businessUnit: this.userData.businessUnit,
-            active: true
+            "businessUnit": this.userData.businessUnit,
+            "active":       true
         })
             .then(data => {
                 this.planApprovalTypes = data.data.approvalList
@@ -74,7 +74,6 @@ class WorkInstructionController extends ComponentController {
             } else {
                 return false;
             }
-
         } else {
             if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planNumber) {
                 return true;
@@ -83,7 +82,7 @@ class WorkInstructionController extends ComponentController {
             }
         }
     }
-    
+
     setHeader () {
         // this.domain.workInstructions.header = {};
         switch ( this.domain.workInstructions.queryType ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4D4E471E1015D978B0EED5BFB04736CAB2ECD8197CFFD3417378D27761D1D49C
+// LINT_TAG BF048947763FBB0E4EE79F1D35CD69BC45B830CB20D04861262B1821FB20D5CE
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -18,21 +18,21 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            commRefNum: this.domain.queryData.commRefNum,
-            commDesc: this.domain.queryData.commDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            appliesToCalibration: this.domain.queryData.appliesToCalibration ? this.domain.queryData.appliesToCalibration == true ? "T" : "F" : this.domain.queryData.appliesToCalibration == false ? "F" : null,
-            appliesToPm: this.domain.queryData.appliesToPm ? this.domain.queryData.appliesToPm == true ? "T" : "F" : this.domain.queryData.appliesToPm == false ? "F" : null,
+            "commRefNum":           this.domain.queryData.commRefNum,
+            "commDesc":             this.domain.queryData.commDesc,
+            "status":               this.domain.active == true ? "A" : "I",
+            "businessUnit":         this.userData.businessUnit,
+            "appliesToCalibration": this.domain.queryData.appliesToCalibration ? this.domain.queryData.appliesToCalibration == true ? "T" : "F" : this.domain.queryData.appliesToCalibration == false ? "F" : null,
+            "appliesToPm":          this.domain.queryData.appliesToPm ? this.domain.queryData.appliesToPm == true ? "T" : "F" : this.domain.queryData.appliesToPm == false ? "F" : null,
         };
         this.listProcedureCode( params )
             .then( data => {
@@ -51,8 +51,7 @@ class ProcedureCodeQueryController extends ProcedureCodeController {
     openProcedureFindForm() {
         angular.element('#procedureFindQuery').modal('show');
         openProcedureFindForm(this);
-     }
-
+    }
 
     listProcedureCode( params ) {
         return this.dataService.listProcedureCode(params).then(result => result.data);

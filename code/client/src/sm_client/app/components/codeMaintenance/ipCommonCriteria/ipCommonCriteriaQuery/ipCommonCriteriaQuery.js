@@ -1,4 +1,4 @@
-// LINT_TAG F3716C86ACEC9C7FA3BA19184BF73B5259F7971CCDAA055EB7E7B9EE85F8AC3A
+// LINT_TAG E482C0AE73EB420AC66A03B7087349F35ECA56E2A21E4F13A5ADF24C3AFFDDC
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -15,13 +15,15 @@ import defectLocationFindFormModule from '../../../common/defectLocationFindForm
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 import CommonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+import criteriaClassCodeFindForm from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm';
 
 let IpCommonCriteriaQuery = angular.module( 'ipcommoncriteriaquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     defectLocationFindFormModule.name,
     'loginidfindform',
     'skilllevelfindform',
-    'commoncriteriafindform'
+    'commoncriteriafindform',
+    criteriaClassCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -30,11 +32,11 @@ let IpCommonCriteriaQuery = angular.module( 'ipcommoncriteriaquery', [
             .state( 'app.ipcommoncriteria.ipcommoncriteriaquery', {
                 "url":      '/ipcommoncriteriaquery',
                 "template": '<ipcommoncriteriaquery></ipcommoncriteriaquery>',
-                params: {
-                    accessType : null, 
+                "params":   {
+                    "accessType": null,
                 },
             } );
     } )
-    .directive('ipcommoncriteriaquery', ipCommonCriteriaQueryComponent)
+    .directive('ipcommoncriteriaquery', ipCommonCriteriaQueryComponent);
 
 export default IpCommonCriteriaQuery;

@@ -1,4 +1,4 @@
-// LINT_TAG 947815FB36FDF9D67072E4A93786767200E4A3E2AFFA41D879CA6B33FFD8DBD8
+// LINT_TAG 5CB7E649F970158298102C34E16F1FF53705AA45A988357047B85BA07E1046F1
 /**
  * Base controller class
  */
@@ -26,8 +26,8 @@ class ComponentController {
         this.initialize();
         this.leavingState;
         this.goingToState;
-        this.stateTransitionList = ["app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail"];
-        this.stateToList = ["app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery"];
+        this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
+        this.stateToList = [ "app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
         this.selectBoxInstance = {}; //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -85,11 +85,6 @@ class ComponentController {
                 }
             }
         };
-
-        //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
-        $('#auditTrailGrid').on('shown.bs.collapse', '.panel', function (e) {
-            self.refreshGrids();
-        });
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
@@ -216,48 +211,48 @@ class ComponentController {
         this.config = {
             "columns": {
                 "alignment": {
-                    "right": "right",
-                    "left": "left",
-                    "center": "center",
+                    "right":     "right",
+                    "left":      "left",
+                    "center":    "center",
                     "undefined": undefined
                 },
                 "dataType": {
-                    "string": "string",
-                    "number": "number",
-                    "date": "date",
+                    "string":  "string",
+                    "number":  "number",
+                    "date":    "date",
                     "boolean": "boolean"
                 },
                 "format": {
-                    "currency": "currency",
-                    "fixedPoint": "fixedPoint",
-                    "percent": "percent",
-                    "decimal": "decimal",
-                    "exponential": "exponential",
-                    "largeNumber": "largeNumber",
-                    "thousands": "thousands",
-                    "millions": "millions",
-                    "billions": "billions",
-                    "trillions": "trillions",
-                    "longDate": "longDate",
-                    "longTime": "longTime",
-                    "monthAndDay": "monthAndDay",
-                    "monthAndYear": "monthAndYear",
+                    "currency":       "currency",
+                    "fixedPoint":     "fixedPoint",
+                    "percent":        "percent",
+                    "decimal":        "decimal",
+                    "exponential":    "exponential",
+                    "largeNumber":    "largeNumber",
+                    "thousands":      "thousands",
+                    "millions":       "millions",
+                    "billions":       "billions",
+                    "trillions":      "trillions",
+                    "longDate":       "longDate",
+                    "longTime":       "longTime",
+                    "monthAndDay":    "monthAndDay",
+                    "monthAndYear":   "monthAndYear",
                     "quarterAndYear": "quarterAndYear",
-                    "shortDate": "shortDate",
-                    "shortTime": "shortTime",
-                    "millisecond": "millisecond",
-                    "day": "day",
-                    "month": "month",
-                    "quarter": "quarter",
-                    "year": "year"
+                    "shortDate":      "shortDate",
+                    "shortTime":      "shortTime",
+                    "millisecond":    "millisecond",
+                    "day":            "day",
+                    "month":          "month",
+                    "quarter":        "quarter",
+                    "year":           "year"
                 }
             },
             "summaryType": {
-                "sum": "sum",
-                "min": "min",
-                "max": "max",
-                "avg": "avg",
-                "count": "count",
+                "sum":    "sum",
+                "min":    "min",
+                "max":    "max",
+                "avg":    "avg",
+                "count":  "count",
                 "custom": "custom"
             }
         };
@@ -326,10 +321,9 @@ class ComponentController {
         settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
         settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
         settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
-        if(!settings.businessUnit){
+        if (!settings.businessUnit) {
             settings.businessUnit = userData.businessUnit;
         }
-
     }
     /**
      * Simple getter method for the USER instance
@@ -447,15 +441,15 @@ class ComponentController {
                     i.validationType = 'O';
                     updateType(self);
                 }
-                if(i.forceRequired) {
+                if (i.forceRequired) {
                     i.forceRequired = false;
                     updateType(self);
                 }
-                if(i.isLocked) {
+                if (i.isLocked) {
                     i.isLocked = false;
                     updateType(self);
                 }
-            })
+            });
             receiving = false;
         }
         return receiving;
@@ -886,12 +880,12 @@ class ComponentController {
         self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
             if (!result.data.message && result.data.success) {
                 let newConfig = {
-                    "configName": self.selectedGridLayoutConfig[gridContainer].configName,
+                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
                     "gUserSettingsPk": result.data.gUserSettingsPk,
-                    "isPublic": self.selectedGridLayoutConfig[gridContainer].isPublic,
-                    "ldata": gridSetting,
-                    "canEdit": self.selectedGridLayoutConfig[gridContainer].canEdit,
-                    "securityGroups": securityGroups
+                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
+                    "ldata":           gridSetting,
+                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
+                    "securityGroups":  securityGroups
                 };
                 //Update the map with changed configuration
                 delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
@@ -908,7 +902,7 @@ class ComponentController {
                 if (!found) {
                     self.gridConfigList[gridContainer].push({
                         "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-                        "text": self.selectedGridLayoutConfig[gridContainer].configName
+                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
                     });
                     //Update the selectbox datasource
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
@@ -1048,7 +1042,7 @@ class ComponentController {
             $log.error('Select record to view audit trail.');
             return;
         }
-        if(typeof moduleParam === 'number'){
+        if (typeof moduleParam === 'number') {
             moduleParam.toString();
         }
 
@@ -1060,6 +1054,12 @@ class ComponentController {
             this.initAuditTrailGridConfigs();
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
+            setTimeout(() => {
+                for (let i = 0; i < this.allAuditTrails.length; i++) {
+                    getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
+                }
+                MYSCOPE.get(this).$apply();
+            }, 0);
         });
     }
 
@@ -1069,8 +1069,8 @@ class ComponentController {
         }
         let params = {
             "businessUnit": businessUnit,
-            "moduleName": moduleName,
-            "moduleParam": moduleParam
+            "moduleName":   moduleName,
+            "moduleParam":  moduleParam
         };
         return this.dataService.getAuditTrail(params).then(data => {
             $log.info("showAllAuditTrails data: ", data);
@@ -1087,13 +1087,18 @@ class ComponentController {
             }
             angular.element('#auditTrailGrid').modal('show');
             this.allAuditTrails = response.auditTrailRecords;
+            //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
+            $('#auditTrailGrid').on('shown.bs.collapse', '.panel', (e) => {
+                this.refreshGrids();
+            });
         });
     }
 
     initAuditTrailGridHeader() {
         this.auditTrailGridHeaders = {};
+        this.auditTrailGridHeaderStrings = {};
         for (let i = 0; i < this.allAuditTrails.length; i++) {
-            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName;
+            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName.toUpperCase();
         }
     }
 
@@ -1127,15 +1132,15 @@ class ComponentController {
             for (let x = 0; x < self.auditTrailMemoAttach[i].length; x++) {
                 self.auditTrailMemoAttach[i][x].memoText = "";
                 self.auditTrailMemoAttach[i][x].attachmentSettings = {
-                    "isViewOnly": true,
-                    "moduleType": self.auditTrailModule,
+                    "isViewOnly":          true,
+                    "moduleType":          self.auditTrailModule,
                     "canInsertAttachment": false,
-                    "maxAttachmentSize": 0,
-                    "allowProprietary": false,
-                    "canShowProprietary": false,
-                    "businessUnit": "",
-                    "attachmentGrp": 0,
-                    "viewingDoc": false
+                    "maxAttachmentSize":   0,
+                    "allowProprietary":    false,
+                    "canShowProprietary":  false,
+                    "businessUnit":        "",
+                    "attachmentGrp":       0,
+                    "viewingDoc":          false
                 };
             }
         }
@@ -1149,6 +1154,13 @@ class ComponentController {
                 let gridInstance = getGridInstance(self.auditTrailGridContainers[i]);
                 gridInstance.refresh();
             }
+            setTimeout(() => {
+                for (let i = 0; i < self.allAuditTrails.length; i++) {
+                    let gridInstance = getGridInstance('auditContainer' + this.allAuditTrails[i].tableName);
+                    gridInstance.updateDimensions();
+                }
+                MYSCOPE.get(this).$apply();
+            }, 100);
         }
     }
 
@@ -1195,9 +1207,9 @@ class ComponentController {
         } else {
             let params = {
                 "businessUnit": businessUnit,
-                "moduleType": this.auditTrailModule,
-                "rStatus": 'A',
-                "mtsn": value
+                "moduleType":   this.auditTrailModule,
+                "rStatus":      'A',
+                "mtsn":         value
             };
             this.dataService.getMemoText(params).then(res => {
                 if (res.data.message) {
@@ -1228,8 +1240,8 @@ class ComponentController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
@@ -1237,19 +1249,19 @@ class ComponentController {
 
     getDefaultHtmlEditorConfig() {
         let editorConfig = {
-            height: 500,
-            valueType: 'html',
-            toolbar: {
-                items: [
+            "height":    500,
+            "valueType": 'html',
+            "toolbar":   {
+                "items": [
                     "undo",
                     "redo",
                     "separator",
                     {
-                        formatName: "size",
-                        formatValues: ["8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt"] },
+                        "formatName":   "size",
+                        "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
                     {
-                        formatName: "font",
-                        formatValues: ["Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana"]
+                        "formatName":   "font",
+                        "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                     },
                     "separator",
                     "bold",
@@ -1263,8 +1275,8 @@ class ComponentController {
                     "alignJustify",
                     "separator",
                     {
-                        formatName: "header",
-                        formatValues: [1, 2, 3, 4, 5, false]
+                        "formatName":   "header",
+                        "formatValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
                     // "orderedList",
@@ -1281,15 +1293,15 @@ class ComponentController {
                     // "blockquote"
                 ]
             }
-        }
+        };
         return editorConfig;
     }
 
     createGUserSettingsDTO(settingType, genericName, specificName) {
         let dto = {
-            "loginId": this.userData.loginId,
-            "settingType": settingType,
-            "genericName": genericName,
+            "loginId":      this.userData.loginId,
+            "settingType":  settingType,
+            "genericName":  genericName,
             "specificName": specificName
         };
         return dto;
@@ -1331,17 +1343,16 @@ class ComponentController {
     handleAdminUIPaneOpenClose(parentId, panShowHide) {
         $("#openCloseAdminPaneAnchor").click(function () {
             if (panShowHide) {
-                panShowHide = false
+                panShowHide = false;
                 $("#" + parentId).css("width", "100%");
-            }
-            else {
-                panShowHide = true
+            } else {
+                panShowHide = true;
                 $("#" + parentId).css("width", "100%").css("width", "-=240px");
             }
-        })
+        });
     }
 
-    parentRecordChanged(){
+    parentRecordChanged() {
         MYSCOPE.get(this).$broadcast('RECORD_CHANGED');
     }
 
@@ -1355,7 +1366,7 @@ class ComponentController {
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
-        if(memoText){
+        if (memoText) {
             let htmlText = memoText;
             $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
@@ -1364,8 +1375,7 @@ class ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-        }
-        else{
+        } else {
             return memoText;
         }
     }
@@ -1386,10 +1396,10 @@ class ComponentController {
     }
 
     checkStockRoom(userData) {
-        if(!userData) {
+        if (!userData) {
             userData = this.dataService.getUser().getUserData();
         }
-        if(userData.gtData && !userData.gtData.gtAccessMap) {
+        if (userData.gtData && !userData.gtData.gtAccessMap) {
             this.$state.go('app.dashboard');
         }
     }

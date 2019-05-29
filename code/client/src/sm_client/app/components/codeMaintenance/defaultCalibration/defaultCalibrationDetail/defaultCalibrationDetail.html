@@ -10,7 +10,7 @@
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" ng-model="vm.critRecord.critDesc" class="form-control"
-                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" />
+                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off"/>
             </div>
             <div class="col-md-6">
                 <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label>
@@ -173,8 +173,8 @@
                             </div>
                             <div class="col-sm-4">
                                 <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                                <button class="btn btn-primary ng-binding" ng-click="vm.openIpCommonCriteriaHistory()">{{
-                                    vm.vari[0].VIEW_HISTORY }}</button>
+                                <button class="btn btn-primary ng-binding" ng-click="vm.openDefaultCalibrationHistory()">{{
+                                    vm.vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
                     </div>
@@ -418,7 +418,7 @@
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                     <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'" class="form-control" 
-                                    ng-class="{'required-field': vm.drawRedBorder}" />
+                                    ng-class="{'required-field': vm.drawRedBorder}" autocomplete="off"/>
                                     <!-- ng-class="{'required-field': vm.drawRedBorder}" readonly /> -->
                                 </div>
                             </div>
@@ -469,7 +469,7 @@
                     <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span ng-show="vm.element.isRequired" class="required">*</span>
                     <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                    <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
+                    <div id="instructionsMemo" ng-model="vm.critRecord.instText" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px"></div>
                 </div>
             </div>
             <!-- <div class="row">
@@ -506,14 +506,13 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].COMMON_CRITERIA_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].DEFAULT_CRITERIA_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tipgrid gridcontainer="vm.specificCalibrationHistoryListGridContainer" gridconfig="vm.specificCalibrationHistoryListGridConfig"
-                            results="vm.specificCalibrationHistoryList" gridcanedit="false" stategenericname="vm.specificCalibrationHistoryListGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.specificCalibrationHistoryListGridContainer]"
+                        <tipgrid gridcontainer="vm.defaultCalibrationListGridContainer" gridconfig="vm.specificCalibrationHistoryListGridConfig"
+                            results="vm.specificCalibrationHistoryList" gridcanedit="false" stategenericname="vm.defaultCalibrationHistoryListGenericName"
                             lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
                             deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
                         </tipgrid>

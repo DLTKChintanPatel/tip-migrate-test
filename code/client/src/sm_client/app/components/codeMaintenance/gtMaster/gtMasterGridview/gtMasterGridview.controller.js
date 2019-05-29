@@ -1,16 +1,16 @@
-// LINT_TAG 3245889BF8067E0A4812EA9B869C69524AB88D61555D63C9FAA8EEAAD9BEB259
+// LINT_TAG 8C7E9C615E530E2CEBF4FF58F102237B9AC0DD2C39469064DA9F2070F1C5C983
 'use strict';
 import $log from 'hlog';
-import GTMasterController from '../gtMaster.controller'
+import GTMasterController from '../gtMaster.controller';
 import GridController from './../../../grid/grid.controller';
 import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class GTMasterGridViewController extends GTMasterController {
     constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
+        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -25,17 +25,17 @@ class GTMasterGridViewController extends GTMasterController {
         this.gridListConfig = this.getListGridConfigs(this);
 
         this.queryArg = {
-            queryType: 'GT_MS',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadGTMasterData,
-            autoLoad: true,
-            ctx: this
+            "queryType":    'GT_MS',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadGTMasterData,
+            "autoLoad":     true,
+            "ctx":          this
         };
 
         let self = this;
 
-        this.routingListGridData = []
+        this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
@@ -51,7 +51,6 @@ class GTMasterGridViewController extends GTMasterController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
-
     }
 
     queryGtMaster(params) {
@@ -72,8 +71,8 @@ class GTMasterGridViewController extends GTMasterController {
             "mode": 'row'
         };
         gridConfig.selection = {
-            mode: 'multiple'
-        }
+            "mode": 'multiple'
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
@@ -98,7 +97,6 @@ class GTMasterGridViewController extends GTMasterController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-
                 self.navToListTab();
             } else {
                 // let params={
@@ -128,11 +126,11 @@ class GTMasterGridViewController extends GTMasterController {
         };
         return gridConfig;
     }
-    getgtMasterRevisiomHistory(req){
-        return this.dataService.getgtMasterRevisiomHistory(req).then(result=>result.data)
+    getgtMasterRevisiomHistory(req) {
+        return this.dataService.getgtMasterRevisiomHistory(req).then(result=>result.data);
     }
-    navToListTab(){
-        this.$state.go('app.gtmaster.gtmasteridentification'); 
+    navToListTab() {
+        this.$state.go('app.gtmaster.gtmasteridentification');
     }
 
     loadGTMasterData(params) {
@@ -158,7 +156,6 @@ class GTMasterGridViewController extends GTMasterController {
         }
     }
 
-
     loadGTAssetTransData(params) {
         params.type = this.userData.gtData.gtype;
         params.skippable = this.userData.gtData.stockRoom;
@@ -166,488 +163,487 @@ class GTMasterGridViewController extends GTMasterController {
         this.dataService.queryGtAssetTrans(params).then( result => {
             $log.info("queryGtAssetTrans result: ", result);
             let data = result.data;
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTMasterQuery').modal('show');
+                angular.element('#warningMessGTMasterQuery').modal('show');
             } else {
                 this.domain.viewTransactionListGridData = data.records;
             }
         });
     }
 
-
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumRev',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'toolNumRev',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY_NAME
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'stockRoom',
-                caption: lang.STOCK_ROOM
+                "alignment": 'center',
+                "dataField": 'stockRoom',
+                "caption":   lang.STOCK_ROOM
             },
             {
-                alignment: 'center',
-                dataField: 'gtype',
-                caption: lang.TOOL_TYPE
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "caption":   lang.TOOL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.CATEGORY_CODE
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.CATEGORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'gaugeIdentity',
-                caption: lang.TOOL_IDENTITY
+                "alignment": 'center',
+                "dataField": 'gaugeIdentity',
+                "caption":   lang.TOOL_IDENTITY
             },
             {
-                alignment: 'center',
-                dataField: 'certificateNum',
-                caption: lang.CERTIFICATE_NO
+                "alignment": 'center',
+                "dataField": 'certificateNum',
+                "caption":   lang.CERTIFICATE_NO
             },
             {
-                alignment: 'center',
-                dataField: 'lastActivityDate',
-                caption: lang.DATE_LAST_ACTIVE,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'lastActivityDate',
+                "caption":   lang.DATE_LAST_ACTIVE,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'location',
-                caption: lang.STOCK_ROOM_LOCATION
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.STOCK_ROOM_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.MANUFACTURER
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.MANUFACTURER
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturerSn',
-                caption: lang.MANUFACTURER_SERIAL_NO
+                "alignment": 'center',
+                "dataField": 'manufacturerSn',
+                "caption":   lang.MANUFACTURER_SERIAL_NO
             },
             {
-                alignment: 'center',
-                dataField: 'frequency',
-                caption: lang.CURRENT_FREQUENCY
+                "alignment": 'center',
+                "dataField": 'frequency',
+                "caption":   lang.CURRENT_FREQUENCY
             },
             {
-                alignment: 'center',
-                dataField: 'frequencyType',
-                caption: lang.FREQUENCY_TYPE
+                "alignment": 'center',
+                "dataField": 'frequencyType',
+                "caption":   lang.FREQUENCY_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.PROCEDURE_CODE
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.PROCEDURE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'lastCalDate',
-                caption: lang.DATE_LAST_CALIBRATION,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'lastCalDate',
+                "caption":   lang.DATE_LAST_CALIBRATION,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'calDueDate',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'calDueDate',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'totalNumUses',
-                caption: lang.TOTAL_USES_TO_DATE
+                "alignment": 'center',
+                "dataField": 'totalNumUses',
+                "caption":   lang.TOTAL_USES_TO_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'calUses',
-                caption: lang.USES_SINCE_LAST_CALIBRATION_INSPECTION
+                "alignment": 'center',
+                "dataField": 'calUses',
+                "caption":   lang.USES_SINCE_LAST_CALIBRATION_INSPECTION
             },
             {
-                alignment: 'center',
-                dataField: 'calIntOrExt',
-                caption: lang.CALIBRATE_INTERNAL_EXTERNAL
+                "alignment": 'center',
+                "dataField": 'calIntOrExt',
+                "caption":   lang.CALIBRATE_INTERNAL_EXTERNAL
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.STANDARD_TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.STANDARD_TOOL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'gtStatusCode',
-                caption: lang.TOOL_STATUS
+                "alignment": 'center',
+                "dataField": 'gtStatusCode',
+                "caption":   lang.TOOL_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'statusCodeLogin',
-                caption: lang.STATUS_REVISED_BY
+                "alignment": 'center',
+                "dataField": 'statusCodeLogin',
+                "caption":   lang.STATUS_REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'statusCodeLogin',
-                caption: lang.STATUS_REVISED_BY_NAME
+                "alignment": 'center',
+                "dataField": 'statusCodeLogin',
+                "caption":   lang.STATUS_REVISED_BY_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'statusCodeDate',
-                caption: lang.DATE_STATUS_REVISED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'statusCodeDate',
+                "caption":   lang.DATE_STATUS_REVISED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'cmsNumber',
-                caption: lang.CMS_NUMBER
+                "alignment": 'center',
+                "dataField": 'cmsNumber',
+                "caption":   lang.CMS_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'locationCmnts',
-                caption: lang.LOCATION_COMMENTS
+                "alignment": 'center',
+                "dataField": 'locationCmnts',
+                "caption":   lang.LOCATION_COMMENTS
             },
             {
-                alignment: 'center',
-                dataField: 'environmentNum',
-                caption: lang.ENVIRONMENT_NO
+                "alignment": 'center',
+                "dataField": 'environmentNum',
+                "caption":   lang.ENVIRONMENT_NO
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumCost',
-                caption: lang.TOOL_NUMBER_COST
+                "alignment": 'center',
+                "dataField": 'toolNumCost',
+                "caption":   lang.TOOL_NUMBER_COST
             },
             {
-                alignment: 'center',
-                dataField: 'lastCalBy',
-                caption: lang.LAST_CALIBRATED_BY
+                "alignment": 'center',
+                "dataField": 'lastCalBy',
+                "caption":   lang.LAST_CALIBRATED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'delinqNoticeSent',
-                caption: lang.DELINQUENCY_NOTICE_SENT
+                "alignment": 'center',
+                "dataField": 'delinqNoticeSent',
+                "caption":   lang.DELINQUENCY_NOTICE_SENT
             },
             {
-                alignment: 'center',
-                dataField: 'delinqNoticeDate',
-                caption: lang.DATE_DELINQUENCY_NOTICE_SENT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'delinqNoticeDate',
+                "caption":   lang.DATE_DELINQUENCY_NOTICE_SENT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'purchaseDate',
-                caption: lang.DATE_PURCHASED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'purchaseDate',
+                "caption":   lang.DATE_PURCHASED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'modelNum',
-                caption: lang.MODEL_NO
+                "alignment": 'center',
+                "dataField": 'modelNum',
+                "caption":   lang.MODEL_NO
             },
             {
-                alignment: 'center',
-                dataField: 'rangeNum',
-                caption: lang.RANGE
+                "alignment": 'center',
+                "dataField": 'rangeNum',
+                "caption":   lang.RANGE
             },
             {
-                alignment: 'center',
-                dataField: 'accuracy',
-                caption: lang.ACCURACY
+                "alignment": 'center',
+                "dataField": 'accuracy',
+                "caption":   lang.ACCURACY
             },
             {
-                alignment: 'center',
-                dataField: 'subdivided',
-                caption: lang.SUB_DIVIDED
+                "alignment": 'center',
+                "dataField": 'subdivided',
+                "caption":   lang.SUB_DIVIDED
             },
             {
-                alignment: 'center',
-                dataField: 'wearTolerrance',
-                caption: lang.WEAR_TOLERANCE
+                "alignment": 'center',
+                "dataField": 'wearTolerrance',
+                "caption":   lang.WEAR_TOLERANCE
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'fixedAssetNumber',
-                caption: lang.FIXED_ASSET_NUMBER
+                "alignment": 'center',
+                "dataField": 'fixedAssetNumber',
+                "caption":   lang.FIXED_ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.PO_LINE_NUMBER
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.PO_LINE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'fedSupplyCode',
-                caption: lang.FEDERAL_SUPPLY_CODE
+                "alignment": 'center',
+                "dataField": 'fedSupplyCode',
+                "caption":   lang.FEDERAL_SUPPLY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'fedSupplyClass',
-                caption: lang.FEDERAL_SUPPLY_CLASSIFICATION
+                "alignment": 'center',
+                "dataField": 'fedSupplyClass',
+                "caption":   lang.FEDERAL_SUPPLY_CLASSIFICATION
             },
             {
-                alignment: 'center',
-                dataField: '"natoStockroomNumber": ',
-                caption: lang.N_STOCK_NUMBER
+                "alignment": 'center',
+                "dataField": '"natoStockroomNumber": ',
+                "caption":   lang.N_STOCK_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'owningContract',
-                caption: lang.OWINING_CONTRACT
+                "alignment": 'center',
+                "dataField": 'owningContract',
+                "caption":   lang.OWINING_CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'contractAuthDoc',
-                caption: lang.CONTRACT_AUTHORIZING_DOCUMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'contractAuthDoc',
+                "caption":   lang.CONTRACT_AUTHORIZING_DOCUMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'contractAuthDate',
-                caption: lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'contractAuthDate',
+                "caption":   lang.CONTRACT_DATE_OF_AUTHORIZING_DOCUMENT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'contractPostDate',
-                caption: lang.DATE_CONTRACT_POSTED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'contractPostDate',
+                "caption":   lang.DATE_CONTRACT_POSTED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'invDate',
-                caption: lang.DATE_OF_INVENTORY,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'invDate',
+                "caption":   lang.DATE_OF_INVENTORY,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'invRefDoc',
-                caption: lang.INVENTORY_AUTHORIZING_DOCUMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'invRefDoc',
+                "caption":   lang.INVENTORY_AUTHORIZING_DOCUMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'invRefDocDate',
-                caption: lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'invRefDocDate',
+                "caption":   lang.INVENTORY_DATE_OF_AUTHORIZING_DOCUMENT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'invPostDate',
-                caption: lang.DATE_INVENTORY_POSTED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'invPostDate',
+                "caption":   lang.DATE_INVENTORY_POSTED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'toolClass',
-                caption: lang.TOOL_CLASSIFICATION
+                "alignment": 'center',
+                "dataField": 'toolClass',
+                "caption":   lang.TOOL_CLASSIFICATION
             },
             {
-                alignment: 'center',
-                dataField: 'unitOfMeasure',
-                caption: lang.UNIT_OF_MEASURE
+                "alignment": 'center',
+                "dataField": 'unitOfMeasure',
+                "caption":   lang.UNIT_OF_MEASURE
             },
             {
-                alignment: 'center',
-                dataField: 'toolQuantity',
-                caption: lang.QUANTITY
+                "alignment": 'center',
+                "dataField": 'toolQuantity',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'loantype',
-                caption: lang.UK_MD_LOAN_TYPE
+                "alignment": 'center',
+                "dataField": 'loantype',
+                "caption":   lang.UK_MD_LOAN_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'toolLimitationCode',
-                caption: lang.TOOL_LIMITATION_CODE
+                "alignment": 'center',
+                "dataField": 'toolLimitationCode',
+                "caption":   lang.TOOL_LIMITATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'owningDepartment',
-                caption: lang.OWNING_DEPARTMENT
+                "alignment": 'center',
+                "dataField": 'owningDepartment',
+                "caption":   lang.OWNING_DEPARTMENT
             },
             {
-                alignment: 'center',
-                dataField: 'location',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateService',
-                caption: lang.PLACED_IN_SERVICE
+                "alignment": 'center',
+                "dataField": 'dateService',
+                "caption":   lang.PLACED_IN_SERVICE
             },
             {
-                alignment: 'center',
-                dataField: 'vnumber',
-                caption: lang.CALIBRATION_SUPPLIER
+                "alignment": 'center',
+                "dataField": 'vnumber',
+                "caption":   lang.CALIBRATION_SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'custodian',
-                caption: lang.CUSTODIAN
+                "alignment": 'center',
+                "dataField": 'custodian',
+                "caption":   lang.CUSTODIAN
             },
             {
-                alignment: 'center',
-                dataField: 'calibrationCost',
-                caption: lang.CALIBRATION_COST
+                "alignment": 'center',
+                "dataField": 'calibrationCost',
+                "caption":   lang.CALIBRATION_COST
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.USE_AS_TEST_STATION
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.USE_AS_TEST_STATION
             },
             {
-                alignment: 'center',
-                dataField: 'testStationNum',
-                caption: lang.TEST_STATION_NO
+                "alignment": 'center',
+                "dataField": 'testStationNum',
+                "caption":   lang.TEST_STATION_NO
             },
             {
-                alignment: 'center',
-                dataField: 'invPostDate',
-                caption: lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
+                "alignment": 'center',
+                "dataField": 'invPostDate',
+                "caption":   lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
             },
             {
-                alignment: 'center',
-                dataField: 'dueDate',
-                caption: lang.DATE_OF_EXPECTED_RETURN,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "caption":   lang.DATE_OF_EXPECTED_RETURN,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'freqChangeDate',
-                caption: lang.DATE_FREQUENCY_CHANGED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'freqChangeDate',
+                "caption":   lang.DATE_FREQUENCY_CHANGED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'toolFamily',
-                caption: lang.TOOL_FAMILY
+                "alignment": 'center',
+                "dataField": 'toolFamily',
+                "caption":   lang.TOOL_FAMILY
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumDesc',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.ASSET_NUMBER_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'recalcCalDue',
-                caption: lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'recalcCalDue',
+                "caption":   lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'recalcCalStatusDate',
-                caption: lang.RECALCULATED_CALIBRATION_STATUS_DATE
+                "alignment": 'center',
+                "dataField": 'recalcCalStatusDate',
+                "caption":   lang.RECALCULATED_CALIBRATION_STATUS_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'passFail',
-                caption: lang.PASS_OR_FAIL
+                "alignment": 'center',
+                "dataField": 'passFail',
+                "caption":   lang.PASS_OR_FAIL
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PRIMARY_LOCATION_CONTACT
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PRIMARY_LOCATION_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.SECONDARY_LOCATION_CONTACT
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.SECONDARY_LOCATION_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.ALTERNATE_LOCATION_CONTACT
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.ALTERNATE_LOCATION_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'toolNum',
-                caption: lang.TOOL_NUMBER
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.ASSET_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.PRIMARY_STOCKROOM_LOCATION_CONTACT
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.PRIMARY_STOCKROOM_LOCATION_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'category',
-                caption: lang.SECONDARY_STOCKROOM_LOCATION_CONTACT
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang.SECONDARY_STOCKROOM_LOCATION_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'otherStockroomNumber',
-                caption: lang.ALTER_STOCKROOM_LOCATION_CONTACT
+                "alignment": 'center',
+                "dataField": 'otherStockroomNumber',
+                "caption":   lang.ALTER_STOCKROOM_LOCATION_CONTACT
             },
             {
-                alignment: 'center',
-                dataField: 'toolCriticalityCode',
-                caption: lang.TOOL_CRITICALITY_CODE
+                "alignment": 'center',
+                "dataField": 'toolCriticalityCode',
+                "caption":   lang.TOOL_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'priority',
-                caption: lang.PRIORITY
+                "alignment": 'center',
+                "dataField": 'priority',
+                "caption":   lang.PRIORITY
             },
             {
-                alignment: 'center',
-                dataField: 'associatedTo',
-                caption: lang.USED_ON
+                "alignment": 'center',
+                "dataField": 'associatedTo',
+                "caption":   lang.USED_ON
             }
-        ]
+        ];
         return columns;
     }
 
-    openGtMassUpdateModal(){
+    openGtMassUpdateModal() {
         if (this.selectedGtMasters && this.selectedGtMasters.length) {
             angular.element("#gtMasterMassUpdateModal").modal('show');
         }
@@ -655,24 +651,24 @@ class GTMasterGridViewController extends GTMasterController {
 
     massUpdateClickOk() {
         let params = {
-            selectedGtMasters: this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
+            "selectedGtMasters": this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
                 return {
-                    toolNum: gtMasters.toolNum,
-                    businessUnit: gtMasters.businessUnit
-                }
+                    "toolNum":      gtMasters.toolNum,
+                    "businessUnit": gtMasters.businessUnit
+                };
             }) : [],
-            owningContract: this.massUpdateOwningContract,
-            contractAuthDoc: this.massUpdateContractAuthDoc,
-            contractAuthDate: this.massUpdateContractAuthDate,
-            owningOrganization: this.massUpdateOwningOrganization,
-            location: this.massUpdateLocation,
-            partNumber: this.massUpdatePartNumber,
-            owningContractClean: this.owningContractClean ? true : false,
-            contractAuthDocClean: this.contractAuthDocClean ? true : false,
-            dateAuthDocClean: this.dateAuthDocClean ? true : false,
-            customerClean: this.customerClean ? true : false,
-            stockRoomLocationClean: this.stockRoomLocationClean ? true : false,
-            partNumClean: this.partNumClean ? true : false,
+            "owningContract":         this.massUpdateOwningContract,
+            "contractAuthDoc":        this.massUpdateContractAuthDoc,
+            "contractAuthDate":       this.massUpdateContractAuthDate,
+            "owningOrganization":     this.massUpdateOwningOrganization,
+            "location":               this.massUpdateLocation,
+            "partNumber":             this.massUpdatePartNumber,
+            "owningContractClean":    this.owningContractClean ? true : false,
+            "contractAuthDocClean":   this.contractAuthDocClean ? true : false,
+            "dateAuthDocClean":       this.dateAuthDocClean ? true : false,
+            "customerClean":          this.customerClean ? true : false,
+            "stockRoomLocationClean": this.stockRoomLocationClean ? true : false,
+            "partNumClean":           this.partNumClean ? true : false,
 
         };
 
@@ -700,14 +696,14 @@ class GTMasterGridViewController extends GTMasterController {
             }
         }).catch(err => {
             this.clearMassUpdate();
-        })
+        });
     }
 
     massUpdateGtMaster(params) {
         return this.dataService.massUpdateGtMaster(params).then(result => result.data);
     }
 
-    clearMassUpdate(){
+    clearMassUpdate() {
         this.massUpdateOwningContract = null;
         this.massUpdateContractAuthDoc = null;
         this.massUpdateContractAuthDate = null;
@@ -750,7 +746,6 @@ class GTMasterGridViewController extends GTMasterController {
         angular.element('#partNumberQuery').modal('hide');
         this.massUpdatePartNumber = selectedRow[0].partNumber;
     }
-
 }
 
 export default GTMasterGridViewController;

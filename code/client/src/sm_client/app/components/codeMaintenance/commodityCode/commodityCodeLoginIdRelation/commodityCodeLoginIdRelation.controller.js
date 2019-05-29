@@ -85,7 +85,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -107,7 +107,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                 return;
             }
             $.each( columns, ( index, col ) => {
-                if(col.dataField === 'loginId'){
+                if (col.dataField === 'loginId') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.loginId) {
                             container.append(`${options.data.loginId} `);
@@ -129,7 +129,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             }
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!self.domain.recordEditing) {
+            if (!self.domain.recordEditing) {
                 self.selectedRelationKey = e.key;
                 self.domain.recordIsEdited();
             }
@@ -137,11 +137,11 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             e.component.selectRowsByIndexes(e.rowIndex);
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (!self.domain.recordEdited) {
-                let key = e.selectedRowKeys.length > 0? e.selectedRowKeys[0] : null;
+                let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 self.selectedRelationKey = key;
             }
         };
@@ -150,7 +150,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             self.domain.saveDataDisable = true;
             self.selectedRelationKey = null;
             self.deleteRelation(e.data);
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.commodityCodeLoginIdRelationListGridContainer, self.commodityCodeLoginIdRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.commodityCodeLoginIdRelationListGridContainer, self.commodityCodeLoginIdRelationListGenericName, self.commodityCodeLoginIdRelationListGridConfig, self.vari[0], self.qyeryButton );
@@ -167,8 +167,8 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         }
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum ) {
             let params = {
-                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.listCommodityCodeLoginIdRelations( params ).then( data =>{
                 if ( data.message ) {
@@ -186,19 +186,19 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         }
     }
 
-    openLoginIdFindForm(rowIndex){
+    openLoginIdFindForm(rowIndex) {
         let grid = getGridInstance(this.commodityCodeLoginIdRelationListGridContainer);
         let loginIdKey = grid.getKeyByRowIndex(rowIndex);
-        if(!this.domain.recordEdited || loginIdKey == this.selectedRelationKey) {
+        if (!this.domain.recordEdited || loginIdKey == this.selectedRelationKey) {
             this.loginIdKey = loginIdKey;
-            angular.element("#loginIdQuery").modal("show")
+            angular.element("#loginIdQuery").modal("show");
             openLoginIdFindForm(this);
         }
     }
 
-    loginIdFindFormGridClickOK(selectedRow){
+    loginIdFindFormGridClickOK(selectedRow) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRow && selectedRow[0].loginId){
+        if (selectedRow && selectedRow[0].loginId) {
             let grid = getGridInstance(this.commodityCodeLoginIdRelationListGridContainer);
             let rows = grid.getVisibleRows();
             rows[grid.getRowIndexByKey(this.loginIdKey)].data.loginId = selectedRow[0].loginId;
@@ -206,12 +206,12 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
     }
 
     createNewRelation () {
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commRefNum) {
             let entry = {
-                commRefNum: this.domain.currentSelectedRecord.commRefNum,
-                loginId: '',
-                businessUnit: this.userData.businessUnit
-            }
+                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
+                "loginId":      '',
+                "businessUnit": this.userData.businessUnit
+            };
             this.commodityCodeLoginIdRelationListData.push(entry);
             this.selectedRelationKey = entry;
             this.newRelation = true;
@@ -224,7 +224,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             let dataGrid = getGridInstance(this.commodityCodeLoginIdRelationListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
-                    businessUnit: this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.getLoginIdList(params).then(data => {
                     if (data.message) {
@@ -232,34 +232,34 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                         angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
                     } else {
                         let found = false;
-                        for(let loginIdEntry of data.loginIdList) {
-                            if(loginIdEntry.loginId === keyData.loginId) {
+                        for (let loginIdEntry of data.loginIdList) {
+                            if (loginIdEntry.loginId === keyData.loginId) {
                                 let count = 0;
-                                for(let relation of this.commodityCodeLoginIdRelationListData) {
-                                    if(relation.loginId === keyData.loginId) {
+                                for (let relation of this.commodityCodeLoginIdRelationListData) {
+                                    if (relation.loginId === keyData.loginId) {
                                         count++;
                                     }
                                 }
-                                if(count === 1) {
+                                if (count === 1) {
                                     this.saveData();
                                 } else if (count > 1) {
                                     this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_RELATION;
                                     let clickOkAction = () => {
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "loginId");
-                                    }
+                                    };
                                     angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
                                 }
                                 found = true;
                                 break;
                             }
                         }
-                        if(!found) {
+                        if (!found) {
                             this.warningMessage = this.vari[0].INVALID_LOGINID;
                             let clickOkAction = () => {
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "loginId");
-                            }
+                            };
                             angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
                         }
                     }
@@ -273,20 +273,20 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             let dataGrid = getGridInstance(this.commodityCodeLoginIdRelationListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
-                    "isNew": this.newRelation,
-                    "isUpdate": !this.newRelation,
-                    "isDelete": false,
-                    "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                    "gcommCodeToLoginRelPk" : keyData.gcommCodeToLoginRelPk,
-                    "loginId": keyData.loginId,
-                    "businessUnit": this.userData.businessUnit
+                    "isNew":                 this.newRelation,
+                    "isUpdate":              !this.newRelation,
+                    "isDelete":              false,
+                    "commRefNum":            this.domain.currentSelectedRecord.commRefNum,
+                    "gcommCodeToLoginRelPk": keyData.gcommCodeToLoginRelPk,
+                    "loginId":               keyData.loginId,
+                    "businessUnit":          this.userData.businessUnit
                 };
                 this.saveUpdateCommodityCodeLoginIdRelation(params).then(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
                     } else {
-                        for(let field of Object.getOwnPropertyNames(data.relation)) {
+                        for (let field of Object.getOwnPropertyNames(data.relation)) {
                             keyData[field] = data.relation[field];
                         }
                         this.originalLoginIdRelationData = angular.copy(this.commodityCodeLoginIdRelationListData);
@@ -298,6 +298,11 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                 });
             });
         }
+    }
+
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#cmLogIdWarningDelete').modal('show');
     }
 
     triggerDeleteRelation () {
@@ -318,11 +323,11 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
     deleteRelation (record) {
         if (!this.domain.recordEdited) {
             let params = {
-                "isNew": false,
-                "isUpdate": false,
-                "isDelete": true,
-                "commRefNum": this.domain.currentSelectedRecord.commRefNum,
-                "loginId": record.loginId,
+                "isNew":        false,
+                "isUpdate":     false,
+                "isDelete":     true,
+                "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
+                "loginId":      record.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.saveUpdateCommodityCodeLoginIdRelation(params).then(data => {
@@ -351,72 +356,72 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
     warningModalOkClick() {
         let action = this.clickOkAction;
         this.clickOkAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
-    listCommodityCodeLoginIdRelations(params){
+    listCommodityCodeLoginIdRelations(params) {
         return this.dataService.listCommodityCodeLoginIdRelations(params).then(result => result.data);
     }
 
-    saveUpdateCommodityCodeLoginIdRelation(params){
+    saveUpdateCommodityCodeLoginIdRelation(params) {
         return this.dataService.saveUpdateCommodityCodeLoginIdRelation(params).then(result => result.data);
     }
 
     getLoginIdList(params) {
         return this.dataService.getLoginIdList(params).then(result => result.data);
     }
-    
+
     getCommodityCodeLoginIdRelationGridColumns(lang) {
         let columns = [
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.LOGIN_ID
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'loginId',
+                "caption":      lang.LOGIN_ID
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'firstName',
-                caption: lang.FIRST_NAME,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'lastName',
-                caption: lang.LAST_NAME,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'phoneNumber',
-                caption: lang.TELEPHONE_NUMBER,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'phoneNumber',
+                "caption":      lang.TELEPHONE_NUMBER,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'departmentNumber',
-                caption: lang.DEPARTMENT_NUMBER,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'departmentNumber',
+                "caption":      lang.DEPARTMENT_NUMBER,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'title',
-                caption: lang.TITLE_OCCUPATION,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'title',
+                "caption":      lang.TITLE_OCCUPATION,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

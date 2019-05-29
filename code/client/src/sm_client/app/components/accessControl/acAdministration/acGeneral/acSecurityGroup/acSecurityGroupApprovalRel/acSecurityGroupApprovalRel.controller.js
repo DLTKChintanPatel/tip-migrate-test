@@ -1,4 +1,4 @@
-// LINT_TAG A4C88E265B69FCF7987D5B2B42CF3B54D39342B63862B1C3E1E4AA0E0915215B
+// LINT_TAG F03D25E9FF0083FAC0DB5E69BF50EF57BC4E9CFEDEFD998D1FFF3D353F4FD6A4
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -26,7 +26,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
 
         // if (this.domain.secGrpToApprRelationGridData && this.domain.secGrpToApprRelationGridData.length > 0) {
         //     this.secGrpToApprRelationGridData = this.domain.secGrpToApprRelationGridData;
-        // } else 
+        // } else
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToApprRelationGridData();
         }
@@ -41,7 +41,6 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
 
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
@@ -62,17 +61,16 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
 
     loadSecGrpToApprRelationGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+        };
         this.dataService.getSecGrpToApprRelList(params)
             .then(data => {
                 $log.info('secGrpToApprRelationGridData: ', data);
                 if (data.data.message) {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     if (data.data.securityGrpToApprRelList) {
                         this.secGrpToApprRelationGridData = data.data.securityGrpToApprRelList;
                     } else {
@@ -88,10 +86,10 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            gsecToApprGrpPk: 0
-        }
+            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":    this.userData.businessUnit,
+            "gsecToApprGrpPk": 0
+        };
         this.secGrpToApprRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToApprRelationGridData.length - 1;
         this.selectedRelation = this.secGrpToApprRelationGridData[this.selectedRelationIndex];
@@ -104,7 +102,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
             });
@@ -117,9 +115,9 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
     deleteRelation() {
         let params = {
             "secGrpToApprRelList": [],
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit" : this.userData.businessUnit,
-            "isDeleting" : true
+            "securityGroup":       this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":        this.userData.businessUnit,
+            "isDeleting":          true
         };
         params.secGrpToApprRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToApprRel(params).then(data => {
@@ -149,8 +147,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         let data = [];
         let param = {
             "gsecToApprGrpPk": 0,
-            "approvalGroup":  this.selectedRelation.approvalGroup ? this.selectedRelation.approvalGroup.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "approvalGroup":   this.selectedRelation.approvalGroup ? this.selectedRelation.approvalGroup.toUpperCase() : null,
+            "businessUnit":    this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFindForm) {
@@ -188,7 +186,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -215,7 +213,6 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -236,8 +233,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -269,8 +265,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
+                            "type":    "required",
+                            "message": self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
                         },
                     ];
                 }
@@ -289,25 +285,23 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             }
         };
 
-
         return gridConfig;
     }
 
     //Find Form Start
     openApprovalGroupFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToApprRelationGridData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
-        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true, this.multiSelectFindForm);
     }
 
     openApprovalGroupFindFormToInsertMultiple() {
         // angular.element('#locationQuery').modal('show');
         this.multiSelectFindForm = true;
-        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true, this.multiSelectFindForm);
     }
 
     approvalGroupClickOk(data) {
@@ -340,15 +334,15 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
 
         let params = {
             "secGrpToApprRelList": [],
-            "securityGroup": null,
-            "businessUnit": this.userData.businessUnit
+            "securityGroup":       null,
+            "businessUnit":        this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].approvalGroup){
+            if (data[i].approvalGroup) {
                 var exists = false;
                 for (var j = 0; j < this.secGrpToApprRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectFindForm && this.gridDataCopyBeforeInserting[j].approvalGroup && (this.gridDataCopyBeforeInserting[j].approvalGroup == data[i].approvalGroup)) {
                         exists = true;
                         break;
@@ -356,35 +350,32 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var secGrpToApprRel = {
                         "gsecToApprGrpPk": this.oldRecord.gsecToApprGrpPk ? this.oldRecord.gsecToApprGrpPk : 0,
-                        "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-                        "approvalGroup": data[i].approvalGroup,
-                        "businessUnit": data[i].businessUnit,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.frmtDateDetailedToDate(this.getCurrentDate(), true)
+                        "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
+                        "approvalGroup":   data[i].approvalGroup,
+                        "businessUnit":    data[i].businessUnit,
+                        "whoModified":     this.userData.loginId,
+                        "dateModified":    this.frmtDateDetailedToDate(this.getCurrentDate(), true)
                     };
                     params.secGrpToApprRelList.push(secGrpToApprRel);
                     params.isDeleting = false;
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_APPROVAL_REL_EXIST
+                    let warningMessage = this.vari[0].DUPLICATE_APPROVAL_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToApprGrpPk == 0) {
-                        this.setParamOnError();    
+                        this.setParamOnError();
                     } else {
                         this.multiSelectFindForm = false;
                     }
-    
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-
-            }else{
+            } else {
                 let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                var exists = true;
+                exists = true;
                 this.setParamOnError();
             }
         }
@@ -401,7 +392,6 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                         let warningMessage = result.data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-
                 } else {
                     if (this.multiSelectFindForm) {
                         this.relationDataEdited = false;
@@ -415,7 +405,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

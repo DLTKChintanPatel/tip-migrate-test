@@ -1,4 +1,4 @@
-// LINT_TAG 60516256F3B8E54340F70AB54D4F73E1C841CFCA74F8A6F299D7812C75BA9A6
+// LINT_TAG 1D8DCD241BA153A892B0285C46E3696B0D26F8BD9468874A47022322BB8D26EF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,6 +23,10 @@ import  openOperationFindForm  from '../../common/operationFindForm/operationFin
 import  openWorkCenterFindForm  from '../../common/workCenterFind/workCenterFind';
 import  openDepartmentFindForm  from '../../common/departmentFindForm/departmentFindForm';
 import  openProcessFindForm  from '../../common/processCodeFindForm/processCodeFindForm';
+import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
+import skillLevelFindForm from '../../common/skillLevelFindForm/skillLevelFindForm';
+import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
+import repairOrderFindForm from '../../common/repairOrderFindForm/repairOrderFindForm';
 
 import 'angular-ui-sortable';
 
@@ -30,9 +34,10 @@ let workInstructionQuery = angular.module('workinstructionquery', [
     'ui.router',
     'ui.bootstrap',
     openWorkOrderFindForm.name, openPartNumberFindForm.name, openProjectFindForm.name,
-    openContractFindForm.name, openProductGroupFindForm.name, openProductSubGroupFindForm.name, 
+    openContractFindForm.name, openProductGroupFindForm.name, openProductSubGroupFindForm.name,
     openCustomerFindForm.name, openRouteCodeFindForm.name, openNcNumberFindForm.name, openOperationFindForm.name,
-    openWorkCenterFindForm.name, openDepartmentFindForm.name, openProcessFindForm.name,
+    openWorkCenterFindForm.name, openDepartmentFindForm.name, openProcessFindForm.name, assetNumberFindForm.name,
+    skillLevelFindForm.name, loginIdFindForm.name, repairOrderFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -40,14 +45,13 @@ let workInstructionQuery = angular.module('workinstructionquery', [
         $stateProvider
             .state('app.workinstruction.workinstructionquery', {
                 //abstract: true,
-                url: '/workinstructionquery',
-                template: '<workinstructionquery></workinstructionquery>',
-                params: {
-                    accessType : null, 
-                    data: null,
+                "url":      '/workinstructionquery',
+                "template": '<workinstructionquery></workinstructionquery>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('workinstructionquery', workInstructionQueryComponent)
-.factory('workinstructionqueryservice', workInstructionQueryService.factory);
+    .directive('workinstructionquery', workInstructionQueryComponent)
+    .factory('workinstructionqueryservice', workInstructionQueryService.factory);
 export default workInstructionQuery;

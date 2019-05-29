@@ -1,4 +1,4 @@
-// LINT_TAG 6435376B362C8C9F3F663ED2F1DC357AD02B28F12DF256C7251C41FF0007FB99
+// LINT_TAG 56B9C89BBF7712D6029E7FBDA1966FF329946E8693068BCB011E82DFB86B4202
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -6,7 +6,7 @@ import $log from 'hlog';
 
 class mdRoutingController extends masterDataController {
     constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( 'mdRouting', dataService, mdroutingdomain, mdroutingservice,$state, $stateParams, $q, $scope, $timeout );
+        super( 'mdRouting', dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
         // this.$stateParams = $stateParams;
@@ -42,102 +42,90 @@ class mdRoutingController extends masterDataController {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
+                //Do nothing
             }
         }
 
-        if(!this.$state.previousState.name.includes("app.masterdata.mdrouting")){
+        if (!this.$state.previousState.name.includes("app.masterdata.mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
     }
 
-    getRouteCodeData(routeData,onClick){
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            routeCode: routeData.routeCode,
-            alternate: routeData.alternate,
-            routingSequenceId: routeData.routingSequenceId,
-            routeRev: routeData.routeRev,
-            routeNumber: routeData.routeNumber,
-            rStatus: this.domain.active ? "A" : "I"
-        }
-         this.dataService.getRoutingData(params)
-             .then(data => {
-                 $log.info('routingList: ', data);
-                 if (data.data.message) {
-                     this.warningMessage = data.data.message;
-                     angular.element('#generalRoutingWarningModal').modal('show');
-                 }
-                 else{
-                     this.domain.routingData = data.data;
-                     this.setScreenViewOnly(this.domain.routingData.routeCode);
-                     if(onClick){
-                        this.navigateToRouteTab();
-                     }else{
-                        this.Scope.$broadcast('ROUTING_CHANGED'); 
-                     }
-                     
-                 }
-             });
-    }
-
-    setScreenViewOnly(routeRecord) {
-        if(this.userData.menuAccessMap.SFEtsWORouting834
-            && this.userData.menuAccessMap.SFEtsWORouting834.accessType == "E"
-            && routeRecord
-            && !routeRecord.planNumber){
-                this.domain.screenIsViewOnly = false;
-            } else {
-                this.domain.screenIsViewOnly = true;
+    getRouteCodeData(routeData, onClick) {
+        if ( routeData ) {
+            let params = {
+                "businessUnit":      this.userData.businessUnit,
+                "routeCode":         routeData.routeCode,
+                "alternate":         routeData.alternate,
+                "routingSequenceId": routeData.routingSequenceId,
+                "routeRev":          routeData.routeRev,
+                "routeNumber":       routeData.routeNumber,
+                "rStatus":           this.domain.active ? "A" : "I"
+            };
+            this.dataService.getRoutingData(params)
+                .then(data => {
+                    $log.info('routingList: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#generalRoutingWarningModal').modal('show');
+                    } else {
+                        this.domain.routingData = data.data;
+                        this.setScreenViewOnly(this.domain.routingData.routeCode);
+                        if (onClick) {
+                            this.navigateToRouteTab();
+                        } else {
+                            this.Scope.$broadcast('ROUTING_CHANGED');
+                        }
+                    }
+                });
         }
     }
 
-    navigateToListTab(){
-        this.$state.go('app.masterdata.mdrouting.mdroutinglist'); 
+    navigateToListTab() {
+        this.$state.go('app.masterdata.mdrouting.mdroutinglist');
     }
 
-    navigateToRouteTab(){
-        this.$state.go('app.masterdata.mdrouting.mdroutingroute'); 
+    navigateToRouteTab() {
+        this.$state.go('app.masterdata.mdrouting.mdroutingroute');
     }
 
     //navigation
     prevRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1 && this.domain.selectedRoutingIndex > 0) {
             this.domain.selectedRoutingIndex--;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
-            this.getRouteCodeData(this.domain.selectedRouting) 
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
+            this.getRouteCodeData(this.domain.selectedRouting);
         }
     }
 
     nextRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1 && this.domain.selectedRoutingIndex < this.domain.routingList.length - 1) {
             this.domain.selectedRoutingIndex++;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
-            this.getRouteCodeData(this.domain.selectedRouting) 
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
+            this.getRouteCodeData(this.domain.selectedRouting);
         }
-
     }
 
     firstRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1) {
             this.domain.selectedRoutingIndex = 0;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
-            this.getRouteCodeData(this.domain.selectedRouting) 
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
+            this.getRouteCodeData(this.domain.selectedRouting);
         }
-
     }
 
     lastRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1) {
             this.domain.selectedRoutingIndex = this.domain.routingList.length - 1;
-            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
-            this.getRouteCodeData(this.domain.selectedRouting) 
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
+            this.getRouteCodeData(this.domain.selectedRouting);
         }
     }
 
     allowFirst() {
         let result = (this.domain.selectedRoutingIndex > 0 ? true : false);
-        if(this.domain.recordEdited == true){
+        if (this.domain.recordEdited == true) {
             result = false;
         }
         return result;
@@ -145,7 +133,7 @@ class mdRoutingController extends masterDataController {
 
     allowPrev() {
         let result = (this.domain.selectedRoutingIndex > 0 ? true : false);
-        if(this.domain.recordEdited == true){
+        if (this.domain.recordEdited == true) {
             result = false;
         }
         return result;
@@ -155,10 +143,10 @@ class mdRoutingController extends masterDataController {
         let result = false;
         if ( this.domain.routingList ) {
             result = (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
-            if(this.domain.recordEdited == true){
+            if (this.domain.recordEdited == true) {
                 result = false;
             }
-        } 
+        }
         return result;
     }
 
@@ -166,49 +154,48 @@ class mdRoutingController extends masterDataController {
         let result = false;
         if ( this.domain.routingList ) {
             result = (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
-            if(this.domain.recordEdited == true){
+            if (this.domain.recordEdited == true) {
                 result = false;
             }
-        } 
+        }
         return result;
     }
 
-    allowCreate(){
+    allowCreate() {
         let result = true;
-        if(!this.userData.menuAccessMap.SFEtsWORouting834 
+        if (!this.userData.menuAccessMap.SFEtsWORouting834
             || this.userData.menuAccessMap.SFEtsWORouting834.accessType != "E"
-            || this.domain.recordEdited == true 
-            || this.domain.active == false){
+            || this.domain.recordEdited == true
+            || this.domain.active == false) {
             result = false;
         }
         return result;
     }
 
-    allowDelete(){
+    allowDelete() {
         let result = true;
-        if(this.domain.recordEdited == true || this.domain.active == false){
+        if (this.domain.recordEdited == true || this.domain.active == false) {
             result = false;
         }
         return result;
     }
 
-    allowCopy(){
+    allowCopy() {
         let result = false;
-        if(this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode && this.domain.active != false){
+        if (this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode && this.domain.active != false) {
             result = true;
         }
         return result;
     }
 
-    validateNewRouteCodeData(){
+    validateNewRouteCodeData() {
         let warningMessage = "";
-        if(!this.newRouteCode || !this.newRouteCode.trim()){
+        if (!this.newRouteCode || !this.newRouteCode.trim()) {
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE;
-        }
-        else if(!this.newRouteCodeNumber){
+        } else if (!this.newRouteCodeNumber) {
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
         }
-        if(warningMessage){
+        if (warningMessage) {
             this.warningMessage = warningMessage;
             angular.element("#generalRoutingWarningModal").modal("show");
             return false;
@@ -216,30 +203,30 @@ class mdRoutingController extends masterDataController {
         return true;
     }
 
-    copyRouting(){
-        if(this.validateNewRouteCodeData()){
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.selectedRouting = null;
-        this.copyRoute.routeRev = 1;
-        this.copyRoute.whoModified = this.userData.loginId;
-        this.copyRoute.routingSequenceId = 0;
-        this.copyRoute.routeCode = this.newRouteCode;
-        this.copyRoute.routeNumber = this.newRouteCodeNumber;
-        this.copyRoute.routeDesc = this.newRouteCodeDesc;
-        // this.domain.routingData.routeCode.routeRev = 1;
-        // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
-        // this.domain.routingData.routeCode.routingSequenceId = 0;
-        // this.domain.routingData.routeCode.routeCode = this.newRouteCode;
-        // this.domain.routingData.routeCode.routeNumber = this.newRouteCodeNumber;
-        // this.domain.routingData.routeCode.routeDesc = this.newRouteCodeDesc;
-        //this.Scope.$broadcast('ROUTING_CREATE');
-        //this.navigateToRouteTab()
-        this.saveCopy();
-    }
+    copyRouting() {
+        if (this.validateNewRouteCodeData()) {
+            this.domain.newRecord = true;
+            this.domain.recordEdited = true;
+            this.domain.selectedRouting = null;
+            this.copyRoute.routeRev = 1;
+            this.copyRoute.whoModified = this.userData.loginId;
+            this.copyRoute.routingSequenceId = 0;
+            this.copyRoute.routeCode = this.newRouteCode;
+            this.copyRoute.routeNumber = this.newRouteCodeNumber;
+            this.copyRoute.routeDesc = this.newRouteCodeDesc;
+            // this.domain.routingData.routeCode.routeRev = 1;
+            // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
+            // this.domain.routingData.routeCode.routingSequenceId = 0;
+            // this.domain.routingData.routeCode.routeCode = this.newRouteCode;
+            // this.domain.routingData.routeCode.routeNumber = this.newRouteCodeNumber;
+            // this.domain.routingData.routeCode.routeDesc = this.newRouteCodeDesc;
+            //this.Scope.$broadcast('ROUTING_CREATE');
+            //this.navigateToRouteTab()
+            this.saveCopy();
+        }
     }
 
-    openCopyRouting(){
+    openCopyRouting() {
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
@@ -281,34 +268,34 @@ class mdRoutingController extends masterDataController {
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
                     angular.element('#copyRouteCodeModal').modal('hide');
-                    this.Scope.$broadcast('ROUTING_CHANGED'); 
+                    this.Scope.$broadcast('ROUTING_CHANGED');
                 }
             } );
     }
 
-    createRouting(){
+    createRouting() {
         this.domain.selectedRouting = null;
         this.domain.routingData = [];
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.routingData.routeCode = {
-            routeRev: 1,
-            whoModified: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            workOrder: "N/A",
-            supersedePrev: "F",
-            routingSequenceId: 0,
-            routeType: "S",
-            routeReleased: "T",
-            routeNumber: 1,
-            planApprovalStatus: "APPROVED"
-        }
+            "routeRev":           1,
+            "whoModified":        this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "workOrder":          "N/A",
+            "supersedePrev":      "F",
+            "routingSequenceId":  0,
+            "routeType":          "S",
+            "routeReleased":      "T",
+            "routeNumber":        1,
+            "planApprovalStatus": "APPROVED"
+        };
         this.setScreenViewOnly(this.domain.routingData.routeCode);
         this.Scope.$broadcast('ROUTING_CREATE');
     }
 
-    requestSave(){
-        if(this.domain.newRecord) {
+    requestSave() {
+        if (this.domain.newRecord) {
             this.saveRouting();
         } else {
             this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
@@ -317,54 +304,52 @@ class mdRoutingController extends masterDataController {
         }
     }
 
-    requestDelete(){
+    requestDelete() {
         this.warningMessage = this.vari[0].DELETE_ROUTING;
         this.continueModelGen = this.deleteRouting;
         angular.element('#yesRoutingWarningModal').modal('show');
     }
 
-    modelYes(){
+    modelYes() {
         this.continueModelGen();
     }
 
-
-    saveRouting(){
+    saveRouting() {
         this.Scope.$broadcast('ROUTING_SAVE');
     }
 
-    deleteRouting(){
+    deleteRouting() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            routeCode: this.domain.selectedRouting.routeCode,
-            routeRev: this.domain.selectedRouting.routeRev,
-            alternate: this.domain.selectedRouting.alternate,
-            routingSequenceId: this.domain.selectedRouting.routingSequenceId,
-        }
-         this.dataService.deleteRoutingData(params)
-             .then(data => {
-                 $log.info('routingList: ', data);
-                 if (data.data.message) {
-                     this.warningMessage = data.data.message;
-                     angular.element('#generalRoutingWarningModal').modal('show');
-                 }
-                 else{
-                    this.domain.routingList.splice(this.domain.selectedRoutingIndex,1);
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         this.domain.selectedRouting.routeCode,
+            "routeRev":          this.domain.selectedRouting.routeRev,
+            "alternate":         this.domain.selectedRouting.alternate,
+            "routingSequenceId": this.domain.selectedRouting.routingSequenceId,
+        };
+        this.dataService.deleteRoutingData(params)
+            .then(data => {
+                $log.info('routingList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalRoutingWarningModal').modal('show');
+                } else {
+                    this.domain.routingList.splice(this.domain.selectedRoutingIndex, 1);
                     this.domain.selectedRouting = null;
                     this.domain.selectedRoutingIndex = null;
                     this.domain.routingData = [];
                     this.navigateToListTab();
-                 }
-             });
+                }
+            });
     }
 
-    cancelRouting(){
+    cancelRouting() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
         this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
     }
 
-    openAuditHistory(){
+    openAuditHistory() {
         this.historyRouteCodeGridData = [];
         this.historyRouteCodeGridContainer = 'historyRouteCodeGridContainer';
         this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
@@ -374,22 +359,21 @@ class mdRoutingController extends masterDataController {
         this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
 
         let params = {
-            businessUnit: this.userData.businessUnit,
-            routeCode: this.domain.selectedRouting.routeCode,
-            routingSequenceId: this.domain.selectedRouting.routingSequenceId,
-        }
-         this.dataService.getRoutingAuditList(params)
-             .then(data => {
-                 $log.info('routingList: ', data);
-                 if (data.data.message) {
-                     this.warningMessage = data.data.message;
-                     angular.element('#generalRoutingWarningModal').modal('show');
-                 }
-                 else{
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         this.domain.selectedRouting.routeCode,
+            "routingSequenceId": this.domain.selectedRouting.routingSequenceId,
+        };
+        this.dataService.getRoutingAuditList(params)
+            .then(data => {
+                $log.info('routingList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalRoutingWarningModal').modal('show');
+                } else {
                     this.historyRouteCodeGridData = data.data.routeCodeList;
                     angular.element('#auditModal').modal('show');
-                 }
-             });
+                }
+            });
     }
 
     getHistoryRouteCodeGridConfig (self) {
@@ -398,22 +382,20 @@ class mdRoutingController extends masterDataController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
-            }else{
-
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
-            if(e.selectedRowsData.length > 0){
-                this.getRouteCodeAuditData(e.selectedRowsData[0])
+            $log.info( 'onSelectionChanged', e );
+            if (e.selectedRowsData.length > 0) {
+                this.getRouteCodeAuditData(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );  
+            $log.info( 'onRowClick', e );
         };
         return gridConfig;
     }
@@ -425,290 +407,289 @@ class mdRoutingController extends masterDataController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );            
+            $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );  
+            $log.info( 'onRowClick', e );
         };
         return gridConfig;
     }
 
-    getRouteCodeAuditData(routeData){
+    getRouteCodeAuditData(routeData) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            routeCode: routeData.routeCode,
-            routeRev: routeData.routeRev,
-            alternate: routeData.alternate,
-            rStatus: routeData.rstatus,
-            routingSequenceId: routeData.routingSequenceId,
-        }
-         this.dataService.getRoutingData(params)
-             .then(data => {
-                 $log.info('routingList: ', data);
-                 if (data.data.message) {
-                     this.warningMessage = data.data.message;
-                     angular.element('#generalRoutingWarningModal').modal('show');
-                 }
-                 else{
-                    this.historyOpStepsGridData = data.data.operationSteps; 
-                 }
-             });
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         routeData.routeCode,
+            "routeRev":          routeData.routeRev,
+            "alternate":         routeData.alternate,
+            "rStatus":           routeData.rstatus,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routeNumber":       routeData.routeNumber
+        };
+        this.dataService.getRoutingData(params)
+            .then(data => {
+                $log.info('routingList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalRoutingWarningModal').modal('show');
+                } else {
+                    this.historyOpStepsGridData = data.data.operationSteps;
+                }
+            });
     }
 
-    getHistoryRouteCodeColumns(lang){
+    getHistoryRouteCodeColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'routeCode',
-               caption: lang.ROUTE_CODE
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'routeDesc',
-               caption: lang.DESCRIPTION
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'routeRev',
-               caption: lang.ROUTING_REVISION
-           },
-           {
-                alignment: 'center',
-                dataField: 'routeReleased',
-                caption: lang.ROUTING_RELEASED
+            {
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption":   lang.ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'mrpRouteRev',
-                caption: lang.MRP_REVISION
+                "alignment": 'center',
+                "dataField": 'routeDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'routeType',
-                caption: lang.ROUTING_TYPE
+                "alignment": 'center',
+                "dataField": 'routeRev',
+                "caption":   lang.ROUTING_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'alternate',
-                caption: lang.ALTERNATE
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORG
+                "alignment": 'center',
+                "dataField": 'mrpRouteRev',
+                "caption":   lang.MRP_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'routingSequenceId',
-                caption: lang.ROUTE_SEQ_ID
+                "alignment": 'center',
+                "dataField": 'routeType',
+                "caption":   lang.ROUTING_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'origRouteCode',
-                caption: lang.ORIGINAL_ROUTE_CODE
+                "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   lang.ALTERNATE
             },
             {
-                alignment: 'center',
-                dataField: 'supersedePrev',
-                caption: lang.SUPERSEDE_PREVIOUS_REVISIONS
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORG
             },
             {
-                alignment: 'center',
-                dataField: 'ncnumber',
-                caption: lang.NC_NUMBER
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption":   lang.ROUTE_SEQ_ID
             },
             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: lang.NCSN
+                "alignment": 'center',
+                "dataField": 'origRouteCode',
+                "caption":   lang.ORIGINAL_ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: lang.NC_LETTER
+                "alignment": 'center',
+                "dataField": 'supersedePrev',
+                "caption":   lang.SUPERSEDE_PREVIOUS_REVISIONS
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.LINE_NUMBER
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NC_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "caption":   lang.NCSN
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.NC_LETTER
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER
             },
-       ];
-       return columns;
-   }
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+        ];
+        return columns;
+    }
 
-   getHistoryOpStepsColumns(lang){
+    getHistoryOpStepsColumns(lang) {
         let columns = [
-        {            
-           alignment: 'center', 
-           dataField: 'stepOrder',
-           caption: lang.STEP_ORDER
-       }, 
-       {            
-            alignment: 'center', 
-            dataField: 'stepOrderDesc',
-            caption: lang.STEP_ORDER_DESCRIPTION
-        },
-        {            
-            alignment: 'center', 
-            dataField: 'stepOrderSub',
-            caption: lang.SUB_STEP_ORDER
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'operationCode',
-            caption: lang.OPERATION_CODE
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'launchExternalType',
-            caption: lang.OPERATION_METHOD
-        },
-        {            
-            alignment: 'center',   
-            dataField: 'opControlInspection',
-            caption: lang.INSPECTION, 
-            dataType: 'boolean',
-            calculateCellValue: function (data) {
-                let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
-                return cellvalue;
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
-        },
-        {            
-            alignment: 'center',   
-            dataField: 'opControlManufacturing',
-            caption: lang.MANUFACTURING,
-            dataType: 'boolean',
-            calculateCellValue: function (data) {
-                let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
-                return cellvalue;
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang.STEP_ORDER_DESCRIPTION
             },
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'opControlOsp',
-            caption: lang.OSP,
-            dataType: 'boolean',
-            calculateCellValue: function (data) {
-                let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
-                return cellvalue;
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
             },
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'deptCode',
-            caption: lang.DEPARTMENT_CODE
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'workCenter',
-            caption: lang.WORK_CENTER
-        },
-        {            
-            alignment: 'center',
-            dataField: 'reworkStep', 
-            caption: lang.REWORK_STEP,
-            dataType: 'boolean',
-            calculateCellValue: function (data) {
-                let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
-                return cellvalue;
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'reworkType',
-            caption: lang.REWORK_TYPE
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'operationHours',
-            caption: lang.OPERATION_HOURS
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'altOperation',
-            caption: lang.ALTERNATE_OPERATION
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'priorityOverrideType',
-            caption: lang.PRIORITY_OVERRIDE_TYPE
-        },
-        {            
-            alignment: 'center',
-            dataField: 'opcodeRevision',
-            caption: lang.OPERATION_CODE_REVISION,
-            allowEditing: false,
-            cssClass:     'readonly'
-        },
-        {            
-            alignment: 'center',
-            dataField: 'fromHost',
-            caption: lang.FROM_HOST,
-            dataType: 'boolean',
-            calculateCellValue: function (data) {
-                let cellvalue = (data.fromHost == 'T' || data.fromHost == true)? true: false;
-                return cellvalue;
+            {
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption":   lang.OPERATION_METHOD
             },
-            allowEditing: false,
-            cssClass:     'readonly'
-        },
-        {            
-            alignment: 'center',
-            dataField: 'hostMrpType',
-            caption: lang.HOST_MRP_TYPE,
-            allowEditing: false,
-            cssClass:     'readonly'
-        },
-        {            
-            alignment: 'center',
-            dataField: 'hostOrganization',
-            caption: lang.HOST_ORG,
-            allowEditing: false,
-            cssClass:     'readonly'
-        },
-        {            
-            alignment: 'center',
-            dataField: 'hostLastImportDate',
-            dataType : 'date',
-            caption: lang.HOST_IMPORT_DATE,
-            allowEditing: false,
-            cssClass:     'readonly'
-        },
-        {            
-            alignment: 'center',
-            dataField: 'routeNumber',
-            caption: lang.ROUTING_NUMBER,
-            allowEditing: false,
-            cssClass:     'readonly'
-        },
-        {            
-            alignment: 'center',  
-            dataField: 'routingSequenceId',
-            caption: lang.ROUTE_SEQ_ID
-        },                      
-   ];
-   return columns;
-}
-
+            {
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang.INSPECTION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang.MANUFACTURING,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang.OSP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptCode',
+                "caption":   lang.DEPARTMENT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reworkType',
+                "caption":   lang.REWORK_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   lang.ALTERNATE_OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'priorityOverrideType',
+                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'opcodeRevision',
+                "caption":      lang.OPERATION_CODE_REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'fromHost',
+                "caption":            lang.FROM_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
+                    return cellvalue;
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostMrpType',
+                "caption":      lang.HOST_MRP_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostOrganization',
+                "caption":      lang.HOST_ORG,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostLastImportDate',
+                "dataType":     'date',
+                "caption":      lang.HOST_IMPORT_DATE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'routeNumber',
+                "caption":      lang.ROUTING_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routingSequenceId',
+                "caption":   lang.ROUTE_SEQ_ID
+            },
+        ];
+        return columns;
+    }
 }
 
 export default mdRoutingController;

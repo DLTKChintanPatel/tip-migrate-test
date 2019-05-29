@@ -1,4 +1,4 @@
-// LINT_TAG B779FF26EF6F19266B1990F1C187544937AB8ECCA4FF01AF4242110DD0FDA5AC
+// LINT_TAG 92871F59692B204BD4036F4692B46C13AA9F3E26D1634EC077A4A6B606B212A8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -41,10 +41,9 @@ class CaIdentificationController extends CorrectiveActionController {
             if (casn) {
                 this.casn = casn;
             }
-        } 
-        else {
-        this.casn = $stateParams.casn;
-        } 
+        } else {
+            this.casn = $stateParams.casn;
+        }
 
         this.domain.caReturnState = $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
@@ -53,10 +52,10 @@ class CaIdentificationController extends CorrectiveActionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.caData = {};
         this.caRecord = {};
-        this.supportedModules = [{ modLinkFrom: 'AM' },
-                                 { modLinkFrom: 'CA' },
-                                 { modLinkFrom: 'CH' },
-                                 { modLinkFrom: 'NC' }];
+        this.supportedModules = [ { "modLinkFrom": 'AM' },
+            { "modLinkFrom": 'CA' },
+            { "modLinkFrom": 'CH' },
+            { "modLinkFrom": 'NC' } ];
         this.caLinkedDocumentGridContainer = this.enums.CA_LINKED_DOCUMENT_GRID_CONTAINER;
         this.caLinkedDocumentGridGenericName = this.enums.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
         this.caLinkedDocumentGridConfig = null;
@@ -122,7 +121,7 @@ class CaIdentificationController extends CorrectiveActionController {
         });
 
         setTimeout(() => {
-            
+
         }, 0);
 
         var displayAdminPane = false;
@@ -139,9 +138,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord = {};
         if (this.casn) {
             let params = {
-                "casn": this.casn,
+                "casn":         this.casn,
                 "businessUnit": this.userData.businessUnit,
-                "loginId": this.userData.loginId,
+                "loginId":      this.userData.loginId,
                 "isCaViewOnly": true,
             };
             this.caIdentificationService.getCaData(params)
@@ -165,7 +164,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
                             this.initUISortingOptions();
                             this.loadCAIdentificationData();
-                            this.showCaLinkedDocuments()
+                            this.showCaLinkedDocuments();
                         }
                     }
                 });
@@ -175,8 +174,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
             this.initUISortingOptions();
-            this.loadCAIdentificationData()
-            this.showCaLinkedDocuments()
+            this.loadCAIdentificationData();
+            this.showCaLinkedDocuments();
         }
     }
 
@@ -185,10 +184,10 @@ class CaIdentificationController extends CorrectiveActionController {
             console.log("Generated Ca Info:", this.stateParams);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
             this.domain.isCAFromAM = true;
-        } else if(this.state.previousState.name.includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
+        } else if (this.state.previousState.name.includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
             this.domain.setCaReturnState(this.stateParams.caReturnState);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
-        } else if(this.state.previousState.name.includes('app.nonconformance') && this.stateParams.caParams) {
+        } else if (this.state.previousState.name.includes('app.nonconformance') && this.stateParams.caParams) {
             this.domain.setCaReturnState(this.stateParams.caReturnState);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
         }
@@ -199,7 +198,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -214,7 +213,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -223,7 +222,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.sortableOptionsQuantityView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.quantityView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -232,7 +231,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.sortableOptionsStandardView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.standardView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -241,7 +240,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.sortableOptionsPartView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.partView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -288,937 +287,939 @@ class CaIdentificationController extends CorrectiveActionController {
         ];
         this.criticalView = [
             {
-                "id": "caSummary",
-                "elementType": "textarea",
-                "displayLabelID": "CA_SUMMARY",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "maxlength": '255',
-                "dataSourceName": "caRecord",
-                "bindValue": "caSummary",
-                "ngChangeEventName": "dataModified",
-                "zoomMemoEventName": "openZoomMemoForm",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caSummary",
+                "elementType":             "textarea",
+                "displayLabelID":          "CA_SUMMARY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "maxlength":               '255',
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caSummary",
+                "ngChangeEventName":       "dataModified",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caPo",
-                "elementType": "searchableinput",
-                "displayLabelID": "PO_NUMBER",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caPo",
-                "ngBlurEventName": "lookUpPO",
-                "ngChangeEventName": "updateReleaseNum",
-                "ngClickEventName": "insertPoNumber",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caPo",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PO_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caPo",
+                "ngBlurEventName":         "lookUpPO",
+                "ngChangeEventName":       "updateReleaseNum",
+                "ngClickEventName":        "insertPoNumber",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
 
             },
             {
-                "id": "caLn",
-                "elementType": "number",
-                "displayLabelID": "PO_LINE_NUMBER",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caLn",
-                "ngBlurEventName": "lookUpPO",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caLn",
+                "elementType":             "number",
+                "displayLabelID":          "PO_LINE_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caLn",
+                "ngBlurEventName":         "lookUpPO",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "releaseNum",
-                "elementType": "number",
-                "displayLabelID": "RELEASE_NUM",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "releaseNum",
-                "ngBlurEventName": "lookUpPO",
-                "ngChangeEventName": "dataModified",
-                "minimum": 0,
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "releaseNum",
+                "elementType":             "number",
+                "displayLabelID":          "RELEASE_NUM",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "releaseNum",
+                "ngBlurEventName":         "lookUpPO",
+                "ngChangeEventName":       "dataModified",
+                "minimum":                 0,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "mfgPartNumber",
-                "elementType": "searchableinput",
-                "displayLabelID": "MFG_PART_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "mfgPartNumber",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openMfgPartFindForm",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "mfgPartNumber",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "MFG_PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "mfgPartNumber",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openMfgPartFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caDateCreat",
-                "elementType": "date",
-                "displayLabelID": "DATE_CREATED",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caDateCreat",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caDateCreat",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_CREATED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDateCreat",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caSupPn",
-                "elementType": "searchableinput",
-                "displayLabelID": "SUPPLIER_PART_NUMBER",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caSupPn",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openSupPartFindForm",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caSupPn",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "SUPPLIER_PART_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caSupPn",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openSupPartFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caSupplier",
-                "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-                "displayLabelID": "SUPPLIER",
-                "isVisible": true,
-                "isRequired": true,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caSupplier",
-                "dropdownselection": "supplierList",
-                "ngChangeEventName": "onSupplierChange",
-                "ngClickEventName": "openCaSupplierFindForm",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "caSupplier",
+                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID":          "SUPPLIER",
+                "isVisible":               true,
+                "isRequired":              true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caSupplier",
+                "dropdownselection":       "supplierList",
+                "ngChangeEventName":       "onSupplierChange",
+                "ngClickEventName":        "openCaSupplierFindForm",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "siteCode",
-                "elementType": "dropdown",
-                "displayLabelID": "SITE_CODE",
-                "isVisible": true,
-                "isRequired": true,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "siteCode",
-                "dropdownselection": "siteCodeList",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "siteCode",
+                "elementType":             "dropdown",
+                "displayLabelID":          "SITE_CODE",
+                "isVisible":               true,
+                "isRequired":              true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "siteCode",
+                "dropdownselection":       "siteCodeList",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caLocation",
-                "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-                "displayLabelID": "LOCATION_CODE",
-                "isVisible": true,
-                "isRequired": true,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caLocation",
-                "dropdownselection": "locationCodeList",
-                "ngClickEventName": "openLocationFindForm",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false, // true,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "caLocation",
+                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID":          "LOCATION_CODE",
+                "isVisible":               true,
+                "isRequired":              true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caLocation",
+                "dropdownselection":       "locationCodeList",
+                "ngClickEventName":        "openLocationFindForm",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false, // true,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "workSupervisor",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "WORK_SUPERVISOR",
-                "isVisible": true,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "workSupervisor",
-                "ngChangeEventName": "dataModified",
-                "isDrilldown": true,
+                "id":                      "workSupervisor",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "WORK_SUPERVISOR",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "workSupervisor",
+                "ngChangeEventName":       "dataModified",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownSupervisor",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "workCenter",
-                "elementType": "searchableinput",
-                "displayLabelID": "WORK_CENTER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "workCenter",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openWorkCenterFindForm",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false, // true,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "workCenter",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "WORK_CENTER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "workCenter",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openWorkCenterFindForm",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false, // true,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "workOrder",
-                "elementType": "searchableinputwithaddbutton",
-                "displayLabelID": "WORK_ORDER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "workOrder",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openWorkOrderFindForm",
-                "isAddButtonEnable": false,
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "workOrder",
+                "elementType":             "searchableinputwithaddbutton",
+                "displayLabelID":          "WORK_ORDER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "workOrder",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openWorkOrderFindForm",
+                "ngBlurEventName":         "getWorkOrder",
+                "isAddButtonEnable":       false,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
         ];
         this.quantityView = [
             {
-                "id": "caLotQty",
-                "elementType": "number",
-                "displayLabelID": "LOT",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caLotQty",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caLotQty",
+                "elementType":             "number",
+                "displayLabelID":          "LOT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caLotQty",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caQtyInsp",
-                "elementType": "number",
-                "displayLabelID": "INSPECTED",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caQtyInsp",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caQtyInsp",
+                "elementType":             "number",
+                "displayLabelID":          "INSPECTED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caQtyInsp",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caQtyNc",
-                "elementType": "number",
-                "displayLabelID": "NONCONFORMING",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caQtyNc",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caQtyNc",
+                "elementType":             "number",
+                "displayLabelID":          "NONCONFORMING",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caQtyNc",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
         ];
-        this.partView = [{
-            "id": "caPn",
-            "elementType": "searchableinput",
-            "displayLabelID": "PART_NUMBER",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "caPn",
-            "ngClickEventName": "openPartNumberFindForm",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": true,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": true,
-            "isNullIconVisible": true,
+        this.partView = [ {
+            "id":                      "caPn",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PART_NUMBER",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "caPn",
+            "ngClickEventName":        "openPartNumberFindForm",
+            "ngChangeEventName":       "dataModified",
+            "ngBlurEventName":         "lookupPartNumber",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
             "isValidationIconVisible": true
         },
         {
-            "id": "partDescription",
-            "elementType": "input",
-            "displayLabelID": "PART_DESCRIPTION",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "partDescription",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "partDescription",
+            "elementType":             "input",
+            "displayLabelID":          "PART_DESCRIPTION",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "partDescription",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "caPnRev",
-            "elementType": "input",
-            "displayLabelID": "PART_REVISION",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "caPnRev",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "caPnRev",
+            "elementType":             "input",
+            "displayLabelID":          "PART_REVISION",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "caPnRev",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "caCommodity",
-            "elementType": "input",
-            "displayLabelID": "COMMODITY_CODE",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "caCommodity",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "caCommodity",
+            "elementType":             "input",
+            "displayLabelID":          "COMMODITY_CODE",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "caCommodity",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "caModelNumber",
-            "elementType": "input",
-            "displayLabelID": "CA_MODEL_NUMBER",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "caModelNumber",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "caModelNumber",
+            "elementType":             "input",
+            "displayLabelID":          "CA_MODEL_NUMBER",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "caModelNumber",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "caPartCriticality",
-            "elementType": "dropdown",
-            "displayLabelID": "PART_CRITICALITY",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "dropdownselection": "partCriticalityList",
-            "bindValue": "caPartCriticality",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "caPartCriticality",
+            "elementType":             "dropdown",
+            "displayLabelID":          "PART_CRITICALITY",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "dropdownselection":       "partCriticalityList",
+            "bindValue":               "caPartCriticality",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "mslLevel",
-            "elementType": "input",
-            "displayLabelID": "MOISTURE_SENSITIVITY",
-            "isVisible": true,
-            "isReadOnly": true,
-            "isRequired": false,
-            "drawRedBorder": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "mslLevel",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "mslLevel",
+            "elementType":             "input",
+            "displayLabelID":          "MOISTURE_SENSITIVITY",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "isRequired":              false,
+            "drawRedBorder":           false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "mslLevel",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "productGroup",
-            "elementType": "searchableinput",
-            "displayLabelID": "PRODUCT_GROUP",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "productGroup",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProductGroupFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "productGroup",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PRODUCT_GROUP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "productGroup",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProductGroupFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "productSubgroup",
-            "elementType": "searchableinput",
-            "displayLabelID": "PRODUCT_SUB_GROUP",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "productSubgroup",
-            "ngChangeEventName": "dataModified",
-            "ngClickEventName": "openProductSubGroupFindForm",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "productSubgroup",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "PRODUCT_SUB_GROUP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "productSubgroup",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openProductSubGroupFindForm",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "caEndItemSn",
-            "elementType": "input",
-            "displayLabelID": "END_ITEM_SN",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "caEndItemSn",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "caEndItemSn",
+            "elementType":             "input",
+            "displayLabelID":          "END_ITEM_SN",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "caEndItemSn",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "partStdCost",
-            "elementType": "number",
-            "displayLabelID": "PART_STANDARD_COST",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "partStdCost",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "partStdCost",
+            "elementType":             "number",
+            "displayLabelID":          "PART_STANDARD_COST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "partStdCost",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         {
-            "id": "workOrderCost",
-            "elementType": "number",
-            "displayLabelID": "WORK_ORDER_COST",
-            "isVisible": true,
-            "drawRedBorder": false,
-            "isReadOnly": false,
-            "dataSourceName": "caRecord",
-            "bindValue": "workOrderCost",
-            "ngChangeEventName": "dataModified",
-            "isLockIconVisible": false,
-            "isRequiredIconVisible": false,
-            "isLookupIconVisible": false,
-            "isNullIconVisible": false,
+            "id":                      "workOrderCost",
+            "elementType":             "number",
+            "displayLabelID":          "WORK_ORDER_COST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "caRecord",
+            "bindValue":               "workOrderCost",
+            "ngChangeEventName":       "dataModified",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
         ];
         this.standardView = [
             {
-                "id": "caDateReq",
-                "elementType": "date",
-                "displayLabelID": "DATE_RESPONSE_DUE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caDateReq",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caDateReq",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_RESPONSE_DUE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDateReq",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caContract",
-                "elementType": "searchableinput",
-                "displayLabelID": "CONTRACT",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caContract",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openContractFindForm",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "caContract",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "CONTRACT",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caContract",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openContractFindForm",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "caDrawNum",
-                "elementType": "input",
-                "displayLabelID": "DRAWING_NUMBER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caDrawNum",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caDrawNum",
+                "elementType":             "input",
+                "displayLabelID":          "DRAWING_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDrawNum",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "planner",
-                "elementType": "input",
-                "displayLabelID": "PLANNER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "planner",
-                "ngChangeEventName": "dataModified",
+                "id":                      "planner",
+                "elementType":             "input",
+                "displayLabelID":          "PLANNER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "planner",
+                "ngChangeEventName":       "dataModified",
                 "drilldownClickEventName": "drilldownPlanner",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caBuyer",
-                "elementType": "input",
-                "displayLabelID": "BUYER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caBuyer",
-                "ngChangeEventName": "dataModified",
+                "id":                      "caBuyer",
+                "elementType":             "input",
+                "displayLabelID":          "BUYER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caBuyer",
+                "ngChangeEventName":       "dataModified",
                 "drilldownClickEventName": "drilldownBuyer",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateResponseReceived",
-                "elementType": "date",
-                "displayLabelID": "DATE_RESPONSE_RECEIVED",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "dateResponseReceived",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "dateResponseReceived",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_RESPONSE_RECEIVED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateResponseReceived",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caInspector",
-                "elementType": "input",
-                "displayLabelID": "AUTHOR",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caInspector",
-                "isDrilldown": true,
+                "id":                      "caInspector",
+                "elementType":             "input",
+                "displayLabelID":          "AUTHOR",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caInspector",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownCaInspector",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caDrawRev",
-                "elementType": "input",
-                "displayLabelID": "DRAWING_REVISION",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caDrawRev",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caDrawRev",
+                "elementType":             "input",
+                "displayLabelID":          "DRAWING_REVISION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caDrawRev",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caExtension",
-                "elementType": "date",
-                "displayLabelID": "DATE_EXTENDED",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caExtension",
-                "ngChangeEventName": "extensionDateModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caExtension",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_EXTENDED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caExtension",
+                "ngChangeEventName":       "extensionDateModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateIdentified",
-                "elementType": "date",
-                "displayLabelID": "DATE_IDENTIFIED",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "dateIdentified",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "dateIdentified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_IDENTIFIED",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateIdentified",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "modLinkFrom",
-                "elementType": "input",
-                "displayLabelID": "MOD_LINK_FROM",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "modLinkFrom",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "modLinkFrom",
+                "elementType":             "input",
+                "displayLabelID":          "MOD_LINK_FROM",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "modLinkFrom",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "modLinkSn",
-                "elementType": "number",
-                "displayLabelID": "MOD_LINK_SN",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "modLinkSn",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "modLinkSn",
+                "elementType":             "number",
+                "displayLabelID":          "MOD_LINK_SN",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "modLinkSn",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "whoModified",
-                "elementType": "mixedcaseinput",
-                "displayLabelID": "REVISED_BY",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "whoModified",
-                "isDrilldown": true,
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "whoModified",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownWhoModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateModified",
-                "elementType": "date",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "dateModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "dateModified",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_REVISED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caFactoryCode",
-                "elementType": (this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? "dropdown" : "searchableinput",
-                "displayLabelID": "FACTORY_CODE",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caFactoryCode",
-                "ngChangeEventName": "dataModified",
-                "dropdownselection": "factoryList",
-                "ngClickEventName": (this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? null : "openFactoryFindForm",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false, // true,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "caFactoryCode",
+                "elementType":             (this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? "dropdown" : "searchableinput",
+                "displayLabelID":          "FACTORY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caFactoryCode",
+                "ngChangeEventName":       "dataModified",
+                "dropdownselection":       "factoryList",
+                "ngClickEventName":        (this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? null : "openFactoryFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false, // true,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "caProgramcode",
-                "elementType": "searchableinput",
-                "displayLabelID": "PROGRAM_CODE",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caProgramcode",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openProgramFindForm",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "caProgramcode",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PROGRAM_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caProgramcode",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openProgramFindForm",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "caProject",
-                "elementType": "searchableinput",
-                "displayLabelID": "PROJECT",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caProject",
-                "ngClickEventName": "projectFindForm",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "caProject",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PROJECT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caProject",
+                "ngClickEventName":        "projectFindForm",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "customerCanumber",
-                "elementType": "input",
-                "displayLabelID": "CUSTOMER_CA_NUMBER",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "customerCanumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "customerCanumber",
+                "elementType":             "input",
+                "displayLabelID":          "CUSTOMER_CA_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "customerCanumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "customerNumber",
-                "elementType": "searchableinput",
-                "displayLabelID": "CUSTOMER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": true,
-                "dataSourceName": "caRecord",
-                "bindValue": "customerNumber",
-                "ngClickEventName": "openCustomerFindForm",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": true,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "customerNumber",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "CUSTOMER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "customerNumber",
+                "ngClickEventName":        "openCustomerFindForm",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "customerDueDate",
-                "elementType": "date",
-                "displayLabelID": "CUSTOMER_DUE_DATE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "customerDueDate",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "customerDueDate",
+                "elementType":             "date",
+                "displayLabelID":          "CUSTOMER_DUE_DATE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "customerDueDate",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateSubmitToCust",
-                "elementType": "date",
-                "displayLabelID": "DATE_SUBMITTED_TO_CUSTOMER",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "dateSubmitToCust",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "dateSubmitToCust",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_SUBMITTED_TO_CUSTOMER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "dateSubmitToCust",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "fracasIdentifier",
-                "elementType": "dropdown",
-                "displayLabelID": "FRACAS_IDENTIFIER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "fracasIdentifier",
-                "dropdownselection": "fracasIdentifierList",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": true,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "fracasIdentifier",
+                "elementType":             "dropdown",
+                "displayLabelID":          "FRACAS_IDENTIFIER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "fracasIdentifier",
+                "dropdownselection":       "fracasIdentifierList",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
             },
             {
-                "id": "lotNumber",
-                "elementType": "input",
-                "displayLabelID": "LOT_CODE",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "lotNumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "lotNumber",
+                "elementType":             "input",
+                "displayLabelID":          "LOT_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "lotNumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
 
             {
-                "id": "salesOrderNumber",
-                "elementType": "input",
-                "displayLabelID": "SALES_ORDER_NUM",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "salesOrderNumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "salesOrderNumber",
+                "elementType":             "input",
+                "displayLabelID":          "SALES_ORDER_NUM",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "salesOrderNumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "salesOrderLineNumber",
-                "elementType": "input",
-                "displayLabelID": "SALES_ORDER_LINE",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "salesOrderLineNumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "salesOrderLineNumber",
+                "elementType":             "input",
+                "displayLabelID":          "SALES_ORDER_LINE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "salesOrderLineNumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "caPriority",
-                "elementType": "input",
-                "displayLabelID": "PRIORITY_RATING",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "caRecord",
-                "bindValue": "caPriority",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "caPriority",
+                "elementType":             "input",
+                "displayLabelID":          "PRIORITY_RATING",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "caPriority",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
         ];
@@ -1298,9 +1299,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.factoryList = [];
         if (this.caType) {
             let params = {
-                "caType": this.caType.type,
-                "caTypeRev": this.caType.typeRev,
-                "loginId": this.userData.loginId,
+                "caType":       this.caType.type,
+                "caTypeRev":    this.caType.typeRev,
+                "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
             };
             this.caIdentificationService.getCaFactoryCodes(params)
@@ -1322,7 +1323,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updatefracasIdentifierList() {
         let self = this;
-        this.caRecord.fracasIdentifierList = [""];
+        this.caRecord.fracasIdentifierList = [ "" ];
 
         if (!super.objectIsEmpty(this.caData) && this.caData.gfracasIdentifierList) {
             this.caData.gfracasIdentifierList.forEach(function (code) {
@@ -1330,7 +1331,7 @@ class CaIdentificationController extends CorrectiveActionController {
             });
         } else {
             let params = {
-                "rStatus": "A",
+                "rStatus":      "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getFracasIdentifierList(params).then(data => {
@@ -1348,7 +1349,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updatePartCriticalityList() {
         let self = this;
-        this.caRecord.partCriticalityList = [""];
+        this.caRecord.partCriticalityList = [ "" ];
 
         if (!super.objectIsEmpty(this.caData) && this.caData.gpartCriticalityList) {
             this.caData.gpartCriticalityList.forEach(function (code) {
@@ -1402,12 +1403,12 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updateLocationCode() {
         let params = {
-            "appliesToCa": "T",
+            "appliesToCa":  "T",
             "businessUnit": this.userData.businessUnit
         };
         this.caIdentificationService.getLocationCodes(params).then(data => {
             if (data.message) {
-
+                //
             } else {
                 this.caRecord.locationCodeList = data.locationCodesStringList;
             }
@@ -1418,7 +1419,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.caRecord && this.caRecord.caSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.caRecord.caSupplier
+                "supplier":     this.caRecord.caSupplier
             };
             this.caIdentificationService.validateSupplier(params).then(data => {
                 this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
@@ -1438,9 +1439,9 @@ class CaIdentificationController extends CorrectiveActionController {
         let params = {
             // supplierNum: this.caRecord.caSupplier,
             "businessUnit": this.userData.businessUnit,
-            "poNumber": this.caRecord.caPo,
-            "poLine": this.caRecord.caLn,
-            "releaseNum": this.caRecord.releaseNum
+            "poNumber":     this.caRecord.caPo,
+            "poLine":       this.caRecord.caLn,
+            "releaseNum":   this.caRecord.releaseNum
         };
         if (params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)) {
             return this.caIdentificationService.validatePO(params)
@@ -1499,15 +1500,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
                 this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
                 this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
-                let coRecordParams = {};
+                let coRecordParams = angular.copy(this.caRecord);
                 coRecordParams.correct = angular.copy(this.caRecord);
 
                 var siteCodeList = this.caRecord.siteCodeList;
                 var locationCodeList = this.caRecord.locationCodeList;
+                super.formatDatesDB(coRecordParams);
                 super.formatDatesDB(coRecordParams.correct);
 
                 coRecordParams.loginId = this.userData.loginId;
-                coRecordParams.isCaCreating = coRecordParams.correct.casn ? false : true;
+                coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
                 coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
                 coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                 coRecordParams.businessUnit = this.userData.businessUnit;
@@ -1573,6 +1575,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.setCurrentGridResults(CaList);
                                         this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
                                         this.domain.setCaRecord(this.caRecord);
+                                        this.domain.setSelectedListRow(this.caRecord);
                                     }
                                     this.saveCustomElementsData();
 
@@ -1597,7 +1600,7 @@ class CaIdentificationController extends CorrectiveActionController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.caData.message) {
             this.warningMessage = this.caData.message;
@@ -1632,18 +1635,16 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     isElementValid(element) {
-
         $log.info("isElementValid");
         if (element.isRequired &&
-            (
-                (element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
+            ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
                 (
-                    element.elementType == 'number' &&
+                    !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && this.caRecord[element.bindValue] <= 0) ||
                         (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
                     )))) {
-
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -1652,7 +1653,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                if (element.isCustomElement) {
+                    this.warningMessage = this.warningMessage.replace("%1%", element.label);
+                } else {
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                }
                 this.focusId = element.id;
             }
         } else {
@@ -1818,14 +1823,14 @@ class CaIdentificationController extends CorrectiveActionController {
     loadUILayout() {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
             let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
             let params = {
-                "loginId": this.userData.loginId,
-                "screenName": 'caIdentification',
-                "typeCode": caType,
-                "typeRev": caTypeRev,
+                "loginId":      this.userData.loginId,
+                "screenName":   'caIdentification',
+                "typeCode":     caType,
+                "typeRev":      caTypeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1833,8 +1838,8 @@ class CaIdentificationController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -1861,7 +1866,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
                 this.applyMenuItemAccess();
                 this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -1891,8 +1896,8 @@ class CaIdentificationController extends CorrectiveActionController {
             return;
         }
 
-        if(readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-           uiElement.isReadOnly = true;
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+            uiElement.isReadOnly = true;
         } else {
             uiElement.isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
@@ -1918,10 +1923,18 @@ class CaIdentificationController extends CorrectiveActionController {
                 let elmentToMove = angular.copy(uiElement);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                this.quantityView = this.quantityView.filter(function (el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function (el) { return el.id != element; });
-                this.partView = this.partView.filter(function (el) { return el.id != element; });
+                this.criticalView = this.criticalView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.quantityView = this.quantityView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.partView = this.partView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -1995,6 +2008,7 @@ class CaIdentificationController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         if (self.userData.isWebAdmin) {
+            self.updateCustomElementsValidations(self);
             self.caType.contractValidate = self.lookUpUIElementById.caContract.validationType;
             self.caType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
             self.caType.factryCdValidate = self.lookUpUIElementById.caFactoryCode.validationType;
@@ -2025,13 +2039,13 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -2052,10 +2066,10 @@ class CaIdentificationController extends CorrectiveActionController {
                 let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
                 let params = {
-                    "loginId": this.userData.loginId,
-                    "screenName": this.name,
-                    "typeCode": caType,
-                    "typeRev": typeRev,
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     caType,
+                    "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
                 };
@@ -2072,11 +2086,11 @@ class CaIdentificationController extends CorrectiveActionController {
 
     processToWCA() {
         let params = {
-            "nextState": 'WCA',
+            "nextState":    'WCA',
             "currentState": this.caRecord.caStatus,
-            "casn": this.caRecord.casn,
+            "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId
+            "loginId":      this.userData.loginId
         };
         this.processCa(params).then(data => {
             let message = data.message;
@@ -2107,8 +2121,8 @@ class CaIdentificationController extends CorrectiveActionController {
 
     getDefaultContacts() {
         let params = {
-            "supplier": this.caRecord.caSupplier,
-            "siteCode": this.caRecord.siteCode,
+            "supplier":     this.caRecord.caSupplier,
+            "siteCode":     this.caRecord.siteCode,
             "businessUnit": this.caRecord.businessUnit
         };
         this.dataService.getSupplierDefaultContacts(params).then(data => {
@@ -2187,12 +2201,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
-        this.caRecord.caPn = selectedRow[0].partNumber;
-        this.caRecord.partDescription = selectedRow[0].partDesc;
-        this.caRecord.caPnRev = selectedRow[0].partRevision;
-        this.caRecord.caCommodity = selectedRow[0].commRefNum;
-        this.caRecord.caModelNumber = selectedRow[0].modelNumber;
-        this.caRecord.mslLevel = selectedRow[0].mslLevel;
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.partInfoFromItemMaster(selectedRow[0]);
+        }
         this.dataModified();
     }
 
@@ -2315,7 +2326,61 @@ class CaIdentificationController extends CorrectiveActionController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         this.caRecord.workOrder = selectedRow.workOrder;
-        this.dataModified();
+        this.caRecord.caPn = selectedRow.partNumber;
+        this.caRecord.caProject = selectedRow.project;
+        this.caRecord.caQtyNc = selectedRow.orderQty;
+        this.lookupPartNumber();
+    }
+
+    getWorkOrder() {
+        if (this.caRecord.workOrder) {
+            let params = {
+                "workOrder":    this.caRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getWorkOrder(params).then(data => {
+                if (data.workOrder) {
+                    this.caRecord.caPn = data.workOrder.partNumber;
+                    this.caRecord.caProject = data.workOrder.project;
+                    this.caRecord.caQtyNc = data.workOrder.orderQty;
+                    this.lookupPartNumber();
+                }
+            });
+        }
+    }
+
+    partInfoFromItemMaster(rec) {
+        this.caRecord.caBuyer = rec.partBuyer;
+        this.caRecord.caPn = rec.partNumber;
+        this.caRecord.partDescription = rec.partDesc;
+        this.caRecord.caPnRev = rec.partRevision;
+        this.caRecord.caCommodity = rec.commRefNum;
+        this.caRecord.caModelNumber = rec.modelNumber;
+        this.caRecord.caPartCriticality = rec.partCriticalityCode;
+        // this.caRecord.partFamily = rec.partFamily;
+        this.caRecord.mslLevel = rec.mslLevel;
+        // this.caRecord.unitOfMeasure = rec.unitOfMeasure;
+        this.caRecord.productGroup = rec.partGroup;
+        this.caRecord.productSubgroup = rec.productSubgroup;
+        this.caRecord.caEndItemSn = rec.endingSerialNumber;
+        this.caRecord.caDrawNum = rec.drawingNumber;
+    }
+
+    lookupPartNumber () {
+        if (this.caRecord.caPn) {
+            let params = {
+                "partNumber":   this.caRecord.caPn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getItemMaster(params).then(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster);
+                }
+                this.dataModified();
+            });
+        } else {
+            this.partInfoFromItemMaster({});
+        }
     }
 
     openWorkCenterFindForm() {
@@ -2361,7 +2426,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     extendedCommentsOk() {
-        return ((this.caType && this.caType.requireDateExtendedComment == "F" )|| this.dateExtendedComments != "");
+        return ((this.caType && this.caType.requireDateExtendedComment == "F" ) || this.dateExtendedComments != "");
     }
 
     extendedCommentsOkClick() {
@@ -2393,8 +2458,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caLinkedDocumentModifiedRow = null;
             this.caLinkedDocumentSavedRow = null;
             let params = {
-                casn: this.caRecord.casn,
-                businessUnit: this.userData.businessUnit
+                "casn":         this.caRecord.casn,
+                "businessUnit": this.userData.businessUnit
             };
             this.caIdentificationService.getCaLinkedDocumentList(params).then(data => {
                 if (data.message) {
@@ -2410,12 +2475,12 @@ class CaIdentificationController extends CorrectiveActionController {
 
     getFilteredCaLinkedDocumentData () {
         let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
-        if( dataGrid ) {
+        if ( dataGrid ) {
             let filterExpr = dataGrid.getCombinedFilter();
-            let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
-    
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+
             let query = dx.data.query(this.caLinkedDocumentGridData);
-            if(filterExpr) {
+            if (filterExpr) {
                 query = query.filter(filterExpr);
             }
             return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
@@ -2431,10 +2496,10 @@ class CaIdentificationController extends CorrectiveActionController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
         gridConfig.editing = {
-            mode: 'cell'
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -2443,7 +2508,7 @@ class CaIdentificationController extends CorrectiveActionController {
             superOnContentReady( e );
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
+            if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
                 this.caLinkedDocumentSavedRow = e.oldData;
             }
             // e.newData.modLinkFrom = e.newData.modLinkFrom ? e.newData.modLinkFrom.toUpperCase() : null;
@@ -2453,7 +2518,7 @@ class CaIdentificationController extends CorrectiveActionController {
             // if ( e.newData.loginId ) {
             //     e.newData.loginId = e.newData.loginId ? e.newData.loginId.toLowerCase() : null;
             // }
-	    };
+        };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.caLinkedDocumentModified = true;
@@ -2461,8 +2526,8 @@ class CaIdentificationController extends CorrectiveActionController {
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
-            if(e.parentType === 'dataRow') {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType === 'dataRow') {
                 if ((this.caLinkedDocumentModified &&
                     (e.row.data.caLinkedDocumentsPk != this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk)) ||
                     (e.row.data.modLinkFrom == this.caRecord.modLinkFrom && e.row.data.modLinkSn == this.caRecord.modLinkSn)) {
@@ -2514,12 +2579,12 @@ class CaIdentificationController extends CorrectiveActionController {
                     col.lookup = {
                         "dataSource": options => {
                             let dataSourceConfiguration = {
-                                store: this.supportedModules
+                                "store": this.supportedModules
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'modLinkFrom',
-                        displayExpr: 'modLinkFrom'
+                        "valueExpr":   'modLinkFrom',
+                        "displayExpr": 'modLinkFrom'
                     };
                 } else if (col.dataField === 'ismaster') {
                     col.calculateCellValue = function (data) {
@@ -2548,14 +2613,14 @@ class CaIdentificationController extends CorrectiveActionController {
         return gridConfig;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             $log.info('onValueChanged', args);
             // if(fieldName == 'modLinkFrom' && args.value.toUpperCase() != e.row.data['modLinkFrom'].toUpperCase()) {
-            //     e.row.data['modLinkNum'] = null;  
+            //     e.row.data['modLinkNum'] = null;
             // }
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
-            if(!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
+            if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
                 this.caLinkedDocumentSavedRow = angular.copy(e.row.data);
             }
             this.caLinkedDocumentModified = true;
@@ -2588,9 +2653,9 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     canDeleteCaLinkedDocument() {
-        if(!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
+        if (!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
-            if(row) {
+            if (row) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
             } else {
                 return false;
@@ -2604,36 +2669,37 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-        return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
-        
-    }
+            return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+        }
     }
 
     canCancelCaLinkedDocument () {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-        return this.caLinkedDocumentModified;
-    }
+            return this.caLinkedDocumentModified;
+        }
     }
 
     createCaLinkedDocument () {
         if (this.canCreateCaLinkedDocument()) {
             let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
             let caLinkedDocument = {
-                casn: this.caRecord.casn,
-                modLinkFrom: null,
-                modLinkSn: 0,
-                modLinkNum: null,
-                ismaster: this.caLinkedDocumentGridData.length == 0 ? 'T' : 'F',
-                businessUnit: this.userData.businessUnit
+                "casn":         this.caRecord.casn,
+                "modLinkFrom":  null,
+                "modLinkSn":    0,
+                "modLinkNum":   null,
+                "ismaster":     this.caLinkedDocumentGridData.length == 0 ? 'T' : 'F',
+                "businessUnit": this.userData.businessUnit
             };
             this.caLinkedDocumentGridData.push(caLinkedDocument);
             this.caLinkedDocumentModified = true;
             this.caLinkedDocumentModifiedRow = caLinkedDocument;
             this.caLinkedDocumentSavedRow = null;
             dataGrid.refresh();
-            setTimeout(() => { dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredCaLinkedDocumentData().length - 1), false); }, 0);
+            setTimeout(() => {
+                dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredCaLinkedDocumentData().length - 1), false);
+            }, 0);
         }
     }
 
@@ -2641,24 +2707,24 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.canDeleteCaLinkedDocument()) {
             let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
-            if(keys.length > 0) {
+            if (keys.length > 0) {
                 let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
                 let rows = this.getFilteredCaLinkedDocumentData();
                 let row = rows[rowIndex];
                 let params = {
-                    casn: row.casn,
-                    modLinkFrom: row.modLinkFrom,
-                    modLinkSn: row.modLinkSn,
-                    businessUnit: row.businessUnit ? row.businessUnit : this.userData.businessUnit
+                    "casn":         row.casn,
+                    "modLinkFrom":  row.modLinkFrom,
+                    "modLinkSn":    row.modLinkSn,
+                    "businessUnit": row.businessUnit ? row.businessUnit : this.userData.businessUnit
                 };
                 this.caIdentificationService.deleteCaLinkedDocument(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     } else {
-                        for(let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-                            if(this.caLinkedDocumentGridData[i].casn == row.casn &&
+                        for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+                            if (this.caLinkedDocumentGridData[i].casn == row.casn &&
                                this.caLinkedDocumentGridData[i].modLinkFrom == row.modLinkFrom &&
                                this.caLinkedDocumentGridData[i].modLinkSn == row.modLinkSn &&
                                this.caLinkedDocumentGridData[i].businessUnit == row.businessUnit) {
@@ -2671,22 +2737,22 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         }
     }
-    
+
     saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
             if (modLinkSn !== null) {
                 let params = {
-                    linkedDocument: {
-                        caLinkedDocumentsPk: this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk,
-                        casn: this.caLinkedDocumentModifiedRow.casn,
-                        businessUnit: this.caLinkedDocumentModifiedRow.businessUnit,
-                        modLinkFrom: this.caLinkedDocumentModifiedRow.modLinkFrom,
-                        modLinkNum: this.caLinkedDocumentModifiedRow.modLinkNum,
-                        modLinkSn: modLinkSn,
-                        ismaster: this.caLinkedDocumentModifiedRow.ismaster
+                    "linkedDocument": {
+                        "caLinkedDocumentsPk": this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk,
+                        "casn":                this.caLinkedDocumentModifiedRow.casn,
+                        "businessUnit":        this.caLinkedDocumentModifiedRow.businessUnit,
+                        "modLinkFrom":         this.caLinkedDocumentModifiedRow.modLinkFrom,
+                        "modLinkNum":          this.caLinkedDocumentModifiedRow.modLinkNum,
+                        "modLinkSn":           modLinkSn,
+                        "ismaster":            this.caLinkedDocumentModifiedRow.ismaster
                     },
-                    businessUnit: this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.caIdentificationService.updateSaveCaLinkedDocument(params).then(data => {
                     if (data.message) {
@@ -2712,8 +2778,8 @@ class CaIdentificationController extends CorrectiveActionController {
             if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0) {
                 this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
             } else if (this.caLinkedDocumentSavedRow) {
-                for(let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-                    if(this.caLinkedDocumentGridData[i].caLinkedDocumentsPk === this.caLinkedDocumentSavedRow.caLinkedDocumentsPk) {
+                for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+                    if (this.caLinkedDocumentGridData[i].caLinkedDocumentsPk === this.caLinkedDocumentSavedRow.caLinkedDocumentsPk) {
                         this.caLinkedDocumentGridData[i] = this.caLinkedDocumentSavedRow;
                     }
                 }
@@ -2725,8 +2791,8 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     parseSerialNumber(number) {
-        for(let i = 0; i < number.length; i++) {
-            switch(number.substring(i, i + 1)) {
+        for (let i = 0; i < number.length; i++) {
+            switch (number.substring(i, i + 1)) {
                 case '0':
                 case '1':
                 case '2':
@@ -2747,19 +2813,19 @@ class CaIdentificationController extends CorrectiveActionController {
 
     getCaLinkedDocument(casn, modLinkFrom, modLinkSn, businessUnit) {
         let params = {
-            casn: casn,
-            modLinkFrom: modLinkFrom,
-            modLinkSn: modLinkSn,
-            businessUnit: businessUnit
+            "casn":         casn,
+            "modLinkFrom":  modLinkFrom,
+            "modLinkSn":    modLinkSn,
+            "businessUnit": businessUnit
         };
         this.caIdentificationService.getCaLinkedDocumentList(params).then( data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessCa').modal('show');
             } else {
-                if(data.linkedDocumentList.length > 0) {
-                    for(let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-                        if(this.caLinkedDocumentGridData[i].casn === data.linkedDocumentList[0].casn &&
+                if (data.linkedDocumentList.length > 0) {
+                    for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+                        if (this.caLinkedDocumentGridData[i].casn === data.linkedDocumentList[0].casn &&
                            this.caLinkedDocumentGridData[i].modLinkFrom === data.linkedDocumentList[0].modLinkFrom &&
                            this.caLinkedDocumentGridData[i].modLinkNum === data.linkedDocumentList[0].modLinkNum &&
                            this.caLinkedDocumentGridData[i].businessUnit === data.linkedDocumentList[0].businessUnit) {
@@ -2774,36 +2840,36 @@ class CaIdentificationController extends CorrectiveActionController {
 
     openLinkedDocumentFindForm (rowIndex) {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
-        if((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk == this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
+        if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk == this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
            (row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
            (this.caRecord.caStatus == 'NEW') &&
            row.modLinkFrom) {
             this.findFormRowIndex = rowIndex;
-            if(row.modLinkFrom == 'CA') {
+            if (row.modLinkFrom == 'CA') {
                 openCorrectiveActionFindForm(this, 'CA');
-            } else if(row.modLinkFrom == 'NC') {
+            } else if (row.modLinkFrom == 'NC') {
                 angular.element('#nonconformanceQuery').modal('show');
                 openNonconformanceFindForm(this);
-            } else if(row.modLinkFrom == 'CH') {
+            } else if (row.modLinkFrom == 'CH') {
                 openComplaintFindForm(this, false);
             }
         }
     }
 
     correctiveActionFindFormGridClickOK(row) {
-        if(row) {
+        if (row) {
             this.updateModLinkNumForFindForm(row.caNumber);
         }
     }
 
     nonconformanceFindFormGridClickOK(row) {
-        if(row) {
+        if (row) {
             this.updateModLinkNumForFindForm(row.ncnumber);
         }
     }
 
     complaintFindFormGridClickOK(row) {
-        if(row) {
+        if (row) {
             this.updateModLinkNumForFindForm(row.chnumber);
         }
     }
@@ -2813,10 +2879,10 @@ class CaIdentificationController extends CorrectiveActionController {
         dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
             for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
                 if (this.caLinkedDocumentGridData[i].caLinkedDocumentsPk === data.caLinkedDocumentsPk) {
-                    if(!this.caLinkedDocumentModifiedRow) {
+                    if (!this.caLinkedDocumentModifiedRow) {
                         this.caLinkedDocumentModified = true;
                         this.caLinkedDocumentModifiedRow = this.caLinkedDocumentGridData[i];
-                        if(!this.caLinkedDocumentSavedRow) {
+                        if (!this.caLinkedDocumentSavedRow) {
                             this.caLinkedDocumentSavedRow = angular.copy(this.caLinkedDocumentGridData[i]);
                         }
                     }
@@ -2826,7 +2892,6 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         });
     }
-
 }
 
 export default CaIdentificationController;

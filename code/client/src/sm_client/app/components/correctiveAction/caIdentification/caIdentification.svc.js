@@ -1,4 +1,4 @@
-// LINT_TAG 78AB8CDD1CE3F0710FB1C3B159DC11A3EA5D72BC5BD1277DE50FE621459319E5
+// LINT_TAG A04D40B57EDE841E3E92F7C90C42B536BB1C8330E101648C9AA031B0796ABC05
 'use strict';
 
 class caIdentificationService {
@@ -51,6 +51,14 @@ class caIdentificationService {
 
     deleteCaLinkedDocument ( params ) {
         return this.dataService.deleteCaLinkedDocument( params ).then( result => result.data );
+    }
+
+    getWorkOrder ( params ) {
+        return this.dataService.getWorkOrder( params ).then( result => result.data );
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
     }
 
     getCaLinkedDocumentGridColumns (lang) {

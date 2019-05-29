@@ -1,13 +1,17 @@
-// LINT_TAG 64F053D2166B3BB3AF57F3329122D1523F41221BB2FF0E51831FB27EE99859FE
+// LINT_TAG 335C7186128174EB3690692BE9047C3D298097C86F00F8939BF7039E4EADD5E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
+import JsBarcode from 'jsbarcode';
+
 import {
     getGridInstance
 } from './../../grid/grid.controller';
 
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
+import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+
 class TcmTransactionOutController extends ComponentController {
     constructor(tcmTransactionOutService, tcmTransactionOutDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -306,7 +310,11 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     openInventoryItemNumberFindForm() {
+        openInventoryItemNumberFindForm(this);
+    }
 
+    selectInventoryItemNumberFind(data) {
+        this.currentRecord.inventoryItemNumber = data.inventoryItemNumber;
     }
 
     clearInventoryItemNumber() {

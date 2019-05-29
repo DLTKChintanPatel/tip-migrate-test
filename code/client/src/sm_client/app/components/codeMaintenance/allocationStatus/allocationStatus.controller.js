@@ -1,4 +1,4 @@
-// LINT_TAG 52FF132C870980B40EE9D2377A4897FDB1E6FD4E5411695BB66AF58F6523D212
+// LINT_TAG FDDA06513213D30D53E21514AD076BED27FE9C361F0D26C93F0784D20E02787D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,11 +35,11 @@ class AllocationStatusController extends ComponentController {
                 this.springlogout();
             }
         });
-        if(!this.$state.previousState.name.includes("app.codemaintenance.allocationstatus")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.allocationstatus")) {
             this.domain.clear();
         }
 
-        this.readOnly = this.userData.menuAccessMap.TCMfrmAllocationStatus1006.accessType == 'E' ? false : true;
+        this.readOnly = this.userData.menuAccessMap.TCMfrmAllocationStatus1007.accessType == 'E' ? false : true;
     }
 
     prevRecord() {
@@ -84,8 +84,7 @@ class AllocationStatusController extends ComponentController {
         this.Scope.$broadcast('ALLOCATION_STATUS_RECORD_CHANGED');
     }
 
-    checkDifferentBusinessUnit(row)
-    {
+    checkDifferentBusinessUnit(row) {
         this.domain.isDifferentBusinessUnit = (row.businessUnit != this.userData.businessUnit) ? true : false;
     }
 
@@ -117,12 +116,11 @@ class AllocationStatusController extends ComponentController {
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -130,9 +128,9 @@ class AllocationStatusController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            gAllocationStatus: {
+            "gAllocationStatus": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
+                "rstatus": 'A'
             }
         };
 
@@ -148,11 +146,13 @@ class AllocationStatusController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-                ...this.domain.currentSelectedRecord,
-                rStatus: 'I'
+            ...this.domain.currentSelectedRecord,
+            "rStatus": 'I'
         };
 
         delete params.revisedAt;
+        params.defaultForNewAlloc = params.defaultForNewAlloc ? "T" : "F";
+        params.preventMaterialUsage = params.preventMaterialUsage ? "T" : "F";
 
         this.allocationStatusService.deleteOrReactivateAllocationStatusRecord(params).then(data => {
             if (!data.data) {
@@ -166,7 +166,7 @@ class AllocationStatusController extends ComponentController {
 
     removeFromGrid() {
         this.domain.currentAllocationStatusGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
         if (this.domain.currentAllocationStatusGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
@@ -188,9 +188,6 @@ class AllocationStatusController extends ComponentController {
         this.clearDomainFlags();
         this.Scope.$broadcast('CANCEL_ALLOCATION_STATUS_CHANGES');
     }
-
-
-
 }
 
 export default AllocationStatusController;

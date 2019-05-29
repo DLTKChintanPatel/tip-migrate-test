@@ -1,4 +1,4 @@
-// LINT_TAG F4D782BA550C3EFDF9A3B534BDC027F9295651F9B9357C752AC1AE9594FBB463
+// LINT_TAG EE36A086AC5786B1DC31305667E29C5F0DC429FBC74EA66EFAC55D78FE13A146
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -61,14 +61,15 @@ class caTaskPlanService {
                 "caption":   lang.CORRECT_OR_PREVENT
             },
             {
-                "alignment": 'center',
-                "dataField": 'assignTo',
-                "caption":   lang.ASSIGNED_TO,
-                cellTemplate: (container, options) => {
+                "alignment":    'center',
+                "dataField":    'assignTo',
+                "caption":      lang.ASSIGNED_TO,
+                "cellTemplate": (container, options) => {
                     if (options.data.assignTo) {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
+                    container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)($scope));
                 }
             },
             {
@@ -101,7 +102,7 @@ class caTaskPlanService {
                 "dataField":    'verifiedBy',
                 "allowEditing": false,
                 "caption":      lang.COMPLETED_BY,
-                cellTemplate: (container, options) => {
+                "cellTemplate": (container, options) => {
                     if (options.data.verifiedBy) {
                         container.append(`${options.data.verifiedBy} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));

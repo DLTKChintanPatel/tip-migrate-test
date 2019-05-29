@@ -1,4 +1,4 @@
-// LINT_TAG D2E1078BA1D02969311E497E13DBAFD1F5C8E84CEECE659EE644D0FA0860ACAD
+// LINT_TAG BAD8B78F21F1D17C17EFD9982D51D1EC0878EFF2678603139732DBB56855B1D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,10 +35,9 @@ class AmTypeController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
-    setRecord(record){
+    setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.Scope.$broadcast('AM_TYPE_RECORD_CHANGED');
     }
@@ -73,12 +72,12 @@ class AmTypeController extends ComponentController {
 
     updateSaveAmTypeRecord() {
         const params = {
-            amType: this.domain.currentSelectedRecord,
-            isDeleting: false,
-            businessUnit: this.userData.businessUnit,
-            memoText: this.domain.memoText,
-            memoTextEdited: this.domain.memoTextEdited
-        }
+            "amType":         this.domain.currentSelectedRecord,
+            "isDeleting":     false,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.domain.memoText,
+            "memoTextEdited": this.domain.memoTextEdited
+        };
 
         return this.amTypeService
             .updateSaveAmTypeRecord(params)
@@ -102,7 +101,7 @@ class AmTypeController extends ComponentController {
                     }
                     this.domain.clearFlags();
                 }
-            })
+            });
     }
 
     openDeleteConfirmModal() {
@@ -113,7 +112,7 @@ class AmTypeController extends ComponentController {
     }
 
     softWarningMessageClickYes() {
-        switch(this.warningYesNoMessage) {
+        switch (this.warningYesNoMessage) {
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
                 this.deleteAmTypeRecord();
                 break;
@@ -125,12 +124,12 @@ class AmTypeController extends ComponentController {
 
     deleteAmTypeRecord() {
         const params = {
-            amType: this.domain.currentSelectedRecord,
-            isDeleting: true,
-            businessUnit: this.userData.businessUnit,
-            memoText: this.domain.memoText,
-            memoTextEdited: this.domain.memoTextEdited
-        }
+            "amType":         this.domain.currentSelectedRecord,
+            "isDeleting":     true,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.domain.memoText,
+            "memoTextEdited": this.domain.memoTextEdited
+        };
 
         return this.amTypeService
             .updateSaveAmTypeRecord(params)
@@ -147,17 +146,17 @@ class AmTypeController extends ComponentController {
                     this.domain.clearFlags();
                     this.$state.go('app.amtype.amtypelist');
                 }
-            })
+            });
     }
 
     reactivateAmTypeRecord() {
         const params = {
-            amType: this.domain.currentSelectedRecord,
-            histReactivate: true,
-            businessUnit: this.userData.businessUnit,
-            memoText: this.domain.memoText,
-            memoTextEdited: this.domain.memoTextEdited
-        }
+            "amType":         this.domain.currentSelectedRecord,
+            "histReactivate": true,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.domain.memoText,
+            "memoTextEdited": this.domain.memoTextEdited
+        };
 
         return this.amTypeService
             .updateSaveAmTypeRecord(params)
@@ -172,7 +171,7 @@ class AmTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = data.amType;
                     this.domain.clearFlags();
                 }
-            })
+            });
     }
 
     cancelChanges() {
@@ -184,46 +183,52 @@ class AmTypeController extends ComponentController {
     createNewAmType() {
         this.domain.newRecord = true;
         const newAuditType = {
-            amTypePk: 0,
-            auditTypeCode: '',
-            typeDesc: '',
-            businessUnit: this.userData.businessUnit,
-            schedDateRelTo: 'C',
-            alwDateInspEdit: 'F',
-            statusRequired: 'F',
-            pventClsWOpnCa: 'F',
-            vupdateResults: 'M',
-            lockFactoryFld: 'F',
-            lockProjectFld: 'F',
-            resetEscIfReassign: 'F',
-            allowCompleteWithoutCa: 'N',
-            attachmentGrp: 0,
-            typeCostPopup: 'N',
-            popupComplete: 'F',
-            lockDateCompleted: 'T',
-            passCritInstToCa: 'T',
-            reqPassFail: 'N',
-            clearSupplier: 'F',
-            clearProject: 'F',
-            clearLocation: 'F',
-            clearFactory: 'F',
-            programValidate: 'F',
-            customerValidate: 'F',
-            lockSiteCode: 'F',
-            clearSiteCode: 'F',
-            reqSupSiteCode: 'F',
-            useTypeToCaTypeRel: 'F',
-            forceSummary: 'F',
-            alwDateCompleteEdit: 'F',
-            showAuditScoring: 'F',
-            activateScheduleComments: 'F',
-            reqApprovalBeforeComplete: 'F',
-            fracasValidate: 'F',
-            siteCodeValidate: 'F',
-            showTabProcessCode: 'T',
-            showTabCommCode: 'T',
-            showTabPartGroup: 'T',
-            showTabPartNumber: 'T'
+            "amTypePk":                  0,
+            "auditTypeCode":             '',
+            "typeDesc":                  '',
+            "businessUnit":              this.userData.businessUnit,
+            "schedDateRelTo":            'C',
+            "alwDateInspEdit":           'F',
+            "statusRequired":            'F',
+            "pventClsWOpnCa":            'F',
+            "vupdateResults":            'M',
+            "lockFactoryFld":            'F',
+            "lockProjectFld":            'F',
+            "resetEscIfReassign":        'F',
+            "allowCompleteWithoutCa":    'N',
+            "attachmentGrp":             0,
+            "typeCostPopup":             'N',
+            "popupComplete":             'F',
+            "lockDateCompleted":         'T',
+            "passCritInstToCa":          'T',
+            "reqPassFail":               'N',
+            "clearSupplier":             'F',
+            "clearProject":              'F',
+            "clearLocation":             'F',
+            "clearFactory":              'F',
+            "programValidate":           'F',
+            "customerValidate":          'F',
+            "lockSiteCode":              'F',
+            "clearSiteCode":             'F',
+            "reqSupSiteCode":            'F',
+            "useTypeToCaTypeRel":        'F',
+            "forceSummary":              'F',
+            "alwDateCompleteEdit":       'F',
+            "showAuditScoring":          'O',
+            "activateScheduleComments":  'F',
+            "reqApprovalBeforeComplete": 'F',
+            "fracasValidate":            'F',
+            "siteCodeValidate":          'F',
+            "showTabProcessCode":        'T',
+            "showTabCommCode":           'T',
+            "showTabPartGroup":          'T',
+            "showTabPartNumber":         'T',
+            "auditGrpOrder":             1,
+            "procGrpOrder":              2,
+            "pgrpGrpOrder":              3,
+            "commGrpOrder":              4,
+            "specGrpOrder":              5,
+
         };
 
         this.domain.amTypeGridData.push(newAuditType);
@@ -249,23 +254,23 @@ class AmTypeController extends ComponentController {
         let dataPromise;
         if (!this.domain.showHistory) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             dataPromise = this.amTypeService.getAmTypeCurrentList(params);
         } else {
             const params = {
-                auditTypeCode: this.domain.currentSelectedRecord.auditTypeCode,
-                businessUnit: this.userData.businessUnit
+                "auditTypeCode": this.domain.currentSelectedRecord.auditTypeCode,
+                "businessUnit":  this.userData.businessUnit
             };
             dataPromise = this.amTypeService.getAuditTypeHistory(params);
         }
 
         return dataPromise.then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.amTypes) {
+                if (data.amTypes) {
                     this.domain.amTypeGridData = data.amTypes;
                     if (data.amTypes.length) {
                         this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
@@ -284,7 +289,7 @@ class AmTypeController extends ComponentController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 const goingToState = super.getGoingToState();
                 $log.info( "goingtostate=", goingToState );
@@ -298,6 +303,7 @@ class AmTypeController extends ComponentController {
                 doLogout = false;
 
                 break;
+            }
             case "tip:download":
                 doLogout = false;
                 break;

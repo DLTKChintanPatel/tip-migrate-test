@@ -1,4 +1,4 @@
-// LINT_TAG 2604B98E6BDA446C275BB958603FD0EBBB469E4754C8B243037E516428723926
+// LINT_TAG D7CB05F67AD7C774292E336530C35C842094CC9E3CE9E30FA782AB406F574373
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -123,7 +123,7 @@ class FaiInspectController extends FaiController {
     }
 
     loadUILayout ( self ) {
-        if(!this.userCanEdit) {
+        if (!this.userCanEdit) {
             this.setScreenViewOnly();
         }
         self.defaultUiFields();
@@ -727,8 +727,14 @@ class FaiInspectController extends FaiController {
             $log.info( "saveRecord" );
             // save
             if ( self.domain.isNewRecord ) {
+                let params = angular.copy(self.domain.currentRecord);
+                params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
+                params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
+                params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
+                params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
+                params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
                 // new record
-                self.service.saveFirstReceipt( self.domain.currentRecord ).then( data => {
+                self.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
@@ -747,7 +753,13 @@ class FaiInspectController extends FaiController {
                 if ( self.domain.currentRecord.faiScope != self.domain.selectedRow.faiScope ) {
                     self.domain.currentRecord.isFaiScopeTextRevised = 'T';
                 }
-                this.service.saveFirstReceipt( self.domain.currentRecord ).then( data => {
+                let params = angular.copy(self.domain.currentRecord);
+                params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
+                params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
+                params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
+                params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
+                params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
+                this.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
@@ -905,8 +917,8 @@ class FaiInspectController extends FaiController {
             case "setReview":
                 this.setReview();
                 break;
-            default:
-                var self = this;
+            default: {
+                let self = this;
                 let index = this.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.focusId;
                 } );
@@ -917,6 +929,7 @@ class FaiInspectController extends FaiController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
         this.ynSelect = "";
     }
@@ -925,10 +938,10 @@ class FaiInspectController extends FaiController {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
         switch ( this.ynSelect ) {
             case "clearReview":
-                this.clearReview();
+                //Do nothing on No click
                 break;
             case "setReview":
-                this.setReview();
+                //Do nothing on No click
                 break;
             default:
                 this.doFocus();
@@ -967,12 +980,14 @@ class FaiInspectController extends FaiController {
     clearReview () {
         this.domain.currentRecord.reviewedBy = null;
         this.domain.currentRecord.reviewDate = null;
+        this.valChanged();
     }
 
     setReview () {
         this.domain.currentRecord.reviewedBy = this.userData.loginId;
         this.dataService.getCurrentDBTime().then( result => {
             this.domain.currentRecord.reviewDate = new Date( result.data.currentDate );
+            this.valChanged();
         } );
     }
 
@@ -996,7 +1011,7 @@ class FaiInspectController extends FaiController {
 
     openWorkOrderFind () {
         angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, traceMethod, forcedPartNumber );
+        openWorkOrderFindForm( this );
     }
     selectWorkOrderFind ( selectRow ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
@@ -1059,11 +1074,11 @@ class FaiInspectController extends FaiController {
             busUnit = this.domain.currentRecord.businessUnit;
         }
         let copyToAttachmentDTO = {
-            moduleType : this.faiScopeAttachSettings.moduleType,
-            rStatus : "A",
-            businessUnit : this.faiScopeAttachSettings.businessUnit,
-            attachmentGrp : this.faiScopeAttachSettings.attachmentGrp
-        }
+            "moduleType":    this.faiScopeAttachSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.faiScopeAttachSettings.businessUnit,
+            "attachmentGrp": this.faiScopeAttachSettings.attachmentGrp
+        };
         openStandardTextFindForm( this, busUnit, "appliesToIpFaiScope", copyToAttachmentDTO );
     }
 
@@ -1074,7 +1089,7 @@ class FaiInspectController extends FaiController {
         } else {
             this.domain.currentRecord.faiScope = memo;
         }
-        if(attachmentGrpUpdated) {
+        if (attachmentGrpUpdated) {
             this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
             this.saveFaiScopeAttachments(attachmentGrp);
         }
