@@ -1,4 +1,4 @@
-// LINT_TAG 1BEC819477F55C22F3726339F176E3E69E2F66E8120C518E26115AC23DCE2E81
+// LINT_TAG 3338BA08B159CB21F48344C6C6DA72E9D6C25CB1AA78A064178BB813E8BF781
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -744,6 +744,8 @@ public class SupplierPerformanceService {
         //long daysDiff = DateUtils.differenceInDays(dateDeadline, dateRec);
         long deviation;
 
+        long eShipDays = (isNull(earlyShipDays) ? 0 : earlyShipDays);
+        long lShipDays = (isNull(lateShipDays) ? 0 : lateShipDays);
         // if daysDiff = 0 then no late or early
         delivery.setDaysEarly(BigDecimal.ZERO);
         delivery.setDaysLate(BigDecimal.ZERO);
@@ -754,7 +756,7 @@ public class SupplierPerformanceService {
                 delivery.setDaysLate(new BigDecimal(daysDiff));
             } else {
                 //For window, remove allowable and and calculate actual late
-                deviation = daysDiff - lateShipDays;
+                deviation = daysDiff - lShipDays;
                 if (deviation > 0) {
                     delivery.setDaysLate(new BigDecimal(deviation));
                 }
@@ -778,7 +780,7 @@ public class SupplierPerformanceService {
                 //For scale, don't do anything, we multiply with scale in caller function
                 delivery.setDaysEarly(new BigDecimal(daysDiff*-1));     // needs to be a positive number
             } else {
-                deviation = daysDiff + earlyShipDays;
+                deviation = daysDiff + eShipDays;
                 if (deviation < 0) {
                     delivery.setDaysEarly(new BigDecimal(deviation*-1));  // needs to be a positive number
                 }

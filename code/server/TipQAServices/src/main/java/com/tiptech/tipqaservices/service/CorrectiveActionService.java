@@ -1,4 +1,4 @@
-// LINT_TAG C6B4DCB86AAB05C6A26CC6ECC69C20C25592C3E2D8638EA256DA89CE11D4C259
+// LINT_TAG EC48A1A4BDB672A2162D9884913C378733624C430012DC2ABF2F136BC8B6BBBE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1066,7 +1066,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setCaRecord(originalCaRecord);
                 }
                 if (isSuccess) {
-                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
+//                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
                     CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(
                             caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
@@ -2645,6 +2645,7 @@ public class CorrectiveActionService extends BaseDAO {
         correctiveActionDAO.deleteCaCodeTemplateData(request.getCaTaskPlanTemplateLowPk());
         CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
         caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+        caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getBusinessUnit());
         response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
 
         return response;

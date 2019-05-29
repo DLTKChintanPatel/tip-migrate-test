@@ -1,8 +1,12 @@
-// LINT_TAG 89281D237F0044D5483A87BA19528771BFE05204D5FCF17C4BF8E0E1EEB71027
+// LINT_TAG F4DB1C2FDF23F7F0036897B80DF23DFF6EF24FC10B7A4D32021B81742CBA05C9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -25,20 +29,31 @@ public class TmPersonnelAudit  extends DomainBase {
      private String email;
      private String personnelType;
      private String personnelClass;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateHired;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateAssigned;
      private String validDl;
      private String devPlanCreated;
      private String inspStampId;
      private String workCenter;
      private String assessedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateAssessed;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date nextAssessmentDate;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private Clob commentsText;
      private Long tmPersonnelPk;
+     private String commentsTextString;
 
     public TmPersonnelAudit() {
     }
@@ -270,6 +285,14 @@ public class TmPersonnelAudit  extends DomainBase {
     
     public void setTmPersonnelPk(Long tmPersonnelPk) {
         this.tmPersonnelPk = tmPersonnelPk;
+    }
+
+    public String getCommentsTextString() {
+        return commentsTextString;
+    }
+
+    public void setCommentsTextString(String commentsTextString) {
+        this.commentsTextString = commentsTextString;
     }
 
 
