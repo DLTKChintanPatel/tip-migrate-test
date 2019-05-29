@@ -1,4 +1,4 @@
-// LINT_TAG 92F3649D82D9092B9D039C9FE2E98FED618B162B28048D4EA0BFE9A652230DB6
+// LINT_TAG C64DCE873CDBE227BC4ADF6BA636004FC9822BD9E1DFD48BB540C824AE6C4616
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -154,18 +154,18 @@ class SerialAssignController extends ComponentController {
         }
     }
 
-    getSnSetup() {
+    getSnSetup () {
         return this.dataService.getSnSetup()
-            .then(data => {
-                $log.info('get snSetup: ', data.data);
-                if (data.data.message) {
-                    this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element("#warningMess").modal("show");
+            .then( data => {
+                $log.info( 'get snSetup: ', data.data );
+                if ( data.data.message ) {
+                    this.warningMessage = this.getVariMessage( data.data.message );
+                    angular.element( "#warningMess" ).modal( "show" );
                 } else {
                     this.snSetup = data.data.snSetup;
                     this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
                 }
-            });
+            } );
     }
 
     //get SN PwAdmin Data
@@ -238,7 +238,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
-            this.canUnAssign = ( this.canEditThisPage && this.snPwadmin.allowSnUnassign == "T" && selectedRows.selectedRowsData.length > 0 );
+            this.canUnAssign = ( this.canEditThisPage && !this.rejectedItemMasterControl && this.snPwadmin.allowSnUnassign == "T" && selectedRows.selectedRowsData.length > 0 );
         };
         return gridConfig;
     }
@@ -268,7 +268,7 @@ class SerialAssignController extends ComponentController {
     getReassignGrid ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.serialAssignService.getReassignListColumns( lang );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.editing = {
             "mode": 'row',
             // "allowUpdating": true,
@@ -870,7 +870,7 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
-        this.canUnAssign = this.canEditThisPage && !this.rejectedItemMasterControl;
+        this.canUnAssign = false;   //Disable button now. Enable on row selection change instead
         this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl );
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl);
         this.assignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
@@ -1485,10 +1485,10 @@ class SerialAssignController extends ComponentController {
             $log.info( "getSerialNumberRange: ", data );
             if ( data.data.message ) {
                 self.invalidSerialRange = true;
-                switch (data.data.messageCode) {
+                switch ( data.data.messageCode ) {
                     case 1: {
                         let msg = self.vari[0].SN_END_MATCH_EXPECTED;
-                        self.warningMessage = msg.replace("%1%", data.data.messageText);
+                        self.warningMessage = msg.replace( "%1%", data.data.messageText );
                         break;
                     }
                     case 2: {
@@ -1514,7 +1514,7 @@ class SerialAssignController extends ComponentController {
                     default: {
                         self.warningMessage = data.data.message;
                         break;
-                    }
+                }
                 }
                 self.focusId = 'ARM_StartSn';
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );

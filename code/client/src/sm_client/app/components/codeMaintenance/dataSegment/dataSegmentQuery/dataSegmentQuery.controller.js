@@ -1,4 +1,4 @@
-// LINT_TAG 2149C20E40905B039E6682D796500854C3863CA2A52BA493FBE75DAB43066F3F
+// LINT_TAG 12894D7CA7C8978D018656CFF40486276F87C103B89A5E1DC84663956D4133F0
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -24,6 +24,9 @@ class DataSegmentQueryController extends DataSegmentController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
             self1.segmentTypeList = this.dataSegmentService.getSegmentTypeList(self1.vari[0]);
+        });
+        $scope.$on('CREATE_SEGMENT', function (event, arg) {
+            self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
     }
 
