@@ -1,4 +1,4 @@
-// LINT_TAG AAA6FD12DAF866ACC2D22D9199C5C3251192E9CBD7ECDC43C0805F8A55FB2C59
+// LINT_TAG 6D21BF35FACC3B1C2B94BDBF69D6EFCCCD1F877DE9287C0084193FF6B4D9960D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3372,7 +3372,11 @@ class ncDispositionController extends NonconformanceController {
             for ( let i = 0; i < this.serialAssignGridData.length; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
-            this.ncLineItem.lineQty = quantity;
+            //Sometime lineqty gets changed by the save response of previous request. Hence make another request to save data with new quantity
+            if (this.ncLineItem.lineQty != quantity) {
+                this.ncLineItem.lineQty = quantity;
+                this.saveData();
+            }
             this.updateViews();
             setTimeout( function () {
                 self.dataLoading = false;
