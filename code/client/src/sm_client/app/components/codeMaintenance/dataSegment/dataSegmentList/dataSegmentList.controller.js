@@ -1,4 +1,4 @@
-// LINT_TAG 1FEDA20B7B5F1C002961FC8DE66B7DDDB1E5685D81A2F56A26B5720301A320BC
+// LINT_TAG 1A94A3BE56C0C45D97511A57F7B70429C1251E2789DFB175FE1134CD4C6A518
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -16,65 +16,64 @@ class DataSegmentListController extends DataSegmentController {
         this.dataSegmentListGridContainer = this.enums.DATA_SEGMENT_LIST_GRID_CONTAINER;
         this.dataSegmentListGenericName = this.enums.DATA_SEGMENT_LIST_GENERIC_NAME;
         this.dataSegmentListGridCanEdit = false;
-        this.dataSegmentGridData =[]
+        this.dataSegmentGridData = [];
         this.warningMessage = "";
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
-        let self1 = this
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self1.vari = self.dataService.returnLanguage();
             self1.dataSegmentListGridConfig = self1.listGetGridConfig(self1);
             self1.segmentTypeList = self1.dataSegmentService.getSegmentTypeList(self1.vari[0]);
         });
-        $scope.$on('SEGMENT_RECORD_CHANGED', function( event ){
+        $scope.$on('SEGMENT_RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-         });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.dataSegmentGridData,
-            paginate: false
         });
-
+        $scope.$on('CREATE_SEGMENT', function (event, arg) {
+            self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
+        });
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.dataSegmentGridData,
+            "paginate": false
+        });
     }
 
-    loadData(){
-        if(this.domain.dataSegmentGridData){
-            this.dataSegmentGridData = this.domain.dataSegmentGridData
+    loadData() {
+        if (this.domain.dataSegmentGridData) {
+            this.dataSegmentGridData = this.domain.dataSegmentGridData;
+        } else {
+            this.dataSegmentGridData = [];
         }
-        else{
-            this.dataSegmentGridData = []
-        }
-        this.dataSegmentListGridConfig = this.listGetGridConfig(this)
-        
+        this.dataSegmentListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList);
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.dataSegmentListGridContainer);
 
-            if(this.domain.dataSegmentGridData.length > 0) {
+            if (this.domain.dataSegmentGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedDataSegment;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedDataSegment = rowData;
                     }
@@ -82,42 +81,41 @@ class DataSegmentListController extends DataSegmentController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 this.$state.go("app.datasegment.datasegmentdetail");
             } else {
-                this.domain.currentSelectedDataSegment = e.data
+                this.domain.currentSelectedDataSegment = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.dataSegmentListGridContainer, self.dataSegmentListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.dataSegmentListGridContainer, self.dataSegmentListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 

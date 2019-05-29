@@ -1,4 +1,4 @@
-// LINT_TAG C1C7C6A64C6C27E69F932BB706967E6B72F6C045A7F0D663F972CC0AF0CE2C4D
+// LINT_TAG 56EABF664293E4293FD56002FBA35D2C9D6ECF474287376D29CDE150E6080756
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,21 +12,22 @@ import dataSegmentDetailService from './dataSegmentDetail.svc';
 import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let dataSegmentDetail = angular.module('dataSegmentDetail', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', messageDialogBox.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.datasegment.datasegmentdetail', {
-                url: '/datasegmentdetail',
-                params: {
-                    redirectToState: null
+                "url":    '/datasegmentdetail',
+                "params": {
+                    "redirectToState": null,
+                    "initNew":         null
                 },
-                template: '<datasegmentdetail></datasegmentdetail>'
+                "template": '<datasegmentdetail></datasegmentdetail>'
             });
     })
-.directive('datasegmentdetail', dataSegmentDetailComponent)
-.factory('dataSegmentDetailService', dataSegmentDetailService.factory);
+    .directive('datasegmentdetail', dataSegmentDetailComponent)
+    .factory('dataSegmentDetailService', dataSegmentDetailService.factory);
 
 export default dataSegmentDetail;
