@@ -1,4 +1,4 @@
-// LINT_TAG 739C4D2E822A961BE0DF1183CD10A7DF804B13CD784E7EC24B64BF8D0D9838D
+// LINT_TAG 1C06851A6C16B3F4283616D1CF69D46BD49417391E6C8CBBC7DADE1C222446AC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -194,7 +194,9 @@ public class TemperatureControlledMaterialService {
                 BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn");
                 Calendar roomTemperatureExpirationDate = Calendar.getInstance();
                 roomTemperatureExpirationDate.setTime(dateUtils.getCurrentDBDate());
-                roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
+                if(inventoryRecord.getRemainingRoomMinutes() != null) {
+                    roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
+                }
                 transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
                 transactionRecord.setStatusType(invStatus.getStatus());
                 transactionRecord.setTcmTransactionPk(0L);

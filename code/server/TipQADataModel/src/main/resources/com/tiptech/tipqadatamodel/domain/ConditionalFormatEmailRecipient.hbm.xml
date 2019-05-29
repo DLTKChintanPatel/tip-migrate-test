@@ -6,7 +6,9 @@
         <comment></comment>
         <id name="conditionalFormatEmailRecipientPk" type="long">
             <column name="CONDTNL_FRMT_EMAIL_RCPNT_PK" precision="10" scale="0"/>
-            <generator class="identity" />
+            <generator class="native">
+                <param name="sequence">CONDTNL_FRMT_EMAIL_RCPNT_SEQ</param>
+            </generator>
         </id>
         <property name="ownerId" type="string">
   <column name="OWNER_ID" length="8" not-null="true"/>
