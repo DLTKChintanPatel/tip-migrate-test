@@ -8000,3 +8000,6 @@ NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND = 9 successive points fall in Zo
 APPLIES_TO_WESTERN_ELECTRONIC_CONTROL_RULES = Applies to Western Electric's Control Rules
 APPLIES_TO_NELSON_CONTROL_RULES = Applies to Nelson's Control Rules
 TRACE_BY_INVENTORY_ITEM_NUMBER = Trace By Inventory Item Number
+SDS_NUMBER = Sds Number
+DATE_CONTAINER_OPENED = Date Container Opened
+CONTAINER_OPENED = Container Opened

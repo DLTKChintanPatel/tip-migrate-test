@@ -1,4 +1,4 @@
-// LINT_TAG 8C197DFF764C09F1F599CDB9EA81CEC864535DE382E02078D0B031C6AFE7F502
+// LINT_TAG 7F8F7510AAC1ACCB93E040E63980F5E6DF9023A02FC7343B73891B4557BBFD1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ public class QueryRequestDTO extends RequestDTO {
     private String stockRoom;
     private String toolType;
     private String businessUnit;
+    private String containerOpened;
         
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -230,6 +231,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setToolType(String toolType) {
         this.toolType = toolType;
+    }
+
+    public String getContainerOpened() {
+        return containerOpened;
+    }
+
+    public void setContainerOpened(String containerOpened) {
+        this.containerOpened = containerOpened;
     }
 
     @Override

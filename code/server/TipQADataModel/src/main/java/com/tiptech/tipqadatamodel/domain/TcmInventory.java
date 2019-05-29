@@ -1,4 +1,4 @@
-// LINT_TAG B27D8A7D86AD2152CBE7B78B21345EA27AFEB025E7A1F517B2840E9344CBBBF2
+// LINT_TAG 81F959740DEEC4B0106BF956217B0827C006554C13A49FFCCF44859146367CA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,12 @@ public class TcmInventory extends DomainBase {
     private Date dateReceiverCompleted;
     private Long remainingRoomMinutes;
     private Long transactionSn;
-    
+    private String workOrder;
+    private String containerOpened;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateContainerOpened;
+
     public TcmInventory() {
     }
 
@@ -313,5 +318,29 @@ public class TcmInventory extends DomainBase {
 
     public void setTransactionSn(Long transactionSn) {
         this.transactionSn = transactionSn;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getContainerOpened() {
+        return containerOpened;
+    }
+
+    public void setContainerOpened(String containerOpened) {
+        this.containerOpened = containerOpened;
+    }
+
+    public Date getDateContainerOpened() {
+        return dateContainerOpened;
+    }
+
+    public void setDateContainerOpened(Date dateContainerOpened) {
+        this.dateContainerOpened = dateContainerOpened;
     }
 }

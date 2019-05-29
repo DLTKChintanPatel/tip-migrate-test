@@ -1,4 +1,4 @@
-// LINT_TAG 71A99AFDABFE8CDA82008CAEBDA50836CD426EF60313010A1601C09ACAF382D7
+// LINT_TAG 541E76EE4AEB4D827FD39B7B37D6656B310A7C8DC52D1812AABCDAA196B75679
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long roomLifeMinutes;
     private long roomLifeWarningMinutes;
     private Long attachmentGrp;
+    private String workOrder;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateContainerOpened;
+    private String containerOpened;
+    private String project;
+    private String customerId;
     private String cureType;
     private String statusType;
 
@@ -467,8 +474,48 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-    
-        public String getCureType() {
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public Date getDateContainerOpened() {
+        return dateContainerOpened;
+    }
+
+    public void setDateContainerOpened(Date dateContainerOpened) {
+        this.dateContainerOpened = dateContainerOpened;
+    }
+
+    public String getContainerOpened() {
+        return containerOpened;
+    }
+
+    public void setContainerOpened(String containerOpened) {
+        this.containerOpened = containerOpened;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+   
+    public String getCureType() {
         return cureType;
     }
 
@@ -483,5 +530,4 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setStatusType(String statusType) {
         this.statusType = statusType;
     }
-    
 }

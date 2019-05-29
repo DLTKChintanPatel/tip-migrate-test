@@ -1,4 +1,4 @@
-// LINT_TAG 5D832CBBBC10B3BFB21CB7A34FA6EA2D6A380FB58CD8A5AC246F11B0345F905C
+// LINT_TAG BC866FEE817373401E71EFBBEED4A4E2FDA3440208854682930C31EDDEA5B2ED
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -45,6 +45,9 @@ public class TcmInventoryHist extends DomainBase {
     private String businessUnit;
     private long tcmInventoryPk;
     private long tcmInventoryHistPk;
+    private String workOrder;
+    private String containerOpened;
+    private Date dateContainerOpened;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -268,5 +271,29 @@ public class TcmInventoryHist extends DomainBase {
 
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getContainerOpened() {
+        return containerOpened;
+    }
+
+    public void setContainerOpened(String containerOpened) {
+        this.containerOpened = containerOpened;
+    }
+
+    public Date getDateContainerOpened() {
+        return dateContainerOpened;
+    }
+
+    public void setDateContainerOpened(Date dateContainerOpened) {
+        this.dateContainerOpened = dateContainerOpened;
     }
 }

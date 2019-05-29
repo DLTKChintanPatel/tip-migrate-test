@@ -1,4 +1,4 @@
-// LINT_TAG 4936ABCC17D055BBB8C92FD469F2BFC60E6972D08B2F90A19CC40E88324F0C62
+// LINT_TAG 4021640D3CF6F2AE118B69D63DC9CC7A424A7A00C5B96193B63DF64E698C2DDE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -65,7 +65,7 @@ public class TcmInventoryDAO extends BaseDAO{
     private DateUtils dateUtils;
     
     @Transactional
-    public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus) throws Exception {
+    public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus, String containerOpened) throws Exception {
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(6144);
         
@@ -110,6 +110,11 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_MINUTES, \n");
         sql.append("    G_ITEM_MASTER_EXT.ROOM_LIFE_WARNING_MINUTES, \n");
         sql.append("    TCM_INVENTORY.ATTACHMENT_GRP, \n");
+        sql.append("    TCM_INVENTORY.WORK_ORDER, \n");
+        sql.append("    TCM_INVENTORY.DATE_CONTAINER_OPENED, \n");
+        sql.append("    TCM_INVENTORY.CONTAINER_OPENED, \n");
+        sql.append("    G_WORK_ORDERS.PROJECT, \n");
+        sql.append("    G_WORK_ORDERS.CUSTOMER_ID, \n");
         sql.append("    G_ITEM_MASTER_EXT.CURE_TYPE, \n");
         sql.append("    TCM_INV_STAT.STATUS \n");
         
@@ -127,6 +132,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_PO_LINE_ITEM.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN TCM_INV_STAT ON TCM_INV_STAT.INVENTORY_STATUS = TCM_INVENTORY.INVENTORY_STATUS AND TCM_INV_STAT.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = TCM_INVENTORY.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
@@ -135,7 +141,13 @@ public class TcmInventoryDAO extends BaseDAO{
         
         sql.append("WHERE TCM_INVENTORY.R_STATUS = :rStatus \n");
         sql.append("  AND TCM_INVENTORY.BUSINESS_UNIT = :busUnit \n");
-        
+
+        if(containerOpened == "true") {
+            sql.append("  AND TCM_INVENTORY.CONTAINER_OPENED = 'T' \n");
+        } else if(containerOpened == "false") {
+            sql.append("  AND TCM_INVENTORY.CONTAINER_OPENED = 'F' \n");
+        }
+
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");
@@ -228,8 +240,13 @@ public class TcmInventoryDAO extends BaseDAO{
             if(item[40] != null) {
                 inventory.setAttachmentGrp(((BigDecimal) item[40]).longValue());
             }
-            inventory.setCureType((String) item[41]);
-            inventory.setStatusType((String) item[42]);
+            inventory.setWorkOrder((String) item[41]);
+            inventory.setDateContainerOpened((item[42] != null) ? (Date)item[42] : null);
+            inventory.setContainerOpened((String) item[43]);
+            inventory.setProject((String) item[44]);
+            inventory.setCustomerId((String) item[45]);
+            inventory.setCureType((String) item[46]);
+            inventory.setStatusType((String) item[47]);
             results.add(inventory);
         }
         
