@@ -1,4 +1,4 @@
-// LINT_TAG 1386942A265A0C85BC27A93CB941B3D6C7E60F9E21B3A95C2787DF50ECC4C35
+// LINT_TAG BD3C70333BD3C6B4BD6A8C2EC256C3CB424331804B7EA7945E7DA5E83D859ECB
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -313,6 +313,24 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+            if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
+                e.editorOptions.onFocusIn = function (e1) {
+                    if (!(e1.component.option("opened"))) {
+                        e1.component.open();
+                        if (!self.validatedCriteria) {
+                            if (self.inspectionData.ipRec.inspStatus != 'C') {
+                                let params = {
+                                    "value":     e.row.data.critCode,
+                                    "valueSn":   e.row.data.pk,
+                                    "valueType": "ipCriteria"
+                                };
+                                this.validationData = e.row.data;
+                                checkSkillValidation(self, params);
+                            }
+                        }
+                    }
+                };
+            }
             e.editorOptions.onValueChanged = function (args) {
                 if (self.validatedCriteria) {
                     if ( e.dataField == "serialNumber" ) {
@@ -599,9 +617,9 @@ class IpInspectInspectController extends IpInspectController {
 
     criteriaStatusUpdate ( rowData ) {
         if ( rowData.row.data.failQty > 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail;
+            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
         } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass;
+            rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
         } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
             //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
             rowData.row.data.operationStatus = "";
@@ -1675,7 +1693,7 @@ class IpInspectInspectController extends IpInspectController {
                     let multiComplete = 0;
                     let multiFailed = 0;
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[i].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
+                        if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             multiComplete++;
                             data.isMeasurementFailed = false;
                         } else if (dupRows[j].measure != null) {

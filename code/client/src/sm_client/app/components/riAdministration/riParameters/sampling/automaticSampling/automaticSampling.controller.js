@@ -1,4 +1,4 @@
-// LINT_TAG A039DF9D7DD013C02E1FB31C5C08AA1DD308F6CA1C0E99FB69F1F77849D8474B
+// LINT_TAG 2803CA6A85480B316ACF9CC4515860B1A671532D0F6A925FD33CAC2B5F0B2629
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../../riParameters.controller';
@@ -37,15 +37,19 @@ class AutomaticSamplingController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
-        // this.z14InitSampLvlOptions = ['Z14R', 'Z14N', 'Z14T'];
-        this.z14InitSampLvlOptions = angular.copy(this.domain.inspectionLevelList
-            .filter(level => level.planCode == 'Z14')
-            .map(level => {
-                return {
-                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
-                    "level": level.inspectionLevel
-                };
-            }));
+        this.z14InitSampLvlOptions = [
+            { "label": `Z14R - ${this.vari[0].Z14_REDUCED}`, "level": 'Z14R' },
+            { "label": `Z14N - ${this.vari[0].Z14_NORMAL}`, "level": 'Z14N' },
+            { "label": `Z14T - ${this.vari[0].Z14_TIGHTEN}`, "level": 'Z14T' }
+        ];
+        // this.z14InitSampLvlOptions = angular.copy(this.domain.inspectionLevelList
+        //     .filter(level => level.planCode == 'Z14')
+        //     .map(level => {
+        //         return {
+        //             "label": level.inspectionLevel + ' - ' + level.inspLevelName,
+        //             "level": level.inspectionLevel
+        //         };
+        //     }));
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
         this.initMinorSampLvl1916Options = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == '1916')

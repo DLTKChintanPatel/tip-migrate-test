@@ -1,4 +1,4 @@
-// LINT_TAG 5E6E8372F1DDFE830EFB54EE12AB29CFFD66A0E8F6DA0B7E006273E7C75E9507
+// LINT_TAG 765F693E79AFFC0F34F8E64AA8B8B51730CDBE0A1BAE995A648B159A42B86EEF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -922,7 +922,9 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 } );
             }
-            return true;
+            let deferred = this.$q.defer();
+            deferred.resolve( [] );
+            return deferred.promise;
         } else {
             return this.getTcLowerLevelListForMassDataEntry();
         }
@@ -1532,6 +1534,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     cancel () {
         this.getTcLowerLevelList();
+        this.isTcDetailFromChange = false;
     }
 
     confirmRow () {
@@ -2239,7 +2242,7 @@ class TcDetailController extends TraceableConfigurationController {
     getWorkOrder() {
         if (this.newTcRecord.workOrder) {
             let params = {
-                "workOrder":    this.ncRecord.workOrder,
+                "workOrder":    this.newTcRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
             this.tcDetailService.getWorkOrder(params).then(data => {
