@@ -7921,3 +7921,6 @@ CAGE_CODE = Cage Code
 DODAAC = DoDAAC
 DUNS = DUNS
 CAOADP = CAO-ADP
+DUPLICATE_JOB_CODE_EXIST = A Duplicate Job Code already exist. Please re-enter.
+PERSONNEL_MASTER_AUDIT_TRAIL = Personnel Master Audit Trail
+PERSONNEL_MASTER_BUM_AUDIT_TRAIL = Personnel Master Bum Audit Trail

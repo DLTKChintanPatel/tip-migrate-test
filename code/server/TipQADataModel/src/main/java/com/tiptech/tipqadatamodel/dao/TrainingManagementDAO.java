@@ -1,4 +1,4 @@
-// LINT_TAG 8BD9D6AB15D7262D95C49C37E773935464C11552720DAF6F763A2853FB9E7C33
+// LINT_TAG EDF096EC5A8A9D90F997D3B200995B08F9C1270C3FCCEC38EB176FC95CAB4A5F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -1320,5 +1322,20 @@ public class TrainingManagementDAO extends BaseDAO {
         return success;
     }
     
+    public List<TmPersonnelBumAudit> getTmPersonnelBumAuditList(long pisn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBumAudit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("pisn", pisn));
+        List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
+        return response;
+    }
     
+    public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelAudit.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        List<TmPersonnelAudit> response = (List<TmPersonnelAudit>) cr.list();
+        return response;
+    }
 }
