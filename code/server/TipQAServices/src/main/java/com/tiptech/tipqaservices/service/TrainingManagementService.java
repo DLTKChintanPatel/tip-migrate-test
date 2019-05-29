@@ -1,4 +1,4 @@
-// LINT_TAG CF152EC8DCA0007B421CD8F1CA0119AC38BE739A02F4F10ADB94963671F9859D
+// LINT_TAG B5197155D3F36C172FD292982DD70F49612B408BAB4F3E7A4B67C9863C1B72F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -974,11 +974,17 @@ public class TrainingManagementService {
     public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
 
-        TmCourseTemplates tmCourseTemplate = request.getTmCourseTemplate();
+        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
+        if(tmCourseTemplate != null){
+            response.setMessage("DUPLICATE_COURSE_ID");
+            return response;
+        }
+        
+        tmCourseTemplate = request.getTmCourseTemplate();
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
         tmCourseTemplate.setWhoModified(userInfo.getLoginId());
         tmCourseTemplate.setDateModified(dateUtils.getCurrentDBDate());
-
+        
         GInspSkillLevel skillLevel = trainingManagementDAO.getSkillLevel(tmCourseTemplate.getSkillLevel());
 
         if(skillLevel == null) {

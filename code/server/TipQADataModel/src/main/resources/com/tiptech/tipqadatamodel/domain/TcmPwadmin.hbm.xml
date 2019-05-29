@@ -6,7 +6,9 @@
         <comment></comment>
         <id name="tcmPwadminPk" type="long">
             <column name="TCM_PWADMIN_PK" precision="10" scale="0"/>
-            <generator class="identity" />
+            <generator class="native">
+                <param name="sequence">TCM_PWADMIN_SEQ</param>
+            </generator>
         </id>
         <property name="securityGroup" type="string">
             <column name="SECURITY_GROUP" length="10" not-null="true"/>

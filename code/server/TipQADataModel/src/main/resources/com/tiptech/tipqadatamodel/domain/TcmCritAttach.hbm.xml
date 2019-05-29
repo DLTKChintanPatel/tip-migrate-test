@@ -6,7 +6,9 @@
         <comment></comment>
         <id name="tcmCritAttachPk" type="long">
             <column name="TCM_CRIT_ATTACH_PK" precision="10" scale="0"/>
-            <generator class="identity" />
+            <generator class="native">
+                <param name="sequence">TCM_CRIT_ATTACH_SEQ</param>
+            </generator>
         </id>
         <property name="atSn" type="long">
             <column name="AT_SN" precision="10" scale="0" not-null="true"/>

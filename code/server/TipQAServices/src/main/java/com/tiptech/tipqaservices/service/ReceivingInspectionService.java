@@ -1,4 +1,4 @@
-// LINT_TAG 9604BE6611F9A4917FCFE05C73750DDFC5523C309695263A76861F6A6358B995
+// LINT_TAG 78F24AD8FFC3709C8E12FCD32F782E761F3F543832130E5D2E272B4BD98694E3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2021,8 +2021,8 @@ public class ReceivingInspectionService {
                     passCnt++;
                 }
             } else {
-                failCnt += rec.getFailQty().longValue();
-                passCnt += rec.getPassQty().longValue();
+                failCnt += !isNull(rec.getFailQty()) ? rec.getFailQty().longValue() : 0;
+                passCnt += !isNull(rec.getPassQty()) ? rec.getPassQty().longValue() : 0;
                 isFail = failCnt > 0;
             }
             // defect code
@@ -2210,7 +2210,7 @@ public class ReceivingInspectionService {
 
                     first = (first == null ? item : first);
 
-                    if(StringUtils.equals(first.getCritCode(), item.getCritCode()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
+                    if(StringUtils.equals(first.getCritCode(), item.getCritCode()) && StringUtils.equals(first.getOriginatingBusinessUnit(), item.getOriginatingBusinessUnit()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
                         critData.add(item);
                     }
                 }
