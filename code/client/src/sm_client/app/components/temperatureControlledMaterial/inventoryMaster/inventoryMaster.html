@@ -212,7 +212,7 @@
                         <div class="col-md-12">
                             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
                             <select class="form-control" style="width:80%"
-                                ng-model="vm.domain.inventoryStatus" ng-options="x for x in vm.domain.activeStatuses"
+                                ng-model="vm.domain.inventoryStatus" ng-options="x for x in vm.domain.statusListForChangeStatus"
                                 ng-disabled="!vm.canEdit()">
                             </select>
                         </div>

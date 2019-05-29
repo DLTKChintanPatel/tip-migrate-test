@@ -56,7 +56,6 @@ class InventoryMasterController extends ComponentController {
         const self = this;
         this.dataService.getInvAndInInventoryStatuses({ "businessUnit": self.userData.businessUnit })
             .then(data => {
-                self.domain.activeStatuses = data.data.statuses.sort();
                 self.domain.defaultForNewStatus = data.data.defaultStatus;
             });
 
@@ -70,6 +69,14 @@ class InventoryMasterController extends ComponentController {
                     this.messageDialogBoxService(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.allInventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
+                    self.domain.activeStatuses = this.domain.allInventoryStatusList
+                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.INV)
+                        .map(row => row.title)
+                        .sort();
+                    self.domain.statusListForChangeStatus = this.domain.allInventoryStatusList
+                        .filter(row => row.status != this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .map(row => row.title)
+                        .sort();
                 }
             });
     }
