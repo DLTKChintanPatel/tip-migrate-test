@@ -1,21 +1,20 @@
+// LINT_TAG ADC2701D26A92B08EABF5C12D0CB64589C4EC2533257F968D38ACBA5648BB2FC
 
 package com.tiptech.tipqadatamodel.dto;
-
-import java.util.List;
 
 /**
  *
  * @author Anand
  */
 public class TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO{
-    private List<TmPersonnelDTO> tmPersonnelDTO;
+    private TmPersonnelDTO tmPersonnelDTO;
     private boolean isNew;
 
-    public List<TmPersonnelDTO> getTmPersonnelDTO() {
+    public TmPersonnelDTO getTmPersonnelDTO() {
         return tmPersonnelDTO;
     }
 
-    public void setTmPersonnelDTO(List<TmPersonnelDTO> tmPersonnelDTO) {
+    public void setTmPersonnelDTO(TmPersonnelDTO tmPersonnelDTO) {
         this.tmPersonnelDTO = tmPersonnelDTO;
     }
 

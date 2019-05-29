@@ -1,4 +1,4 @@
-// LINT_TAG 3AE94310D2514D73AA9635EED859E7F556E038714D74C1B0324FCDBDB69615DE
+// LINT_TAG 5BD57373567B86EFC643F537C6098F0830671D36E7E31C5C527EE00144E9BD7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,17 +633,19 @@ public class CustomDataCaptureService {
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiRecordsToElements recordToElementRel : recordsToElementsRel){
             GUiElements element = elementsMap.get(recordToElementRel.getGUiElementsPk());
-            CustomElementDTO customElement = new CustomElementDTO();
-            String[] propertiesToIgnore = {"attributes"};
-            PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
-            if(element.getAttributes() != null){
-                Clob clobObject = element.getAttributes();
-                String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                customElement.setAttributes(clobString);
+            if (element != null) { //36939 - This can happen if someone delete the data segment which is being used in operation
+                CustomElementDTO customElement = new CustomElementDTO();
+                String[] propertiesToIgnore = {"attributes"};
+                PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
+                if(element.getAttributes() != null){
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    customElement.setAttributes(clobString);
+                }
+                customElement.setIsRequired(recordToElementRel.getIsRequired()); 
+                customElement.setScreenName(recordToElementRel.getScreenName()); 
+                customElementsDto.add(customElement);
             }
-            customElement.setIsRequired(recordToElementRel.getIsRequired()); 
-            customElement.setScreenName(recordToElementRel.getScreenName()); 
-            customElementsDto.add(customElement);
         }
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);

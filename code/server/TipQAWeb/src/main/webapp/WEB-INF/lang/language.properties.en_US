@@ -4488,7 +4488,7 @@ INSPECT_REMARKS_HARD=No Inspector's Remarks have been entered. Please enter rema
 INSERT_TIMER_ON_TRANSACTION=Insert Timer On Transaction
 ALLOW_USER_TO_CREATE_A_NEW_TRACEABLE_CONFIGURATION=Allow user to create a new Traceable Configuration
 NCTYPE_PHYSICAL_ACCOUNTABILITY=Activate Physical Accountability
-SUBSTITUTE_VALUE_FOR_WORK_ORDER_WHEN_WORK_ORDER_IS_NOT_USED_OR_IS_NULL=Substitute Valye for Work Order When Work Order is Not Used or is Null
+SUBSTITUTE_VALUE_FOR_WORK_ORDER_WHEN_WORK_ORDER_IS_NOT_USED_OR_IS_NULL=Substitute Value for Work Order When Work Order is Not Used or is Null
 ALLOW_EDITING_OF_TASK_CODE_DESCRIPTION_IN_AN_NC_TASK_PLANNING_TEMPLATE=Allow Editing of Task Code Description in an NC Task Planning Template
 PASSWORD_MUST_BE_DIFFERENT_THAN_LOGINID=Password Must be Different Than the Login ID or Alias
 CALIBRATION_INSTPECTION=Calibration / Inspection
@@ -7924,5 +7924,7 @@ CAGE_CODE = Cage Code
 DODAAC = DoDAAC
 DUNS = DUNS
 CAOADP = CAO-ADP
-ASSET_CRITICALITY_FIND_FORM = Asset Criticality Find Form
+DUPLICATE_JOB_CODE_EXIST = A Duplicate Job Code already exist. Please re-enter.
+PERSONNEL_MASTER_AUDIT_TRAIL = Personnel Master Audit Trail
+PERSONNEL_MASTER_BUM_AUDIT_TRAIL = Personnel Master Bum Audit TrailASSET_CRITICALITY_FIND_FORM = Asset Criticality Find Form
 ASSET_LIMITATION_FIND FORM = Asset Limitation Find Form
