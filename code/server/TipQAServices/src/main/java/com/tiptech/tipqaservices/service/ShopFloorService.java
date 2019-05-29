@@ -1,4 +1,4 @@
-// LINT_TAG 137277045BCB8B49EA97577921F7D94E9F66D1C068B4A6B71B4BBF0700678898
+// LINT_TAG 3FBD65D6AE524E58E649D368781C6581275B680144F1BFBF49D7C4BC4993C927
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -723,7 +723,7 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setRouteNumber(specificInstructionToSave.getRouteNumber());
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
                 List<SnSpecInstructions> filteredSpecificInstruction = new ArrayList<>();
-                fetchedSpecificInstruction.forEach(ins -> {
+                for(SnSpecInstructions ins: fetchedSpecificInstruction) {
                     if((ins.getOperationCode() == null ? specificInstructionToSave.getOperationCode() == null : ins.getOperationCode().equals(specificInstructionToSave.getOperationCode())) 
                             && (ins.getPartNumber() == null ? specificInstructionToSave.getPartNumber() == null : ins.getPartNumber().equals(specificInstructionToSave.getPartNumber()))
                             && (ins.getWorkOrder() == null ? specificInstructionToSave.getWorkOrder() == null : ins.getWorkOrder().equals(specificInstructionToSave.getWorkOrder()))
@@ -735,7 +735,7 @@ public class ShopFloorService {
                             ) {
                         filteredSpecificInstruction.add(ins);
                     }
-                });
+                }
                 boolean specificInstructionExist = !isNull(filteredSpecificInstruction) && !filteredSpecificInstruction.isEmpty();
                 if(specificInstructionExist) {
                     response.setMessage("DUPLICATE_SPECIFIC_INSTRUCTION");
