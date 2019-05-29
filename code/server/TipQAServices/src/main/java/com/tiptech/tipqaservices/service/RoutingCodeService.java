@@ -1,4 +1,4 @@
-// LINT_TAG 6410B778E405B1B25F79AE1D660962842C329BD547838606090CC8C1748A6CE2
+// LINT_TAG 412FD41ED896229052806F32BC7C0C1C8283283A6E31FD216C19FE34ECA65832
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,8 +87,11 @@ public class RoutingCodeService {
     public RoutingDataResponseDTO getRoutingData(RoutingDataRequestDTO req){
        RoutingDataResponseDTO response = new RoutingDataResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setRouteCode(routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus(), req.getRouteNumber()));
-       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, response.getRouteCode().getRouteNumber()));
+       GRouteCode gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus(), req.getRouteNumber());
+       response.setRouteCode(gRouteCode);
+       if(gRouteCode != null) {
+            response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber()));  
+       }
        return response;
    }
    

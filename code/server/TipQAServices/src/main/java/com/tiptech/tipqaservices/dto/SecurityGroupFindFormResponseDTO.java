@@ -1,19 +1,19 @@
-// LINT_TAG FE372DF8AEFC34B1A7E8C411515B629EC33B1A6510FF3918AC3FB22E68BCB752
+// LINT_TAG 5EAAF08E3652C33EAD0873443637C3C8C4D71038017E5794376F6D1CBFFE6E0A
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 
 public class SecurityGroupFindFormResponseDTO extends BaseDTO{
-    private List<AcSecurityGroup> securityGroupList;
+    private List<AcSecurityGroupDTO> securityGroupList;
 
-    public void setSecurityGroupList(List<AcSecurityGroup> securityGroupList) {
+    public void setSecurityGroupList(List<AcSecurityGroupDTO> securityGroupList) {
         this.securityGroupList = securityGroupList;
     }
 
-    public List<AcSecurityGroup> getSecurityGroupList() {
+    public List<AcSecurityGroupDTO> getSecurityGroupList() {
         return securityGroupList;
     }
 }

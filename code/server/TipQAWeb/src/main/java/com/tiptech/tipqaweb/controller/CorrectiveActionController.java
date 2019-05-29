@@ -1,4 +1,4 @@
-// LINT_TAG 3F290BA8566CEEF309FCA57460767D63BE8A82DBB2E3B30BF5FDED92ECDB39AC
+// LINT_TAG 61A87F44ADD26D00F26E627C70F9E69F21B1150C5DE160D3DF7385A22BBF6421
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -169,7 +170,12 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 response = correctiveActionService.queryCAList(req);
             }
+        } catch (NullPointerException n) {
+            n.printStackTrace();
+            response = new CaListResponseDTO();
+            response.setMessage("Null Pointer Exception");
         } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
             response = new CaListResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);

@@ -1,8 +1,12 @@
-// LINT_TAG 4559F7826440F63C295C1B72F3D7809A4BC7F57DA06B5DB1E780698FC4E474B5
+// LINT_TAG 16EF5A3DA8B91A54C12092F68EB0EF9BCB1597C2874A4144B3A715832072F3E3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -79,8 +83,12 @@ public class GtMaster  extends DomainBase {
      private String contractAuthDoc;
      private Date contractAuthDate;
      private Date contractPostDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date invDate;
      private String invRefDoc;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date invRefDocDate;
      private Date invPostDate;
      private String toolClass;

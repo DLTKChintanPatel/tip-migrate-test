@@ -1,4 +1,4 @@
-// LINT_TAG E174767B08E5DFF5C9A6D0A0D193F8DD152AEDDCBD953438246F5DE9CEA34F90
+// LINT_TAG DFCB542D719C7E665A1901F6AE239C7AF3687B29C90CFEB844FD8D359DE85C34
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -555,7 +555,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE, \n");
             sql.append("NONCONFORM.NC_PN_COST, \n");
             sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
-            sql.append("NONCONFORM.WORK_CENTER \n");
+            sql.append("NONCONFORM.WORK_CENTER, \n");
+            sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
+            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -580,10 +582,13 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN NC_TYPE_HIST ON NC_TYPE_HIST.TYPE_CODE = NONCONFORM.NC_TYPE \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
-            sql.append("WHERE NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) AND (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
+            sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append("AND (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
+            }
+            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS")) {
+                sql.append("AND NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) \n");
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
@@ -696,11 +701,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcPnCost((BigDecimal) item[61]);
                 ncRecord.setPartExtendedCost((BigDecimal) item[62]);
                 ncRecord.setWorkCenter((String) item[63]);
+                ncRecord.setNcFailChain((String) item[64]);
+                Long ncFailChainLvl = (item[65] != null ? ((BigDecimal) item[65]).longValue() : null);
+                ncRecord.setNcFailChainLvl(ncFailChainLvl);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 63;
+                    int i = 65;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

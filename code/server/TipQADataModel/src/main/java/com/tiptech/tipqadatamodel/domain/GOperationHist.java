@@ -1,8 +1,12 @@
-// LINT_TAG B2D42DA23C2BFE57AEA48F172079A838EA4928DD26211568C7276EC5DF1420B2
+// LINT_TAG D1301A68740B56920AB67F49BB1C5E20C0C502E979FECB685BF0C5C26B0C4D83
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -31,6 +35,8 @@ public class GOperationHist  extends DomainBase {
      private String useAsDevhistRec;
      private String preventIfPriorIncomplete;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String snPopupType;
      private long attachmentGrpTemplate;
@@ -40,6 +46,8 @@ public class GOperationHist  extends DomainBase {
      private String limitConfigAccess;
      private String hostMrpType;
      private String hostOrganization;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String launchExternalType;
      private String opControlFromHost;

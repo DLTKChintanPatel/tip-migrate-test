@@ -1,4 +1,4 @@
-// LINT_TAG EF89CA1166553A10030828F8EEC1C432BB4E634475646CADB933702CA086F867
+// LINT_TAG 71A99AFDABFE8CDA82008CAEBDA50836CD426EF60313010A1601C09ACAF382D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
@@ -35,8 +37,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long commentMtsn;
     private long revision;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;
@@ -70,7 +72,10 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private long roomLifeMinutes;
     private long roomLifeWarningMinutes;
     private Long attachmentGrp;
-    
+    private String cureType;
+    private String statusType;
+
+
     public TCMInventoryRecordDTO() {
     }
 
@@ -462,4 +467,21 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
+    
+        public String getCureType() {
+        return cureType;
+    }
+
+    public void setCureType(String cureType) {
+        this.cureType = cureType;
+    }
+
+    public String getStatusType() {
+        return statusType;
+    }
+
+    public void setStatusType(String statusType) {
+        this.statusType = statusType;
+    }
+    
 }

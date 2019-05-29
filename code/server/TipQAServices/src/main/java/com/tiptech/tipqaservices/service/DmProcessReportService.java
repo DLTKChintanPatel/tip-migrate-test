@@ -1,4 +1,4 @@
-// LINT_TAG 46B599E803709C00CAF4E276FE0219B7FECC8EFB0FE3B68FD138EBF97C997BB6
+// LINT_TAG D9CF533CABB7669895F08CEB1DBDF3DC966CB31AF25F21595778EBAAB850000A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,8 +14,10 @@ import com.tiptech.tipqadatamodel.dto.DmProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.DmProcessReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -118,6 +120,19 @@ public class DmProcessReportService {
         List<DmProcessReport> result = dmProcessReportDAO.getDmProcessReportList(buList);
 
         return result;
+    }
+    
+    public StringListResponseDTO getDmProcessHeaderList(BusinessUnitOnlyRequestDTO req) {
+        StringListResponseDTO response = new StringListResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<String> result = dmProcessReportDAO.getDmProcessReportHeaderList(buList);
+        result.add(0, "");
+
+        response.setList(result);
+
+        return response;
     }
 
 }

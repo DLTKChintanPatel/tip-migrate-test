@@ -1,4 +1,4 @@
-// LINT_TAG 8F2049C30D0434F24F915284348FE0A07F2AC79DC675D30057A01298151C6F06
+// LINT_TAG 4BE95AD26351F67E4A3188DBBEB8721D45A143A1EBBCFB9227FF344113B6910A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
@@ -22,10 +22,10 @@ import org.springframework.stereotype.Component;
  *
  * @author lgh
  */
-
 @Component(value = "UserInfo")
-@Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS)
+@Scope(value = "session", proxyMode = ScopedProxyMode.TARGET_CLASS)
 public class UserInfo implements Serializable {
+
     private boolean isAuthenticated;
     private String businessUnit;
     private String masterBusinessUnit;
@@ -41,7 +41,7 @@ public class UserInfo implements Serializable {
     private Map menuAccessMap;
     private Map allowDenyMap;
     private String deptResp;
-    private AcSecurityGroup consolidatedSecurityGroup;
+    private AcSecurityGroupDTO consolidatedSecurityGroup;
     private List suppliers;
     private boolean supplierLogin;
     private Map<String, Set<String>> siteCodesBySupplierNum;
@@ -49,7 +49,7 @@ public class UserInfo implements Serializable {
     private APPLICATION_ID applicationId;
 
     final static Logger logger = LogManager.getLogger(UserInfo.class);
-    
+
     public boolean isIsAuthenticated() {
         return isAuthenticated;
     }
@@ -162,11 +162,11 @@ public class UserInfo implements Serializable {
         this.deptResp = deptResp;
     }
 
-    public AcSecurityGroup getConsolidatedSecurityGroup() {
+    public AcSecurityGroupDTO getConsolidatedSecurityGroup() {
         return consolidatedSecurityGroup;
     }
 
-    public void setConsolidatedSecurityGroup(AcSecurityGroup consolidatedSecurityGroup) {
+    public void setConsolidatedSecurityGroup(AcSecurityGroupDTO consolidatedSecurityGroup) {
         this.consolidatedSecurityGroup = consolidatedSecurityGroup;
     }
 
@@ -189,7 +189,7 @@ public class UserInfo implements Serializable {
     public void setSupplierLogin(boolean supplierLogin) {
         this.supplierLogin = supplierLogin;
     }
- 
+
     public Map<String, Set<String>> getSiteCodesBySupplierNum() {
         return siteCodesBySupplierNum;
     }
@@ -217,14 +217,14 @@ public class UserInfo implements Serializable {
     @Override
     public String toString() {
         return "UserInfo{" + "isAuthenticated=" + isAuthenticated + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", restrictCustomer=" + restrictCustomer + ", restrictSupplier=" + restrictSupplier + ", restrictSupplierSite=" + restrictSupplierSite + ", activateSupplierBySiteCode=" + activateSupplierBySiteCode + ", loginId=" + loginId + ", lastName=" + lastName + ", firstName=" + firstName + ", securityGroups=" + securityGroups + ", menuAccessMap=" + ", allowDenyMap=" + ", deptResp=" + deptResp + ", consolidatedSecurityGroup=" + ", suppliers=" + suppliers + '}';
-    }  
+    }
 
     public APPLICATION_ID getApplicationId() {
         return this.applicationId;
     }
-    
+
     public void setApplicationId(APPLICATION_ID applicationId) {
         this.applicationId = applicationId;
     }
-    
+
 }

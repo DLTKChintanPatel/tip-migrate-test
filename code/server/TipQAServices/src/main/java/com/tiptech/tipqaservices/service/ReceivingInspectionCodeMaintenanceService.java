@@ -1,4 +1,4 @@
-// LINT_TAG B67BA4FA37A63F2124472854051DF0EA9818D7714DBD8EF6A84EFB93F5F6E103
+// LINT_TAG 80FE106F2C90A2B84599D385D5AE4C80FAF2CE7DAC69EFA7BB664B2BE04F023C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -426,17 +426,23 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria.setRStatus("I");
             riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
             return request;
-        }
-        else if(request.isIsUpdating() || request.isIsReactivating()){
+        } else if(request.isIsReactivating()){
+            riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk(), "I");
+            if(!isNull(riCriteria)){
+                riCriteria.setRStatus("A");
+            } else {
+                request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
+            }
+            riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false);
+            return request;
+        } else if(request.isIsUpdating()){
             riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
                 requestData.setCritRev(riCriteria.getCritRev()+1);
-                if(request.isIsReactivating()){
-                    requestData.setRStatus("A");
-                }
-            }
-            else{
+            } else {
                 request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return request;
@@ -449,8 +455,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     request.setMessage("RI_SPEC_CRIT_EXIST");
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return request;
-                }
-                else{
+                } else {
                     request.setMessage("DEACTIVE_RI_SPEC_CRIT_EXIST");
                     request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     request.setCritRecord(riCriteria);
@@ -461,7 +466,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria = new RiCriteria();
         }
         
-        if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
+        if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting() && !request.isIsReactivating()){
             // TODO: Validate the data based on requirements
             org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria, PropertyHelper.getNullPropertyNames(requestData));
             
@@ -473,7 +478,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     return request;
                 }
             }
-           this.initializeOrUpdateRiCrit(request, riCriteria, riSetup);
+            this.initializeOrUpdateRiCrit(request, riCriteria, riSetup);
             if(riCriteriaPk != 0){
                 riCriteria.setRiCriteriaPk(riCriteriaPk);
             }
@@ -766,7 +771,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         riFirstArticleDAO.saveRiFirstArticle ( session, rec );
         
-        RiFirstArticle newrec = riFirstArticleDAO.getRiFirstArticle(session, rec.getRisn(), rec.getBusinessUnit());
+        RiFirstArticle newrec = riFirstArticleDAO.getRiFirstArticleById(session, rec.getRiFirstArticleId(), rec.getBusinessUnit());
         if ( newrec != null ) {
             copyProperties( newrec, response );
         }

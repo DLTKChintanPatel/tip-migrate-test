@@ -1,4 +1,4 @@
-// LINT_TAG B9E162F7E81FBC326E1B45F1068B666A02CE669ACD58896FD4A6E02C780815C5
+// LINT_TAG 8C197DFF764C09F1F599CDB9EA81CEC864535DE382E02078D0B031C6AFE7F502
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean ignoreSupplierRestriction;
     private Boolean showLine;
     private Boolean showTrace;
+    private Boolean limitToLevelOne; 
     private String radioChoice;
     private Boolean waitingInspection;
     private Boolean startedInspection;
@@ -42,9 +43,17 @@ public class QueryRequestDTO extends RequestDTO {
         this.ignoreSupplierRestriction = false;
     }
 
+    public void setLimitToLevelOne(Boolean limitToLevelOne) {
+        this.limitToLevelOne = limitToLevelOne;
+    }
+
     public QueryRequestDTO(String queryType, String conditions) {
         this.queryType = queryType;
         this.conditions = conditions;
+    }
+
+    public Boolean getLimitToLevelOne() {
+        return limitToLevelOne;
     }
 
     public String getQueryType() {

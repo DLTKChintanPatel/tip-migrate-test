@@ -1,4 +1,4 @@
-// LINT_TAG 97D5AA5108D81F320E098AE52DFF6377E56486FFF317F4A9CDDFA1B954E6A81E
+// LINT_TAG 51E7BFFE8B8834718B84DFE30F4BD0E7D7FCA045538ED8BB7F2AA684E13D0536
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -974,11 +974,17 @@ public class TrainingManagementService {
     public TmCourseTemplateSaveUpdateResponseDTO saveUpdateTmCourseTemplate(TmCourseTemplateSaveUpdateRequestDTO request) throws Exception {
         TmCourseTemplateSaveUpdateResponseDTO response = new TmCourseTemplateSaveUpdateResponseDTO();
 
-        TmCourseTemplates tmCourseTemplate = request.getTmCourseTemplate();
+        TmCourseTemplates tmCourseTemplate = trainingManagementDAO.getTmCourseTemplate(request.getTmCourseTemplate().getCourseId(), request.getBusinessUnit());
+        if(tmCourseTemplate != null){
+            response.setMessage("DUPLICATE_COURSE_ID");
+            return response;
+        }
+        
+        tmCourseTemplate = request.getTmCourseTemplate();
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
         tmCourseTemplate.setWhoModified(userInfo.getLoginId());
         tmCourseTemplate.setDateModified(dateUtils.getCurrentDBDate());
-
+        
         GInspSkillLevel skillLevel = trainingManagementDAO.getSkillLevel(tmCourseTemplate.getSkillLevel());
 
         if(skillLevel == null) {
@@ -1038,6 +1044,11 @@ public class TrainingManagementService {
             tmPersonnelDTO.setRevision(tmPersonnelDTO.getRevision() + 1);
         }else{
             tmPersonnelDTO.setRevision(1);
+        }
+        
+        TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());
+        if(personnel != null && (request.isIsNew() || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
+            throw new Exception("DUPLICATE_PERSONNEL_ID_AND_LOGIN_ID_COMBINATION");
         }
         
         if(!isNull(tmPersonnelDTO)){

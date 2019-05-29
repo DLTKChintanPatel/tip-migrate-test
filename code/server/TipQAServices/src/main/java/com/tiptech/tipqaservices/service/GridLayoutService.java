@@ -1,3 +1,4 @@
+// LINT_TAG 79A879ED3670D5BA8A58DF8C6471D6E58A2BBFA1978176228ACCC8D782620E0B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -5,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.GridLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqaservices.dto.GetGridLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.GridConfigDTO;
 import com.tiptech.tipqaservices.dto.GridConfigDeleteRequestDTO;
@@ -14,7 +16,6 @@ import com.tiptech.tipqaservices.dto.GridConfigUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GridLayoutDTO;
 import com.tiptech.tipqaservices.dto.SetGridLayoutResponseDTO;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -36,7 +37,7 @@ public class GridLayoutService {
     
     public GridLayoutDTO getGridLayout(GetGridLayoutRequestDTO getGridLayoutRequestDTO) throws Exception{
         String loginId = getGridLayoutRequestDTO.getLoginId();
-        String moduleId = getGridLayoutRequestDTO.getModuleId();
+//        String moduleId = getGridLayoutRequestDTO.getModuleId();
         String screenName = getGridLayoutRequestDTO.getScreenName();
         String configName = getGridLayoutRequestDTO.getConfigName();
         GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName);
@@ -70,8 +71,8 @@ public class GridLayoutService {
         }
         
         //Get public grid configs
-        List<AcSecurityGroup> securityGroupList = securityDAO.getSecurityGroups(loginId, getGridLayoutRequestDTO.getBusinessUnit());
-        List<Long> secGroupPks = securityGroupList.stream().map(AcSecurityGroup::getAcSecurityGroupPk).collect(Collectors.toList());
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(loginId, getGridLayoutRequestDTO.getBusinessUnit());
+        List<Long> secGroupPks = securityGroupList.stream().map(AcSecurityGroupDTO::getAcSecurityGroupPk).collect(Collectors.toList());
         List<GUserSettings> publicGridSettings = gridLayoutDAO.getPublicGridConfigs(secGroupPks, screenName);
         for(GUserSettings configs: publicGridSettings){
             GridConfigDTO config = new GridConfigDTO(configs);
@@ -122,7 +123,7 @@ public class GridLayoutService {
                     gridLayoutDAO.deleteGridConfigRel(gUserSettings.getGUserSettingsPk(), null);
                 }else{
                     //Delete relation if security group not found in request but exist in database
-                    HashMap<Long, String> gridConfigSecGroupsFromDb = gridLayoutDAO.getUserSettingsToSecGrpRelMap(gUserSettings.getGUserSettingsPk());
+                    Map<Long, String> gridConfigSecGroupsFromDb = gridLayoutDAO.getUserSettingsToSecGrpRelMap(gUserSettings.getGUserSettingsPk());
                     if(gridConfigSecGroupsFromDb.size() > 0){
                         for(Map.Entry<Long, String> entry : gridConfigSecGroupsFromDb.entrySet()) {
                             Long secGroupPkFromDb = entry.getKey();

@@ -1,4 +1,4 @@
-// LINT_TAG 52C6778A7554DDF85CE4E4D29B65C7EE3BB2C739F759EF93C39ACA4BE3DB0854
+// LINT_TAG 599D983D6DCD5EB0194176C731B19822605AC801208937FEEB34A3BF1B7D27B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -688,8 +689,12 @@ public class NcTypeService {
         return isRelationExist;
     }
     
+    @Transactional
     public BaseDTO deleteNcTypeRecord(NcTypeRequestDTO request) throws Exception{
         BaseDTO response = new BaseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
         List<NcType> ncTypeList = ncTypeDAO.getNcTypeRecordsWithChildNcType(request.getTypeCode(), request.getBusinessUnit());
         if(!isNull(ncTypeList) && !ncTypeList.isEmpty()){
             String typeString = "NC_TYPE:";
@@ -710,7 +715,7 @@ public class NcTypeService {
         else{
             NcType ncTypeRecord = ncTypeDAO.getNcType(request.getTypeCode(), 0, request.getBusinessUnit());
             if(!isNull(ncTypeRecord)){
-                ncTypeDAO.deleteNcType(ncTypeRecord);
+                ncTypeDAO.deleteNcType(session, ncTypeRecord, userInfo.getLoginId());
             }
             else{
                 response.setMessage("NC_TYPE_NOT_FOUND");

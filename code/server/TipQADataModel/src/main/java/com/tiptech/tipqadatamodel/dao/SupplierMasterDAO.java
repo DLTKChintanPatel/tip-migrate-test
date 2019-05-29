@@ -1,4 +1,4 @@
-// LINT_TAG 83112643D28C445E82E433FF4ABF450B0A9086C36AB8BE1B828F38965B1C2986
+// LINT_TAG 35988A4175DE11428A86DF0FE39208B82EB06F457EB02B0BB7D7031E54C96AAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -199,11 +199,14 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.SUBTIER_TYPE, \n");        // 46
         sql.append("G_VENDOR.RI_ACTIVITY, \n");         // 47
         sql.append("G_VENDOR.PO_ACTIVITY, \n");         // 48
-        sql.append("G_VENDOR.NC_ACTIVITY, \n");         // 49
-        sql.append("G_VENDOR_SITES.CONTACT1, \n");      // 50
-        sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 51
-        sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 52
-        sql.append("G_VENDOR_SITES.SITE_CODE");      // 53
+        sql.append("G_VENDOR.NC_ACTIVITY \n");         // 49
+        
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 50
+            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 51
+            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 52
+            sql.append("G_VENDOR_SITES.SITE_CODE");      // 53
+        }
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -236,7 +239,10 @@ public class SupplierMasterDAO {
         }
         }
 
-        sql.append("ORDER BY G_VENDOR.V_NUMBER, G_VENDOR_SITES.SITE_CODE \n");
+        sql.append("ORDER BY G_VENDOR.V_NUMBER \n");
+        if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+            sql.append(", G_VENDOR_SITES.SITE_CODE \n");
+        }
         
         logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
         
@@ -309,10 +315,12 @@ public class SupplierMasterDAO {
             supplier.setDateSupplierLastLoggedIn(date);
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
-            supplier.setQualityContact((String)item[50]);
-            supplier.setQualityContactPhone((String)item[51]);
-            supplier.setQualityContactEmail((String)item[52]);
-            supplier.setSiteCode((String)item[53]);
+            if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+                supplier.setQualityContact((String) item[50]);
+                supplier.setQualityContactPhone((String) item[51]);
+                supplier.setQualityContactEmail((String) item[52]);
+                supplier.setSiteCode((String)item[53]);
+            }
             
             getRatingInfo(supplier, buInfo);
             

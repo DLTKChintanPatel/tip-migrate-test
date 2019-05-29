@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2018-11-20T17:15:10 -->
+<!-- 2019-05-22T11:26:40 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncPareto" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -32,7 +32,7 @@
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="176">
+			<band height="24">
 				<subreport overflowType="Stretch">
 					<reportElement positionType="Float" x="0" y="0" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -41,22 +41,6 @@
 					<dataSourceExpression><![CDATA[$P{caLateLetterDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["caLateLetterSubreport.jasper"]]></subreportExpression>
 				</subreport>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement x="0" y="35" width="555" height="35" uuid="75de04bf-e693-4ec3-a636-aa7da15d93c1"/>
-					<textFieldExpression><![CDATA[$P{close}]]></textFieldExpression>
-				</textField>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement x="0" y="80" width="555" height="20" uuid="d56ee957-6c2d-4d81-8af4-b18460affe06"/>
-					<textFieldExpression><![CDATA[$P{compClose} != null && !$P{compClose}.equals("") ? $P{compClose} + "," : ""]]></textFieldExpression>
-				</textField>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement x="0" y="130" width="555" height="20" uuid="9217dda5-1ad0-4fb5-9b60-4e898db01bbb"/>
-					<textFieldExpression><![CDATA[$P{author}]]></textFieldExpression>
-				</textField>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement x="0" y="150" width="555" height="20" uuid="ca8711de-921b-4aeb-9de0-e262b02ec7d7"/>
-					<textFieldExpression><![CDATA[$P{authTitle}]]></textFieldExpression>
-				</textField>
 			</band>
 		</groupHeader>
 	</group>
@@ -157,7 +141,24 @@
 			</textField>
 		</band>
 	</pageHeader>
-	<pageFooter>
-		<band height="32"/>
-	</pageFooter>
+	<lastPageFooter>
+		<band height="105">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="555" height="35" uuid="75de04bf-e693-4ec3-a636-aa7da15d93c1"/>
+				<textFieldExpression><![CDATA[$P{close}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="65" width="555" height="20" uuid="9217dda5-1ad0-4fb5-9b60-4e898db01bbb"/>
+				<textFieldExpression><![CDATA[$P{author}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="35" width="555" height="20" uuid="d56ee957-6c2d-4d81-8af4-b18460affe06"/>
+				<textFieldExpression><![CDATA[$P{compClose} != null && !$P{compClose}.equals("") ? $P{compClose} + "," : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="85" width="555" height="20" uuid="ca8711de-921b-4aeb-9de0-e262b02ec7d7"/>
+				<textFieldExpression><![CDATA[$P{authTitle}]]></textFieldExpression>
+			</textField>
+		</band>
+	</lastPageFooter>
 </jasperReport>

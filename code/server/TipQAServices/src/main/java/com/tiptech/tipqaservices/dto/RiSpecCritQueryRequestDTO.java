@@ -1,4 +1,4 @@
-// LINT_TAG 396972D54CD5E8A7A423985410A1CCD9285F4032197286B4327EA939B6AE662C
+// LINT_TAG AFE27B8935DE10BD8796937F7E5F46CDD4D09B74B15E9552D055EB66EC1333B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,11 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -22,13 +27,18 @@ public class RiSpecCritQueryRequestDTO {
     private Long poLine;
     private String customer;
     private String critCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevisedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevisedTo;
     private String revisedBy;
     private String skillLevel;
     private String accountability;
     private String businessUnit;
     private boolean includeChildBU;
+    @JsonProperty("rStatus")
     private String rStatus;
 
     public String getPartNumber() {

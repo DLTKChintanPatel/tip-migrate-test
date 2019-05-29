@@ -1,4 +1,4 @@
-// LINT_TAG 550E9FB834A859192ED2CF4A81E167A296EC7D4BF2166533FB8F9AC2B1B90F4A
+// LINT_TAG B676CBE9BEDE9630020E71EC425D601B412E17052DE686F4C2F906FC7D3C54A8
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -72,6 +72,7 @@ public class ViewAllocationDTO {
     public ViewAllocationDTO(Object[] element) {
         int i= 0;
         this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
+        i++;
         this.workOrder = (String)element[i++];
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];

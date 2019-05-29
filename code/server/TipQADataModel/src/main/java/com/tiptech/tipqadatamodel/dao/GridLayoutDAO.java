@@ -1,3 +1,4 @@
+// LINT_TAG 9B7BFBA8EDE1C4B77224D4B8A2C16348672B81CE582A6CF28F10B69CC06F9CF6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -8,6 +9,7 @@ import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -190,7 +192,7 @@ public class GridLayoutDAO extends BaseDAO{
         return securityGroups;
     }
     
-    public HashMap getUserSettingsToSecGrpRelMap(Long gUserSettingsPk){
+    public Map getUserSettingsToSecGrpRelMap(Long gUserSettingsPk){
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
@@ -201,7 +203,7 @@ public class GridLayoutDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("G_USER_SETTINGS_PK", gUserSettingsPk);
         List<Object[]> queryResponse = query.list();
-        HashMap<Long, String> map = new HashMap<>();
+        Map<Long, String> map = new HashMap<>();
         for (Object[] o : queryResponse) {
             map.put(((BigDecimal) o[0]).longValueExact(), (String) o[1]);
         }

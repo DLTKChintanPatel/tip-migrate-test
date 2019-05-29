@@ -1,4 +1,4 @@
-// LINT_TAG BA4E1AD1EFEC1CB01D38C107627F2D62B090A71FF2D886510942CC2C114D28C
+// LINT_TAG F0A2AB95FC81E925A85494E9E371DD66C5215E737DA774315E087B9B662F4356
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -769,8 +769,13 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<String> caTypesToCreate = securityDAO.getUserCATypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("CATypesCreate", caTypesToCreate);
+            
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, module);
 
         response.setCaTypes(caTypes);
@@ -1820,6 +1825,13 @@ public class CorrectiveActionService extends BaseDAO {
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
+        if(req.getApprovalStatus() != null && ("REJ").equals(req.getApprovalStatus())){
+            String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "caApprPk"};
+            CaAppr caApprNew = new CaAppr();
+            BeanUtils.copyProperties(caAppr, caApprNew, exclude);
+            caApprNew.setRevision(isNullorEmpty(req.getRevision()) ? correctObj.getCaRev() : req.getRevision());
+            correctiveActionDAO.saveOrUpdate(caApprNew);
+        }
         if (isUpdate) {
             assignToNextApproval(req, correctObj, businessUnitList);
             this.updateCa(correctObj, "");

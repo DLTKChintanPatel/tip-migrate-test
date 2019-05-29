@@ -1,4 +1,4 @@
-// LINT_TAG BECD73BD224F86FD4AD92AF4287B88E2A06E92482A29E15669811DCEF98306E2
+// LINT_TAG AC8C58F428375C46DA040281F46F9F6ECC81CA9BCACEB6FE23DD3DD67C446031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,6 +157,8 @@ public class ItemMasterService {
                         itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
+                        itemMasterRecord = itemDAO.getItemMaster(request.getPartNumber(),businessUnitList);
+                        GItemMasterPkTemp = itemMasterRecord.getGItemMasterPk();
                         GItemMasterExt itemMasterExt = req.getgItemMasterExt();
                         itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
                         itemMasterExt.setBusinessUnit(req.getgItemMaster().getBusinessUnit());

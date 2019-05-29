@@ -1,4 +1,4 @@
-// LINT_TAG 1AD62F44FAB769D90D25C5AD123D818945EDC952C111F3CCFCAD72CDDBD4AA55
+// LINT_TAG 336B475284E0D3369129AE791A0B27E3C441D62246F5E4251968144DCC14767F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
@@ -68,7 +68,7 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(id);
 
         if (e == null) {
-            throw new ResourceNotFound("The target resource was not found");
+            throw new ResourceNotFound("THE_TARGET_RESOURCE_WAS_NOT_FOUND");
         }
 
         List<String> g = unitService.getBusinessUnitList(
@@ -91,7 +91,7 @@ public class TCMCodeMaintenanceService {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(id);
 
         if (e == null) {
-            throw new ResourceNotFound("The target resource was not found");
+            throw new ResourceNotFound("THE_TARGET_RESOURCE_WAS_NOT_FOUND");
         }
 
         List<String> g = unitService.getBusinessUnitList(
@@ -110,10 +110,15 @@ public class TCMCodeMaintenanceService {
         return new ResponseDTO<>(new TCMInventoryStatusDTO(e));
     }
 
-    public ResponseDTO create(TCMAllocationStatusDTO dto) {
+    public ResponseDTO create(TCMAllocationStatusDTO dto) throws Exception {
         List<String> g = unitService.getBusinessUnitList(
                 userInfo.getBusinessUnit()
         );
+        
+        TCMAllocationStatus tcmAllocStatus = allocationStatusDAO.getTCMAllocationToCheckValidation(dto.getTitle(), dto.getDescription());
+        if(tcmAllocStatus != null) {
+            throw new Exception("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+        }
 
         if (!g.contains(dto.getBusinessUnit())) {
             throw new UnsupportedBusinessUnit("Expected {" + dto.getBusinessUnit() + "}, Found " + g.toString());
@@ -211,7 +216,7 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatus e = allocationStatusDAO.getByPk(dto.getId());
 
         if (e == null) {
-            throw new ResourceNotFound("The target resource was not found");
+            throw new ResourceNotFound("THE_TARGET_RESOURCE_WAS_NOT_FOUND");
         }
 
         if (!e.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
@@ -253,7 +258,7 @@ public class TCMCodeMaintenanceService {
         TCMInventoryStatus e = inventoryStatusDAO.getByPk(dto.getId());
 
         if (e == null) {
-            throw new ResourceNotFound("The target resource was not found");
+            throw new ResourceNotFound("THE_TARGET_RESOURCE_WAS_NOT_FOUND");
         }
 
         if (!e.getBusinessUnit().equals(userInfo.getBusinessUnit())) {

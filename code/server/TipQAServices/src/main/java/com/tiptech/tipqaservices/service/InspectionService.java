@@ -1,4 +1,4 @@
-// LINT_TAG FBE6549628C752B7B4ABEB51BE3EA7266A17480366C5A37F393B990F7976A2E
+// LINT_TAG 6F257B9C6DF9BC1B19D6B74C1607AE3B41468F1B4F735B0042EF6103E9A4BB87
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -151,7 +151,6 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
-import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
@@ -174,6 +173,7 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
+import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.HashSet;
@@ -538,7 +538,7 @@ public class InspectionService {
         return response;
     }
     
-    public IPSetupResponseDTO getIPSetup(IPSetupRequestDTO req) throws Exception {
+    public IPSetupResponseDTO getIPSetup() throws Exception {
         
         IPSetupResponseDTO response = new IPSetupResponseDTO();
         
@@ -3937,6 +3937,8 @@ public class InspectionService {
                 ipCritRecord.setIpCriteriaPk(0);
                 ipCritRecord.setBusinessUnit(request.getBusinessUnit());
                 ipCritRecord.setCritRev(new Long(1));
+                ipCritRecord.setWhoModified(userInfo.getLoginId());
+                ipCritRecord.setCritDate(dateUtils.getCurrentDBDate());
                 ipCritRecord.setIsInstTextRevised("F");
                 ipCritRecord.setIsReviewTextRevised("F");
                 inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true);
@@ -4019,7 +4021,9 @@ public class InspectionService {
                             null,
                             null,
                             null,
-                            false,
+                            null,
+                            null,
+                            null,
                             false);
             if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
                 ipCommonCriteria = ipCommonCriteriaList.get(0);
@@ -4049,7 +4053,9 @@ public class InspectionService {
                             null,
                             null,
                             null,
-                            false,
+                            null,
+                            null,
+                            null,
                             false);
             if(isNull(ipCommonCriteriaList) || ipCommonCriteriaList.size() == 0) {
                 ipCommonCriteria = new IpCommCrit();
@@ -4441,7 +4447,7 @@ public class InspectionService {
         if(sampleSize.compareTo(BigDecimal.ZERO) < 0) {
             sampleSize = BigDecimal.ZERO;
         }
-        return sampleSize;
+        return sampleSize.setScale(0, RoundingMode.CEILING);
     }
     
     private String getCurrentLevel(Session session, String planCode, String busUnit, IpMaster ipMaster, IpSetup ipSetup) throws Throwable {

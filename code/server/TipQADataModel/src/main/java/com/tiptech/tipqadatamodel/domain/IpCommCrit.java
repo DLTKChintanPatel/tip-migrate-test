@@ -1,4 +1,4 @@
-// LINT_TAG FE7349B7DC880FEEFA0EBE124CBE97B6531CB577B3C5BB733705D023B3FA17D
+// LINT_TAG E7332E74A029BBFC889C01BF5FE50D6420F626EEA7B8C4B45BBFCD98301B7F97
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,7 +24,7 @@ public class IpCommCrit  extends DomainBase implements IpCommCritIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
-     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date critDate;
      private String whoModified;

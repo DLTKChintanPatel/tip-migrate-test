@@ -1,17 +1,19 @@
+// LINT_TAG DCB19144AD482F4A22F94D11F7D217A21BBC5941A1FC073638C55EF4566B3533
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.StandardRemarkDTO;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TestInspectCreateSetupResponseDTO extends BaseDTO {
-    private SnSetup snSetup;
+
+    private SnSetupDTO snSetup;
     private GOperation operation;
     private OperationCustomPopup operationCustomPopup;
     private GWorkOrders gWorkOrders;
@@ -28,18 +30,18 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private String snSpecialInstructionHtmlText;
     private List<GSkillsToEmp> skillsToEmpList;
 
-    public TestInspectCreateSetupResponseDTO(){
+    public TestInspectCreateSetupResponseDTO() {
         defectCodeList = new ArrayList<>();
         standardRemarksList = new ArrayList<>();
         specialInstructions = new ArrayList<>();
         skillsToEmpList = new ArrayList<>();
     }
-    
-    public SnSetup getSnSetup() {
+
+    public SnSetupDTO getSnSetup() {
         return snSetup;
     }
 
-    public void setSnSetup(SnSetup snSetup) {
+    public void setSnSetup(SnSetupDTO snSetup) {
         this.snSetup = snSetup;
     }
 
@@ -145,7 +147,7 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
 
     public void setSkillsToEmpList(List<GSkillsToEmp> skillsToEmpList) {
         this.skillsToEmpList = skillsToEmpList;
-    }    
+    }
 
     public String getSnSpecialInstructionHtmlText() {
         return snSpecialInstructionHtmlText;

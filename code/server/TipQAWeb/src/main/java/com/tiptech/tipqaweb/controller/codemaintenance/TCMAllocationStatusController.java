@@ -1,3 +1,4 @@
+// LINT_TAG 2D18046CB6D1F05B82710EBD39C810891BF6CE36608A47251C5CFF3AE8ED7E28
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.aspect.Loggable;
@@ -16,11 +17,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 
 @Loggable
@@ -135,7 +142,7 @@ public class TCMAllocationStatusController {
 
         ResponseDTO dto = new ResponseDTO<List<String>>();
 
-        dto.setMessage("Validation failed for one or more fields.");
+        dto.setMessage("VALIDATION_FAILED_FOR_ONE_OR_MORE_FIELDS");
         dto.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         dto.setData(errors);
         return dto;

@@ -1,4 +1,4 @@
-// LINT_TAG C28E6027D22CF04EBCE791E0C4E99C066E5C80D228F022A1ABD9B0E25B702E75
+// LINT_TAG F73B81A05F0F1E97FD2B9672C44F94887027D0F225130BD17BAD7095034B49D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,7 +106,15 @@ import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.ProductGroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProductGroupUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ProductGroupUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ProductSubgroupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.ServletContext;
@@ -1183,6 +1191,70 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/getProductGroupList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProductGroupListResponseDTO getProductGroupList(@RequestBody ProductGroupListRequestDTO req) {
+        ProductGroupListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getProductGroupList(req);
+            }
+        } catch (Exception e) {
+            response = new ProductGroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/saveUpdateProductGroup", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProductGroupUpdateResponseDTO saveUpdateProductGroup(@RequestBody ProductGroupUpdateRequestDTO req) {
+        ProductGroupUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveUpdateProductGroup(req);
+            }
+        } catch (Exception e) {
+            response = new ProductGroupUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/getProductSubgroupList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProductSubgroupListResponseDTO getProductSubgroupList(@RequestBody ProductSubgroupListRequestDTO req) {
+        ProductSubgroupListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getProductSubgroupList(req);
+            }
+        } catch (Exception e) {
+            response = new ProductSubgroupListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ch/saveUpdateProductSubgroup", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(@RequestBody ProductSubgroupUpdateRequestDTO req) {
+        ProductSubgroupUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.saveUpdateProductSubgroup(req);
+            }
+        } catch (Exception e) {
+            response = new ProductSubgroupUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

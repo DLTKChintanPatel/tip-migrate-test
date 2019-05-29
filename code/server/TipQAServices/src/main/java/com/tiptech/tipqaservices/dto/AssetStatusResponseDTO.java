@@ -1,3 +1,4 @@
+// LINT_TAG AD60B55FA7CFD76FCAB2D4B6B2B36C316D89E47C8C992E4A195CEF708AD81C0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,10 +6,14 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.util.List;
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 /**
  *
  * @author SriHarsha
@@ -26,6 +31,26 @@ public class AssetStatusResponseDTO extends BaseDTO {
     private String status;
     private String preventToolsFromReport;
     private boolean isNew;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
     
     
     /*private List<GtStatus> gtAssetStatusQueryScreen;

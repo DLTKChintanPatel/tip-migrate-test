@@ -1,10 +1,16 @@
-// LINT_TAG 512DBCE92A40B31AEE917BDC076F4B1731BD9E8FAA1E0084C0CEC79BB6ACEE22
+// LINT_TAG ADBF3B78CBE2BEBB820F3565B34771946EA13BC70C03CFFCAB5715D7B64A7AE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -18,6 +24,26 @@ public class GtToolCriticality extends DomainBase {
     private String RStatus;
     private String isDefault;
     private String businessUnit;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
     public GtToolCriticality() {
     }

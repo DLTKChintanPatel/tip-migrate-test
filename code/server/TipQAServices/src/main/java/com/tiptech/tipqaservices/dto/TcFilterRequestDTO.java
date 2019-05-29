@@ -1,4 +1,4 @@
-// LINT_TAG FBD134726F2069940E590AE8E3806845C2C9054BF42E85AE93829B934FF345AB
+// LINT_TAG F48855E61AA872C8569AAD4D7F1B8DC5910D6D569A13260E2750744D6486E3D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class TcFilterRequestDTO {
     private String ulReceiverNumber;
     private String ulTraceCode;
     private Long stepOrder;
+    private String ulPartNumber;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -90,6 +91,14 @@ public class TcFilterRequestDTO {
 
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
+    }
+
+    public String getUlPartNumber() {
+        return ulPartNumber;
+    }
+
+    public void setUlPartNumber(String ulPartNumber) {
+        this.ulPartNumber = ulPartNumber;
     }
     
     public boolean validate() throws Exception {

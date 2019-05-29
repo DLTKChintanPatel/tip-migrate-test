@@ -1,4 +1,4 @@
-// LINT_TAG 8D4F90AF33DA5088A9A9BC193F8682B6C7F42E290EA7295BD9DC3A9A9615EDF0
+// LINT_TAG E30E29DCB36CDAACA52E0DDA3BAA8E507D798386C997DF7AA4A4CD7A0EB3FF3E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -889,6 +889,9 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(priorityRating)) {
             query.setParameter("priorityRating", priorityRating);
+        }
+        if (!StringHelper.isNullorEmpty(projectDesc)) {
+            query.setParameter("projectDesc", projectDesc);
         }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {

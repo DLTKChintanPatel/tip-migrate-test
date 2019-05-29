@@ -1,4 +1,4 @@
-// LINT_TAG 48D8809C9C68AFC8A721D6707AB533FF0FD5442A233251A2FCBF494DC8AC31C9
+// LINT_TAG CDE0B186B31B5EBC0A8D4F4F6BF7D6CBE70557EAEC65470517EB2AA6056754BE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -75,6 +75,24 @@ public class OperationDAO extends BaseDAO {
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtension(gOp);
             BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+            gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+        }
+        return gOp;
+    }
+
+    public GOperation getOperation(String operationCode, List<String> businessUnits, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        if(!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        GOperation gOp = (GOperation) cr.uniqueResult();
+        //grab and add any extension parameters (or default the value) to GOperation
+        if(gOp != null){
+            GOperationExt ext = getOperationCodeExtension(gOp);
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
@@ -185,6 +203,7 @@ public class OperationDAO extends BaseDAO {
         return response;
     }
     
+    
     public List<GOperation> getOperationCodes(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         return getOperationCodes(session, request, businessUnitList);
@@ -268,6 +287,10 @@ public class OperationDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(request.getUseForFaiProcessing())){
             cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getUseAsDevhistRec())){
+            cr.add(Restrictions.eq("useAsDevhistRec", request.getUseAsDevhistRec()));
         }
         
         if(request.getPlanNumber() != null) {
@@ -551,7 +574,7 @@ public class OperationDAO extends BaseDAO {
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F");
+                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F", "");
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();

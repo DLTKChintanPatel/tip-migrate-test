@@ -1,4 +1,4 @@
-// LINT_TAG C1FE340B84363A6EB44D91F91488F21B09A271C70F56F3C6FD3F0E395BF44915
+// LINT_TAG D38B34FB4DD180392DBEA99AB2C2A4B510704A87EF6E3F02245737BA9AD0499B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,7 @@ import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBr
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
-@Configuration
+@Configuration(value = "WebSocketConfig")
 @EnableWebSocket
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {

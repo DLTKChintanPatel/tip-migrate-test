@@ -1,15 +1,12 @@
+// LINT_TAG 7814A06881225DB72784106071D5C21087886909B728F10CF3A48D13FAABED17
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
-import org.hibernate.ScrollMode;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 
@@ -55,7 +52,7 @@ public class GUserSettingsDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         //No need to query by login id for Global settings
-        if(!settingType.equals("7")){
+        if(!"7".equals(settingType)){
             cr.add(Restrictions.eq("loginid", loginId));
         }
         cr.add(Restrictions.eq("module", MODULE));

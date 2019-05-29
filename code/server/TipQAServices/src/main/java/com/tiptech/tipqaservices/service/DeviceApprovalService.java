@@ -1,12 +1,12 @@
-// LINT_TAG 999C7A94C44E5B96F44C7A455296CEB1011B88071A1726268AAD60B72086789B
+// LINT_TAG 8DF5361DC3F4B74CF90D79B2E8F732A43537D63454050418F66889F61A238BB7
 package com.tiptech.tipqaservices.service;
+
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalCorrectDTO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
@@ -53,6 +54,7 @@ import org.springframework.stereotype.Service;
 @Service(value = "DeviceApprovalService")
 @Scope("singleton")
 public class DeviceApprovalService {
+
     @Autowired
     private DeviceApprovalDAO deviceApprovalDAO;
     @Autowired
@@ -65,11 +67,13 @@ public class DeviceApprovalService {
     private ItemMasterHoldService itemMasterHoldService;
     @Autowired
     private SnSetupDAO snSetupDAO;
+    @Autowired
+    private UserInfo userInfo;
 
     final static Logger logger = LogManager.getLogger(DeviceApprovalService.class);
 
     private int indentLevel = 1;
-    private SnSetup snSetup;
+    private SnSetupDTO snSetup;
     private Boolean snUniquePartSerial = false;
     private Boolean useDeviceHistoryOnly = false;
     private Boolean showFullReport = false;
@@ -90,10 +94,10 @@ public class DeviceApprovalService {
     private static String getIndent(int rowLevel) {
         StringBuilder sb = new StringBuilder();
         sb.append(" | ");
-        for (int i = 1; i < rowLevel; i++) {
+        for(int i = 1; i < rowLevel; i++) {
             sb.append(" | ");
         }
-       return sb.toString();
+        return sb.toString();
     }
 
     private String getExcept(int rowLevel, String msg) {
@@ -101,15 +105,15 @@ public class DeviceApprovalService {
         sb.append(getIndent(rowLevel));
         sb.append("**** EXCEPTION [").append(msg).append("] ****");
         exceptionsFound = true;
-       return sb.toString();
+        return sb.toString();
     }
-    
+
     private String getPotentialExcept(int rowLevel, String msg) {
         StringBuilder sb = new StringBuilder();
         sb.append(getIndent(rowLevel));
         sb.append("**** POTENTIAL EXCEPTION [").append(msg).append("] ****");
         exceptionsFound = true;
-       return sb.toString();
+        return sb.toString();
     }
 
     private String getWarning(int rowLevel, String msg) {
@@ -120,7 +124,7 @@ public class DeviceApprovalService {
     }
 
     public DeviceApprovalResponseDTO approveDeviceApproval(ApproveDeviceApprovalRequestDTO aRequest) throws Exception {
-        if (isNull(aRequest)){
+        if(isNull(aRequest)) {
             throw new IllegalArgumentException(objToString(aRequest, ApproveDeviceApprovalRequestDTO.class));
         }
         List<String> resultList = new ArrayList();
@@ -130,7 +134,7 @@ public class DeviceApprovalService {
         SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false, snSetup);
         String approvalStatus = ((aRequest.getApproved()) ? "T" : "F");
         String checkStatus = ((aRequest.getApproved()) ? "F" : "T");
-        if (oldSnUpperLevel != null && "T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete())
+        if(oldSnUpperLevel != null && "T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete())
                 && checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())) {
             oldSnUpperLevel.setRStatus("I");
             itemDAO.saveSnUpperLevel(oldSnUpperLevel);
@@ -150,7 +154,7 @@ public class DeviceApprovalService {
             //Update ULRev to newULRev on all lower rows and write audit trail.
             List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);
             SnLowerLevel newSnLowerLevel;
-            for (SnLowerLevel aSnLowerLevel : snLowerLevelList) {
+            for(SnLowerLevel aSnLowerLevel : snLowerLevelList) {
                 long llsn = traceableConfigurationListDAO.getLlsn(aRequest.getBusinessUnit());
                 newSnLowerLevel = new SnLowerLevel();
                 BeanUtils.copyProperties(newSnLowerLevel, aSnLowerLevel);
@@ -160,7 +164,7 @@ public class DeviceApprovalService {
                 traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
             }
 
-            if (aRequest.getApproved()) {
+            if(aRequest.getApproved()) {
                 resultList.add("*** DEVICE HISTORY HAS BEEN APPROVED ***");
             } else {
                 resultList.add("*** DEVICE HISTORY HAS BEEN DISAPPROVED ***");
@@ -171,43 +175,42 @@ public class DeviceApprovalService {
     }
 
     public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
-        if (isNull(aRequest)){
+        if(isNull(aRequest)) {
             throw new IllegalArgumentException(objToString(aRequest, DeviceApprovalRequestDTO.class));
         }
         logger.log(Level.DEBUG, aRequest);
         snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
-        String businessUnit = aRequest.getBusinessUnit();        
         SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false, snSetup);
         exceptionsFound = false;
         indentLevel = 1;
 
         StringBuilder sbDeviceInfo = new StringBuilder(200);
         sbDeviceInfo.append("Part Number ");
-        if (!nullOrEmpty(aRequest.getPartNumber())) {
+        if(!nullOrEmpty(aRequest.getPartNumber())) {
             sbDeviceInfo.append(aRequest.getPartNumber());
         }
         sbDeviceInfo.append(" / Serial Number ");
-        if (!nullOrEmpty(aRequest.getSerialNumber())) {
+        if(!nullOrEmpty(aRequest.getSerialNumber())) {
             sbDeviceInfo.append(aRequest.getSerialNumber());
         }
         sbDeviceInfo.append(" / Lot Code ");
-        if (!nullOrEmpty(aRequest.getLotCode())) {
+        if(!nullOrEmpty(aRequest.getLotCode())) {
             sbDeviceInfo.append(aRequest.getLotCode());
         }
         sbDeviceInfo.append(" / Date Code ");
-        if (!nullOrEmpty(aRequest.getDateCode())) {
+        if(!nullOrEmpty(aRequest.getDateCode())) {
             sbDeviceInfo.append(aRequest.getDateCode());
         }
         sbDeviceInfo.append(" / Heat Code ");
-        if (!nullOrEmpty(aRequest.getHeatCode())) {
-           sbDeviceInfo .append(aRequest.getHeatCode());
+        if(!nullOrEmpty(aRequest.getHeatCode())) {
+            sbDeviceInfo.append(aRequest.getHeatCode());
         }
         sbDeviceInfo.append(" / Trace Code ");
-        if (!nullOrEmpty(aRequest.getTraceCode())) {
+        if(!nullOrEmpty(aRequest.getTraceCode())) {
             sbDeviceInfo.append(aRequest.getTraceCode());
         }
         sbDeviceInfo.append(" / Work Order ");
-        if (!nullOrEmpty(aRequest.getOrderNum())) {
+        if(!nullOrEmpty(aRequest.getOrderNum())) {
             sbDeviceInfo.append(aRequest.getOrderNum());
         }
 
@@ -216,7 +219,7 @@ public class DeviceApprovalService {
 
         List<String> resultList = new ArrayList();
 
-        if (snUpperLevel == null) {
+        if(snUpperLevel == null) {
             logger.log(Level.DEBUG, "snUpperLevel is null");
             responseDTO.setDeviceApproved(Boolean.FALSE);
             responseDTO.setIsConfigComplete(Boolean.FALSE);
@@ -230,7 +233,7 @@ public class DeviceApprovalService {
             responseDTO.setDeviceApproved(snUpperLevel.getDeviceApproved().equalsIgnoreCase("T"));
             responseDTO.setIsConfigComplete(snUpperLevel.getIsConfigComplete().equalsIgnoreCase("T"));
             responseDTO.setDeviceHistoryExists(Boolean.TRUE);
-            if (aRequest.getCheckException() && responseDTO.getDeviceApproved()) {
+            if(aRequest.getCheckException() && responseDTO.getDeviceApproved()) {
                 logger.log(Level.DEBUG, "Device History was already approved");
                 resultList.add("*** DEVICE HISTORY WAS ALREADY APPROVED ***");
                 resultList.add(sbDeviceInfo.toString());
@@ -241,9 +244,8 @@ public class DeviceApprovalService {
 
         // If we're still here we need to start looking for the details and see
         //  if this can be approved or there are warnings
-        if (responseDTO.getDeviceHistoryExists() &&
-                !responseDTO.getDeviceApproved()) {
-            snSetup = snSetupDAO.getSnSetup(businessUnit);
+        if(responseDTO.getDeviceHistoryExists()
+                && !responseDTO.getDeviceApproved()) {
             snUniquePartSerial = Objects.equals(snSetup.getSnUniqueOrSnPn(), "P");
             invokeTrace = Objects.equals(snSetup.getInvokeTraceControlDevice(), "T");
             removeFailChainChildRecs = false;//Objects.equals(snSetup.getRemoveFailChainChildRecs(), "T");
@@ -255,12 +257,12 @@ public class DeviceApprovalService {
             logger.log(Level.DEBUG, "Load Device History");
             List<String> resultHist = loadDeviceHistory(snUpperLevel, null, aRequest);
 
-            if (showFullReport) {
+            if(showFullReport) {
                 logger.log(Level.DEBUG, "Show Full Report is true");
                 resultList.add("*** DEVICE HISTORY FOUND ***");
                 resultList.add("");
             } else {
-                if (exceptionsFound) {
+                if(exceptionsFound) {
                     logger.log(Level.DEBUG, "Show Full Report is false and there are exceptions");
                     resultList.add("*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***");
                     resultList.add("");
@@ -272,16 +274,16 @@ public class DeviceApprovalService {
                 }
             }
 
-            logger.log(Level.DEBUG, "Adding exceptions to the result list : "+resultHist.toString());
+            logger.log(Level.DEBUG, "Adding exceptions to the result list : " + resultHist.toString());
             resultList.addAll(resultHist);
-            logger.log(Level.DEBUG, "Setting results list : "+resultList.toString());
+            logger.log(Level.DEBUG, "Setting results list : " + resultList.toString());
             responseDTO.setResults(resultList);
         }
         return responseDTO;
     }
 
     private SnUpperLevel convertLowerToUpper(SnLowerLevel snLowerLevel) {
-        if (isNull(snLowerLevel)){
+        if(isNull(snLowerLevel)) {
             throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
         SnUpperLevel snUpperLevel = new SnUpperLevel();
@@ -299,35 +301,35 @@ public class DeviceApprovalService {
     }
 
     private String getLineMessage(SnUpperLevel snUpperLevel) {
-        if (isNull(snUpperLevel)){
+        if(isNull(snUpperLevel)) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
         StringBuilder sbMsg = new StringBuilder(200);
-        if (indentLevel > 1) {
+        if(indentLevel > 1) {
             sbMsg.append(getIndent(indentLevel)).append(" --->");
         }
-        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+        if(!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
             sbMsg.append("  SN: ").append(snUpperLevel.getUlSerialNumber());
         }
-        if (!nullOrEmpty(snUpperLevel.getUlPartNumber())) {
+        if(!nullOrEmpty(snUpperLevel.getUlPartNumber())) {
             sbMsg.append("  PN: ").append(snUpperLevel.getUlPartNumber());
         }
-        if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+        if(!nullOrEmpty(snUpperLevel.getUlLotCode())) {
             sbMsg.append("  Lot Code: ").append(snUpperLevel.getUlLotCode());
         }
-        if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+        if(!nullOrEmpty(snUpperLevel.getUlDateCode())) {
             sbMsg.append("  Date Code: ").append(snUpperLevel.getUlDateCode());
         }
-        if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+        if(!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
             sbMsg.append("  Heat Code: ").append(snUpperLevel.getUlHeatCode());
         }
-        if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+        if(!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
             sbMsg.append("  Trace Code: ").append(snUpperLevel.getUlTraceCode());
         }
-        if (!nullOrEmpty(snUpperLevel.getWorkOrder())) {
+        if(!nullOrEmpty(snUpperLevel.getWorkOrder())) {
             sbMsg.append("  Work Order: ").append(snUpperLevel.getWorkOrder());
         }
-        if (!nullOrEmpty(snUpperLevel.getUlReceiverNumber())) {
+        if(!nullOrEmpty(snUpperLevel.getUlReceiverNumber())) {
             sbMsg.append("  Receiver: ").append(snUpperLevel.getUlReceiverNumber());
         }
 // not sure if these are needed, think from Lower level only. So they'd have
@@ -335,9 +337,9 @@ public class DeviceApprovalService {
 //        sbMsg.append(" Design Rev: ").append(oldSnUpperLevel.getul());
 //        sbMsg.append(" Build Rev: ").append(oldSnUpperLevel.getul());
 //        sbMsg.append(" Cust Code: ").append(oldSnUpperLevel.getul());
-        if (indentLevel > 1 && !nullOrEmpty(snUpperLevel.getDeviceApproved())) {
+        if(indentLevel > 1 && !nullOrEmpty(snUpperLevel.getDeviceApproved())) {
 //        if (!nullOrEmpty(snUpperLevel.getDeviceApproved())) {
-            if (snUpperLevel.getDeviceApproved().equalsIgnoreCase("T")) {
+            if(snUpperLevel.getDeviceApproved().equalsIgnoreCase("T")) {
                 sbMsg.append(" *** APPROVED ***");
             } else {
                 sbMsg.append(" *** UNAPPROVED ***");
@@ -347,13 +349,13 @@ public class DeviceApprovalService {
     }
 
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
-        if (isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())){
+        if(isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
-        if (isNull(aRequest)){
+        if(isNull(aRequest)) {
             throw new IllegalArgumentException(objToString(aRequest, DeviceApprovalRequestDTO.class));
         }
-        
+
         List<String> resultList = new ArrayList();
         List<String> checkList;
         SnUpperLevel lowerUpperLevel; // = new SnUpperLevel();
@@ -366,24 +368,24 @@ public class DeviceApprovalService {
         // Keep here, not in checkUlExceptions. We only want this check if it's
         //  really a UL, but we call checkUlExceptions with a mocked up UL from
         //  the LL
-        if (!snUpperLevel.getIsConfigComplete().equalsIgnoreCase("T")) {
+        if(!snUpperLevel.getIsConfigComplete().equalsIgnoreCase("T")) {
             resultList.add(getExcept(indentLevel, "INCOMPLETE CONFIGURATION: The matching Upper Level Traceable Configuration has not been Completed."));
         }
         // If there are lower level records for this, we need to see if this
         //  upper has been approved
-        if ((indentLevel > 1) && (snLowerLevelList != null) && !snUpperLevel.getDeviceApproved().equalsIgnoreCase("T")) {
+        if((indentLevel > 1) && (snLowerLevelList != null) && !snUpperLevel.getDeviceApproved().equalsIgnoreCase("T")) {
             resultList.add(getExcept(indentLevel, "DEVICE NOT APPROVED: The matching Upper Level Traceable Configuration has not been Device Approved"));
         }
-        if (snLowerLevel != null) {
+        if(snLowerLevel != null) {
             logger.log(Level.DEBUG, "Checking Lower Level Exceptions");
             resultList.addAll(checkLlExceptions(snLowerLevel));
         }
         logger.log(Level.DEBUG, "Checking Upper Level Exceptions");
         resultList.addAll(checkUlExceptions(snUpperLevel, aRequest.getMasterBusinessUnit(), aRequest));
-        if(isNull(snLowerLevelList)){
+        if(isNull(snLowerLevelList)) {
             throw new IllegalArgumentException(objToString(snLowerLevelList, List.class));
         }
-        for (SnLowerLevel newSnLowerLevel : snLowerLevelList){
+        for(SnLowerLevel newSnLowerLevel : snLowerLevelList) {
             indentLevel = indentLevel + 1;
 
             // get from root request
@@ -402,7 +404,7 @@ public class DeviceApprovalService {
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
             lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
-            if (lowerUpperLevel == null) {
+            if(lowerUpperLevel == null) {
                 lowerUpperLevel = convertLowerToUpper(newSnLowerLevel);
                 resultList.add("");
                 resultList.add(getLineMessage(lowerUpperLevel));
@@ -424,19 +426,20 @@ public class DeviceApprovalService {
 
     private List<String> checkLowerLevelConfirmed(List<SnLowerLevel> snLowerLevelList) throws SQLException {
 //        StringBuilder sbMsg = new StringBuilder(200);
-        if (isNull(snLowerLevelList)){
+        if(isNull(snLowerLevelList)) {
             throw new IllegalArgumentException(objToString(snLowerLevelList, List.class));
         }
         List<String> resultList = new ArrayList();
-        if (snSetup.getEnableLowerQaConfirm().equalsIgnoreCase("T")) {
-            search: {
-                for (SnLowerLevel snLowerLevel : snLowerLevelList){
-                    if (isNull(snLowerLevel.getQaConfirmed())){
+        if(snSetup.getEnableLowerQaConfirm().equalsIgnoreCase("T")) {
+            search:
+            {
+                for(SnLowerLevel snLowerLevel : snLowerLevelList) {
+                    if(isNull(snLowerLevel.getQaConfirmed())) {
                         throw new IllegalArgumentException(snLowerLevel.toString());
                     }
-                    if (!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T")) {
-                       resultList.add(getExcept(indentLevel, "UNCONFIRMED LOWER LEVEL: There are lower level records in the Traceable Configuration that have not been Confirmed"));
-                       break search;
+                    if(!snLowerLevel.getQaConfirmed().equalsIgnoreCase("T")) {
+                        resultList.add(getExcept(indentLevel, "UNCONFIRMED LOWER LEVEL: There are lower level records in the Traceable Configuration that have not been Confirmed"));
+                        break search;
                     }
                 }
             }
@@ -451,28 +454,28 @@ public class DeviceApprovalService {
         checkList.addAll(checkItemMasterHold(snUpperLevel, masterBusinessUnit));
         logger.log(Level.DEBUG, "Check Nonconformances");
         checkList.addAll(checkNonconforms(snUpperLevel, true, aRequest));
-        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getShowAllNonUniqTraceByRi().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")){
+        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getShowAllNonUniqTraceByRi().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")) {
             logger.log(Level.DEBUG, "Check Receivers");
             checkList.addAll(checkReceivers(snUpperLevel));
         }
-        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T") || snSetup.getShowAllNonUniqTraceByIp().equals("T")){
+        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T") || snSetup.getShowAllNonUniqTraceByIp().equals("T")) {
             logger.log(Level.DEBUG, "Check Inspections");
             checkList.addAll(checkInspections(snUpperLevel));
         }
-        if(isNullorEmpty(snSetup.getShowSerialSntestInspFail()) || snSetup.getShowSerialSntestInspFail().equals("T")){//if "Show all Serialized SN Test/ Inspection failures as Exceptions in Device Approval" is turned ON, then check T/I, otherwise don't
+        if(isNullorEmpty(snSetup.getShowSerialSntestInspFail()) || snSetup.getShowSerialSntestInspFail().equals("T")) {//if "Show all Serialized SN Test/ Inspection failures as Exceptions in Device Approval" is turned ON, then check T/I, otherwise don't
             logger.log(Level.DEBUG, "Check Test Inspections");
             checkList.addAll(checkTestInspections(snUpperLevel));
         }
-        if( isNullorEmpty(snSetup.getPrvntDevApprIncompWoRoute()) || snSetup.getPrvntDevApprIncompWoRoute().equals("T")){
+        if(isNullorEmpty(snSetup.getPrvntDevApprIncompWoRoute()) || snSetup.getPrvntDevApprIncompWoRoute().equals("T")) {
             logger.log(Level.DEBUG, "Check For Incomplete Inspections");
             checkList.addAll(checkForIncompleteInspection(snUpperLevel));
         }
-        logger.log(Level.DEBUG, "The UL Exceptions are : "+checkList.toString());
+        logger.log(Level.DEBUG, "The UL Exceptions are : " + checkList.toString());
         return checkList;
     }
 
     private List<String> checkItemMasterHold(SnUpperLevel snUpperLevel, String masterBusinessUnit) throws SQLException {
-        if (isNull(snUpperLevel)){
+        if(isNull(snUpperLevel)) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
         List<String> resultList = new ArrayList();
@@ -486,7 +489,7 @@ public class DeviceApprovalService {
 
         try {
             responseDTO = itemMasterHoldService.getItemMasterOnHold(itemMasterHoldRequestDTO);
-            if (responseDTO.isIsOnHold()) {
+            if(responseDTO.isIsOnHold()) {
                 resultList.add(getExcept(indentLevel, "Cannot perform Device Approval on a Configuration where the Part Number is on Hold"));
             }
         } catch (Exception e) {
@@ -494,11 +497,11 @@ public class DeviceApprovalService {
             responseDTO.setIsOnHold(false);
         }
 
-        if (!responseDTO.isIsOnHold()) {
+        if(!responseDTO.isIsOnHold()) {
             itemMasterHoldRequestDTO.setHoldCheck(ItemMasterHoldCheck.GIVEWARNING);
             try {
                 responseDTO = itemMasterHoldService.getItemMasterOnHold(itemMasterHoldRequestDTO);
-                if (responseDTO.isIsOnHold()) {
+                if(responseDTO.isIsOnHold()) {
                     resultList.add(getWarning(indentLevel, "You are attempting to perform Device Approval on a Configuration where the Part Number is on Hold"));
                 }
             } catch (Exception e) {
@@ -508,12 +511,12 @@ public class DeviceApprovalService {
         }
         return resultList;
     }
-    
+
     public List<String> checkNonconforms(SnUpperLevel snUpperLevel, Boolean isFromException, DeviceApprovalRequestDTO aRequest) throws SQLException {
-        if (isNull(snUpperLevel)){
+        if(isNull(snUpperLevel)) {
             throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
-        
+
         logger.debug("Received the SN Upper Level Object to check for open Non conformances : " + snUpperLevel);
         List<String> resultList = new ArrayList();
         StringBuilder sbMsg = new StringBuilder(200);
@@ -523,73 +526,73 @@ public class DeviceApprovalService {
         boolean checkOpenNc;
         boolean foundException;
         String result;
-        
+
         // Similar to where we call:  TSnReports.FillNcSerialData
         List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, snUniquePartSerial, showAllNcViewConfig, snSetup, isFromException);
-        for (DeviceApprovalNonconformDTO nonconform : nonconformList){
+        for(DeviceApprovalNonconformDTO nonconform : nonconformList) {
             logger.debug("Processing Non conformance : " + nonconform);
-            
+
             sbMsg.setLength(0);
             serialAllocAtWcl = false;
             foundException = false;
             result = "";
             autoAllocateSnAtWcl = nonconform.getAutoAllocateSnAtWcl().equalsIgnoreCase("T");
             doNotAutoAllocateSnAtWcl = !autoAllocateSnAtWcl;
-            
-            if (doNotAutoAllocateSnAtWcl && nonconform.getNcStatus().equalsIgnoreCase("WCL")) {
+
+            if(doNotAutoAllocateSnAtWcl && nonconform.getNcStatus().equalsIgnoreCase("WCL")) {
                 serialAllocAtWcl = deviceApprovalDAO.getNcClsAllocated(
                         nonconform.getNcsn(),
                         nonconform.getBusinessUnit(),
                         snUpperLevel.getUlSerialNumber());
             }
             checkOpenNc = (autoAllocateSnAtWcl || (doNotAutoAllocateSnAtWcl && !serialAllocAtWcl));
-            
-            if (checkOpenNc && !nonconform.getNcStatus().equalsIgnoreCase("CLS")) {
+
+            if(checkOpenNc && !nonconform.getNcStatus().equalsIgnoreCase("CLS")) {
 //                if(isNull(aRequest) || (!isNull(aRequest) && aRequest.getIsCheckOpenNC())){
-                    sbMsg.append(getExcept(indentLevel, "OPEN NONCONFORMANCE"));
-                    if (doNotAutoAllocateSnAtWcl && !serialAllocAtWcl) {
-                        sbMsg.append(" - ")
-                             .append("SERIAL NUMBER ")
-                             .append(denull(snUpperLevel.getUlSerialNumber()))
-                             .append(" NOT ALLOCATED AT WCL");
-                    }
-                    foundException = true;
+                sbMsg.append(getExcept(indentLevel, "OPEN NONCONFORMANCE"));
+                if(doNotAutoAllocateSnAtWcl && !serialAllocAtWcl) {
+                    sbMsg.append(" - ")
+                            .append("SERIAL NUMBER ")
+                            .append(denull(snUpperLevel.getUlSerialNumber()))
+                            .append(" NOT ALLOCATED AT WCL");
+                }
+                foundException = true;
 //                }
             } else {
 //                if(isNull(aRequest) || (!isNull(aRequest) && aRequest.getIsCheckClosedNonAcceptedDispoNC())){
-                    result = deviceApprovalDAO.getNcDispInfo(
-                            nonconform.getNcsn(),
-                            nonconform.getBusinessUnit(),
-                            snUpperLevel.getUlSerialNumber(),
-                            snUpperLevel.getUlPartNumber(),
-                            nonconform.getNcDateCls());
-                    logger.debug("Result after checking for NC disposition information is :" +result);
-                    if (result.length() > 0) {
-                        sbMsg.append(getExcept(indentLevel, "UNACCEPTABLE NC DISPOSITION"));
-                        foundException = true;
-                    }
+                result = deviceApprovalDAO.getNcDispInfo(
+                        nonconform.getNcsn(),
+                        nonconform.getBusinessUnit(),
+                        snUpperLevel.getUlSerialNumber(),
+                        snUpperLevel.getUlPartNumber(),
+                        nonconform.getNcDateCls());
+                logger.debug("Result after checking for NC disposition information is :" + result);
+                if(result.length() > 0) {
+                    sbMsg.append(getExcept(indentLevel, "UNACCEPTABLE NC DISPOSITION"));
+                    foundException = true;
+                }
 //                }
             }
 
-            if (foundException || showFullReport) {
+            if(foundException || showFullReport) {
                 resultList.add(sbMsg.toString());
                 sbMsg.setLength(0);
 
                 sbMsg.append(getIndent(indentLevel));
                 sbMsg.append("  -  NC: ").append(denull(nonconform.getNcnumber()));
                 sbMsg.append("  Status: ").append(denull(nonconform.getNcStatus()));
-                if(nonconform.getNcReceiverNumber() != null){
+                if(nonconform.getNcReceiverNumber() != null) {
                     sbMsg.append("  Receiver Number: ").append(denull(nonconform.getNcReceiverNumber()));
                 }
-                if(nonconform.getOperationCode() != null){
+                if(nonconform.getOperationCode() != null) {
                     sbMsg.append("  Operation Code: ").append(denull(nonconform.getOperationCode()));
                 }
-                
-                if (nonconform.getStepOrder() != null) {
+
+                if(nonconform.getStepOrder() != null) {
                     sbMsg.append("  Step Order: ");
                     sbMsg.append(String.valueOf(nonconform.getStepOrder()));
                 }
-                if (nonconform.getStepOrderSub() != null) {
+                if(nonconform.getStepOrderSub() != null) {
                     sbMsg.append("  Sub Step Order: ");
                     sbMsg.append(String.valueOf(nonconform.getStepOrderSub()));
                 }
@@ -606,16 +609,16 @@ public class DeviceApprovalService {
     }
 
     private List<String> checkCorrects(DeviceApprovalNonconformDTO nonconform) throws SQLException {
-        if (isNull(nonconform)){
+        if(isNull(nonconform)) {
             throw new IllegalArgumentException(objToString(nonconform, DeviceApprovalNonconformDTO.class));
         }
         List<String> resultList = new ArrayList();
-        if (showFullReport) {
+        if(showFullReport) {
             logger.log(Level.DEBUG, "Check Corrective Actions");
             List<DeviceApprovalCorrectDTO> correctList = deviceApprovalDAO.getCorrectInfo(nonconform.getNcsn(), nonconform.getBusinessUnit());
             StringBuilder sbMsg = new StringBuilder(200);
 
-            for (DeviceApprovalCorrectDTO correct : correctList){
+            for(DeviceApprovalCorrectDTO correct : correctList) {
                 sbMsg.setLength(0);
                 sbMsg.append(getIndent(indentLevel))
                         .append("  -  CA: ")
@@ -637,21 +640,20 @@ public class DeviceApprovalService {
         Boolean foundException;
 
         List<DeviceApprovalRiRecordDTO> receiverList = deviceApprovalDAO.getReceiverInfo(snUpperLevel, snUniquePartSerial, snSetup);
-        for (DeviceApprovalRiRecordDTO receiver : receiverList){
+        for(DeviceApprovalRiRecordDTO receiver : receiverList) {
             sbMsg.setLength(0);
             foundException = false;
 
-            if (!receiver.getAction().equalsIgnoreCase("A")) {
-                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")){ //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
+            if(!receiver.getAction().equalsIgnoreCase("A")) {
+                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")) { //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
                     resultList.add(getExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
-                }
-                else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
+                } else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")) {
                     resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
                 }
-                
+
                 foundException = true;
             }
-            switch (receiver.getAction()) {
+            switch(receiver.getAction()) {
                 case "A":
                     status = "Accept";
                     break;
@@ -667,7 +669,7 @@ public class DeviceApprovalService {
                     throw new IllegalArgumentException("Invalid Receiver Action: " + receiver.getAction());
             }
 
-            if (foundException || showFullReport) {
+            if(foundException || showFullReport) {
                 sbMsg.append(getIndent(indentLevel))
                         .append("  -  RI: ")
                         .append(receiver.getReceiverNum())
@@ -701,21 +703,20 @@ public class DeviceApprovalService {
         Boolean foundException;
 
         List<DeviceApprovalIpRecordDTO> inspectionList = deviceApprovalDAO.getInspectionInfo(snUpperLevel, snUniquePartSerial, useDeviceHistoryOnly, snSetup);
-        for (DeviceApprovalIpRecordDTO inspection : inspectionList){
+        for(DeviceApprovalIpRecordDTO inspection : inspectionList) {
             sbMsg.setLength(0);
             foundException = false;
 
-            if (!inspection.getMrpStatus().equalsIgnoreCase("A")) {
-                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")){ //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
+            if(!inspection.getMrpStatus().equalsIgnoreCase("A")) {
+                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")) { //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
                     resultList.add(getExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
-                }
-                else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) || snSetup.getShowAllNonUniqTraceByIp().equals("T")){
+                } else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) || snSetup.getShowAllNonUniqTraceByIp().equals("T")) {
                     resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
                 }
                 foundException = true;
             }
 
-            if (foundException || showFullReport) {
+            if(foundException || showFullReport) {
                 sbMsg.append(getIndent(indentLevel))
                         .append("  -  IP: ")
                         .append(denull(Long.toString(inspection.getIpsn())))
@@ -752,17 +753,17 @@ public class DeviceApprovalService {
         boolean sameOp;
 
         //Process T/I exceptions only for serialized transactions
-        if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+        if(nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
             return resultList;
         }
-            
+
         // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort, LinkedHashMap preserves order.
         //  So just add it in correct order and retrieve values by keyset order
         LinkedHashMap<Integer, String> opMap = new LinkedHashMap();
         List<GWorkOrderOperationSteps> operationStepsList = deviceApprovalDAO.getWorkOrderOperationSteps(
                 snUpperLevel, useAltOpDeviceApproval, useDeviceHistoryOnly);
 
-        for (GWorkOrderOperationSteps operationStep : operationStepsList) {
+        for(GWorkOrderOperationSteps operationStep : operationStepsList) {
             sbMsg.setLength(0);
             sbMsg.append(operationStep.getOperationCode())
                     .append(" Step Order: ")
@@ -776,7 +777,7 @@ public class DeviceApprovalService {
         List<SnTransHist> snTransHistList = deviceApprovalDAO.getSnTransHists(snUpperLevel,
                 snUniquePartSerial, useDeviceHistoryOnly, removeFailChainChildRecs);
 
-        for (SnTransHist snTransHist : snTransHistList){
+        for(SnTransHist snTransHist : snTransHistList) {
             sbMsg.setLength(0);
             sbMsg.append(snTransHist.getOperation())
                     .append(" Step Order: ")
@@ -787,15 +788,15 @@ public class DeviceApprovalService {
             opMap.values().remove(temp);
             logger.log(Level.DEBUG, "Removed Work Order Operation Step " + sbMsg.toString());
 
-            if (nullOrEmpty(snTransHist.getDefectnum()) || ("0".equals(snTransHist.getDefectnum()))) {
+            if(nullOrEmpty(snTransHist.getDefectnum()) || ("0".equals(snTransHist.getDefectnum()))) {
                 defectStatus = "Accept";
             } else {
                 defectStatus = "Reject";
             }
 
-            sameOp = Objects.equals(snTransHist.getOperation(), operation) &&
-                    Objects.equals(snTransHist.getStepOrder(), stepOrder) &&
-                    Objects.equals(snTransHist.getStepOrderSub(), stepOrderSub);
+            sameOp = Objects.equals(snTransHist.getOperation(), operation)
+                    && Objects.equals(snTransHist.getStepOrder(), stepOrder)
+                    && Objects.equals(snTransHist.getStepOrderSub(), stepOrderSub);
 
             //mwi 4/29/2016 #32455 - we need to set these values after doing the compare above
             operation = (snTransHist.getOperation() == null ? "" : snTransHist.getOperation());
@@ -803,19 +804,19 @@ public class DeviceApprovalService {
             stepOrderSub = (snTransHist.getStepOrderSub() == null ? 0 : snTransHist.getStepOrderSub());
 
             logger.log(Level.DEBUG, "Check for Failed T/I Operation");
-            if (showFullReport || (!sameOp && ("Reject".equals(defectStatus)))) {
+            if(showFullReport || (!sameOp && ("Reject".equals(defectStatus)))) {
                 logger.log(Level.DEBUG, "Failed T/I Operation Found");
-                if (("Reject".equals(defectStatus)) && (!Objects.equals(snTransHist.getOperation(), operation))) {
+                if(("Reject".equals(defectStatus)) && (!Objects.equals(snTransHist.getOperation(), operation))) {
                     logger.log(Level.DEBUG, "Add Failed T/I Operation Found");
                     resultList.add(getExcept(indentLevel, "FAILED T/I OPERATION"));
                 }
                 sbMsg.setLength(0);
                 sbMsg.append(getIndent(indentLevel));
                 sbMsg.append("  - T/I-Operation Code: ")
-                     .append(temp)
-                     .append(" Status: ")
-                     .append(defectStatus);
-                if (snTransHist.getOpdatetime() != null) {
+                        .append(temp)
+                        .append(" Status: ")
+                        .append(defectStatus);
+                if(snTransHist.getOpdatetime() != null) {
                     sbMsg.append(snTransHist.getOpdatetime().toString());
                 }
                 sbMsg.append(" Completed By: ")
@@ -824,19 +825,19 @@ public class DeviceApprovalService {
             }
         }
         logger.log(Level.DEBUG, "Check for Missing T/I Operation");
-        if (!opMap.isEmpty()) {
+        if(!opMap.isEmpty()) {
             logger.log(Level.DEBUG, "Missing T/I Operation found");
             resultList.add(getExcept(indentLevel, "MISSING T/I OPERATION: "));
             sbMsg.setLength(0);
             Collection<String> values = opMap.values();
-            for (Iterator<String> i = values.iterator(); i.hasNext();) {
+            for(Iterator<String> i = values.iterator(); i.hasNext();) {
                 resultList.add(getIndent(indentLevel) + "  -  " + i.next());
             }
         }
 
         return resultList;
     }
-    
+
     private List<String> checkForIncompleteInspection(SnUpperLevel snUpperLevel) throws SQLException {
         List<String> resultList = new ArrayList();
         StringBuilder sbMsg = new StringBuilder(200);
@@ -844,23 +845,22 @@ public class DeviceApprovalService {
         String workOrder = "";
         boolean useLotCodeAsWOForLowerLevel = false;
         useLotCodeAsWOForLowerLevel = ((indentLevel > 1) && !isNullorEmpty(snSetup.getEvalLlLotCodeAsWo()) && snSetup.getEvalLlLotCodeAsWo().equals("T"));
-        if(useLotCodeAsWOForLowerLevel){
+        if(useLotCodeAsWOForLowerLevel) {
             workOrder = snUpperLevel.getUlLotCode();
-        }
-        else{
+        } else {
             workOrder = snUpperLevel.getWorkOrder();
         }
-        List<GWorkOrderStepRoutingDTO> gWoRoutingStepList = deviceApprovalDAO.getWoOperationRoutingSteps(snUpperLevel.getBusinessUnit(), workOrder, snSetup) ;
-        for (GWorkOrderStepRoutingDTO gWoRoutingStep : gWoRoutingStepList){
+        List<GWorkOrderStepRoutingDTO> gWoRoutingStepList = deviceApprovalDAO.getWoOperationRoutingSteps(snUpperLevel.getBusinessUnit(), workOrder, snSetup);
+        for(GWorkOrderStepRoutingDTO gWoRoutingStep : gWoRoutingStepList) {
             sbMsg.setLength(0);
             foundException = false;
 
-            if (!gWoRoutingStep.getOperationStatus().equalsIgnoreCase("C")) {
+            if(!gWoRoutingStep.getOperationStatus().equalsIgnoreCase("C")) {
                 resultList.add(getExcept(indentLevel, "INCOMPLETE INSPECTION OPERATION"));
                 foundException = true;
             }
 
-            if (foundException || showFullReport) {
+            if(foundException || showFullReport) {
                 sbMsg.append(getIndent(indentLevel))
                         .append("  -  WO: ")
                         .append(denull(gWoRoutingStep.getWorkOrder()))
@@ -875,79 +875,79 @@ public class DeviceApprovalService {
         }
         return resultList;
     }
-    
 
     private List<String> checkLlExceptions(SnLowerLevel snLowerLevel) throws SQLException {
-        if (isNull(snLowerLevel.getAllowRevDifference())){
+        if(isNull(snLowerLevel.getAllowRevDifference())) {
             throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
-        
+
         List<String> resultList = new ArrayList();
         String trace = checkTraceability(snLowerLevel);
-        if (!trace.isEmpty()) {
+        if(!trace.isEmpty()) {
             resultList.add(trace);
         }
 
-        if (snSetup.getActivateRevDiffCheck().equalsIgnoreCase("T") &&
-                 snLowerLevel.getAllowRevDifference().equalsIgnoreCase("F") &&
-                 !Objects.equals(snLowerLevel.getLlPartRevision(), snLowerLevel.getLlDesignRevision())) {
-                resultList.add(getExcept(indentLevel, "REVISION MISMATCH: Lower Level Build Revision does not match Lower Level Design Revision"));
-            }
+        if(snSetup.getActivateRevDiffCheck().equalsIgnoreCase("T")
+                && snLowerLevel.getAllowRevDifference().equalsIgnoreCase("F")
+                && !Objects.equals(snLowerLevel.getLlPartRevision(), snLowerLevel.getLlDesignRevision())) {
+            resultList.add(getExcept(indentLevel, "REVISION MISMATCH: Lower Level Build Revision does not match Lower Level Design Revision"));
+        }
 
         return resultList;
     }
 
     private String checkTraceability(SnLowerLevel snLowerLevel) {
-        if (isNull(snLowerLevel)){
+        if(isNull(snLowerLevel)) {
             throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
         String response = "";
 
-        if (invokeTrace) {
+        if(invokeTrace) {
             StringBuilder sbMsg = new StringBuilder(200);
-            if (Objects.equals(snLowerLevel.getTraceBySerialNumber(), "T") && nullOrEmpty(snLowerLevel.getLlSerialNumber())) {
+            if(Objects.equals(snLowerLevel.getTraceBySerialNumber(), "T") && nullOrEmpty(snLowerLevel.getLlSerialNumber())) {
                 sbMsg.append("Serial Number, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByReceiverNumber(), "T") && nullOrEmpty(snLowerLevel.getReceiverNumber())) {
+            if(Objects.equals(snLowerLevel.getTraceByReceiverNumber(), "T") && nullOrEmpty(snLowerLevel.getReceiverNumber())) {
                 sbMsg.append("Receiver Number, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByLotCode(), "T") && nullOrEmpty(snLowerLevel.getLotCode())) {
+            if(Objects.equals(snLowerLevel.getTraceByLotCode(), "T") && nullOrEmpty(snLowerLevel.getLotCode())) {
                 sbMsg.append("Lot Code, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByDateCode(), "T") && nullOrEmpty(snLowerLevel.getDateCode())) {
+            if(Objects.equals(snLowerLevel.getTraceByDateCode(), "T") && nullOrEmpty(snLowerLevel.getDateCode())) {
                 sbMsg.append("Date Code, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByHeatCode(), "T") && nullOrEmpty(snLowerLevel.getHeatCode())) {
+            if(Objects.equals(snLowerLevel.getTraceByHeatCode(), "T") && nullOrEmpty(snLowerLevel.getHeatCode())) {
                 sbMsg.append("Heat Code, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByTraceCode(), "T") && nullOrEmpty(snLowerLevel.getTraceCode())) {
+            if(Objects.equals(snLowerLevel.getTraceByTraceCode(), "T") && nullOrEmpty(snLowerLevel.getTraceCode())) {
                 sbMsg.append("Trace Code, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByWorkOrder(), "T") && nullOrEmpty(snLowerLevel.getWorkOrder())) {
+            if(Objects.equals(snLowerLevel.getTraceByWorkOrder(), "T") && nullOrEmpty(snLowerLevel.getWorkOrder())) {
                 sbMsg.append("Work Order, ");
             }
-            if (Objects.equals(snLowerLevel.getTraceByUid(), "T") && (nullOrEmpty(snLowerLevel.getStoredUid()) && nullOrEmpty(snLowerLevel.getRawUid()) && nullOrEmpty(snLowerLevel.getConcatenatedUid()))) {
+            if(Objects.equals(snLowerLevel.getTraceByUid(), "T") && (nullOrEmpty(snLowerLevel.getStoredUid()) && nullOrEmpty(snLowerLevel.getRawUid()) && nullOrEmpty(snLowerLevel.getConcatenatedUid()))) {
                 sbMsg.append("UID, ");
             }
-            if (sbMsg.length() > 0) {
+            if(sbMsg.length() > 0) {
                 sbMsg.insert(0, "MISSING TRACEABILITY : ");
                 response = sbMsg.toString();
-                response = getExcept(indentLevel, response.substring(0, (response.length()-2)));
+                response = getExcept(indentLevel, response.substring(0, (response.length() - 2)));
             }
         }
         return response;
     }
-    
-    public SnSetupResponseDTO saveDeviceApprovalSetup(SnSetupRequestDTO request) throws Exception{
+
+    public SnSetupResponseDTO saveDeviceApprovalSetup(SnSetupRequestDTO request) throws Exception {
         SnSetupResponseDTO response = new SnSetupResponseDTO();
-        SnSetup snSetup = request.getSnSetup();
+        SnSetupDTO snSetup = request.getSnSetup();
         snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1);
+        snSetup.setRevisedBy(userInfo.getLoginId());
         snSetupDAO.saveSnSetup(snSetup);
         response.setSnSetup(snSetup);
         return response;
     }
-    
-    public SnUpperLevelListRepsonseDTO getSnUpperLevelHistory(TcGetRequestDTO request)throws Exception{
+
+    public SnUpperLevelListRepsonseDTO getSnUpperLevelHistory(TcGetRequestDTO request) throws Exception {
         SnUpperLevelListRepsonseDTO response = new SnUpperLevelListRepsonseDTO();
         response.setSnUpperLevelHistList(deviceApprovalDAO.getSnUpperLevelHistory(request.getUlsn(), request.getBusinessUnit()));
         return response;

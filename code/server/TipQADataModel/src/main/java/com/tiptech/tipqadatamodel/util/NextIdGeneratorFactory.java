@@ -1,10 +1,8 @@
+// LINT_TAG 971C8B18CA6A528E29D7210C9A127265EAEAAB50C09B6C04B7A5E47B34FB231F
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.HashMap;
 import java.util.Map;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 @Scope("singleton")

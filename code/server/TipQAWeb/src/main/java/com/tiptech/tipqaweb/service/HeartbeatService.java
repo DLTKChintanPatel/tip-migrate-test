@@ -1,0 +1,41 @@
+// LINT_TAG 7F2B368F62FC723B762ED2FBF1A4B99A6EEA206940F5D197B236E7B4523AF020
+package com.tiptech.tipqaweb.service;
+
+import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
+import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+import java.util.Date;
+
+/**
+ * @author touhid
+ */
+@Service(value = "HeartbeatService")
+@EnableScheduling
+public class HeartbeatService implements Runnable {
+    private final static Logger logger = LogManager.getLogger(HeartbeatService.class);
+    @Getter
+    public static String generatedId;
+    private final ServiceRegistryDAO serviceRegistryDAO;
+
+    @Autowired
+    public HeartbeatService(ServiceRegistryDAO serviceRegistryDAO) {
+        this.serviceRegistryDAO = serviceRegistryDAO;
+        generatedId = serviceRegistryDAO.registerNode();
+        logger.info(generatedId);
+    }
+
+    @Override
+    @Scheduled(cron = "0 */10 * * * *")
+    public void run() {
+        Date updatedAt;
+
+        updatedAt = serviceRegistryDAO.renewNode(generatedId);
+        logger.info(updatedAt);
+    }
+}

@@ -1,4 +1,4 @@
-// LINT_TAG B358046E51614308285ED4DC193214286C1D971518D93D1F39AAFB2A91452552
+// LINT_TAG BDD9DDBECCA9C81244AA9AC80AEED4D51FD3086540A277FAA3A44C4A080F58E5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -269,11 +269,16 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         List<TCMInventoryStatus> list = queryList(TCMInventoryStatus.class, conditions);
         List<String> statusList = new ArrayList<>();
+        String defaultStatus = null;
         for (TCMInventoryStatus statusObj : list) {
             statusList.add(statusObj.getTitle());
+            if("T".equals(statusObj.getDefaultForNew())){
+                defaultStatus = statusObj.getTitle();
+            }
         }
         InvAndInStatusResponseDTO dto = new InvAndInStatusResponseDTO();
         dto.setStatuses(statusList);
+        dto.setDefaultStatus(defaultStatus);
         return dto;
     }
     

@@ -1,8 +1,8 @@
-// LINT_TAG EE2E34B14301B9BE4817321053F75143E4172B8B9026FC30108BC53BC343C968
+// LINT_TAG B122C600FD090239FF74C935752957096FBD1383207314E3FFCCB6F0BCFC2977
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import java.util.List;
 import java.util.Set;
 import java.util.Map;
@@ -37,7 +37,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Map menuAccessMap;
     private Map allowDenyMap;
     private List securityGroups;
-    private AcSecurityGroup consolidatedSecurityGroup;
+    private AcSecurityGroupDTO consolidatedSecurityGroup;
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     private int overageDelayInSeconds;  //mob: added for license
@@ -217,11 +217,11 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.securityGroups = securityGroups;
     }
 
-    public AcSecurityGroup getConsolidatedSecurityGroup() {
+    public AcSecurityGroupDTO getConsolidatedSecurityGroup() {
         return consolidatedSecurityGroup;
     }
 
-    public void setConsolidatedSecurityGroup(AcSecurityGroup consolidatedSecurityGroup) {
+    public void setConsolidatedSecurityGroup(AcSecurityGroupDTO consolidatedSecurityGroup) {
         this.consolidatedSecurityGroup = consolidatedSecurityGroup;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F203600FEA6F8CA1B5606DF6B8BD08D0D0056F6DEDE5E57DA1291D418AEA83AC
+// LINT_TAG 77E4FB5D3535AF109FFAC7F26BB3BB2B2E143F9E0F131408692C3D97F1CF03A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToAM;
     private String appliesToDM;
     private String appliesToGT;
+    private String dataCaptureLevel;
 
     public String getLabel() {
         return label;
@@ -120,8 +121,15 @@ public class FindCustomElementsRequestDTO {
     public void setAppliesToGT(String appliesToGT) {
         this.appliesToGT = appliesToGT;
     }
-    
 
+    public String getDataCaptureLevel() {
+        return dataCaptureLevel;
+    }
+
+    public void setDataCaptureLevel(String dataCaptureLevel) {
+        this.dataCaptureLevel = dataCaptureLevel;
+    }
+    
     public boolean validate() throws Exception {
         boolean result;
         if (StringHelper.isNullorEmpty(getBusinessUnit())) {

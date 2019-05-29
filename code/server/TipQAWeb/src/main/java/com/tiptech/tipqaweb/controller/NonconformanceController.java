@@ -1,4 +1,4 @@
-// LINT_TAG B0DFC2286F8DB14D11DB30DA0ED798CC325E3772CCED6CF78ABFE08C311C033A
+// LINT_TAG 2DC432BDDBEB462A4E4043AC2D7628BAE0519A9BDDED8EE8F8225CC2E4B64446
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
@@ -101,6 +100,8 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
+import com.tiptech.tipqaservices.service.NcTypeService;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -125,6 +126,9 @@ public class NonconformanceController {
 
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
 
+    @Autowired
+    private NcTypeService ncTypeService;
+    
     @Autowired
     private NonconformanceService nonconformanceService;
 
@@ -389,16 +393,16 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/Nonconformances/getNcType", method = RequestMethod.PUT)
     public @ResponseBody
-    NcType getNcType(@RequestBody NcTypeRequestDTO aRequest) {
-        NcType response = null;
+    NcTypeRecResponseDTO getNcType(@RequestBody NcTypeRequestDTO aRequest) {
+        NcTypeRecResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = nonconformanceService.getNcType(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new NcType();
-            //response.setMessage("Service failed due to unexpected exception.");
+            response = new NcTypeRecResponseDTO();
+            response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
         }
         return response;
     }
@@ -446,7 +450,7 @@ public class NonconformanceController {
     public @ResponseBody BaseDTO deleteNcType(@RequestBody NcTypeRequestDTO request){
         BaseDTO response = new BaseDTO();
         try{
-            response = nonconformanceService.deleteNcType(request);
+            response = ncTypeService.deleteNcTypeRecord(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -454,6 +458,7 @@ public class NonconformanceController {
         }
         return response;
     }
+    
     @Loggable
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
@@ -742,7 +747,7 @@ public class NonconformanceController {
     NcTypeListResponseDTO getNcTypeListForChildrenAndParentBU(@RequestBody NcTypeRequestDTO req) {
         NcTypeListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if(req != null && req.validate()) {
                 response = nonconformanceService.getNcTypeListForChildrenAndParentBU(req);
             }
         } catch (Exception e) {
@@ -1757,6 +1762,20 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;        
-    }   
+    }  
+            
+    @RequestMapping(value = "nc/getNcValidateDispositionCodes", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO getNcValidateDispositionCodes(@RequestBody NonconformanceGetRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit());
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
     
 }

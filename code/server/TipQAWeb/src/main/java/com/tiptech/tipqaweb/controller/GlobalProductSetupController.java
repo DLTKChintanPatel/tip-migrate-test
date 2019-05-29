@@ -1,4 +1,4 @@
-// LINT_TAG 3E762679644B4FA00E18A93C787B4AF4EDB74C38B43EA9D49EE133A785395682
+// LINT_TAG 5EAB895313A77331ABF3A41800655FA347019FFFCD045423C7DA4B0434AA31D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,12 +56,11 @@ public class GlobalProductSetupController {
     }
 
     @RequestMapping(value = "gSetup/hist", method = RequestMethod.PUT)
-    public @ResponseBody
-    GSetupHistDTO getGSetupHist() {
+    public @ResponseBody GSetupHistDTO getGSetupHist(HttpServletRequest request) {
         GSetupHistDTO response;
         try {
 //            if (req != null && req.validate()) {
-            response = globalProductSetupService.getGSetupHist();
+            response = globalProductSetupService.getGSetupHist(request.getRemoteHost());
 //            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

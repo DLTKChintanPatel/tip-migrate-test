@@ -1,3 +1,4 @@
+// LINT_TAG 50210BD2FA2C3BEDC2049BE8C61EC4AFFD3C11609D1FB3CA6B0BD6F02FDA1A5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import java.util.List;
@@ -19,7 +21,7 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep;
     private boolean serializedWorkOrder;
     private List<String> serialNumbers;
-
+    private List<SnCustomData> customElementsData;
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
     
@@ -56,7 +58,6 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
         this.serializedWorkOrder = serializedWorkOrder;
     }
 
-
     public List<String> getSerialNumbers() {
         return serialNumbers;
     }
@@ -64,7 +65,13 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     public void setSerialNumbers(List<String> serialNumbers) {
         this.serialNumbers = serialNumbers;
     }
-    
-    
-    
+
+    public List<SnCustomData> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<SnCustomData> customElementsData) {
+        this.customElementsData = customElementsData;
+    }
+  
 }

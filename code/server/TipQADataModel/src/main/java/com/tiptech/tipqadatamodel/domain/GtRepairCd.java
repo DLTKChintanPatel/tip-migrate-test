@@ -1,6 +1,13 @@
-// LINT_TAG 199093F885686FC5CB39EA7FD6958828D6C5872B014D13A86D23AAEE548D0746
+// LINT_TAG 1AB98DD7A6AB86A4B836A4509E37D8FCFAF8A77860CE88C1DBF34EDBE177B001
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -15,6 +22,10 @@ public class GtRepairCd  extends DomainBase {
      private String repairDesc;
      private String businessUnit;
      private String RStatus;
+     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
 
     public GtRepairCd() {
     }
@@ -32,6 +43,22 @@ public class GtRepairCd  extends DomainBase {
        this.repairDesc = repairDesc;
        this.businessUnit = businessUnit;
        this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtRepairCdPk() {

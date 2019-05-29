@@ -1,3 +1,4 @@
+// LINT_TAG B237654DCC1FDDA2CB03D2417F858DE5F02EFEA90621908C9635E5439D42F8D0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;

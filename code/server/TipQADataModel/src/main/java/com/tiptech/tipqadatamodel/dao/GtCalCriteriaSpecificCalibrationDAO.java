@@ -1,4 +1,4 @@
-// LINT_TAG 1A49565D8BCF59874F4E759E66211142E620F3C06F685D01555B1C674F78EA5C
+// LINT_TAG DE53096E3BA45DE76B2803BCAF08E9B1692855ED072648BFDF5E747636125C3C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -13,6 +13,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -151,7 +152,9 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
                 cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
             }
         }*/
-        cr.add(Restrictions.ne("critCode", "DFLT"));
+        if(StringHelper.isNullorEmpty(req.getCritCode())){
+            cr.add(Restrictions.ne("critCode", "DFLT"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnits));
 
         List<GtCalCriteria> list = cr.list();
@@ -173,6 +176,18 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             return null;
 
         }*/
+        GtCalCriteriahst calCrit = (GtCalCriteriahst) cr.uniqueResult();
+        return calCrit;
+    }
+    
+    public GtCalCriteriahst getSpecCalibrationHist(List<String> businessUnitList, String critCode, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteriahst.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("toolNum", toolNum));
+        cr.addOrder(Order.desc("critRev"));
+        cr.setMaxResults(1);
         GtCalCriteriahst calCrit = (GtCalCriteriahst) cr.uniqueResult();
         return calCrit;
     }

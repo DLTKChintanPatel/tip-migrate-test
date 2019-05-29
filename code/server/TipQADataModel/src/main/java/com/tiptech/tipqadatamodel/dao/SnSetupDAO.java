@@ -1,27 +1,41 @@
-// LINT_TAG 126D77DAE8906D19185060840AC2C532468A7FDCA1BB91B4F48F61B8DFB12C14
+// LINT_TAG CC7A5683CE488BC4044DBFC9073C0FEE75BB86019895B641CBA2423FF9C92AEC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnSetupExt;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository( value = "SnSetupDAO" )
+@Repository(value = "SnSetupDAO")
 @Transactional
-public class SnSetupDAO extends BaseDAO{
+public class SnSetupDAO extends BaseDAO {
     
-    public SnSetup getSnSetup(String businessUnit) {
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    public SnSetupDTO getSnSetup(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSnSetup(session, businessUnit);
+    }
+    
+    public SnSetupDTO getSnSetup(Session session, String businessUnit) {
 //        StringBuilder sb = new StringBuilder(200);
 //        sb.append("SELECT * ");
 //        sb.append("from SN_SETUP  ");
@@ -29,55 +43,96 @@ public class SnSetupDAO extends BaseDAO{
 //        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
 //        sb.append("        	      from SN_SETUP  ");
 //        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        Session session = sessionFactory.getCurrentSession();
+        
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnSetup.class);
         Projection proj = Projections.max("snsetupSn");
         maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
         maxRevisionQuery.setProjection(proj);
-
+        
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("snsetupSn", maxRevisionQuery));
-        SnSetup result = (SnSetup) cr.uniqueResult();
-
+        SnSetup snSetup = (SnSetup)cr.uniqueResult();
         
+        SnSetupDTO response = new SnSetupDTO();
+        PropertyHelper.copyProperties(snSetup, response);
+        
+        SnSetupExt ext = snSetup.getSnSetupExt();
+        if(ext == null) {
+            ext = new SnSetupExt();
+            ext.setSnSetup(snSetup);
+            snSetup.setSnSetupExt(ext);
+            session.saveOrUpdate(snSetup);
+        }
+        
+        String[] exclude = {"snSetupPk"};
+        PropertyHelper.copyProperties(ext, response, exclude);
+
 //        SQLQuery query = session.createSQLQuery(sb.toString());
 //        query.addEntity(SnSetup.class);
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        return (SnSetup) query.uniqueResult();
-        return result;
+        return response;
     }
     
-    public void saveSnSetup(SnSetup snSetup) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        
-        try {  //This list should never be so big we need to commit in batches. 
-            Date currentDate = dateUtils.getCurrentDBDate();
-            snSetup.setRevisionDate(currentDate);
-//            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
-            tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
-            session.save( snSetup );
-            tx.commit();
-//                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
-            session.clear();
-            session.close();
-        } catch ( Exception e ) {
-            if ( tx != null ) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-    }
-    
-    public List<SnSetup> getSnSetupHistoryList(String businessUnit) {
+    public void saveSnSetup(SnSetupDTO snSetup) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnSetup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Property.forName( "snsetupSn" ).desc());
-        List<SnSetup> responseList = cr.list();
+        
+        saveSnSetup(session, snSetup);
+        
+        return;
+    }
+    
+    public void saveSnSetup(Session session, SnSetupDTO snSetupDto) {
+        Date currentDate = utilDAO.getDBCurrentDate(session);
+        SnSetup snSetup = new SnSetup();
+        String[] ignoreProperties = {"snSetupPk"};
+        PropertyHelper.copyProperties(snSetupDto, snSetup, ignoreProperties);
+        
+        snSetup.setRevisionDate(currentDate);
+        
+        SnSetupExt ext = new SnSetupExt();
+        PropertyHelper.copyProperties(snSetupDto, ext, ignoreProperties);
+        
+        ext.setSnSetup(snSetup);
+        snSetup.setSnSetupExt(ext);
+    
+        session.save(snSetup);
+        
+        snSetupDto.setSnSetupPk(snSetup.getSnSetupPk());
+    }
+    
+    public List<SnSetupDTO> getSnSetupHistoryList(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
+        Root<SnSetup> root = criteria.from(SnSetup.class);
+        
+        final List<Predicate> predicates = new ArrayList<>(1);
+        
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("snsetupSn")));
+        
+        List<SnSetup> setupList = session.createQuery(criteria).getResultList();
+        
+        List<SnSetupDTO> responseList = new ArrayList<>();
+        
+        for(SnSetup item : setupList) {
+            SnSetupDTO dto = new SnSetupDTO();
+            PropertyHelper.copyProperties(item, dto);
+            SnSetupExt ext = item.getSnSetupExt();
+            if(ext == null) {
+                ext = new SnSetupExt();
+                ext.setSnSetup(item);
+                item.setSnSetupExt(ext);
+                session.saveOrUpdate(item);
+            }
+            String[] exclude = {"snSetupPk"};
+            PropertyHelper.copyProperties(ext, dto, exclude);
+            responseList.add(dto);
+        }
         return responseList;
     }
 }

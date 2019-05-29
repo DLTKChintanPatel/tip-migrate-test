@@ -1,3 +1,4 @@
+// LINT_TAG 11AAA96858CEC2EB3644D6A7873B19B2068E39A7F45F133790EDBB0E4D4AA541
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.core.JsonParser;

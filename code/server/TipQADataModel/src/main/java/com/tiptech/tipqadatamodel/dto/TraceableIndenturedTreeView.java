@@ -1,3 +1,4 @@
+// LINT_TAG 8060D733F28586A76A84C5AC407277573B8F4C602E184AED0CF962BD9335B6C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,7 +76,8 @@ public class TraceableIndenturedTreeView {
     private String serialNumber;
     private String partDesc;
     private String partPlanner;
-    
+    private String partCriticality;
+    private String externallyManaged;
     
     // from SnLowerLevel
     private long snLowerLevelPk;
@@ -143,6 +145,11 @@ public class TraceableIndenturedTreeView {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+    
+    //NC
+    private long ncsn;
+    private String ncnumber;
+    private String ncStatus;
 
     public String getPartPlanner() {
         return partPlanner;
@@ -943,6 +950,46 @@ public class TraceableIndenturedTreeView {
 
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
+    }
+
+    public long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(long ncsn) {
+        this.ncsn = ncsn;
+    }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public String getPartCriticality() {
+        return partCriticality;
+    }
+
+    public void setPartCriticality(String partCriticality) {
+        this.partCriticality = partCriticality;
+    }
+
+    public String getExternallyManaged() {
+        return externallyManaged;
+    }
+
+    public void setExternallyManaged(String externallyManaged) {
+        this.externallyManaged = externallyManaged;
     }
     
     public void setIndenturedData(){

@@ -1,4 +1,4 @@
-// LINT_TAG C76C92E8C412FE04BD1E347443F9809FF0ABEFF81C43C5F519D732FEFFFD2E30
+// LINT_TAG 2F5382AD30D42213CD7257644E321C79D1F9CD0A9985FB8C70252C48F3C4AB62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,7 +167,9 @@ public class CustomerDAO {
 
     public GCustomer getCustomerRecord(String customerNumber, List<String> buList, Session session) {
         Criteria ca = session.createCriteria(GCustomer.class);
-        ca.add(Restrictions.in("businessUnit", buList));
+        if(!buList.isEmpty()) {
+            ca.add(Restrictions.in("businessUnit", buList));
+        }
         ca.add(Restrictions.eq("customerNumber", customerNumber));
         GCustomer customerRecord = (GCustomer) ca.uniqueResult();
         return customerRecord;
@@ -218,9 +220,9 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%") || req.getCustomerName().contains(" ")) {
-                detachedCr.add(Restrictions.like("customerName", req.getCustomerName()));
+                detachedCr.add(Restrictions.like("customerName2", req.getCustomerName()));
             } else {
-                detachedCr.add(Restrictions.eq("customerName", req.getCustomerName()));
+                detachedCr.add(Restrictions.eq("customerName2", req.getCustomerName()));
             }
         }
 

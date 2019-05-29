@@ -1,4 +1,4 @@
-// LINT_TAG B8098A153737983890219882B0DF9B1E11031E0E04438137E2B518A6F98E9397
+// LINT_TAG 99AB19BE05A520A858BC89E9C9DA48757295B41CB9D0D5B50FE6692B3D9E0B7E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -18,9 +18,9 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
@@ -151,7 +151,7 @@ public class SerialService {
         }
 
         // get scrap op code
-        SnSetup snSetup = snSetupDAO.getSnSetup( buList.get( 0 ) );
+        SnSetupDTO snSetup = snSetupDAO.getSnSetup( buList.get( 0 ) );
         String scrapOpCode = snSetup.getDfltScrapOpCode();
         if ( scrapOpCode == null ) {
             // if somehow not set, try default

@@ -1,6 +1,13 @@
-// LINT_TAG A0769A39C5AC590B2D7D5E9E4CF1224D0EC7F6B7D672BA2AD8E03EF722442FA5
+// LINT_TAG 884EF1FF651882D83925C1A8415DB1B8CFC14B8D4229347ACD1D970A4C47C847
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -17,6 +24,10 @@ public class GtCommCode  extends DomainBase {
      private String appliesToCalibration;
      private String appliesToPm;
      private String RStatus;
+     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
 
     public GtCommCode() {
     }
@@ -38,6 +49,22 @@ public class GtCommCode  extends DomainBase {
        this.appliesToCalibration = appliesToCalibration;
        this.appliesToPm = appliesToPm;
        this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtCommCodePk() {

@@ -1,4 +1,4 @@
-// LINT_TAG C0BB28FE66725B4F2658FF05FD218203F84195E052BF05B6B7A5699F0FFF78B6
+// LINT_TAG FDF08C19DEB44397B1318A3B7735673DAD62282C3546DC11BAB496BF911DD33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,22 +8,36 @@ package com.tiptech.tipqaweb.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.MessageJobDAO;
+import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
+import com.tiptech.tipqadatamodel.domain.MessageJob;
+import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
+import com.tiptech.tipqadatamodel.util.NodeStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.messaging.simp.broker.BrokerAvailabilityEvent;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-@Service
+@Service(value = "PushNotificationService")
 public class PushNotificationService implements ApplicationListener<BrokerAvailabilityEvent> {
     private final SimpMessagingTemplate messagingTemplate;
     private final AtomicBoolean brokerAvailable = new AtomicBoolean();
+    private final ServiceRegistryDAO serviceRegistryDAO;
+    private final MessageJobDAO messageJobDAO;
 
     @Autowired
-    public PushNotificationService(SimpMessagingTemplate messagingTemplate) {
+    public PushNotificationService(
+            SimpMessagingTemplate messagingTemplate,
+            ServiceRegistryDAO serviceRegistryDAO,
+            MessageJobDAO messageJobDAO
+    ) {
         this.messagingTemplate = messagingTemplate;
+        this.serviceRegistryDAO = serviceRegistryDAO;
+        this.messageJobDAO = messageJobDAO;
     }
 
     @Override
@@ -32,11 +46,25 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
     }
 
     public void publish(String topic, String message) {
-        this.messagingTemplate.convertAndSend(String.format("/topics/%s", topic), message);
+        List<ServiceRegistry> nodes;
+
+        messagingTemplate.convertAndSend(String.format("/topics/%s", topic), message);
+        nodes = serviceRegistryDAO.getSiblings(NodeStatus.getNodeId());
+
+        for (ServiceRegistry node : nodes) {
+            MessageJob job;
+
+            job = new MessageJob(node.getId(), topic, message);
+            messageJobDAO.enqueue(job);
+        }
+    }
+
+    public void publish(MessageJob job) {
+        this.messagingTemplate.convertAndSend(String.format("/topics/%s", job.getTopic()), job.getMessage());
     }
 
     public void publish(String topic, Object message) throws JsonProcessingException {
         ObjectMapper mapper = new ObjectMapper();
-        this.messagingTemplate.convertAndSend(String.format("/topics/%s", topic), mapper.writeValueAsString(message));
+        publish(topic, mapper.writeValueAsString(message));
     }
 }

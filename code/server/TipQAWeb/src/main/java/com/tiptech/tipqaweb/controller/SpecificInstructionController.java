@@ -1,4 +1,4 @@
-// LINT_TAG 78C1C0D9CA4E2FC5060E97F4A2AE71110717CBDB4B05C053487D42A8E6426E6E
+// LINT_TAG EB52CF5AB4C09008C0C1A871F8772E4F98473DDC7BD7B1CC94119353875F2C71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,10 @@ import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSpecificInstructionResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +32,12 @@ public class SpecificInstructionController {
     
     @Autowired
     private ShopFloorService shopFloorService;
+    
+    @Autowired
+    private PushNotificationService pushNotificationService;
+
+    @Autowired
+    private UserInfo userInfo;
     
     @RequestMapping(value = "/getspecificinstructionqueryresult", method = RequestMethod.PUT)
     public SpecificInstructionQueryResponseDTO getSpecificInstruction(@RequestBody SFEInstructionDataRequestDTO request) {
@@ -51,6 +60,21 @@ public class SpecificInstructionController {
         SaveSpecificInstructionResponseDTO response = null;
         try {
             response = shopFloorService.saveOrUpdateSpecificInstruction(request);
+            if(request.getSnSpecificInstruction() != null 
+                    && request.getSnSpecificInstruction().getWorkOrder() != null 
+                    && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())){
+                
+                String step = request.getSnSpecificInstruction().getStepOrder().toString();
+                final String businessUnit = request.getSnSpecificInstruction().getBusinessUnit();
+                WorkOrderUpdateNotificationDTO payload = 
+                        new WorkOrderUpdateNotificationDTO();
+                payload.setWorkOrder(request.getSnSpecificInstruction().getWorkOrder());
+                payload.setForWOInst(true);
+                payload.setAuthorInfo(userInfo);
+                payload.setOperationStep(step);
+                payload.setBusinessUnit(request.getSnSpecificInstruction().getBusinessUnit());
+                pushNotificationService.publish(businessUnit, payload);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveSpecificInstructionResponseDTO();

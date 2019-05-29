@@ -1,4 +1,4 @@
-// LINT_TAG 75864C4CB2D46260D9ADBDCE9BF307559BEC09C834FFFBEBF93763B4FE433806
+// LINT_TAG D0F5EA57153BEEC5A7127ADFD65D367099CD885391339CB7E048FF9A034D4EAE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -999,13 +999,13 @@ public class WorkOrderDAO extends BaseDAO {
         return list;
     }
 
-    public GWorkOrderType getGWorkOrderType(String woType, String businessUnit) {
+    public GWorkOrderType getGWorkOrderType(String woType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWorkOrderType.class);
         cr.add(Restrictions.eq("workOrderType", woType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrderType gWorkOrderType = (GWorkOrderType) cr.uniqueResult();
-        return gWorkOrderType;
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GWorkOrderType> workOrderTypes = cr.list();
+        return workOrderTypes.isEmpty()? null : workOrderTypes.get(0);
     }
     
     public List<GWorkOrderType> getGWorkOrderTypeList(String businessUnit) {
@@ -1988,7 +1988,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" AND ROUTE_REV <= :routeRev \n ");
         sb.append(" GROUP BY GROUP_ID) \n ");
         if (fromRoutingScreen == true) {
-            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
+//            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W')) \n ");
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ) \n ");
         } else {
             sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder) \n ");
@@ -2044,7 +2044,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("        G_WORK_ORDERS.PART_NUMBER,");
         sql.append("        G_WORK_ORDERS.ORDER_QTY,");
         sql.append("        G_WORK_ORDERS.JOBDATE,");
-        sql.append("        G_ITEM_MASTER.PART_DESC");
+        sql.append("        G_ITEM_MASTER.PART_DESC,");
+        sql.append("        G_WORK_ORDERS.SCH_COMPLETE_DATE");
         sql.append("        FROM G_WORK_ORDERS");
         sql.append("        LEFT JOIN G_ITEM_MASTER");
         sql.append("        ON G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER");

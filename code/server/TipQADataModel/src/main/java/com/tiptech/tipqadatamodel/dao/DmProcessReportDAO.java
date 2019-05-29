@@ -1,4 +1,4 @@
-// LINT_TAG 9AC8F4D4C2DB4933134D19B294BB717BED237591B7400B130E9275969BC2E96D
+// LINT_TAG 7DD1B689565A72422885FF4C43B902D8A17E54C06E63B1FF79CC52C5735C0126
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,17 @@ public class DmProcessReportDAO {
             throw e;
         }
         return smRecord;
+    }
+    
+    public List<String> getDmProcessReportHeaderList(List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        String sql = "SELECT RPT_HEADER FROM DM_PROCESS_REPORT WHERE BUSINESS_UNIT IN ( :buList ) ORDER BY RPT_HEADER";
+
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("buList", buList);
+
+        List<String> result = query.list();
+        return result;
     }
 
     public List<DmProcessReport> getDmProcessReportList(List<String> businessUnits) {

@@ -1,4 +1,4 @@
-// LINT_TAG 457A0BDB949E0026219716C6A6B38D31C1C1B3648829985F6C89874C1AA53B61
+// LINT_TAG 61FBEE3ADE4B196E929C5AFC9B17E1F661642836A23979ABBFBCEC18D9099FB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
@@ -65,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmEscalationDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
@@ -1314,7 +1314,22 @@ public class AuditService {
     public GetCommodityCodesResponseDTO getCommodityCodeList(GetCommodityCodesRequestDTO request){
         GetCommodityCodesResponseDTO response = new GetCommodityCodesResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if(request.getBusinessUnit() == null) {
+            request.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+           if(request.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(request.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);
         response.setCommodityCodeList(commCodeList);
         return response;
@@ -1946,10 +1961,10 @@ public class AuditService {
     public List<AmType> getAuditSchedulingTypeSelect(AuditSchedulingTypeRequestDTO request) throws Exception {
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<AcSecurityGroup> securityGroupList = securityDAO.getSecurityGroups(request.getLoginID(), request.getBusinessUnit());
+        List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(request.getLoginID(), request.getBusinessUnit());
         List<String> securityGroup = new ArrayList();
 
-        for (AcSecurityGroup securityGroupList1 : securityGroupList) {  
+        for (AcSecurityGroupDTO securityGroupList1 : securityGroupList) {  
              securityGroup.add(securityGroupList1.getSecurityGroup());
         }
         
@@ -2936,7 +2951,18 @@ public class AuditService {
     
     public GetAmProccessCodeListResponseDTO getAmProccessCodeListList(GetAmProccessCodeListRequestDTO req){
         GetAmProccessCodeListResponseDTO response = new GetAmProccessCodeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        List<String> businessUnitList = null;
+        if ("T".equals(gBusUnit.getBuIsMasterBu())) {
+            if(req.isUsingChildren()) {
+                businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            } else {
+                businessUnitList = new ArrayList<>();
+                businessUnitList.add(userInfo.getBusinessUnit());
+            }
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        }
         List<GProcessCodes> processCodeList = criteriaDAO.getAmProcessCode(req.getProcessCode(), req.getDescription(), businessUnitList);
         response.setProcessCodeList(processCodeList);
         return response;

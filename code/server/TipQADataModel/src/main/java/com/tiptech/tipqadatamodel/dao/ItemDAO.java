@@ -1,4 +1,4 @@
-// LINT_TAG D18E8AA92C8F33567734BDD127A69FD3842A7102B954E33AE265DBD035F0DB20
+// LINT_TAG E33036B88B9ED0EBBDA1CC09C95895BCB36BF042DF4B3772FD4DBA1894F5F452
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1050,6 +1050,7 @@ public class ItemDAO extends BaseDAO {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.setMaxResults(1000);
 
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;
@@ -1481,7 +1482,7 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT TOP(1000) \n"); 
+            sql.append("SELECT TOP(:maxRecordCount) \n");
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -2070,7 +2071,9 @@ public class ItemDAO extends BaseDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
+        query.setParameter("maxRecordCount", -1L == request.getMaxRecordCount() ? Long.valueOf(1000) : request.getMaxRecordCount());
+
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());
         }

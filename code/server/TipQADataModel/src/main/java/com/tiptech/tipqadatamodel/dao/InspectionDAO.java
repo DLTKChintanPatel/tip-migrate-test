@@ -1,4 +1,4 @@
-// LINT_TAG 4BABD937D8C55E9EB75E20683D4A91F21167F6F821CF043C67AC0AA136AA20AA
+// LINT_TAG 77A0BC1955D344749D4750E43CCEB628C24BB65FC177C01C96950B4E4F65C497
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2089,6 +2089,23 @@ public class InspectionDAO extends BaseDAO {
                 sb.append( "         AND (CUSTOMER_NUMBER = :customerNumber)\n" );
             }
         }
+        if(!isNullorEmpty(request.getPrvntIfPriorCritIncmp())) {
+            sb.append( "         AND (PRVNT_IF_PRIOR_CRIT_INCMP = :prvntIfPriorCritIncmp)\n" );
+        }
+        if(!isNullorEmpty(request.getApproved())) {
+            if("T".equals(request.getApproved())) {
+                sb.append( " AND (DATE_APPROVED IS NOT NULL)\n" );
+            } else if("F".equals(request.getApproved())) {
+                sb.append( " AND (DATE_APPROVED IS NULL)\n" ); 
+            }
+        }
+        if(!isNullorEmpty(request.getCompleted())) {
+            if("T".equals(request.getCompleted())) {
+                sb.append( " AND (DATE_COMPLETED IS NOT NULL)\n" );
+            } else if("F".equals(request.getCompleted())) {
+                sb.append( " AND (DATE_COMPLETED IS NULL)\n" ); 
+            }
+        }
         sb.append( "         AND (BUSINESS_UNIT IN (:buList))\n" );
 //        sb.append("  AND (CRIT_STATUS = :activeDeactive)\n" );
 //                    "         AND ( (DATE_APPROVED >= :dateApprovedFrom) AND (DATE_APPROVED < :dateApprovedTo))\n" +
@@ -2166,6 +2183,9 @@ public class InspectionDAO extends BaseDAO {
         if(request.getDateRevised()!= null){
             query.setParameter( "dateRevisedFrom", request.getDateRevised());
             query.setParameter( "dateRevisedTo", dateUtils.addDay(request.getDateRevised(), 1));
+        }
+        if(!isNullorEmpty(request.getPrvntIfPriorCritIncmp())) {
+            query.setParameter( "prvntIfPriorCritIncmp", request.getPrvntIfPriorCritIncmp());
         }
 //        query.setParameter( "activeDeactive", request.getActiveDeactive());
         GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();
@@ -2498,6 +2518,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria( IpCriteriaHist.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.addOrder(Order.desc("critRev"));
         List<IpCriteriaHist> critAuditTrailList = (List<IpCriteriaHist>) cr.list();
         return critAuditTrailList;
     }
@@ -2545,6 +2566,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria( IpCommCritHist.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.addOrder(Order.desc("critRev"));
         List<IpCommCritHist> critAuditTrailList = (List<IpCommCritHist>) cr.list();
         return critAuditTrailList;
     }

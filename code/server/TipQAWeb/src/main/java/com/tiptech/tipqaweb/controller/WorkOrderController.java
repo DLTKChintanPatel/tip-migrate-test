@@ -1,4 +1,4 @@
-// LINT_TAG 16046DCF9A4E44E7AFC90AE93ADE25CB93218DC075DA1CCA9B096241DC8908B3
+// LINT_TAG F37CD332A951EFA3476F587EF0B9BB503480DA47FDDF003A78CC1333ACA0AA10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -229,7 +229,7 @@ public class WorkOrderController {
             if ( request != null && request.validate() ) {
                 response = workOrderService.saveOrUpdateWorkOrderData(request);
 
-                if(response.getWoOperationStepsList().size()>0){
+                if(response.getWoOperationStepsList() != null && response.getWoOperationStepsList().size()>0){
                     GWorkOrders r = response.getWorkOrder();
                     final String businessUnit = r.getBusinessUnit();
                     WorkOrderUpdateNotificationDTO payload

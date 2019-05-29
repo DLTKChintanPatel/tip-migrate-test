@@ -1,6 +1,13 @@
-// LINT_TAG 283D850957BFCCCDA323491A7AABFD2EEFE789DE12848464C3EBDB2E8E4D4FE7
+// LINT_TAG 530599BF3C9D5435151095572A64F958096313966E76B1F33DE2C7F6054B95FB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -17,6 +24,10 @@ public class GtInterval  extends DomainBase {
      private String alwInterQtyPmUpdate;
      private String businessUnit;
      private String RStatus;
+     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
 
     public GtInterval() {
     }
@@ -37,6 +48,22 @@ public class GtInterval  extends DomainBase {
        this.alwInterQtyPmUpdate = alwInterQtyPmUpdate;
        this.businessUnit = businessUnit;
        this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtIntervalPk() {

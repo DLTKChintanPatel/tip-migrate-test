@@ -1,4 +1,4 @@
-// LINT_TAG 1FFF5CE187E4D7B4321A457C7726AD72DEA4F218E1E516C6C96A7FEA7715661F
+// LINT_TAG 21A3E06183E4BFD6A652A57913106D2A7CAFDDD3D4CECE472DD8FCA633803617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -173,6 +173,21 @@ public final class PropertyHelper {
 
     // rjw 12/4/15 : For BeanUtils.copyProperties, when we need to ignore null fields on "from" source (see UserDAO.UpdatePassword)
     //  http://stackoverflow.com/questions/19737626/how-to-ignore-null-values-using-springframework-beanutils-copyproperties-solve
+    public static Set<String> getNullPropertyNamesSet (Object source) {
+        final BeanWrapper src = new BeanWrapperImpl(source);
+        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
+
+        Set<String> emptyNames = new HashSet<String>();
+        for(java.beans.PropertyDescriptor pd : pds) {
+            Object srcValue = src.getPropertyValue(pd.getName());
+            if (srcValue == null) {
+                emptyNames.add(pd.getName());
+            }
+        }
+        
+        return emptyNames;
+    }
+    
     public static String[] getNullPropertyNames (Object source) {
         final BeanWrapper src = new BeanWrapperImpl(source);
         java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();

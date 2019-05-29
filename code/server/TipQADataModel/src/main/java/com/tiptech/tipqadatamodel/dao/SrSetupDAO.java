@@ -1,3 +1,4 @@
+// LINT_TAG 9DA05A2BDF6DCB0BB885CD9B2D31F4FA961EC11D4EF58A835E2351123C7E351C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -119,6 +120,8 @@ public class SrSetupDAO extends BaseDAO{
                 break;
             case PO :
                 vrClass = SrPoScale.class;
+                break;
+            default:
                 break;
         }
         Session session = sessionFactory.getCurrentSession();

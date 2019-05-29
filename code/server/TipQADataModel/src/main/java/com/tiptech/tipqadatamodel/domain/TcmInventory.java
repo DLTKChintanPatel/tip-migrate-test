@@ -1,4 +1,4 @@
-// LINT_TAG 7378C97DECAA6E2C0C59DC052742FE65B3E0E6E0FD4899E6EC53DFC177637C0D
+// LINT_TAG B27D8A7D86AD2152CBE7B78B21345EA27AFEB025E7A1F517B2840E9344CBBBF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
 import java.util.Date;
@@ -36,8 +38,8 @@ public class TcmInventory extends DomainBase {
     private Long attachmentGrp;
     private long revision;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;

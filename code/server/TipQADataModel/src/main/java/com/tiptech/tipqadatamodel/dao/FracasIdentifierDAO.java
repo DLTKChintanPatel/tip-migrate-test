@@ -1,4 +1,4 @@
-// LINT_TAG C1336152933746392CBD354EB22CEA0E0BD897F3BA445E516B9F4036FC3D6C4D
+// LINT_TAG 7B685FCC2369198592B01CE96A371905E23731355684DD28DB41758EEE0FF6F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,13 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -29,6 +32,43 @@ import org.springframework.transaction.annotation.Transactional;
 public class FracasIdentifierDAO {
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public List<GFracasIdentifier> getFracasIdentifierList(List<String> buList, String rStatus, String fracasIdentifier, String description) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GFracasIdentifier> criteria = builder.createQuery(GFracasIdentifier.class);
+        Root<GFracasIdentifier> root = criteria.from(GFracasIdentifier.class);
+
+        final List<Predicate> predicates = new ArrayList<>(4);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        
+        if (StringUtils.isNotEmpty(fracasIdentifier)) {
+            if(fracasIdentifier.contains("%") || fracasIdentifier.contains("_")) {
+                predicates.add(builder.like(root.get("fracasIdentifier"), fracasIdentifier));
+            } else {
+                predicates.add(builder.equal(root.get("fracasIdentifier"), fracasIdentifier));
+            }
+        }
+        
+        if (StringUtils.isNotEmpty(description)) {
+            if(description.contains("%") || description.contains("_")) {
+                predicates.add(builder.like(root.get("description"), description));
+            } else {
+                predicates.add(builder.equal(root.get("description"), description));
+            }
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("fracasIdentifier")));
+
+        List<GFracasIdentifier> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
    
     public List<GFracasIdentifier> getAcitveOrDeactiveFracasIdentifier(List<String> businessUnits, String rStatus) {
         Session session = sessionFactory.getCurrentSession();

@@ -1,4 +1,4 @@
-// LINT_TAG 44AFB1FE79377A8B97EF58CB2F5997D62295B409ED2AC87702C8792E206C50E8
+// LINT_TAG D13E7D07B88D91435ACB41A15F61649DB7ADAFC82D0646979F9A5DA140390D4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,21 +6,21 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 
 /**
  *
  * @author Dhaivat
  */
 public class UpdateSnSetupRequestDTO extends BaseRequestDTO{
-    private SnSetup snSetupRecord;
+    private SnSetupDTO snSetupRecord;
 
-    public SnSetup getSnSetupRecord() {
+    public SnSetupDTO getSnSetupRecord() {
         return snSetupRecord;
     }
 
-    public void setSnSetupRecord(SnSetup snSetupRecord) {
+    public void setSnSetupRecord(SnSetupDTO snSetupRecord) {
         this.snSetupRecord = snSetupRecord;
     }
     

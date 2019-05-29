@@ -1,4 +1,4 @@
-// LINT_TAG 8BD2DE79EED6255E8B8710BFF10609631EC989F088D7017EDFA8FBEEEB4B925F
+// LINT_TAG 93EBF383A52CCDD0AA005726D219C09F8ACB44899E9115C3F3BD60ECC8445F5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,11 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 /**
  *
  * @author SriHarsha
@@ -23,6 +28,26 @@ public class GtLocationResponseDTO extends BaseDTO {
     private String primaryGtLocationContact;
     private String secondaryGtLocationContact;
     private String alternateGtLocationContact;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
     public String getLocation() {
         return location;

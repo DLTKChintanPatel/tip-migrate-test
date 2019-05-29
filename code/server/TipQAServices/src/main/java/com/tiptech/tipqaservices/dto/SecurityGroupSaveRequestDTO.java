@@ -1,4 +1,4 @@
-// LINT_TAG F8DCA85B11DADEA08177FD17DBD4D1D27BFD30187C2896631798C58E55E32F6B
+// LINT_TAG AAE7FDDEEC45AB1D93A241793EB4F7A60290C9858A164E82E82C5CA9704295C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,20 +7,20 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import java.util.Objects;
 
 
 public class SecurityGroupSaveRequestDTO {
     
-    private AcSecurityGroup securityGroup;
+    private AcSecurityGroupDTO securityGroup;
     private boolean isNewSecurityGroup;
 
-    public AcSecurityGroup getSecurityGroup() {
+    public AcSecurityGroupDTO getSecurityGroup() {
         return securityGroup;
     }
 
-    public void setSecurityGroup(AcSecurityGroup securityGroup) {
+    public void setSecurityGroup(AcSecurityGroupDTO securityGroup) {
         this.securityGroup = securityGroup;
     }
 

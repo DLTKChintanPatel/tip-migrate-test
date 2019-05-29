@@ -1,4 +1,4 @@
-// LINT_TAG 4C3024C4784C045C3C0ABB7D5B06635059BAFF424266871F32A0BC05724FD867
+// LINT_TAG 9DDC80155DE21BC62705592FA290B619FFA910A6405203042ADFEBA8F1B328D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -173,7 +173,7 @@ public class DispositionCodesDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.in("disCode", disCode));
+        cr.add(Restrictions.eq("disCode", disCode));
         GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
         return gDispositionCode;
     }

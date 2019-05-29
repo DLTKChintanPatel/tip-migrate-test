@@ -1,4 +1,4 @@
-// LINT_TAG DD6979AF2A916E518E98AEB73EF0A1C92211EE795C32B3052DD16C6CB1DECC10
+// LINT_TAG D9AE35C1E9BD45016D31DF5578B77C52FC7BBAC0667C9D52C41A86B0EB1A6D04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,12 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ImSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryGetMaxContainerDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
@@ -62,6 +66,21 @@ public class TCMInventoryMasterController {
             }
         } catch (Throwable e) {
             response = new TCMInventoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/TcmInventoryListFindForm", method = RequestMethod.PUT)
+    public TCMInventoryListFindFormResponseDTO TcmInventoryListFindForm(@RequestBody TCMInventoryFindFormQueryRequestDTO req) {
+        TCMInventoryListFindFormResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = tcmInventoryMasterService.queryTcmInventoryListFindForm(req);
+            }
+        } catch (Throwable e) {
+            response = new TCMInventoryListFindFormResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -252,7 +271,22 @@ public class TCMInventoryMasterController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "tcm/getRequalificationData", method = RequestMethod.PUT)
+    public RequalificationDataResponseDTO getRequalificationData(@RequestBody RequalificationDataRequestDTO request) throws Throwable {
+        RequalificationDataResponseDTO response = new RequalificationDataResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getRequalificationData(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "tcm/getImSetup", method = RequestMethod.PUT)
     public ImSetupResponseDTO getImSetup(@RequestBody BaseRequestDTO request) throws Throwable {
         ImSetupResponseDTO response = new ImSetupResponseDTO();

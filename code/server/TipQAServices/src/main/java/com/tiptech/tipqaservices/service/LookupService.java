@@ -1,4 +1,4 @@
-// LINT_TAG 37E2551E9E22FB067B178EEBF4AAA8A81EC7DA3D160386E1362E9B7BA4F05446
+// LINT_TAG 6875F2620BA53DDE21781A6565B56B13A14D2675A24E426AFA28FEDCE812EDC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -612,7 +612,7 @@ public class LookupService {
     public FindFormProductGroupResponseDTO getProductGroupList(FindFormProductGroupRequestDTO req) {
         FindFormProductGroupResponseDTO response = new FindFormProductGroupResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getDescription(), businessUnits);
+        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getDescription(), "A", businessUnits);
         response.setProductGroup(productGroupList);
         return response;
     }
@@ -877,7 +877,7 @@ public class LookupService {
     public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.isPrvntIfPriorCritIncmp(), req.isRequireRevision());
+        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.getClassification(), req.getCritDesc(), req.getPrvntIfPriorCritIncmp(), req.getApproved(), req.getCompleted(), req.isRequireRevision());
         response.setCommonCriteriaList(commCritList);
         return response;
     }

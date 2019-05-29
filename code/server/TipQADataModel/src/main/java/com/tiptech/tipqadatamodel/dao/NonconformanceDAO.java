@@ -1,4 +1,4 @@
-// LINT_TAG C9BBEC29B7FC98659D86D87C393554B01260CE03B209AC570A142C2960D0BEE
+// LINT_TAG FF852D1592F4D28A6F884EEA50A04D4C865A4A8F3CE550169B83C684DDAB195E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
@@ -282,15 +283,16 @@ public class NonconformanceDAO extends BaseDAO {
         return ncRecord;
     }
     
-    public void saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
-        writeNonconformance(aNonconformance, true);
+    public long saveNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
+        long ncsn = writeNonconformance(aNonconformance, true);
+        return ncsn;
     }
 
     public void updateNonconformance(Nonconform aNonconformance) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(aNonconformance, false);
     }
     
-    private void writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private long writeNonconformance(Nonconform aNonconformance, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdNonconform = null;
 
         if(isNewRecord) {
@@ -324,6 +326,8 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+
+        return aNonconformance.getNcsn();
     }
     
     
@@ -556,7 +560,6 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineDRecord;
     }
 
-    
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineD.class);
@@ -565,6 +568,62 @@ public class NonconformanceDAO extends BaseDAO {
         cr.addOrder(Order.asc("ncLetter"));
         cr.addOrder(Order.asc("lineNumber"));
         List<NclineD> nclineDRecords = cr.list();
+        return nclineDRecords;
+    }
+
+    public List<NcLineDDTO> getNclinesViewLetterList(long ncsn, String businessUnit, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT    NCLINE.NC_LETTER,  ");
+        sql.append("           NCLINE_D.LINE_NUMBER,  ");
+        sql.append("           NCLINE_D.DISPOSITION AS DISP_CODE,  ");
+        sql.append("           G_DISP_CODES.DIS_LONG_DESC,  ");
+        sql.append("           NCLINE.LINE_QTY         AS PREDISPOSITION,  ");
+        sql.append("           NCLINE_D.LINE_QTY       AS DISPOSITION,  ");
+        sql.append("           NCLINE_CLS.PHYSICAL_QTY AS CLOSURE, ");
+        sql.append("           NCLINE.DEFECT_CODE, ");
+        sql.append("           NCLINE.PROCESS_CODE, ");
+        sql.append("           NCLINE.CAUSE_CODE ");
+        sql.append(" FROM      NCLINE  ");
+        sql.append(" LEFT JOIN NCLINE_D  ");
+        sql.append(" ON        ( NCLINE.NCSN=NCLINE_D.NCSN )  ");
+        sql.append(" AND       ( NCLINE.NC_LETTER=NCLINE_D.NC_LETTER)  ");
+        sql.append(" AND       ( NCLINE.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT)  ");
+        sql.append(" LEFT JOIN G_DISP_CODES  ");
+        sql.append(" ON        ( NCLINE_D.DISPOSITION=G_DISP_CODES.DIS_CODE)  ");
+        sql.append(" LEFT JOIN NCLINE_CLS  ");
+        sql.append(" ON        ( NCLINE_D.NCSN=NCLINE_CLS.NCSN)  ");
+        sql.append(" AND       ( NCLINE_D.NC_LETTER=NCLINE_CLS.NC_LETTER)  ");
+        sql.append(" AND       ( NCLINE_D.LINE_NUMBER=NCLINE_CLS.LINE_NUMBER)  ");
+        sql.append(" AND       ( NCLINE_D.BUSINESS_UNIT=NCLINE_CLS.BUSINESS_UNIT)  ");
+        sql.append(" WHERE     ( NCLINE.NCSN = :NCSN )  ");
+        sql.append(" AND       ( NCLINE.BUSINESS_UNIT = :BUSINESS_UNIT )  ");
+        sql.append(" AND       ( G_DISP_CODES.BUSINESS_UNIT IN ( :buList ) )  ");
+        sql.append(" ORDER BY  NCLINE.NC_LETTER_ORD ");
+    
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("buList", buList);
+        List<Object[]> qlist = query.list();
+        ArrayList<NcLineDDTO> nclineDRecords = new ArrayList<>();
+        for (Object item[] : qlist) {
+            NcLineDDTO obj = new NcLineDDTO();
+            int i = 0;
+            obj.setNcLetter((String) item[i++]);
+            obj.setLineNumber( item[i] == null ? null : ((Number) item[i]).longValue());
+            i++;
+            obj.setDisposition((String) item[i++]);
+            obj.setDisLongDesc((String) item[i++]);
+            obj.setPredispositionQty((BigDecimal) item[i++]);
+            obj.setLineQty((BigDecimal) item[i++]);
+            obj.setClosureQty((BigDecimal) item[i++]);
+            obj.setDefectCode((String) item[i++]);
+            obj.setProcessCode((String) item[i++]);
+            obj.setCauseCode((String) item[i++]);
+            nclineDRecords.add(obj);
+        }
+
         return nclineDRecords;
     }
 
@@ -973,10 +1032,8 @@ public class NonconformanceDAO extends BaseDAO {
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCls.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
-
-        detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
-
-        if(aLetter != null) {
+        if(aLetter != null && forAssigned) {
+            detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
             detachedCr.add(Restrictions.eq("ncLetter", aLetter));
         }
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));

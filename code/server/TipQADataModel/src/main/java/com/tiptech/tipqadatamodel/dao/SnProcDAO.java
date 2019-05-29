@@ -1,4 +1,4 @@
-// LINT_TAG 82D9AA6D1F8BC5DFD91E42DF427736A0252F11FCCC9B2691441AA3CED9A1C46C
+// LINT_TAG 848B415F51C754B109B9C35D7CC2EF661610566EB479F21FBDCEE8F4DBAE9550
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElementQueryResponseObj;
 import com.tiptech.tipqadatamodel.dto.TraceElementStatusQueryResponseDTO;
@@ -791,6 +792,18 @@ public class SnProcDAO extends BaseDAO {
         SnTransHist snTranHist = (SnTransHist) cr.uniqueResult();
         return snTranHist;
     }
+    
+    public List<SnTransHist> getSnTransHistForWoStep ( String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransHist.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
+        cr.add( Restrictions.eq( "opControlManufacturing", controlMfg ) );
+        List<SnTransHist> snTranHist = cr.list();
+        return snTranHist;
+    }
 
     public void changeAcceptanceInSnTransHist ( SnTransHist snTransHist ) {
         Transaction tx = null;
@@ -841,7 +854,7 @@ public class SnProcDAO extends BaseDAO {
         return gSerialAssign;
     }
 
-    public BaseDTO validateSerialNumbersForWO ( SnSetup snSetup, List<GSerialAssignDTO> request ) throws Exception {
+    public BaseDTO validateSerialNumbersForWO(SnSetupDTO snSetup, List<GSerialAssignDTO> request) throws Exception {
         BaseDTO response = new BaseDTO();
         response.setMessageType( EnumTypes.MESSAGE_TYPE.INFO );
 

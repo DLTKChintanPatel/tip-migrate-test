@@ -1,4 +1,4 @@
-// LINT_TAG B883B2DE45DFA2C484C01CEBB497066ED3862F50402565E5B6739A24C8156DBA
+// LINT_TAG 4374129FD98205E5C711722F8DE515DC2064A761F2246A424D3D6F97F10C6D6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -839,6 +839,7 @@ public class QueryDAO {
         } else {
             session.update(typeField);
         }
+        fieldMap.remove(typeField.getqType());
         return true;
     }
     
@@ -852,8 +853,9 @@ public class QueryDAO {
             } else {
                 session.update(typeField);
             }
-            tx.commit();
             
+            tx.commit();
+            fieldMap.remove(typeField.getqType());
         } catch(Throwable e) {
             if ( tx != null ) {
                 tx.rollback();

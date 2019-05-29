@@ -1,4 +1,4 @@
-// LINT_TAG 48877129A064FD3692CE3887DAA014C1B2205EA362F59DC79D07D97782AD8953
+// LINT_TAG 412A2E4787C91CE7DD4D72B58D192D6C45D86AC2F2E2232345204D9204D66733
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
@@ -51,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelSaveRequestDTO;
@@ -73,6 +75,7 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToSprTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetActiveTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ObjectListResponseDTO;
@@ -92,6 +95,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -146,15 +150,16 @@ public class SecurityGroupService {
     
     public SecurityGroupQueryResponseDTO getSecurityGroupQueryResult(SecurityGroupFindFormRequestDTO request) {
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
-        List<AcSecurityGroup> securityGroups = securityDao.getSecurityGroups(request);
+        List<AcSecurityGroupDTO> securityGroups = securityDao.getSecurityGroups(request);
         response.setSecurityGroupList(securityGroups);
         return response;
     }
     
     public SecurityGroupSaveResponseDTO saveOrUpdateSecurityGroup(SecurityGroupSaveRequestDTO request) throws Exception {
         SecurityGroupSaveResponseDTO response = new SecurityGroupSaveResponseDTO();
-        AcSecurityGroup securityGroupDto = request.getSecurityGroup();
+        AcSecurityGroupDTO securityGroupDto = request.getSecurityGroup();
         AcSecurityGroup securityGroup = securityDao.getSecurityGroup(securityGroupDto.getSecurityGroup(), securityGroupDto.getBusinessUnit());
+        AcSecurityGroupExt secGrpExt = null;
         boolean success = false;
         if(securityGroup != null && request.isIsNewSecurityGroup()) {
             if(securityGroup.getRStatus().equals("I")) {
@@ -169,9 +174,22 @@ public class SecurityGroupService {
                 response.setMessage("SECURITY_GROUP_NOT_FOUND");
             }
             if(StringHelper.isNullorEmpty(response.getMessage())) {
-                String[] excludedProperties = {"acSecurityGroupPk"};   
-                BeanUtils.copyProperties(securityGroupDto, securityGroup, excludedProperties);
+                secGrpExt = securityGroup.getAcSecurityGroupExt();
+                Set<String> nullProps = PropertyHelper.getNullPropertyNamesSet(securityGroupDto);
+                nullProps.add("acSecurityGroupPk");
+                String[] excludedProperties = new String[nullProps.size()];
+                excludedProperties = nullProps.toArray(excludedProperties);
+                PropertyHelper.copyProperties(securityGroupDto, securityGroup, excludedProperties);
+                if ( secGrpExt == null) {
+                    secGrpExt = new AcSecurityGroupExt();
+                    securityGroup.setAcSecurityGroupExt(secGrpExt);
+                    secGrpExt.setAcSecurityGroup(securityGroup);
+                }
+                PropertyHelper.copyProperties(securityGroupDto, secGrpExt, excludedProperties);
                 success = securityDao.saveOrUpdate(securityGroup);
+//                if (success) {
+//                    success = securityDao.saveOrUpdate(secGrpExt);
+//                }
             }
             if( success && request.isIsNewSecurityGroup()) {
                 this.createPwadminRecords(request.getSecurityGroup().getSecurityGroup(), request.getSecurityGroup().getBusinessUnit());

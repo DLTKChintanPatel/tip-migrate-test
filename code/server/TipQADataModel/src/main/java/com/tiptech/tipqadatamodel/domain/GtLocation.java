@@ -1,6 +1,13 @@
-// LINT_TAG 36FCC5CFADE487FC52589D2EAC6545E89D921E771ED03E4452EB880E53DEAC8E
+// LINT_TAG 62EE328BB8AD91F82E4B912FEDEF72BAF33352A7EBDED89BC14466DDDA197C82
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -20,6 +27,10 @@ public class GtLocation  extends DomainBase {
      private String primaryGtLocationContact;
      private String secondaryGtLocationContact;
      private String alternateGtLocationContact;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
 
     public GtLocation() {
     }
@@ -44,6 +55,22 @@ public class GtLocation  extends DomainBase {
        this.primaryGtLocationContact = primaryGtLocationContact;
        this.secondaryGtLocationContact = secondaryGtLocationContact;
        this.alternateGtLocationContact = alternateGtLocationContact;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtLocationPk() {

@@ -1,3 +1,4 @@
+// LINT_TAG F60C1D86C037B975AE875CB16C615FA1092ECFBBF2B136A32F2C6C1E41DD93C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,9 +19,6 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
-import java.io.File;
-import java.io.File;
-import java.math.BigDecimal;
 import java.net.InetAddress;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
@@ -49,8 +47,8 @@ public class LicenseDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(LicenseDAO.class);
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
     private GSetupDAO gSetupDAO;
@@ -279,8 +277,9 @@ public class LicenseDAO extends BaseDAO {
             return true;
         } 
         catch (Exception e) {
-            if (tx != null) 
+            if (tx != null) {
                 tx.rollback();
+            }
             session.close();
             logger.error("syncAudit: "+e.getMessage(), e);
             return true;  //Error here should not prevent login/logout.

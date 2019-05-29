@@ -1,4 +1,4 @@
-// LINT_TAG BE70FC16EE97977D56B49BABDC32B839D55A0E715B400AEE2D777A78763FA5F5
+// LINT_TAG C66803E534ABBED543CCF1083946B90B16C4B023AE08E9B3B5DDCE3505E20DF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
@@ -409,7 +410,12 @@ public class BusinessUnitService {
     
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
+        
         AcSecurityGroup secGroup = new AcSecurityGroup(0, "SUPERUSER", "Administrator's Security Group", businessUnit, "T", "T", "F", "F", "D", "D", "D", "D", "D", "D", "F",  "F",  "F",  "F",  "F", "A", "T", "F", "F", "F", "F", "F", "F", "T", "T");
+        AcSecurityGroupExt secExt = new AcSecurityGroupExt();
+        secGroup.setAcSecurityGroupExt(secExt);
+        secExt.setAcSecurityGroup(secGroup);
+        
         AcModuleAccess processMenuAccess = new AcModuleAccess(0, "SUPERUSER", "AC", "E", 0, 318, businessUnit);
         AcModuleAccess menuItemAccess = new AcModuleAccess(0, "SUPERUSER", "AC", "E", 0, 321, businessUnit);
         CaPwadmin caPwadmin =  new CaPwadmin();

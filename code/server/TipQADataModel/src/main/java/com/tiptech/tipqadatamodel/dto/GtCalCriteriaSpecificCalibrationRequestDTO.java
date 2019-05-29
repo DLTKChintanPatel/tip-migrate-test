@@ -1,4 +1,4 @@
-// LINT_TAG 3A08D6238B7807CC0C5CD06993A60AE33CFFED91E5B3065A357891E4C63F0CA4
+// LINT_TAG 688BF1373DDE41BED5D7D19E21F22396A6A3E44E679458A2D53BBC159AEC0989
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,15 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      private boolean isNew;
      private String instText;
      private String isInstTextRevised;
+     private String useHist;
 
+    public String getUseHist() {
+        return useHist;
+    }
+
+    public void setUseHist(String useHist) {
+        this.useHist = useHist;
+    }
 
     /**
      * @return the gtCalCriteriaPk

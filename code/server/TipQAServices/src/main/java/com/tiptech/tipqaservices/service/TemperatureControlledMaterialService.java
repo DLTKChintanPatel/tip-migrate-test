@@ -1,4 +1,4 @@
-// LINT_TAG A828C4ACA6B29DD683F0924445D677C2A1C1644E355B4734E10C7133062C5682
+// LINT_TAG EBCA3464181368EBD094CFFAC873D737DA8BCC992EA0B1353D40E7BA59437B6A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -132,6 +132,11 @@ public class TemperatureControlledMaterialService {
         } else {
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                if (invStatus == null) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    break;
+                }
                 if ("T".equals(invStatus.getPreventCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT");
@@ -253,6 +258,11 @@ public class TemperatureControlledMaterialService {
         } else {
             for (IMInventoryTransactionRecordDTO record : inventoryRecordList) { // only one record
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
+                if (invStatus == null) {
+                    success = false;
+                    response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    break;
+                }
                 if ("T".equals(invStatus.getPreventCheckIn())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");

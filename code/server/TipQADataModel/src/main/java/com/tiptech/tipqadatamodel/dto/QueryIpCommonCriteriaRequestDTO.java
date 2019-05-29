@@ -1,4 +1,4 @@
-// LINT_TAG 7ED55A8A68CE670327D7C276FD3E8658414A0DB1960F4FA97F309E96CBB9E3C
+// LINT_TAG 63BA425B7C6534D33F64F7466D239C9A888ECE53F77DE09C08C2F47B1A075CF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,9 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     private boolean requireRevision;
     private String critDesc;
     private String classification;
-    private boolean prvntIfPriorCritIncmp;
+    private String prvntIfPriorCritIncmp;
+    private String approved;
+    private String completed;
 
     public String getCritCode() {
         return critCode;
@@ -151,12 +153,28 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
         this.classification = classification;
     }
 
-    public boolean isPrvntIfPriorCritIncmp() {
+    public String getPrvntIfPriorCritIncmp() {
         return prvntIfPriorCritIncmp;
     }
 
-    public void setPrvntIfPriorCritIncmp(boolean prvntIfPriorCritIncmp) {
+    public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp) {
         this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+    }
+
+    public String getApproved() {
+        return approved;
+    }
+
+    public void setApproved(String approved) {
+        this.approved = approved;
+    }
+
+    public String getCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(String completed) {
+        this.completed = completed;
     }
     
     public boolean validate() throws Exception {

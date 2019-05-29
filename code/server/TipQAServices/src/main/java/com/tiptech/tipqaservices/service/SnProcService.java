@@ -1,4 +1,4 @@
-// LINT_TAG 7531338AB8147E8E531EC623D9743828778F100F149D9274690907E94AEA8227
+// LINT_TAG F5DD4A8024571FCFF3A13E17255CD20105C20803E4E452C040E401D17742F2E3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
@@ -25,6 +24,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
@@ -95,7 +95,7 @@ public class SnProcService {
     private UserInfo userInfo;
     
     final static Logger logger = LogManager.getLogger(SnProcService.class);
-    private SnSetup snSetup;
+    private SnSetupDTO snSetup;
     private boolean inspectionOperation;    
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
@@ -199,7 +199,7 @@ public class SnProcService {
             throw new IllegalArgumentException(objToString(aRequest, SnProcRequestDTO.class));
         }
         if(isNull(snSetup)){
-            throw new IllegalArgumentException(objToString(snSetup, SnSetup.class));
+            throw new IllegalArgumentException(objToString(snSetup, SnSetupDTO.class));
         }
         ResultAndMessage resultPair;
         boolean result = true;

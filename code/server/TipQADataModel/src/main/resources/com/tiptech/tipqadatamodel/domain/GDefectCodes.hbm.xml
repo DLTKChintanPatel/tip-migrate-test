@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="defLongDesc" type="string">
-      <column length="40" name="DEF_LONG_DESC">
+      <column length="80" name="DEF_LONG_DESC">
         <comment>Defect Code Descrption : an explanation of the Defect Code.</comment>
       </column>
     </property>

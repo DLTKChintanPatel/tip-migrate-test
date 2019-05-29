@@ -1,7 +1,7 @@
+// LINT_TAG DD890D2EF8B30D064A486CF8F653566AE618BC9369372F93889FC9544CA983B2
 package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.domain.IpResult;
-import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;

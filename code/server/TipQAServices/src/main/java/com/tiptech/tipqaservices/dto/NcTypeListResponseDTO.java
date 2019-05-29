@@ -1,4 +1,4 @@
-// LINT_TAG D892A63CE91A11BED3FFB37B4E4D0C66A643A19D9D3FE96626103721056B005E
+// LINT_TAG 6E1E5AC069CE3C3256037DCEFC3592F7A4612960B2A03F9D62CFBA1DF824731A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import java.util.List;
 
 /**
@@ -15,13 +15,13 @@ import java.util.List;
  * @author Dhaivat
  */
 public class NcTypeListResponseDTO extends BaseDTO{
-    List<NcType> ncTypeList;
+    List<NcTypeExtDTO> ncTypeList;
 
-    public List<NcType> getNcTypeList() {
+    public List<NcTypeExtDTO> getNcTypeList() {
         return ncTypeList;
     }
 
-    public void setNcTypeList(List<NcType> ncTypeList) {
+    public void setNcTypeList(List<NcTypeExtDTO> ncTypeList) {
         this.ncTypeList = ncTypeList;
     }
 

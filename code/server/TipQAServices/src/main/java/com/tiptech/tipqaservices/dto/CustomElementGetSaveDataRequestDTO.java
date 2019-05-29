@@ -1,4 +1,4 @@
-// LINT_TAG 1F7E35D31173660DE328D724129AA2452FB9AE92AD2D6CA053C100D6DFE4CF6
+// LINT_TAG B976A6A1F51DF563A79766AD361368FE8CDD625DFAAE5D3713E84FC067E6E6A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ public class CustomElementGetSaveDataRequestDTO {
 
     private List<Long> elementId;
     private long moduleSn;
+    private long snTransHistSn;
     private String businessUnit;
 
     public List<Long> getElementId() {
@@ -40,13 +41,21 @@ public class CustomElementGetSaveDataRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public long getSnTransHistSn() {
+        return snTransHistSn;
+    }
+
+    public void setSnTransHistSn(long snTransHistSn) {
+        this.snTransHistSn = snTransHistSn;
+    }
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getModuleSn() == 0 && StringHelper.isNullorEmpty(businessUnit)) {
+        if ((this.getModuleSn() == 0 && this.getSnTransHistSn() == 0) && StringHelper.isNullorEmpty(businessUnit)) {
             String message = "Custom Element save data request expects a value for the following : \nReceived the values :"
-                    +"\nmoduleSn : " + this.getModuleSn()
-                    +"\nbusinessUnit : " + this.getBusinessUnit();
+                    +"\nbusinessUnit : " + this.getBusinessUnit()
+                    +"\nmoduleSn : " + this.getModuleSn()+" or\nsnTransHistSn : " + this.getSnTransHistSn();
             throw new IllegalArgumentException(message);
         } 
         result = true;

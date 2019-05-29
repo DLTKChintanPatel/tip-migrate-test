@@ -1,4 +1,4 @@
-// LINT_TAG 3CB95532FEB4D759404BD463FFEB77BDD40EF3BC5615F523BF02CA09B87CE3B5
+// LINT_TAG 32D9A03EB8EA22A4247BAE8B145659F04CB7D12965655C79DBE412A1E20F3A75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -185,6 +185,8 @@ public class ExportLicenseService {
         // We've now checked for any condition that would allow us to skip the
         //  Export License Relation check.
         
+        restricted = true;
+        
         List<AcExportLicenseDetail> licenses = exportLicense.getLicenseDetails();
         for (AcExportLicenseDetail licenseDetail : licenses) {
             if (elsn != licenseDetail.getElsn()) {
@@ -265,6 +267,8 @@ public class ExportLicenseService {
         
         // We've now checked for any condition that would allow us to skip the
         //  Export License Relation check.
+        
+        restricted = true;
         
         List<AcExportLicenseDetail> licenses = exportLicense.getLicenseDetails();
         for (AcExportLicenseDetail licenseDetail : licenses) {

@@ -1,4 +1,4 @@
-// LINT_TAG DB4879CAD86AF30198575AB8FDB8CE07E28E297A1FF09E91DE2BEEFB98610381
+// LINT_TAG 8FCE3D87AD8E55235DA97EDFC67AA237151F8EC1C8884C91740700597B8DD525
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -566,7 +566,7 @@ public class AttachmentsDAO extends BaseDAO {
                     responseDTO = modifyAttachment(aRequest, critTableName, attachGrp);
                     if (responseDTO.getAtSn() != 0) {
                         sql.setLength(0);
-                        sql.append("updateRelation ");
+                        sql.append("update ");
                         sql.append(relTableName);
                         sql.append(" set AT_REV =:NEWREV where (AT_SN = :AT_SN) ");
                         sql.append(" and (AT_REV = :AT_REV) and (ATTACHMENT_GRP = :ATTACHMENT_GRP)");

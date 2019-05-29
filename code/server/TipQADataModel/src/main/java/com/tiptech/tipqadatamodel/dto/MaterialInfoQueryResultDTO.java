@@ -1,4 +1,4 @@
-// LINT_TAG 9182E5239D45B5FFD5FD5DB4526845B8ABB806A4AC836228A11F6AC74891D680
+// LINT_TAG 18B730637B7FC28A75FB0E1E6EF43DE19394442859A4296BF8775CAB2CBE402E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -28,7 +28,7 @@ public class MaterialInfoQueryResultDTO extends Child {
         setInventoryItemNumber((String) rawQueryResult[6]);
         if (!Objects.isNull(Arrays.asList(rawQueryResult).get(7))){
             setShelfExpiresAt(new Date(((Timestamp) rawQueryResult[7]).getTime()));
-        }
+	}
         if (!Objects.isNull(Arrays.asList(rawQueryResult).get(8))){
             setRoomExpiresAt(new Date(((Timestamp) rawQueryResult[8]).getTime()));
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 42108C4CF845B4FD9EEF8C9C95036B0A891CB9469D22772CEABCE7E8474DB163
+// LINT_TAG 2AFEB6D867222E8373EAAC8AFF2A891F1DD288D1A997183900D00A9EBDF14C03
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -882,7 +882,7 @@ public class AccessControlService {
             ncRecord.setNcWhoResp(newAssignedTo);
             docRecord.setAssigned(newAssignedTo);
             NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-            nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo); // TODO SESSION
+            nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo, null); // TODO SESSION
         }
         else if(!isNullorEmpty(newAuthor)){
             ncRecord.setNcInspector(newAuthor);

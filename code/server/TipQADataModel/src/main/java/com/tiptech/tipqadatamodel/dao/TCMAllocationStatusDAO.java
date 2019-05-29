@@ -1,7 +1,8 @@
-// LINT_TAG 3C36ED8DA676DA99733366EAE7C8B4383E8784C05DE71C587CA9AC634C6D368E
+// LINT_TAG EBBE60F324E590B35ACFC5F5EA6854173D64A9821CE97EFEE2395B6F416B0F18
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -15,6 +16,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 import java.util.List;
+import javax.persistence.criteria.Predicate;
 
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @Repository
@@ -62,6 +64,23 @@ public class TCMAllocationStatusDAO {
 
         return q.getResultList();
     }
+    
+        public TCMAllocationStatus getTCMAllocationToCheckValidation(String allocStatus, String desc) {
+        
+        CriteriaBuilder builder = getCriteriaBuilder();
+        CriteriaQuery<TCMAllocationStatus> criteria = builder.createQuery(TCMAllocationStatus.class);
+        Root<TCMAllocationStatus> root = criteria.from(TCMAllocationStatus.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        
+        predicates.add(builder.equal(root.get("title"), allocStatus));
+        
+        predicates.add(builder.equal(root.get("description"), desc));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        TCMAllocationStatus tcmAllocStatus = getSession().createQuery(criteria).uniqueResult();
+        return tcmAllocStatus;
+    }
+    
 
     public TCMAllocationStatus getByPk(long id) {
         return getSession().get(TCMAllocationStatus.class, id);

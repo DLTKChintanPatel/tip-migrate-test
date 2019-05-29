@@ -1,4 +1,4 @@
-// LINT_TAG 274EE4C6E0530BAA2A7B3363FD50D17B80EBE983A4C67275411AC51418CA4F81
+// LINT_TAG C22E34E0C52541A5E6C4B715A870418C1D01EEDFBED7B248424ABC9EA352ADD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,7 +92,12 @@ public class ContractDAO extends BaseDAO {
                         "  FROM G_CONTRACT\n" +
                         " WHERE  \n");
                         if(!isNullorEmpty(gContract.getProject())){
-                           sql.append( " (PROJECT = :project) AND \n" );
+                            
+                            if(gContract.getProject().contains("%")) {
+                                 sql.append( " (PROJECT like :project) AND \n" );
+                            } else {
+                                sql.append( " (PROJECT = :project) AND \n" );
+                            }                           
                         }
 
                         sql.append("  (   project NOT IN\n" +

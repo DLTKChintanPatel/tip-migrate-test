@@ -1,4 +1,4 @@
-// LINT_TAG 22BCBA2226CEA4FE210B7774A380E3782808FB1AB3991DFF081AD9B4EC6DC751
+// LINT_TAG D7140B73A2C9EA376B6FA4F0B6891BEC5AC6EEAEBBA35494019C3AFBF475F18F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,6 @@ import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
@@ -90,6 +89,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -164,7 +164,6 @@ public class ValidationService {
     //private static final String TOOL_UNAVAILAIBLE = "Tool %s has been %s already. Please select another Tool.";
     //private static final String VALID_VALUE = "Please enter a valid %s before continuing.";
     //private static final String NO_RI_MATCH = "The %s entered does not match the %s in the Receiving Inspection record for the entered Part Number.";
-
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -176,10 +175,10 @@ public class ValidationService {
 
     @Autowired
     private CustomerDAO customerDAO;
-    
+
     @Autowired
     private FracasIdentifierDAO fracasIdentifierDAO;
-    
+
     @Autowired
     private ChSourceDAO chSourceDAO;
 
@@ -224,10 +223,10 @@ public class ValidationService {
 
     @Autowired
     private RiPoLineItemDAO riPoLineItemDAO;
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private SnProcDAO snProcDAO;
 
@@ -257,23 +256,22 @@ public class ValidationService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
+
     @Autowired
     private ChManufacturerSiteDao chManufacturerSiteDao;
-    
-        
+
     @Autowired
     private TmPersonnelDAO tmPersonnelDAO;
-    
+
     @Autowired
     private GtStockRoomDAO gtStockRoomDao;
-    
+
     @Autowired
     private GtLocationDAO gtLocationDao;
-    
+
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
-    
+
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -295,16 +293,16 @@ public class ValidationService {
 
     private String constructFailMessage(ValidationType aValidationType, String aField, String aValue) {
         String result;
-        if (aField != null && aValue != null) {
+        if(aField != null && aValue != null) {
         }
 
-        if (aValidationType.equals(ValidationType.Lookup)) {
+        if(aValidationType.equals(ValidationType.Lookup)) {
             result = WARNING;
         } else {
             result = ERROR;
         }
 
-        switch (aValidationType) {
+        switch(aValidationType) {
             case NullAllow:
             case Validation:
                 result = "ENTER_VALID_VARIABLE";
@@ -321,7 +319,7 @@ public class ValidationService {
     }
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
-        if(isNull(aValidationType)){
+        if(isNull(aValidationType)) {
             throw new IllegalArgumentException(objToString(aValidationType, ValidationType.class));
         }
         return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.Disabled)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
@@ -331,28 +329,28 @@ public class ValidationService {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
 
-        if (commonValidate(aPartNumber, aValidationType)) {
+        if(commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
 
             GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validatePartRev(String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
         return validatePartRev(null, aPartNumber, aPartRev, businessUnits, aValidationType);
     }
-    
+
     public ResultAndMessage validatePartRev(Session session, String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        
-        if (commonValidate(aPartNumber, aValidationType)) {
+
+        if(commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GItemMaster aRecord;
@@ -361,36 +359,36 @@ public class ValidationService {
             } else {
                 aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits, session);
             }
-            if ( isNull(aRecord) ) {
-                resultPair.setIsSuccessful( false );
+            if(isNull(aRecord)) {
+                resultPair.setIsSuccessful(false);
                 if(aValidationType == ValidationType.Lookup) {
-                    resultPair.setMessage( "NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE" );
+                    resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE");
                 } else {
-                    resultPair.setMessage( "NO_CURRENT_PART_REVISION_IS_AVAILABLE" );
+                    resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE");
                 }
-            } else if ( StringUtils.equals( aPartRev, aRecord.getPartRevision() ) ) {
-                resultPair.setIsSuccessful( true );
-            } else if ( aRecord.getPartRevision().equals(aPartRev) ) {
-                resultPair.setIsSuccessful( true );
+            } else if(StringUtils.equals(aPartRev, aRecord.getPartRevision())) {
+                resultPair.setIsSuccessful(true);
+            } else if(aRecord.getPartRevision().equals(aPartRev)) {
+                resultPair.setIsSuccessful(true);
             } else {
-                resultPair.setIsSuccessful( false );
+                resultPair.setIsSuccessful(false);
                 if(aValidationType == ValidationType.Lookup) {
-                    resultPair.setMessage( "PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE" );
+                    resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE");
                 } else {
-                    resultPair.setMessage( "PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION" );
+                    resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION");
                 }
             }
-        
+
         }
-        
+
         return resultPair;
-        
+
     }
-    
+
     public ResultAndMessage validatePartFamily(String aPartFamily, List<String> businessUnits, ValidationType aValidationType) {
         return validatePartFamily(null, aPartFamily, businessUnits, aValidationType);
     }
-    
+
     public ResultAndMessage validatePartFamily(Session session, String aPartFamily, List<String> businessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
@@ -411,24 +409,24 @@ public class ValidationService {
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validatePartGroup(String aPartGroup, List<String> businessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        
-        if (commonValidate(aPartGroup, aValidationType)) {
+
+        if(commonValidate(aPartGroup, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
 
             GPartGroup aRecord = gPartGroupDAO.getPartGroup(aPartGroup, businessUnits);
-            resultPair.isSuccessful = ( !isNull(aRecord) && aPartGroup.equals(aRecord.getPartGroup()) );
-            if (!resultPair.isSuccessful) {
+            resultPair.isSuccessful = (!isNull(aRecord) && aPartGroup.equals(aRecord.getPartGroup()));
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part group", aPartGroup);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return validateFactory(session, aFactory, aBusinessUnit, aValidationType, moduleName);
@@ -437,18 +435,18 @@ public class ValidationService {
     public ResultAndMessage validateFactory(Session session, String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(aFactory, aValidationType)) {
+        if(commonValidate(aFactory, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
             GFactoryCode aRecord = factoryDAO.getFactory(session, aFactory, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && aFactory.equals(aRecord.getFactoryCode()) && "A".equals(aRecord.getRStatus()));
 
-            if (resultPair.isSuccessful) {
-                switch (moduleName) {
+            if(resultPair.isSuccessful) {
+                switch(moduleName) {
                     case CA:
                         resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
-                        break;                    
+                        break;
                     case IP:
                         resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
                         break;
@@ -460,9 +458,9 @@ public class ValidationService {
                         break;
                     default:
                         break;
-                }                            
+                }
             }
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "factory code", aFactory);
             }
         }
@@ -475,13 +473,13 @@ public class ValidationService {
         Session session = sessionFactory.getCurrentSession();
         return validateLocation(session, aLocation, aBusinessUnit, aValidationType, moduleName, useContractToLocation, contract);
     }
-    
+
     public ResultAndMessage validateLocation(Session session, String aLocation, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useContractToLocation, String contract) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(aLocation, aValidationType)) {
+        if(commonValidate(aLocation, aValidationType)) {
             resultPair.isSuccessful = true;
-        } else if ( StringUtils.isEmpty( aLocation) ) {
+        } else if(StringUtils.isEmpty(aLocation)) {
             resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(session, aBusinessUnit);
@@ -497,10 +495,10 @@ public class ValidationService {
             resultPair.isSuccessful = (!locationCodes.isEmpty());
 //            GLocationCodes aRecord = locationDAO.getLocation(aLocation, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && aLocation.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()));
-            
+
         }
-        
-        if (!resultPair.isSuccessful) {
+
+        if(!resultPair.isSuccessful) {
             resultPair.message = constructFailMessage(aValidationType, "location code", aLocation);
         }
 
@@ -511,13 +509,13 @@ public class ValidationService {
     public ResultAndMessage validateProgram(String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) {
         return validateProgram(null, aProgram, aBusinessUnit, aValidationType, useContractToProgram, contract, useProjectToProgram, project);
     }
-    
+
     public ResultAndMessage validateProgram(Session session, String aProgram, String aBusinessUnit, ValidationType aValidationType, String useContractToProgram, String contract, String useProjectToProgram, String project) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(aProgram, aValidationType)) {
+        if(commonValidate(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
-        } else if ( StringUtils.isEmpty( aProgram ) ) {
+        } else if(StringUtils.isEmpty(aProgram)) {
             resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits;
@@ -541,18 +539,17 @@ public class ValidationService {
             } else {
                 programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req);
             }
-                  
+
             resultPair.isSuccessful = (!programCodes.isEmpty());
 
 //            GProgramCode aRecord = programDAO.getProgram(aProgram, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && aProgram.equals(aRecord.getProgramCode()) && "A".equals(aRecord.getRStatus()));
-            
         }
-        
-        if (!resultPair.isSuccessful) {
+
+        if(!resultPair.isSuccessful) {
             resultPair.message = constructFailMessage(aValidationType, "program code", aProgram);
         }
-        
+
         return resultPair;
     }
 
@@ -560,13 +557,13 @@ public class ValidationService {
     public ResultAndMessage validateProject(String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
         return validateProject(null, aProject, aBusinessUnit, aValidationType, useProgramToProject, programCode);
     }
-    
+
     public ResultAndMessage validateProject(Session session, String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(aProject, aValidationType)) {
+        if(commonValidate(aProject, aValidationType)) {
             resultPair.isSuccessful = true;
-        } else if ( StringUtils.isEmpty( aProject ) ) {
+        } else if(StringUtils.isEmpty(aProject)) {
             resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits;
@@ -592,24 +589,24 @@ public class ValidationService {
 
         }
 
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             resultPair.message = constructFailMessage(aValidationType, "project", aProject);
         }
-        
+
         return resultPair;
-    }    
-    
+    }
+
     //mob 3/29/16 #32187
     public ResultAndMessage validatePartCriticality(String aPartCriticality, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(aPartCriticality, aValidationType)) {
+        if(commonValidate(aPartCriticality, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
             GPartCriticality aRecord = partCriticalityDAO.getPartCriticality(aPartCriticality, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && aPartCriticality.equals(aRecord.getPartCriticalityCode()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part criticality code", aPartCriticality);
             }
         }
@@ -620,13 +617,13 @@ public class ValidationService {
     public ResultAndMessage validateWorkCenter(String aWorkCenter, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(aWorkCenter, aValidationType)) {
+        if(commonValidate(aWorkCenter, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
             GWorkCenter aRecord = workCenterDAO.getWorkCenter(aWorkCenter, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && aWorkCenter.equals(aRecord.getWorkCenter()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "work center", aWorkCenter);
             }
         }
@@ -638,7 +635,7 @@ public class ValidationService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
-        if (gItemMaster == null) {
+        if(gItemMaster == null) {
             partNumberValidationResponseDTO.setIsValid(false);
             partNumberValidationResponseDTO.setBusinesUnit(businessUnit);
         } else {
@@ -657,12 +654,12 @@ public class ValidationService {
     public ResultAndMessage validateWorkOrder(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GWorkOrders aRecord = workOrderDAO.getGWorkOrder(value, aBusinessUnit);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getWorkOrder()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "work order", value);
             }
         }
@@ -674,16 +671,16 @@ public class ValidationService {
     public ResultAndMessage validateOperation(String value, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useFactoryToOperation, String factory) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
-        } else if ( StringUtils.isEmpty( value ) ) {
+        } else if(StringUtils.isEmpty(value)) {
             resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
             OperationCodeQueryRequestDTO request = new OperationCodeQueryRequestDTO();
             request.setOperationCode(value);
             request.setBusinessUnit(aBusinessUnit);
-            switch (moduleName) {
+            switch(moduleName) {
                 case NC:
                     request.setAppliesToNc("T");
                     break;
@@ -699,29 +696,29 @@ public class ValidationService {
             request.setUseFactoryToOperation(useFactoryToOperation);
             request.setFactory(factory);
             List<GOperation> operations = operationDAO.getOperationCodes(request, businessUnits);
-  
+
             resultPair.isSuccessful = (!operations.isEmpty());
 //            GOperation aRecord = operationDAO.getOperation(value, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getOperationCode()) && "A".equals(aRecord.getRStatus()));
         }
 
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             resultPair.message = constructFailMessage(aValidationType, "operation code", value);
         }
-        
+
         return resultPair;
     }
 
     public ResultAndMessage validateDefectCode(String moduleType, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
             GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getDefectCode()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Defect Code", value);
             }
         }
@@ -732,12 +729,12 @@ public class ValidationService {
     public ResultAndMessage validateToolNumber(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GtMaster toolRecord = toolDAO.getToolNumber(value, aBusinessUnit);
             resultPair.isSuccessful = (!isNull(toolRecord) && value.equals(toolRecord.getToolNum()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Tool Number", value);
             }
         }
@@ -746,7 +743,7 @@ public class ValidationService {
     }
 
     public UlLlDupCheckResponseDTO upperLevelLowerLevelDupCheck(TraceableConfigurationGetRequestDTO requestDTO) {
-        if(isNull(requestDTO)){
+        if(isNull(requestDTO)) {
             throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
         }
         UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO = new UlLlDupCheckResponseDTO();
@@ -757,7 +754,7 @@ public class ValidationService {
         ulLlDupCheckResponseDTO.setDuplicateCount(duplicateCount.longValue());
 
         List<SnUpperLevel> snUpperLevelList = itemDAO.getLevels(requestDTO.getBusinessUnit(), requestDTO.getSerialNumber(), requestDTO.getUlsn(), requestDTO.getPartNumber());
-        if (snUpperLevelList.isEmpty()) {
+        if(snUpperLevelList.isEmpty()) {
             ulLlDupCheckResponseDTO.setResult(false);
             return ulLlDupCheckResponseDTO;
         } else {
@@ -772,14 +769,14 @@ public class ValidationService {
             GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
 
             //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
-            if (gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
+            if(gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
                 ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
                 ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());
 
                 duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
-                if (duplicateCount != null) {
+                if(duplicateCount != null) {
                     //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
-                    if (gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
+                    if(gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
                         ulLlDupCheckResponseDTO.setResult(true);
                     } else {
                         ulLlDupCheckResponseDTO.setResult(false);
@@ -793,7 +790,7 @@ public class ValidationService {
 
     public String validateSkillLevel(List<GSkillsToEmp> userSkills, String expectedSkill) {
         String response = "";
-        if( StringUtils.isNotEmpty(expectedSkill) ) {
+        if(StringUtils.isNotEmpty(expectedSkill)) {
             Optional<GSkillsToEmp> optional = userSkills.stream()
                     .filter(x -> expectedSkill.equalsIgnoreCase(x.getSkillLevel())).findFirst();
             if(!optional.isPresent()) {
@@ -805,12 +802,12 @@ public class ValidationService {
     }
 
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
-        if(isNull(req)){
+        if(isNull(req)) {
             throw new IllegalArgumentException(objToString(req, ToolNumberEnteredValidateRequestDTO.class));
         }
-        if(isNull(req.getSkillsToEmpList())){
-             List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList( userInfo.getLoginId(), userInfo.getBusinessUnit());
-             req.setSkillsToEmpList(gSkillsToEmpList);
+        if(isNull(req.getSkillsToEmpList())) {
+            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(userInfo.getLoginId(), userInfo.getBusinessUnit());
+            req.setSkillsToEmpList(gSkillsToEmpList);
         }
         ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
         response.setValidated(false);
@@ -818,15 +815,15 @@ public class ValidationService {
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         StringBuilder message = new StringBuilder(2048);
 
-        if ( StringUtils.isEmpty(req.getToolNum()) ) {  //Blanks are not allowed despite any null allow validation setting.
+        if(StringUtils.isEmpty(req.getToolNum())) {  //Blanks are not allowed despite any null allow validation setting.
             message.append("Please enter a valid Tool Number.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
             ValidationType gageValidate = ValidationType.fromString(req.getGageValidate());
             ResultAndMessage rep = validateToolNumber(req.getToolNum(), req.getBusinessUnit(), gageValidate);
-            if (rep.isSuccessful == false) {
+            if(rep.isSuccessful == false) {
                 message.append(rep.message);
-                if("L".equals(req.getGageValidate())){
+                if("L".equals(req.getGageValidate())) {
                     response.setAskToContinue(true);
                 }
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -838,19 +835,19 @@ public class ValidationService {
                     Date currentDBDate = dateUtils.getCurrentDBDate();
                     //Over due for calibration
                     boolean done = false;
-                    if (toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
-                        if (gageValidate.equals(ValidationType.Lookup)) {
+                    if(toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
+                        if(gageValidate.equals(ValidationType.Lookup)) {
                             message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
-                        } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
+                        } else if(gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
                             message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
                         }
                     }
-                    if (!done && toolRecord.getGtStatusCode() != null) {
+                    if(!done && toolRecord.getGtStatusCode() != null) {
                         //Get tool status record.
                         GtStatus gtToolStatusRecord = toolDAO.getToolStatus(toolRecord.getGtStatusCode(), req.getBusinessUnit());
                         if(!isNull(gtToolStatusRecord) && "T".equalsIgnoreCase(gtToolStatusRecord.getPreventModUsage())) {
@@ -861,7 +858,7 @@ public class ValidationService {
                             done = true;
                         }
                     }
-                    if (!done) {
+                    if(!done) {
                         //Failed Calibration ref. #24195
                         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                         GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), businessUnits);
@@ -872,19 +869,19 @@ public class ValidationService {
                             done = true;
                         }
                     }
-                    if (!done) {
+                    if(!done) {
                         String skillMsg = validateSkillLevel(req.getSkillsToEmpList(), toolRecord.getSkillLevel());
-                        if ( StringUtils.isNotEmpty(skillMsg) ) {
+                        if(StringUtils.isNotEmpty(skillMsg)) {
                             message = message.append(String.format("This Tool Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;
                         }
                     }
-                    if (response.isAskToContinue()) {
+                    if(response.isAskToContinue()) {
                         message.append("Do you wish to continue?");
                     }
-                    if (message.toString().equals("")) {
+                    if(message.toString().equals("")) {
                         response.setValidated(true);
                     }
                 } else {  //Tool doesn't exist in TIPQA but there is no validation required, so pass validation.
@@ -896,33 +893,32 @@ public class ValidationService {
         response.setMessage(s);
         return response;
     }
-    
+
     public ResultAndMessage validateSupplier(String value, String aBusinessUnit, ValidationType aValidationType) {
         return validateSupplier(null, value, aBusinessUnit, aValidationType);
     }
 
-    
     public ResultAndMessage validateSupplier(Session session, String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GVendor aRecord;
-            if (session == null) {
+            if(session == null) {
                 aRecord = supplierDAO.getSupplier(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
             } else {
                 aRecord = supplierDAO.getSupplier(session, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
             }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getVNumber()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Supplier number", value);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateSupplierSite(String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         return validateSupplierSite(null, value, aBusinessUnit, aValidationType, supplierNumber);
     }
@@ -930,7 +926,7 @@ public class ValidationService {
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> siteCodes;
@@ -938,9 +934,9 @@ public class ValidationService {
                 siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
             } else {
                 siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
-            } 
+            }
             resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "SiteCode", value);
             }
         }
@@ -948,16 +944,15 @@ public class ValidationService {
         return resultPair;
     }
 
-    
     public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             RiRecord aRecord = receivingDAO.getRiRecord(aBusinessUnit, 0L, value);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getReceiverNum()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Receiver number", value);
             }
         }
@@ -968,11 +963,11 @@ public class ValidationService {
     public ResultAndMessage validateContract(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         return validateContract(null, value, aBusinessUnits, aValidationType);
     }
-    
+
     public ResultAndMessage validateContract(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GContract aRecord;
@@ -982,48 +977,48 @@ public class ValidationService {
                 aRecord = contractDAO.getContract(session, value, aBusinessUnits);
             }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Contract", value);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateManufacturerSite(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             ChManufacturerSite aRecord;
             aRecord = chManufacturerSiteDao.getManufacturerSite(value, aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getManufactureSite()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "ManufacturingSite", value);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateWarehouse(String warehouse, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(warehouse, aValidationType)) {
+        if(commonValidate(warehouse, aValidationType)) {
             resultPair.isSuccessful = true;
-        } else if ( StringUtils.isEmpty( warehouse ) ) {
+        } else if(StringUtils.isEmpty(warehouse)) {
             resultPair.isSuccessful = false;
         } else {
             List<GWarehouse> list = warehouseDAO.getWarehouseList(aBusinessUnits, warehouse, null, null, null, null);
-            
+
             resultPair.isSuccessful = (list.size() > 0);
         }
 
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             resultPair.message = constructFailMessage(aValidationType, "Warehouse", warehouse);
         }
-        
+
         return resultPair;
     }
 
@@ -1034,7 +1029,7 @@ public class ValidationService {
     public ResultAndMessage validateManufacturer(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GManufacturer aRecord;
@@ -1044,7 +1039,7 @@ public class ValidationService {
                 aRecord = gManufacturerDAO.getManufacturer(session, value, aBusinessUnits);
             }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getManufacturer()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Manufacturer", value);
             }
         }
@@ -1055,60 +1050,60 @@ public class ValidationService {
     public ResultAndMessage validateCustomer(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GCustomer aRecord = customerDAO.getCustomerRecord(value, aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCustomerNumber()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Customer", value);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateCustomerType(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             ChCustomerType aRecord = customerDAO.getCustomerType(value, aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCustomerType()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Customer Type", value);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateFracasIdentifier(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GFracasIdentifier aRecord = fracasIdentifierDAO.getFracasIdentifier(value, aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getFracasIdentifier()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "FRACAS Identifier", value);
             }
         }
 
         return resultPair;
     }
-    
+
     public ResultAndMessage validateChSource(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             ChSource aRecord = chSourceDAO.getChSource(value, aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getSourceCode()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Source Code", value);
             }
         }
@@ -1119,57 +1114,57 @@ public class ValidationService {
     public ResultAndMessage validateLoginidBum(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(value, aBusinessUnit);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getLoginid()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "LoginId", value);
             }
         }
 
-       return resultPair;
+        return resultPair;
     }
 
-    public ResultAndMessage validateProcessCode(String value, List<String> businessUnitList, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, boolean isNcIdent){
+    public ResultAndMessage validateProcessCode(String value, List<String> businessUnitList, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, boolean isNcIdent) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GProcessCodes aRecord = gProcessCodesDAO.getProcessCode(value, businessUnitList, moduleName, isNcIdent);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getProcessCode()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Process Code", value);
             }
         }
-       return resultPair;
+        return resultPair;
     }
 
-    public ResultAndMessage validateBinLocationCode(String value, List<String> businessUnitList, ValidationType aValidationType){
+    public ResultAndMessage validateBinLocationCode(String value, List<String> businessUnitList, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Bin Location Code", value);
             }
         }
-       return resultPair;
+        return resultPair;
     }
 
-    public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType){
+    public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType) {
         return validatePO(null, poNumber, poLine, releaseNum, businessUnit, aValidationType);
     }
-    
-    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType){
+
+    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if (commonValidate(poNumber, aValidationType)) {
+        if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            if (isNullorEmpty(poNumber) || poLine == null || releaseNum == null ) {
+            if(isNullorEmpty(poNumber) || poLine == null || releaseNum == null) {
                 resultPair.isSuccessful = false;
             } else {
                 RiPoLineItem aRecord;
@@ -1180,16 +1175,16 @@ public class ValidationService {
                 }
                 resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
 
-                if (resultPair.isSuccessful && userInfo.isSupplierLogin()){
+                if(resultPair.isSuccessful && userInfo.isSupplierLogin()) {
                     boolean hasAccessToPo = false;
                     Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
                     Set<String> supplierList = siteCodesBySupplierNum.keySet();
-                    if(!isNullorEmpty(aRecord.getSupplier()) && supplierList.contains(aRecord.getSupplier())){
-                        if(!userInfo.isActivateSupplierBySiteCode()){
+                    if(!isNullorEmpty(aRecord.getSupplier()) && supplierList.contains(aRecord.getSupplier())) {
+                        if(!userInfo.isActivateSupplierBySiteCode()) {
                             hasAccessToPo = true;
-                        }else{
+                        } else {
                             Set<String> siteCodes = siteCodesBySupplierNum.get(aRecord.getSupplier());
-                            if(!isNullorEmpty(aRecord.getSiteCode()) && siteCodes.contains(aRecord.getSiteCode())){
+                            if(!isNullorEmpty(aRecord.getSiteCode()) && siteCodes.contains(aRecord.getSiteCode())) {
                                 hasAccessToPo = true;
                             }
                         }
@@ -1198,11 +1193,11 @@ public class ValidationService {
                 }
             }
 
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "PO Number", poNumber);
             }
         }
-       return resultPair;
+        return resultPair;
     }
 
     //mob 11/1/2016 #30249
@@ -1214,33 +1209,32 @@ public class ValidationService {
         String toolType = tool.getGtype();
         String stockRoom = tool.getStockRoom();
 
-        /** TODO!!!  How do we get Master Business Unit? */
-        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
-
+        /** TODO!!! How do we get Master Business Unit? */
+        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /* asset.getMasetBusinessUnit() */);
 
         resultPair = validateAssetEmployee(asset, gtType, toolType);
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             return resultPair.message;
         }
 
         resultPair = checkToolAvailable(asset, asset.getToolNum(), toolType, asset.getTransactionType());
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             sb.append(resultPair.message);
         }
 
-        if (asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
+        if(asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
             resultPairs = checkSubToolAvailable(asset, toolType, asset.getTransactionType());
-            if (!resultPairs.isEmpty()) {
+            if(!resultPairs.isEmpty()) {
                 resultPairs.stream().forEach(rp -> sb.append(rp.message));
             }
 
             resultPair = validatePreventUsage(asset, toolType, stockRoom);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 sb.append(resultPair.message);
             }
 
             resultPair = validateRecalcDueDate(asset, tool, gtType);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 sb.append(resultPair.message);
             }
 
@@ -1248,34 +1242,33 @@ public class ValidationService {
             String skillMsg = validateSkillLevel(
                     userDAO.getGSkillsToEmpList(asset.getRequestingEmployee(),
                             asset.getBusinessUnit()),
-                            tool.getSkillLevel());
-            if (!skillMsg.isEmpty()) {
+                    tool.getSkillLevel());
+            if(!skillMsg.isEmpty()) {
                 sb.append(skillMsg);
             }
 
             resultPair = validateFailedCalibration(asset, tool, gtType);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 sb.append(resultPair.message);
             }
 
             resultPairs = validateCalibrationCheckOut(asset, tool, gtType);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPairs.stream().forEach(rp -> sb.append(rp.message));
             }
 
             resultPair = validateTestStation(asset, gtType);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 sb.append(resultPair.message);
             }
-        }
-        else if (asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) {
+        } else if(asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) {
             resultPair = validateMaintenanceDetails(asset);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 sb.append(resultPair.message);
             }
 
             resultPairs = validateCalibrationCheckIn(asset, tool, gtType);
-            if (!resultPairs.isEmpty()) {
+            if(!resultPairs.isEmpty()) {
                 resultPairs.stream().forEach(rp -> sb.append(rp.message));
             }
         }
@@ -1284,35 +1277,36 @@ public class ValidationService {
     }
 
     private List<ResultAndMessage> checkSubToolAvailable(AssetRequestDTO asset, String toolType, ASSET_TRANSACTION_TYPE assetTranType) throws InstantiationException, IllegalAccessException {
-	ResultAndMessage resultPair;
-	List<ResultAndMessage> resultPairs = new ArrayList();
-	List<GtTstStation> gtTstStations = toolDAO.getGtTstStations(asset.getToolNum(), asset.getBusinessUnit());
-	for(GtTstStation gtTstStation : gtTstStations) {
+        ResultAndMessage resultPair;
+        List<ResultAndMessage> resultPairs = new ArrayList();
+        List<GtTstStation> gtTstStations = toolDAO.getGtTstStations(asset.getToolNum(), asset.getBusinessUnit());
+        for(GtTstStation gtTstStation : gtTstStations) {
             resultPair = checkToolAvailable(asset, gtTstStation.getSubToolNum(), toolType, assetTranType);
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPairs.add(resultPair);
             }
-	}
-	return resultPairs;
+        }
+        return resultPairs;
     }
 
     private ResultAndMessage checkToolAvailable(AssetRequestDTO asset, String toolNum, String toolType, ASSET_TRANSACTION_TYPE assetTranType) throws InstantiationException, IllegalAccessException {
-	ResultAndMessage resultPair;
-	//GT_TOOL_USE
-	resultPair = validateToolUse(GtToolUse.class, asset, toolNum, toolType, assetTranType, "checked out");
-        /** TODO!!!  Currently commented out these validations until figure out the issue in toolDAO.getGtUseObject for GtVendUse */
+        ResultAndMessage resultPair;
+        //GT_TOOL_USE
+        resultPair = validateToolUse(GtToolUse.class, asset, toolNum, toolType, assetTranType, "checked out");
+        /** TODO!!! Currently commented out these validations until figure out
+         * the issue in toolDAO.getGtUseObject for GtVendUse */
 //	//GT_VEND_USE
-	if (resultPair.isSuccessful) {
+        if(resultPair.isSuccessful) {
             resultPair = validateToolUse(GtVendUse.class, asset, toolNum, toolType, assetTranType, "checked out to vendor");
             //GT_TRANS_USE
-            if (resultPair.isSuccessful) {
-		resultPair = validateToolUse(GtTransUse.class, asset, toolNum, toolType, assetTranType, "transferred out");
+            if(resultPair.isSuccessful) {
+                resultPair = validateToolUse(GtTransUse.class, asset, toolNum, toolType, assetTranType, "transferred out");
                 //GT_CUST_TRANS
-                if (resultPair.isSuccessful) {
+                if(resultPair.isSuccessful) {
                     resultPair = validateToolUse(GtCustTrans.class, asset, toolNum, toolType, assetTranType, "checked out to Customer");
                 }
             }
-	}
+        }
         return resultPair;
     }
 
@@ -1322,24 +1316,22 @@ public class ValidationService {
         ResultAndMessage resultPair = new ResultAndMessage();
         T gtObj = toolDAO.getGtUseObject(classType, toolNum, toolType, asset.getBusinessUnit());
         resultPair.isSuccessful = isNull(gtObj);
-	if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             //get the out employee via reflection
             BeanWrapper brToolUse = new BeanWrapperImpl(gtObj);
             java.beans.PropertyDescriptor pd = brToolUse.getPropertyDescriptor("outEmployee");
             Object outEmployeeVal = brToolUse.getPropertyValue(pd.getName());
             pd = brToolUse.getPropertyDescriptor("toolNumStatus");
             Object toolNumStatusVal = brToolUse.getPropertyValue(pd.getName());
-            if ((assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) && ("O".equals(toolNumStatusVal))) {
+            if((assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) && ("O".equals(toolNumStatusVal))) {
                 resultPair.message = String.format(CHK_TOOL_AVAILAIBLE, toolNum, msgExt, outEmployeeVal);
-            }
-            else if ((assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) && ("I".equals(toolNumStatusVal))) {
-		resultPair.message = String.format(CHK_TOOL_AVAILAIBLE_EMP, toolNum, outEmployeeVal);
-            }
-            else {
+            } else if((assetTranType.equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) && ("I".equals(toolNumStatusVal))) {
+                resultPair.message = String.format(CHK_TOOL_AVAILAIBLE_EMP, toolNum, outEmployeeVal);
+            } else {
                 resultPair.isSuccessful = true;
             }
 
-	}
+        }
         return resultPair;
     }
 
@@ -1347,46 +1339,42 @@ public class ValidationService {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         resultPair.isSuccessful = !toolDAO.getPreventTransCheckOut(asset.getToolNum(), toolType, stockRoom, asset.getBusinessUnit());
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             resultPair.message = String.format(VALIDATE_PREVENT_USAGE, asset.getToolNum());
         }
         return resultPair;
     }
 
-
     private ResultAndMessage validateRecalcDueDate(AssetRequestDTO asset, GtMaster tool, GtType gtType) {
-	ResultAndMessage resultPair = new ResultAndMessage();
-	resultPair.isSuccessful = ("F".equals(gtType.getCalDueOnRecalcStatus())  || ("F".equals(tool.getRecalcCalDue())));
-	if (!resultPair.isSuccessful) {
-            resultPair.message = String.format(VALIDATE_RECALCDUE_DATE, asset.getToolNum());
-	}
-        return resultPair;
-    }
-
-
-    private ResultAndMessage validateFailedCalibration(AssetRequestDTO asset, GtMaster tool, GtType gtType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        resultPair.isSuccessful = ("T".equals(gtType.getChkOutIfCalFail())) || ("T".equals(tool.getPassFail()));
-        if (!resultPair.isSuccessful) {
-                resultPair.message = String.format(VALIDATE_FAILED_CALIBRATION, asset.getToolNum());
+        resultPair.isSuccessful = ("F".equals(gtType.getCalDueOnRecalcStatus()) || ("F".equals(tool.getRecalcCalDue())));
+        if(!resultPair.isSuccessful) {
+            resultPair.message = String.format(VALIDATE_RECALCDUE_DATE, asset.getToolNum());
         }
         return resultPair;
     }
 
+    private ResultAndMessage validateFailedCalibration(AssetRequestDTO asset, GtMaster tool, GtType gtType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        resultPair.isSuccessful = ("T".equals(gtType.getChkOutIfCalFail())) || ("T".equals(tool.getPassFail()));
+        if(!resultPair.isSuccessful) {
+            resultPair.message = String.format(VALIDATE_FAILED_CALIBRATION, asset.getToolNum());
+        }
+        return resultPair;
+    }
 
     private List<ResultAndMessage> validateCalibrationCheckOut(AssetRequestDTO asset, GtMaster tool, GtType gtType) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
-	List<ResultAndMessage> resultPairs = new ArrayList();
+        List<ResultAndMessage> resultPairs = new ArrayList();
         Date currentDBDate = dateUtils.getCurrentDBDate();
         Date dCalDate;
 
-        if (!"N".equals(gtType.getCalDueBfCkOut())) {   //CalDue
+        if(!"N".equals(gtType.getCalDueBfCkOut())) {   //CalDue
             dCalDate = tool.getCalDueDate();
-            if (!isNull(dCalDate) && dCalDate.before(currentDBDate)) {
-                if ("P".equals(gtType.getCalDueBfCkOut())) {
+            if(!isNull(dCalDate) && dCalDate.before(currentDBDate)) {
+                if("P".equals(gtType.getCalDueBfCkOut())) {
                     resultPair.message = String.format(VALIDATE_CALIBRATION, asset.getToolNum(), "Cannot Check Out.");
-                }
-                else if ("M".equals(gtType.getCalDueBfCkOut())) {
+                } else if("M".equals(gtType.getCalDueBfCkOut())) {
                     resultPair.message = String.format(VALIDATE_CALIBRATION, asset.getToolNum(), "");
                 }
                 resultPair.isSuccessful = Boolean.FALSE;
@@ -1394,56 +1382,55 @@ public class ValidationService {
             }
         }
 
-        if (!"N".equals(gtType.getPmDueBfCkOut())) {    //PmDue
+        if(!"N".equals(gtType.getPmDueBfCkOut())) {    //PmDue
             StringBuffer bMsg = new StringBuffer();
             String comma = "";
             List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "");
 
             for(GtPreventMaintenance pm : pms) {
-                if (!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
+                if(!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
                     bMsg.append(comma)
-                        .append(pm.getPmType())
-                        .append("M".equals(gtType.getPmDueOnCkIn()) && "Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
+                            .append(pm.getPmType())
+                            .append("M".equals(gtType.getPmDueOnCkIn()) && "Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
                     comma = ", ";
                 }
             }
-            if (!(bMsg.toString().isEmpty())) {
+            if(!(bMsg.toString().isEmpty())) {
                 resultPair = new ResultAndMessage();
                 resultPair.isSuccessful = Boolean.FALSE;
-                resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), ("P".equals(gtType.getPmDueOnCkIn()) ) ? "Cannot check out." : "") + " for " + bMsg;
+                resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), ("P".equals(gtType.getPmDueOnCkIn())) ? "Cannot check out." : "") + " for " + bMsg;
                 resultPairs.add(resultPair);
             }
         }
         return resultPairs;
     }
 
-
     private List<ResultAndMessage> validateCalibrationCheckIn(AssetRequestDTO asset, GtMaster tool, GtType gtType) throws SQLException {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         ResultAndMessage resultPair;
-	List<ResultAndMessage> resultPairs = new ArrayList();
+        List<ResultAndMessage> resultPairs = new ArrayList();
 
         //CAL_DUE_ON_CK_IN
-        if ("T".equals(gtType.getCalDueOnCkIn()) && !isNull(tool.getCalDueDate()) && tool.getCalDueDate().before(currentDBDate)) {
+        if("T".equals(gtType.getCalDueOnCkIn()) && !isNull(tool.getCalDueDate()) && tool.getCalDueDate().before(currentDBDate)) {
             resultPair = new ResultAndMessage();
             resultPair.isSuccessful = Boolean.FALSE;
             resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "Calibration", asset.getToolNum(), "");
             resultPairs.add(resultPair);
         }
         //PM_DUE_ON_CK_IN
-        if ("T".equals(gtType.getPmDueOnCkIn())) {
+        if("T".equals(gtType.getPmDueOnCkIn())) {
             StringBuffer bMsg = new StringBuffer();
             String comma = "";
             List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "");
             for(GtPreventMaintenance pm : pms) {
-                if (!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
+                if(!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
                     bMsg.append(comma)
-                        .append(pm.getPmType())
-                        .append("Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
+                            .append(pm.getPmType())
+                            .append("Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
                     comma = ", ";
                 }
             }
-            if (!(bMsg.toString().isEmpty())) {
+            if(!(bMsg.toString().isEmpty())) {
                 resultPair = new ResultAndMessage();
                 resultPair.isSuccessful = Boolean.FALSE;
                 resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), "") + " for " + bMsg;
@@ -1457,12 +1444,11 @@ public class ValidationService {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<GtTstStation> gtTstStations = toolDAO.getGtTstStations(asset.getToolNum(), asset.getBusinessUnit());
         resultPair.isSuccessful = gtTstStations.isEmpty();
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             // I thimk we can refactor this portion
-            if ("M".equals(gtType.getWarnIfToolKitEmployee())) {
+            if("M".equals(gtType.getWarnIfToolKitEmployee())) {
                 resultPair.message = String.format(VALIDATE_TST_STATION, asset.getToolNum(), "");
-            }
-            else if ("M".equals(gtType.getWarnIfToolKitEmployee())) {
+            } else if("M".equals(gtType.getWarnIfToolKitEmployee())) {
                 //Cannot Check Out or Transfer Out
                 resultPair.message = String.format(VALIDATE_TST_STATION, asset.getToolNum(), "Cannot Check Out or Transfer Out.");
             }
@@ -1474,46 +1460,46 @@ public class ValidationService {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "Interval");
         resultPair.isSuccessful = pms.isEmpty();
-       if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             resultPair.message = String.format(VALIDATE_TOOL_MAINT, asset.getToolNum());
         }
         return resultPair;
     }
-    
+
     public ResultAndMessage validateWorkSupervisor(String loginid, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        
-        if (commonValidate(loginid, aValidationType)) {
+
+        if(commonValidate(loginid, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             AcIds user = validateLoginidReturningAcids(loginid, resultPair);
-            
-            resultPair.isSuccessful = ( !isNull(user) && "A".equals( user.getRStatus() ) );
-            if ( ! resultPair.isSuccessful ) {
+
+            resultPair.isSuccessful = (!isNull(user) && "A".equals(user.getRStatus()));
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "work supervisor", loginid);
             }
         }
-        
+
         return resultPair;
-        
+
     }
 
     private AcIds validateLoginidReturningAcids(String loginid, ResultAndMessage resultPair) {
         resultPair.isSuccessful = true;
         String tempLoginid = loginid;
 
-       AcIds loginAlias = businessUnitDAO.getLoginAlias(tempLoginid);
-       if (loginAlias != null){
-           tempLoginid = loginAlias.getLoginid();
-       }
+        AcIds loginAlias = businessUnitDAO.getLoginAlias(tempLoginid);
+        if(loginAlias != null) {
+            tempLoginid = loginAlias.getLoginid();
+        }
 
-       AcIds acIds = businessUnitDAO.getAcIds(tempLoginid);
-       if (acIds == null ) {
-           resultPair.isSuccessful = false;
-           resultPair.message = "Invalid login id or password";
-       }
+        AcIds acIds = businessUnitDAO.getAcIds(tempLoginid);
+        if(acIds == null) {
+            resultPair.isSuccessful = false;
+            resultPair.message = "Invalid login id or password";
+        }
 
-       return acIds;
+        return acIds;
     }
 
     private ResultAndMessage validateAssetEmployee(AssetRequestDTO asset, GtType gtType, String toolType) throws Exception {
@@ -1525,35 +1511,35 @@ public class ValidationService {
         String providedLoginid = asset.getLoginId();
         String requesting = asset.getRequestingEmployee();
 
-        if (isNullorEmpty(requesting)) {
+        if(isNullorEmpty(requesting)) {
             requesting = providedLoginid;
         }
 
-        if(gtType == null){
-            throw new Exception("No GT types available for the business unit "+ asset.getBusinessUnit() + " and "+"tool type " + toolType);
-        }else{
-            if(asset.getIsFromHandHeld() == null || asset.getIsFromHandHeld() == false){
-            if ("T".equals(gtType.getEmployeeValidateTrans())) {
-                acIds = validateLoginidReturningAcids(requesting, resultPair);
+        if(gtType == null) {
+            throw new Exception("No GT types available for the business unit " + asset.getBusinessUnit() + " and " + "tool type " + toolType);
+        } else {
+            if(asset.getIsFromHandHeld() == null || asset.getIsFromHandHeld() == false) {
+                if("T".equals(gtType.getEmployeeValidateTrans())) {
+                    acIds = validateLoginidReturningAcids(requesting, resultPair);
 
-                if (!resultPair.isSuccessful) {
+                    if(!resultPair.isSuccessful) {
                         requesting = requesting.substring(3); //GE's employee bar codes may have 3 char appended, so try again.
                         acIds = validateLoginidReturningAcids(requesting, resultPair);
                     }
 
-                    if (!resultPair.isSuccessful) {
+                    if(!resultPair.isSuccessful) {
                         resultPair.message = VALIDATE_REQUESTING_EMPLOYEE;
                     }
                 }
 
                 //if (resultPair.isSuccessful && "T".equals(gtType.getPromptPasswd()) && (!requesting.equalsIgnoreCase(providedLoginid))) {
-                if (resultPair.isSuccessful && "T".equals(!requesting.equalsIgnoreCase(providedLoginid))) {
+                if(resultPair.isSuccessful && "T".equals(!requesting.equalsIgnoreCase(providedLoginid))) {
                     String providedPassword = asset.getRequestingPassword();
-                    if (isNullorEmpty(providedPassword)) {
+                    if(isNullorEmpty(providedPassword)) {
                         resultPair.isSuccessful = false;
                         resultPair.message = VALIDATE_PASSWORD_REQUIRED;
                     } else {
-                        if (!userService.validate(providedPassword, acIds.getLoginid(), acIds)) {
+                        if(!userService.validate(providedPassword, acIds.getLoginid(), acIds)) {
                             resultPair.isSuccessful = false;
                             resultPair.message = VALIDATE_PASSWORD;
                         }
@@ -1572,57 +1558,57 @@ public class ValidationService {
         //Validate part number
         GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
         resultPair.isSuccessful = (aPartRecord != null && aPartNumber.equals(aPartRecord.getPartNumber()));
-        if (!resultPair.isSuccessful) {
+        if(!resultPair.isSuccessful) {
             resultPair.message = "PART_NOT_FOUND_IN_DATABASE";
         }
 
         //Validate MFG part number
-        if(resultPair.isSuccessful && !isNullorEmpty(mfgPartNumber)){
+        if(resultPair.isSuccessful && !isNullorEmpty(mfgPartNumber)) {
             List<GAltItem> aMfgPartRecord = itemDAO.getAtlItem(aPartNumber, mfgPartNumber, businessUnits);
             resultPair.isSuccessful = !aMfgPartRecord.isEmpty();
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = "MFG_PART_NOT_FOUND_IN_DATABASE";
             }
         }
         return resultPair;
     }
-    
+
     public ResultAndMessage validateOpStepAndSubInWO(String workOrder, String operation, Long step, Long substep, List<String> buList, ValidationType valType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        
-        if ( valType == ValidationType.Off ) {
-            resultPair.setIsSuccessful( true );
+
+        if(valType == ValidationType.Off) {
+            resultPair.setIsSuccessful(true);
             return resultPair;
         }
-        
+
         // get WorkOrder operations
         List<WorkOrderOperationStepDTO> list = workOrderDAO.getWorkOrderOperationsList(workOrder, buList);
         boolean found = false;
-        for ( WorkOrderOperationStepDTO dto : list ) {
-            if ( operation != null && !operation.equals( dto.getOperationCode() ) ) {
-                    continue;
+        for(WorkOrderOperationStepDTO dto : list) {
+            if(operation != null && !operation.equals(dto.getOperationCode())) {
+                continue;
             }
-            if ( step != null ) {
-                if ( dto.getStepOrder() == null ) {
+            if(step != null) {
+                if(dto.getStepOrder() == null) {
                     continue;
                 }
-                if ( step.longValue() != dto.getStepOrder().longValue() ) {
+                if(step.longValue() != dto.getStepOrder().longValue()) {
                     continue;
                 }
             } else {
-                if ( dto.getStepOrder() != null ) {
+                if(dto.getStepOrder() != null) {
                     continue;
                 }
             }
-            if ( substep != null ) {
-                if ( dto.getStepOrderSub() == null ) {
+            if(substep != null) {
+                if(dto.getStepOrderSub() == null) {
                     continue;
                 }
-                if ( substep != dto.getStepOrderSub() ) {
+                if(substep != dto.getStepOrderSub()) {
                     continue;
                 }
             } else {
-                if ( dto.getStepOrder() != null ) {
+                if(dto.getStepOrder() != null) {
                     continue;
                 }
             }
@@ -1631,23 +1617,23 @@ public class ValidationService {
                 break;
             }
         }
-        resultPair.setIsSuccessful( found );
-        
-        if ( valType == ValidationType.Lookup ) {
-            resultPair.setMessage( "OP_ROUTING_WARN");
+        resultPair.setIsSuccessful(found);
+
+        if(valType == ValidationType.Lookup) {
+            resultPair.setMessage("OP_ROUTING_WARN");
         } else {
-            resultPair.setMessage( "OP_ROUTING_ERROR" );
+            resultPair.setMessage("OP_ROUTING_ERROR");
         }
-        
+
         return resultPair;
     }
 
     private ResultAndMessage validateLotCode(String lotCode, ValidationType snSetUpLotCodeValidationType, String businessUnit) {
         ResultAndMessage lotCodeValidationResult = new ResultAndMessage();
 
-        if (!snSetUpLotCodeValidationType.equals(ValidationType.Off)) {
+        if(!snSetUpLotCodeValidationType.equals(ValidationType.Off)) {
 
-            if (isNull(lotCode) && !snSetUpLotCodeValidationType.equals(ValidationType.NullAllow)) {
+            if(isNull(lotCode) && !snSetUpLotCodeValidationType.equals(ValidationType.NullAllow)) {
                 lotCodeValidationResult.setMessage(String.format(REQUIRED, "Lot Code"));
                 lotCodeValidationResult.setIsSuccessful(false);
             } else {
@@ -1656,8 +1642,7 @@ public class ValidationService {
 //                    lotCodeValidationResult = validateTraceablePart(lotCode, partNumber, snSetUpLotCodeValidationType, businessUnit);
 //                }
             }
-        }
-        else{
+        } else {
             lotCodeValidationResult.setIsSuccessful(true);
         }
         return lotCodeValidationResult;
@@ -1666,9 +1651,9 @@ public class ValidationService {
     private ResultAndMessage validateTraceableCode(String lotCode, ValidationType snSetUpLotCodeValidationType, String businessUnit) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
         boolean isTraceableCodeValid = receivingDAO.validateTraceableCode(lotCode, businessUnit);
-        if (!isTraceableCodeValid) {
+        if(!isTraceableCodeValid) {
             traceableCodeValidationResult.setIsSuccessful(false);
-            switch (snSetUpLotCodeValidationType) {
+            switch(snSetUpLotCodeValidationType) {
                 case NullAllow:
                 case Validation:
                     traceableCodeValidationResult.message = "NOT_VALID_VALUE";
@@ -1682,19 +1667,18 @@ public class ValidationService {
         }
         return traceableCodeValidationResult;
     }
-    
+
     private ResultAndMessage validateHeatCode(String heatCode, ValidationType snSetUpHeatCodeValidationType, String businessUnit) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        if(!snSetUpHeatCodeValidationType.equals(ValidationType.Off)){
-            if (isNull(heatCode) && !snSetUpHeatCodeValidationType.equals(ValidationType.NullAllow)) {
+        if(!snSetUpHeatCodeValidationType.equals(ValidationType.Off)) {
+            if(isNull(heatCode) && !snSetUpHeatCodeValidationType.equals(ValidationType.NullAllow)) {
                 traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
                 traceableCodeValidationResult.setIsSuccessful(false);
-            } 
-            else{
+            } else {
                 boolean isTraceableCodeValid = receivingDAO.validateHeatCode(heatCode, businessUnit);
-                if (!isTraceableCodeValid) {
+                if(!isTraceableCodeValid) {
                     traceableCodeValidationResult.setIsSuccessful(false);
-                    switch (snSetUpHeatCodeValidationType) {
+                    switch(snSetUpHeatCodeValidationType) {
                         case NullAllow:
                         case Validation:
                             traceableCodeValidationResult.message = "NOT_VALID_VALUE";
@@ -1707,25 +1691,23 @@ public class ValidationService {
                     }
                 }
             }
-        }
-        else{
+        } else {
             traceableCodeValidationResult.setIsSuccessful(true);
         }
         return traceableCodeValidationResult;
     }
-    
+
     private ResultAndMessage validateTraceCode(String traceCode, ValidationType snSetUpTraceCodeValidationType, String businessUnit) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        if(!snSetUpTraceCodeValidationType.equals(ValidationType.Off)){
-            if (isNull(traceCode) && !snSetUpTraceCodeValidationType.equals(ValidationType.NullAllow)) {
+        if(!snSetUpTraceCodeValidationType.equals(ValidationType.Off)) {
+            if(isNull(traceCode) && !snSetUpTraceCodeValidationType.equals(ValidationType.NullAllow)) {
                 traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
                 traceableCodeValidationResult.setIsSuccessful(false);
-            } 
-            else{
+            } else {
                 boolean isTraceableCodeValid = receivingDAO.validateTraceCode(traceCode, businessUnit);
-                if (!isTraceableCodeValid) {
+                if(!isTraceableCodeValid) {
                     traceableCodeValidationResult.setIsSuccessful(false);
-                    switch (snSetUpTraceCodeValidationType) {
+                    switch(snSetUpTraceCodeValidationType) {
                         case NullAllow:
                         case Validation:
                             traceableCodeValidationResult.message = "NOT_VALID_VALUE";
@@ -1738,25 +1720,23 @@ public class ValidationService {
                     }
                 }
             }
-        }
-        else{
+        } else {
             traceableCodeValidationResult.setIsSuccessful(true);
         }
         return traceableCodeValidationResult;
     }
-    
+
     private ResultAndMessage validateDateCode(String dateCode, ValidationType snSetUpDateCodeValidationType, String businessUnit) {
         ResultAndMessage traceableCodeValidationResult = new ResultAndMessage();
-        if(!snSetUpDateCodeValidationType.equals(ValidationType.Off)){
-            if (isNull(dateCode) && !snSetUpDateCodeValidationType.equals(ValidationType.NullAllow)) {
+        if(!snSetUpDateCodeValidationType.equals(ValidationType.Off)) {
+            if(isNull(dateCode) && !snSetUpDateCodeValidationType.equals(ValidationType.NullAllow)) {
                 traceableCodeValidationResult.setMessage("NOT_VALID_VALUE");
                 traceableCodeValidationResult.setIsSuccessful(false);
-            } 
-            else{
+            } else {
                 boolean isTraceableCodeValid = receivingDAO.validateDateCode(dateCode, businessUnit);
-                if (!isTraceableCodeValid) {
+                if(!isTraceableCodeValid) {
                     traceableCodeValidationResult.setIsSuccessful(false);
-                    switch (snSetUpDateCodeValidationType) {
+                    switch(snSetUpDateCodeValidationType) {
                         case NullAllow:
                         case Validation:
                             traceableCodeValidationResult.message = "NOT_VALID_VALUE";
@@ -1769,15 +1749,16 @@ public class ValidationService {
                     }
                 }
             }
-        }
-        else{
+        } else {
             traceableCodeValidationResult.setIsSuccessful(true);
         }
         return traceableCodeValidationResult;
     }
 
     /**
-     * Validates the traceable part and lot information to ensure the combination is valid.
+     * Validates the traceable part and lot information to ensure the
+     * combination is valid.
+     *
      * @param lotCode
      * @param partNumber
      * @param snSetUpLotCodeValidationType
@@ -1800,22 +1781,19 @@ public class ValidationService {
 //        }
 //        return traceablePartValidationResult;
 //    }
-
-        /**
-     * This method validates the non-blank (Not null and not empty) values provided for the partNumber, and serial number inputs.
-//     * @param partNumber
-//     * @param serialNumber
-//     * @param lotCode
-//     * @param businessUnit
-//     * @param masterBusinessUnit
-//     * @param isValidateLotCode
+    /**
+     * This method validates the non-blank (Not null and not empty) values
+     * provided for the partNumber, and serial number inputs. // * @param
+     * partNumber // * @param serialNumber // * @param lotCode // * @param
+     * businessUnit // * @param masterBusinessUnit // * @param isValidateLotCode
+     *
      * @return
      * @throws java.lang.Exception
      */
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(
-        TraceableConfigurationPickListRequestDTO requestDTO, Map<String, List<Integer>> invalidFieldResultMap, 
+            TraceableConfigurationPickListRequestDTO requestDTO, Map<String, List<Integer>> invalidFieldResultMap,
             Map<String, List<Integer>> notFoundFieldResultMap, Map<Integer, String> notValidSnPnCombination) throws Exception {
-        
+
         String partNumber = requestDTO.getPartNumber();
         String serialNumber = requestDTO.getSerialNumber();
         String lotCode = requestDTO.getLotCode();
@@ -1824,7 +1802,7 @@ public class ValidationService {
         String heatCode = requestDTO.getHeatCode();
         String receiverNumber = requestDTO.getReceiverNumber();
         String workOrder = requestDTO.getWorkOrder();
-        boolean isValidateLotCode =  requestDTO.isValidateLotCode();
+        boolean isValidateLotCode = requestDTO.isValidateLotCode();
         boolean isValidateDateCode = requestDTO.isValidateDateCode();
         boolean isValidateTraceCode = requestDTO.isValidateTraceCode();
         boolean isValidateHeatCode = requestDTO.isValidateHeatCode();
@@ -1833,7 +1811,7 @@ public class ValidationService {
         String businessUnit = requestDTO.getBusinessUnit();
         String masterBusinessUnit = requestDTO.getMasterBusinessUnit();
 
-        LowerLevelRowValidationResponseDTO responseDTO =  null;
+        LowerLevelRowValidationResponseDTO responseDTO = null;
         try {
             boolean isPartNumberValid = true;
             boolean isSerialNumberValid = true;
@@ -1844,7 +1822,6 @@ public class ValidationService {
             boolean isReceiverNumberValid = !isValidateReceiverNumber;
             boolean isWorkOrderValid = !isValidateWorkOrder;
 //            boolean hasError = false;
-            
 
             StringBuilder debugMessage = new StringBuilder(300);
             debugMessage.append("Received the inputs : \n PartNumber = ").append(partNumber);
@@ -1859,7 +1836,7 @@ public class ValidationService {
             String traceBySerialNumber = gItemMaster != null ? gItemMaster.getTraceBySerialNumber() : "";
 //            String traceByLotCode = gItemMaster != null ? gItemMaster.getTraceByLotCode() : "";
 
-            SnSetup snSetup = snSetUpDAO.getSnSetup(businessUnit);
+            SnSetupDTO snSetup = snSetUpDAO.getSnSetup(businessUnit);
             ValidationType lotCodeValidationType = ValidationType.fromString(snSetup.getLotCodeValidate());
             ValidationType heatCodeValidationType = ValidationType.fromString(snSetup.getHeatCodeValidate());
             ValidationType dateCodeValidationType = ValidationType.fromString(snSetup.getDateCodeValidate());
@@ -1873,55 +1850,49 @@ public class ValidationService {
 //            debugMessage.append("\n traceByLotCode = ").append(traceByLotCode);
             debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
             logger.debug(debugMessage.toString());
-            
-            if (!(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
+
+            if(!(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
                 ResultAndMessage pnResultAndMessage = validatePart(partNumber, businessUnit, snSetUpPartNumberValidationType);
                 isPartNumberValid = pnResultAndMessage.isIsSuccessful();
-                if(!isPartNumberValid){
-                    if(pnResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isPartNumberValid) {
+                    if(pnResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("PN", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
+                    } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("PN", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
-            
-            if(!(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))){
-                if(snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")){
+
+            if(!(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
+                if(snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
-                }
-                else{
-                    if(!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()){
+                } else {
+                    if(!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
                         isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
-                        if(!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")){
+                        if(!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
                             Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
                             if(riRecords != null && riRecords.size() > 0) {
                                 isSerialNumberValid = true;
-                            }
-                            else{
+                            } else {
                                 isSerialNumberValid = false;
-                            }   
+                            }
                         }
-                    }
-                    else{
+                    } else {
                         isSerialNumberValid = false;
                     }
-                    if(!isSerialNumberValid){
-                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))){
+                    if(!isSerialNumberValid) {
+                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
-                        }
-                        else{
+                        } else {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
                         }
-                        if(!isNull(serialNumber) && !serialNumber.isEmpty()){
+                        if(!isNull(serialNumber) && !serialNumber.isEmpty()) {
                             notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
                         }
                     }
                 }
             }
-            
-            
+
 //            if (serialNumber != null && !serialNumber.isEmpty()) {
 //                
 //                if(!isSerialNumberValid) {
@@ -1933,92 +1904,83 @@ public class ValidationService {
 //            } else if ("T".equals(traceBySerialNumber)) {
 //                  isSerialNumberValid = false;
 //            }
-
-            
-            if (isValidateLotCode) {
+            if(isValidateLotCode) {
                 ResultAndMessage lotCodeResultAndMessage = validateLotCode(lotCode, lotCodeValidationType, businessUnit);
                 isLotCodeValid = lotCodeResultAndMessage.isIsSuccessful();
-                if(!isLotCodeValid){
-                    if(lotCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isLotCodeValid) {
+                    if(lotCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("LOT_CODE", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
+                    } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("LOT_CODE", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
-            
-            if(isValidateHeatCode){
+
+            if(isValidateHeatCode) {
                 ResultAndMessage heatCodeResultAndMessage = validateHeatCode(heatCode, heatCodeValidationType, businessUnit);
                 isHeatCodeValid = heatCodeResultAndMessage.isIsSuccessful();
-                if(!isHeatCodeValid){
-                    if(heatCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isHeatCodeValid) {
+                    if(heatCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("HEAT_CODE", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
+                    } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("HEAT_CODE", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
-            
-            if(isValidateTraceCode){
+
+            if(isValidateTraceCode) {
                 ResultAndMessage traceCodeResultAndMessage = validateTraceCode(traceCode, traceCodeValidationType, businessUnit);
                 isTraceCodeValid = traceCodeResultAndMessage.isIsSuccessful();
-                if(!isTraceCodeValid){
-                    if(traceCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isTraceCodeValid) {
+                    if(traceCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("TRACE_CODE", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
+                    } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("TRACE_CODE", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
-                        
-            if(isValidateDateCode){
+
+            if(isValidateDateCode) {
                 ResultAndMessage dateCodeResultAndMessage = validateDateCode(dateCode, dateCodeValidationType, businessUnit);
                 isDateCodeValid = dateCodeResultAndMessage.isIsSuccessful();
-                if(!isDateCodeValid){
-                    if(dateCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isDateCodeValid) {
+                    if(dateCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("DATE_CODE", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
+                    } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("DATE_CODE", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
-            
-            if(isValidateReceiverNumber){
+
+            if(isValidateReceiverNumber) {
                 ResultAndMessage receiverResultAndMessage = validateReceiver(receiverNumber, businessUnit, receiverNumberValidationType);
                 isReceiverNumberValid = receiverResultAndMessage.isIsSuccessful();
-                if(!isReceiverNumberValid){
-                    if(receiverResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isReceiverNumberValid) {
+                    if(receiverResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
-                       setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", notFoundFieldResultMap, requestDTO.getId());
+                    } else {
+                        setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
-            
-            if(isValidateWorkOrder){
+
+            if(isValidateWorkOrder) {
                 ResultAndMessage woResultAndMessage = validateWorkOrder(workOrder, businessUnit, workOrderValidationType);
                 isWorkOrderValid = woResultAndMessage.isIsSuccessful();
-                if(!isWorkOrderValid){
-                    if(woResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
+                if(!isWorkOrderValid) {
+                    if(woResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
                         setValueinInvalidAndNotFoundFieldHashMaps("WO", invalidFieldResultMap, requestDTO.getId());
-                    }
-                    else{
+                    } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("WO", notFoundFieldResultMap, requestDTO.getId());
                     }
                 }
             }
 
-            /*String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
-            if((!("P".equals(invokeTraceControlFlag))) &&
-               !("M".equals(invokeTraceControlFlag))) {
-                isPartNumberValid = isSerialNumberValid = isLotCodeValid = true;
-            }*/
-
+            /* String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
+             * if((!("P".equals(invokeTraceControlFlag))) &&
+             * !("M".equals(invokeTraceControlFlag))) { isPartNumberValid =
+             * isSerialNumberValid = isLotCodeValid = true;
+            } */
 //            StringBuilder warningMessage = new StringBuilder(300);
 //            if (!(isPartNumberValid && isSerialNumberValid && isLotCodeValid)) {
 //                /* Validation failed for one of the inputs */
@@ -2042,19 +2004,19 @@ public class ValidationService {
             responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO.setIsValid(isPartNumberValid && isSerialNumberValid && isHeatCodeValid && isTraceCodeValid && isLotCodeValid && isDateCodeValid && isWorkOrderValid && isReceiverNumberValid);
 //            responseDTO.setMessage(warningMessage.toString());
-            if(invalidFieldResultMap.size() > 0){
+            if(invalidFieldResultMap.size() > 0) {
                 responseDTO.setInvalidFieldMessage(new ObjectMapper().writeValueAsString(invalidFieldResultMap));
             }
-            if(notFoundFieldResultMap.size() > 0){
+            if(notFoundFieldResultMap.size() > 0) {
                 responseDTO.setNotFoundFieldMessage(new ObjectMapper().writeValueAsString(notFoundFieldResultMap));
             }
-            if(notValidSnPnCombination.size() > 0){
+            if(notValidSnPnCombination.size() > 0) {
                 responseDTO.setNotValidSnPnCombination(new ObjectMapper().writeValueAsString(notValidSnPnCombination));
             }
-            
+
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             responseDTO.setBusinesUnit(businessUnit);
-            if (gItemMaster != null) {
+            if(gItemMaster != null) {
                 responseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
                 responseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
                 responseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
@@ -2067,23 +2029,23 @@ public class ValidationService {
         }
         return responseDTO;
     }
-    
-    
-    private void setValueinInvalidAndNotFoundFieldHashMaps(String key, Map<String, List<Integer>> invalidOrNotFoundFieldResultMap, Integer rowId){
+
+    private void setValueinInvalidAndNotFoundFieldHashMaps(String key, Map<String, List<Integer>> invalidOrNotFoundFieldResultMap, Integer rowId) {
         List<Integer> listOfRowId = new ArrayList<>();
-        if(invalidOrNotFoundFieldResultMap.containsKey(key)){
+        if(invalidOrNotFoundFieldResultMap.containsKey(key)) {
             listOfRowId = invalidOrNotFoundFieldResultMap.get(key);
             listOfRowId.add(rowId);
             invalidOrNotFoundFieldResultMap.put(key, listOfRowId);
-        }
-        else{
+        } else {
             listOfRowId.add(rowId);
             invalidOrNotFoundFieldResultMap.put(key, listOfRowId);
         }
     }
 
     /**
-     * This method validates the lower level serial number using the serial number, part number and BU data provided.
+     * This method validates the lower level serial number using the serial
+     * number, part number and BU data provided.
+     *
      * @param lowerLevelConfigRecord
      * @param businessUnit
      * @param masterBusinessUnit
@@ -2106,7 +2068,7 @@ public class ValidationService {
 
         ResultAndMessage resultPair = new ResultAndMessage();
 
-        SnSetup snSetup = snSetUpDAO.getSnSetup(businessUnit);
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(businessUnit);
         ValidationType snSetUpLowerSerialValidationType = ValidationType.fromString(snSetup.getCnfgLSnValidate());
         String SnUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
 
@@ -2116,26 +2078,26 @@ public class ValidationService {
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
         boolean isLowerPartExternallyManaged = ((gItemMaster != null) && ("T".equals(gItemMaster.getExternallyManaged())));
 
-        if (!(isLowerPartExternallyManaged && "T".equals(snSetup.getAllowSuppressExtParts())) &&
-            isTraceBySerial || !isNull(serialNumber)) {
+        if(!(isLowerPartExternallyManaged && "T".equals(snSetup.getAllowSuppressExtParts()))
+                && isTraceBySerial || !isNull(serialNumber)) {
             boolean gSerialAssignHasRecords = false;
 
-            if (!snSetUpLowerSerialValidationType.equals(ValidationType.Off) && !(isNull(serialNumber) && (snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow)))) {
+            if(!snSetUpLowerSerialValidationType.equals(ValidationType.Off) && !(isNull(serialNumber) && (snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow)))) {
                 gSerialAssignHasRecords = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, SnUniqueOrSnPn);
             }
-            if (!gSerialAssignHasRecords) {
+            if(!gSerialAssignHasRecords) {
                 resultPair.setIsSuccessful(false);
 
-                if ("F".equals(snSetup.getUseSnFromRi())) {
-                    if ((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
-                        if ("S".equals(SnUniqueOrSnPn)) {
+                if("F".equals(snSetup.getUseSnFromRi())) {
+                    if((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
+                        if("S".equals(SnUniqueOrSnPn)) {
                             resultPair.setMessage(String.format(REQUIRED, "Serial Number"));
                         } else {
                             resultPair.setMessage(String.format(REQUIRED, "Serial Number / Part Number Combination"));
                         }
                     } else {
-                        if (snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
-                            if ("S".equals(SnUniqueOrSnPn)) {
+                        if(snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
+                            if("S".equals(SnUniqueOrSnPn)) {
                                 resultPair.setMessage(String.format(NOT_FOUND, "Serial Number", serialNumber));
                             } else {
                                 StringBuilder message = new StringBuilder(100);
@@ -2149,16 +2111,16 @@ public class ValidationService {
                 } else {
                     Collection<RiRecord> queryResult = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
 
-                    if (queryResult != null && queryResult.isEmpty()) {
-                        if ((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
-                            if ("S".equals(SnUniqueOrSnPn)) {
+                    if(queryResult != null && queryResult.isEmpty()) {
+                        if((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
+                            if("S".equals(SnUniqueOrSnPn)) {
                                 resultPair.setMessage(String.format(REQUIRED, "Serial Number"));
                             } else {
                                 resultPair.setMessage(String.format(REQUIRED, "Serial Number / Part Number Combination"));
                             }
                         } else {
-                            if (snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
-                                if ("S".equals(SnUniqueOrSnPn)) {
+                            if(snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
+                                if("S".equals(SnUniqueOrSnPn)) {
                                     resultPair.setMessage(String.format(NOT_FOUND, "Serial Number", serialNumber));
                                 } else {
                                     StringBuilder message = new StringBuilder(100);
@@ -2177,8 +2139,8 @@ public class ValidationService {
         }
         if(!resultPair.isIsSuccessful()) {
             String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
-            if(!("P".equals(invokeTraceControlFlag)) ||
-               ("M".equals(invokeTraceControlFlag))) {
+            if(!("P".equals(invokeTraceControlFlag))
+                    || ("M".equals(invokeTraceControlFlag))) {
                 resultPair.setIsSuccessful(true);
                 resultPair.setMessage("");
             }
@@ -2187,8 +2149,8 @@ public class ValidationService {
     }
 
     /**
-     * This method populate the lotCode and Heat Code using the serial number, part number and BU data provided.
-     * heatCode.
+     * This method populate the lotCode and Heat Code using the serial number,
+     * part number and BU data provided. heatCode.
      *
      * @param requestDTO
      * @return
@@ -2217,9 +2179,7 @@ public class ValidationService {
          */
 //        LowerLevelRowValidationResponseDTO validationResponse = validateLowerLevelRowInputs(
 //                partNumber, serialNumber, lotCodeInReqDTO, businessUnit, masterBusinessUnit, false);
-
 //        if (validationResponse.isIsValid()) {
-          
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
 
@@ -2233,36 +2193,36 @@ public class ValidationService {
         String informationMessage = "";
 
         /**
-         * Only attempt to auto-populate heat code if the item master has
-         * the trace by heat code flag turned ON and the heat code in the
-         * request object is NULL.
+         * Only attempt to auto-populate heat code if the item master has the
+         * trace by heat code flag turned ON and the heat code in the request
+         * object is NULL.
          */
-        if (isTracedByHeatCode && isNullorEmpty(heatCodeInReqDTO)) {
+        if(isTracedByHeatCode && isNullorEmpty(heatCodeInReqDTO)) {
 
             autoPopulateHeatCodeInformationInResponseDTO(partNumber, serialNumber, businessUnit, mostRecentlyCompletedReceipt, responseDTO);
-            if (responseDTO.getHeatCode() == null) {
+            if(responseDTO.getHeatCode() == null) {
                 informationMessage = "Unable to find the heat code information for the provided part number and serial number combination.";
             }
         }
 
         /**
-         * Only attempt to auto-populate lot code if the item master has the trace by
-         * lot code flag turned ON and the request object does not have lot
-         * code populated.
+         * Only attempt to auto-populate lot code if the item master has the
+         * trace by lot code flag turned ON and the request object does not have
+         * lot code populated.
          */
-        if (isTracedByLotCode && isNullorEmpty(lotCodeInReqDTO)) {
+        if(isTracedByLotCode && isNullorEmpty(lotCodeInReqDTO)) {
 
             ResultAndMessage resultAndMessage = autoPopulateLotCodeInformationInResponseDTO(
                     partNumber, serialNumber, businessUnit,
                     ((("T".equals(gItemMaster.getItemBuy())))),
                     ((("T".equals(gItemMaster.getItemMake())))),
                     mostRecentlyCompletedReceipt, responseDTO);
-            if (!resultAndMessage.isSuccessful) {
+            if(!resultAndMessage.isSuccessful) {
                 informationMessage += resultAndMessage.getMessage();
             }
         }
 
-        if (informationMessage.length() > 0) {
+        if(informationMessage.length() > 0) {
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             responseDTO.setMessage(informationMessage);
         }
@@ -2271,7 +2231,9 @@ public class ValidationService {
     }
 
     /**
-     * This method populate the Heat Code using the serial number, part number and BU data provided
+     * This method populate the Heat Code using the serial number, part number
+     * and BU data provided
+     *
      * @param partNumber
      * @param serialNumber
      * @param businessUnit
@@ -2285,15 +2247,14 @@ public class ValidationService {
             ReceiverQueryResponseDTO mostRecentlyCompletedReceipt,
             TraceableConfigurationLotHeatCodeResponseDTO responseDTO) {
 
-
         SnTransCurr snTransCurrRecord = snProcDAO.getSnTranCurrRecord(partNumber, serialNumber, businessUnit);
-        if (snTransCurrRecord != null && snTransCurrRecord.getHeatCode() != null) {
+        if(snTransCurrRecord != null && snTransCurrRecord.getHeatCode() != null) {
             responseDTO.setHeatCode(snTransCurrRecord.getHeatCode());
         } else {
-            if (mostRecentlyCompletedReceipt == null) {
+            if(mostRecentlyCompletedReceipt == null) {
                 mostRecentlyCompletedReceipt = receivingDAO.getMostRecentlyCompletedReceiptInformation(partNumber, serialNumber, businessUnit);
             }
-            if (mostRecentlyCompletedReceipt != null && mostRecentlyCompletedReceipt.getHeatCode() != null) {
+            if(mostRecentlyCompletedReceipt != null && mostRecentlyCompletedReceipt.getHeatCode() != null) {
                 responseDTO.setHeatCode(mostRecentlyCompletedReceipt.getHeatCode());
             }
         }
@@ -2301,7 +2262,9 @@ public class ValidationService {
     }
 
     /**
-     * This method populate the lotCode using the serial number, part number and BU data provided
+     * This method populate the lotCode using the serial number, part number and
+     * BU data provided
+     *
      * @param partNumber
      * @param serialNumber
      * @param businessUnit
@@ -2332,11 +2295,11 @@ public class ValidationService {
          * Handles the case when it is a purchased part and also when both the
          * manufactured and purchased part flags are OFF
          */
-        if (isPurchasedPart || (!isManufacturedPart)) {
-            if (mostRecentlyCompletedReceipt == null) {
+        if(isPurchasedPart || (!isManufacturedPart)) {
+            if(mostRecentlyCompletedReceipt == null) {
                 mostRecentlyCompletedReceipt = receivingDAO.getMostRecentlyCompletedReceiptInformation(partNumber, serialNumber, businessUnit);
             }
-            if (mostRecentlyCompletedReceipt != null) {
+            if(mostRecentlyCompletedReceipt != null) {
                 lotCodes.add(mostRecentlyCompletedReceipt.getReceiverNumber());
             }
         }
@@ -2345,25 +2308,25 @@ public class ValidationService {
          * Handles the case when it is a manufactured part and also when both
          * the manufactured and purchased part flags are OFF
          */
-        if (isManufacturedPart || (!isPurchasedPart)) {
+        if(isManufacturedPart || (!isPurchasedPart)) {
 
             List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, businessUnit);
 
-            if (gSerialAssignRecords != null && !gSerialAssignRecords.isEmpty()) {
+            if(gSerialAssignRecords != null && !gSerialAssignRecords.isEmpty()) {
                 List<String> workOrderListFromGSerialAssign = new ArrayList<>();
-                for (GSerialAssign gSerialAssignRec : gSerialAssignRecords) {
+                for(GSerialAssign gSerialAssignRec : gSerialAssignRecords) {
                     workOrderListFromGSerialAssign.add(gSerialAssignRec.getWorkOrder());
                 }
 
                 gWorkOrderRecords = workOrderDAO.getFilteredWorkOrderRecordsForManufacturedPart(workOrderListFromGSerialAssign, businessUnit);
-                if (gWorkOrderRecords != null && gWorkOrderRecords.size() == 1) {
+                if(gWorkOrderRecords != null && gWorkOrderRecords.size() == 1) {
                     lotCodes.add(gWorkOrderRecords.get(0));
                 }
             }
         }
-        if (lotCodes.isEmpty()) {
+        if(lotCodes.isEmpty()) {
             resultAndMessage.setIsSuccessful(false);
-            if (gWorkOrderRecords != null && gWorkOrderRecords.size() > 1) {
+            if(gWorkOrderRecords != null && gWorkOrderRecords.size() > 1) {
 
                 resultAndMessage.setMessage("There are more than one work orders for the given manufactured part and serial number combination. The work order numbers are : "
                         + gWorkOrderRecords.toString() + ".");
@@ -2376,59 +2339,58 @@ public class ValidationService {
         return resultAndMessage;
 
     }
-    
-    
+
     public PersonnelIdRecordResponseDTO validatePersonnelId(PersonnelIdFindFormRequestDTO request) {
         PersonnelIdRecordResponseDTO response = new PersonnelIdRecordResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null);
-        if(isNull(responseList) || isNull(responseList.getPersonnelIdList()) || responseList.getPersonnelIdList().isEmpty()){
+        if(isNull(responseList) || isNull(responseList.getPersonnelIdList()) || responseList.getPersonnelIdList().isEmpty()) {
             response.setMessage("PLEASE_ENTER_A_VALID_PERSONNEL_ID");
-        }
-        else if(responseList.getPersonnelIdList().size() > 0){
+        } else if(responseList.getPersonnelIdList().size() > 0) {
             response.setPersonnelMasterRecord(responseList.getPersonnelIdList().get(0));
         }
         return response;
     }
+
     public ResultAndMessage validateStockRoom(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if (commonValidate(value, aValidationType)) {
+        if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GtStockRoom aRecord;
             aRecord = gtStockRoomDao.getStockRoom(value, "A", aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getStockRoom()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Stock Room", value);
             }
         }
         return resultPair;
     }
-    
+
     public ResultAndMessage validateStockRoomLocation(String stockRoomLocation, String stockRoom, String gtype, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        if (commonValidate(stockRoomLocation, aValidationType)) {
+        if(commonValidate(stockRoomLocation, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GtLocation aRecord;
             aRecord = gtLocationDao.getStockRoomLocation(stockRoomLocation, gtype, stockRoom, "A", aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && stockRoomLocation.equals(aRecord.getLocation()));
-            if (!resultPair.isSuccessful) {
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Stock Room Location", stockRoomLocation);
             }
         }
         return resultPair;
     }
-    
-    public ResultAndMessage validateGLocationCode(String locateCode, String abusinessUnit, ValidationType aValidationType){
+
+    public ResultAndMessage validateGLocationCode(String locateCode, String abusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(abusinessUnit);
-        if(commonValidate(locateCode, aValidationType)){
+        if(commonValidate(locateCode, aValidationType)) {
             resultPair.isSuccessful = true;
-        } else{
+        } else {
             GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, businessUnitList);
             resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()));
-            if(!resultPair.isSuccessful){
+            if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Location Code", locateCode);
             }
         }

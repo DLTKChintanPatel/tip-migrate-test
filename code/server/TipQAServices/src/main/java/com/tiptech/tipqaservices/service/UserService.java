@@ -1,4 +1,4 @@
-// LINT_TAG 283619F387775EB4F2844058FA6437E59134BB2AF3A4AACCEC7EED493945DAF3
+// LINT_TAG 44EC11F0C373A33743BCBFA57DFC224BF01FE49165E99805DFBD60C39BE6BB7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -54,6 +53,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.util.UserPref;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
@@ -90,166 +90,168 @@ import org.springframework.util.StringUtils;
 @Service(value = "UserService")
 @Scope("singleton")
 public class UserService {
+
     private Map<String, String> businessUnitToParent;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private GUserSettingsDAO gUserSettingsDAO;
-    
+
     @Autowired
     private SecurityDAO securityDAO;
-    
+
     @Autowired
     private UserDAO userDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private GVendorDAO gVendorDAO;
 
     @Autowired
     private LicenseService licenseService;
-    
+
     @Autowired
     private ConnectionStats connectionStats;
-	    
+
     @Autowired
     private ExportLicense exportLicense;
-    
+
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
-    
+
     @Autowired
     private OperationDAO operationDAO;
-    
+
     @Autowired
     private SfeClockDAO sfeClockDao;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private TestInspectListService testInspectListService;
-    
+
     @Autowired
     private ApprovalGroupService approvalGroupService;
-    
+
     @Autowired
     private GlobalProductSetupService globalProductSetupService;
-    
+
     @Autowired
-    private ShopFloorDAO  shopFloorDao;
-    
+    private ShopFloorDAO shopFloorDao;
+
     private final AtomicLong loginSession = new AtomicLong(0);
-    
+
     final static Logger logger = LogManager.getLogger(UserService.class);
-    
+
     private long getAndIncrementSession() {
         long l = loginSession.getAndIncrement();
-        if (l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
+        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
             l = 0L;
-            loginSession.set(l); 
+            loginSession.set(l);
         }
-        return l;             
+        return l;
     }
-    
+
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
-        List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
+        List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList(loginId, businessUnit);
         return gSkillsToEmpList;
     }
-    
+
     public UserModuleSkillsResponseDTO getSkillsForModule(UserModuleSkillsRequestDTO req) {
         List<String> temp = userDAO.getSkillsForModule(userInfo.getLoginId(), userInfo.getBusinessUnit(), req.getModule());
         UserModuleSkillsResponseDTO response = new UserModuleSkillsResponseDTO(temp);
         return response;
     }
+
     @Loggable
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Throwable {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
-        
+
         boolean isSupplierRestricted = false;
-        
+
         String defaultBU;
-        AcIdSupplierRel defaultAcIdSupplierRel = null ;//new AcIdSupplierRel();
+        AcIdSupplierRel defaultAcIdSupplierRel = null;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
-        AcIds acIds =  businessUnitDAO.getLoginAlias(loginId);
-        if ( acIds != null ) {
+        AcIds acIds = businessUnitDAO.getLoginAlias(loginId);
+        if(acIds != null) {
             loginId = acIds.getLoginid();
         } else {
             acIds = businessUnitDAO.getAcIds(loginId);
-            if (acIds == null ) {
+            if(acIds == null) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
                 return userLoginResponseDTO;
             }
         }
-        
+
         GSetup gSetup = gSetupDAO.getGSetup();
-        if ( gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0 ) {
-            Date dateNeeded = dateUtils.addDay( acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays() );
+        if(gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0) {
+            Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays());
             Date today = dateUtils.getCurrentDBDate();
-            if ( dateNeeded.before( today ) ) {
+            if(dateNeeded.before(today)) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Expired login id");
                 return userLoginResponseDTO;
             }
         }
-        
-        if (StringHelper.isNullorEmpty(businessUnitName)) {
-            businessUnitName = acIds.getDfltBusinessUnit();    
+
+        if(StringHelper.isNullorEmpty(businessUnitName)) {
+            businessUnitName = acIds.getDfltBusinessUnit();
         }
         defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
-        if (isNull(acIdsBum)) {
+        if(isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
             return userLoginResponseDTO;
         }
         userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
-        
+
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
         Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
-                
-        if (acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
+
+        if(acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
             Set<String> siteCodeSet;
             String supplierNumber;
             isSupplierRestricted = true;
-            
-            for (AcIdSupplierRel supplierRel : acIdSupplierRel) {
+
+            for(AcIdSupplierRel supplierRel : acIdSupplierRel) {
                 supplierNumber = supplierRel.getSupplierNumber();
                 supplierList.add(supplierNumber);
                 if(supplierRel.getIsDefault().equals("T")) {
                     defaultAcIdSupplierRel = supplierRel;
                 }
                 //Create map even though sitecode is null
-                if (siteCodesBySupplierNum.containsKey(supplierNumber)) {
+                if(siteCodesBySupplierNum.containsKey(supplierNumber)) {
                     siteCodeSet = siteCodesBySupplierNum.get(supplierNumber);
                 } else {
                     siteCodeSet = new HashSet<>();
                     siteCodesBySupplierNum.put(supplierNumber, siteCodeSet);
                 }
-                if (supplierRel.getSiteCode() != null){
-                    siteCodeSet.add(supplierRel.getSiteCode());    
+                if(supplierRel.getSiteCode() != null) {
+                    siteCodeSet.add(supplierRel.getSiteCode());
                 }
             }
         }
-       
-        if (applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) { 
-            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
+
+        if(applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {
+            if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
                 businessUnitDAO.setLoginSuccess(loginId, false);
@@ -257,30 +259,30 @@ public class UserService {
             }
             //In Supplier Management user would be supplier/internal user
             //TODO given the position within an if with a reverse condition, this will never be executed
-            if (!applicationId.equals(EnumTypes.APPLICATION_ID.SQM) && ((defaultAcIdSupplierRel == null)
+            if(!applicationId.equals(EnumTypes.APPLICATION_ID.SQM) && ((defaultAcIdSupplierRel == null)
                     || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(defaultAcIdSupplierRel.getSupplierNumber())))) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
             }
-            
-            if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+
+            if(gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
                 return userLoginResponseDTO;
-            } 
+            }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to updateRelation table on successful login
         } else {
-            if (!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
+            if(!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
-                if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
+                if(!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("Invalid login id or password");
                     businessUnitDAO.setLoginSuccess(loginId, false);
                     return userLoginResponseDTO;
                 }
-                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                if(gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                     userLoginResponseDTO.setLoginId(loginId);
                     userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
                     return userLoginResponseDTO;
@@ -293,16 +295,16 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
-        userLoginResponseDTO.setForcePasswordChange( acIds.getChgPwNextLogin() );
+        userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
         // only check if we don't already have to change pw
-        if ( !"T".equals( userLoginResponseDTO.getForcePasswordChange() ) &&
-                            gSetup.getFrcPasswordChg() != null && 
-                            gSetup.getFrcPasswordChg() > 0 ) {
+        if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
+                && gSetup.getFrcPasswordChg() != null
+                && gSetup.getFrcPasswordChg() > 0) {
             Date chgDate = acIds.getPasswordChgDate();
             Date today = dateUtils.getCurrentDBDate();
-            Date target = dateUtils.addDay( chgDate, gSetup.getFrcPasswordChg().intValue() );
-            if ( target.before( today ) ) {
-                userLoginResponseDTO.setForcePasswordChange( "T" );
+            Date target = dateUtils.addDay(chgDate, gSetup.getFrcPasswordChg().intValue());
+            if(target.before(today)) {
+                userLoginResponseDTO.setForcePasswordChange("T");
             }
         }
         long currentSession = getAndIncrementSession();
@@ -311,7 +313,7 @@ public class UserService {
         logger.info(String.format("Log In: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, currentSession));
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
-                
+
         //mob: Added license verification and updateRelation GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);  //host name/ip from client
@@ -319,7 +321,7 @@ public class UserService {
         licenseRequestDTO.setBusinessUnit(businessUnitName);
 
         //For iFrame, pbly we can set to WEB for now
-        switch (applicationId) {
+        switch(applicationId) {
             case HANDHELD_ASSET:
                 licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
                 break;
@@ -335,13 +337,13 @@ public class UserService {
                 licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
                 break;
         }
-		
+
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
-        
+
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        if (!StringHelper.isNullorEmpty(resp)) { 
+        if(!StringHelper.isNullorEmpty(resp)) {
             //Message Type: ERROR OR Warning as INFO
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
@@ -351,51 +353,50 @@ public class UserService {
         }
         userLoginResponseDTO.setLicenseInfo(licenseResponseDTO);
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
-        if (isNull(gBusinessUnit)) {
+        if(isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(DebugUtility.objToString(gBusinessUnit, GBusinessUnit.class));
         }
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
 //        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
-            businessUnitDTO.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());        
+        businessUnitDTO.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());
 //        } else {
 //            businessUnitDTO.setReportHeaderImage(null);  //Ensure null for iframe.
 //        }
-            
+
         userLoginResponseDTO.setBusinessUnitObj(businessUnitDTO);
-        
+
         // rjw: don't pass the serial num back to client, security issue
         gSetup.setSerialNum("");
         userLoginResponseDTO.setClientModuleList(globalProductSetupService.modulesToList(gSetup.getClientEnabledModules()));
         userLoginResponseDTO.setSetupObj(gSetup);
-        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
-        
-        userLoginResponseDTO.setConsolidatedSecurityGroup(PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class));
-        
-        //Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
+        List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnitName);
 
+        userLoginResponseDTO.setConsolidatedSecurityGroup(PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class));
+
+        //Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
         List<String> securityGroupList = new ArrayList();
-        for (AcSecurityGroup acSecurityGroup : securityGroups) {
+        for(AcSecurityGroupDTO acSecurityGroup : securityGroups) {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
         userLoginResponseDTO.setSecurityGroups(securityGroupList);
         //This is a list of business units for use with getAllowTypes() & getDenyTypes().
         List businessUnitList = new ArrayList();
-        if(gBusinessUnit.getParentBu() != null){
-            if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu())==0){
+        if(gBusinessUnit.getParentBu() != null) {
+            if(gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
                 //If logged in as a master business unit, BU and MBU will be the same, and we need a list of all child business units.
                 List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
-                for (GBusinessUnit businessUnit : childBusinessUnits){
+                for(GBusinessUnit businessUnit : childBusinessUnits) {
                     businessUnitList.add(businessUnit.getBusinessUnit());
-                }  
+                }
             } else {//Otherwise, we only need the BU and parent BU.
                 businessUnitList.add(gBusinessUnit.getBusinessUnit());
                 businessUnitList.add(gBusinessUnit.getParentBu());
             }
         } else {
-            businessUnitList.add(gBusinessUnit.getBusinessUnit());            
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());
         }
-        
+
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
@@ -405,19 +406,19 @@ public class UserService {
         //Add the projectAccess parameter to the responseDTO
         userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
         if(defaultAcIdSupplierRel != null) {
-            userLoginResponseDTO.setIsSupplier(true); 
+            userLoginResponseDTO.setIsSupplier(true);
             userLoginResponseDTO.setRestrictSupplier(defaultAcIdSupplierRel.getSupplierNumber());
             userLoginResponseDTO.setRestrictSupplierSite(defaultAcIdSupplierRel.getSiteCode());
             userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(defaultAcIdSupplierRel.getSupplierNumber(), businessUnits).getVName());
-        }else{
+        } else {
             userLoginResponseDTO.setIsSupplier(false);
         }
         userLoginResponseDTO.setLoginId(loginId);
-        userLoginResponseDTO.setIsWebAdmin(this.isWebAdmin(acIdsBum)); 
-        userLoginResponseDTO.setCanEnableLanguages(this.canEnableLanguages(loginId)); 
+        userLoginResponseDTO.setIsWebAdmin(this.isWebAdmin(acIdsBum));
+        userLoginResponseDTO.setCanEnableLanguages(this.canEnableLanguages(loginId));
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
-        
+
         //Set Skill Level list
         List<GSkillsToEmp> skillToEmpList = getGSkillsToEmpList(userLoginResponseDTO.getLoginId(), userLoginResponseDTO.getBusinessUnit());
         userLoginResponseDTO.setEmpSkillLevel(getListOfSkill(skillToEmpList));
@@ -430,25 +431,26 @@ public class UserService {
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         /**
-         * The block below is only for DEBUGGING PURPOSES.
-        Iterator menuAccessEntrySetIter = menuAccessMap.entrySet().iterator();
-        while(menuAccessEntrySetIter.hasNext()) {
-            Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
-            MenuItemDTO menuItem = menuAccessEntry.getValue();
-            if(menuItem.getAccessType().equals("N") || menuItem.getAccessType().equals("V")) {
-                System.out.println("GOT ACCESS TYPE - " + menuAccessEntry.getKey() + " : " + menuItem.getAccessType() + "\n\t");
-            }
-        }
-        */
+         * The block below is only for DEBUGGING PURPOSES. Iterator
+         * menuAccessEntrySetIter = menuAccessMap.entrySet().iterator();
+         * while(menuAccessEntrySetIter.hasNext()) {
+         * Map.Entry<String, MenuItemDTO> menuAccessEntry =
+         * (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
+         * MenuItemDTO menuItem = menuAccessEntry.getValue();
+         * if(menuItem.getAccessType().equals("N") ||
+         * menuItem.getAccessType().equals("V")) { System.out.println("GOT
+         * ACCESS TYPE - " + menuAccessEntry.getKey() + " : " +
+         * menuItem.getAccessType() + "\n\t"); } }
+         */
         // ---------------------------------------
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
-        
+
         //Adding approval groups by login id
         Map<String, Set<String>> approvalGroups = approvalGroupService.getAllApprovalGrousByLoginId(loginId, gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setApprovalGroups(approvalGroups);
-        
+
         //Update the UserInfo object with UserLoginResponseDTO object
         this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
         userInfo.setApplicationId(APPLICATION_ID.valueOf(licenseRequestDTO.getModuleId()));
@@ -456,28 +458,28 @@ public class UserService {
         // Initialize Export License
         exportLicense.setLoginId(loginId);
         exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-        exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
+        exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());
         exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
         List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
-        
+
         List exportDetails = exportLicenseDAO.getLicenseDetails(businessUnits);
         exportLicense.setLicenseDetails(exportDetails);
-                
+
         Map<String, Boolean> countryMap = new HashMap();
-        for (String code : countryCodes) {
+        for(String code : countryCodes) {
             countryMap.put(code, true);
         }
         exportLicense.setCountryCodeMap(countryMap);
-        
+
         Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, businessUnits);
         exportLicense.setAllowProprietary(propAttach);
         Map<String, Boolean> partMap = new HashMap();
         exportLicense.setPartNumberMap(partMap);
-        
+
         //Update public grid config permission
         List<GridConfigAccessDTO> secGrpToGridConfig = securityDAO.getGridConfigPermission(loginId, gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setSecGrpToGridConfig(secGrpToGridConfig);
-                
+
         List<GUserSettings> allQueries = userDAO.getAllSQMDashboardQueries();
         List<SQMDashboardQueryDTO> response = new ArrayList<>();
         // List<SQMDashboardQuery> allQueriesJSON = new ArrayList<>();
@@ -485,53 +487,53 @@ public class UserService {
             SQMDashboardQueryDTO res = new SQMDashboardQueryDTO();
             try {
                 Clob clob = query.getLData();
-                String queryDetails = clob.getSubString(1, (int) clob.length());
+                String queryDetails = clob.getSubString(1, (int)clob.length());
                 res.setQueryDetails(queryDetails);
-                
-                /* ObjectMapper mapper = new ObjectMapper();
-                SQMDashboardQuery queryJSON = mapper.readValue(queryDetails, SQMDashboardQuery.class);
-                allQueriesJSON.add(queryJSON);*/
+
+                /* ObjectMapper mapper = new ObjectMapper(); SQMDashboardQuery
+                 * queryJSON = mapper.readValue(queryDetails,
+                 * SQMDashboardQuery.class);
+                allQueriesJSON.add(queryJSON); */
                 return res;
-            } catch (Exception ex) {}
+            } catch (Exception ex) {
+            }
             return res;
         }).collect(Collectors.toList());
         // setAllQueriesJSON(allQueriesJSON);
-        
+
         userLoginResponseDTO.setSQMDashboardQueries(response);
-        
+
         // get show dashboard pref
         GUserSettings gUserSettings = gUserSettingsDAO.getGUserSettings(loginId, "4", "GLOBAL_SETTING", "USER_PREFERENCES");
         if(gUserSettings != null) {
             Clob lData = gUserSettings.getLData();
-            String s = lData.getSubString(1, (int) lData.length());
+            String s = lData.getSubString(1, (int)lData.length());
             StringReader sr = new StringReader(s);
             ObjectMapper objectMapper = new ObjectMapper();
             UserPref userPref = objectMapper.readValue(sr, UserPref.class);
-            if ( userPref != null ) {
-                userLoginResponseDTO.setShowDashboard( userPref.showDashboard );
+            if(userPref != null) {
+                userLoginResponseDTO.setShowDashboard(userPref.showDashboard);
             }
         }
-        
+
 //        exportLicenseService.checkAllRestricted();
-                 
         return userLoginResponseDTO;
     }
-    
-    /*public void setAllQueriesJSON(List<SQMDashboardQuery> allQueriesJSON) {
-        this.allQueriesJSON = allQueriesJSON;
-    }*/
+
+    /* public void setAllQueriesJSON(List<SQMDashboardQuery> allQueriesJSON) {
+     * this.allQueriesJSON = allQueriesJSON;
+    } */
     /**
-    public List<SQMDashboardQuery> getAllQueriesJSON() {
-        return this.allQueriesJSON;
-    }*/
-    
+     * public List<SQMDashboardQuery> getAllQueriesJSON() { return
+     * this.allQueriesJSON;
+    } */
     /**
      * Method that updates the passed UserInfo object reference with the values
-     * part of UserLoginReponseDTO. An alternate to BeanUtils.copyProperties due to
-     * Obfuscation confusion.
-     * 
+     * part of UserLoginReponseDTO. An alternate to BeanUtils.copyProperties due
+     * to Obfuscation confusion.
+     *
      * @param userInfo
-     * @param userLoginResponseDTO 
+     * @param userLoginResponseDTO
      */
     private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO) {
         userInfo.setActivateSupplierBySiteCode(userLoginResponseDTO.isActivateSupplierBySiteCode());
@@ -548,7 +550,7 @@ public class UserService {
         if(userLoginResponseDTO.getIsSupplier() != null) {
             userInfo.setIsSupplierLogin(userLoginResponseDTO.getIsSupplier());
         } else {
-            userInfo.setIsSupplierLogin(false);            
+            userInfo.setIsSupplierLogin(false);
         }
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
@@ -561,35 +563,35 @@ public class UserService {
         userInfo.setSiteCodesBySupplierNum(userLoginResponseDTO.getSupplierSiteCodeMap());
         userInfo.setReportHeaderImage(userLoginResponseDTO.getBusinessUnitObj().getReportHeaderImage());
     }
-   
+
     //mob: Added logout to remove GAudit for a loginId
     public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier) throws Exception {
-        if(isNull(userLoginRequestDTO)){
+        if(isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
-        
+
         AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
-        if (loginAlias != null){
+        if(loginAlias != null) {
             loginId = loginAlias.getLoginid();
         }
-        
+
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
-        if (acIds == null ) {
+        if(acIds == null) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id");  
+            userLoginResponseDTO.setMessage("Invalid login id");
             return userLoginResponseDTO;
-        }        
-        
-        if (StringHelper.isNullorEmpty(businessUnitName)) {
+        }
+
+        if(StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
         }
-        
+
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
-        
-        if (isNull(acIdsBum)) {
+
+        if(isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
             return userLoginResponseDTO;
@@ -600,7 +602,7 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
 
         //Log the logout including the session id. 
-        logger.info(String.format("Log Out: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, userLoginRequestDTO.getLoginSessionID()));       
+        logger.info(String.format("Log Out: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, userLoginRequestDTO.getLoginSessionID()));
 
         //mob: Added license verification and updateRelation GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
@@ -610,16 +612,16 @@ public class UserService {
         licenseRequestDTO.setIsSupplierRestricted(isRestrictedSupplier);
         try {
             //Try to override application id from UserInfo
-            if (!isNull(userInfo) && userInfo.getApplicationId() != null) {
+            if(!isNull(userInfo) && userInfo.getApplicationId() != null) {
                 applicationId = userInfo.getApplicationId().toString();
                 licenseRequestDTO.setIsSupplierRestricted(userInfo.isSupplierLogin());
             }
-        } catch(Exception e) {
+        } catch (Exception e) {
             //Don't overrider module id if userInfo is not available
             //This is possible when logout is called from sessionEndedListner
             logger.info(e.getMessage());
         }
-        licenseRequestDTO.setModuleId(applicationId);	
+        licenseRequestDTO.setModuleId(applicationId);
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
@@ -627,8 +629,8 @@ public class UserService {
         String resp = licenseResponseDTO.getMessage();
 
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        
-        if (!StringHelper.isNullorEmpty(resp)) { 
+
+        if(!StringHelper.isNullorEmpty(resp)) {
             //Message Type: ERROR OR Warning as INFO
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
@@ -638,18 +640,19 @@ public class UserService {
 
         return userLoginResponseDTO;
     }
+
     //lgh 12/13/2015: Lookups the parent business unit using a caching mechanism to avoid DB hits.
     public String getParentBusinessUnit(String aBusinessUnit) {
-        if (businessUnitToParent == null) {
+        if(businessUnitToParent == null) {
             businessUnitToParent = new HashMap();
         }
-        
-        if (businessUnitToParent.containsKey(aBusinessUnit)) {
+
+        if(businessUnitToParent.containsKey(aBusinessUnit)) {
             return businessUnitToParent.get(aBusinessUnit);
         } else {
             GBusinessUnit record = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
 
-            if (record != null) {
+            if(record != null) {
                 businessUnitToParent.put(aBusinessUnit, record.getParentBu());
                 return record.getParentBu();
             } else {
@@ -657,7 +660,7 @@ public class UserService {
             }
         }
     }
-    
+
 //    // The default menu item access is false ("F").
 //    // If any of the user's security groups allow the user access to an item then we flag that item as true ("T").
 //    private Map consolidateSecurityGroups(List<AcSecurityGroup> securityGroups, GBusinessUnit gBusinessUnit) {
@@ -747,15 +750,14 @@ public class UserService {
 //        }
 //        return consolidatedSecurityGroupMap;
 //    }
-
     public boolean validate(String user, String password, AcIds acIds) {
-        if(isNull(acIds)){
+        if(isNull(acIds)) {
             throw new IllegalArgumentException(DebugUtility.objToString(acIds, AcIds.class));
         }
         boolean isValid = false;
 
-		final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
-        if (hashedPassword.equals(acIds.getPasswd())) {
+        final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
+        if(hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
         }
         return isValid;
@@ -776,8 +778,8 @@ public class UserService {
         }
         return hashedPassword;
     }
-    
-    public Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+
+    public Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userNCTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);
@@ -796,7 +798,7 @@ public class UserService {
         List userAMTypesView = securityDAO.getUserAMTypesView(businessUnit, businessUnitList, securityGroupList);
         List userAMTypesCreate = securityDAO.getUserAMTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userAMTypesEdit = securityDAO.getUserAMTypesEdit(businessUnit, businessUnitList, securityGroupList);
-        
+
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
         allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
@@ -818,35 +820,35 @@ public class UserService {
         allowDenyMap.put("AMTypesEdit", userAMTypesEdit);
         return allowDenyMap;
     }
-    
+
     public UserChangePasswordResponseDTO changeOtherUserPassword(OtherUserChangePasswordRequestDTO request) throws SQLException {
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         String strPwErrorMessage = null;
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());
-        if(request.getPassword() == null || request.getNewpassword() == null || request.getConfirmpassword() == null){
+        if(request.getPassword() == null || request.getNewpassword() == null || request.getConfirmpassword() == null) {
             strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
         } else if(!validate(request.getLoginId(), request.getPassword(), acIds)) {
-                strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
+            strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
         }
-        
+
         if(StringHelper.isNullorEmpty(strPwErrorMessage)) {
             UserChangePasswordRequestDTO userChangePasswordRequestDTO = new UserChangePasswordRequestDTO();
             userChangePasswordRequestDTO.setLoginId(request.getLoginIdToChangePassword());
             userChangePasswordRequestDTO.setPassword(request.getNewpassword());
             userChangePasswordRequestDTO.setNewpassword(request.getNewpassword());
             userChangePasswordRequestDTO.setConfirmpassword(request.getConfirmpassword());
-            
+
             userChangePasswordResponseDTO = changepassword(userChangePasswordRequestDTO, true, true, request.getChgPwNextLogin());
         } else {
             userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
             userChangePasswordResponseDTO.setIsSuccess(false);
         }
-        
+
         return userChangePasswordResponseDTO;
     }
-    
+
     public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal, boolean changingOtherPassword, String chgPwNextLogin) throws SQLException {
-        if (isNull(userLoginRequestDTO)) {
+        if(isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
         }
 
@@ -857,57 +859,57 @@ public class UserService {
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
         final String newPasswordSalt = userDAO.getPasswordSalt();
         final String hashedPassword = getHash(newPasswordSalt, newpassword);
-        
+
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
-        
+
         String strPwErrorMessage = null;
         userChangePasswordResponseDTO.setIsSuccess(false);
         userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
-        if(password == null || newpassword == null || confirmpassword == null){
+        if(password == null || newpassword == null || confirmpassword == null) {
             strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
-        } else if (!changingOtherPassword && !validate(loginId, password, acIds)) {
-                strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
-        } else if (!(newpassword.equals(confirmpassword))) {
+        } else if(!changingOtherPassword && !validate(loginId, password, acIds)) {
+            strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
+        } else if(!(newpassword.equals(confirmpassword))) {
             strPwErrorMessage = "PASSWORD_DOES_NOT_MATCH";
-        } else if (newpassword.isEmpty() || password.isEmpty()) {
+        } else if(newpassword.isEmpty() || password.isEmpty()) {
             strPwErrorMessage = "PASSWORD_EMPTY_ERROR";
-        } else if (!changingOtherPassword && newpassword.equalsIgnoreCase(password)) {
+        } else if(!changingOtherPassword && newpassword.equalsIgnoreCase(password)) {
             strPwErrorMessage = "PASSWORD_SAME_AS_CURRENT_ONE";
         } else {
 
             GSetup gSetup = gSetupDAO.getGSetup();
 
-            if (gSetup.getPasswdMinLength() > 0 && newpassword.length() < gSetup.getPasswdMinLength()) {
+            if(gSetup.getPasswdMinLength() > 0 && newpassword.length() < gSetup.getPasswdMinLength()) {
                 strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";
             }
-            if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias()) && password.equalsIgnoreCase(acIds.getLoginidAlias())) {
+            if(strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias()) && password.equalsIgnoreCase(acIds.getLoginidAlias())) {
                 //may be here we should use new password
                 strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
             }
-            if (strPwErrorMessage == null && gSetup.getPasswdMinAge() > 0 ) {
-                Date dateNeeded = dateUtils.addDay( acIds.getPasswordChgDate(), gSetup.getPasswdMinAge() );
+            if(strPwErrorMessage == null && gSetup.getPasswdMinAge() > 0) {
+                Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
                     Date today = dateUtils.getCurrentDBDate();
-                    if ( dateNeeded.after( today ) ) {
+                    if(dateNeeded.after(today)) {
                         strPwErrorMessage = "PASSWORD_MINIMUM_TIME";
                     }
-                } catch ( SQLException e ) {
+                } catch (SQLException e) {
                     strPwErrorMessage = "PASSWORD_DATABASE_FAILURE";
                 }
             }
 
-            if (strPwErrorMessage == null && gSetup.getPasswdNumToRemember() > 0) {
+            if(strPwErrorMessage == null && gSetup.getPasswdNumToRemember() != null && gSetup.getPasswdNumToRemember() > 0) {
                 final List<AcIdsPwAndSaltDTO> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
-                for (AcIdsPwAndSaltDTO old : oldPwdList) {
+                for(AcIdsPwAndSaltDTO old : oldPwdList) {
                     // hash the new password with the old salt, compare to old hashedpw
                     String newPwOldSaltHash = getHash(old.getPasswdSalt(), newpassword);
-                    if (newPwOldSaltHash.equals(old.getPasswd())) {
+                    if(newPwOldSaltHash.equals(old.getPasswd())) {
                         strPwErrorMessage = "PASSWORD_ONE_OF_THE_OLD_PASSWORD";
                         break;
                     }
                 }
             }
-            if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdAllowAlpha())) {
+            if(strPwErrorMessage == null && "T".equals(gSetup.getPasswdAllowAlpha())) {
 
                 int counter = 0;
                 List<Character> validOp = Arrays.asList('!', '@', '#', '$', '%', '^', '&', '*', '(', ')');
@@ -915,17 +917,17 @@ public class UserService {
                 boolean upperCase = false;
                 boolean digit = false;
                 boolean specialChar = false;
-                for (char ch : newpassword.toCharArray()) {
-                    if (Character.isUpperCase(ch) && upperCase == false) {
+                for(char ch : newpassword.toCharArray()) {
+                    if(Character.isUpperCase(ch) && upperCase == false) {
                         counter += 1;
                         upperCase = true;
-                    } else if (Character.isLowerCase(ch) && lowerCase == false) {
+                    } else if(Character.isLowerCase(ch) && lowerCase == false) {
                         counter += 1;
                         lowerCase = true;
-                    } else if (Character.isDigit(ch) && digit == false) {
+                    } else if(Character.isDigit(ch) && digit == false) {
                         counter += 1;
                         digit = true;
-                    } else if (validOp.contains(ch) && specialChar == false) {
+                    } else if(validOp.contains(ch) && specialChar == false) {
                         counter += 1;
                         specialChar = true;
                     } else {
@@ -933,19 +935,19 @@ public class UserService {
                     }
                 }
 
-                if (counter < 3) {
+                if(counter < 3) {
                     strPwErrorMessage = "PASSWORD_CONSTRAINS_NOT_SATISFIED";
                 }
             }
         }
-            
-        if (strPwErrorMessage == null) {
+
+        if(strPwErrorMessage == null) {
             String whoModified = loginId;
             if(changingOtherPassword) {
                 whoModified = userInfo.getLoginId();
             }
             final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt, whoModified, chgPwNextLogin);
-            if (result) {
+            if(result) {
                 userChangePasswordResponseDTO.setIsSuccess(true);
                 userChangePasswordResponseDTO.setMessage("SUCCESS");
             }
@@ -961,9 +963,9 @@ public class UserService {
         ChangeBUResponseDTO response = new ChangeBUResponseDTO();
         List<MasterBUDTO> buTempList = businessUnitDAO.getBU(loginId);
         response.setMasterBUList(buTempList);
-        
+
         return response;
-         //To change body of generated methods, choose Tools | Templates.
+        //To change body of generated methods, choose Tools | Templates.
     }
 
     public setDefaultBUResponseDTO setDefaultBU(setDefaultBURequestDTO defaultBURequestDTO) {
@@ -971,7 +973,7 @@ public class UserService {
         String defaultBU = defaultBURequestDTO.getDefaultBU();
         setDefaultBUResponseDTO response = new setDefaultBUResponseDTO();
         final boolean result = userDAO.setDefaultBU(loginId, defaultBU);
-        if(result){
+        if(result) {
             response.setIsSuccess(true);
             response.setMessage("Success");
         }
@@ -979,35 +981,37 @@ public class UserService {
     }
 
     public BusinessUnitDTO getBUObj(getBUObjectRequestDTO buObjectRequest) throws SQLException {
-       String businessUnit = buObjectRequest.getBusinessUnit();
-       GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
-       BusinessUnitDTO response = new BusinessUnitDTO();
-       PropertyHelper.copyProperties(gBusinessUnit, response);
-       response.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());   
-       return response;
+        String businessUnit = buObjectRequest.getBusinessUnit();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        BusinessUnitDTO response = new BusinessUnitDTO();
+        PropertyHelper.copyProperties(gBusinessUnit, response);
+        response.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());
+        return response;
     }
 
     //ToDo: Who is considered as an admin
-    private boolean isWebAdmin(AcIdsBum acIdsBum){
+    private boolean isWebAdmin(AcIdsBum acIdsBum) {
         boolean isWebAdmin = false;
-        if(acIdsBum.getWebAdministrator().equals("T")){
+        if(acIdsBum.getWebAdministrator().equals("T")) {
             isWebAdmin = true;
         }
         return isWebAdmin;
     }
+
     //ToDo: Who can enable Languages?  
-    private Boolean canEnableLanguages(String loginId){
-        if(loginId == null) {}
+    private Boolean canEnableLanguages(String loginId) {
+        if(loginId == null) {
+        }
         return true;
     }
-    
+
     /**
-     * Consolidate all the menu item access levels for all of the security groups.
-     * The best access for any given security group is used for the menu item.
-     * For example if ufrmAmAudit has view only access "V" in the VIEWONLY security group, 
-     * but "E" edit access in SUPERUSER, then the Edit "E" access will be 
-     * granted to the user for the ufrmAmAudit menu item.
-     * 
+     * Consolidate all the menu item access levels for all of the security
+     * groups. The best access for any given security group is used for the menu
+     * item. For example if ufrmAmAudit has view only access "V" in the VIEWONLY
+     * security group, but "E" edit access in SUPERUSER, then the Edit "E"
+     * access will be granted to the user for the ufrmAmAudit menu item.
+     *
      * @param menuAccessDataDTO
      * @return Map
      */
@@ -1016,8 +1020,8 @@ public class UserService {
         for(MenuItemDTO newMenuItem : menuAccessDataDTO.getMenuItem()) {
             //Same menu item can belongs to many module so use module type and menu item combination for a hashmap key
             String key = newMenuItem.getModuleType() + newMenuItem.getMenuItem() + newMenuItem.getParentMenuId();
-            if (result.containsKey(key)) {
-                MenuItemDTO currentMenuItem = (MenuItemDTO) result.get(key);
+            if(result.containsKey(key)) {
+                MenuItemDTO currentMenuItem = (MenuItemDTO)result.get(key);
                 AccessPrivilege currentAP = AccessPrivilege.fromString(currentMenuItem.getAccessType());
                 AccessPrivilege newAP = AccessPrivilege.fromString(newMenuItem.getAccessType());
                 AccessPrivilege bestAP = AccessPrivilege.getBestAccess(currentAP, newAP);
@@ -1028,25 +1032,26 @@ public class UserService {
         }
         return result;
     }
-    
+
     public List<SQMDashboardPrefsDTO> getSQMDashboardPrefs(String userType) {
         List<GUserSettings> sqmDashboardPrefs = userDAO.getSQMDashboardPrefs(userType);
-        
+
         Long versionForInternalUser = 1L;
-        
+
         List<SQMDashboardPrefsDTO> response = new ArrayList<>();
         response = sqmDashboardPrefs.stream().map(pref -> {
             SQMDashboardPrefsDTO res = new SQMDashboardPrefsDTO();
             try {
                 Clob clob = pref.getLData();
-                res.setPrefDetails(clob.getSubString(1, (int) clob.length()));
-                if (versionForInternalUser.equals(pref.getVersion())) {
+                res.setPrefDetails(clob.getSubString(1, (int)clob.length()));
+                if(versionForInternalUser.equals(pref.getVersion())) {
                     res.setUserType("INTERNAL");
                 } else {
                     res.setUserType("SUPPLIER");
                 }
                 return res;
-            } catch (SQLException ex) {}
+            } catch (SQLException ex) {
+            }
             return res;
         }).collect(Collectors.toList());
         return response;
@@ -1054,21 +1059,20 @@ public class UserService {
 
     public UserSavedQueryResponseDTO updateSQMDashboardPrefs(String userType, String prefDetails) {
         GUserSettings userSettings = userDAO.updateSQMDashboardPrefs(userType, prefDetails);
-        
+
         UserSavedQueryResponseDTO response = new UserSavedQueryResponseDTO();
         response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
         return response;
     }
-    
-    
-    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req) throws SQLException{
+
+    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req) throws SQLException {
         ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
-        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         boolean hasSkill = true;
         boolean clockOn = false;
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
         clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
-        if(!hasSkill){
+        if(!hasSkill) {
             List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
             hasSkill = !skillOverrides.isEmpty();
             if(!hasSkill) {
@@ -1076,33 +1080,33 @@ public class UserService {
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
-        GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
+        GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList, null);
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);
         return response;
     }
-    
+
     public MenuItemAccessMapRespDTO getMenuItemAccessForGT(GtMenuItemAccessRequestDTO req) {
         MenuItemAccessMapRespDTO response = new MenuItemAccessMapRespDTO();
         List<String> moduleNames = new ArrayList<>(Arrays.asList("GT"));
-        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(userInfo.getSecurityGroups(), req.getBusinessUnit(), moduleNames, req.getGtsnGroup() );
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(userInfo.getSecurityGroups(), req.getBusinessUnit(), moduleNames, req.getGtsnGroup());
         Map gtMenuItemAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         response.setMenuItemAccess(gtMenuItemAccessMap);
         return response;
     }
-    
-    private List<String> getListOfSkill(List<GSkillsToEmp> gSkillsToEmpList){
+
+    private List<String> getListOfSkill(List<GSkillsToEmp> gSkillsToEmpList) {
         List<String> skillList = new ArrayList<>();
-        if(isNull(gSkillsToEmpList)){
-            for(GSkillsToEmp record: gSkillsToEmpList){
+        if(isNull(gSkillsToEmpList)) {
+            for(GSkillsToEmp record : gSkillsToEmpList) {
                 skillList.add(record.getSkillLevel());
             }
         }
 
         return skillList;
     }
-    
+
     public ValidatePasswordResponseDTO validatePassword(ValidatePasswordRequestDTO request) {
         ValidatePasswordResponseDTO response = new ValidatePasswordResponseDTO();
         AcIds acIds = businessUnitDAO.getAcIds(request.getLoginId());

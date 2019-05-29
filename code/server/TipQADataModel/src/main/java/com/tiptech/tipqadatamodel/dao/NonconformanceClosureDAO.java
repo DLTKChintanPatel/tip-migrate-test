@@ -1,3 +1,4 @@
+// LINT_TAG 6CCE6AB5E8E7E976BF39DE9D745F5A4639333E26D038E3D42D199E1D985793DB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -136,10 +137,8 @@ public class NonconformanceClosureDAO extends BaseDAO{
             if (highestLetter.compareTo(ncLetter.getNcLetter()) < 0){
                 highestLetter = ncLetter.getNcLetter();
             }
-            if (highestLetter.compareTo(ncLetter.getNcLetter()) == 0) {
-                if (ncLetter.getLineNumber() != null && highestNumber.compareTo(ncLetter.getLineNumber().toString()) < 0){
-                    highestNumber = ncLetter.getLineNumber().toString();
-                }
+            if (highestLetter.compareTo(ncLetter.getNcLetter()) == 0 && ncLetter.getLineNumber() != null && highestNumber.compareTo(ncLetter.getLineNumber().toString()) < 0){
+                highestNumber = ncLetter.getLineNumber().toString();
             }     
         }
         return highestLetter+highestNumber;

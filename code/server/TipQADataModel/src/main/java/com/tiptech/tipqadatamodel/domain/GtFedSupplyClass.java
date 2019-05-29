@@ -1,6 +1,13 @@
-// LINT_TAG 6ED1C5D1DDA33149E20D0C0989BA7DC09042FD66364915C15CDB78BDEB60DC7
+// LINT_TAG 7FD8452C3B2B689C8A5AE4614488979368DA06B70FC4A14984BE3387D348DCC4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -15,6 +22,10 @@ public class GtFedSupplyClass  extends DomainBase {
      private String fedSupplyClassDesc;
      private String businessUnit;
      private String RStatus;
+     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
 
     public GtFedSupplyClass() {
     }
@@ -32,6 +43,22 @@ public class GtFedSupplyClass  extends DomainBase {
        this.fedSupplyClassDesc = fedSupplyClassDesc;
        this.businessUnit = businessUnit;
        this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtFedSupplyClassPk() {

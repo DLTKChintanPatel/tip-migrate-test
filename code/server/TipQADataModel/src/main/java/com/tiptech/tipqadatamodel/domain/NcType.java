@@ -1,4 +1,4 @@
-// LINT_TAG 4F4A2C1C428E157F8229ED0AFFEF044E6F7290E2470A6B429E28141944376105
+// LINT_TAG 1341482F38D1518834970F33BDB644502E0A20ECBB10BED458EDAFCF64B40B98
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -378,6 +378,8 @@ public class NcType  extends DomainBase {
      private String binLocationValidate;
      private String suppressMrpDispUpdates;//360
      private String validateOnSubassyAppliesTo;
+     // one-to-one
+     private NcTypeExt ncTypeExt;
      //Non DB Field
      private String isCommentRevised;
      private String isAttachmentModified;
@@ -2929,8 +2931,16 @@ public class NcType  extends DomainBase {
 
     public void setValidateOnSubassyAppliesTo(String validateOnSubassyAppliesTo) {
         this.validateOnSubassyAppliesTo = validateOnSubassyAppliesTo;
-    }    
+    }
 
+    public NcTypeExt getNcTypeExt() {
+        return ncTypeExt;
+    }
+
+    public void setNcTypeExt(NcTypeExt ncTypeExt) {
+        this.ncTypeExt = ncTypeExt;
+    }
+    
     public String getIsCommentRevised() {
         return isCommentRevised;
     }

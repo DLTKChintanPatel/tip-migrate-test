@@ -1,4 +1,4 @@
-// LINT_TAG 9BC880C0CF073390468671591C86BCBA4FE3816A9BCF89BC3819558802B5FD97
+// LINT_TAG 730849231818F44EF1A8B1291880795F609F4B36303D3EF2A3B20D07365008E5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -43,7 +43,7 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
-import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
+//import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
@@ -139,14 +139,14 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/setup", method = RequestMethod.PUT)
-    public IPSetupResponseDTO getIPSetup(@RequestBody IPSetupRequestDTO req) {
+    public IPSetupResponseDTO getIPSetup(/* @RequestBody IPSetupRequestDTO req */) {
         IPSetupResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getIPSetup(req);
-            }
+//            if (req != null && req.validate()) {
+                response = inspectionService.getIPSetup();
+//            }
         } catch (Throwable th) {
-            System.out.println(req.toString());
+//            System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             response = new IPSetupResponseDTO();
             response.setMessage(th.getMessage());

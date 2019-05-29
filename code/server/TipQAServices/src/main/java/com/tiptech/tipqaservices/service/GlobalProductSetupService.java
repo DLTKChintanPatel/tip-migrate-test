@@ -1,4 +1,4 @@
-// LINT_TAG 84786EBDA10C5457D992431F4AA0DCE517538E24CC2C0F20C18DB5EC1293C0AA
+// LINT_TAG F27669E792CF3BE94AA058B5BA7097CB8B0471D9FB5B02DAB6A5A1F9B61E2EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,16 +113,24 @@ public class GlobalProductSetupService {
         return response;
     }
 
-    public GSetupHistDTO getGSetupHist() {
+    public GSetupHistDTO getGSetupHist(String client) throws Exception {
         GSetupHistDTO response = new GSetupHistDTO();
-        List<GSetup> gSetupHist = gSetupDao.getGSetupHist();
-        List<GSetupDTO> gSetupHistDto = new ArrayList<>();
-        for(GSetup gSetup : gSetupHist) {
+        
+        List<GSetup> gSetupList = gSetupDao.getGSetupHist();
+        
+        List<GSetupDTO> gSetupDtoList = new ArrayList<>();
+        LicenseResponseDTO licDto = getLicenseInfo(client);
+        
+        for(GSetup gSetup : gSetupList) {
             GSetupDTO gSetupDto = new GSetupDTO();
             BeanUtils.copyProperties(gSetup, gSetupDto);
-            gSetupHistDto.add(gSetupDto);
+            
+            gSetupDto.setClientModuleList(modulesToList(gSetup.getClientEnabledModules()));
+            gSetupDto.setLicenseInfo(licDto);
+            gSetupDtoList.add(gSetupDto);
+            
         }
-        response.setgSetupHist(gSetupHistDto);
+        response.setgSetupHist(gSetupDtoList);
         return response;
     }
 

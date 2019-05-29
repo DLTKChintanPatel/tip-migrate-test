@@ -1,4 +1,4 @@
-// LINT_TAG 6A33065AD7C8981FCF9CAEB42880A316E166D95BADC5CF961F34D643FA755F55
+// LINT_TAG 74E24121E59768407E8EB5FE454BD68478A3E570BF05875F12472207A3CE6FED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtStockRoomExt;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -74,13 +76,17 @@ public class GtStockRoomDAO extends BaseDAO {
     }
     
     public List<AcGtAccess> getToolTypeToStockRoomRel(List<String> securityGroups, String busUnit, List<String> gtypeList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcGtAccess.class);
-        cr.add(Restrictions.in("securityGroup", securityGroups));
-        cr.add(Restrictions.eq("businessUnit", busUnit));
-        cr.add(Restrictions.in("gtype", gtypeList));
-        List<AcGtAccess> response = cr.list();
-        return response;
+        if (!gtypeList.isEmpty()) {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AcGtAccess.class);
+            cr.add(Restrictions.in("securityGroup", securityGroups));
+            cr.add(Restrictions.eq("businessUnit", busUnit));
+            cr.add(Restrictions.in("gtype", gtypeList));
+            List<AcGtAccess> response = cr.list();
+            return response;
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     public GtStockRoom getStockRoom(String stockRoom, String rstatus, List<String> businessUnits) {
@@ -90,6 +96,15 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtStockRoomExt getStockRoomExt(String stockRoom, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtStockRoomExt.class);
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtStockRoomExt response = (GtStockRoomExt) cr.uniqueResult();
         return response;
     }
     

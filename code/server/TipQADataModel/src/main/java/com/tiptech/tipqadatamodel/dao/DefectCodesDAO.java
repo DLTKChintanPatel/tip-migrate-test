@@ -1,4 +1,4 @@
-// LINT_TAG 750CC9CB1B852B81D658876EE5B795C28CD760A28A64B9F7FA68725EEEF54B15
+// LINT_TAG 32B5C709C82A7E8B3166D07A2262A85305D3BC4D25043B36660C9407459D2E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,8 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
@@ -148,7 +148,7 @@ public class DefectCodesDAO {
     }
     
     @Transactional
-    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode, String masterBusinessUnit){
+    public List<GDefectCodes> getDefectCodesSN(SnSetupDTO snSetup, String operationCode, String masterBusinessUnit){
         StringBuilder sql = new StringBuilder(256);
         sql.append(" SELECT * FROM G_DEFECT_CODES \n");
         sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T' \n");

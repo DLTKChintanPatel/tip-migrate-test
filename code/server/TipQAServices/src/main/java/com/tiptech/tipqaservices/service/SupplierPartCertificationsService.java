@@ -1,3 +1,4 @@
+// LINT_TAG ABC018E77C113BCE97089242238546A1C6CB0E95C1460546FA5FC33A49FC0DD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,7 +146,7 @@ public class SupplierPartCertificationsService {
         for(SupplierPartCertificationDTO partCertification: pnCertDto){
             boolean isNew = !partCertification.isIsExistInDb();
             boolean canSave = false;
-            boolean updateRiMaster = false;
+//            boolean updateRiMaster = false;
             SrPnCert srPnCert = new SrPnCert();
             
             this.updatePnCertComments(partCertification);
@@ -153,7 +154,7 @@ public class SupplierPartCertificationsService {
                 srPnCert = new SrPnCert();
                 BeanUtils.copyProperties(partCertification, srPnCert);
                 canSave = true;
-                updateRiMaster = true;
+//                updateRiMaster = true;
             }else{
                 SupplierPartCertificationDTO pnCertDtoOriginal = pnCertificationFromDb.get(partCertification.getListIndex());
                 SrPnCert originalSrPnCert = new SrPnCert();
@@ -165,7 +166,7 @@ public class SupplierPartCertificationsService {
                         (partCertification.isCommentTextChanged())); 
                 if(!originalSrPnCert.getSkipLotApproved().equals(srPnCert.getSkipLotApproved())){
                     //updateRelation RI_MASTER on skip lot value change
-                    updateRiMaster = true;
+//                    updateRiMaster = true;
                 }
             }
             //Validate part number and manufacture part(pnly if it is exist)
@@ -220,6 +221,7 @@ public class SupplierPartCertificationsService {
             //create new record in G_HOST_VENDOR_PNCERT if doesn't exist
 	    //If record already exist than updateRelation TRANSTAT = 'R', R_STATUS = 'A', CHANGE_DATE and CERTIFICATION_FLAG.
             
+        if(request != null) {}
         GHostVendorPncert gHostVendorPnCert = partCertificationsDAO.getGHostVendorPnCert(srPnCert.getSupplierNumber(), srPnCert.getPartNumber(), srPnCert.getBusinessUnit(), srPnCert.getSiteCode(), srPnCert.getHostOrganization());
         if(gHostVendorPnCert == null){
             gHostVendorPnCert = new GHostVendorPncert();

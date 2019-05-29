@@ -1,4 +1,4 @@
-// LINT_TAG 66CB2B569862132AB0B4E43BB43D41E2E912D961508A3664C81F2397466026C6
+// LINT_TAG 94B0EA1D0E8277DC954B26298E619C74A0C33A08BA0AAE8A39EC28E2F91994A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,15 @@ import java.util.List;
  */
 public class InvAndInStatusResponseDTO extends BaseDTO{
     private List<String> statuses;
+    private String defaultStatus;
+
+    public String getDefaultStatus() {
+        return defaultStatus;
+    }
+
+    public void setDefaultStatus(String defaultStatus) {
+        this.defaultStatus = defaultStatus;
+    }
 
     public InvAndInStatusResponseDTO() {
     }

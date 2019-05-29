@@ -1,4 +1,4 @@
-// LINT_TAG DAF465771A31CEA2CF77EFB6C5CFC5EDB509E693F1347312BFF80F6D549C0D5
+// LINT_TAG 4B1A8B458B43F16223BD180470BE83D4995F8392D06CA767CFA6FF96DF6E7BE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,15 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
      private boolean isNew;
      private String instText;
      private String isInstTextRevised;
+     private String useHist;
+
+    public String getUseHist() {
+        return useHist;
+    }
+
+    public void setUseHist(String useHist) {
+        this.useHist = useHist;
+    }
 
     public long getCritSn() {
         return critSn;

@@ -1,4 +1,4 @@
-// LINT_TAG F4620357B7A31457C312673F495046B1BF7B1D6DDE8BCE32E4C464A8A124CEA6
+// LINT_TAG D628761129EC2AD3B32742AE7CEA000C5E19F11F3AD18664A30508EFA8BEA9F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,8 @@ public class SnCustomData extends DomainBase {
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
+    private long snTransHistSnsn;
+    private String serialNum;
 
     public long getSnCustomDataPk() {
         return SnCustomDataPk;
@@ -170,6 +172,22 @@ public class SnCustomData extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getSnTransHistSnsn() {
+        return snTransHistSnsn;
+    }
+
+    public void setSnTransHistSnsn(long snTransHistSnsn) {
+        this.snTransHistSnsn = snTransHistSnsn;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
     }
 
 }

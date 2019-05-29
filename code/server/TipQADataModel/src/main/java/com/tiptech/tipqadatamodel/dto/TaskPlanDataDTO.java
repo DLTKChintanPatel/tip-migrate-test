@@ -1,3 +1,4 @@
+// LINT_TAG FE6D2685680B678DCF666B3C4076A5A7ADCE1E37DDE16137932E1CBFA3B55F25
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
@@ -73,8 +74,9 @@ public class TaskPlanDataDTO extends BaseDTO{
 
     
     public TaskPlanDataDTO(Object[] queryResult){
-        if (queryResult[0] != null)
+        if (queryResult[0] != null) {
             this.ncTaskPlanPk = ((BigDecimal)queryResult[0]).longValueExact();
+        }
         this.taskCode = (String)queryResult[1];
         this.taskDesc = (String)queryResult[2];
         this.ncLetter = (String)queryResult[3];
@@ -87,29 +89,37 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.dateCompleted = (Timestamp)queryResult[10];
         this.dateInspected = (Timestamp)queryResult[11];
         this.inspectedBy = (String)queryResult[12];
-        if (queryResult[13] != null)
+        if (queryResult[13] != null) {
             this.taskPlanMtsn = ((BigDecimal)queryResult[13]).longValueExact();
-        if (queryResult[14] != null)
+        }
+        if (queryResult[14] != null) {
             this.attachGrpTaskPlan = ((BigDecimal)queryResult[14]).longValueExact();
-        if (queryResult[15] != null)
+        }
+        if (queryResult[15] != null) {
             this.attachGrpResult = ((BigDecimal)queryResult[15]).longValueExact();
-        if (queryResult[16] != null)
+        }
+        if (queryResult[16] != null) {
             this.taskSequence = ((BigDecimal)queryResult[16]).longValueExact();
+        }
         this.skillLevel = (String)queryResult[17];
-        if (queryResult[18] != null)
+        if (queryResult[18] != null) {
             this.escsn = ((BigDecimal)queryResult[18]).longValueExact();
+        }
         this.isResultTextRevised = (String)queryResult[19];
         this.preventPriorTaskEditSeq = (String)queryResult[20];
         this.taskPlanType = (String)queryResult[21];
         this.disposition = (String)queryResult[22];//Added with updateRelation.
         this.disLongDesc = (String)queryResult[23];//Added with updateRelation.
 
-        if (queryResult[24] != null)
+        if (queryResult[24] != null) {
             this.tpsn = ((BigDecimal)queryResult[24]).longValueExact();
-        if (queryResult[25] != null)
+        }
+        if (queryResult[25] != null) {
             this.ncsn = ((BigDecimal)queryResult[25]).longValueExact();
-        if (queryResult[26] != null)
+        }
+        if (queryResult[26] != null) {
             this.resultMtsn = ((BigDecimal)queryResult[26]).longValueExact();
+        }
         this.dateModified = (Timestamp) queryResult[27];
         this.extendedBy = (String) queryResult[28];
         this.isTaskPlanTextRevised = (String) queryResult[29];

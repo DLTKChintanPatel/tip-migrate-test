@@ -1,4 +1,4 @@
-// LINT_TAG 68967B89BD5C771B68FC97122C64122349207295F499DA2697B2392494A05D13
+// LINT_TAG EEE24AA147D40D321105D318482B54C47DD0A087C23EED80D40A68348F02760F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,7 +57,7 @@ public class GSerialAssignDAO {
     
     @Autowired
     private ProjectAccess projectAccess;
-
+    
     final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
 
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> buList, String bu, String workOrder) {
@@ -430,7 +430,7 @@ public class GSerialAssignDAO {
 //                    "              AND (G_SERIAL_ASSIGN.BUSINESS_UNIT =\n" +
 //                    "                       SN_TRANS_CURR.BUSINESS_UNIT)\n" +
                     " WHERE     1 = 1 \n" );
-        
+
         if(!isNullorEmpty(internalSerialNumber)){
             if(internalSerialNumber.contains("%") || internalSerialNumber.contains("_")){
                 sql.append(" AND (G_SERIAL_ASSIGN.SERIALNUM like :internalSerialNumber) \n");
@@ -567,7 +567,7 @@ public class GSerialAssignDAO {
             sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME <= :dateOfOperationTo) \n");
         }
         if("T".equals(checkProjectAccess)){
-            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
+            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, false));
         }
 
        
@@ -575,6 +575,7 @@ public class GSerialAssignDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
         query.setParameterList("buList", buList);
         if(!isNullorEmpty(internalSerialNumber)){
             query.setParameter("internalSerialNumber", internalSerialNumber);
@@ -952,7 +953,7 @@ public class GSerialAssignDAO {
         }
 
         if("T".equals(checkProjectAccess)){
-            sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));
+            sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, false));
         }
         sql.append(" AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
@@ -960,6 +961,7 @@ public class GSerialAssignDAO {
                     "         SN_TRANS_HIST.OPDATETIME \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(serialnum)){
             query.setParameter("serialnum", serialnum);

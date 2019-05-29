@@ -18,7 +18,7 @@
       </column>
     </property>
     <property name="disLongDesc" type="string">
-      <column length="40" name="DIS_LONG_DESC">
+      <column length="80" name="DIS_LONG_DESC">
         <comment>Disposition Code Description: An explanation of the Disposition Code.</comment>
       </column>
     </property>

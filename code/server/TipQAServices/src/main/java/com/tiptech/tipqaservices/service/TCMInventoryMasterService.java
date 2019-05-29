@@ -1,15 +1,36 @@
-// LINT_TAG CE07857678C7DE6DA9C5DB3B621ADDC303256F34B8999F17C42EFA0380F69E06
+// LINT_TAG 64804EE7BD4C08D8093ABF66E3BD78D364D3DAAD509D58C7E9A569544E9DF284
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.service;
+
+//import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -37,6 +58,9 @@ import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AddMaterialAllocationToGridRequestDTO;
@@ -105,6 +129,14 @@ public class TCMInventoryMasterService {
         return response;
     }
     
+    public TCMInventoryListFindFormResponseDTO queryTcmInventoryListFindForm(TCMInventoryFindFormQueryRequestDTO req) throws Throwable {
+        TCMInventoryListFindFormResponseDTO response = new TCMInventoryListFindFormResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<TCMInventoryListFindFormRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryFindFormList(buList, req);
+        response.setInventoryList(tList);
+        return response;
+    }
+    
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -122,7 +154,8 @@ public class TCMInventoryMasterService {
             }
             
             inventory.setBusinessUnit(req.getBusinessUnit());
-            
+            inventory.setDateRevised(dateUtils.getCurrentDBDate());
+            inventory.setRevisedBy(userInfo.getLoginId());
             tcmInventoryDAO.saveOrUpdateInventory(inventory, req.isIsNew());
             
             TcmInventoryHist inventoryHist = new TcmInventoryHist();
@@ -142,6 +175,9 @@ public class TCMInventoryMasterService {
             
             tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
             req.getInventory().setCommentMtsn(inventory.getCommentMtsn());
+            req.getInventory().setRevision(inventory.getRevision());
+            req.getInventory().setRevisedBy(inventory.getRevisedBy());
+            req.getInventory().setDateRevised(inventory.getDateRevised());
             response.setInventory(req.getInventory());
         }
         
@@ -153,7 +189,13 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateInventory(TCMInventoryDeleteOrReactivateRequestDTO req) {
+    public BaseDTO deleteOrReactivateInventory(TCMInventoryDeleteOrReactivateRequestDTO req) throws Exception {
+        MaterialAllocationDTO matAlloc = tcmInventoryDAO.getMaterialAllocationByInventoryItemNumber(req.getTcmInventoryPk());
+        
+        if(matAlloc != null) {
+            throw new Exception("INVENTORY_RECORD_CAN_NOT_BE_DELETED_AS_ONE_OR_MORE_MATERIAL_ALLOCATION_EXIST");
+        }
+        
         return tcmInventoryDAO.deleteOrReactivateInventory(req.getTcmInventoryPk());
     }
 
@@ -316,6 +358,10 @@ public class TCMInventoryMasterService {
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
         return new BaseDTO();
+    }
+
+    public RequalificationDataResponseDTO getRequalificationData(RequalificationDataRequestDTO req) {
+        return tcmInventoryDAO.getRequalificationData(req);
     }
 
     public MaterialInfoResponseDTO getMaterialInfo(String transactionId, boolean active) {

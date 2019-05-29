@@ -1,6 +1,5 @@
+// LINT_TAG A29A1E2D9FAB6FEC84902158569345BB672577071AE0066CC3A05F8AB19A45DE
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 
 /**
  *
@@ -8,13 +7,13 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
  */
 public class snSetupResponseDTO extends BaseDTO{
     
-    private SnSetup snSetup;
+    private SnSetupDTO snSetup;
 
-    public SnSetup getSnSetup() {
+    public SnSetupDTO getSnSetup() {
         return snSetup;
     }
 
-    public void setSnSetup(SnSetup snSetup) {
+    public void setSnSetup(SnSetupDTO snSetup) {
         this.snSetup = snSetup;
     }
     

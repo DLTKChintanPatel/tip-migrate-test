@@ -1,3 +1,4 @@
+// LINT_TAG 90313BB49482591D701CC37BDE34DB958A5E3F981401918F2CD7A26F74F1B299
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;

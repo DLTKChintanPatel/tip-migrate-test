@@ -1,4 +1,4 @@
-// LINT_TAG B3B171D54F462BDD982AC35AC4DCC72F4865292D3C2D64F1D744D0D368D1F2B2
+// LINT_TAG 8A738B9B848FCE7675A6EC8780E9D0708D4688E0BC1176C047BC9DA16EA8663F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import java.util.List;
 
 /**
@@ -15,13 +15,13 @@ import java.util.List;
  * @author Dhaivat
  */
 public class SnParamsHistListResponseDTO extends BaseDTO{
-    private List<SnSetup> snSetupList;
+    private List<SnSetupDTO> snSetupList;
 
-    public List<SnSetup> getSnSetupList() {
+    public List<SnSetupDTO> getSnSetupList() {
         return snSetupList;
     }
 
-    public void setSnSetupList(List<SnSetup> snSetupList) {
+    public void setSnSetupList(List<SnSetupDTO> snSetupList) {
         this.snSetupList = snSetupList;
     }
     

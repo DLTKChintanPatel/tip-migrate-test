@@ -1,4 +1,4 @@
-// LINT_TAG CD4A25A05A3280EBB7C9E39FE2A6D0B04C632BEA7403FB67746910BE1900AFEF
+// LINT_TAG 9EB91CE584EDC6882D088FF499C2233C3536D3D9129F51E9BA115E2E673EC740
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,6 +12,8 @@ import lombok.Setter;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 import java.util.Date;
+//import jdk.nashorn.internal.objects.annotations.Getter;
+//import jdk.nashorn.internal.objects.annotations.Setter;
 
 
 @Getter

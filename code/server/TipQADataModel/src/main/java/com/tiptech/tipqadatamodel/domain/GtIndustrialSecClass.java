@@ -1,6 +1,13 @@
-// LINT_TAG 3DA8A221D9AF1063C824E26318AD46DB5A3510266F445593D2A8E1A963E28C95
+// LINT_TAG C78E1343B24AA3485FAA5AB4B901F0D779DB33FAAEE5F869031601D98A80D5EA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
 
 
 
@@ -15,6 +22,10 @@ public class GtIndustrialSecClass  extends DomainBase {
      private String industrialSecClassDesc;
      private String businessUnit;
      private String RStatus;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateRevised;
 
     public GtIndustrialSecClass() {
     }
@@ -32,6 +43,22 @@ public class GtIndustrialSecClass  extends DomainBase {
        this.industrialSecClassDesc = industrialSecClassDesc;
        this.businessUnit = businessUnit;
        this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
    
     public long getGtIndustrialSecClassPk() {

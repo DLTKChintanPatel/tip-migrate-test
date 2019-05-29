@@ -1,4 +1,4 @@
-// LINT_TAG CF6ED4247C60FE2974AD44F94D64D48B96D06A2CCEC70919AF13C060ED0D14FF
+// LINT_TAG 7883F934CF65767B418A8C3EDCBFC7E47E0D3FE624ABC9C458E795E53BE90972
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,9 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponseDTO;
@@ -81,6 +84,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -734,6 +740,22 @@ public class ShopFloorController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/getSnTransHistForWoStep", method = RequestMethod.PUT)
+    public SnTransHistReponseDTO getSnTransHistForWoStep(@RequestBody GetGSerialAssignRecordsRequestDTO req) {
+        SnTransHistReponseDTO response = null;
+        try {
+            if (req != null) {
+                response = shopFloorService.getSnTransHistForWoStep(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SnTransHistReponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/getRouteOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
     public GetRouteOperationStepsForMassUpdateResponseDTO getRouteOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req) {
@@ -795,15 +817,43 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "/massUpdateRoutingForWorkOrder", method = RequestMethod.PUT)
-    public BaseDTO massUpdateRoutingForWorkOrder(@RequestBody MassUpdateRoutingWorkOrderRequestDTO req) {
-        BaseDTO response = null;
+    public GetWorkOrderOperationStepsForMassUpdateResponseDTO massUpdateRoutingForWorkOrder(@RequestBody MassUpdateRoutingWorkOrderRequestDTO req) {
+        GetWorkOrderOperationStepsForMassUpdateResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.massUpdateRoutingForWorkOrder(req);
+                List<WoOpStepResultDTO> stepList = response.getWorkOrderOperationStepList();
+                stepList.sort((WoOpStepResultDTO a, WoOpStepResultDTO b) -> a.getWorkOrder() != null ? a.getWorkOrder().compareTo(b.getWorkOrder()): -1);
+                for (int i=0; i<stepList.size(); i++) {
+                    WoOpStepResultDTO step = stepList.get(i);
+                    List<Long> steps = new ArrayList<>();
+                    for(int j=i;j<stepList.size(); j++) {
+                        if(stepList.get(j).getWorkOrder() == null ? step.getWorkOrder() == null : stepList.get(j).getWorkOrder().equals(step.getWorkOrder())) {
+                            steps.add(stepList.get(j).getStepOrder());
+                        } else {
+                            i=j-1;
+                            break;
+                        }
+                    }
+                    final String businessUnit = userInfo.getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload = 
+                            new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrder(step.getWorkOrder());
+                    payload.setRoutingRev(step.getRouteRev());
+                    payload.setBusinessUnit(businessUnit);
+                    payload.setForWOInst(false);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setOperationStep(steps
+                            .stream()
+                            .map(n -> n.toString())
+                            .collect(Collectors.joining(", "))
+                    );
+                    pushNotificationService.publish(businessUnit, payload);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new GetWorkOrderOperationStepsForMassUpdateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

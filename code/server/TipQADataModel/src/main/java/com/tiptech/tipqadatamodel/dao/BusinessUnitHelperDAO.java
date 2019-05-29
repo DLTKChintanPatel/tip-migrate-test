@@ -1,4 +1,4 @@
-// LINT_TAG 6CB24DDAA526654CA23F046C270BE9D50ECA63EDEACA4040458B269AF6779386
+// LINT_TAG 51F6ED5EC90A15E58F41724A0B12A9FCBE77C4892DABD62832ED450E7AB3D168
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgents;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -640,13 +641,9 @@ public class BusinessUnitHelperDAO {
             record.setWoValidate("O");
             record.setWorkCenterValidate("O");
             
-            record.setAlwDvaprSerialAccept("F");
-            record.setEvlNonroutSpcFailAsExcept("F");
-            record.setPvtDvaprSerialNoAcptIpdis("F");
-            record.setPvtDvaprSerialNoAcptRidis("F");
-            record.setShowAllNonUniqTraceByIp("F");
-            record.setShowAllNonUniqTraceByRi("F");
-            record.setShowSerialSntestInspFail("F");
+            SnSetupExt ext = new SnSetupExt();
+            record.setSnSetupExt(ext);
+            ext.setSnSetup(record);
             
             session.save(record);
         }

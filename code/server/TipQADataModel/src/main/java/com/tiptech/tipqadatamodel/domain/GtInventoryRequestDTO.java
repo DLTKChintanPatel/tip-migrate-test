@@ -1,3 +1,4 @@
+// LINT_TAG 34267AD97AE4CEDFAD03E20F37F3CB41C26C96FF69A7833760EAD4B78D6524E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,9 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -32,8 +38,87 @@ public class GtInventoryRequestDTO extends BaseDTO{
      private long attachmentGrp;
      private BigDecimal cost;
      private BigDecimal extendedCost;
+     private String toolOptions;
+     private String outEmployee;
+     private String supplier;
+     private String siteCode;
+     private String stockRoomLocation;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateOfInventory;
+     @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateOfInventoryTo;
      private boolean isNew;
+     private List<String> itemNumbers;
 
+    public GtInventoryRequestDTO() {
+    }
+
+    public GtInventoryRequestDTO(String toolOptions, List<String> itemNumbers) {
+        this.toolOptions = toolOptions;
+        this.itemNumbers = itemNumbers;
+    }
+
+    public Date getDateOfInventoryTo() {
+        return dateOfInventoryTo;
+    }
+
+    public void setDateOfInventoryTo(Date dateOfInventoryTo) {
+        this.dateOfInventoryTo = dateOfInventoryTo;
+    }
+
+    public List<String> getItemNumbers() {
+        return itemNumbers;
+    }
+
+    public void setItemNumbers(List<String> itemNumbers) {
+        this.itemNumbers = itemNumbers;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getStockRoomLocation() {
+        return stockRoomLocation;
+    }
+
+    public void setStockRoomLocation(String stockRoomLocation) {
+        this.stockRoomLocation = stockRoomLocation;
+    }
+
+    public Date getDateOfInventory() {
+        return dateOfInventory;
+    }
+
+    public void setDateOfInventory(Date dateOfInventory) {
+        this.dateOfInventory = dateOfInventory;
+    }
+
+    public String getOutEmployee() {
+        return outEmployee;
+    }
+
+    public String getToolOptions() {
+        return toolOptions;
+    }
+
+    public void setToolOptions(String toolOptions) {
+        this.toolOptions = toolOptions;
+    }
     /**
      * @return the gtInventoryPk
      */

@@ -1,4 +1,4 @@
-// LINT_TAG CF917D1659F0838C0BD369E63C8D1CF895F704633B53A9202292B53C47E7D99
+// LINT_TAG A53D8F8E11C2BA0061F0A568A9C2C17B969276D1377F5B50B7C77E52CD4AB3D0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -68,7 +68,7 @@ public class TCMWORelationsService {
         final GWorkOrdersWithPartDescription workOrder = relationDAO.getGWorkOrderWithPartDetails(uniqueName, true, getBusinessUnits());
 
         if (Objects.isNull(workOrder)) {
-            throw new ResourceNotFound("The target resource was not found");
+            throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
         }
 
         return new TCMWORelationChildDTO(workOrder);
@@ -94,19 +94,24 @@ public class TCMWORelationsService {
             final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(parent, true, units);
 
             if (Objects.isNull(parentWorkOrder)) {
-                throw new ResourceNotFound("The target parent was not found");
+                throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
             }
 
             final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
 
             if (Objects.isNull(childWorkOrder)) {
-                throw new ResourceNotFound("The target child was not found");
+                throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
             }
 
             final TCMWORelation relation = relationDAO.getRelation(parent, child, active, units);
 
             if (!Objects.isNull(relation)) {
-                throw new Conflict("The target combination already exists");
+                throw new Conflict("THE_TARGET_COMBINATION_ALREADY_EXISTS");
+            }
+            final TCMWORelation children = relationDAO.getRelationByChildName(child);
+
+            if(!Objects.isNull(children)) {
+                throw new Conflict("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
             }
 
             result.setParent(parentWorkOrder);
@@ -148,7 +153,7 @@ public class TCMWORelationsService {
                         .map(this::validateBusinessUnit)
                         .forEach(relationDAO::deleteRelation);
             } catch (ConstraintViolationException e) {
-                throw new Conflict("The target child already exists");
+                throw new Conflict("THE_TARGET_CHILD_ALREADY_EXISTS");
             }
         }
     }
@@ -178,7 +183,7 @@ public class TCMWORelationsService {
         final TCMWORelation e = relationDAO.getRelation(c.getParentName(), targetChild, "A".equals(c.getActive()), getBusinessUnits());
 
         if (Objects.isNull(e)) {
-            throw new ResourceNotFound("The target relation does not exist");
+            throw new ResourceNotFound("THE_TARGET_RELATION_DOES_NOT_EXIST");
         }
 
         c.setId(e.getId());
@@ -228,12 +233,12 @@ public class TCMWORelationsService {
 
         sql.add("FROM TCM_WO_RELATION");
 
-        sql.add("INNER JOIN IM_MATERIAL_ALLOCATION ON (")
+        sql.add("LEFT JOIN IM_MATERIAL_ALLOCATION ON (")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER = TCM_WO_RELATION.C_NAME")
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = TCM_WO_RELATION.BUSINESS_UNIT)");
 
-        sql.add("INNER JOIN TCM_INVENTORY ON (")
+        sql.add("LEFT JOIN TCM_INVENTORY ON (")
                 .add("TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER")
                 .add("AND")
                 .add("TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT)");
@@ -243,7 +248,7 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT)");
 
-        sql.add("INNER JOIN RI_PO_LINE_ITEM ON (")
+        sql.add("LEFT JOIN RI_PO_LINE_ITEM ON (")
                 .add("RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER")
                 .add("AND")
                 .add("RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE")
@@ -279,14 +284,16 @@ public class TCMWORelationsService {
         result.setPartNumber(first.getParentPartNumber());
         results.forEach(result::appendChild);
 
-        if (results.stream().noneMatch(k -> k.getAuthor().isEmpty())) {
+        if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
             result.setCured(true);
             return result;
         }
 
         result.setCured(false);
         result.setEarliestNonCuredAt(results.stream()
+                .filter(k -> !Objects.isNull(k.getAuthor()))
                 .filter(k -> k.getAuthor().isEmpty())
+                .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
                 .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
                 .map(k -> k.getRoomExpiresAt().getTime())
                 .orElse(0L)

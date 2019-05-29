@@ -1,4 +1,4 @@
-// LINT_TAG 14A4B84C49B39E053FAFEC1D73714A3C649B72299583B56A625BF0FA2C1AAD86
+// LINT_TAG 8D67647FA6642DA757E1E076C00BF90D371BCE48DF7ACAAAC8BE8D9752CEED67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,7 +213,7 @@ public class GRouteCodeDAO extends BaseDAO{
     public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList){
 
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT rc.*");
+        sql.append(" SELECT DISTINCT rc.*");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
         if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
@@ -374,6 +374,10 @@ public class GRouteCodeDAO extends BaseDAO{
             }else{
                 sql.append(" AND op.SKILL_LEVEL = :skillLevel "); 
             }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
+            sql.append("  AND op.ROUTE_CODE = rc.ROUTE_CODE ");
         }
         
         Session session = sessionFactory.getCurrentSession();
