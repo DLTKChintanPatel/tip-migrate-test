@@ -1,4 +1,4 @@
-// LINT_TAG 9963A4C7D42FBABD0B890B8EF2CC5A911E7F86AEDA69222FB0B2003E2E8CC928
+// LINT_TAG BB85E1400A1D7C6229454C1A2C64CBA6EFC04F4505B29B78F5D92912A75665A4
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -934,13 +934,13 @@ class NcIdentificationController extends NonconformanceController {
 
     popUpTracebilityModal() {
         this.workOrderSerials = [];
+        let self = this;
         if (this.ncRecord.workOrder) {
             let foundSerial = false;
             let params = {
                 "workOrder":    this.ncRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            let self = this;
             this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
                 if (data.message) {
@@ -4062,6 +4062,9 @@ class NcIdentificationController extends NonconformanceController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.ncRecord.ncProject = selectedRow[0].project;
+        if (selectedRow[0].contract) {
+            this.ncRecord.ncContract = selectedRow[0].contract;
+        }
     }
 
     openContractFindForm() {
@@ -4072,6 +4075,9 @@ class NcIdentificationController extends NonconformanceController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.ncRecord.ncContract = selectedRow[0].contract;
+        if (selectedRow[0].project) {
+            this.ncRecord.ncProject = selectedRow[0].project;
+        }
     }
 
     drilldownAuthor() {

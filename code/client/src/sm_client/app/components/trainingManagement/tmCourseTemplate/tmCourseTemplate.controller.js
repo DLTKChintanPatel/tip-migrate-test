@@ -1,4 +1,4 @@
-// LINT_TAG B44AFF267F6AEBA1CC050789B1C42765B955765F074BAD0CBE7E20C08567E4F4
+// LINT_TAG 8DB801B9FE5A9B66A791D04F8FA46F32EC847BAC9760BC71FB021A34F5B120A2
 
 'use strict';
 import $log from 'hlog';
@@ -182,6 +182,7 @@ class TmCourseTemplateController extends ComponentController {
             "testingReq":          "F",
             "refresherCourseOnly": "F"
         };
+        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 2149C20E40905B039E6682D796500854C3863CA2A52BA493FBE75DAB43066F3F
+// LINT_TAG 5B052241AFD43474E1D8BDBF726D5587F61CD139C6539B00A8E777F97DBF4E79
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -25,6 +25,9 @@ class DataSegmentQueryController extends DataSegmentController {
             self1.vari = self.dataService.returnLanguage();
             self1.segmentTypeList = this.dataSegmentService.getSegmentTypeList(self1.vari[0]);
         });
+        $scope.$on('CREATE_SEGMENT', function (event, arg) {
+            self1.$state.go("app.datasegment.datasegmentdetail", { 'initNew': true });
+        });
     }
 
     setUserAccess() {
@@ -34,7 +37,7 @@ class DataSegmentQueryController extends DataSegmentController {
         } else {
             this.screenIsViewOnly = true;
         }
-        this.domain.createNewDisable = false;
+        this.domain.createNewDisable = true;
         this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
     }

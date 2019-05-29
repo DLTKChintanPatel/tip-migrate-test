@@ -1,4 +1,4 @@
-// LINT_TAG 8B1052EA1F3DF9CBE0797205DB503167224D8E566FA9002C3AE93EDAC552F41A
+// LINT_TAG CDE419FA903EA9B2E0DE0149C7CAA00B05F27B27304C2F8031190F4C5419229
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -73,10 +73,10 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         openReceiverFindForm( this );
     }
 
-    receiverFindFormGridClickOK(selectedRows) {
+    receiverFindFormGridClickOK(selectedRow) {
         angular.element('#receiverQuery').modal('hide');
-        if (selectedRows && selectedRows[0] && selectedRows[0].receiverNum) {
-            this.domain.query.receiverNum = selectedRows[0].receiverNum;
+        if (selectedRow && selectedRow.receiverNum) {
+            this.domain.query.receiverNum = selectedRow.receiverNum;
         }
     }
 
