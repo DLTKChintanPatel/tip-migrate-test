@@ -1,4 +1,4 @@
-// LINT_TAG 32984B0500A5F6FC1E785C5C77EC70244267B52AB843C4DDE392C9F44B99F80
+// LINT_TAG 94D3936EA3363A236EE64E263021CEC2C536F29278DD8E446A8E08BCA3193795
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1901,21 +1901,25 @@ public class TraceableConfigurationListService {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         SnBomUpper upper = itemDAO.getBomUpper(req.getUlsn(), req.getRev(), businessUnits);
-        GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
-        upper.setPartDesc(upperItem.getPartDesc());
-        upper.setExternallyManaged(upperItem.getExternallyManaged());
-        upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
-        response.setUpperLevel(upper);
-        List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), businessUnits);
-        for(SnBomLower temp : lower){
-            GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
-            if(item != null){
-                temp.setPartDesc(item.getPartDesc());
-                temp.setExternallyManaged(item.getExternallyManaged());
-                temp.setPartCriticalityCode(item.getPartCriticalityCode());
+        
+        if(upper != null){
+            GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
+            upper.setPartDesc(upperItem.getPartDesc());
+            upper.setExternallyManaged(upperItem.getExternallyManaged());
+            upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
+            response.setUpperLevel(upper);
+            List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), businessUnits);
+            for(SnBomLower temp : lower){
+                GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
+                if(item != null){
+                    temp.setPartDesc(item.getPartDesc());
+                    temp.setExternallyManaged(item.getExternallyManaged());
+                    temp.setPartCriticalityCode(item.getPartCriticalityCode());
+                }
+                response.addLowerLevels(temp);
             }
-            response.addLowerLevels(temp);
         }
+        
         return response;
     }
     
@@ -2109,6 +2113,14 @@ public class TraceableConfigurationListService {
             }
             if(!isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())){
                 bomLowerList.get(i).setLlComponentRelease("F");
+            }
+            if (!isNullorEmpty(bomLowerList.get(i).getTraceByInventoryItemNumber())) {
+                String value = bomLowerList.get(i).getTraceByInventoryItemNumber();
+                if ("true".equals(value)) {
+                    bomLowerList.get(i).setTraceByInventoryItemNumber("T");
+                } else if ("false".equals(value)) {
+                    bomLowerList.get(i).setTraceByInventoryItemNumber("F");
+                }
             }
             
            //set defaults 

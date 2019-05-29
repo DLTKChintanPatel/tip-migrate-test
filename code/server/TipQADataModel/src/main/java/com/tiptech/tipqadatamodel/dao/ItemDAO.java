@@ -1,4 +1,4 @@
-// LINT_TAG 9EDC30D794959E9E2ED88092F437DA060F833B6EA6C1735A559F04C27F7E9BC1
+// LINT_TAG D18E8AA92C8F33567734BDD127A69FD3842A7102B954E33AE265DBD035F0DB20
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2808,7 +2808,7 @@ public class ItemDAO extends BaseDAO {
     
     @Transactional
     public SnBomUpper getBomUpper(long ulsn, BigDecimal rev, List<String> businessUnits) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("ulsn", ulsn));
@@ -2823,7 +2823,7 @@ public class ItemDAO extends BaseDAO {
     
     @Transactional
     public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, List<String> businessUnits) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomLower.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("llUlsn", ulsn));
@@ -2835,7 +2835,8 @@ public class ItemDAO extends BaseDAO {
     public long updateTraceableBom(SnBomUpper snUpperLevel, List<SnBomLower> snLowerLevel, SnBomUpper snUpperLevelOld) throws Exception  {
         Transaction tx = null;
         long ulsnReturn = 0;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(10000);
             if(snUpperLevel != null && snUpperLevel.getUlsn() == 0){
@@ -2871,7 +2872,9 @@ public class ItemDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
-        }  
+        } finally {
+            session.close();
+        }
         return ulsnReturn;
     }
     

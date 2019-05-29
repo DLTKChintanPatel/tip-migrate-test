@@ -1,4 +1,4 @@
-// LINT_TAG B680ECC6EE818896853A2024A2031EF843742F08FC99274C2CA6B59C3BAE35DF
+// LINT_TAG 148EE9925751E20E3256A00B9AAA43F4767AA37442197E84DCD10105F52E7A3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -68,6 +68,15 @@ public class SnBomLower  extends DomainBase {
      private String partCriticalityCode;
      private String memoText;
      private boolean memoTextEdited;
+     private String traceByInventoryItemNumber;
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
      
     public SnBomLower(Object[] element) {
         this.llPartNumber = (String)element[0];
