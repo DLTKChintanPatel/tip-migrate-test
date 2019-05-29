@@ -1,4 +1,4 @@
-// LINT_TAG F29A19F184E5A09AA842A99A97702C1FA369102EC983B5644526F78A821CC92A
+// LINT_TAG C430C5FCD13631E2B11B995674F9263488D9A5FB314DA407D76ABEAD903CDBC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -10,11 +10,11 @@ var params = {};
 var ffo;
 var childScope = {};
 
-class AlternatePartFindFormController{
-	constructor($stateParams, $state, $q, $scope, $compile, dataService){
+class AlternatePartFindFormController {
+    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
         this.name = 'alternatePartFindForm';
-        this.dataService = dataService
-        this.alternatePartListGridContainer = 'alternatePartListGridContainer'
+        this.dataService = dataService;
+        this.alternatePartListGridContainer = 'alternatePartListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -23,7 +23,7 @@ class AlternatePartFindFormController{
         ffo = this;
     }
 
-    initialize(){
+    initialize() {
         this.alternatePartListGridConfig = this.getAlternatePartListGridConfig();
         this.alternatePartListGridData = [];
         this.findForm = {};
@@ -32,11 +32,11 @@ class AlternatePartFindFormController{
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     setup() {
@@ -44,7 +44,7 @@ class AlternatePartFindFormController{
             //parentScope.warningMessage = this.lang.ENTER_VALID_PART_NUMBER;
 
             //emit to component controller to set warning mess scope
-            childScope.$emit("SET_WARNING_MESS",this.lang.ENTER_VALID_PART_NUMBER);
+            childScope.$emit("SET_WARNING_MESS", this.lang.ENTER_VALID_PART_NUMBER);
             angular.element('#alternatePartQuery').modal('hide');
             angular.element('#warningMess').modal('show');
             return false;
@@ -54,9 +54,9 @@ class AlternatePartFindFormController{
         }
     }
 
-    findAlternatePart(){
+    findAlternatePart() {
         angular.element('#alternatePartListTab').trigger('click');
-        
+
         if (this.findForm.supplier) {
             this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
         }
@@ -65,24 +65,23 @@ class AlternatePartFindFormController{
         }
 
         this.alternatePartListGridData = [];
-        let findParams ={
-            partNumber: this.findForm.partNumber,
-            preferredPart: this.findForm.preferred,
-            supplier: this.findForm.supplier,
-            supplierPartNumber: this.findForm.supplierPartNumber,
-            supplierPartRev: this.findForm.supplierPartRevision,
-            manufacturer: this.findForm.manufacturer,
-            mfgPartNumber: this.findForm.manufacturerPartNumber,
-            mfgPartRev: this.findForm.manufacturerPartRevision,
-            businessUnit: this.userData.businessUnit
-        }
+        let findParams = {
+            "partNumber":         this.findForm.partNumber,
+            "preferredPart":      this.findForm.preferred,
+            "supplier":           this.findForm.supplier,
+            "supplierPartNumber": this.findForm.supplierPartNumber,
+            "supplierPartRev":    this.findForm.supplierPartRevision,
+            "manufacturer":       this.findForm.manufacturer,
+            "mfgPartNumber":      this.findForm.manufacturerPartNumber,
+            "mfgPartRev":         this.findForm.manufacturerPartRevision,
+            "businessUnit":       this.userData.businessUnit
+        };
 
         this.dataService.findAlternatePartList(findParams).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.alternatePartListGridData = data.data.altItemList;
                 var dataGrid = getGridInstance(this.alternatePartListGridContainer);
                 dataGrid.refresh();
@@ -90,30 +89,30 @@ class AlternatePartFindFormController{
         });
     }
 
-    getAlternatePartListGridConfig(){
+    getAlternatePartListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getAlternatePartListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
-        }
-        gridConfig.height = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.alternatePartListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.alternatePartRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.alternatePartRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
@@ -127,83 +126,83 @@ class AlternatePartFindFormController{
         }
     }
 
-    getAlternatePartListGridColumns(lang){
+    getAlternatePartListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PN,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PN,
             },
             {
-                alignment: 'center',
-                dataField: 'altPartSeqNo',
-                caption: lang.SN,
+                "alignment": 'center',
+                "dataField": 'altPartSeqNo',
+                "caption":   lang.SN,
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER,
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
             },
             {
-                alignment: 'center',
-                dataField: 'preferredPart',
-                caption: lang.PREFERRED,
+                "alignment": 'center',
+                "dataField": 'preferredPart',
+                "caption":   lang.PREFERRED,
             },
             {
-                alignment: 'center',
-                dataField: 'supplierPartNumber',
-                caption: lang.SUPPLIER_PN,
+                "alignment": 'center',
+                "dataField": 'supplierPartNumber',
+                "caption":   lang.SUPPLIER_PN,
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.MANUFACTURER,
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.MANUFACTURER,
             },
             {
-                alignment: 'center',
-                dataField: 'mfgPartNumber',
-                caption: lang.MANUFACTURER_PN,
+                "alignment": 'center',
+                "dataField": 'mfgPartNumber',
+                "caption":   lang.MANUFACTURER_PN,
             },
             {
-                alignment: 'center',
-                dataField: 'mfgPartRev',
-                caption: lang.MANUFACTURER_PART_REVISION,
+                "alignment": 'center',
+                "dataField": 'mfgPartRev',
+                "caption":   lang.MANUFACTURER_PART_REVISION,
             },
             {
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORGANIZATION,
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption":   lang.HOST_ORGANIZATION,
             },
             {
-                alignment: 'center',
-                dataField: 'hostLastImportDate',
-                caption: lang.HOST_LAST_IMPORT_DATE,
-                customizeText: cellInfo => this.dateToFrmtDate(cellInfo.value)
+                "alignment":     'center',
+                "dataField":     'hostLastImportDate',
+                "caption":       lang.HOST_LAST_IMPORT_DATE,
+                "customizeText": cellInfo => this.dateToFrmtDate(cellInfo.value)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "cellTemplate": (container, options) => {
+                    if (options.data.whoModified) {
                         container.append(`${options.data.whoModified} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
 
-        ]
+        ];
 
         return this.columns;
     }
@@ -227,16 +226,16 @@ class AlternatePartFindFormController{
         }
     }
 
-    alternatePartGridClickOK(){
+    alternatePartGridClickOK() {
         parentScope.alternatePartGridClickOK(this.alternatePartRowData);
     }
 
-    alternatePartGridClickCancel(){
+    alternatePartGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
         this.alternatePartRowData = {};
     }
@@ -280,16 +279,19 @@ class AlternatePartFindFormController{
     }
 }
 
-export function openAlternatePartFindForm(pageScope, param, scope){
+export function openAlternatePartFindForm(pageScope, param, scope) {
+    angular.element('#alternatePartQuery').modal('show');
+    angular.element('#alternatePartQueryTab').trigger('click');
     parentScope = pageScope;
     params.partNumber = param;
     childScope = scope;
     ffo.setup();
     // if () {
-        openTab(event, 'findAlternatePartQuery');
+    openTab(event, 'findAlternatePartQuery');
     // }
 
     // angular.element('#alternatePartQueryTab').trigger('click');
+
     // if (isNullOrEmpty(partNumber)) {
     //     this.warningMessage = data.data.message;
     //     angular.element('#warningMess').modal('show');
