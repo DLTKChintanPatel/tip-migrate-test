@@ -64,6 +64,7 @@ class InventoryMasterListController extends InventoryMasterController {
 
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
+        params.containerOpened = this.domain.containerOpened;
 
         this.dataService.getTcmInventoryList(params)
             .then(data => {

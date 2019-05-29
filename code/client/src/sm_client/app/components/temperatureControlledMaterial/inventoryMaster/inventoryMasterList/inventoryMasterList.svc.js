@@ -159,6 +159,36 @@ class inventoryMasterListService {
                 "dataField": 'preReleaseNumber',
                 "caption":   lang.PRE_RELEASE_NUMBER
             },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'msdsNumber',
+                caption: lang.SDS_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateContainerOpened',
+                caption: lang.DATE_CONTAINER_OPENED
+            },
+            {
+                alignment: 'center',
+                dataField: 'containerOpened',
+                caption: lang.CONTAINER_OPENED
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption: lang.PROJECT
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerId',
+                caption: lang.CUSTOMER
+            },
         ];
     }
 
