@@ -1,21 +1,21 @@
-// LINT_TAG 8DAB2535A4701E4EDCF14A20BF4515EBD6773A3CA0C908B32DDA2D085D308012
+// LINT_TAG CE637E3EBD544A3C3522E31003CDC0F52F01B2CB04889C2C1DA4AF8AE34BF763
 'use strict';
 import $log from 'hlog';
-import StandardTextController from '../standardText.controller'
+import StandardTextController from '../standardText.controller';
 
 class StandardTextQueryController extends StandardTextController {
     constructor(standardTextQueryService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $location, $timeout, standardTextService, messageDialogBoxService) {
-        super("standardTextQuery", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("standardTextQuery", standardTextService, dataService, $state, standardTextDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.standardTextQueryService = standardTextQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
-            active: true
+            "active": true
         };
     }
 
@@ -39,13 +39,13 @@ class StandardTextQueryController extends StandardTextController {
         item.appliesToCaCause = item.appliesToCaCause == null ? null : (item.appliesToCaCause == true ? 'T' : 'F');
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         this.convertDataForQuery(this.domain.queryData);
         let params = {
-            standardText: this.domain.queryData,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "standardText": this.domain.queryData,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
         };
         this.standardTextQueryService.getStandardTextList( params )
             .then( data => {

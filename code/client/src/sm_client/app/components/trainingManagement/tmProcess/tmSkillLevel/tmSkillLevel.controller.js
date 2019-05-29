@@ -1,12 +1,10 @@
-// LINT_TAG 7DA4763F4707D334C4AA5F8105700D126725569F095F6820CC6F41C50C79E3E
+// LINT_TAG 9F2AE48F80B89CAD5C959D041F033DDB7CCD7006B79C7FDA817B7782BCF1C6B6
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
-
-
 
 class TmSkillLevelController extends ComponentController {
     constructor ( name, dataService, tmskillleveldomain, tmskilllevelservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -23,16 +21,16 @@ class TmSkillLevelController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
 
         this.skillLevelHistoryListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         this.skillLevelHistoryListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
         this.domain.skillLevelHistoryList = [];
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -54,9 +52,7 @@ class TmSkillLevelController extends ComponentController {
         $scope.$on('OPEN_AUDIT_TRAIL', function ( ) {
             self.getSkillLevelHistoryList();
         });
-
     }
-
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
@@ -116,13 +112,13 @@ class TmSkillLevelController extends ComponentController {
         }
     }
 
-    deleteWarning(){
+    deleteWarning() {
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true, false);
     }
 
@@ -134,9 +130,9 @@ class TmSkillLevelController extends ComponentController {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmSkillLevelRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isTmSkillLevelViewOnly(){
+    isTmSkillLevelViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit || this.domain.selectedListRow.rstatus == 'I'){
+        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit || this.domain.selectedListRow.rstatus == 'I') {
             isViewOnly = true;
         }
         return isViewOnly;
@@ -144,24 +140,24 @@ class TmSkillLevelController extends ComponentController {
 
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
-        if(this.domain.selectedListRow){
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentText);
             this.domain.selectedListRow.trainingText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.trainingText);
             let params = {
-                "gInspSkillLevel":          this.domain.selectedListRow,
-                "businessUnit":             this.domain.selectedListRow.businessUnit,
-                "isCreating":               ( this.domain.selectedListRow.ginspSkillLevelPk != 0 && this.domain.selectedListRow.ginspSkillLevelPk > 0 ) ? false : true,
-                "isUpdating":               !isDeleting && this.domain.selectedListRow.ginspSkillLevelPk > 0 ? true : false,
-                "isDeleting" :              isDeleting? true: false,
-                "isReactivating":           isReactivating? true: false,
-                "isAppicableProcModified":  this.domain.isGridDataModifiedApplicableGrid,
-                "isPreqReqSkillModified":   this.domain.isGridDataModifiedPreReqGrid,
-                "isCourseIdModified":       this.domain.isGridDataModifiedCourseTempGrid,
-                "tmSkillToProcList":        this.domain.applicableProcList,
-                "tmSkillToPrereqSkillList": this.domain.preqSkillsReqList,
+                "gInspSkillLevel":             this.domain.selectedListRow,
+                "businessUnit":                this.domain.selectedListRow.businessUnit,
+                "isCreating":                  ( this.domain.selectedListRow.ginspSkillLevelPk != 0 && this.domain.selectedListRow.ginspSkillLevelPk > 0 ) ? false : true,
+                "isUpdating":                  !isDeleting && this.domain.selectedListRow.ginspSkillLevelPk > 0 ? true : false,
+                "isDeleting":                  isDeleting ? true : false,
+                "isReactivating":              isReactivating ? true : false,
+                "isAppicableProcModified":     this.domain.isGridDataModifiedApplicableGrid,
+                "isPreqReqSkillModified":      this.domain.isGridDataModifiedPreReqGrid,
+                "isCourseIdModified":          this.domain.isGridDataModifiedCourseTempGrid,
+                "tmSkillToProcList":           this.domain.applicableProcList,
+                "tmSkillToPrereqSkillList":    this.domain.preqSkillsReqList,
                 "tmSkillToCourseTemplateList": this.domain.courseTempList
             };
-            if(params.isCreating && !this.validateData()){
+            if (params.isCreating && !this.validateData()) {
                 return;
             }
             this.dataService.saveUpdateDeleteSkillLevelRecord( params ).then( data =>{
@@ -172,10 +168,10 @@ class TmSkillLevelController extends ComponentController {
                 } else {
                     if ( params.isUpdating && !params.isReactivating) {
                         this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = data.data.gInspSkillLevel;
-                    } else if(params.isCreating) {
+                    } else if (params.isCreating) {
                         this.domain.currentGridResults.push( data.data.gInspSkillLevel );
                         this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.length - 1;
-                    } else if(params.isDeleting || params.isReactivating) {
+                    } else if (params.isDeleting || params.isReactivating) {
                         if ( this.domain.tmSkillLevelGridData && this.domain.tmSkillLevelGridData.length > 0 ) {
                             let rowIndex = this.domain.tmSkillLevelGridData.indexOf( this.domain.selectedListRow );
                             if ( rowIndex > -1 ) {
@@ -193,18 +189,18 @@ class TmSkillLevelController extends ComponentController {
                         this.$state.go( "app.trainingmanagement.tmskilllevel.tmskilllevellist", {},  { "reload": 'app.trainingmanagement.tmskilllevel.tmskilllevellist' } );
                         return;
                     }
-                    
+
                     this.setRecord( data.data.gInspSkillLevel, this.Scope );
                 }
             });
         }
     }
 
-    createNewRecord(){
+    createNewRecord() {
         this.domain.recordCreationInProcess = true;
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        this.domain.createNewDisable = true
-        this.domain.deleteDisable = true
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
 
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.gInspSkillLevelPk = 0;
@@ -234,7 +230,6 @@ class TmSkillLevelController extends ComponentController {
         this.domain.selectedListRow.commentText = "";
         this.domain.selectedListRow.trainingText = "";
 
-
         this.$state.go( "app.trainingmanagement.tmskilllevel.tmskillleveldetail", {},  { "reload": 'app.trainingmanagement.tmskilllevel.tmskillleveldetail' } );
     }
 
@@ -251,49 +246,44 @@ class TmSkillLevelController extends ComponentController {
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    validateData(){
+    validateData() {
         let isValid = true;
         this.warningMessage = "";
-        if(!this.domain.selectedListRow.skillLevel){
+        if (!this.domain.selectedListRow.skillLevel) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_LEVEL;
-        }
-        else if(!this.domain.selectedListRow.trainingType){
+        } else if (!this.domain.selectedListRow.trainingType) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_TYPE;
-        }
-        else if(!this.domain.selectedListRow.skillClass){
+        } else if (!this.domain.selectedListRow.skillClass) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_CLASSIFICATION;
         }
 
-        if(this.warningMessage){
+        if (this.warningMessage) {
             isValid = false;
             angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
         }
         return isValid;
     }
 
-    
-    checkIfUnsavedDataAvailable(){
-        if(this.domain.dataChanged){
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
-            return true
+            return true;
         }
         return false;
     }
-    
 
-    getSkillLevelHistoryList(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.ginspSkillLevelPk > 0 ){
-            let params ={
-                skillLevel: this.domain.selectedListRow.skillLevel,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
+    getSkillLevelHistoryList() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.ginspSkillLevelPk > 0 ) {
+            let params = {
+                "skillLevel":   this.domain.selectedListRow.skillLevel,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
             this.dataService.getSkillLevelHistoryList(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
                     angular.element("#tmSkillLevelParentWarningModal").modal("show");
-                }
-                else{
+                } else {
                     angular.element("#skillLevelAuditModal").modal("show");
                     this.skillLevelHistoryListGridConfig = this.getSkillLevelHistoryListGridConfig();
                     this.domain.skillLevelHistoryList = data.data.skillLevelHistoryList;
@@ -328,7 +318,7 @@ class TmSkillLevelController extends ComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.skillLevelHistoryListGridContainer, this.skillLevelHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -339,173 +329,172 @@ class TmSkillLevelController extends ComponentController {
         return gridConfig;
     }
 
-    getSkillLevelHistoryListGridColumns(lang){
+    getSkillLevelHistoryListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'skillDesc',
-                caption: lang.SKILL_DESC
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption":   lang.SKILL_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.SKILL_DESC
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.SKILL_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToAm',
+                "caption":            lang.APPLIES_TO_AM,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToAm == 'T' || data.appliesToAm == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToCa',
+                "caption":            lang.APPLIES_TO_CA,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToCa == 'T' || data.appliesToCa == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToGt',
-                caption: lang.APPLIES_TO_GT,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToGt',
+                "caption":            lang.APPLIES_TO_GT,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToGt == 'T' || data.appliesToGt == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToIp',
+                "caption":            lang.APPLIES_TO_IP,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToIp == 'T' || data.appliesToIp == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToNc',
+                "caption":            lang.APPLIES_TO_NC,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToNc == 'T' || data.appliesToNc == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToRi',
+                "caption":            lang.APPLIES_TO_RI,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToRi == 'T' || data.appliesToRi == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSn',
-                caption: lang.APPLIES_TO_SN,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToSn',
+                "caption":            lang.APPLIES_TO_SN,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToSn == 'T' || data.appliesToSn == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToTm',
-                caption: lang.APPLIES_TO_TM,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'appliesToTm',
+                "caption":            lang.APPLIES_TO_TM,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToTm == 'T' || data.appliesToTm == true ) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'skillSortCode',
-                caption: lang.SKILL_SORT_CODE,
-    
+                "alignment": 'center',
+                "dataField": 'skillSortCode',
+                "caption":   lang.SKILL_SORT_CODE,
+
             },
             {
-                alignment: 'center',
-                dataField: 'certificateReq',
-                caption: lang.CERTIFICATE_REQ,
-                dataType: "boolean",
+                "alignment":          'center',
+                "dataField":          'certificateReq',
+                "caption":            lang.CERTIFICATE_REQ,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.certificateReq == 'T' || data.certificateReq == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'gradeParams',
-                caption: lang.GRADE_PARAMS
+            {
+                "alignment": 'center',
+                "dataField": 'gradeParams',
+                "caption":   lang.GRADE_PARAMS
             },
-            {            
-                alignment: 'center',
-                dataField: 'gradeReq',
-                caption: lang.GRADE_REQUIRED,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'gradeReq',
+                "caption":            lang.GRADE_REQUIRED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.gradeReq == 'T' || data.gradeReq == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'refreshReq',
-                caption: lang.REFRESH_REQUIRED
+            {
+                "alignment": 'center',
+                "dataField": 'refreshReq',
+                "caption":   lang.REFRESH_REQUIRED
             },
-            {            
-                alignment: 'center',
-                dataField: 'testingReq',
-                caption: lang.TESTING_REQUIRED,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'testingReq',
+                "caption":            lang.TESTING_REQUIRED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.testingReq == 'T' || data.testingReq == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'trainingType',
-                caption: lang.TRAINING_TYPE
+            {
+                "alignment": 'center',
+                "dataField": 'trainingType',
+                "caption":   lang.TRAINING_TYPE
             },
-            {            
-                alignment: 'center',
-                dataField: 'trainingTypeCode',
-                caption: lang.TRAINING_TYPE_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'trainingTypeCode',
+                "caption":   lang.TRAINING_TYPE_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'skillClass',
-                caption: lang.SKILL_CLASSIFICATION
+            {
+                "alignment": 'center',
+                "dataField": 'skillClass',
+                "caption":   lang.SKILL_CLASSIFICATION
             }
         ];
-        return columns;  
+        return columns;
     }
-
 }
 
 export default TmSkillLevelController;

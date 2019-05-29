@@ -1,4 +1,4 @@
-// LINT_TAG E36EE58DAE003AE1CC5FE1EFB466BA6710A7ED57D8301303840CBE38EE07FE03
+// LINT_TAG 331CD18904821EB2019AEB17AD256D88A2B8B22FFE743622DC9EA4EB1016BA1D
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -7,7 +7,7 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import { openDmNumberFindForm } from '../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
-import {openReassignModal} from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openReassignModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmVoidDocumentQueryController extends dmVoidDocumentController {
     constructor(dmVoidDocumentQueryService, dataService, $state, dmvoiddocumentdomain, $stateParams, $q, $scope, $timeout) {
@@ -20,15 +20,15 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.allOpenStatusSelected = true;
-        this.allOpenTypeSelected = true;
+        this.allOpenTypeSelected = false;
         if (!this.$state.previousState.name.includes("app.dmvoiddocument")) {
             this.domain.clear();
         }
-        if(!this.domain.toggleBtn){
+        if (!this.domain.toggleBtn) {
             this.domain.toggleBtn = this.vari[0].CLEAR;
         }
         if (!this.domain.toggleBtn2) {
-            this.domain.toggleBtn2 = this.vari[0].CLEAR;
+            this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
         }
         var self = this;
         $scope.$on('tip:logout', () => {
@@ -47,6 +47,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         if (!this.domain.dmTypeList || this.domain.dmTypeList.length == 0) {
             this.getDmTypeList();
         }
+        this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
     }
 
     getDmTypeList() {
@@ -67,27 +68,26 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
     queryNonconform() {
         if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
             let params = {
-                dmsn: this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
-                docTitle: this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
-                filename: this.domain.queryData.filename ? this.domain.queryData.filename : null,
-                dmCategory: this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
-                deptNumber: this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
-                docAuthor: this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
-                owner: this.domain.queryData.owner ? this.domain.queryData.owner : null,
-                whoResp: this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
-                documentIdentifier: this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
-                businessUnit: this.userData.businessUnit,
-                dmStatusList: this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
-                dmTypeList: this.domain.queryData.selectedType ? this.domain.queryData.selectedType : []
-            }
+                "dmsn":               this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
+                "docTitle":           this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
+                "filename":           this.domain.queryData.filename ? this.domain.queryData.filename : null,
+                "dmCategory":         this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
+                "deptNumber":         this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
+                "docAuthor":          this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
+                "owner":              this.domain.queryData.owner ? this.domain.queryData.owner : null,
+                "whoResp":            this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
+                "documentIdentifier": this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
+                "businessUnit":       this.userData.businessUnit,
+                "dmStatusList":       this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
+                "dmTypeList":         this.domain.queryData.selectedType ? this.domain.queryData.selectedType : []
+            };
             this.dataService.fetchDmVoidDocumentList(params)
                 .then(data => {
                     $log.info('getDmVoidDocumentList: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#dmVoidDocumentQueryWarningModal').modal('show');
-                    }
-                    else {
+                    } else {
                         this.domain.VoidDocumentList = data.data.dmDocumentList;
                         this.domain.selectedVoidDocument = {};
                         this.navigateToListTab();
@@ -97,7 +97,6 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             angular.element('#dmVoidDocumentQueryWarningModal').modal('show');
         }
-
     }
 
     navigateToListTab() {
@@ -135,7 +134,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
         angular.element('#dmCategoryQuery').modal('show');
         openDMCategoryFindForm(this);
     }
-    
+
     dmCategoryFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.queryData.dmCategory = selectedRows[0].dmCategory;
@@ -147,7 +146,7 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = ["WE", "WA", "WR"];
+            this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
             this.allOpenStatusSelected = true;
             this.domain.toggleBtn = this.vari[0].CLEAR;
         } else {
@@ -155,7 +154,6 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
             this.domain.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
-
     }
 
     selectAllOpenType() {
@@ -168,18 +166,17 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
             this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
             this.allOpenTypeSelected = false;
         }
-
     }
     openDMNumberFindForm() {
-            angular.element( '#dmNumberQuery' ).modal( 'show' );
-            openDmNumberFindForm( this );
+        angular.element( '#dmNumberQuery' ).modal( 'show' );
+        openDmNumberFindForm( this );
     }
 
     dmNumberFindFormGridClickOK(data) {
         this.domain.queryData.dmsn = data.dmsn;
     }
 
-    openReassignModal(){
+    openReassignModal() {
         angular.element('#findAssigneeModel').modal('show');
         openReassignModal('DM', this, 'DM_VOID_DOCUMENT');
     }
@@ -190,6 +187,11 @@ class dmVoidDocumentQueryController extends dmVoidDocumentController {
 
     clearQueryData() {
         this.domain.queryData = [];
+        this.domain.toggleBtn = this.vari[0].CLEAR;
+        this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
+        this.allOpenStatusSelected = true;
+        this.allOpenTypeSelected = false;
+        this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
     }
 }
 

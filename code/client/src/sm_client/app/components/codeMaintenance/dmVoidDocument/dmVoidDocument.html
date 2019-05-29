@@ -1,6 +1,9 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-2">
+            {{vm.vari[0].VOID_DOCUMENT}}
+        </div>
+        <div class="col-md-10">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst() || vm.domain.disabledNavigationBar || vm.domain.viewOnly"
                     ng-click="vm.firstRecord()">

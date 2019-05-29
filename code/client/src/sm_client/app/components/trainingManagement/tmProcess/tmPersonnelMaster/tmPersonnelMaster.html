@@ -42,12 +42,12 @@
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li role="presentation" ui-sref-active="active">
+                <!-- <li role="presentation" ui-sref-active="active">
                     <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery"
                         aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].QUERY}}
                     </a>
-                </li>
+                </li> -->
                 <li role="presentation" ui-sref-active="active">
                     <a id="tab_1" ng-attr-title="{{vm.vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
                         aria-controls="tab_disposition" role="tab">
@@ -87,7 +87,7 @@
         </div>
     </div>
 
-    <div class="modal" id="warningMessTmClassScheduling" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="warningMessTmPersonnelMaster" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
@@ -99,5 +99,38 @@
             </div>
         </div>
     </div>
+
+<!-- TM PM Audit Modal -->
+<div class="modal fade" id="tmPmHistoryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.tmPmModalHeaderLable}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid 
+                            gridcontainer="vm.tmPmHistoryListGridContainer" 
+                            gridconfig="vm.tmPmHistoryListGridConfig" 
+                            results="vm.tmPmHistoryList"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-if="vm.commentSectionShow">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <label >{{ vm.vari[0].COMMENTS }}</label>
+                        <div id="commentAudit" class="form-control" contenteditable="false" ng-model="vm.commentText"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
     <tippersonneltoskillrelprompt lang="vm.vari[0]" pagescope="vm"></tippersonneltoskillrelprompt>

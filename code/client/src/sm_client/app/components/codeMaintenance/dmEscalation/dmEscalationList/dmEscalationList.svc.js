@@ -1,4 +1,4 @@
-// LINT_TAG 22FB7BB3B75997356110E80184FD9A1E9371C6BB35AE3D0401903069ABBC911D
+// LINT_TAG 155717007B8E5073C4633DE311D7AF96D8E9002C107DC0385CAB5902930C3445
 'use strict';
 import $log from 'hlog';
 
@@ -8,50 +8,43 @@ class dmEscalationListService {
     }
 
     getListGridColumns(lang) {
-        let columns = [{
-                "alignment": 'center',
-                "dataField": 'dmsn',
-                "caption": lang.DM_NUMBER,
-                "cssClass": 'readonly'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dmStatus',
-                "caption": lang.STATUS,
-                "cssClass": 'readonly'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'nextEscDate',
-                "caption": lang.DATE_NEXT_ESC_DUE,
-                "cssClass": 'readonly',
-                "dataType" : 'date'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lastEscLoginid',
-                "caption": lang.LAST_ESC_ID,
-                "cssClass": 'readonly'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption": lang.REVISED_BY,
-                "cssClass": 'readonly'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "caption": lang.DATE_REVISED,
-                "cssClass": 'readonly',
-                "dataType" : 'date'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT,
-                "cssClass": 'readonly'
-            },
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'dmsn',
+            "caption":   lang.DM_NUMBER,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dmStatus',
+            "caption":   lang.STATUS,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'nextEscDate',
+            "caption":   lang.DATE_NEXT_ESC_DUE,
+            "dataType":  'date'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'lastEscLoginid',
+            "caption":   lang.LAST_ESC_ID,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "caption":   lang.DATE_REVISED,
+            "dataType":  'date'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT,
+        },
         ];
         return columns;
     }
@@ -61,5 +54,5 @@ class dmEscalationListService {
     }
 }
 
-dmEscalationListService.factory.$inject = ['dataService'];
+dmEscalationListService.factory.$inject = [ 'dataService' ];
 export default dmEscalationListService;

@@ -1,4 +1,4 @@
-// LINT_TAG BB85E1400A1D7C6229454C1A2C64CBA6EFC04F4505B29B78F5D92912A75665A4
+// LINT_TAG 7FD58E14C8272F71BB489D5F7FC8B41260535F52B785DAD76277297C0129F478
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1039,6 +1039,10 @@ class NcIdentificationController extends NonconformanceController {
         }
         let minLeft = 0;
         let minRight = this.ncRecord.ncQtyNc;
+        if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
+            this.assigned.push(this.unassigned[0]);
+            this.unassigned = [];
+        }
         let lrparams = {
             "title":        this.vari[0].Allocated_SN_FROM_WO,
             "itemOneTitle": this.vari[0].PART_NUMBER,
@@ -4797,6 +4801,17 @@ class NcIdentificationController extends NonconformanceController {
                         return x.serialnum;
                     });
                     this.assignGridData = [];
+                    //Autoselect serial if only 1 is available
+                    if (this.traceGridData && this.traceGridData.length == 1 && this.assignGridData.length == 0) {
+                        let serialToAutoSelect = this.traceGridData[0].serialnum;
+                        let elementIndex = this.traceGridDataIndexMap.indexOf(serialToAutoSelect);
+                        if (elementIndex > -1) {
+                            this.assignGridData.push(this.traceGridData[elementIndex]);
+                            this.traceGridData.splice(elementIndex, 1);
+                            this.assignGridDataIndexMap.push(this.traceGridDataIndexMap[elementIndex]);
+                            this.traceGridDataIndexMap.splice(elementIndex, 1);
+                        }
+                    }
                 }
             }
         });

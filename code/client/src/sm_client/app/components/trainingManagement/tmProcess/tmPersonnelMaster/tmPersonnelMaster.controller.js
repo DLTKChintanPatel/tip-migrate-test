@@ -1,14 +1,14 @@
-// LINT_TAG 4DBF348B59A77A8268F6D9CA7F9DD215D7AFA60D0E99E2DC142EEA54F474DCBE
+// LINT_TAG BAB439267D43133E172E0E7506EDE4499148D8F88326C10C7A55F70E8772325B
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import { showPersonnelToSkillRelPromptModal } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.controller';
-
-
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class TmPersonnelMasterController extends ComponentController {
-    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope,$compile, $timeout ) {
+    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
         super( name, dataService, $state, $q, $scope, $compile );
         this.domain = tmpersonnelmasterdomain;
         this.Scope = $scope.vm;
@@ -18,11 +18,15 @@ class TmPersonnelMasterController extends ComponentController {
         this.tmPersonnelMasterService = tmpersonnelmasterservice;
         this.vari = this.dataService.returnLanguage();
         this.$compile = $compile;
+        this.tmPmHistoryListGridContainer = "tmPmHistoryListGridContainer";
+        this.tmPmHistoryListGenericName = "tmPmHistoryListGenericName";
+        this.commentSectionShow = true;
+        this.tmPmModalHeaderLable = "";
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,64 +45,64 @@ class TmPersonnelMasterController extends ComponentController {
             }
         });
 
+        $scope.$on('OPEN_AUDIT_TRAIL', function ( ) {
+            self.loadTmPmHistoryData();
+        });
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
-    
 
-    saveData(record){
-
-            let params = {
-                isNew: this.domain.newRecord,
-                tmPersonnelDTO: [record],
-                businessUnit: this.userData.businessUnit
-            };
-            this.saveOrUpdatePersonnelMaster( params )
-                .then( data => {
-                    $log.info( 'saveOrUpdatePersonnelMaster: ', data );
-                    if ( data.message ) {
-                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#warningMessTmClassScheduling").modal("show");
-                    } else {
-                        //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
-                        if(this.domain.loginIdModified && !this.domain.newRecord){
-                            let oldRecord = this.domain.currentSelectedRecord;
-                            this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO[0])
-                        }
-                        this.domain.currentSelectedRecord = data.tmPersonnelDTO[0];
-                        if ( this.domain.newRecord == true ) {
-                            this.domain.originalGridData.push( data.tmPersonnelDTO[0] );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                        } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO[0];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('RECORD_CHANGED');
-                        this.domain.loginIdModified = false;
+    saveData(record) {
+        let params = {
+            "isNew":          this.domain.newRecord,
+            "tmPersonnelDTO": record,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.saveOrUpdatePersonnelMaster( params )
+            .then( data => {
+                $log.info( 'saveOrUpdatePersonnelMaster: ', data );
+                if ( data.message ) {
+                    this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element("#warningMessTmPersonnelMaster").modal("show");
+                } else {
+                    //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
+                    if (this.domain.loginIdModified && !this.domain.newRecord) {
+                        let oldRecord = this.domain.currentSelectedRecord;
+                        this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);
                     }
-                } );
+                    this.domain.currentSelectedRecord = data.tmPersonnelDTO;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( data.tmPersonnelDTO );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
+                    }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                    this.domain.loginIdModified = false;
+                }
+            } );
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
         this.domain.loginIdModified = false;
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         // DDD 4/27/2019: Reverting back to Andand's orginal code. I do not have enought time to fix this as of now
         this.domain.createRecord();
         this.navToFormViewTab();
@@ -106,18 +110,17 @@ class TmPersonnelMasterController extends ComponentController {
         // this.$state.go( "app.trainingmanagement.tmpersonnelmaster.personnelmaster", {},  { "reload": 'app.trainingmanagement.tmpersonnelmaster.personnelmaster' } );
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            tmPersonnelDTO: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":          false,
+            "tmPersonnelDTO": this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit
+        };
         params.tmPersonnelDTO.RStatus = "I";
 
         this.saveOrUpdatePersonnelMaster( params )
@@ -125,19 +128,19 @@ class TmPersonnelMasterController extends ComponentController {
                 $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessTmClassScheduling').modal('show');
+                    angular.element('#warningMessTmPersonnelMaster').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -146,13 +149,12 @@ class TmPersonnelMasterController extends ComponentController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            tmPersonnelDTO: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":          false,
+            "tmPersonnelDTO": this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit
+        };
         params.tmPersonnelDTO.RStatus = "A";
 
         this.saveOrUpdatePersonnelMaster( params )
@@ -160,19 +162,19 @@ class TmPersonnelMasterController extends ComponentController {
                 $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessTmClassScheduling').modal('show');
+                    angular.element('#warningMessTmPersonnelMaster').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -225,15 +227,15 @@ class TmPersonnelMasterController extends ComponentController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.trainingmanagement.tmpersonnelmaster.personnelmaster');
     }
 
@@ -251,16 +253,295 @@ class TmPersonnelMasterController extends ComponentController {
         return this.dataService.saveOrUpdatePersonnelMaster(params).then(result => result.data);
     }
 
-    showPersonnelToSkillRelPrompt(oldRecord, newRecord){
+    showPersonnelToSkillRelPrompt(oldRecord, newRecord) {
         showPersonnelToSkillRelPromptModal(this, oldRecord, newRecord);
     }
 
-    isScreenReadOnly(){
+    isScreenReadOnly() {
         let isReadOnly = false; //|| !this.domain.currentSelectedRecord
-        if(this.domain.accessType != 'E'  || this.domain.currentSelectedRecord.rstatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit){
+        if (this.domain.accessType != 'E'  || this.domain.currentSelectedRecord.rstatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             isReadOnly = true;
         }
         return isReadOnly;
+    }
+
+    loadTmPmHistoryData() {
+        let fromScreen = this.$state.current.name == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.pisn > 0) {
+            let params = {
+                "pisn":                this.domain.currentSelectedRecord.pisn,
+                "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
+                "isFromTmPmBumScreen": fromScreen == "TM_PM_BUM" ? true : false
+            };
+
+            this.dataService.getTmPmHistoryList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    angular.element('#warningMessTmPersonnelMaster').modal('show');
+                } else {
+                    let gridData = [];
+                    if (fromScreen == "TM_PM_BUM") {
+                        gridData = data.data.tmPersonnelBumAuditList || [];
+                    } else {
+                        gridData = data.data.tmPersonnelAuditList || [];
+                    }
+                    this.openTmPmHistoryModal(fromScreen, gridData);
+                }
+            });
+        }
+    }
+
+    openTmPmHistoryModal(fromScreen, gridData) {
+        this.commentSectionShow = true;
+        this.tmPmModalHeaderLable = "";
+        $("#commentAudit").html("");
+        angular.element("#tmPmHistoryModal").modal("show");
+        this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
+        this.tmPmHistoryList = [];
+        this.tmPmHistoryList = gridData;
+        if (fromScreen == "TM_PM") {
+            this.tmPmModalHeaderLable = this.vari[0].PERSONNEL_MASTER_AUDIT_TRAIL;
+        } else if (fromScreen == "TM_PM_BUM") {
+            this.tmPmModalHeaderLable = this.vari[0].PERSONNEL_MASTER_BUM_AUDIT_TRAIL;
+            this.commentSectionShow = false;
+        }
+
+        getGridInstance(this.tmPmHistoryListGridContainer).refresh();
+    }
+
+    getTmPmHistoryGridConfig(fromScreen) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        if (fromScreen == "TM_PM") {
+            gridConfig.columns = this.getTmPmRecHistoryListGridColumns( this.vari[0] );
+        } else if (fromScreen == "TM_PM_BUM") {
+            gridConfig.columns = this.getTmPmBumHistoryListGridColumns( this.vari[0] );
+        }
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+        gridConfig.bindingOptions = {
+            'dataSource': 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+        };
+        gridConfig.onRowClick = (e) =>{
+            if (fromScreen == "TM_PM") {
+                this.loadCommentText(e);
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName );
+        return gridConfig;
+    }
+
+    loadCommentText(e) {
+        this.commentText = e.data ? e.data.commentsTextString : "";
+        $("#commentAudit").html(this.commentText);
+    }
+
+    getTmPmRecHistoryListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelId',
+                "caption":   lang.PERSONNEL_ID,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstInitial',
+                "caption":   lang.FIRST_INITIAL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.PHONE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.PHONE_EXTENSION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspStampId',
+                "caption":   lang.INSPECTION_STAMP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateHired',
+                "caption":   lang.DATE_HIRED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateAssigned',
+                "caption":   lang.DATE_ASSIGNED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assessedBy',
+                "caption":   lang.ASSESSED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateAssessed',
+                "caption":   lang.DATE_ASSESSED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextAssessmentDate',
+                "caption":   lang.DATE_NEXT_ASSESSMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelClass',
+                "caption":   lang.PERSONNEL_CLASS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelType',
+                "caption":   lang.PERSONNEL_TYPE
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'devPlanCreated',
+                "caption":            lang.DE_PLAN_CREATED,
+                "dataType":           "boolean",
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.devPlanCreated == 'T' || data.devPlanCreated == true ) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'validDl',
+                "caption":            lang.VALID_DRIVERS_LICENSE,
+                "dataType":           "boolean",
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.validDl == 'T' || data.validDl == true ) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'pisn',
+                "caption":   lang.PERSONNEL_NUMBER
+            },
+        ];
+        return columns;
+    }
+
+    getTmPmBumHistoryListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang.DEPARTMENT_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supervisor',
+                "caption":   lang.SUPERVISOR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "caption":   lang.WORK_SHIFT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'allowBuAccess',
+                "caption":            lang.ALLOW_BUSINESS_UNIT_ACCESS,
+                "dataType":           "boolean",
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.allowBuAccess == 'T' || data.allowBuAccess == true ) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'pisn',
+                "caption":   lang.PERSONNEL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'instructor',
+                "caption":   lang.INSTRUCTOR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'instructorType',
+                "caption":   lang.INSTRUCTOR_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
+            },
+        ];
+        return columns;
     }
 }
 
