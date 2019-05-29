@@ -1,4 +1,4 @@
-// LINT_TAG F977E7A2B606D1DB27BC857B2FE05082A05CA06547819348DEBA6FCEFA642F0A
+// LINT_TAG 47EBC4DF1629EDD6C54ACFF52025C95094D8CD256045EFDCE5F9EA404F95AC9A
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -73,6 +73,30 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.loadPartGroupClauseCodeRelationList();
         this.partGroupClauseCodeRelationListGridConfig = this.partGroupClauseCodeRelationSetGridConfig( this );
+        this.getClauseList();
+    }
+
+    getClauseList() {
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            "loginId":            userData.loginId,
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "rStatus":            'A'
+        };
+        return this.dataService.getPurchasingDetailClauseList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#commodityCodeClauseCodeRelationWarningModal').modal('show');
+            } else {
+                this.clauseList = data.data;
+            }
+        });
     }
 
     partGroupClauseCodeRelationSetGridConfig ( self ) {
@@ -92,7 +116,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -127,11 +151,32 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         //         }
         //     } );
         // };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'clauseCode') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.clauseList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'clauseCode',
+                        "displayExpr": 'clauseCode'
+                    };
+                }
+            });
+        };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing',e);
+            $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
                 e.editorOptions.maxLength = 20;
-                e.editorElement.addClass("uppercase"); 
+                e.editorElement.addClass("uppercase");
             }
         };
         gridConfig.onEditingStart = (e) => {
@@ -143,7 +188,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             }
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!self.domain.recordEditing) {
+            if (!self.domain.recordEditing) {
                 self.selectedRelationKey = e.key;
                 self.domain.recordIsEdited();
             }
@@ -153,19 +198,19 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             e.component.selectRowsByIndexes(e.rowIndex);
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if(e.selectedRowKeys.length > 0) {
-                if(!self.domain.recordEdited) {
+            if (e.selectedRowKeys.length > 0) {
+                if (!self.domain.recordEdited) {
                     self.selectedRelationKey = e.selectedRowKeys[0];
                     self.clauseCode = e.selectedRowsData[0].clauseCode;
                 }
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
                     let memoRequestDto = {
-                        "moduleType": "NC",
-                        "rStatus": "A",
-                        "mtsn": keyData.clauseMtsn,
+                        "moduleType":   "NC",
+                        "rStatus":      "A",
+                        "mtsn":         keyData.clauseMtsn,
                         "businessUnit": keyData.businessUnit
                     };
                     if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -180,7 +225,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                     this.setupAttachBars(this.clauseCodeAttachmentSettings);
                 });
             } else {
-                if(!self.domain.recordEdited) {
+                if (!self.domain.recordEdited) {
                     self.selectedRelationKey = null;
                     self.clauseCode = null;
                 }
@@ -195,7 +240,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             self.selectedRelationKey = null;
             self.clauseCode = null;
             self.deleteRelation(e.data);
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.partGroupClauseCodeRelationListGridContainer, self.partGroupClauseCodeRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.partGroupClauseCodeRelationListGridContainer, self.partGroupClauseCodeRelationListGenericName, self.partGroupClauseCodeRelationListGridConfig, self.vari[0], self.qyeryButton );
@@ -212,8 +257,8 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
         }
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup ) {
             let params = {
-                "partGroup": this.domain.currentSelectedRecord.partGroup,
-                "businessUnit":  this.domain.currentSelectedRecord.businessUnit,
+                "partGroup":    this.domain.currentSelectedRecord.partGroup,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             };
             this.listPartGroupClauseCodeRelations( params ).then( data =>{
                 if ( data.message ) {
@@ -233,12 +278,12 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
     }
 
     createNewRelation () {
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
             let entry = {
-                partGroup: this.domain.currentSelectedRecord.partGroup,
-                clauseCode: '',
-                businessUnit: this.userData.businessUnit
-            }
+                "partGroup":    this.domain.currentSelectedRecord.partGroup,
+                "clauseCode":   '',
+                "businessUnit": this.userData.businessUnit
+            };
             this.partGroupClauseCodeRelationListData.push(entry);
             this.selectedRelationKey = entry;
             this.newRelation = true;
@@ -252,7 +297,7 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
             let dataGrid = getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
-                    businessUnit: this.userData.businessUnit
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.listClauseCodes(params).then(data => {
                     if (data.message) {
@@ -260,17 +305,17 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                         angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
                     } else {
                         let found = false;
-                        for(let clauseCodeEntry of data.clauseCodeList) {
-                            if(clauseCodeEntry.clauseCode === keyData.clauseCode) {
+                        for (let clauseCodeEntry of data.clauseCodeList) {
+                            if (clauseCodeEntry.clauseCode === keyData.clauseCode) {
                                 let count = 0;
-                                for(let relation of this.partGroupClauseCodeRelationListData) {
-                                    if(relation.clauseCode === keyData.clauseCode) {
+                                for (let relation of this.partGroupClauseCodeRelationListData) {
+                                    if (relation.clauseCode === keyData.clauseCode) {
                                         count++;
                                     }
                                 }
-                                if(count === 1) {
+                                if (count === 1) {
                                     let origBusinessUnit = keyData.origBusinessUnit;
-                                    if(!origBusinessUnit) {
+                                    if (!origBusinessUnit) {
                                         origBusinessUnit = clauseCodeEntry.businessUnit;
                                     }
                                     this.saveData(origBusinessUnit);
@@ -279,19 +324,19 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
                                     let clickOkAction = () => {
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "clauseCode");
-                                    }
+                                    };
                                     angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
                                 }
                                 found = true;
                                 break;
                             }
                         }
-                        if(!found) {
+                        if (!found) {
                             this.warningMessage = this.vari[0].INVALID_CLAUSE_CODE;
                             let clickOkAction = () => {
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "clauseCode");
-                            }
+                            };
                             angular.element("#partGroupClauseCodeRelationWarningModal").modal("show");
                         }
                     }
@@ -303,12 +348,12 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
     saveData (origBusinessUnit) {
         if ( this.domain.recordEdited && this.clauseCode ) {
             let params = {
-                "isNew": this.newRelation,
-                "isUpdate": !this.newRelation,
-                "isDelete": false,
-                "partGroup": this.domain.currentSelectedRecord.partGroup,
-                "clauseCode": this.clauseCode,
-                "businessUnit": this.userData.businessUnit,
+                "isNew":            this.newRelation,
+                "isUpdate":         !this.newRelation,
+                "isDelete":         false,
+                "partGroup":        this.domain.currentSelectedRecord.partGroup,
+                "clauseCode":       this.clauseCode,
+                "businessUnit":     this.userData.businessUnit,
                 "origBusinessUnit": origBusinessUnit
             };
             this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
@@ -347,11 +392,11 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
     deleteRelation (record) {
         if (!this.domain.recordEdited && record.clauseCode) {
             let params = {
-                "isNew": false,
-                "isUpdate": false,
-                "isDelete": true,
-                "partGroup": this.domain.currentSelectedRecord.partGroup,
-                "clauseCode": record.clauseCode,
+                "isNew":        false,
+                "isUpdate":     false,
+                "isDelete":     true,
+                "partGroup":    this.domain.currentSelectedRecord.partGroup,
+                "clauseCode":   record.clauseCode,
                 "businessUnit": record.businessUnit
             };
             this.saveUpdatePartGroupClauseCodeRelation(params).then(data => {
@@ -382,51 +427,51 @@ class PartGroupClauseCodeRelationController extends PartGroupController {
     warningModalOkClick() {
         let action = this.clickOkAction;
         this.clickOkAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
-    listPartGroupClauseCodeRelations(params){
+    listPartGroupClauseCodeRelations(params) {
         return this.dataService.listPartGroupClauseCodeRelations(params).then(result => result.data);
     }
 
-    saveUpdatePartGroupClauseCodeRelation(params){
+    saveUpdatePartGroupClauseCodeRelation(params) {
         return this.dataService.saveUpdatePartGroupClauseCodeRelation(params).then(result => result.data);
     }
 
     listClauseCodes(params) {
         return this.dataService.listClauseCodes(params).then(result => result.data);
     }
-    
+
     getPartGroupClauseCodeRelationGridColumns(lang) {
         let columns = [
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'clauseCode',
-                caption: lang.CLAUSE_ID
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'clauseCode',
+                "caption":      lang.CLAUSE_ID
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'clauseDesc',
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'clauseDesc',
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 12894D7CA7C8978D018656CFF40486276F87C103B89A5E1DC84663956D4133F0
+// LINT_TAG 5B052241AFD43474E1D8BDBF726D5587F61CD139C6539B00A8E777F97DBF4E79
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -37,7 +37,7 @@ class DataSegmentQueryController extends DataSegmentController {
         } else {
             this.screenIsViewOnly = true;
         }
-        this.domain.createNewDisable = false;
+        this.domain.createNewDisable = true;
         this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
     }
