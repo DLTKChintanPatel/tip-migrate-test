@@ -311,6 +311,18 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'dropdownMultiButtons'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<div class="row" style="margin-bottom: 5px; margin-left: 10px;">
+				<button class="btn btn-primary" ng-attr-title="{{vm.lang.ALL_OPEN}}" ng-click="vm.element.allOpenEvent(vm.element.bindValue,vm.element.id)">{{vm.lang.ALL_OPEN}}</button>
+				<button class="btn btn-primary" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.element.clearEvent(vm.element.bindValue,vm.element.id)">{{vm.lang.CLEAR}}</button>
+			</div>
+			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'searchableinput' && vm.element.isVisible && !vm.element.isReadOnly">
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
