@@ -56,6 +56,14 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
+                    <select ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.issuingAgencyCode" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-options="temp.id as temp.id for temp in vm.agencyCodeList"></select>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 

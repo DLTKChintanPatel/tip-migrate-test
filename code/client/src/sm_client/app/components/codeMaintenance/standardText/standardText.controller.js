@@ -1,4 +1,4 @@
-// LINT_TAG D823A036B7651C5C54B65D902A912A3941C14B44C091ED8FAD8AC38D515734BC
+// LINT_TAG 369494D7EFD0F54FC241C4E7B28BB4046BC1032153006A627B88B874E04DF1EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -101,11 +101,12 @@ class StandardTextController extends ComponentController {
         let params = {
             "standardText": {
                 ...this.domain.currentSelectedRecord,
-                "rstatus": rStatus
             },
             "businessUnit": this.userData.businessUnit,
             "isNew":        false
         };
+
+        params.standardText.RStatus = rStatus;
 
         this.standardTextService.updateSaveStandardText(params).then(data => {
             if (data.message) {
