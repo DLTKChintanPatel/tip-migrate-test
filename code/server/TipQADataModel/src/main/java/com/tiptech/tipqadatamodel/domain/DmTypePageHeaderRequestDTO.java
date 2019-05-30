@@ -1,4 +1,4 @@
-// LINT_TAG 7DFAB4E9CC380E82205B706221451C0FF3739CBFABFAFE798C016EE856CC877B
+// LINT_TAG 4B8B8EFC675FA4DA7FEFC26F77BCECE234FF67F1E67E0668CB4C80BB666BE2EE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,6 +98,16 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
      private String editOwnerWoReverse;
      private String editDocRevisionWoReverse;
      private String activeViewReleasedNoti;
+     
+     private String useHistory;
+
+    public String getUseHistory() {
+        return useHistory;
+    }
+
+    public void setUseHistory(String useHistory) {
+        this.useHistory = useHistory;
+    }
 
     public long getDmTypePk() {
         return this.dmTypePk;
