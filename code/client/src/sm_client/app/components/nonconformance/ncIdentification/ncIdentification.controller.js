@@ -2607,7 +2607,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "maxlength":               30,
         },
         {
             "id":                      "ncDrawRev",
@@ -2623,7 +2624,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "maxlength":               10,
         },
         {
             "id":                      "ncReferenceDoc",
