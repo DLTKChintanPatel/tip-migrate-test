@@ -292,7 +292,7 @@ class IpinspectiondetailController extends IpInspectionController {
         let failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     failed = this.validateMeasureRecorded(row);
                 }
             }
@@ -306,7 +306,7 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     failed = this.validatePassFail(row);
                 }
             }
@@ -320,7 +320,7 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     failed = this.validatePassFailForLotQty(row);
                 }
             }
@@ -334,7 +334,7 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     failed = this.validateMeasurementFailQty(row);
                 }
             }
@@ -348,7 +348,7 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     failed = this.validateOperationStatus(row);
                 }
             }
@@ -362,7 +362,7 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     failed = this.validateDefectCode(row);
                 }
             }
@@ -377,7 +377,7 @@ class IpinspectiondetailController extends IpInspectionController {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    if (!row.internalCritType == 'U'){
+                    if (row.internalCritType !== 'U'){
                         failed = this.validateOnePiecePerSerial(row);
                     }
                 }
@@ -391,7 +391,7 @@ class IpinspectiondetailController extends IpInspectionController {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    if (!row.internalCritType == 'U'){
+                    if (row.internalCritType !== 'U'){
                         failed = this.validateOneSerialPerPiece(row);
                     }
                 }
@@ -411,7 +411,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (this.data.ipTypeObj.reqResultText.toUpperCase() != "N") {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let ok = true;
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                         ok = row.result ? row.result.length > 0 : false;
                     }
@@ -442,7 +442,7 @@ class IpinspectiondetailController extends IpInspectionController {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    if (!row.internalCritType == 'U'){
+                    if (row.internalCritType !== 'U'){
                         failed = this.validateSerialNumberExists(row);
                     }
                 }

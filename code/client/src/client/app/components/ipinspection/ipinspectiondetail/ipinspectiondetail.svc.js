@@ -191,7 +191,7 @@ class IpDetailService {
         let failedCrit = [];
         if (ipSetup.toolNumbersEntered != "N") {
             failedCrit = specificCriteriaDTOList.filter(row => {
-                if (!row.internalCritType == 'U'){
+                if (row.internalCritType !== 'U'){
                     if(!this.IsSuppressCriteriaMeasureIp(row.operationStatus, operationStatusList)){
                         if (row.toolNumbersRequired === "T") {
                             let critTools = ipToolUsageData.filter(tool => {

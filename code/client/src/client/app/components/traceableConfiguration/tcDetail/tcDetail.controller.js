@@ -637,8 +637,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     allowUserToEdit(e, businessUnitObject){
-        if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
-                    e.cancel = true;                    
+        if (e.row.data.llComponentBomConfigId && (e.row.data.llComponentBomConfigId != 0) && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
+            e.cancel = true;                    
         }
     }
  
@@ -852,12 +852,14 @@ class TcDetailController extends TraceableConfigurationController {
              e.newData.lotCode = angular.uppercase(e.newData.lotCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
-                e.oldData.validateLotCode = true; 
             }
          }
-         if(!e.newData.lotCode){
-             e.oldData.validateLotCode = false;
+         
+         e.oldData.validateLotCode = false;
+         if(e.newData.lotCode){
+            e.oldData.validateLotCode = true; 
          }
+
          if(angular.isArray(e.oldData.lotCodeList)){
             if(e.oldData.lotCodeList.length > 1){
                 if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
@@ -882,6 +884,11 @@ class TcDetailController extends TraceableConfigurationController {
              if (!e.oldData.isInserted) {
                  e.oldData.isModified = true;
              }
+             if(!e.newData.llPartNumber) {
+                e.oldData.validateLotCode = false;
+             }
+             let d = $.Deferred();
+             e.cancel = d.promise();
              this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode, e.oldData.validateLotCode)
                 .then(data => {
                     if (data.isValid){
@@ -889,9 +896,11 @@ class TcDetailController extends TraceableConfigurationController {
                         e.oldData.traceByLotCode = data.traceByLotCode;
                         e.oldData.traceByHeatCode = data.traceByHeatCode;
                         e.oldData.partDesc = data.partDesc;
+                        d.resolve();
                     }
                     else {
-                        e.cancel = true;
+                        d.resolve(true);
+                        e.component.cancelEditData();   //Clear the invalid data, refer emails below
                         this.warningMessage = data.message;
                         this.successCheck = "F";
                         angular.element('#warningMess').modal('show');                 
@@ -901,6 +910,36 @@ class TcDetailController extends TraceableConfigurationController {
                     } 
                     
                 });
+                    
+                /** From: Amos, Robert (GE Aviation, US) <robert.amos@ge.com> 
+                Sent: Thursday, February 21, 2019 10:06 PM
+                To: Badri Balachandar <badri@tiptech.com>
+                Cc: Michael Rimmer <Michael.Rimmer@ge.com>; Murch, Susan (GE Aviation, US) <Susan.Murch1@ge.com>; Jamie Lafford <jamie.lafford@ge.com>
+                Subject: RE: iFrame change to clear the incorrect data entry row
+                
+                Yes, thanks Badri for all your help. This is what we are requesting.
+                
+                Thanks Rob
+                
+                From: Badri Balachandar <badri@tiptech.com> 
+                Sent: Thursday, February 21, 2019 10:54 PM
+                To: Amos, Robert (GE Aviation, US) <robert.amos@ge.com>
+                Cc: Rimmer, Michael (GE Aviation) <Michael.Rimmer@ge.com>; Murch, Susan (GE Aviation, US) <Susan.Murch1@ge.com>; Lafford, Jamie (GE Aviation) <Jamie.Lafford@ge.com>
+                Subject: EXT: iFrame change to clear the incorrect data entry row
+                
+                Hi Rob,
+                
+                Since we are making a big change to the application,
+                
+                Please confirm the following :
+                
+                a)	The application shall clear the traceable element row when an invalid serial or partnumber data entry is provided by the user
+                b)	The application shall display an error message indicating the error and also add a message that indicates the traceable element row would be cleared.
+                
+                The plan is to add this confirmation as part of our code commits so we have some visibility to it in the future if this comes back.
+                
+                Best Regards,
+                Badri B */
          }
          if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== ""){
              e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
