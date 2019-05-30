@@ -1,4 +1,4 @@
-// LINT_TAG 7FD58E14C8272F71BB489D5F7FC8B41260535F52B785DAD76277297C0129F478
+// LINT_TAG 6F87335216E849310B5D3BF2F9218434FD859675A32597923BE940D0C0ADA81F
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -2605,7 +2605,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "maxlength":               30,
         },
         {
             "id":                      "ncDrawRev",
@@ -2621,7 +2622,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "maxlength":               10,
         },
         {
             "id":                      "ncReferenceDoc",

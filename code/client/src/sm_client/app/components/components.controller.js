@@ -1,4 +1,4 @@
-// LINT_TAG 6BB5CBA071C9857898776B06D5ECADBAA654955D9A3C01090BE09DCBEDB1762E
+// LINT_TAG 91125ADDBE1AF6E7261E6D47BD251381CD13D87CB0F548555BA3FF712860255D
 /**
  * Base controller class
  */
@@ -1108,7 +1108,7 @@ class ComponentController {
         this.auditTrailGridHeaders = {};
         this.auditTrailGridHeaderStrings = {};
         for (let i = 0; i < this.allAuditTrails.length; i++) {
-            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName.toUpperCase();
+            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName; //.toUpperCase();
         }
     }
 
