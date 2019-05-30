@@ -1,4 +1,4 @@
-// LINT_TAG 3189DFEA73589203B696AE879E339D88753D2279189AB9517A2415D68856ECFA
+// LINT_TAG B4F3EB577C1C10E25482BEF8760004E7386E7703696530704520D049F5A9613E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,9 @@ public class AgentInfoDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+    
+    private String interfaceOptionsString;
+    private String agentOptionsString;
 
     public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
         this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
@@ -64,9 +67,11 @@ public class AgentInfoDTO {
         this.nextStartTime = (Date)queryResult[9];
         this.lastRunTime = (Date)queryResult[10];
         this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+        this.interfaceOptionsString = clobToString(queryResult[12]);
         this.interfaceOptions = jsonToTypeOptions(InterfaceOptions.class, queryResult[12]);
         this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, queryResult[14]);
+        this.agentOptionsString = clobToString(queryResult[14]);
         this.revisedBy = (String)queryResult[15];
         this.dateRevised = (Date)queryResult[16];
     }
@@ -232,6 +237,22 @@ public class AgentInfoDTO {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public String getInterfaceOptionsString() {
+        return interfaceOptionsString;
+    }
+
+    public void setInterfaceOptionsString(String interfaceOptionsString) {
+        this.interfaceOptionsString = interfaceOptionsString;
+    }
+
+    public String getAgentOptionsString() {
+        return agentOptionsString;
+    }
+
+    public void setAgentOptionsString(String agentOptionsString) {
+        this.agentOptionsString = agentOptionsString;
     }
     
 }

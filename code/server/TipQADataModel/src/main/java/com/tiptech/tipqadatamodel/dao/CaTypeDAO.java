@@ -1,4 +1,4 @@
-// LINT_TAG CC76F852EAAC0764939C4DB10B3C8EE326655B3FF33E8E003CF05AC0EFA2BAE3
+// LINT_TAG 9A4B1BE9D7179D2114A0C343FB949A4F5795195D0864EE0CB3FA55875D310B4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -321,7 +321,22 @@ public class CaTypeDAO {
         query.setParameter("caType", caType);
         query.setParameter("groupId", groupId);
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
+        List<Object[]> queryList = (List<Object[]>)query.list();
+        Object[] queryResponse = null;
+        if(queryList.size() > 1) {
+            for(Object[] object : queryList) {
+                if(object[4].equals(businessUnits.get(0))) {
+                    queryResponse = object;
+                    break;
+                }
+            }
+            if(isNull(queryResponse)) {
+                queryResponse = queryList.get(0);
+            }
+        } else if(!queryList.isEmpty()) {
+            queryResponse = queryList.get(0);
+        }
+                
         if(queryResponse != null) {
             CaTypeApprGroupRelDTO dto = new CaTypeApprGroupRelDTO();
             dto.setCaType((String)queryResponse[0]);

@@ -1,4 +1,4 @@
-// LINT_TAG 3912CA28635442AC807BF80894CF12807015C88783C02AAE4C1DFC91EA6981CA
+// LINT_TAG 70FDE517D45A38E886F58502D6D3EC38D314E016A166D648C92CEA6211B9CABC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,10 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -51,6 +54,9 @@ public class InterfaceService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -149,6 +155,32 @@ public class InterfaceService {
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(businessUnit, serviceType);
         response.setAgentInfoList(agentsInfo);
         
+        return response;
+    }
+    
+    public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException {
+        AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
+        if(agentStatus == null) {
+            return new UpdateAgentStatusViewResponseDTO();
+        }
+        if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
+            interfaceDAO.updateAgentOptions(
+                    agentStatus.getAgentOptionsPk(),
+                    request.getAgentOptions(),
+                    dateUtils.getCurrentDBDate(),
+                    userInfo.getLoginId()
+            );
+        }
+        if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
+            interfaceDAO.updateAgentOptions(
+                    agentStatus.getInterfaceOptionsPk(),
+                    request.getInterfaceOptions(),
+                    dateUtils.getCurrentDBDate(),
+                    userInfo.getLoginId()
+            );
+        }
+        UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
+        response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
         return response;
     }
     

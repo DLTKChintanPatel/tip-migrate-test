@@ -1,4 +1,4 @@
-// LINT_TAG 8EA5FCF719952E440D3FB85AC365B415C3B8360971298AA5A36AF5B272B4D154
+// LINT_TAG BB8FB97DA46C11D592A422268FC986FC9782CFA6D6301BA24565C181AF504F4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -570,7 +570,7 @@ public class DMDocumentService {
             dmType1.setMessage("DUPLICATE_DMTYPE_CODE");
                 return dmType1;
         } else {
-            if(dmTypeHist != null && req.getDmTypePk() == 0){
+            if(dmTypeHist != null && req.getDmTypePk() == 0 && isNullorEmpty(req.getUseHistory())){
                 dmType1.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
                 return dmType1;
             }
@@ -579,13 +579,22 @@ public class DMDocumentService {
                 DmType dmType4= new DmType();
                 PropertyHelper.copyProperties(req, dmType4);
                 dmType4.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
+                dmType4.setRevisedBy(userInfo.getLoginId());
+                dmType4.setRevisionDate(dateUtils.getCurrentDBDate());
                DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
                dmType1.setDmType(dmType3);
             } else {
                  DmType dmType2 = new DmType();
                  PropertyHelper.copyProperties(req, dmType2);
-                dmType2.setRevision(dmType.getRevision()+1);
-                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType.getCommentsMtsn()));
+                 if(isNullorEmpty(req.getUseHistory())){
+                    dmType2.setRevision(dmType.getRevision()+1); 
+                 }
+                dmType2.setRevisedBy(userInfo.getLoginId());
+                dmType2.setRevisionDate(dateUtils.getCurrentDBDate());
+                if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
+                    dmType2.setDmTypePk(0l);
+                }
+                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType != null ? dmType.getCommentsMtsn() : 0));
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
                dmType1.setDmType(dmType3);
             }
