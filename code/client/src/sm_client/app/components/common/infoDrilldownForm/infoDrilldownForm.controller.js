@@ -1,4 +1,4 @@
-// LINT_TAG 49CF08880FF8AD2771CBC6E4272D771F986D4B2618B0131DC0BCFD9CCA7CCF85
+// LINT_TAG 48CE9D5D3BC61883C6E1362BD9A10D69C3A444F0031911C80E8935F8826325A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,11 +10,11 @@ var warningMessage = '';
 var lang = {};
 
 class InfoDrilldownFormController {
-	constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, dataService) {
         //super('InfoDrilldownFormController', dataService, $state, $q, $scope);
         $log.info("InfoDrilldownFormController");
         this.name = 'infoDrilldownForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -57,7 +57,7 @@ class InfoDrilldownFormController {
     }
 }
 
-export function showInfoDrilldown(pageScope, caption, params){
+export function showInfoDrilldown(pageScope, caption, params, id) {
     $log.info("showInfoDrilldown");
     parentScope = pageScope;
     infoDrilldownData = {};
@@ -66,14 +66,18 @@ export function showInfoDrilldown(pageScope, caption, params){
     return pageScope.dataService.getInfoDrilldownData(params).then(data =>{
         let result = [];
 
-        if(data.data.message){
+        if (data.data.message) {
             warningMessage = data.data.message;
             angular.element('#drilldownWarningMessage').modal('show');
             return result;
         } else {
             infoDrilldownData = data.data.items;
             lang = pageScope.vari[0];
-            angular.element("#infoDrilldownModal").modal("show");
+            if (id) {
+                angular.element("#" + id).modal("show");
+            } else {
+                angular.element("#infoDrilldownModal").modal("show");
+            }
 
             return result;
         }

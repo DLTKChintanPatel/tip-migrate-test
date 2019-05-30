@@ -1,4 +1,4 @@
-// LINT_TAG 24C1C6FE152B5FF6CA0A5DC420C252D9516021838448290D26DB0EF239F23159
+// LINT_TAG 3C2BF1C056515EE5DFC101275A2BB85B3559990538CA5B0A9A2C1E41AB950FE2
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -111,6 +111,47 @@ class TmSchedulingController extends TmClassSchedulingController {
                         }
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                    };
+                }
+                if ( col.dataField === 'attendance' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'A', "value": 'A' },
+                            { "key": 'P', "value": 'P' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if ( col.dataField === 'testResults' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'P', "value": 'P' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": 'N', "value": 'N' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if ( col.dataField === 'scheduled' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if ( col.dataField === 'confirmed' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
                     };
                 }
             } );
@@ -260,11 +301,18 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     createNewRelation () {
         let entry = {
-            "locateCode":      this.domain.currentSelectedRecord.locateCode,
-            "binLocationCode": '',
             "businessUnit":    this.userData.businessUnit,
-            "dateAdded": new Date(),
-            "reasonModified": ''
+            "dateAdded":       new Date(),
+            "personnelId":     "",
+            "lastname":        "",
+            "firstname":       "",
+            "trainingClassSn": this.domain.currentSelectedRecord.trainingClassSn,
+            "scheduled":       "F",
+            "confirmed":       "F",
+            "attachmentGrp":   0,
+            "classScheduleSn": 0,
+            "reasonModified":  "I",
+            "revision":        0
         };
         this.tmClassSchedulingListData.push(entry);
         this.selectedRelationKey = entry;
@@ -296,6 +344,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                     }
                 }
                 if (repeatCount <= 1) {
+                    this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -323,7 +372,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     triggerDeleteRelation () {
         let dataGrid = getGridInstance( this.tmClassSchedulingListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode ) {
+        if ( selectedRows && this.domain.currentSelectedRecord ) {
             $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
@@ -337,20 +386,21 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     deleteRelation (record) {
         if (this.domain.recordEdited) {
-            let locList = [];
-            locList.push(record);
+            this.domain.currentSelectedRecord.tmSchedulingDTO = [ record ];
             let params = {
-                "isDeleting":        true,
-                "tmClassScheduling": this.domain.currentSelectedRecord,
-                "locToBinLocRel":    locList,
-                "businessUnit":      this.userData.businessUnit
+                "isDeleting":         true,
+                "tmClassScheduleDTO": this.domain.currentSelectedRecord,
+                "businessUnit":       this.userData.businessUnit,
+                "isClassUpdated":     false
             };
             this.saveUpdateClassScheduling(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
                 } else {
-                    this.tmClassSchedulingListData = data.locToBinLocRel;
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = data.tmClassScheduleDTO[0].tmSchedulingDTO;
+                    this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                    this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
                     this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                     this.domain.recordEdited = false;
                     this.domain.saveDataDisable = true;
@@ -420,12 +470,12 @@ class TmSchedulingController extends TmClassSchedulingController {
             {
                 "alignment": 'center',
                 "dataField": 'scheduled',
-                "caption":   lang.DATE_SCHEDULED
+                "caption":   lang.SCHEDULED
             },
             {
                 "alignment": 'center',
                 "dataField": 'confirmed',
-                "caption":   lang.CONFIRMED
+                "caption":   lang.CONFIRM
             },
             {
                 "alignment": 'center',

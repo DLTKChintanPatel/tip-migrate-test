@@ -1,4 +1,4 @@
-// LINT_TAG 6BFF9C5C04F55475D4B7F6066929241FCD77E37B122957D1A27AC030E3B8C3E3
+// LINT_TAG 21135702D92B7A898BBBAA5620A0E049C630532488E3A534089306DC35ACE0F7
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -33,7 +33,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.gridContainer = "dmAssociatedSuppliers";
         this.gridConfig = this.getAssoSuppliersGridConfig();
 
-        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -59,7 +59,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
 
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        }); 
+        });
     }
 
     loadGridData() {
@@ -75,12 +75,12 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
@@ -131,7 +131,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -205,14 +205,14 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            GDmVendorRelPk: 0,
-            dmsn: this.domain.dmData.dmRecord.dmsn,
-            supplier: null,
-            siteCode: null,
-            whoModified: null,
-            dateModified: null,
-            businessUnit: this.userData.businessUnit
-        }
+            "GDmVendorRelPk": 0,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "supplier":       null,
+            "siteCode":       null,
+            "whoModified":    null,
+            "dateModified":   null,
+            "businessUnit":   this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -242,22 +242,22 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         if (this.gridData.length > 0) {
             let new_record_Index = this.gridData.length - 1;
             let param_A = {
-                GDmVendorRelPk: this.gridData[new_record_Index].GDmVendorRelPk ? this.gridData[new_record_Index].GDmVendorRelPk : 0,
-                dmsn: this.gridData[new_record_Index].dmsn ? this.gridData[new_record_Index].dmsn : 0,
-                supplier: this.gridData[new_record_Index].supplier,
-                siteCode: this.gridData[new_record_Index].siteCode,
-                businessUnit: this.userData.businessUnit,
-                whoModified: this.userData.loginId,
-                dateModified: this.dateToFrmtDate(this.todayDate),
-                dmsnBusinessUnit: this.gridData[new_record_Index].businessUnit
-            }
+                "GDmVendorRelPk":   this.gridData[new_record_Index].GDmVendorRelPk ? this.gridData[new_record_Index].GDmVendorRelPk : 0,
+                "dmsn":             this.gridData[new_record_Index].dmsn ? this.gridData[new_record_Index].dmsn : 0,
+                "supplier":         this.gridData[new_record_Index].supplier,
+                "siteCode":         this.gridData[new_record_Index].siteCode,
+                "businessUnit":     this.userData.businessUnit,
+                "whoModified":      this.userData.loginId,
+                "dateModified":     this.dateToFrmtDate(this.todayDate),
+                "dmsnBusinessUnit": this.gridData[new_record_Index].businessUnit
+            };
             dataToSave.push(param_A);
         }
         if (dataToSave.length > 0) {
             let params = {
-                dmsn: this.domain.dmData.dmRecord.dmsn,
-                dmVendorRelList: angular.copy(dataToSave),
-                businessUnit: this.userData.businessUnit
+                "dmsn":            this.domain.dmData.dmRecord.dmsn,
+                "dmVendorRelList": angular.copy(dataToSave),
+                "businessUnit":    this.userData.businessUnit
             };
             if (params.dmsn > 0) {
                 this.updateSavedmAssociateRecord(params).then(data => {
@@ -271,15 +271,15 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                         // }
                         this.isCreatingNewRelation = false;
                         this.domain.relationDataEdited = false;
+                        this.domain.dmData.suppliers = angular.copy(this.gridData);
                     }
-                })
+                });
             } else {
                 //alert("Invalid Document Number");
                 let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        }
-        else {
+        } else {
             let warningMessage = this.vari[0].ENTER_VALID_DOCUMENT_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -296,11 +296,11 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
 
     deleteRelation() {
         let params = {
-            supplier: this.gridData[this.selectedRelationIndex].supplier,
-            siteCode: this.gridData[this.selectedRelationIndex].siteCode,
-            dmsn: this.domain.dmData.dmRecord.dmsn,
-            businessUnit: this.userData.businessUnit
-        }
+            "supplier":     this.gridData[this.selectedRelationIndex].supplier,
+            "siteCode":     this.gridData[this.selectedRelationIndex].siteCode,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.deleteAssociateSuplRecord(params).then(data => {
             if (data.message != "RECORD_DELETED") {
@@ -309,8 +309,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
@@ -349,72 +348,72 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     getAssoSuppliersGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'supplierName',
-                caption: lang.SUPPLIER_NAME,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'supplierName',
+                "caption":      lang.SUPPLIER_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "caption":      lang.SITE_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'srCategory',
-                caption: lang.SR_CATEGORY,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'srCategory',
+                "caption":      lang.SR_CATEGORY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'supplierType',
-                caption: lang.SUPPLIER_TYPE,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'supplierType',
+                "caption":      lang.SUPPLIER_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED,
-                allowEditing: false,
-                cssClass: 'readonly',
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "dataType":     'date',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
                 // calculateCellValue: function (data) {
                 //     return self.dateToFrmtDate(data.dateModified);
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                allowEditing: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-        ]
+        ];
         return columns;
     }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -422,7 +421,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -445,7 +444,6 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -453,13 +451,12 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
     }
-  
 }
 
 export default DmAssociatedSuppliersController;

@@ -1,4 +1,4 @@
-// LINT_TAG 91125ADDBE1AF6E7261E6D47BD251381CD13D87CB0F548555BA3FF712860255D
+// LINT_TAG D200CAF57D234039E7B555934814AE8F6E52493377B7458D0E4EDCB421465164
 /**
  * Base controller class
  */
@@ -1244,7 +1244,7 @@ class ComponentController {
         return dataFromDb.rowData;
     }
 
-    viewInfoDrilldown(value, caption, type) {
+    viewInfoDrilldown(value, caption, type, id) {
         //caption is the title for said drilldown
         if (!this.isNullOrEmpty(value) && type != null) {
             let userData = this.dataService.getUser().getUserData();
@@ -1253,7 +1253,7 @@ class ComponentController {
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params);
+            showInfoDrilldown(this, caption, params, id);
         }
     }
 
