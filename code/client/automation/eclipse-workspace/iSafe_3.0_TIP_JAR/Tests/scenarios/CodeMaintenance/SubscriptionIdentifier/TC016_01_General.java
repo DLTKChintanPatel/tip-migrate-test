@@ -37,73 +37,8 @@ public class TC016_01_General extends ApplicationKeywords{
 		String mbu = retrieve("MasterBusinessUnit");
 		String cbu = retrieve("ChildBusinessUnit");
 		clickOnSideTab("Access Control");
-		//clickOnAccessControlTab("Subscription Identifier");
-		
-		//WR-35484-MK0040.01
-		testStepInfo("WR-35484-MK0040.01");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		waitTime(3);
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
-		waitTime(3);
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-		waitTime(3);
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		administration.verifyACTabMayNotPresent("Subscription Identifier");
-		
-		
-		//WR-35484-MK0040.02
-		testStepInfo("WR-35484-MK0040.02");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		waitTime(3);
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
-		waitTime(3);
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		waitTime(3);
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Subscription Identifier");
 		clickOnAccessControlTab("Subscription Identifier");
-		accessControl.verifyButtonisDisabled("New","pageContent");
-		
-		//WR-35484-MK0040.03
-		testStepInfo("WR-35484-MK0040.03");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		waitTime(3);
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		waitTime(3);
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		waitTime(3);
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
-		accessControl.SelectValueFromDropdownMenuItemAccess("E");
-		clickOnButton("Default All");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
-		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Subscription Identifier");
-		clickOnAccessControlTab("Subscription Identifier");
-		administration.verifyQueryTabByDefault("Query", "Subscription Identifier");
-		administration.verifyButtonIsEnabled("pageContent", "New");
-			
+
 		//WR-35484-MK0040.04
 		testStepInfo("WR-35484-MK0040.04");
 		clickOnConfigurationButton("New","pageContent");
@@ -115,19 +50,18 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.validateSubscriptionIdentifier("Description", description);
 		//administration.clickOnDivCheckbox("TIP Default");
 		clickOnConfigurationButton("Save","pageContent");
-		administration.clickonNewlyCreatedDataPopupButton("Subscription Identifier","A duplicate record exists. Please re-enter.", "Ok");
+		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newSubscriptionIdentifier);
 		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Query");
-		administration.clickok("Ok");
+		administration.clickok("Ok");			
 		clickOnTab("List");
 		administration.verifyuserMayCreateRecord("CodeMaintenanceSubscriptionIdentifierGridContainer", newSubscriptionIdentifier,"Subscription Identifier");
 		
 		//WR-35484-MK0040.20
 		testStepInfo("WR-35484-MK0040.20");
-		//accessControl.clickOnFirst
 		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
-		administration.clickonDeletePopupButton("Delete Record?", "No");
+		administration.clickonPopupButton("Delete Record?", "No");
 		
 		
 		//WR-35484-MK0040.05
@@ -227,6 +161,7 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.enterDatainInputBox("Subscription Identifier", newSubscriptionIdentifier);
 		administration.enterDatainInputBox("Description", description);
 		clickOnConfigurationButton("Save","pageContent");
+		waitTime(2);
 		administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
 	//	administration.enterDatainInputBox("Subscription Identifier", subscriptionIdentifier);
 	//	administration.enterDatainInputBox("Description", description);
@@ -235,7 +170,66 @@ public class TC016_01_General extends ApplicationKeywords{
 		//clickOnButton("Cancel");
 		
 	
-
+		//WR-35484-MK0040.01
+		testStepInfo("WR-35484-MK0040.01");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		waitTime(2);
+		clickOnAccessControlButton("Save","tab_identification");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		administration.verifyACTabMayNotPresent("Subscription Identifier");
+		
+		
+		//WR-35484-MK0040.02
+		testStepInfo("WR-35484-MK0040.02");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+		administration.scrollUpMenuItemAccess();
+		administration.clickOnTabs("Menu Item Access");
+		waitTime(2);
+		clickOnAccessControlButton("Save","tab_identification");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		administration.verifyACTabMayPresent("Subscription Identifier");
+		clickOnAccessControlTab("Subscription Identifier");
+		accessControl.verifyButtonisDisabled("New","pageContent");
+		
+		//WR-35484-MK0040.03
+		testStepInfo("WR-35484-MK0040.03");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+		administration.scrollUpMenuItemAccess();
+		accessControl.SelectValueFromDropdownMenuItemAccess("E");
+		clickOnButton("Default All");
+		waitTime(2);
+		clickOnAccessControlButton("Save","tab_identification");
+		logout();
+		login();
+		clickOnSideTab("Access Control");
+		administration.verifyACTabMayPresent("Subscription Identifier");
+		clickOnAccessControlTab("Subscription Identifier");
+		administration.verifyQueryTabByDefault("Query", "Subscription Identifier");
+		administration.verifyButtonIsEnabled("pageContent", "New");
+			
 		
 	
 		//TODO: WR-35484-MK0040.10 - Must be logged in to MBU for this one

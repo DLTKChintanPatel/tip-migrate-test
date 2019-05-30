@@ -168,7 +168,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//WR-35484-MK0020.41
 		administration.clickOnExistingRow("Warehouse", warehouse, "masterDataWarehouseListGridData");
 		clickOnButtonI1("Delete");
-		administration.clickonDeletePopupButton("Delete Record?", "No");
+		administration.clickonPopupButton("Delete Record?", "No");
 
 		//WR-35484-MK0020.05
 		administration.clickOnExistingRow("Warehouse", inactiveWarehouse, "masterDataWarehouseListGridData");

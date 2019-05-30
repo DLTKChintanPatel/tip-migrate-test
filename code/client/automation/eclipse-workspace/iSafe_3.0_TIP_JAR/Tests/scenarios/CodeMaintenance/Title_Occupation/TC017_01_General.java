@@ -35,75 +35,7 @@
 			String mbu = retrieve("MasterBusinessUnit");
 			String cbu = retrieve("ChildBusinessUnit");
 			clickOnSideTab("Access Control");
-			//clickOnAccessControlTab("Title/Occupation");
-	
-	
-	
-			//WR-35484-MK0050.01
-			testStepInfo("WR-35484-MK0050.01");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Title/Occupation","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-			waitTime(3);
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayNotPresent("Title/Occupation");
-	
-			
-			//WR-35484-MK0050.02
-			testStepInfo("WR-35484-MK0050.02");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Title/Occupation","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-			waitTime(3);
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayPresent("Title/Occupation");
 			clickOnAccessControlTab("Title/Occupation");
-			accessControl.verifyButtonisDisabled("New","pageContent");
-	
-			//WR-35484-MK0050.03
-			testStepInfo("WR-35484-MK0050.03");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Title/Occupation","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-			waitTime(3);
-			administration.scrollUpMenuItemAccess();
-			accessControl.SelectValueFromDropdownMenuItemAccess("E");
-			clickOnButton("Default All");
-			clickOnAccessControlButton("Save","tab_identification");
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayPresent("Title/Occupation");
-			clickOnAccessControlTab("Title/Occupation");
-	
 	
 			//WR-35484-MK0050.04
 			testStepInfo("WR-35484-MK0050.04");			
@@ -132,7 +64,7 @@
 			scrollToTop();
 		
 			administration.movetobutton("Delete");
-			administration.clickonDeletePopupButton("Do you want to Delete the Record?", "No");
+			administration.clickonPopupButton("Do you want to Delete the Record?", "No");
 	
 			//WR-35484-MK0050.05
 			testStepInfo("WR-35484-MK0050.05");
@@ -197,17 +129,6 @@
 			waitTime(2);
 			administration.verifyCurrentTab("List");
 	
-			
-			
-		
-			
-		/*	//WR-35484-MK0050.10
-			testStepInfo("WR-35484-MK0050.10");
-			//TODO: This requirement is only for users logged in to child business unit. Not sure how best to ensure that.
-			administration.verifyTableContains("Business Unit", mbu, "specificInstructionListGridContainer");
-			administration.verifyTableContains("Business Unit", cbu, "specificInstructionListGridContainer");
-	*/
-	
 			//WR-35484-MK0050.13
 			testStepInfo("WR-35484-MK0050.13");
 			administration.verifyTabMayPresent("List");
@@ -235,19 +156,75 @@
 			administration.validateInputFieldTitle("Title/Occupation", "TEST");
 			administration.validateInputFieldTitle("Description", "TEST");
 			clickOnConfigurationButton("Save","pageContent");
+			waitTime(2);
 			administration.clickonPopupButton("A duplicate active Personnel Title exist. Please re-enter", "Ok");
 			//administration.clickonPopupButton("A duplicate record already exists. Please re-enter.", "OK");
 			//A duplicate active Personnel Title exist. Please re-enter
 			clickOnConfigurationButton("Cancel","pageContent");
 			
+			//WR-35484-MK0050.01
+			testStepInfo("WR-35484-MK0050.01");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Title/Occupation","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayNotPresent("Title/Occupation");
 	
+			
+			//WR-35484-MK0050.02
+			testStepInfo("WR-35484-MK0050.02");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Title/Occupation","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayPresent("Title/Occupation");
+			clickOnAccessControlTab("Title/Occupation");
+			accessControl.verifyButtonisDisabled("New","pageContent");
 	
+			//WR-35484-MK0050.03
+			testStepInfo("WR-35484-MK0050.03");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Title/Occupation","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+			administration.scrollUpMenuItemAccess();
+			accessControl.SelectValueFromDropdownMenuItemAccess("E");
+			clickOnButton("Default All");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			administration.clickOnTabs("Menu Item Access");
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayPresent("Title/Occupation");
+			clickOnAccessControlTab("Title/Occupation");
+			administration.verifyQueryTabByDefault("Query", "Title/Occupation");
+			administration.verifyButtonIsEnabled("pageContent", "New");
 	
-	
-	
-
-	
-	
+			//TODO: WR-35484-MK0050.10 - Must be logged in to MBU for this one
 			//TODO: WR-35484-MK0050.11 - Must be logged in to MBU for this one
 			//TODO: WR-35484-MK0050.12 - Must be logged in to MBU for this one
 			//WR-35484-MK0050.17 - Out of Scope: No such field exists in Legacy. This appears to be a copied and pasted requirement from the Subscription Identifier section.

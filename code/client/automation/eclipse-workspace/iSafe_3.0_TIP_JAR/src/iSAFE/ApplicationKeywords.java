@@ -527,7 +527,7 @@ public class ApplicationKeywords extends GenericKeywords {
 	public void clickOnAccessControlButton(String fieldLabel, String id) {
       try {
 		String okButtonXpath = ""+fieldLabel+" Button#xpath=//div[@id='"+id+"']//button[text()='"+fieldLabel+"']";
-		clickOn(okButtonXpath);
+		clickOnSpecialElement(okButtonXpath);
 		testStepPassed("The "+fieldLabel+" is clicked ");
 
 	}
@@ -1158,6 +1158,18 @@ public String tableIDGetter() {
 		testStepFailed("Failed to get Table ID:" +e.getMessage());
 	}
 	return id;
+}
+
+public void scrolltoGivenData(String objectLocator) {
+
+	try {
+		WebElement scrolltoElement = findWebElement(objectLocator);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoElement);
+	}
+	catch(Exception e) {
+		e.printStackTrace();
+	}
+
 }
 
 }

@@ -58,7 +58,46 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		clickOnButton("Ok");
 		administration.verifyListRecords("Record Lock", recordLockGridId);
 
-	
+		//WR-AC/NC-JMW0002.03
+				testStepInfo("WR-AC/NC-JMW0002.03");
+				clickOnTab("Query");
+				administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+				//administration.clickOnActiveCheckboxI1(fieldName);
+				administration.unCheckedACRecordLockCheckbox("Lock Status");
+				clickOnButton("Clear");
+				administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+
+				//WR-AC/NC-JMW0002.04
+				testStepInfo("WR-AC/NC-JMW0002.04");
+				administration.unCheckedACRecordLockCheckbox("Lock Status");
+				administration.VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
+				administration.checkedACRecordLockCheckbox("Lock Status");
+				administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+				administration.clickACRecordLockMixedCheckbox("Locked For Offline");
+				administration.VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
+				administration.unCheckedACRecordLockCheckbox("Locked For Offline");
+				administration.VerifyACRecordLockCheckboxstatusisFalse("Locked For Offline");
+				administration.checkedACRecordLockCheckbox("Locked For Offline");
+				administration.VerifyACRecordLockCheckboxstatusisMixed("Locked For Offline");
+				clickOnButton("Clear");
+
+				//WR-AC/NC-JMW0002.06
+				testStepInfo("WR-AC/NC-JMW0002.06");
+				clickOnButton("Ok");
+				administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
+				administration.verifyTableINotsEmpty("Record Lock");
+				//WR-AC/NC-JMW0002.07
+				testStepInfo("WR-AC/NC-JMW0002.07");
+				administration.verifyColumnHeader("Sequence Number", recordLockGridId);
+				administration.verifyColumnHeader("Lock Value", recordLockGridId);
+				administration.verifyColumnHeader("Locked By", recordLockGridId);
+				administration.verifyColumnHeader("Date Locked", recordLockGridId);
+				administration.verifyColumnHeader("Module", recordLockGridId);
+				administration.verifyColumnHeader("Lock Status", recordLockGridId);
+				administration.verifyColumnHeader("Business Unit", recordLockGridId);
+				administration.verifyColumnHeader("Locked For Offline", recordLockGridId);
+
+
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}

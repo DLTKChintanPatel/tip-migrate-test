@@ -148,12 +148,12 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyTabMayPresent("Country Code");
 		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
-
 		administration.clickOnExistingRow("Country Code", countryCode, countryCodeGridId);
 		clickOnConfigurationButton("Delete", "pageContent");
-		administration.clickonDeletePopupButton("Delete Record?", "No");
+		administration.clickonPopupButton("Delete Record?", "No");
 		clickOnConfigurationButton("Cancel", "pageContent");
-
+		List<String> countryCodeData = administration.getTableColumnData("Country Code");
+		administration.verifyRecordIsNotDeleted(countryCode, countryCodeData);
 		//WR-IV-AC/NC-0008.12
 		testStepInfo("WR-IV-AC/NC-0008.12");
 		administration.verifyTabMayPresent("Country Code");
@@ -198,10 +198,10 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		String newCountryCodes = "I"+new Random().nextInt(99);
 		administration.enterDatainInputBox("Country Code", newCountryCodes);
 		administration.enterDatainInputBox("Country Name", countryName);
-		administration.clickonNewlyCreatedDataPopupButton("Country Code","A duplicate record exists. Please re-enter.", "Ok");
 		administration.verifyInputFieldEnabled("Country Code");
 		administration.verifyInputFieldEnabled("Country Name");
 		clickOnConfigurationButton("Save", "pageContent");
+		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newCountryCodes);
 
 		//WR-IV-AC/NC-0009.04
 		testStepInfo("WR-IV-AC/NC-0009.04");
@@ -256,8 +256,8 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.enterDatainInputBox("Country Name", countryName);
 		clickOnConfigurationButton("Save", "pageContent");
 		administration.verifyPopupMessage("A duplicate record exists. Please re-enter.");
-		administration.clickonNewlyCreatedDataPopupButton("Country Code","A duplicate record exists. Please re-enter.", "Ok");
-
+		administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
+		
 		//WR-IV-AC/NC-0010.10
 		testStepInfo("WR-IV-AC/NC-0010.10");
 		waitTime(2);
@@ -371,6 +371,13 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
 		accessControl.listData();
+		
+		//To stablize the application
+		testStepInfo("To stablize the application");
+		administration.clickOnExistingRow("Country Code", newCountryCodes, countryCodeGridId);
+		clickOnConfigurationButton("Delete", "pageContent");
+		administration.clickonPopupButton("Delete Record?", "Yes");
+		clickOnConfigurationButton("Save", "pageContent");
 
 		//WR-IV-AC/NC-0007.06 - Out of Scope: Has invalid requirement highlight color and marked as "Unable to test" on spreadsheet.
 		//WR-IV-AC/NC-0010.05 - Out of Scope: Invalid requirement

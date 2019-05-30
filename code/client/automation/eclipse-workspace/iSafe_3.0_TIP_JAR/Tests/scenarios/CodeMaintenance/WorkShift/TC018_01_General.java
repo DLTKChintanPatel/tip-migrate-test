@@ -35,76 +35,9 @@
 			String mbu = retrieve("MasterBusinessUnit");
 			String cbu = retrieve("ChildBusinessUnit");
 			clickOnSideTab("Access Control");
-			//clickOnAccessControlTab("Work Shift");
-			
-			
-			
-	
-			
-	
-		
-			//WR-35484-MK0060.01
-			testStepInfo("WR-35484-MK0060.01");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-			waitTime(3);
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayNotPresent("Work Shift");
-	
-	
-			//WR-35484-MK0060.02
-			testStepInfo("WR-35484-MK0060.02");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayPresent("Work Shift");
 			clickOnAccessControlTab("Work Shift");
-			accessControl.verifyButtonisDisabled("New","pageContent");
-	
-			//WR-35484-MK0060.03
-			testStepInfo("WR-35484-MK0060.03");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayPresent("Work Shift");
-			clickOnAccessControlTab("Work Shift");
-			waitTime(3);
-	
-			
+					
+					
 			//WR-35484-MK0060.04
 			testStepInfo("WR-35484-MK0060.04");
 			clickOnConfigurationButton("New","pageContent");
@@ -133,7 +66,7 @@
 			administration.clickOnExistingRow("Work Shift", "DAY", "CodeMaintenanceWorkShiftGridContainer");
 		    //clickOnButton("Delete");
 			administration.movetobutton("Delete");
-			administration.clickonDeletePopupButton("Delete Record?", "No");
+			administration.clickonPopupButton("Delete Record?", "No");
 						
 
 			//WR-35484-MK0060.05
@@ -189,43 +122,7 @@
 			//WR-35484-MK0060.08
 			testStepInfo("WR-35484-MK0060.08");
 			administration.verifyCurrentTab("Query");
-		
-			//administration.verifyQueryTabByDefault("QUERY", "Work Shift");
-	
-			
-			/*//WR-35484-MK0060.09
-			testStepInfo("WR-35484-MK0060.09");
-			administration.clickOnDivCheckbox("Active");
-			administration.verifyDivCheckboxState("Active","false");
-			administration.clickOnButton("Ok");
-			administration.verifyTableContains("Work Shift", "ZEE", "CodeMaintenanceWorkShiftGridContainer");
-	
-			//WR-35484-MK0060.06
-			testStepInfo("WR-35484-MK0060.06");
-			clickOnTab("Query");
-			administration.clickOnActiveCheckboxI1("Active");
-			administration.clickok("Ok");
-			administration.clickOnExistingRow("Work Shift", "ZEE", "CodeMaintenanceWorkShiftGridContainer");
-			scrollToTop();
-			administration.clickOnButton("Reactivate");
-			clickOnTab("Query");
-			administration.clickOnActiveCheckboxI1("Active");
-			administration.clickok("Ok");
-			administration.clickOnExistingRow("Work Shift", "ZEE", "CodeMaintenanceWorkShiftGridContainer");
-			
-		    //WR-35484-MK0060.10
-			testStepInfo("WR-35484-MK0060.10");
-			//TODO: This requirement is only for users logged in to child business unit. Not sure how best to ensure that.
-			administration.verifyTableContains("Business Unit", mbu, "CodeMaintenanceWorkShiftGridContainer");
-			administration.verifyTableContains("Business Unit", cbu, "CodeMaintenanceWorkShiftGridContainer");
-					
-						
-						
-			*/
-	
-			
-			
-
+				
 			//WR-35484-MK0060.13
 			testStepInfo("WR-35484-MK0060.13");
 			administration.verifyTabMayPresent("List");
@@ -271,25 +168,67 @@
 			administration.enterDatainInputBox("Work Shift", "DAY");
 			administration.enterDatainInputBox("Description", "Morning");
 			clickOnConfigurationButton("Save","pageContent");
+			waitTime(2);
 			administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");	
 			clickOnConfigurationButton("Cancel","pageContent");
 	
+			//WR-35484-MK0060.01
+			testStepInfo("WR-35484-MK0060.01");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayNotPresent("Work Shift");
 	
-			
-		
 	
-			/*//WR-35484-MK0060.20
-			testStepInfo("WR-35484-MK0060.20");
-			administration.clickOnTabs("Work Shift");
-			administration.enterDatainInputBox("Work Shift", "");
-			administration.enterDatainInputBox("Description", "");
-			clickOnConfigurationButton("Save","pageContent");
-			//clickOnButton("Save");
-			administration.clickonPopupButton("A duplicate record already exists. Please re-enter.", "OK");	
-			clickOnButton("Cancel");*/
+			//WR-35484-MK0060.02
+			testStepInfo("WR-35484-MK0060.02");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayPresent("Work Shift");
+			clickOnAccessControlTab("Work Shift");
+			accessControl.verifyButtonisDisabled("New","pageContent");
 	
-		
-	
+			//WR-35484-MK0060.03
+			testStepInfo("WR-35484-MK0060.03");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Work Shift","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayPresent("Work Shift");
+			clickOnAccessControlTab("Work Shift");
+			administration.verifyQueryTabByDefault("Query", "Work Shift");
+			administration.verifyButtonIsEnabled("pageContent", "New");
 			
 	
 	        //TODO: WR-35484-MK0060.10 - Partially Done Must be logged in to MBU for this one

@@ -115,16 +115,23 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0003.11");
 		administration.verifyInputFieldDisabled("Business Unit");
 
-		/*	//WR-AC/NC-JMW0003.05 & WR-AC/NC-JMW0003.22
-		testStepInfo("WR-AC/NC-JMW0003.05 & WR-AC/NC-JMW0003.22");
+		/*	//WR-AC/NC-JMW0003.05
+		testStepInfo("WR-AC/NC-JMW0003.05");
 
 		administration.verifyHeaderButtoninEditMode("Delete");
-			//WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24
+			*/
+		//WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24
 		testStepInfo("WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24");
+		administration.ClickOnFirstRow();
+		clickOnConfigurationButton("Delete", "pageContent");
+		administration.clickonPopupButton("Delete Record?", "No");
+		
+		 //WR-AC/NC-JMW0003.22
+		testStepInfo("WR-AC/NC-JMW0003.22");
+		administration.ClickOnFirstRow();
 		clickOnButton("Delete");
-		administration.clickonDeletePopupButton("Delete Record?", "No");
-
-		//WR-AC/NC-JMW0003.12
+		
+	/*	//WR-AC/NC-JMW0003.12
 		testStepInfo("WR-AC/NC-JMW0003.12");
 		administration.verifyDivCheckboxEnabled("Lock Status");
 		//WR-AC/NC-JMW0003.13

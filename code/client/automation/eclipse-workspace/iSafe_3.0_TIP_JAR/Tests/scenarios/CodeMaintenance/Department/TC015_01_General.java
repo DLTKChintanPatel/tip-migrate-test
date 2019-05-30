@@ -2,6 +2,8 @@
 	
 	import java.util.Random;
 
+import org.apache.http.impl.conn.tsccm.WaitingThreadAborter;
+
 import baseClass.BaseClass;
 	import iSAFE.ApplicationKeywords;
 	import pages.AccessControl;
@@ -41,81 +43,10 @@ import baseClass.BaseClass;
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Login ID");	
 			accessControl.enterQueryDetails(loginIdFieldName, loginId);
-			administration.clickOnButtonL("Ok");
-			//	clickOnSideTab("Access Control");
-			//	clickOnAccessControlTab("Department");
-	
-	
-	
-	
-	
-			//WR-35484-MK0030.01
-			testStepInfo("WR-35484-MK0030.01");
+			administration.clickOnButton("Ok");
 			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
-			waitTime(3);
-
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayNotPresent("Department");
-	
-	
-			//WR-35484-MK0030.02
-			testStepInfo("WR-35484-MK0030.02");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-			waitTime(3);
-			administration.scrollUpMenuItemAccess();
-			administration.clickOnTabs("Menu Item Access");
-			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayPresent("Department");
 			clickOnAccessControlTab("Department");
-			accessControl.verifyButtonisDisabled("New","pageContent");
-	
-			//WR-35484-MK0030.03
-			testStepInfo("WR-35484-MK0030.03");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Menu Item Access");
-			waitTime(3);
-			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			clickOnTab("Menu Item Access");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
-			waitTime(3);
-			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-			waitTime(3);
-			administration.scrollUpMenuItemAccess();
-			accessControl.SelectValueFromDropdownMenuItemAccess("E");
-			clickOnButton("Default All");
-			clickOnAccessControlButton("Save","tab_identification");			clickOnAccessControlButton("Save","tab_identification");
-			logout();
-			login();
-			clickOnSideTab("Access Control");
-			administration.verifyACTabMayPresent("Department");
-			clickOnAccessControlTab("Department");
-			administration.verifyQueryTabByDefault("Query", "Department Number");
-			administration.verifyButtonIsEnabled("pageContent", "New");
-	
+			
 			//WR-35484-MK0030.04
 			testStepInfo("WR-35484-MK0030.04");
 			clickOnConfigurationButton("New","pageContent");
@@ -126,38 +57,29 @@ import baseClass.BaseClass;
 			administration.enterdepartmentcodeI1("Department Code",departmentCode);	
 			administration.enterdepartmentcodeI1("Department  Name",departmentName);	
 			clickOnConfigurationButton("Save","pageContent");
-			administration.clickonNewlyCreatedDataPopupButton("Department","A duplicate record exists. Please re-enter.", "Ok");
+			administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newDepartmentNumber);
 			clickOnConfigurationButton("Save","pageContent");
 			clickOnTab("Query");
-			//administration.clickOnDivCheckbox("Active");
+			//administration.enterdepartmentcodeI1("Department Number",newDepartmentNumber);
 			administration.clickok("Ok");
 			clickOnTab("List");
-			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			waitTime(2);
 			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", newDepartmentNumber,"Department Number");
 	
 			//WR-35484-MK0030.20
 			testStepInfo("WR-35484-MK0030.20");
 			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
-			//clickOnButton("Delete");
 			waitTime(5);
 			administration.movetobutton("Delete");
-			administration.clickonDeletePopupButton("Delete Record?", "No");
-	
-	
-	
+			administration.clickonPopupButton("Delete Record?", "No");
 	
 			//WR-35484-MK0030.05
 			testStepInfo("WR-35484-MK0030.05");
 			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
-			
 			administration.movetobutton("Delete");
-			//	clickOnButton("Delete");
-			waitTime(5);
+			waitTime(2);
 			administration.clickonDeletePopupButton("Delete Record?", "Yes");
-	
-	
-	
-			//testcase 9 writing here after deleting i can verfiy the record
+		
 			//WR-35484-MK0030.09
 			testStepInfo("WR-35484-MK0030.09");
 			clickOnTab("Query");
@@ -166,25 +88,17 @@ import baseClass.BaseClass;
 			administration.clickok("Ok");
 			//failed here 
 			administration.verifyTableContains("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
-			//	administration.Verifytabledata("Department Number", "000", "CodeMaintenanceDepartmentListGridContainer");
 	
 			//WR-35484-MK0030.06
 			testStepInfo("WR-35484-MK0030.06");
-			//	clickOnTab("Query");
-			//	administration.clickOnActiveCheckboxI1("Active");
-			//	administration.clickok("Ok");
 			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			scrollToTop();
 			scrollToTop();
 			administration.clickOnButton("Reactivate");
 			clickOnTab("Query");
 			administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
-			//administration.enterDatainInputBox("Department Name", "echs", "CodeMaintenanceDepartmentListGridContainer");
-			//administration.clickOnInActiveCheckbox("Active");
 			administration.clickok("Ok");
-			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", newDepartmentNumber,"Department Number");	
-			//administration.verifyListRecords("Active","CodeMaintenanceDepartmentListGridContainer");
 	
 	
 			//WR-35484-MK0030.07
@@ -195,8 +109,6 @@ import baseClass.BaseClass;
 			administration.validateInputFieldDisplayed("Department Number");
 			administration.validateInputFieldDisplayed("Department Code");
 			administration.validateInputFieldDisplayed("Department  Name");
-			/*administration.verifyButtonisDisplayed("OK");
-	administration.verifyButtonisDisplayed("Clear");*/
 			administration.verifyButtonisDisplayedI1("Ok");
 			administration.verifyButtonisDisplayedI1("Clear");
 			administration.validateDivCheckboxDisplayedI1("Active");
@@ -206,20 +118,7 @@ import baseClass.BaseClass;
 			//WR-35484-MK0030.08
 			testStepInfo("WR-35484-MK0030.08");
 			administration.verifyQueryTabByDefault("Query", "Department Number");
-	
-	
-	
-	
-			/*
-	//WR-35484-MK0030.10
-	testStepInfo("WR-35484-MK0030.10");
-	//TODO: This requirement is only for users logged in to child business unit. Not sure how best to ensure that.
-	administration.verifyTableContains("Business Unit", mbu, "CodeMaintenanceDepartmentListGridContainer");
-	administration.verifyTableContains("Business Unit", cbu, "CodeMaintenanceDepartmentListGridContainer");*/
-	
-	
-	
-	
+		
 			//WR-35484-MK0030.13
 			testStepInfo("WR-35484-MK0030.13");
 			administration.verifyTabMayPresent("List");
@@ -242,7 +141,6 @@ import baseClass.BaseClass;
 			administration.validateInputFieldDisplayed("Department  Name");
 			administration.validateInputFieldDisplayed("Business Unit");
 			administration.validateDivCheckboxDisplayedI2("Allow Department Number to be available on the DM Viewer Query dropdown selections when the user is not logged in");
-			//administration.verifyDivCheckboxState("Allow Department Number to be available on the DM Viewer Query dropdown selections when ths user is not logged in","false");
 	
 			//WR-35484-MK0030.15
 			testStepInfo("WR-35484-MK0030.15");
@@ -256,43 +154,20 @@ import baseClass.BaseClass;
 			administration.clickOnTabs("Department");
 			waitTime(5);
 			administration.verifyInputFieldEnabled("Department Number");
-			//	administration.verifyInputFieldEnabledI1("Department Code","456");
-	
 	
 			//WR-35484-MK0030.17
 			testStepInfo("WR-35484-MK0030.17");
 			administration.verifyInputFieldEnabled("Department  Name");
-			//	administration.verifyInputFieldEnabledI1("Department Name",val);
 	
 			//WR-35484-MK0030.18
 			testStepInfo("WR-35484-MK0030.18");
 			waitTime(5);
 			administration.validateDivCheckboxDisplayedI2("Allow Department Number to be available on the DM Viewer Query dropdown selections when the user is not logged in");
-			//administration.verifyInputFieldEnabledI1("Allow Department Number to be available on the DM Viewer Query dropdown selections when ths user is not logged in", "false");
-	
-	
-			/*	
-	//Master dataWareHouse 
-	
-	//WR-35484-MK0030.20
-	testStepInfo("WR-35484-MK0030.20");
-	clickOnTab("List");
-	administration.clickOnExistingRow("Department Number", "000", "CodeMaintenanceDepartmentListGridContainer");
-	//clickOnButton("Delete");
-	administration.movetotop("Delete");
-	administration.clickonDeletePopupButton("Delete Record?", "No");*/
-	
 	
 			//WR-35484-MK0030.21
 			testStepInfo("WR-35484-MK0030.21");
 			//NOTE: The departmentNumber used here should have the check box on this screen unchecked since it VALaults that way when creating a new record.
 			//Although I don't think that matters for the duplicate message; I think only the number and Business Unit have to be identical?
-			/*clickOnTab("Query");
-	administration.enterDatainInputBox("Department Number", "000");
-	administration.enterDatainInputBox("Department Code", "000");
-	administration.enterDatainInputBox("Department Name", val);
-	clickOnButton("Save");*/
-	
 			clickOnConfigurationButton("New","pageContent");
 			administration.verifyCurrentTab("Department");
 			administration.verifyInputFieldEnabledI1("Department Number","456");
@@ -300,12 +175,68 @@ import baseClass.BaseClass;
 			administration.enterdepartmentcodeI1("Department Code",departmentCode);	
 			administration.enterdepartmentcodeI1("Department  Name",departmentName);	
 			clickOnConfigurationButton("Save","pageContent");
+			waitTime(2);
 			administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");	
-			//clickOnButton("Cancel");
+			clickOnConfigurationButton("Save","pageContent");
+
+			//WR-35484-MK0030.01
+			testStepInfo("WR-35484-MK0030.01");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayNotPresent("Department");
 	
-	
-	
-	
+			//WR-35484-MK0030.02
+			testStepInfo("WR-35484-MK0030.02");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+			administration.scrollUpMenuItemAccess();
+			administration.clickOnTabs("Menu Item Access");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayPresent("Department");
+			clickOnAccessControlTab("Department");
+			accessControl.verifyButtonisDisabled("New","pageContent");			
+			
+			//WR-35484-MK0030.03
+			testStepInfo("WR-35484-MK0030.03");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+			accessControl.selectDropdownMenuItemAccessValue("AC");
+			clickOnTab("Menu Item Access");
+			administration.clickonMenuItemAccessDropdownIcon("Access Type","Department","tab_identification","Form");
+			administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+			administration.scrollUpMenuItemAccess();
+			accessControl.SelectValueFromDropdownMenuItemAccess("E");
+			clickOnButton("Default All");
+			waitTime(2);
+			clickOnAccessControlButton("Save","tab_identification");			
+			logout();
+			login();
+			clickOnSideTab("Access Control");
+			administration.verifyACTabMayPresent("Department");
+			clickOnAccessControlTab("Department");
+			administration.verifyQueryTabByDefault("Query", "Department Number");
+			administration.verifyButtonIsEnabled("pageContent", "New");
 	
 			//TODO: WR-35484-MK0030.10 - Must be logged in to MBU for this one
 			//TODO: WR-35484-MK0030.11 - Must be logged in to MBU for this one
