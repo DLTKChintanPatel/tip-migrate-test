@@ -1,4 +1,4 @@
-// LINT_TAG 33D6C93A35A26F868B93F3C47EBB397A089D16F2888C756DF30EE4FDB1799468
+// LINT_TAG 6A4399D0EC948AA28A52C1E6502AD95A38F42DF7DD1FEBC6EFA7A4786DFCD02A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -10,11 +10,11 @@ import {
     gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-import {openDefectLocationFindForm} from '../../../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openDefectLocationFindForm } from '../../../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
 
 class CaTypeRelDefectLocationController extends CaTypeController {
     constructor(caTypeRelDefectLocationService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("caTypeRelDefectLocation", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeRelDefectLocation", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,12 +29,12 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelDefectLocation";
-        if(this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160 && this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160 && this.userData.menuAccessMap.CAfrmCaTypeToDefLoc160.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
         this.loadGridData();
@@ -42,24 +42,24 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "type":         this.domain.currentSelectedRecord.type,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.caTypeRelDefectLocationService.getCaTypeDefectLocRelList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeDefectLocRelList != null) {
+                    if (data.caTypeDefectLocRelList != null) {
                         this.gridData = data.caTypeDefectLocRelList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -70,17 +70,17 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -118,7 +118,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                 e.component.columnOption("defectLocation", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -126,7 +126,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -138,7 +138,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -156,8 +156,8 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE
                         },
                     ];
                 }
@@ -181,7 +181,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
     openGridDefectLocationFindForm(index) {
         this.selectMultipleRelation = false;
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             angular.element('#defectLocationQuery').modal('show');
             openDefectLocationFindForm(this, 'CA', this.selectMultipleRelation);
         }
@@ -194,27 +194,27 @@ class CaTypeRelDefectLocationController extends CaTypeController {
     }
 
     defectLocationFindFormGridMutipleClickOK(selectedRows) {
-        if(selectedRows && selectedRows.length > 0) {
+        if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.defectLocation == item.defectLocation));
-            if(exist) {
+            if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let self = this;
-                selectedRows.forEach(function(element){
-                    if(element.defectLocation) {
+                selectedRows.forEach(function(element) {
+                    if (element.defectLocation) {
                         let params = {
-                            caTypeCauseCdRelRecord: {
-                                caType: self.domain.currentSelectedRecord.type,
-                                defectLocation: element.defectLocation,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: self.userData.businessUnit
+                            "caTypeDefectLocRelRecord": {
+                                "caType":           self.domain.currentSelectedRecord.type,
+                                "defectLocation":   element.defectLocation,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     self.userData.businessUnit
                             },
-                            isNew: true
-                        }
+                            "isNew": true
+                        };
 
                         self.caTypeRelDefectLocationService.updateSaveCaTypeDefectLocRelRecord(params).then(data => {
-                            if(data.message) {
+                            if (data.message) {
                                 let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
@@ -228,7 +228,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
     }
 
     defectLocationFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.defectLocation) {
+        if (selectedRow && selectedRow.defectLocation) {
             this.selectedRelation.defectLocation = selectedRow.defectLocation;
             this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
             this.selectedRelation.defectLocDesc = selectedRow.defectLocDesc;
@@ -240,12 +240,12 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            defectLocation: null,
-            defectLocDesc: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "caType":           this.domain.currentSelectedRecord.type,
+            "defectLocation":   null,
+            "defectLocDesc":    null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -255,9 +255,9 @@ class CaTypeRelDefectLocationController extends CaTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -273,24 +273,24 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
     saveRelationChanges() {
         let params = {
-            caTypeDefectLocRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
+            "caTypeDefectLocRelRecord": this.selectedRelation,
+            "isNew":                    this.isCreatingNewRelation
         };
 
-        if(params.caTypeDefectLocRelRecord.defectLocation) {
+        if (params.caTypeDefectLocRelRecord.defectLocation) {
             this.caTypeRelDefectLocationService.updateSaveCaTypeDefectLocRelRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
+                    if (index != -1) {
                         this.gridData[index] = data.caTypeDefectLocRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
-            })
+            });
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_DEFECT_LOCATION_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -299,38 +299,37 @@ class CaTypeRelDefectLocationController extends CaTypeController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            defectLocation: this.selectedRelation.defectLocation,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "caType":         this.selectedRelation.caType,
+            "defectLocation": this.selectedRelation.defectLocation,
+            "businessUnit":   this.selectedRelation.businessUnit
+        };
 
         this.caTypeRelDefectLocationService.deleteCaTypeDefectLocRelRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);

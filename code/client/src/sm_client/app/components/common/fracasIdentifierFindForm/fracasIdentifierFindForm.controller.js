@@ -1,4 +1,4 @@
-// LINT_TAG C5EC44E600EE9C99870A4D74A600FFD696CC700FD3C70DC60E87633851843273
+// LINT_TAG D3322066909AE140F49259D95D2E35EF584F934D0A0B6E9CA3DA40C0561D53DC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,112 +6,110 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var multiSelect = false;
 
-class FracasIdentifierFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class FracasIdentifierFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'fracasIdentifierFindForm';
-        this.dataService = dataService
-        this.fracasIdentifierListGridContainer = 'fracasIdentifierListGridContainer'
+        this.dataService = dataService;
+        this.fracasIdentifierListGridContainer = 'fracasIdentifierListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.fracasIdentifierListGridConfig = this.getFracasIdentifierListGridConfig();
         this.fracasIdentifierListGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findFracasIdentifierList(){
+    findFracasIdentifierList() {
         angular.element('#fracasResult').trigger('click');
         this.fracasIdentifierListGridData = [];
-        let params ={
-            fracasIdentifier: this.findForm.fracasIdentifier,
-            description: this.findForm.description,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "fracasIdentifier": this.findForm.fracasIdentifier,
+            "description":      this.findForm.description,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.dataService.getFracasIdentifierList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.fracasIdentifierListGridData = data.data.gFracasIdentifierList || [];
             }
         });
     }
 
-    getFracasIdentifierListGridConfig(){
+    getFracasIdentifierListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getFracasIdentifierListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.fracasIdentifierListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.fracasIdentifierListGridContainer ).option( 'selection.mode', 'single' );
-            } 
+            }
             var dataGrid = getGridInstance(this.fracasIdentifierListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getFracasIdentifierListGridColumns(lang){
+    getFracasIdentifierListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'fracasIdentifier',
-                caption: lang.FRACAS_IDENTIFIER,
+                "alignment": 'center',
+                "dataField": 'fracasIdentifier',
+                "caption":   lang.FRACAS_IDENTIFIER,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    fracasIdentifierGridClickOK(){
+    fracasIdentifierGridClickOK() {
         let dataGrid = getGridInstance(this.fracasIdentifierListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.fracasIdentifierFindFormGridClickOK(selectedRows);  
+        parentScope.fracasIdentifierFindFormGridClickOK(selectedRows);
     }
 
-    fracasIdentifierGridClickCancel(){
+    fracasIdentifierGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-    }   
-
+    clearFields() {
+        this.findForm = {};
+    }
 }
 
-export function openFracasIdentifierFindForm(pageScope, selectionModeMultiple){
+export function openFracasIdentifierFindForm(pageScope, selectionModeMultiple) {
     angular.element('#fracasQuery').trigger('click');
     parentScope = pageScope;
 

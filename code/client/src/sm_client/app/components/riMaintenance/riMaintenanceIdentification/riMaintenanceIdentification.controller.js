@@ -1,4 +1,4 @@
-// LINT_TAG 72136BDE77950B09A60F39EDD0EA459DC654D17E167F5332F9C1C2AC6299BEBF
+// LINT_TAG 7C9EE38A5362AEF969400AA85E71700C45A3E4D47F05911658083FEF6F316DA0
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -25,7 +25,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFamilyFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
-import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
+import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';

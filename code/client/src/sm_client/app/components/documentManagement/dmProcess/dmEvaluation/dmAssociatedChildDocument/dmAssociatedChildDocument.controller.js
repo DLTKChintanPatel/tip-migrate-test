@@ -1,4 +1,4 @@
-// LINT_TAG A29565AF33013CD2BA66F6E11887B189D69D4C646B6E6486B482C03F46876EA9
+// LINT_TAG FC34657D9E86FD76AF9BF6092A3C57E0ACB37E6FF4BD79C6F208F46E541DC454
 'use strict';
 
 import $log from 'hlog';
@@ -12,8 +12,8 @@ import {
     gridDoubleClick
 } from '../../../../grid/grid.controller';
 
-import {openLocationFindForm} from '../../../../common/locationFindForm/locationFindForm.controller';
-import {openPersonApprovalGroupModal} from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class DmAssociatedChildDocumentController extends dmEvaluationController {
     constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
@@ -37,7 +37,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridContainer = "dmAssociatedChildDocument";
         this.todayDate = new Date();
-        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -90,34 +90,34 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0){
+        if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
             this.gridData = this.domain.dmData.childDocs;
         }
     }
 
     process() {
         let params = {
-            'dmsn': this.domain.dmData.dmRecord.dmsn,
+            'dmsn':         this.domain.dmData.dmRecord.dmsn,
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
-            'dmStatus': this.domain.dmData.dmRecord.dmStatus
-        }
+            'dmStatus':     this.domain.dmData.dmRecord.dmStatus
+        };
         this.dataService.documentProcessToNextStatus(params)
-        .then( data => {
-            $log.info( 'Received: ', data );
-            if ( data.message ) {
-                this.$state.go( 'error', { "data": data.message } );
-            } else {
-                this.domain.setProcessEnabled(true);
-                this.domain.dmData.dmRecord = data.data.dmDocument;
-                if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                    this.$state.go("app.documentmanagement.dmapprovals");
-                } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                    this.$state.go("app.documentmanagement.dmrelease");
-                } else if (this.domain.dmData.dmRecord.dmStatus === 'REL'){
-                    this.$state.go("app.documentmanagement.dmrelease");
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setProcessEnabled(true);
+                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
+                        this.$state.go("app.documentmanagement.dmapprovals");
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
+                        this.$state.go("app.documentmanagement.dmrelease");
+                    } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
+                        this.$state.go("app.documentmanagement.dmrelease");
+                    }
                 }
-            }
-        });
+            });
     }
 
     getGridConfig() {
@@ -128,17 +128,17 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -175,7 +175,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 e.component.columnOption("childDmsn", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -183,7 +183,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -195,7 +195,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -223,14 +223,14 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     openLocationCodeFindForm(index) {
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             angular.element('#locationQuery').modal('show');
             openLocationFindForm(this);
         }
     }
 
     locationFindFormGridClickOK (selectedRows) {
-        if(selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
+        if (selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
             angular.element('#locationQuery').modal('hide');
             this.selectedRelation.locateCode = selectedRows[0].locateCode;
             this.domain.relationDataEdited = true;
@@ -240,19 +240,19 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     openDepartmentFindForm(index) {
         this.selectMultipleRelation = false;
         this.isAddingApprovalGroupRelation = true;
-            angular.element( '#dmNumberQuery' ).modal( 'show' );
-            openDmNumberFindForm( this );
+        angular.element( '#dmNumberQuery' ).modal( 'show' );
+        openDmNumberFindForm( this );
     }
 
     dmNumberFindFormGridClickOK(data) {
-         this.gridData[this.selectedRelationIndex].childDmsn = data.dmsn;
-         this.gridData[this.selectedRelationIndex].childDocRev = data.docRev;
+        this.gridData[this.selectedRelationIndex].childDmsn = data.dmsn;
+        this.gridData[this.selectedRelationIndex].childDocRev = data.docRev;
         angular.element( '#dmNumberQuery' ).modal( 'hide' );
     }
 
     departmentFindFormGridClickOK ( selectedRow ) {
         angular.element( '#dmNumberQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0].deptNumber) {
+        if (selectedRow && selectedRow[0].deptNumber) {
             this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
             this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
             this.currentBusinessUnitDataChanged();
@@ -260,33 +260,33 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {
-        if(this.selectMultipleRelation) {
-            if(selectedRows && selectedRows.length > 0) {
+        if (this.selectMultipleRelation) {
+            if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
-                if(exist) {
+                if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_APPR_GROUP_REL;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
-                    selectedRows.forEach(function(element){
-                        if(element.apprGrp) {
+                    selectedRows.forEach(function(element) {
+                        if (element.apprGrp) {
                             let params = {
-                                caTypeApprGroupRelRecord: {
-                                    caType: self.domain.currentSelectedRecord.type,
-                                    groupId: element.apprGrp, 
-                                    asmntOrder: null,
-                                    groupDesc: null,
-                                    locateCode: null,
-                                    dateModifiedText: null,
-                                    whoModified: null,
-                                    origBusinessUnit: element.businessUnit,
-                                    businessUnit: self.userData.businessUnit
+                                "caTypeApprGroupRelRecord": {
+                                    "caType":           self.domain.currentSelectedRecord.type,
+                                    "groupId":          element.apprGrp,
+                                    "asmntOrder":       null,
+                                    "groupDesc":        null,
+                                    "locateCode":       null,
+                                    "dateModifiedText": null,
+                                    "whoModified":      null,
+                                    "origBusinessUnit": element.businessUnit,
+                                    "businessUnit":     self.userData.businessUnit
                                 },
-                                isNew: true
-                            }
-    
+                                "isNew": true
+                            };
+
                             self.dmAssociatedChildDocumentService.updateSaveCaApprGroupRelRecord(params).then(data => {
-                                if(data.message) {
+                                if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
                                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -298,7 +298,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 }
             }
         } else {
-            if(selectedRows && selectedRows[0] && selectedRows[0].apprGrp) {
+            if (selectedRows && selectedRows[0] && selectedRows[0].apprGrp) {
                 this.selectedRelation.groupId = selectedRows[0].apprGrp;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.groupDesc = selectedRows[0].description;
@@ -311,19 +311,19 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            dmChildDocsPk: 0,
-            dmsn: this.domain.dmData.dmRecord.dmsn, 
-            childDmsn: null,
-            docRev: this.domain.dmData.dmRecord.docRev,
-            childDocRev: null,
-            dateModified: this.dateToFrmtDate(this.todayDate),
-            whoModified: this.userData.loginId,
-            reasonModified: null,
-            childUseGroup: 23,
-            ownedByParent: 'T',
-            dmStaus: this.domain.dmData.dmRecord.dmStatus,
-            businessUnit: this.userData.businessUnit
-        }
+            "dmChildDocsPk":  0,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "childDmsn":      null,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
+            "childDocRev":    null,
+            "dateModified":   this.dateToFrmtDate(this.todayDate),
+            "whoModified":    this.userData.loginId,
+            "reasonModified": null,
+            "childUseGroup":  23,
+            "ownedByParent":  'T',
+            "dmStaus":        this.domain.dmData.dmRecord.dmStatus,
+            "businessUnit":   this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -334,9 +334,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -357,13 +357,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         delete selectedRecord.dmStaus;
         subObject.push(selectedRecord);
         let params = {
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "dmsn":            this.domain.dmData.dmRecord.dmsn,
             "dmChildDocsList": subObject
         };
 
-        if(selectedRecord.childDmsn) {
+        if (selectedRecord.childDmsn) {
             this.dataService.saveOrUpdateDmChildDocument(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -374,8 +374,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                     this.loadGridData();
+                    this.domain.dmData.childDocs = angular.copy(this.gridData);
                 }
-            })
+            });
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_GROUP_ID;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -384,33 +385,32 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = angular.copy(this.selectedRelation);
         this.dataService.deleteDmChildDocument(params).then(data => {
-            if(!data.data.success) {
+            if (!data.data.success) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);
@@ -428,99 +428,99 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'childDmsn',
-                caption: lang.CHILD_DM_NUMBER
+                "alignment": 'center',
+                "dataField": 'childDmsn',
+                "caption":   lang.CHILD_DM_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'childDocRev',
-                caption: lang.CHILD_DM_REVISION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'childDocRev',
+                "caption":      lang.CHILD_DM_REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'childTitile',
-                caption: lang.CHILD_DM_TITLE,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'childTitile',
+                "caption":      lang.CHILD_DM_TITLE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'childDmStaus',
-                caption: lang.CHILD_DM_STATUS,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'childDmStaus',
+                "caption":      lang.CHILD_DM_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dmsn',
-                caption: lang.PARENT_DM_NUMBER,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'dmsn',
+                "caption":      lang.PARENT_DM_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'docRev',
-                caption: lang.PARENT_DM_REVISION,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'docRev',
+                "caption":      lang.PARENT_DM_REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dmStaus',
-                caption: lang.PARENT_DM_STATUS,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'dmStaus',
+                "caption":      lang.PARENT_DM_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                allowEditing: false,
-                cssClass:     'readonly',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
                     return self.dateToFrmtDate(data.dateModified);
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'fileName',
-                caption: lang.DOCUMENT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'fileName',
+                "caption":      lang.DOCUMENT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.OWNED_BY_PARENT,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.OWNED_BY_PARENT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -528,7 +528,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -551,7 +551,6 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -559,8 +558,8 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);

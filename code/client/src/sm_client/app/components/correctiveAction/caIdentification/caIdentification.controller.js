@@ -1,4 +1,4 @@
-// LINT_TAG F5F4227B6DD413E1275F182EA02CC5C857B6463ADA3F2291448C24EF5E5EE37A
+// LINT_TAG 5DD263C6ADDB62A873A08F26733E35EF335B7765C24D0505A4A4D0C9C174BC87
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -100,6 +100,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
         let self = this;
         $scope.$on('CA_RECORD_CHANGED', function () {
+            self.continueWithoutSaving = true;
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
             self.activate();
         });

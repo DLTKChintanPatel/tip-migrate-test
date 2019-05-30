@@ -21,9 +21,9 @@
     <div class="col-sm-6">
         <div class="row form-group form-group-sm">
             <fieldset class="scheduler-border">	
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LOCK_ASSOCIATED_FIELD}}">{{vm.vari[0].LOCK_ASSOCIATED_FIELD}}</legend>            
+                <legend class="scheduler-border" style="text-align:right !important" ng-attr-title="{{vm.vari[0].LOCK_ASSOCIATED_FIELD}}">{{vm.vari[0].LOCK_ASSOCIATED_FIELD}}</legend>            
                 <div class="row equal-margin">
-                        <div class="col-xs-8">
+                        <div class="col-xs-7">
                             <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-xs-3">
@@ -31,43 +31,43 @@
                         </div>
                     </div>
                 <div class="row equal-margin">
-                    <div class="col-xs-8">
+                    <div class="col-xs-7">
                         <label ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                     </div>
                     <div class="col-xs-3">
                         <select class="form-control pull-right" ng-model="vm.domain.dmType.contractValidate" ng-change="vm.domain.setEditedDMType('contractValidate', vm.domain.dmType.contractValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
-                    <div class="col-xs-1">
+                    <div class="col-xs-2" style="text-align:center">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.dmtype.lockContractFld" ng-change="vm.domain.setEditedDMType('lockContractFld', vm.domain.dmType.lockContractFld);"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-xs-8">
+                    <div class="col-xs-7">
                         <label ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-xs-3">
                         <select class="form-control pull-right" ng-model="vm.domain.dmType.projectValidate" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
                     </div>
-                    <div class="col-xs-1">
+                    <div class="col-xs-2" style="text-align:center">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.dmtype.lockProjectFld" ng-change="vm.domain.setEditedDMType('lockProjectFld', vm.domain.dmType.lockProjectFld);"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
-                        <div class="col-xs-8">
+                        <div class="col-xs-7">
                             <label ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
                         </div>
                         <div class="col-xs-3">
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.priorityValidate"  style="min-width:53px; max-width:60px;" ng-options="x for x in vm.priorityRatingTypes"/>
                         </div>
-                        <div class="col-xs-1">
+                        <div class="col-xs-2" style="text-align:center">
                                 <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.dmtype.lockPriorityFld" ng-change="vm.domain.setEditedDMType('lockPriorityFld', vm.domain.dmType.lockPriorityFld);"/>
                         </div>
                     </div>
                 <div class="row equal-margin">
-                    <div class="col-xs-8">
+                    <div class="col-xs-7">
                         <label ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                     </div>
                     <div class="col-xs-3">
@@ -75,7 +75,7 @@
                     </div>
                 </div>
                 <div class="row equal-margin">
-                        <div class="col-xs-8">
+                        <div class="col-xs-7">
                             <label ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-xs-3">

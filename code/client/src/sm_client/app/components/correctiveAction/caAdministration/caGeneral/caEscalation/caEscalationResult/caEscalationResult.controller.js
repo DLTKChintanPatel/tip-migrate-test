@@ -1,4 +1,4 @@
-// LINT_TAG E86461E0ABA6BD4E514A25538A735809C9BA4C9811C52E939A68FA500074F11C
+// LINT_TAG 1FA1F182EA50B33C87FEDB66B9B6F295CEE34347D57C2A64E6414E48E35D6316
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -21,24 +21,24 @@ class caEscalationResultController extends caEscalationController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if(this.domain.selectedEscalation){
+        if (this.domain.selectedEscalation) {
             this.resultObject = this.domain.selectedEscalation;
             this.copySelectedEscalation = this.domain.selectedEscalation;
-            this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate , true);
-            this.caFlwActionDue = this.frmtDateToDate( this.resultObject.caFlwActionDue , true);
-            this.dateResponseReceived = this.frmtDateToDate( this.resultObject.dateResponseReceived , true);
-            this.caExtension = this.frmtDateToDate( this.resultObject.caExtension , true);
-            this.customerDueDate = this.frmtDateToDate( this.resultObject.customerDueDate , true);
+            this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate, true);
+            this.caFlwActionDue = this.frmtDateToDate( this.resultObject.caFlwActionDue, true);
+            this.dateResponseReceived = this.frmtDateToDate( this.resultObject.dateResponseReceived, true);
+            this.caExtension = this.frmtDateToDate( this.resultObject.caExtension, true);
+            this.customerDueDate = this.frmtDateToDate( this.resultObject.customerDueDate, true);
             this.lastEscLoginid = this.resultObject.lastEscLoginid;
         }
         var self = this;
         $scope.$on('CA_CHANGED', function (event, arg) {
             self.resultObject = self.domain.selectedEscalation;
             self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue , true);
-            self.dateResponseReceived = self.frmtDateToDate( self.resultObject.dateResponseReceived , true);
-            self.caExtension = self.frmtDateToDate( self.resultObject.caExtension , true);
-            self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate , true);
+            self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue, true);
+            self.dateResponseReceived = self.frmtDateToDate( self.resultObject.dateResponseReceived, true);
+            self.caExtension = self.frmtDateToDate( self.resultObject.caExtension, true);
+            self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate, true);
             self.lastEscLoginid = self.resultObject.lastEscLoginid;
             self.domain.escalationDataEdited = false;
         });
@@ -51,15 +51,14 @@ class caEscalationResultController extends caEscalationController {
         $scope.$on('CANCEL_ESCALATION_UPDATE', function (event, arg) {
             self.resultObject = self.copySelectedEscalation;
             self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
-            self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue , true);
-            self.dateResponseReceived = self.frmtDateToDate( self.resultObject.dateResponseReceived , true);
-            self.caExtension = self.frmtDateToDate( self.resultObject.caExtension , true);
-            self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate , true);
+            self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue, true);
+            self.dateResponseReceived = self.frmtDateToDate( self.resultObject.dateResponseReceived, true);
+            self.caExtension = self.frmtDateToDate( self.resultObject.caExtension, true);
+            self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate, true);
             self.lastEscLoginid = self.resultObject.lastEscLoginid;
             self.domain.escalationDataEdited = false;
             self.domain.disabledNavigationBar = false;
         });
-
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.escalationDataEdited) {
@@ -67,7 +66,7 @@ class caEscalationResultController extends caEscalationController {
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#caEscalationWarningModal').modal('show');
             }
-        }); 
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("caEscalationResult tip:logout");
@@ -84,68 +83,68 @@ class caEscalationResultController extends caEscalationController {
         });
     }
 
-    escalationUpdated(){
+    escalationUpdated() {
         this.domain.escalationDataEdited = true;
         this.domain.disabledNavigationBar = true;
     }
 
     saveEscalationResultData() {
         let deffered = $.Deferred();
-        this.validateEscalationId(deffered)
+        this.validateEscalationId(deffered);
         deffered.then(() => {
             this.domain.selectedEscalation.whoModified = this.userData.loginId;
             this.domain.selectedEscalation.dateModified = this.getCurrentDate();
             this.domain.selectedEscalation.lastEscLoginid = this.lastEscLoginid;
             this.domain.selectedEscalation.nextEscDate =  this.dateToFrmtDate(this.nextEscDate);
             let params = {
-                correct:  this.domain.selectedEscalation,
-                caType: this.domain.queriedData.caType ? this.domain.queriedData.caType: null,
-                canumber: this.domain.queriedData.canumber ? this.domain.queriedData.canumber: null,
-                nextEscDate: this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
-                businessUnit: this.userData.businessUnit,
-                selectedNcStatus: this.domain.queriedData.selectedStatus // DDD: TODO - Change name 
-            }
+                "correct":          this.domain.selectedEscalation,
+                "caType":           this.domain.queriedData.caType ? this.domain.queriedData.caType : null,
+                "canumber":         this.domain.queriedData.canumber ? this.domain.queriedData.canumber : null,
+                "nextEscDate":      this.nextEscDate ? this.dateToFrmtDate(this.nextEscDate) : null,
+                "businessUnit":     this.userData.businessUnit,
+                "selectedNcStatus": this.domain.queriedData.selectedStatus // DDD: TODO - Change name
+            };
             this.dataService.saveCaEscalationData(params)
                 .then(data => {
                     $log.info('saveCaescalationData: ', data);
                     if (data.data.message) {
-                        if( data.data.message= "INVALID_LOGINID"){
+                        if ( data.data.message == "INVALID_LOGINID") {
                             this.warningMessage = this.vari[0].INVALID_LOGINID;
                             angular.element('#caEscalationWarningModal').modal('show');
-                        }else{
+                        } else {
                             this.warningMessage = data.data.message;
                             angular.element('#caEscalationWarningModal').modal('show');
-                        } 
-                    }
-                    else {
+                        }
+                    } else {
                         this.domain.EscalationList = data.data.caList;
                         this.domain.escalationDataEdited = false;
                         this.domain.disabledNavigationBar = false;
                     }
                 });
-        })
+        });
     }
 
-    
     //Find Form Start
     openLoginIdFindForm() {
-
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
+        if (data && data.length > 0 && data[0] && data[0].loginId) {
             this.lastEscLoginid = data[0].loginId;
+            this.escalationUpdated();
+        }
     }
     //Find Form End
 
     validateEscalationId(deffered) {
-        if(this.domain.escalationDataEdited && this.lastEscLoginid) {
+        if (this.domain.escalationDataEdited && this.lastEscLoginid) {
             let params = {
                 "loginId":      this.lastEscLoginid,
                 "businessUnit": this.userData.businessUnit
-            }
+            };
             this.caEscalationResultService.validateAssignToDataForNc( params ).then( data =>{
                 if ( data.message ) {
                     if ( data.message.includes( "INVALID" ) ) {
@@ -165,7 +164,6 @@ class caEscalationResultController extends caEscalationController {
     drilldownEscalationId () {
         this.viewInfoDrilldown( this.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
-
 }
 
 export default caEscalationResultController;

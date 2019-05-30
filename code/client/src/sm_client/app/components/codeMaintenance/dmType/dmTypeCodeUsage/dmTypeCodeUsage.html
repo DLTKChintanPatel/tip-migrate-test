@@ -1,24 +1,30 @@
 <div class="container-fluid white-bk">
     <div class="row">
         <div class="col-xs-10">
-            <label>
-                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useDmTypeToCatRel', vm.domain.dmType.useDmTypeToCatRel);"
-                    ng-model="vm.domain.dmType.useDmTypeToCatRel" />
-                {{vm.vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION}}
-            </label>
-            <label>
-                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('appliesToDmViewer', vm.domain.dmType.appliesToDmViewer);"
-                    ng-model="vm.domain.dmType.appliesToDmViewer" />
-                {{vm.vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN }}
-            </label>
-            <label>
-                <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useAsFillInTemplate', vm.domain.dmType.useAsFillInTemplate);"
-                    ng-model="vm.domain.dmType.useAsFillInTemplate" />
-                {{vm.vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS}}
-            </label>
+            <div class="row">
+                <label>
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useDmTypeToCatRel', vm.domain.dmType.useDmTypeToCatRel);"
+                        ng-model="vm.domain.dmType.useDmTypeToCatRel" />
+                    {{vm.vari[0].USE_DM_TYPE_TO_DM_CATEGORY_RELATION}}
+                </label>
+            </div>
+            <div class="row">
+                <label>
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('appliesToDmViewer', vm.domain.dmType.appliesToDmViewer);"
+                        ng-model="vm.domain.dmType.appliesToDmViewer" />
+                    {{vm.vari[0].ALLOW_DM_TYPE_CODE_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN }}
+                </label>
+            </div>
+            <div class="row">
+                <label>
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useAsFillInTemplate', vm.domain.dmType.useAsFillInTemplate);"
+                        ng-model="vm.domain.dmType.useAsFillInTemplate" />
+                    {{vm.vari[0].DOCUMENTS_TO_BE_USED_AS_TEMPLATES_AND_FILL_IN_FORMS}}
+                </label>
+            </div>
         </div>
     </div>
     <div class="form-group form-group-sm">
@@ -43,14 +49,14 @@
                                         ng-change="vm.domain.setEditedDMType('titleValidate', vm.domain.dmType.titleValidate);"
                                         ng-model="vm.domain.dmType.titleValidate" />
                                     {{vm.vari[0].TITLE}}
-                                </label>
+                                </label><br>
                                 <label>
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-change="vm.domain.setEditedDMType('referencedocValidate', vm.domain.dmType.referencedocValidate);"
                                         ng-model="vm.domain.dmType.referencedocValidate" />
                                     {{vm.vari[0].REFERENCE_DOCUMENT}}
-                                </label>
+                                </label><br>
                                 <label>
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"

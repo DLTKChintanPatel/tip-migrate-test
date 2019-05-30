@@ -1,11 +1,11 @@
-// LINT_TAG A7C7A9D93E4D25E59F6A47F5F5646491265117F1B11573E7AA332FA62352A8E7
+// LINT_TAG 834882F65B12D3CBB1C4E5E5D29B844B927A1175FE784B7E4654A6816EC8532C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 
 class configurationInterfaceController extends ComponentController {
-    constructor(name, dataService, configurationInterfacedomain, configurationInterfaceservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, configurationInterfacedomain, configurationInterfaceservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = configurationInterfacedomain;
         this.configurationInterfaceservice = configurationInterfaceservice;
@@ -15,9 +15,11 @@ class configurationInterfaceController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         let self = this;
         this.activate();
-        if($stateParams) {
+        if ($stateParams) {
             this.domain.originalGridDataFromInterface = $stateParams.listData;
         }
+
+        this.messageDialogBoxService = messageDialogBoxService;
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -38,13 +40,15 @@ class configurationInterfaceController extends ComponentController {
     }
 
     activate() {
-        this.getResults();
+        if (this.isNullOrEmpty(this.domain.originalGridData) || this.name == 'configurationInterfaceController') {
+            this.getResults();
+        }
     }
-    
+
     getResults() {
         let params = {
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-            "serviceType": this.domain.originalGridDataFromInterface.mrpType
+            "serviceType":  this.domain.originalGridDataFromInterface.mrpType
         };
 
         this.dataService.getAgentsInfo(params).then(data => {
@@ -57,14 +61,53 @@ class configurationInterfaceController extends ComponentController {
         });
     }
 
-    redirectToSchedule(agent) {
-        let params = agent;
-    //    let base_url = location.href;
-    //     console.log(base_url);
-    //     console.log(typeof base_url);
-        this.scope.$broadcast('SCHEDULE', params);
-        this.$state.go('app.configurationinterface.schedule', {'listData': this.domain.originalGridDataFromInterface, 'agentData': params});
+    valueChanged() {
+        this.domain.recordEdited = true;
     }
 
+    saveChanges() {
+        this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
+    }
+
+    cancelChanges() {
+        this.domain.recordEdited = false;
+        this.Scope.$broadcast('CANCEL_CONFIGURATION_INTERFACE_CHANGES');
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    redirectToSchedule(agent) {
+        let params = agent;
+        //    let base_url = location.href;
+        //     console.log(base_url);
+        //     console.log(typeof base_url);
+        this.scope.$broadcast('SCHEDULE', params);
+        this.$state.go('app.configurationinterface.schedule', { 'listData': this.domain.originalGridDataFromInterface, 'agentData': params });
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.domain.recordEdited) {
+                    if (this.name != 'configurationInterfaceController') {
+                        this.showWarningMessage('SAVE_DATA_WARNING');
+                    }
+                    event.preventDefault();
+                }
+                doLogout = false;
+
+                break;
+            default:
+                super.cleanup();
+                break;
+        }
+        return doLogout;
+    }
 }
 export default configurationInterfaceController;

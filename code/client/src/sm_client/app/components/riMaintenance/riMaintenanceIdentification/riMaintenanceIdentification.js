@@ -1,4 +1,4 @@
-// LINT_TAG 6155F1A17362A1F9D1233BAFB20EB548FE5D55DAD68C2A9C20410C6263C68B99
+// LINT_TAG BF1E80C17833981ED512D98124EA5FD7649B107CF2CAC2E30D229D9110F2167C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,13 +20,13 @@ import workOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import commodityFindForm from '../../common/commodityFindForm/commodityFindForm';
 import partFamilyFindForm from '../../common/partFamilyFindForm/partFamilyFindForm';
 import customerFindForm from '../../common/customerFindForm/customerFindForm';
-import alternatePartFindForm from '../../common/alternatePartFindForm/alternatePartfindForm';
+import alternatePartFindForm from '../../common/alternatePartFindForm/alternatePartFindForm';
 import partGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
 import manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid', 'supplierfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform',
     partNumberFindForm.name,
     partCriticalityFindForm.name,
     projectFindForm.name,
@@ -51,16 +51,16 @@ let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', 
 
         $stateProvider
             .state('app.rimaintenance.rimaintenanceidentification', {
-                url: '/rimaintenanceidentification',
-                template: '<rimaintenanceidentification></rimaintenanceidentification>',
-                params: {
-                    createNewRecord: false,
-                    createInspOrigin: null,
-                    focusId: null
+                "url":      '/rimaintenanceidentification',
+                "template": '<rimaintenanceidentification></rimaintenanceidentification>',
+                "params":   {
+                    "createNewRecord":  false,
+                    "createInspOrigin": null,
+                    "focusId":          null
                 }
             });
     })
-.directive('rimaintenanceidentification', riMaintenanceIdentificationComponent)
-.factory('riMaintenanceIdentificationService', riMaintenanceIdentificationService.factory);
+    .directive('rimaintenanceidentification', riMaintenanceIdentificationComponent)
+    .factory('riMaintenanceIdentificationService', riMaintenanceIdentificationService.factory);
 
 export default riMaintenanceIdentification;

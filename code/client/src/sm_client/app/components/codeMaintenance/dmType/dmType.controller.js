@@ -1,4 +1,4 @@
-// LINT_TAG E4C5BA60A15B14EC2AFA861014F9CC5245CE9B1DB4F4BE14AD6B080607ADF140
+// LINT_TAG CB74786E2FBF5BAF4A7A42858DC91502EA903B45B3B42AED6098CAFE23335A3B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ class DMTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
-        this.useHistory = false;
+        this.useHistory = "";
         this.newDMType = false;
 
         if (this.userData.menuAccessMap.DMfrmDmType651) {
@@ -52,27 +52,25 @@ class DMTypeController extends ComponentController {
     // save data
     saveData() {
         let dmTypeReq = {};
-        this.setCommentTextInReqObj(dmTypeReq)
-        
+        this.setCommentTextInReqObj(dmTypeReq);
+
         this.formateDateToFrmtDate();
         if (!this.domain.dmType.dmTypePk) {
             if (!this.domain.dmType.dmTypeCode || this.domain.dmType.dmTypeCode.length < 2) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DM_TYPE;
-                angular.element("#parentWarningMess").modal("show")
+                angular.element("#parentWarningMess").modal("show");
                 this.preventWarningMessageClickOk = function () {
                     setTimeout(function () {
                         $("#dmTypeCode").focus();
                     }, 300);
-                }
+                };
                 return;
-            }
-            else if (!this.validateDispositionForce()) {
+            } else if (!this.validateDispositionForce()) {
                 return;
             }
             dmTypeReq = this.domain.dmType;
             dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk ? this.domain.dmType.dmTypePk : 0;
-        }
-        else {
+        } else {
             dmTypeReq.dmTypePk = this.domain.dmType.dmTypePk ? this.domain.dmType.dmTypePk : 0;
             dmTypeReq.businessUnit = this.domain.dmType.businessUnit;
         }
@@ -82,30 +80,27 @@ class DMTypeController extends ComponentController {
         } else {
             this.newDMType = false;
         }
+        params.useHistory = this.useHistory;
         this.dataService.saveOrUpdateDmType(params).then(data => {
             if (data.data.message == "DUPLICATE_DMTYPE_CODE") {
                 this.warningMessage = this.vari[0].DUPLICATE_DMTYPE_CODE;
 
-
-                angular.element("#parentWarningMess").modal("show")
-                this.preventWarningMessageClickOk = null
-            }
-            else if (data.data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
+                angular.element("#parentWarningMess").modal("show");
+                this.preventWarningMessageClickOk = null;
+            } else if (data.data.message == "DUPLICATE_DMTYPE_CODE_IN_HIST") {
                 this.warningYesNoMessage = this.vari[0].DUPLICATE_DMTYPE_CODE_IN_HIST;
-                angular.element("#warningMessYesNo").modal("show")
+                angular.element("#warningMessYesNo").modal("show");
                 // this.typeHist = data.data.dmTypeHist;
                 // this.domain.dmType.typeRev = this.typeHist.typeRev;
                 this.clickWarningYes = this.setHistoryToData;
-                this.clickWarningNo = this.saveData;
-            }
-            else if (data.data.message) {
+                this.clickWarningNo = this.saveNoHist;
+            } else if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#parentWarningMess").modal("show")
-                this.preventWarningMessageClickOk = null
-            }
-            else {
+                angular.element("#parentWarningMess").modal("show");
+                this.preventWarningMessageClickOk = null;
+            } else {
                 if (data.data.dmType) {
-                    this.useHistory = false
+                    this.useHistory = "";
                     this.domain.dmType = data.data.dmType;
                     // this.domain.dmType.isCommentRevised = "F";
                     // this.domain.dmType.isAttachmentModified = "F";
@@ -122,11 +117,12 @@ class DMTypeController extends ComponentController {
                     this.domain.saveDataDisable = true;
                 }
             }
-        })
+        });
     }
 
     cancelData() {
         this.domain.resetDMType();
+        this.useHistory = "";
         this.scope.$broadcast('CANCEL_DATA');
     }
 
@@ -139,16 +135,16 @@ class DMTypeController extends ComponentController {
 
     deleteRecord() {
         if (this.domain.dmType && this.domain.dmType.dmTypePk > 0) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
             angular.element("#warningMessYesNo").modal("show");
-            this.clickWarningYes = this.deleteDMType
-            this.clickWarningNo = null
+            this.clickWarningYes = this.deleteDMType;
+            this.clickWarningNo = null;
         }
     }
 
     deleteDMType() {
         let params = {};
-        params.dmTypePk = this.domain.dmType.dmTypePk
+        params.dmTypePk = this.domain.dmType.dmTypePk;
         this.dataService.deleteDmType(params).then(data => {
             if (!data.data.success) {
                 if (data.data.message) {
@@ -157,8 +153,7 @@ class DMTypeController extends ComponentController {
                     this.warningMessage = this.vari[0].DELETE_FAILED;
                 }
                 angular.element("#parentWarningMess").modal("show");
-            }
-            else {
+            } else {
                 if (this.domain.dmTypeListGridData && this.domain.dmTypeListGridData.length > 0) {
                     let rowIndex = this.domain.dmTypeListGridData.indexOf(this.domain.dmType);
                     if (rowIndex > -1) {
@@ -235,24 +230,45 @@ class DMTypeController extends ComponentController {
     // }
 
     setHistoryToData() {
-        this.useHistory = true;
+        this.useHistory = "T";
         // this.saveData();
         let params = {
-            businessUnit: this.domain.dmType.businessUnit,
-            dmType: this.domain.dmType.dmTypeCode,
-            getDmTypeFromHist:true
-        }
+            "businessUnit":      this.domain.dmType.businessUnit,
+            "dmType":            this.domain.dmType.dmTypeCode,
+            "getDmTypeFromHist": true
+        };
         this.dataService.getDmTypeHistoryList(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.message
+                this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
             } else {
                 this.domain.dmType = data.data.dmTypeHistList ? data.data.dmTypeHistList[0] : [];
-                this.domain.dmType.revision = this.domain.dmType.revision+1;
+                this.domain.dmType.revision = this.domain.dmType.revision + 1;
                 delete this.domain.dmType.dmTypeHistPk;
-                this.domain.createNewDisable = false;
-                this.domain.deleteDisable = false;
-                this.domain.saveDataDisable = true;
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
+                this.domain.saveDataDisable = false;
+                // this.domain.dmTypeListGridData.push(this.domain.dmType);
+                // this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
+            }
+        });
+    }
+
+    saveNoHist() {
+        this.useHistory = "F";
+        let params = {
+            "businessUnit":      this.domain.dmType.businessUnit,
+            "dmType":            this.domain.dmType.dmTypeCode,
+            "getDmTypeFromHist": true
+        };
+        this.dataService.getDmTypeHistoryList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else {
+                this.domain.dmType.revision = data.data.dmTypeHistList[0].revision + 1;
+                delete this.domain.dmType.dmTypeHistPk;
+                this.saveData();
             }
         });
     }
@@ -265,16 +281,14 @@ class DMTypeController extends ComponentController {
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
                 return true;
-            }
-            else {
+            } else {
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 this.domain.screenIsViewOnly = false;
                 return false;
             }
-        }
-        else {
+        } else {
             this.domain.screenIsViewOnly = false;
             return false;
         }
@@ -290,8 +304,7 @@ class DMTypeController extends ComponentController {
             memoText = wrapped.html();
             $log.info('Modified text with Head and Body removed :' + memoText);
             return memoText;
-        }
-        else {
+        } else {
             return memoText;
         }
     }
@@ -311,26 +324,26 @@ class DMTypeController extends ComponentController {
         return false;
     }
 
-    formateDateToFrmtDate(){
+    formateDateToFrmtDate() {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? this.dateToFrmtDate( this.domain.dmType.revisionDate ) : null;
     }
 
-    formatDate(){
+    formatDate() {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? this.frmtDateToDate( this.domain.dmType.revisionDate ) : null;
     }
 
     validateDispositionForce() {
         if (this.domain.dmType.reqReviewScheduled == "T") {
-            if (this.domain.dmType.dmTypeCode === '' || this.domain.dmType.dmTypeCode === null ||this.domain.dmType.dmTypeCode === undefined ) {
+            if (this.domain.dmType.dmTypeCode === '' || this.domain.dmType.dmTypeCode === null || this.domain.dmType.dmTypeCode === undefined ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_TYPE_CODE;
-                angular.element("#parentWarningMess").modal("show")
+                angular.element("#parentWarningMess").modal("show");
                 this.preventWarningMessageClickOk = function () {
                     setTimeout(function () {
                         $("#dmTypeCode").focus();
                     }, 300);
-                }
+                };
                 return false;
-            } 
+            }
             // else if (this.domain.dmType.frequencyNumber === '' || this.domain.dmType.frequencyNumber === null || this.domain.dmType.frequencyNumber === undefined) {
             //     this.warningMessage = this.vari[0].FREQUENCY_TYPE_MANDATE;
             //     angular.element("#parentWarningMess").modal("show")

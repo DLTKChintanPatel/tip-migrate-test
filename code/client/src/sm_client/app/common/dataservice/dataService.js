@@ -1,4 +1,4 @@
-// LINT_TAG 20DDE8A869C0C668FA9B656C887ACAF214FBDBFA31E794FB4B0B812167711409
+// LINT_TAG 9E770EBDFFD286FE298082B68044B6D6A598CC117EC90903F907FC6EFF274E6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7446,6 +7446,10 @@ class DataService {
 
     getRequalificationData(params) {
         return this.doPut("tcm/getRequalificationData", params);
+    }
+
+    saveAgentsInfo(params) {
+        return this.doPut("interface/saveAgentsInfo", params);
     }
 
     static factory($q, $http, restService) {

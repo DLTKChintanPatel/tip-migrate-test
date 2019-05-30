@@ -1,4 +1,4 @@
-// LINT_TAG 227BA220CF0E1B47216C48945EED966EC8A04C274ECDC39E2DE993F40BE1766F
+// LINT_TAG CD255757CFCD200D5943362AD9C8142322A8CEA060728E5DF826F6628C18ADA6
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -165,14 +165,14 @@ class dmTypeApprovalGroupController extends dmTypeController {
             //     e.editorOptions.maxLength = 3;
             //     self.columnValueChanged(e, "disposition");
             // }
-            // if ( e.dataField == 'approvalGroup' ) {
-            //     e.editorElement.addClass( "uppercase" );
-            //     e.editorOptions.maxLength = 8;
-            //     self.columnValueChanged(e, "approvalGroup");
-            // }
-            // if ( e.dataField == 'asmntOrder' ) {
-            //     self.columnValueChanged(e, "asmntOrder");
-            // }
+            if ( e.dataField == 'approvalGroup' ) {
+                // e.editorElement.addClass( "uppercase" );
+                // e.editorOptions.maxLength = 8;
+                self.columnValueChanged(e, "approvalGroup");
+            }
+            if ( e.dataField == 'asmntOrder' ) {
+                self.columnValueChanged(e, "asmntOrder");
+            }
             // if ( e.dataField == 'applyToWa' ) {
             //     self.columnValueChanged(e, "applyToWa");
             // }
@@ -367,8 +367,9 @@ class dmTypeApprovalGroupController extends dmTypeController {
             };
             this.dataService.saveOrUpdateDmTypeToApprovals( params ).then( data =>{
                 $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    if ( data.message == "RELATION_EXIST" ) {
+                data = data.data;
+                if ( data.message && data.message != "RECORD_UPDATE" ) {
+                    if ( data.message == "DUPLICATE_APPROVALS_CODE" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
                     } else if ( data.message == "INVALID_DISPOSITION" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
@@ -443,6 +444,9 @@ class dmTypeApprovalGroupController extends dmTypeController {
             if (data != null && data[0] != null) {
                 this.approvalGroupDMTypeList[this.selectedRelationIndex].approvalGroup = data[0].loginId;
             }
+        } else {
+            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
+            angular.element( '#apprWarningMess' ).modal( 'show' );
         }
         angular.element('#loginIdQuery').modal('hide');
     }

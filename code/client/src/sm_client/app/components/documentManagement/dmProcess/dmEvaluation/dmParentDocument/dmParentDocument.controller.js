@@ -1,4 +1,4 @@
-// LINT_TAG E25B43777AA298A3E0D2102FB4A7CF92AB5AF24C5DC6E76F34D3615401B4EF6E
+// LINT_TAG 7C2990E32E5EC7F7AF7403BF9B8734603F3FFCB634A41DE253213D6AA1D9006F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -26,7 +26,7 @@ import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumb
 import TreeListController from '../../../../treeList/treeList.controller';
 import NodeViewController from '../../../../nodeView/nodeView.controller';
 import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
-
+import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
 
 class DmParentDocumentController extends dmEvaluationController {
     constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
@@ -57,6 +57,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
         this.initAttachmentBars();
         if (this.$state.current.name.includes('dmtypeuiconfig')) {
+            this.domain.dmData.dmRecord = {};
             this.isFromUIConfiguration = true;
             this.dmtypedomain = dmtypedomain;
             this.domain.dmData.dmType = dmtypedomain.dmType;
@@ -95,18 +96,18 @@ class DmParentDocumentController extends dmEvaluationController {
         $scope.$on('DM_PROCESS_SAVE', () => {
             this.process();
         });
-           
+
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        });  
+        });
 
         $scope.$on('DM_SAVE_CHANGES', () => {
             this.saveData();
-        }); 
+        });
 
         $scope.$on('DM_CANCEL_CHANGES', () => {
             this.cancelChanges();
-        });  
+        });
 
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();
@@ -145,15 +146,14 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.setScreenViewOnly();
             }
         }
-
     }
 
     getNcPwadmin() {
         let params = {
-            "loginId": this.userData.loginId,
+            "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-    
+
         this.dataService.getNcPwAdmin(params)
             .then(data => {
                 $log.info('get pwadmin: ', data);
@@ -167,13 +167,13 @@ class DmParentDocumentController extends dmEvaluationController {
 
     loadFracasIdentifier() {
         let params = {
-            rStatus: "A",
-            businessUnit: this.userData.businessUnit
-        }
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
         if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
             return this.dataService.getFracasIdentifierList(params).then(data => {
                 if (data.data.message) {
-                    this.warningMessage = data.data.message
+                    this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.fracasIdentifierList = data.data.fracasIdentifierStringList;
@@ -184,10 +184,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     process() {
         let params = {
-            'dmsn': this.domain.dmData.dmRecord.dmsn,
+            'dmsn':         this.domain.dmData.dmRecord.dmsn,
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
-            'dmStatus': this.domain.dmData.dmRecord.dmStatus
-        }
+            'dmStatus':     this.domain.dmData.dmRecord.dmStatus
+        };
         this.dataService.documentProcessToNextStatus(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -219,20 +219,20 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    initAttachmentBars() {
-        this.commentAttachmentSetting = {
-            "isViewOnly": false,
-            "moduleType": "DM",
-            "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
-        };
-        this.setupAttachBars(this.commentAttachmentSetting);
-    }
+    // initAttachmentBars() {
+    //     this.commentAttachmentSetting = {
+    //         "isViewOnly":          false,
+    //         "moduleType":          "DM",
+    //         "canInsertAttachment": true,
+    //         "maxAttachmentSize":   0,
+    //         "allowProprietary":    false,
+    //         "canShowProprietary":  false,
+    //         "businessUnit":        "",
+    //         "attachmentGrp":       0,
+    //         "viewingDoc":          false
+    //     };
+    //     this.setupAttachBars(this.commentAttachmentSetting);
+    // }
 
     openProjectFindForm() {
         let findFormParams = {};
@@ -320,7 +320,7 @@ class DmParentDocumentController extends dmEvaluationController {
         angular.element('#loginIdQuery').modal('show');
     }
 
-    openOwnerFindForm() {
+    openOwnerFind() {
         this.idSwitch = 'owner';
         openLoginIdFindForm(this);
         angular.element('#loginIdQuery').modal('show');
@@ -339,9 +339,22 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
+    openFracasIdentifierFind() {
+        angular.element('#fracasIdentifierQuery').modal('show');
+        openFracasIdentifierFindForm(this);
+    }
+
+    fracasIdentifierFindFormGridClickOK(rows) {
+        angular.element('#fracasIdentifierQuery').modal('hide');
+        if (rows && rows[0].fracasIdentifier) {
+            this.domain.dmData.dmRecord.fracasIdentifier = rows[0].fracasIdentifier;
+            this.recordEdited();
+        }
+    }
+
     openProductgroup() {
         angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this)
+        openProductGroupFindForm(this);
     }
 
     productGroupFindFormGridClickOK(selectedRow) {
@@ -363,19 +376,19 @@ class DmParentDocumentController extends dmEvaluationController {
         angular.element('#dmCategoryQuery').modal('hide');
     }
 
-    keywordDisable(){
-        if(this.isFromUIConfiguration){
+    keywordDisable() {
+        if (this.isFromUIConfiguration) {
             return true;
         } else {
-            if(!this.screenIsViewOnly){
-                return false
+            if (!this.screenIsViewOnly) {
+                return false;
             } else {
-                if(this.keywordEditable){
-                    return false
+                if (this.keywordEditable) {
+                    return false;
                 } else {
                     return true;
                 }
-            }  
+            }
         }
     }
 
@@ -385,7 +398,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     keywordFindFormGridClickOK(selectedRows) {
-        this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword = selectedRows[0].keyword
+        this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword = selectedRows[0].keyword;
         this.recordEdited();
         angular.element('#keywordQueryDm').modal('hide');
     }
@@ -393,10 +406,10 @@ class DmParentDocumentController extends dmEvaluationController {
     addKeywordRelation() {
         let row = {
             "dmDocumentToKeywordPk": 0,
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
-            "keyword": "",
-            "businessUnit": this.userData.businessUnit
-        }
+            "dmsn":                  this.domain.dmData.dmRecord.dmsn,
+            "keyword":               "",
+            "businessUnit":          this.userData.businessUnit
+        };
         this.keywordGridEdited = true;
         this.keywordGridNew = true;
         this.dmDocumentToKeywordList.push(row);
@@ -474,7 +487,7 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.height = 300;
@@ -537,7 +550,7 @@ class DmParentDocumentController extends dmEvaluationController {
         angular.element('#loginIdQuery').modal('hide');
         switch (this.idSwitch) {
             case 'author':
-                this.domain.dmData.dmRecord.author = rowData[0].loginId;
+                this.domain.dmData.dmRecord.docAuthor = rowData[0].loginId;
                 this.recordEdited();
                 break;
             case 'owner':
@@ -549,7 +562,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveData() {
-        if(this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn){
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
             this.unlockDocument();
         }
         let params = angular.copy(this.domain.dmData.dmRecord);
@@ -560,7 +573,7 @@ class DmParentDocumentController extends dmEvaluationController {
             params.createAttach = this.domain.dmData.attachedDocuments[0];
             params.filename = this.domain.dmData.attachedDocuments[0].filename;
         }
-        if(params.dmsn == ""){
+        if (params.dmsn == "") {
             params.dmsn = 0;
         }
         if (this.validateFields()) {
@@ -569,9 +582,9 @@ class DmParentDocumentController extends dmEvaluationController {
                     this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element("#warningMess").modal("show");
                 } else if (data.data.dmDocument) {
-                    if(!this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.dmData.dmRecord.dmsn) {
                         this.domain.dmResults.push(data.data.dmDocument);
-                        this.domain.currentDmRecordIndex = this.domain.dmResults.length-1; 
+                        this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
                         this.domain.selectedListRow = data.data.dmDocument;
                     }
                     this.domain.dmData.dmRecord = data.data.dmDocument;
@@ -594,17 +607,17 @@ class DmParentDocumentController extends dmEvaluationController {
 
     initAttachmentBars() {
         this.commentAttachmentSetting = {
-            "isViewOnly": this.screenIsViewOnly,
-            "moduleType": "DM",
+            "isViewOnly":          this.screenIsViewOnly,
+            "moduleType":          "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
-            'useDmTemplate': false
-        }
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            'useDmTemplate':       false
+        };
         this.setupAttachBars(this.commentAttachmentSetting);
     }
 
@@ -613,9 +626,9 @@ class DmParentDocumentController extends dmEvaluationController {
         if (dmType && dmType.evalMtsn > 0) {
             this.commentAttachmentSetting.attachmentGrp = dmType.attachGrpEval;
             let memoRequestDto = {
-                "moduleType": "DM",
-                "rStatus": "A",
-                "mtsn": dmType.evalMtsn,
+                "moduleType":   "DM",
+                "rStatus":      "A",
+                "mtsn":         dmType.evalMtsn,
                 "businessUnit": dmType.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -627,15 +640,13 @@ class DmParentDocumentController extends dmEvaluationController {
                     });
             } else {
                 this.commentsForType = "";
-                this.domain.dmData.dmRecord.evalStringMtsn = "";  
-            }
-        }
-        else {
-            this.commentsForType = "";
-            if( this.domain.dmData && this.domain.dmData.dmRecord){
                 this.domain.dmData.dmRecord.evalStringMtsn = "";
-            }  
-              
+            }
+        } else {
+            this.commentsForType = "";
+            if ( this.domain.dmData && this.domain.dmData.dmRecord) {
+                this.domain.dmData.dmRecord.evalStringMtsn = "";
+            }
         }
     }
 
@@ -645,7 +656,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     commentChanged() {
-        this.domain.dmData.dmRecord.evalStringMtsn = this.commentsForType;
+        //this.domain.dmData.dmRecord.evalStringMtsn = this.commentsForType;
         this.domain.dmData.dmRecord.evalMtsnEdited = true;
         this.recordEdited();
     }
@@ -655,7 +666,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     cancelChanges() {
-        if(this.copyDmData && this.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.copyDmData.dmRecord.dmsn){
+        if (this.copyDmData && this.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.copyDmData.dmRecord.dmsn) {
             this.domain.saveDataDisable = true;
             this.domain.resetDmData();
             this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];
@@ -751,7 +762,7 @@ class DmParentDocumentController extends dmEvaluationController {
         let self = this;
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        let downloadFileParams = {}
+        let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
         downloadFileParams.fileName = data.filename;
@@ -760,14 +771,14 @@ class DmParentDocumentController extends dmEvaluationController {
         downloadFileParams._csrf = this.xsrf;
         this.dataService.updateRequests(false); //Show load panel
         return this.$http({
-            method: 'POST',
-            url: url,
-            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            headers: {
+            "method":  'POST',
+            "url":     url,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "headers": {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept': 'text/html, */*'
+                'Accept':       'text/html, */*'
             },
-            responseType: 'arraybuffer'
+            "responseType": 'arraybuffer'
         }).then(function (resp, status) {
             self.dataService.updateReponses(false); //Hide load panel
             let respData = resp.data;
@@ -779,15 +790,15 @@ class DmParentDocumentController extends dmEvaluationController {
 
             var linkElement = document.createElement('a');
             try {
-                var blob = new Blob([respData], { type: contentType });
+                var blob = new Blob([ respData ], { "type": contentType });
                 var downloadUrl = window.URL.createObjectURL(blob);
 
                 linkElement.setAttribute('href', downloadUrl);
                 linkElement.setAttribute("download", data.filename);
 
                 var clickEvent = new MouseEvent("click", {
-                    "view": window,
-                    "bubbles": true,
+                    "view":       window,
+                    "bubbles":    true,
                     "cancelable": false
                 });
                 linkElement.dispatchEvent(clickEvent);
@@ -796,12 +807,11 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             return true;
         },
-            function (response) {
-                self.dataService.updateReponses(false);
-                console.log('error');
-                return false;
-            }
-        );
+        function (response) {
+            self.dataService.updateReponses(false);
+            console.log('error');
+            return false;
+        });
     }
 
     checkIn(fileSelected) {
@@ -829,11 +839,11 @@ class DmParentDocumentController extends dmEvaluationController {
 
     undoCheckOut() {
         let params = {
-            dmsn: this.domain.dmData.dmRecord.dmsn,
-            businessUnit: this.domain.dmData.dmRecord.businessUnit,
-            loginId: this.userData.loginId,
-            unCheckOut: true,
-        }
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit,
+            "loginId":      this.userData.loginId,
+            "unCheckOut":   true,
+        };
         this.dataService.checkInCheckOutDmDocument(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -976,13 +986,13 @@ class DmParentDocumentController extends dmEvaluationController {
         this.downloadFile(this.domain.dmData.dmRecord).then(success => {
             if (success) {
                 let params = {
-                    checkIn: true,
-                    dmsn: this.domain.dmData.dmRecord.dmsn,
-                    businessUnit: this.domain.dmData.dmRecord.businessUnit,
-                    agingComments: this.agingCommentModel,
-                    checkOut: true,
-                    loginId: this.userData.loginId
-                }
+                    "checkIn":       true,
+                    "dmsn":          this.domain.dmData.dmRecord.dmsn,
+                    "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
+                    "agingComments": this.agingCommentModel,
+                    "checkOut":      true,
+                    "loginId":       this.userData.loginId
+                };
                 this.dataService.checkInCheckOutDmDocument(params).then(data => {
                     if (data.data.message) {
                         this.warningMessage = this.getVariMessage(data.data.message);
@@ -996,8 +1006,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.warningMessage = this.getVariMessage('UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR');
                 angular.element("#warningMess").modal("show");
             }
-        })
-
+        });
     }
 
     allowCheckIn() {
@@ -1022,9 +1031,9 @@ class DmParentDocumentController extends dmEvaluationController {
 
     viewDocFamily() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            dmsn: this.domain.dmData.dmRecord.dmsn
-        }
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
+        };
 
         this.dataService.getDMFamilyViewerList(params)
             .then(data => {
@@ -1049,10 +1058,10 @@ class DmParentDocumentController extends dmEvaluationController {
     getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.getIndentureGridColumns(this.vari[0]);
-        gridConfig['height'] = 550
+        gridConfig['height'] = 550;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
@@ -1060,20 +1069,19 @@ class DmParentDocumentController extends dmEvaluationController {
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-
-        }
+        };
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             let dmsn = e.data.dmsn;
             this.parentDmNumber = dmsn;
-        }
+        };
 
         return gridConfig;
     }
@@ -1085,38 +1093,38 @@ class DmParentDocumentController extends dmEvaluationController {
         let propertyMap = {
             //ncPn: "partNumber",
             //workOrder: "workOrder",
-            ncContract: "contract",
+            "ncContract":      "contract",
             //ncModelNumber: "productModelNum",
-            ncProject: "project",
-            ncLocation: "location",
-            ncProgramCode: "programCode",
+            "ncProject":       "project",
+            "ncLocation":      "location",
+            "ncProgramCode":   "programCode",
             //ncSupPn: "supplierPartNumber",
             //mfgPartNumber: "mfgPartNumber",
             //lotNumber: "lotNumber",
-            modLinkSn: "dmsn",
-            productGroup: "productGroup",
-            productSubgroup: "productSubgroup",
-            ncSummary: "docTitle"
+            "modLinkSn":       "dmsn",
+            "productGroup":    "productGroup",
+            "productSubgroup": "productSubgroup",
+            "ncSummary":       "docTitle"
             //customerNumber: "customerNumber",
             //salesOrderNumber: "orgSalesOrderNumber",
             //salesOrderLineNumber: "orgSalesOrderLineNumber",
             //workSupervisor: "workSupervisor",
             //ncLotQty: "chQtyCh",
             //ncQtyNc: "chQtyCh"
-        }  
+        };
 
         let params = {
-            parentRecord : dmRecord,     //Object from where you want to copy data to NC identification
-            parentLines : dmRecord,       //Object(s) from where you want to copy data to NC Discrepancy
-            propertyMap : propertyMap,      //Map which map properties of two module
-            currentModule : 'DM',           //Module in which you are currently in
-            letterFieldName : 'chLetter',    //Filled name of letter eg: ncLetter, chLetter
-            allowLetterSelect: false,     //If you want to create NC using multiple letter then true, else false
-            defaultLine: dmRecord,     //allowLetterSelect is false than set the current line as default line
-            serialList: [],
-            ncDataField: 'ncsn',       //ncsn or ncnumber in defaultLine/serialList
-            isSerialized: false,
-        }
+            "parentRecord":      dmRecord,     //Object from where you want to copy data to NC identification
+            "parentLines":       dmRecord,       //Object(s) from where you want to copy data to NC Discrepancy
+            "propertyMap":       propertyMap,      //Map which map properties of two module
+            "currentModule":     'DM',           //Module in which you are currently in
+            "letterFieldName":   'chLetter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect": false,     //If you want to create NC using multiple letter then true, else false
+            "defaultLine":       dmRecord,     //allowLetterSelect is false than set the current line as default line
+            "serialList":        [],
+            "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
+            "isSerialized":      false,
+        };
         openLinkedNcCreationPrompt( self, params);
     }
 
@@ -1126,10 +1134,10 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowNc() {
-        if(!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T" && !this.domain.screenViewOnly){
-            if(this.domain.dmData.dmType && this.domain.dmData.dmType.usingNcTrace === "T" && this.domain.saveDataDisable && !this.domain.dmData.dmRecord.ncsn){
+        if (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == "WE" && this.ncPwadmin && this.ncPwadmin.allowDocumentCreation === "T" && !this.domain.screenViewOnly) {
+            if (this.domain.dmData.dmType && this.domain.dmData.dmType.usingNcTrace === "T" && this.domain.saveDataDisable && !this.domain.dmData.dmRecord.ncsn) {
                 return true;
-            } 
+            }
         }
         return false;
     }
@@ -1137,23 +1145,22 @@ class DmParentDocumentController extends dmEvaluationController {
     showTaskPlanning() {
         this.saveData();
         this.$state.go("app.documentmanagement.dmprocess.dmtaskplan");
-
     }
 
     getSerialAssignGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'keyword',
-                caption: lang.KEYWORD,
+                "alignment":    'center',
+                "dataField":    'keyword',
+                "caption":      lang.KEYWORD,
                 "allowEditing": true,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass": 'readonly',
+                "cssClass":     'readonly',
             }
 
         ];
@@ -1163,14 +1170,14 @@ class DmParentDocumentController extends dmEvaluationController {
     getIndentureGridColumns(lang) {
         let columns = [
             {
-                dataField: "dmsn",
-                caption: lang.DOC_NUM,
-                alignment: "center",
+                "dataField": "dmsn",
+                "caption":   lang.DOC_NUM,
+                "alignment": "center",
             },
             {
-                dataField: "docRev",
-                caption: lang.DM_REVISION,
-                alignment: "center",
+                "dataField":    "docRev",
+                "caption":      lang.DM_REVISION,
+                "alignment":    "center",
                 "cellTemplate": function (container, options) {
                     if (options.data.docSuperseded == 'T') {
                         container.addClass('tip-yellow-background');
@@ -1181,61 +1188,61 @@ class DmParentDocumentController extends dmEvaluationController {
                 },
             },
             {
-                dataField: "dmStatus",
-                caption: lang.DOC_STATUS,
-                alignment: "center",
+                "dataField": "dmStatus",
+                "caption":   lang.DOC_STATUS,
+                "alignment": "center",
             },
             {
-                dataField: "docTitle",
-                caption: lang.DOC_TITLE,
-                alignment: "center",
+                "dataField": "docTitle",
+                "caption":   lang.DOC_TITLE,
+                "alignment": "center",
             },
             {
-                dataField: "filename",
-                caption: lang.DOCUMENT,
-                alignment: "center",
+                "dataField": "filename",
+                "caption":   lang.DOCUMENT,
+                "alignment": "center",
             },
             {
-                dataField: "ownedByParent",
-                caption: lang.OWNED_BY_PARENT,
-                alignment: "center",
+                "dataField": "ownedByParent",
+                "caption":   lang.OWNED_BY_PARENT,
+                "alignment": "center",
             },
             {
-                dataField: "docSuperseded",
-                caption: lang.DOC_SUPERESED,
-                alignment: "center",
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
+                "dataField":          "docSuperseded",
+                "caption":            lang.DOC_SUPERESED,
+                "alignment":          "center",
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                dataField: "documentRevision",
-                caption: lang.DOCUMENT_REVISION,
-                alignment: "center",
+                "dataField": "documentRevision",
+                "caption":   lang.DOCUMENT_REVISION,
+                "alignment": "center",
             },
             {
-                dataField: "dmCategory",
-                caption: lang.DM_CATEGORY_CODE,
-                alignment: "center",
+                "dataField": "dmCategory",
+                "caption":   lang.DM_CATEGORY_CODE,
+                "alignment": "center",
             },
             {
-                dataField: "dmTypeCode",
-                caption: lang.DM_TYPE_CODE,
-                alignment: "center",
+                "dataField": "dmTypeCode",
+                "caption":   lang.DM_TYPE_CODE,
+                "alignment": "center",
             },
             {
-                dataField: "dmReferenceDoc",
-                caption: lang.REFERENCE_DOCUMENT,
-                alignment: "center",
+                "dataField": "dmReferenceDoc",
+                "caption":   lang.REFERENCE_DOCUMENT,
+                "alignment": "center",
             },
             {
-                dataField: "documentIdentifier",
-                caption: lang.IDENTIFIER,
-                alignment: "center",
+                "dataField": "documentIdentifier",
+                "caption":   lang.IDENTIFIER,
+                "alignment": "center",
             }
-        ]
+        ];
         return columns;
     }
 
@@ -1250,7 +1257,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#parentDocumentId .tipitem',
             "ui-floating": true,
-            "stop": (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
@@ -1262,17 +1269,17 @@ class DmParentDocumentController extends dmEvaluationController {
             "update": () => {
                 super.checkValidationType(this.adminDrawerView, this.receiving, this.updateDMType, this);
             }
-        }
+        };
         this.sortableOptionsCriticalView = {
-            connectWith: '#parentDocumentId .tipitem',
+            "connectWith": '#parentDocumentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
             },
-            "helper": 'clone',
+            "helper":  'clone',
             "receive": () => {
                 this.receiving = true;
             },
@@ -1282,23 +1289,23 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-            }
+                        }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
-        }
+                }
             }
-        }
+        };
         this.sortableOptionsProjectView = {
-            connectWith: '#parentDocumentId .tipitem',
+            "connectWith": '#parentDocumentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.projectView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
             },
-            "helper": 'clone',
+            "helper":  'clone',
             "receive": () => {
                 this.receiving = true;
             },
@@ -1308,23 +1315,23 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-            }
+                        }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
-        }
+                }
             }
-        }
+        };
         this.sortableOptionsClassificationView = {
-            connectWith: '#parentDocumentId .tipitem',
+            "connectWith": '#parentDocumentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.classificationView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
             },
-            "helper": 'clone',
+            "helper":  'clone',
             "receive": () => {
                 this.receiving = true;
             },
@@ -1334,23 +1341,23 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-            }
+                        }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
-        }
+                }
             }
-        }
+        };
         this.sortableOptionsLinkView = {
-            connectWith: '#parentDocumentId .tipitem',
+            "connectWith": '#parentDocumentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.linkView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
             },
-            "helper": 'clone',
+            "helper":  'clone',
             "receive": () => {
                 this.receiving = true;
             },
@@ -1360,23 +1367,23 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-            }
+                        }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
-        }
+                }
             }
-        }
+        };
         this.sortableOptionsNonconformView = {
-            connectWith: '#parentDocumentId .tipitem',
+            "connectWith": '#parentDocumentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.nonconfomView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 //  console.log('After: ' + logEntry);
             },
-            "helper": 'clone',
+            "helper":  'clone',
             "receive": () => {
                 this.receiving = true;
             },
@@ -1386,55 +1393,55 @@ class DmParentDocumentController extends dmEvaluationController {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             self.updateDMType(self);
-            }
+                        }
                         return i.id;
-                    })
+                    });
                     this.receiving = false;
-        }
+                }
             }
-        }
-		//Disable drag and drop when user not webAdmin
+        };
+        //Disable drag and drop when user not webAdmin
         if (!this.userData.isWebAdmin || !this.isFromUIConfiguration) {
             this.sortableOptionsAdminDrawer = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableOptionsCriticalView = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableOptionsProjectView = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableOptionsClassificationView = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableOptionsLinkView = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableOptionsNonconformView = {
-                disabled : true
-            }
+                "disabled": true
+            };
         }
     }
 
     loadUILayout(dmType) {
         //dm does not have type so default to 1 always get the latest config
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
-                loginId: this.userData.loginId,
-                screenName: this.name,
-                typeCode: dmType,
-                typeRev: 1,
-                businessUnit: this.userData.businessUnit
-            }
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     dmType,
+                "typeRev":      1,
+                "businessUnit": this.userData.businessUnit
+            };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     this.defaultUiFields();
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -1454,8 +1461,7 @@ class DmParentDocumentController extends dmEvaluationController {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
-                }
-                else {
+                } else {
                     this.defaultUiFields();
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + dmType);
                     if (result && result.message) {
@@ -1465,7 +1471,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 if (this.isFromUIConfiguration) {
                     this.uiConfigSetup(); //Only for Type maintenance
                 }
-                let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
                 this.setAccess();
@@ -1482,11 +1488,10 @@ class DmParentDocumentController extends dmEvaluationController {
         });
     }
 
-    enableLink(){
-        if(this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.docLinkFrom && this.domain.dmData.dmRecord.dmStatus == "WE"){
+    enableLink() {
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.docLinkFrom && this.domain.dmData.dmRecord.dmStatus == "WE") {
             this.lookUpUIElementById[37].isDisabled = false;
         }
-        
     }
 
     uiConfigSetup() {
@@ -1497,13 +1502,13 @@ class DmParentDocumentController extends dmEvaluationController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the chType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateDMType);
     }
     updateDMType(scope) {
@@ -1519,10 +1524,10 @@ class DmParentDocumentController extends dmEvaluationController {
     //
     /** Set element state based on CH type */
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        if(this.lookUpUIElementById[element]) {
+        if (this.lookUpUIElementById[element]) {
             if (readOnlyValue == 'T' || this.screenIsViewOnly == true) {
                 this.lookUpUIElementById[element].isReadOnly = true;
-            } 
+            }
             this.lookUpUIElementById[element].validationType = validateValue;
             this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
             this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
@@ -1545,13 +1550,22 @@ class DmParentDocumentController extends dmEvaluationController {
                     let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                     delete this.lookUpUIElementById[element];
                     elmentToMove.isVisible = true;
-                
 
-                    this.criticalView = this.criticalView.filter(function (el) { return el.id != element; });
-                    this.projectView = this.projectView.filter(function (el) { return el.id != element; });
-                    this.classificationView = this.classificationView.filter(function (el) { return el.id != element; });
-                    this.linkView = this.linkView.filter(function (el) { return el.id != element; });
-                    this.nonconfomView = this.nonconfomView.filter(function (el) { return el.id != element; });
+                    this.criticalView = this.criticalView.filter(function (el) {
+                        return el.id != element;
+                    });
+                    this.projectView = this.projectView.filter(function (el) {
+                        return el.id != element;
+                    });
+                    this.classificationView = this.classificationView.filter(function (el) {
+                        return el.id != element;
+                    });
+                    this.linkView = this.linkView.filter(function (el) {
+                        return el.id != element;
+                    });
+                    this.nonconfomView = this.nonconfomView.filter(function (el) {
+                        return el.id != element;
+                    });
                     this.adminDrawerView.push(elmentToMove);
                     this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
                 }
@@ -1559,12 +1573,11 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-
     //
 
     defaultScreenSetup() {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assingViewDataSources(this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView);
         this.screenIsViewOnly = true;
@@ -1578,7 +1591,6 @@ class DmParentDocumentController extends dmEvaluationController {
         this.assignUILayoutDataSources(linkView);
         this.assignUILayoutDataSources(nonconfomView);
         this.assignUILayoutDataSources(adminDrawerView);
-
     }
 
     setScreenViewOnly() {
@@ -1612,8 +1624,8 @@ class DmParentDocumentController extends dmEvaluationController {
 
     checkEditPastWe() {
         this.keywordEditable = false;
-        if(this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E"){
-            if(this.domain.dmData.dmType.editCommentsWoReverse === "T"){
+        if (this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E") {
+            if (this.domain.dmData.dmType.editCommentsWoReverse === "T") {
                 this.lookUpUIElementById["27"].isReadOnly = false;
                 this.commentAttachmentSetting.isViewOnly = false;
             }
@@ -1641,7 +1653,7 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    enableDisableFields(){
+    enableDisableFields() {
         if (this.domain.dmData && this.domain.dmData.dmType) {
             if (this.domain.dmData.dmType.factoryValidate) {
                 this.setElementState("8", "F", this.domain.dmData.dmType.factoryValidate, "F");
@@ -1649,7 +1661,7 @@ class DmParentDocumentController extends dmEvaluationController {
             if (this.domain.dmData.dmType.lockProjectFld && this.domain.dmData.dmType.projectValidate) {
                 this.setElementState("18", this.domain.dmData.dmType.lockProjectFld, this.domain.dmData.dmType.projectValidate, "F");
             }
-            if (this.domain.dmData.dmType.lockContractFld && this.domain.dmData.dmType.contractValidate) {           
+            if (this.domain.dmData.dmType.lockContractFld && this.domain.dmData.dmType.contractValidate) {
                 this.setElementState("19", this.domain.dmData.dmType.lockContractFld, this.domain.dmData.dmType.contractValidate, "F");
             }
             if (this.domain.dmData.dmType.lockPriorityFld && this.domain.dmData.dmType.priorityValidate) {
@@ -1661,9 +1673,9 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    drawAsterisks(){
-        if(this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration){
-            if(this.domain.dmData.dmRecord.dmStatus === "WE"){
+    drawAsterisks() {
+        if (this.domain.dmData && this.domain.dmData.dmType && !this.isFromUIConfiguration) {
+            if (this.domain.dmData.dmRecord.dmStatus === "WE") {
                 this.lookUpUIElementById["1"].isRequired = false;
                 if (this.domain.dmData.dmType.titleValidate === "T") {
                     this.lookUpUIElementById["1"].isRequired = true;
@@ -1692,7 +1704,7 @@ class DmParentDocumentController extends dmEvaluationController {
             }
             // if(this.domain.dmData.dmType.pnValidate === "V"){
             //     this.lookUpUIElementById[""].isVisible = true;
-            // } 
+            // }
             this.lookUpUIElementById["19"].isRequired = false;
             if (this.domain.dmData.dmType.contractValidate === "V") {
                 this.lookUpUIElementById["19"].isRequired = true;
@@ -1701,8 +1713,6 @@ class DmParentDocumentController extends dmEvaluationController {
             if (this.domain.dmData.dmType.projectValidate === "V") {
                 this.lookUpUIElementById["18"].isRequired = true;
             }
-
-
 
             this.lookUpUIElementById["5"].isRequired = true;
             this.lookUpUIElementById["7"].isRequired = true;
@@ -1714,71 +1724,61 @@ class DmParentDocumentController extends dmEvaluationController {
         if (this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
             this.lookUpUIElementById["1"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["1"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["3"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentIdentifier)) {
             this.lookUpUIElementById["3"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["3"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmReferenceDoc)) {
             this.lookUpUIElementById["16"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["16"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.documentRevision)) {
             this.lookUpUIElementById["4"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["4"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.docAuthor)) {
             this.lookUpUIElementById["5"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["5"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["7"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.owner)) {
             this.lookUpUIElementById["7"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["7"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["25"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.dmCategory)) {
             this.lookUpUIElementById["25"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["25"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["8"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.factoryCode)) {
             this.lookUpUIElementById["8"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["8"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["19"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.contract)) {
             this.lookUpUIElementById["19"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["19"].drawRedBorder = false;
         }
         if (this.lookUpUIElementById["18"].isRequired && this.isNullOrEmpty(this.domain.dmData.dmRecord.project)) {
             this.lookUpUIElementById["18"].drawRedBorder = true;
             isValid = false;
-        }
-        else {
+        } else {
             this.lookUpUIElementById["18"].drawRedBorder = false;
         }
 
@@ -1810,13 +1810,13 @@ class DmParentDocumentController extends dmEvaluationController {
         //Convert layout object to a string.
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         let params = {
-            loginId: this.userData.loginId,
-            screenName: this.name,
-            typeCode: type,
-            typeRev: 1,
-            businessUnit: this.userData.businessUnit,
-            layoutObject: uiLayoutString
-        }
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     type,
+            "typeRev":      1,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
@@ -1828,600 +1828,605 @@ class DmParentDocumentController extends dmEvaluationController {
 
     defaultUiFields() {
         this.adminDrawerView = [];
-        
+
         this.criticalView = [
             {
-                id: 1,
-                elementType: "mixedcaseinput",
-                displayLabelID: "TITLE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "docTitle",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      1,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "TITLE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "docTitle",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 2,
-                elementType: "input",
-                displayLabelID: "PRIMARY_DOCUMENT",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "filename",
-                ngDownloadEventName: "clickDownload",
-                isDownload: true,
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      2,
+                "elementType":             "input",
+                "displayLabelID":          "PRIMARY_DOCUMENT",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "filename",
+                "ngDownloadEventName":     "clickDownload",
+                "isDownload":              true,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 3,
-                elementType: "mixedcaseinput",
-                displayLabelID: "IDENTIFIER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "documentIdentifier",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      3,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "IDENTIFIER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "documentIdentifier",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 4,
-                elementType: "mixedcaseinput",
-                displayLabelID: "DOCUMENT_REVISION",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "documentRevision",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      4,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "DOCUMENT_REVISION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "documentRevision",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 5,
-                elementType: "mixedcaseinput",
-                displayLabelID: "AUTHOR",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "docAuthor",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      5,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "AUTHOR",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "docAuthor",
+                "ngClickEventName":        "openAuthorFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 7,
-                elementType: "mixedcaseinput",
-                displayLabelID: "OWNER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "owner",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      7,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "OWNER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "owner",
+                "ngClickEventName":        "openOwnerFind",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 8,
-                elementType: "input",
-                displayLabelID: "FACTORY_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "factoryCode",
-                isLockIconVisible: false,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     true,
-                isNullIconVisible:       true,
-                isValidationIconVisible: true
+                "id":                      8,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "FACTORY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "factoryCode",
+                "ngClickEventName":        "openFactoryFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
-                id: 10,
-                elementType: "input",
-                displayLabelID: "DATE_CREATED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "dateCreate",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      10,
+                "elementType":             "input",
+                "displayLabelID":          "DATE_CREATED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "dateCreate",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 12,
-                elementType: "mixedcaseinput",
-                displayLabelID: "CHECKED_OUT_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "checkedoutBy",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      12,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "CHECKED_OUT_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "checkedoutBy",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 13,
-                elementType: "input",
-                displayLabelID: "CHECKED_OUT_LOCATION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "docPath",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      13,
+                "elementType":             "input",
+                "displayLabelID":          "CHECKED_OUT_LOCATION",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "docPath",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 14,
-                elementType: "input",
-                displayLabelID: "DATE_CHECKED_OUT",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "dateCheckedout",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      14,
+                "elementType":             "input",
+                "displayLabelID":          "DATE_CHECKED_OUT",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "dateCheckedout",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 15,
-                elementType: "input",
-                displayLabelID: "LOCATION_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "location",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      15,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "LOCATION_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "location",
+                "ngClickEventName":        "openLocationForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 16,
-                elementType: "mixedcaseinput",
-                displayLabelID: "REFERENCE_DOCUMENT",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "dmReferenceDoc",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      16,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REFERENCE_DOCUMENT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "dmReferenceDoc",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 11,
-                elementType: "checkbox",
-                displayLabelID: "PARENT_DOCUMENT",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "parentDocument",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      11,
+                "elementType":             "checkbox",
+                "displayLabelID":          "PARENT_DOCUMENT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "parentDocument",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 17,
-                elementType: "checkbox",
-                displayLabelID: "TASK_PLAN_REQ",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "detailTaskPlanReq",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      17,
+                "elementType":             "checkbox",
+                "displayLabelID":          "TASK_PLAN_REQ",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "detailTaskPlanReq",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
         ];
 
         this.projectView = [
             {
-                id: 18,
-                elementType: "searchableinput",
-                displayLabelID: "PROJECT",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "project",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openProjectFindForm",
-                isLockIconVisible:       true,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     true,
-                isNullIconVisible:       true,
-                isValidationIconVisible: true
+                "id":                      18,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PROJECT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "project",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openProjectFindForm",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
-                id: 19,
-                elementType: "searchableinput",
-                displayLabelID: "CONTRACT",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "contract",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openContractFindForm",
-                isLockIconVisible:       true,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     true,
-                isNullIconVisible:       true,
-                isValidationIconVisible: true
+                "id":                      19,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "CONTRACT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "contract",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openContractFindForm",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
-                id: 20,
-                elementType: "input",
-                displayLabelID: "PRIORITY_RATING",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "priorityRating",
-                isLockIconVisible:       true,
-                isRequiredIconVisible:   false,
-                isLookupIconVisible:     false,
-                isNullIconVisible:       false,
-                isValidationIconVisible: false
+                "id":                      20,
+                "elementType":             "input",
+                "displayLabelID":          "PRIORITY_RATING",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "priorityRating",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 21,
-                elementType: "dropdown",
-                displayLabelID: "FRACAS_IDENTIFIER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                dropdownselection: "domain.fracasIdentifierList",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "fracasIdentifier",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      21,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "FRACAS_IDENTIFIER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                // "dropdownselection":       "domain.fracasIdentifierList",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "fracasIdentifier",
+                "ngClickEventName":        "openFracasIdentifierFind",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 22,
-                elementType: "searchableinput",
-                displayLabelID: "PRODUCT_GROUP",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "productGroup",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openProductgroup",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      22,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PRODUCT_GROUP",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "productGroup",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openProductgroup",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 23,
-                elementType: "searchableinput",
-                displayLabelID: "PRODUCT_SUB_GROUP",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "productSubgroup",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openProductSubgroup",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      23,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PRODUCT_SUB_GROUP",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "productSubgroup",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openProductSubgroup",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 23,
-                elementType: "searchableinput",
-                displayLabelID: "PROGRAM_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "programCode",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openProgramFindForm",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      23,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PROGRAM_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "programCode",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openProgramFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
         ];
         this.classificationView = [
             {
-                id: 24,
-                elementType: "input",
-                displayLabelID: "DM_TYPE_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "dmTypeCode",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      24,
+                "elementType":             "input",
+                "displayLabelID":          "DM_TYPE_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "dmTypeCode",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 25,
-                elementType: "searchableinput",
-                displayLabelID: "DM_CATEGORY_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "dmCategory",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openDmCategory",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: true,
-                isNullIconVisible: true,
-                isValidationIconVisible: true
+                "id":                      25,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "DM_CATEGORY_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "dmCategory",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openDmCategory",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
-                id: 26,
-                elementType: "searchableinput",
-                displayLabelID: "DEPARTMENT_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "deptNumber",
-                ngChangeEventName: "dataUpdated",
-                ngClickEventName: "openDepartmentFindForm",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      26,
+                "elementType":             "searchableinput",
+                "displayLabelID":          "DEPARTMENT_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "deptNumber",
+                "ngChangeEventName":       "dataUpdated",
+                "ngClickEventName":        "openDepartmentFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 27,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "COMMENTS",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                bindValue: "evalStringMtsn",
-                ngChangeEventName: "commentChanged",
-                attachmentSettingsName: "commentAttachmentSetting",
-                attachmentSaveEventName: "commentAttachmentSaveEvent",
-                zoomMemoEventName: "openZoomMemoForm",
-                width: 'col-xs-12 col-sm-12 col-md-12',
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      27,
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "bindValue":               "evalStringMtsn",
+                "ngChangeEventName":       "commentChanged",
+                "attachmentSettingsName":  "commentAttachmentSetting",
+                "attachmentSaveEventName": "commentAttachmentSaveEvent",
+                "zoomMemoEventName":       "openZoomMemoForm",
+                "width":                   'col-xs-12 col-sm-12 col-md-12',
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
         ];
         this.linkView = [
             {
-                id: 28,
-                elementType: "input",
-                displayLabelID: "MODULE_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "docLinkFrom",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      28,
+                "elementType":             "input",
+                "displayLabelID":          "MODULE_CODE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "docLinkFrom",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 29,
-                elementType: "input",
-                displayLabelID: "PO_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "poNumber",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      29,
+                "elementType":             "input",
+                "displayLabelID":          "PO_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "poNumber",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 30,
-                elementType: "number",
-                displayLabelID: "RELEASE_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "releaseNum",
-                maxlength: 10,
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      30,
+                "elementType":             "number",
+                "displayLabelID":          "RELEASE_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "releaseNum",
+                "maxlength":               10,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 31,
-                elementType: "input",
-                displayLabelID: "SEQ_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "docLinkSn",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      31,
+                "elementType":             "input",
+                "displayLabelID":          "SEQ_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "docLinkSn",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 32,
-                elementType: "input",
-                displayLabelID: "PO_LINE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "poLine",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      32,
+                "elementType":             "input",
+                "displayLabelID":          "PO_LINE",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "poLine",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 37,
-                elementType: "button",
-                displayLabelID: "RE-LINK",
-                isVisible: true,
-                isDisabled: true,
-                ngClickEventName: "relinkClick",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      37,
+                "elementType":             "button",
+                "displayLabelID":          "RE-LINK",
+                "isVisible":               true,
+                "isDisabled":              true,
+                "ngClickEventName":        "relinkClick",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
         ];
         this.nonconfomView = [
             {
-                id: 33,
-                elementType: "input",
-                displayLabelID: "NC_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "ncnumber",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      33,
+                "elementType":             "input",
+                "displayLabelID":          "NC_NUMBER",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "ncnumber",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 34,
-                elementType: "input",
-                displayLabelID: "DATE_CREATED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "ncDateCreat",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      34,
+                "elementType":             "input",
+                "displayLabelID":          "DATE_CREATED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "ncDateCreat",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 35,
-                elementType: "input",
-                displayLabelID: "STATUS",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "ncStatus",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      35,
+                "elementType":             "input",
+                "displayLabelID":          "STATUS",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "ncStatus",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
-                id: 36,
-                elementType: "input",
-                displayLabelID: "DATE_CLOSED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "domain.dmData.dmRecord",
-                ngChangeEventName: "dataUpdated",
-                bindValue: "ncDateCls",
-                isLockIconVisible: false,
-                isRequiredIconVisible: false,
-                isLookupIconVisible: false,
-                isNullIconVisible: false,
-                isValidationIconVisible: false
+                "id":                      36,
+                "elementType":             "input",
+                "displayLabelID":          "DATE_CLOSED",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "domain.dmData.dmRecord",
+                "ngChangeEventName":       "dataUpdated",
+                "bindValue":               "ncDateCls",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
         ];
     }
 
-    relinkClick(){
+    relinkClick() {
         let warningMessage = this.vari[0].DOCUMENT_RE_LINK_WARN;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES || response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES){
-                            this.dropAutoLink = true;
-                        } else {
-                            this.dropAutoLink = false;
-                        }
-                        if(this.domain.dmData.dmRecord.docLinkFrom === "AM"){
-                            this.openAuditFindForm();
-                        } else if(this.domain.dmData.dmRecord.docLinkFrom === "RI"){
-                            this.openReceiverFindForm();
-                        } else if(this.domain.dmData.dmRecord.docLinkFrom === "PO"){
-                            this.openPoNumberFindForm();
-                        }
-                    }   
-                });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES || response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.dropAutoLink = true;
+                    } else {
+                        this.dropAutoLink = false;
+                    }
+                    if (this.domain.dmData.dmRecord.docLinkFrom === "AM") {
+                        this.openAuditFindForm();
+                    } else if (this.domain.dmData.dmRecord.docLinkFrom === "RI") {
+                        this.openReceiverFindForm();
+                    } else if (this.domain.dmData.dmRecord.docLinkFrom === "PO") {
+                        this.openPoNumberFindForm();
+                    }
+                }
+            });
     }
 
-    openAuditFindForm(){
+    openAuditFindForm() {
         angular.element('#auditQuery').modal('show');
         openAuditFindForm(this, false);
     }
 
-    auditFindFormGridClickOK(rows){
+    auditFindFormGridClickOK(rows) {
         angular.element('#auditQuery').modal('hide');
         this.domain.dmData.dmRecord.poNumber = "";
         this.domain.dmData.dmRecord.docLinkSn = rows[0].amsn;
@@ -2430,12 +2435,12 @@ class DmParentDocumentController extends dmEvaluationController {
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }
 
-    openReceiverFindForm(){
+    openReceiverFindForm() {
         angular.element('#receiverQuery').modal('show');
         openReceiverFindForm(this);
     }
 
-    receiverFindFormGridClickOK(row){
+    receiverFindFormGridClickOK(row) {
         angular.element('#receiverQuery').modal('hide');
         this.domain.dmData.dmRecord.poNumber = "";
         this.domain.dmData.dmRecord.docLinkSn = row.risn;
@@ -2444,12 +2449,12 @@ class DmParentDocumentController extends dmEvaluationController {
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }
 
-    openPoNumberFindForm(){
+    openPoNumberFindForm() {
         angular.element('#poNumberQuery').modal('show');
         openPoNumberFindForm(this);
     }
 
-    poNumberFindFormGridClickOK(rows){
+    poNumberFindFormGridClickOK(rows) {
         angular.element('#poNumberQuery').modal('hide');
         this.domain.dmData.dmRecord.poNumber = rows[0].poNumber;
         this.domain.dmData.dmRecord.docLinkSn = "";
@@ -2462,25 +2467,25 @@ class DmParentDocumentController extends dmEvaluationController {
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         //added because state reload is used on cancel changes
-                        if(this.stateName != this.goingToStateWithoutSaving){
+                        if (this.stateName != this.goingToStateWithoutSaving) {
                             event.preventDefault();
                             doLogout = false;
                             let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        if(this.goingToStateWithoutSaving){
+                                        if (this.goingToStateWithoutSaving) {
                                             this.domain.saveDataDisable = true;
                                             this.domain.resetDmData();
                                             this.$state.go(this.goingToStateWithoutSaving, {});
@@ -2504,7 +2509,6 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -2512,8 +2516,8 @@ class DmParentDocumentController extends dmEvaluationController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.copyDmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.copyDmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);

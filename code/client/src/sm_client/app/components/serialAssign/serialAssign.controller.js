@@ -1,4 +1,4 @@
-// LINT_TAG C64DCE873CDBE227BC4ADF6BA636004FC9822BD9E1DFD48BB540C824AE6C4616
+// LINT_TAG 4060C236AB437B2767B671D7D09F0FB9EF595BF6BEFF58582F805E62E0830BA3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -871,8 +871,8 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
         this.canUnAssign = false;   //Disable button now. Enable on row selection change instead
-        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl );
-        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl);
+        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
+        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
         this.assignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.reassignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.viewOnly = !this.canEditThispage && this.rejectedItemMasterControl;
@@ -1514,7 +1514,7 @@ class SerialAssignController extends ComponentController {
                     default: {
                         self.warningMessage = data.data.message;
                         break;
-                }
+                    }
                 }
                 self.focusId = 'ARM_StartSn';
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
