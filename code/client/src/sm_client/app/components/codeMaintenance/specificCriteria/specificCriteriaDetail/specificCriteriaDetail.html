@@ -237,14 +237,44 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <div>
-                            <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                             <label><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                            <input type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
                         </div>                
                     </div>
-                    <div class="col-sm-6" >
-                        <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                        <input type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                    <label class="section-font-size-header">{{vm.vari[0].REQUIRED_TOOLS}}</label>
+                </div>                
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset Type Modal -->
+    <div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-header" style="white-space:pre-line;">
+                    {{vm.vari[0].SELECT_FIND_FORM}}
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-6">
+                        {{vm.vari[0].SEARCH_ON}}:
                     </div>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-6">
+                        <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}" >
+                            <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetNumber"> {{ vm.vari[0].ASSET_NUMBER }}
+                        </label>                      
+                    </div>
+                    <div class="col-md-6">
+                        <label ng-attr-title="{{vm.vari[0].ASSET_FAMILY }}" >
+                            <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetFamily"> {{ vm.vari[0].ASSET_FAMILY }}
+                        </label>                      
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.openAssetTypeFindForm('hide')"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].CANCEL}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.openAssetTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>

@@ -23,7 +23,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.$state = $state;
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
-
+        this.searchOnAssetType = "assetNumber";
+        this.searchOnAssetNumber = true;
+        this.searchOnAssetFamily = false;
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCriteriaDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -132,6 +134,27 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
 
         console.log(`this.specificcriteriadomain.accessType: ${this.specificcriteriadomain.accessType}`);
+    }
+
+    openAssetTypeFindForm(showOrHide) {
+        if (showOrHide == "hideOkay") {
+            angular.element('#assetTypeModal').modal('hide');
+            //TODO: Set data on grid column
+        } else {
+            angular.element('#assetTypeModal').modal(showOrHide);
+        }
+    }
+    
+    handleAssetType() {
+        if (this.searchOnAssetType == "assetNumber") {
+            console.log('assetNumber');
+            this.searchOnAssetNumber = true;
+            this.searchOnAssetFamily = false;
+        } else if (this.searchOnAssetType == "assetFamily") {
+            console.log('assetFamily');
+            this.searchOnAssetFamily = true;
+            this.searchOnAssetNumber = false;
+        }
     }
 
     initAttachmentBars () {
