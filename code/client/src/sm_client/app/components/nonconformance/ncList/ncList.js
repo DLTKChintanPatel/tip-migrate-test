@@ -11,9 +11,10 @@ import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import copyMultiNcForm from '../../common/copyMultiNcForm/copyMultiNcForm';
+import queryBuilder from './../../common/queryBuilder/queryBuilder';
 
 let ncList = angular.module('ncList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform', 'copymultincform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform', 'copymultincform', queryBuilder.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
