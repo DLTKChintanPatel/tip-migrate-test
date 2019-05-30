@@ -1,4 +1,4 @@
-// LINT_TAG DF60A0933B715E9AFA9E50AC40C4D5E82EC2A32518BED6C6258B658E326F7340
+// LINT_TAG 7AE082964F1A39293B160613B5CFB4D6EAEA73F818BF16281E9CAC59C4A1B71A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -748,14 +748,14 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataType":     'datetime',
                 "allowEditing": userCanEdit,
-                "dataField":    'shelfLifeExp',
+                "dataField":    'shelfLifeExpiration',
                 "caption":      lang.SHELF_LIFE_EXPIRATION
             },
             {
                 "alignment":    'center',
                 "dataType":     'datetime',
                 "allowEditing": userCanEdit,
-                "dataField":    'shelfLifeWipExp',
+                "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
             },
             {
@@ -1695,7 +1695,9 @@ class tcDetailService {
             'stepOrder',
             'container',
             'inventoryItemNumber',
-            'traceByInventoryItemNumber'
+            'traceByInventoryItemNumber',
+            'shelfLifeExpiration',
+            'shelfLifeWipExpiration'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
@@ -2087,6 +2089,8 @@ class tcDetailService {
         qryParms.validateHeatCode = e.oldData.validateHeatCode;
         qryParms.validateWorkOrder = e.oldData.validateWorkOrder;
         qryParms.validateReceiverNumber = e.oldData.validateReceiverNumber;
+        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration;
+        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration;
         // qryParms.software
         $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
         let rtn = this.checkLowerLevelRowInputs( qryParms )
@@ -2103,6 +2107,8 @@ class tcDetailService {
         let notFoundFields = "";
         let notFoundFieldsArray = [];
         let lang = thisScope.vari[0];
+        let warningStringShelf = "";
+        let warningStringShelfWip = "";
         if ( inValidSnPnCombination ) {
             thisScope.warningMessage = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
             let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
@@ -2153,6 +2159,20 @@ class tcDetailService {
                         invalidFields += lang.SERIAL_NUMBER;
                         invalidFieldsArray.push( "SERIAL_NUMBER" );
                         break;
+                    case "SHELF_LIFE_EXPIRATION_DATE":
+                        invalidFields += lang.SHELF_LIFE_EXPIRATION_DATE;
+                        invalidFieldsArray.push( "SHELF_LIFE_EXPIRATION_DATE" );
+                        break;
+                    case "SHELF_LIFE_WIP_EXPIRATION_DATE":
+                        invalidFields += lang.SHELF_LIFE_WIP_EXPIRATION_DATE;
+                        invalidFieldsArray.push( "SHELF_LIFE_WIP_EXPIRATION_DATE" );
+                        break;
+                    case "THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE":
+                        warningStringShelf = lang.THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE;
+                        break;
+                    case "THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE":
+                        warningStringShelfWip = lang.THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE;
+                        break;
                     case "INVENTORY_ITEM_NUMBER":
                         invalidFields += lang.INVENTORY_ITEM_NUMBER;
                         invalidFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
@@ -2162,6 +2182,14 @@ class tcDetailService {
                     return true;
                 }
             }, this );
+        }
+        if (warningStringShelf) {
+            thisScope.warningMessageYesNo = warningStringShelf;
+            angular.element('#warningMessageYesNoModal').modal('show');
+        }
+        if (warningStringShelfWip) {
+            thisScope.warningMessageYesNo = warningStringShelfWip;
+            angular.element('#warningMessageYesNoModal').modal('show');
         }
         if ( invalidFields.length > 0 ) {
             thisScope.warningMessage = lang.FOLLOWING_FIELDS_ARE_INVALID + invalidFields;

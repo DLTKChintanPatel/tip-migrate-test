@@ -1,4 +1,4 @@
-// LINT_TAG 393D7B5DAB07FD89D4B7122FB17A0435A287B9F4FC4A9C8086F37154D0D93EBC
+// LINT_TAG 675ECD014F860086CE661EA782C4D443C53C17C477C3372265A7B202DA684683
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -252,7 +252,9 @@ class SnParamsController extends ComponentController {
                 "isActive":                    "T",
                 "commentsText":                null,
                 "isCommentRevised":            null,
-                "rnmbrValidate":               "M"
+                "rnmbrValidate":               "M",
+                "shelfLifeWipExpireValidate":  "O",
+                "shelfLifeExpireValidate":     "O"
             };
             this.dataChanged();
         }

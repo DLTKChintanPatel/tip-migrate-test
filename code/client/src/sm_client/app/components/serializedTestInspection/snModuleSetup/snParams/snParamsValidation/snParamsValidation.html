@@ -252,16 +252,16 @@
                                     <label>{{ vm.vari[0].SHELF_LIFE_WIP_EXPIRATION }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-disabled = "false">
-                                        <option ng-repeat="option in ['O','L','N','V']" value="{{option}}">{{option}}</option>
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeWipExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                        <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3">
                                     <label>{{ vm.vari[0].SHELF_LIFE_EXPIRATION }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-disabled = "false">
-                                        <option ng-repeat="select in ['O','L','N','V']" value="{{select}}">{{select}}</option>
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                        <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
                             </div>
