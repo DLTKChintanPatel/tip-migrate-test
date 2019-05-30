@@ -7928,4 +7928,4 @@ DUPLICATE_JOB_CODE_EXIST = A Duplicate Job Code already exist. Please re-enter.
 PERSONNEL_MASTER_AUDIT_TRAIL = Personnel Master Audit Trail
 PERSONNEL_MASTER_BUM_AUDIT_TRAIL = Personnel Master Bum Audit Trail
 ASSET_CRITICALITY_FIND_FORM = Asset Criticality Find Form
-ASSET_LIMITATION_FIND FORM = Asset Limitation Find Form
+ASSET_LIMITATION_FIND_FORM = Asset Limitation Find Form
