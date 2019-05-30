@@ -1,4 +1,4 @@
-// LINT_TAG 596A1BBF48A9C189CB6765420A62C1ACAA74D858E6298BD8D86368954CA8FE75
+// LINT_TAG DF60A0933B715E9AFA9E50AC40C4D5E82EC2A32518BED6C6258B658E326F7340
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1882,6 +1882,7 @@ class tcDetailService {
         //    }
         // }
         if ( ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) ||
+            ( e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "" ) ||
             ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) ||
             ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) ||
             ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) ||
@@ -1933,6 +1934,9 @@ class tcDetailService {
             }
             if ( e.newData.llPartNumber === undefined ) {
                 e.newData.llPartNumber = e.oldData.llPartNumber;
+            }
+            if ( e.newData.inventoryItemNumber === undefined ) {
+                e.newData.inventoryItemNumber = e.oldData.inventoryItemNumber;
             }
             if ( e.newData.workOrder === undefined ) {
                 e.newData.workOrder = e.oldData.workOrder;
@@ -2073,6 +2077,7 @@ class tcDetailService {
         qryParms.traceCode = e.newData.traceCode;
         qryParms.heatCode = e.newData.heatCode;
         qryParms.workOrder = e.newData.workOrder;
+        qryParms.inventoryItemNumber = e.newData.inventoryItemNumber;
         qryParms.receiverNumber = e.newData.receiverNumber;
         qryParms.businessUnit = this.dataService.getUser().getUserData().businessUnit;
         qryParms.masterBusinessUnit = this.dataService.getUser().getUserData().masterBusinessUnit;
@@ -2148,6 +2153,10 @@ class tcDetailService {
                         invalidFields += lang.SERIAL_NUMBER;
                         invalidFieldsArray.push( "SERIAL_NUMBER" );
                         break;
+                    case "INVENTORY_ITEM_NUMBER":
+                        invalidFields += lang.INVENTORY_ITEM_NUMBER;
+                        invalidFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
+                        break;
                 }
                 if ( invalidFieldsArray.length > 0 ) {
                     return true;
@@ -2188,6 +2197,10 @@ class tcDetailService {
                     case "PN":
                         notFoundFields += " " + lang.PART_NUMBER;
                         notFoundFieldsArray.push( "PN" );
+                        break;
+                    case "INVENTORY_ITEM_NUMBER":
+                        notFoundFields += lang.INVENTORY_ITEM_NUMBER;
+                        notFoundFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
                         break;
                 }
             }, this );
