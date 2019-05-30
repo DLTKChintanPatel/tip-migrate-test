@@ -1,4 +1,4 @@
-// LINT_TAG BF6EB1DF43FF5521C80EAC367B7D5F6861E6F27C913AD83422D3FDD2EAADEF59
+// LINT_TAG 7EF312A540A752E7BD57C56343C1150F7655CC041CBC014F81D19A5FBA01E0FA
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
     private TmClassScheduleDTO tmClassScheduleDTO;
     private boolean isNew;
+    private Boolean isDeleting;
     private boolean isClassUpdated;
     private String isClassPurposeRevised;
     private String isInstCommentsRevised;
@@ -50,6 +51,14 @@ public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
 
     public void setIsInstCommentsRevised(String isInstCommentsRevised) {
         this.isInstCommentsRevised = isInstCommentsRevised;
+    }
+
+    public Boolean getIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(Boolean isDeleting) {
+        this.isDeleting = isDeleting;
     }
     
     

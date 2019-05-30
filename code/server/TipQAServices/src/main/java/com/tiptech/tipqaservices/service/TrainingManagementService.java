@@ -1,4 +1,4 @@
-// LINT_TAG A1FBC13D96CDD60F16D3AAF846592F0EC020CDE90502F3A75B15470BAA443F10
+// LINT_TAG 48E157FDAD1D542CEB6FABC2F92040D936F41C8B8C286FCAF78E168A51EFFA6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,14 +574,17 @@ public class TrainingManagementService {
                 TmClassSchedule  tmClassSchedule = new TmClassSchedule();
                 PropertyHelper.copyProperties(result, tmClassSchedule, getNullPropertyNames(result));
            
-                if(req.isIsNew()){
-                    tmClassSchedule.setRevision(1);
-                }else{
-                    tmClassSchedule.setRevision(tmClassScheduleDTO.getRevision() + 1);
-                }     
-                tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
-                trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
+                if(req.getIsDeleting() == null || !req.getIsDeleting()){
+                  tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
+                  tmClassSchedule.setWhoModified(userInfo.getLoginId());
+                  tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                  trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
+                }   
+                else if(req.getIsDeleting()){
+                    trainingManagementDAO.deleteTmClassSchedule(tmClassSchedule);
+                }
+
+                
                 
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 3E37C37D04FF2A14047A9E8F1894D4B390C960578AF034D771672F448A23FFB7
+// LINT_TAG B48BC8E66B0862BE3DCEBAA9248E5A732026F2DAE27DC5E7AF89FEA9EDC0E734
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -629,6 +629,13 @@ public class TrainingManagementDAO extends BaseDAO {
         
     public void updateSaveTmClassSchedule(TmClassSchedule tmClassSchedule, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
+        if(tmClassSchedule.getTmClassSchedulePk() == 0){
+            ZNextId zNextIdTmClassSched = null;
+            if(tmClassSchedule.getClassScheduleSn()== 0){
+                zNextIdTmClassSched = getNext("TM_CLASS_SCHEDULE", tmClassSchedule.getBusinessUnit(), "CLASS_SCHEDULE_SN");
+                tmClassSchedule.setClassScheduleSn(zNextIdTmClassSched.getNextId());
+            }
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -638,8 +645,26 @@ public class TrainingManagementDAO extends BaseDAO {
             PropertyHelper.copyProperties(tmClassSchedule, tmClassScheduleHist, PropertyHelper.getNullPropertyNames(tmClassSchedule));
             
             session.saveOrUpdate(tmClassSchedule);
-            session.update(tmClassSchedule);
+            session.save(tmClassScheduleHist);
             
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteTmClassSchedule(TmClassSchedule tmClassSchedule) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(tmClassSchedule);
             tx.commit();
             session.close();
         } catch (Exception e) {
