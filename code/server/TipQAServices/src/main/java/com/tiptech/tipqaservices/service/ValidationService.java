@@ -1,4 +1,4 @@
-// LINT_TAG 4DBEC0AE09B6A315DF9064509AACB58B80C4F1F1AD78B1C3D0BE4A22E9F659F6
+// LINT_TAG D5EF91CAF323E9EED08DD0CB735EFAF22ACCFACC13D95D4A95F3D1F090CE61F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1881,7 +1881,7 @@ public class ValidationService {
                         isSerialNumberValid = false;
                     }
                     if(!isSerialNumberValid) {
-                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
+                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
                         } else {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
