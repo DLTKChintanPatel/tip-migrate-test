@@ -1,11 +1,12 @@
-// LINT_TAG 1E49B7ACC76B227B4F8B9C5143058BB1F9DA01B4B75A6F23899CCA80653A13DE
+// LINT_TAG D55C35AA2B5A841F854693056AC1464CBAE1C5805B6E240EE77669991D0F6212
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
+import lodash from 'lodash';
 
 class optionsController extends configurationInterface {
-    constructor(optionsService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout) {
-        super('options', dataService, configurationInterfacedomain, optionsService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(optionsService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('options', dataService, configurationInterfacedomain, optionsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = configurationInterfacedomain;
@@ -18,12 +19,43 @@ class optionsController extends configurationInterface {
             this.queryData = $stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions.oracleToQAOptionsData)) {
-                this.interfaceAgentOptionsData = this.queryData.interfaceOptions.oracleToQAOptionsData;
+                this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
             }
         }
         $scope.$on('OPTIONS', function (event, data) {
             this.queryData = data;
         });
+        $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
+            this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
+        });
+        $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
+            this.saveOptionsData();
+        });
+    }
+
+    saveOptionsData() {
+        let agentOptionsString = this.queryData.interfaceOptionsString;
+        let agentOptionsJson = JSON.parse(agentOptionsString);
+        agentOptionsJson["TOracleToQAOptions.Data"] = this.interfaceAgentOptionsData;
+        agentOptionsString = JSON.stringify(agentOptionsJson);
+        let params = {
+            "agentStatusPk":    this.queryData.agentStatusPk,
+            "businessUnit":     this.userData.businessUnit,
+            "interfaceOptions": agentOptionsString,
+            "updateSchedule":   false,
+            "updateOptions":    true
+        };
+        this.dataService.saveAgentsInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.domain.recordEdited = false;
+                    lodash.merge(this.queryData, data.agentInfo);
+                    this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
+                }
+            });
     }
 
     getActiveRecords() {

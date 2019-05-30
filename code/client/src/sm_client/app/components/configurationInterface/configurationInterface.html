@@ -1,5 +1,5 @@
 <div class="white-bk">
-    <div class="sidenav">
+    <div class="sidenav" style="height: 100%">
         <fieldset> 
            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INBOUND_AGENTS}}">{{vm.vari[0].INBOUND_AGENTS}}</legend> 
             <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
@@ -76,6 +76,14 @@
                 </div>
             </div>
             <ui-view></ui-view>
+        </div>
+        <div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 text-right">
+                    <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited" ng-click="vm.saveChanges()">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited" ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
