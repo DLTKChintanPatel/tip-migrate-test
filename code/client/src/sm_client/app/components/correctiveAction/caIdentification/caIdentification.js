@@ -1,4 +1,4 @@
-// LINT_TAG 663768139D41A10792FD9200D0ED38D215822B4D64D8A653719B70B35DCA9E5E
+// LINT_TAG EBFD2AE9BB8CEB139348B14BFF84BE250B90253788714B75D341351ED2914711
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -26,30 +26,31 @@ import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentF
 import CorrectiveActionFindForm from './../../common/correctiveActionFindForm/correctiveActionFindForm';
 import NonconformanceFindForm from './../../common/nonconformanceFindForm/nonconformanceFindForm';
 import ComplaintFindForm from './../../common/complaintFindForm/complaintFindForm';
+import AlternatePartFindForm from './../../common/alternatePartFindForm/alternatePartFindForm';
 
 let caIdentification = angular.module('caIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform', 'locationfindform',
     'infodrilldownform', 'datasegmentfindform', CorrectiveActionFindForm.name, NonconformanceFindForm.name,
-    ComplaintFindForm.name
+    ComplaintFindForm.name, AlternatePartFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.correctiveaction.caidentification', {
-                url: '/caidentification',
-                template: '<caidentification></caidentification>',
-                params: {
-                    caParams : null,
-                    caType : null,   //Used on create of new CA
-                    amIdentificationParams: null,
-                    casn : null,
-                    caReturnState: null
+                "url":      '/caidentification',
+                "template": '<caidentification></caidentification>',
+                "params":   {
+                    "caParams":               null,
+                    "caType":                 null,   //Used on create of new CA
+                    "amIdentificationParams": null,
+                    "casn":                   null,
+                    "caReturnState":          null
                 },
             });
     })
-.directive('caidentification', caIdentificationComponent)
-.factory('caIdentificationService', caIdentificationService.factory);
+    .directive('caidentification', caIdentificationComponent)
+    .factory('caIdentificationService', caIdentificationService.factory);
 
 export default caIdentification;
