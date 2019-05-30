@@ -1,4 +1,4 @@
-// LINT_TAG BA5E07572EA7D088C86B62EB67E8161DE780A58941193B733971096FB392E308
+// LINT_TAG E3DFADCB0C9416D137CD66C66823A97D74B2DFE47C85FBBA42F7DDB624939959
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -310,6 +310,7 @@ public class GCommCodeDAO {
             nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM = (:COMMCODE) ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = (:CLAUSE_CODE) ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
+            nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT = GCLauseCode.BUSINESS_UNIT ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
             Session session = sessionFactory.getCurrentSession();
             NativeQuery commCodeToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
