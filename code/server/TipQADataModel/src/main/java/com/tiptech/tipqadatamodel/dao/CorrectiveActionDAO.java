@@ -1,4 +1,4 @@
-// LINT_TAG 6E1DF9FD04B6488FDA974DE71D41F91A79CB366FD823F9C2F7A0986B6180C16D
+// LINT_TAG E878A2FA00CD7F9645344A0F05A6DABF82BC9A11B8DE9D4B93691609FE1DFA20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,8 +96,8 @@ public class CorrectiveActionDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    @Autowired
-    private UtilDAO utilDAO;
+//    @Autowired
+//    private UtilDAO utilDAO;
 
     public List<Correct> getPortalCorrectiveActions(PortalRequestDTO aRequest, List<String> allowedTypes) {
         try {
@@ -1428,9 +1428,9 @@ public class CorrectiveActionDAO extends BaseDAO {
     public Boolean deleteCaProcessReportRecord(String caRptType, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append("FROM CA_PROCESS_REPORT CA_PROCESS_REPORT \n");
-        sb.append("WHERE CA_PROCESS_REPORT.CA_RPT_TYPE = :caRptType \n");
-        sb.append("AND CA_PROCESS_REPORT.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("FROM CA_PROCESS_REPORT \n");
+        sb.append("WHERE CA_RPT_TYPE = :caRptType \n");
+        sb.append("AND BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1868,7 +1868,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, String businessUnit) {
-        Date date = utilDAO.getDBCurrentDate();
+//        Date date = utilDAO.getDBCurrentDate();
         
         List<Correct> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
