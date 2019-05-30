@@ -8005,3 +8005,7 @@ DATE_CONTAINER_OPENED = Date Container Opened
 CONTAINER_OPENED = Container Opened
 SELECT_FIND_FORM = Select Find Form
 REQUIRED_TOOLS = Required Tools
+THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE = The Shelf Life Expiration Date entered is past expiration, do you wish to continue?
+THE_ENTERED_SHELF_LIFE_EXPIRATION_DATE_IS_NOT_VALID = The Entered Shelf Life Expiration Date is not valid.
+THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION_DO_YOU_WISH_TO_CONTINUE = The Shelf Life WIP Expiration Date entered is past expiration, do you wish to continue?
+THE_ENTERED_SHELF_LIFE_WIP_EXPIRATION_DATE_IS_NOT_VALID = The Entered Shelf Life WIP Expiration Date is not valid.

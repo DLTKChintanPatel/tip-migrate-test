@@ -1,4 +1,4 @@
-// LINT_TAG F0D2D5BEFBCDDE625D40F398A94D4939AB26087E24A074F8B14D6127B2F7551A
+// LINT_TAG C147BB49F8BD16CFAF7160BC3A6C4102A836EF01F834A144C3E8CBFEC092FBCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -158,6 +158,8 @@ public class SnSetupDTO {
     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
     private String inventoryItemNumberValidate;
+    private String shelfLifeExpireValidate;
+    private String shelfLifeWipExpireValidate;
 
     // not in any table
     private String isActive = "F";
@@ -1277,6 +1279,22 @@ public class SnSetupDTO {
 
     public void setIsCommentRevised(String isCommentRevised) {
         this.isCommentRevised = isCommentRevised;
+    }
+
+    public String getShelfLifeExpireValidate() {
+        return shelfLifeExpireValidate;
+    }
+
+    public void setShelfLifeExpireValidate(String shelfLifeExpireValidate) {
+        this.shelfLifeExpireValidate = shelfLifeExpireValidate;
+    }
+
+    public String getShelfLifeWipExpireValidate() {
+        return shelfLifeWipExpireValidate;
+    }
+
+    public void setShelfLifeWipExpireValidate(String shelfLifeWipExpireValidate) {
+        this.shelfLifeWipExpireValidate = shelfLifeWipExpireValidate;
     }
 
 }

@@ -1,6 +1,8 @@
-// LINT_TAG CBBC2EE8859FF6EEB2758F1170FEA2993AF35226E4FFFDEC14F052D1A8EA6754
+// LINT_TAG 56292BA3B4A00D6E73E703BC0424EE74C29C71844459AC5005B7A99F32126DBC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
+
+import java.util.Date;
 
 public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseDTO {
 
@@ -22,6 +24,11 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateWorkOrder;
 //    private boolean validateSerialNumber;
     private Integer id;
+    private Date shelfLifeExpiration;
+    private Date shelfLifeWipExpiration;
+    private boolean shelfLifeExpireValidate;
+    private boolean shelfLifeWipExpireValidate;
+    
 
     public void setInventoryItemNumber(String inventoryItemNumber) {
         this.inventoryItemNumber = inventoryItemNumber;
@@ -166,14 +173,39 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
 //    public void setValidateSerialNumber(boolean validateSerialNumber) {
 //        this.validateSerialNumber = validateSerialNumber;
 //    }
-    
-    
-    
-    
-    
-    
-    
 
+    public Date getShelfLifeExpiration() {
+        return shelfLifeExpiration;
+    }
+
+    public void setShelfLifeExpiration(Date shelfLifeExpiration) {
+        this.shelfLifeExpiration = shelfLifeExpiration;
+    }
+
+    public Date getShelfLifeWipExpiration() {
+        return shelfLifeWipExpiration;
+    }
+
+    public void setShelfLifeWipExpiration(Date shelfLifeWipExpiration) {
+        this.shelfLifeWipExpiration = shelfLifeWipExpiration;
+    }
+
+    public boolean isShelfLifeExpireValidate() {
+        return shelfLifeExpireValidate;
+    }
+
+    public void setShelfLifeExpireValidate(boolean shelfLifeExpireValidate) {
+        this.shelfLifeExpireValidate = shelfLifeExpireValidate;
+    }
+
+    public boolean isShelfLifeWipExpireValidate() {
+        return shelfLifeWipExpireValidate;
+    }
+
+    public void setShelfLifeWipExpireValidate(boolean shelfLifeWipExpireValidate) {
+        this.shelfLifeWipExpireValidate = shelfLifeWipExpireValidate;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

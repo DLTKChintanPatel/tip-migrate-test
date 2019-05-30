@@ -1,3 +1,4 @@
+// LINT_TAG 1AA06F92481CDB41C795050529D7787359C8C7B141512985A42A7C516ACC3FA9
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -110,6 +111,8 @@ public class LowerConfigurationDTO {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
+    private Date shelfLifeExpiration;
+    private Date shelfLifeWipExpiration;
 
     public void setContainer(String container) {
         this.container = container;
@@ -815,9 +818,22 @@ public class LowerConfigurationDTO {
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
-    
-    
-    
+
+    public Date getShelfLifeExpiration() {
+        return shelfLifeExpiration;
+    }
+
+    public void setShelfLifeExpiration(Date shelfLifeExpiration) {
+        this.shelfLifeExpiration = shelfLifeExpiration;
+    }
+
+    public Date getShelfLifeWipExpiration() {
+        return shelfLifeWipExpiration;
+    }
+
+    public void setShelfLifeWipExpiration(Date shelfLifeWipExpiration) {
+        this.shelfLifeWipExpiration = shelfLifeWipExpiration;
+    }
     @Override
     public String toString() {
         return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber +

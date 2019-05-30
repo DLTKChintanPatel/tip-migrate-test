@@ -1,4 +1,4 @@
-// LINT_TAG C2E7A7B9A20C03DE77F208FDF471CE69BFBB4A19CE0C7887B7154ECD848C4B77
+// LINT_TAG E025113F0071780DCE85823956967C19DDAEFAD837F044E580E7875D694414F8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -121,7 +121,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
-    
+    private Date shelfLifeExpiration;
+    private Date shelfLifeWipExpiration;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -202,10 +203,12 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.container = (String) queryResult[75];
         this.inventoryItemNumber = (String) queryResult[76];
         this.traceByInventoryItemNumber = (String) queryResult[77];
-        this.partCriticality = (String) queryResult[78];
-        this.externallyManaged = (String) queryResult[79];
+        this.shelfLifeExpiration = (Date) queryResult[78];
+        this.shelfLifeWipExpiration = (Date) queryResult[79];
+        this.partCriticality = (String) queryResult[80];
+        this.externallyManaged = (String) queryResult[81];
 //        this.operationCode = (String) queryResult[77];
-        this.stepOrder = queryResult[80] != null ? ( (BigDecimal) queryResult[80] ).longValue() : null;
+        this.stepOrder = queryResult[82] != null ? ( (BigDecimal) queryResult[82] ).longValue() : null;
 //        this.stepOrderSub = queryResult[79] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
@@ -914,6 +917,22 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setIsInserted ( boolean isInserted ) {
         this.isInserted = isInserted;
+    }
+
+    public Date getShelfLifeExpiration() {
+        return shelfLifeExpiration;
+    }
+
+    public void setShelfLifeExpiration(Date shelfLifeExpiration) {
+        this.shelfLifeExpiration = shelfLifeExpiration;
+    }
+
+    public Date getShelfLifeWipExpiration() {
+        return shelfLifeWipExpiration;
+    }
+
+    public void setShelfLifeWipExpiration(Date shelfLifeWipExpiration) {
+        this.shelfLifeWipExpiration = shelfLifeWipExpiration;
     }
 
 }

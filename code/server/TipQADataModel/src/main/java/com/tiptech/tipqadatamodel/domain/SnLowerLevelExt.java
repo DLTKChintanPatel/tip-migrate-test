@@ -1,5 +1,7 @@
-// LINT_TAG B56D9BA19664F23108A071C6DE42BC28C91739CB68FB75C2974DDE179E054172
+// LINT_TAG DD79A013BECB8EEB5F1F15F88473E73A090D3D5B58EFB9CD2CB0CEBDCBFD84F6
 package com.tiptech.tipqadatamodel.domain;
+
+import java.util.Date;
 
 
 public class SnLowerLevelExt extends DomainBase {
@@ -7,6 +9,8 @@ public class SnLowerLevelExt extends DomainBase {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
+    private Date shelfLifeExpiration;
+    private Date shelfLifeWipExpiration;
     private SnLowerLevel snLowerLevel;
 
     public void setSnLowerLevelPk(long snLowerLevelPk) {
@@ -23,6 +27,14 @@ public class SnLowerLevelExt extends DomainBase {
 
     public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
         this.traceByInventoryItemNumber = traceByInventoryItemNumber;
+    }
+
+    public void setShelfLifeExpiration(Date shelfLifeExpiration) {
+        this.shelfLifeExpiration = shelfLifeExpiration;
+    }
+
+    public void setShelfLifeWipExpiration(Date shelfLifeWipExpiration) {
+        this.shelfLifeWipExpiration = shelfLifeWipExpiration;
     }
 
     public void setSnLowerLevel(SnLowerLevel snLowerLevel) {
@@ -43,6 +55,14 @@ public class SnLowerLevelExt extends DomainBase {
 
     public String getTraceByInventoryItemNumber() {
         return traceByInventoryItemNumber;
+    }
+
+    public Date getShelfLifeExpiration() {
+        return shelfLifeExpiration;
+    }
+
+    public Date getShelfLifeWipExpiration() {
+        return shelfLifeWipExpiration;
     }
 
     public SnLowerLevel getSnLowerLevel() {

@@ -1,4 +1,4 @@
-// LINT_TAG BE5600BD3706B975229B0355B5D1708BBEF75A1BD4C664CCB2091046A0804C87
+// LINT_TAG 1D361FBE1D4056F22AD7BAC38FBED64C3C562901E3CEA318CA29A8ADCD2055E1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -306,6 +306,8 @@ public class TraceableConfigurationController {
 //                    lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
                     lowerLevelInputsCheckRequest.setId(lowerRec.getId());
                     lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+                    lowerLevelInputsCheckRequest.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());
+                    lowerLevelInputsCheckRequest.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
 
 //                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                     //Part Number validation.

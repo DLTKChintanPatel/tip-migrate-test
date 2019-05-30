@@ -1,4 +1,4 @@
-// LINT_TAG B2786852D1DB3FFF5BECE271A497D7F9D1DC4EB62692E9443C35C41B8720A4F5
+// LINT_TAG 502B5871A6C810D910EDD8B1DE7717E68F64666CF8FAE8FE7250EBF369B2FDAB
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -16,6 +16,8 @@ public class SnSetupExt {
     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
     private String inventoryItemNumberValidate;
+    private String shelfLifeExpireValidate;
+    private String shelfLifeWipExpireValidate;
     // one-to-one
     private SnSetup snSetup;
 
@@ -28,6 +30,8 @@ public class SnSetupExt {
         this.showAllNonUniqTraceByIp = "F";
         this.showSerialSntestInspFail = "F";
         this.inventoryItemNumberValidate = "0";
+        this.shelfLifeExpireValidate = "O";
+        this.shelfLifeWipExpireValidate = "O";
     }
 
     public long getSnSetupPk() {
@@ -108,6 +112,22 @@ public class SnSetupExt {
 
     public void setSnSetup(SnSetup snSetup) {
         this.snSetup = snSetup;
+    }
+
+    public String getShelfLifeExpireValidate() {
+        return shelfLifeExpireValidate;
+    }
+
+    public void setShelfLifeExpireValidate(String shelfLifeExpireValidate) {
+        this.shelfLifeExpireValidate = shelfLifeExpireValidate;
+    }
+
+    public String getShelfLifeWipExpireValidate() {
+        return shelfLifeWipExpireValidate;
+    }
+
+    public void setShelfLifeWipExpireValidate(String shelfLifeWipExpireValidate) {
+        this.shelfLifeWipExpireValidate = shelfLifeWipExpireValidate;
     }
 
 }
