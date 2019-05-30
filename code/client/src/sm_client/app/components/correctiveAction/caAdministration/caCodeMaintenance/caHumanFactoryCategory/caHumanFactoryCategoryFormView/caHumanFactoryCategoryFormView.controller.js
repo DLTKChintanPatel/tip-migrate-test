@@ -1,10 +1,10 @@
-// LINT_TAG D53BDF3CD9A62F3F6C5F1E5A2CA617B1DC644728A7AE704A2FA4B6B6383031C2
+// LINT_TAG 990ECA881E0340FD0617F535F06D538318FE1FEFEF67FE620F80C8D275DD94DA
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
 
 class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryController {
-    constructor(caHumanFactoryCategoryFormViewService, dataService, $state, cahumanfactorycategorydomain, $stateParams, $q, $scope, $location,$compile, $timeout, cahumanfactorycategoryservice) {
+    constructor(caHumanFactoryCategoryFormViewService, dataService, $state, cahumanfactorycategorydomain, $stateParams, $q, $scope, $location, $compile, $timeout, cahumanfactorycategoryservice) {
         super('caHumanFactoryCategoryFormView', dataService, cahumanfactorycategorydomain, caHumanFactoryCategoryFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
@@ -34,7 +34,7 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
                 this.springlogout();
             }
         });
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -44,9 +44,9 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.segmentRecord.humanFactorCategory === '' && self.segmentRecord.humanFactorCategory === null){
+            if (self.segmentRecord.humanFactorCategory === '' && self.segmentRecord.humanFactorCategory === null) {
                 let warningMessage = self.vari[0].PLEASE_ENTER_CATEGORY;
-                angular.element("#agWarningModal").modal("show");
+                angular.element("#warningModal").modal("show");
             } else {
                 self.saveFormData();
                 console.log('save: ' + 'caHumanFactoryCategoryFormView');
@@ -72,55 +72,60 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
-                
             } else {
                 this.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
             }
         }
-        
+
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
     }
 
     saveRecord(record) {
-        let idx = this.domain.caHumanFactoryCategoryGridData.findIndex( function(elem) {
-            return (elem.humanFactorCategory == record.humanFactorCategory && elem.businessUnit == record.businessUnit);
-        });
-        let done = false;
-        let params = angular.copy(record);
-        params.isDeleted = false;
-        return this.dataService.saveCaHumanFactoryCategoryData(params).then( data => {
-            $log.info("saveCaHumanFactoryCategoryData:", data);
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
-            } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.caHumanFactoryCategoryGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.caHumanFactoryCategoryGridData.length - 1;
+        return this.$q((resolve, reject) => {
+            let idx = this.domain.caHumanFactoryCategoryGridData.findIndex(function (elem) {
+                return (elem.humanFactorCategory == record.humanFactorCategory && elem.businessUnit == record.businessUnit);
+            });
+            let done = false;
+            let params = angular.copy(record);
+            params.isDeleted = false;
+            this.dataService.saveCaHumanFactoryCategoryData(params).then(data => {
+                $log.info("saveCaHumanFactoryCategoryData:", data);
+                if (data.data.message) {
+                    this.warningMessage = this.getVariMessage(data.data.message);
+                    angular.element("#warningModal").modal("show");
+                    reject([]);
+                } else {
+                    done = data.data.success;
+                    if (done) {
+                        if (idx < 0) {
+                            let newrec = angular.copy(record);
+                            this.domain.caHumanFactoryCategoryGridData.push(newrec);
+                            this.domain.currentSelectedRecord = newrec;
+                            this.domain.currentRecordIndex = this.domain.caHumanFactoryCategoryGridData.length - 1;
+                        } else {
+                            this.domain.currentSelectedRecord = this.domain.caHumanFactoryCategoryGridData[idx];
+                            angular.copy(record, this.domain.currentSelectedRecord);
+                            this.domain.currentRecordIndex = idx;
+                        }
+                        resolve([]);
                     } else {
-                        this.domain.currentSelectedRecord = this.domain.caHumanFactoryCategoryGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
+                        reject([]);
                     }
                 }
-            }
+            });
         });
     }
 
@@ -145,13 +150,11 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
     }
 
     saveFormData() {
-        if (!this.segmentRecord.humanFactorCategory) {
-        } else {
+        if (this.segmentRecord.humanFactorCategory) {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
-            });
-    
+            }, () => {} );
         }
     }
 
@@ -196,8 +199,6 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
         }
         return doLogout;
     }
-    
-  
 }
 
 export default CAHumanFactoryCategoryFormViewController;

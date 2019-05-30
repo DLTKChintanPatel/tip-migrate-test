@@ -1,4 +1,4 @@
-// LINT_TAG 52A82EC68A0E2DCF16822F41B79570EF1773825B2FDC074A55A733B9F4816D6F
+// LINT_TAG 5C7B9128BF5DCD4837BE158215339C381F0514F0FBB213F5689BC7435574150D
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -31,7 +31,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateCaCodeGridData = this.domain.taskPlanTemplateNameData;
             this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
-        } else if(this.domain.selectedTemplateName) {
+        } else if (this.domain.selectedTemplateName) {
             this.loadCaCodeTemplateData();
         }
         this.caTaskPlanTemplateResultListGridContainer = this.enums.CA_TASK_PLAN_TEMPLATE_RESULT_LIST_GRID_CONTAINER;
@@ -102,15 +102,15 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         });
         let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
         this.caCodeAttachSettings = {
-            "isViewOnly": isAttachmentViewOnly,
-            "moduleType": "G",
+            "isViewOnly":          isAttachmentViewOnly,
+            "moduleType":          "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.caCodeAttachSettings);
@@ -129,7 +129,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             }
         });
 
-        if(this.domain.addNewTemplate) {
+        if (this.domain.addNewTemplate) {
             this.domain.addNewTemplate = false;
             this.addNewTemplate();
         }
@@ -161,16 +161,16 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
     saveTaskPlanUpperData() {
         let params = {
-            caTaskPlanTemplateUppPk: this.dataObject.caTaskPlanTemplateUppPk,
-            templateUlsn: this.dataObject.templateUlsn,
-            templateName: this.dataObject.templateName,
-            templateDesc: this.dataObject.templateDesc,
-            businessUnit: this.userData.businessUnit,
-            whoModified: this.userData.loginId,
-            dateModified: this.getCurrentDate(),
-            LastQueriedTemplateName: this.domain.lastQueried.templateName,
-            LastQueriedTemplateDesc: this.domain.lastQueried.templateDesc
-        }
+            "caTaskPlanTemplateUppPk": this.dataObject.caTaskPlanTemplateUppPk,
+            "templateUlsn":            this.dataObject.templateUlsn,
+            "templateName":            this.dataObject.templateName,
+            "templateDesc":            this.dataObject.templateDesc,
+            "businessUnit":            this.userData.businessUnit,
+            "whoModified":             this.userData.loginId,
+            "dateModified":            this.getCurrentDate(),
+            "LastQueriedTemplateName": this.domain.lastQueried.templateName,
+            "LastQueriedTemplateDesc": this.domain.lastQueried.templateDesc
+        };
         this.dataService.saveCaTaskPlanUpperData(params)
             .then(data => {
                 $log.info('saveTaskPlanUpperData: ', data);
@@ -183,12 +183,12 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                     this.domain.disabledNavigationBar = false;
                     this.domain.templateNameDataEdited = false;
                     let found = false;
-                    for(let i = 0; i < this.domain.templateNameList.length; i++) {
+                    for (let i = 0; i < this.domain.templateNameList.length; i++) {
                         let row = this.domain.templateNameList[i];
-                        if(row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
-                            for(let j = 0; j < data.data.templateNameList.length; j++) {
+                        if (row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
+                            for (let j = 0; j < data.data.templateNameList.length; j++) {
                                 let savedRow = data.data.templateNameList[j];
-                                if(savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
+                                if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
                                     this.domain.templateNameList[i] = savedRow;
                                     this.dataObject = savedRow;
                                     this.domain.selectedTemplateName = savedRow;
@@ -201,7 +201,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                             break;
                         }
                     }
-                    if(!found) {
+                    if (!found) {
                         for (let j = 0; j < data.data.templateNameList.length; j++) {
                             let savedRow = data.data.templateNameList[j];
                             if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
@@ -227,7 +227,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     deleteTaskPlanUpperData() {
         let params = {
             "caTaskPlanTemplateUppPk": this.domain.selectedTemplateName.caTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+            "businessUnit":            this.userData.businessUnit
         };
         this.dataService.deleteCaTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
@@ -260,19 +261,18 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     loadCaCodeTemplateData() {
-        if(this.domain.selectedTemplateName) {
+        if (this.domain.selectedTemplateName) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                templateUlsn: this.domain.selectedTemplateName.templateUlsn
-            }
+                "businessUnit": this.userData.businessUnit,
+                "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            };
             this.dataService.getCaTaskPlanTemplateNameData(params)
                 .then(data => {
                     $log.info('getCaTaskPlanTemplateNameData: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#caCodeDataWarningModal').modal('show');
-                    }
-                    else {
+                    } else {
                         this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
                         this.templateCaCodeGridData = data.data.taskPlanTemplateNameData;
                         this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData );
@@ -290,13 +290,13 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.domain.caCodeDataEdited = true;
         this.templateNameNewRecord = true;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            caTaskPlanTemplateLowPk: 0,
-            taskSequence: 1,
-            whoModified : this.userData.loginId
+            "businessUnit":            this.userData.businessUnit,
+            "caTaskPlanTemplateLowPk": 0,
+            "taskSequence":            1,
+            "whoModified":             this.userData.loginId
             // preventPriorTaskEditSeq: "N",
             // taskPlanType: "B"
-        }
+        };
         this.templateCaCodeGridData.push(params);
         this.selectedCaCodeIndex = this.templateCaCodeGridData.length - 1;
         this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
@@ -321,7 +321,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     deleteCaCode() {
         let params = {
             "caTaskPlanTemplateLowPk": this.selectedCaCode.caTaskPlanTemplateLowPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+            "businessUnit":            this.selectedCaCode.businessUnit
         };
         this.dataService.deleteCaCodeTemplateData(params).then(data => {
             if (data.data.message) {
@@ -354,18 +355,18 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         let data = [];
         let param = {
             "caTaskPlanTemplateLowPk": this.selectedCaCode.caTaskPlanTemplateLowPk,
-            "correctCode": this.selectedCaCode.correctCode ? this.selectedCaCode.correctCode.toUpperCase() : null,
-            "businessUnit": this.selectedCaCode.businessUnit,
-            "correctLongDesc": this.selectedCaCode.correctLongDesc ? this.selectedCaCode.correctLongDesc : null,
-            "assignTo": this.selectedCaCode.assignTo ? this.selectedCaCode.assignTo : null,
-            "templateName": this.domain.selectedTemplateName.templateName,
-            "templateLlsn": this.selectedCaCode.templateLlsn ? this.selectedCaCode.templateLlsn : 0,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn,
-            "taskSequence": this.selectedCaCode.taskSequence ? this.selectedCaCode.taskSequence : 1,
-            "whoModified": this.userData.loginId,
-            "dateModified": this.getCurrentDate(),
-            "attachGrpTaskPlan": this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
-            "memoText": this.selectedCaCode.memoText ? this.selectedCaCode.memoText : null
+            "correctCode":             this.selectedCaCode.correctCode ? this.selectedCaCode.correctCode.toUpperCase() : null,
+            "businessUnit":            this.selectedCaCode.businessUnit,
+            "correctLongDesc":         this.selectedCaCode.correctLongDesc ? this.selectedCaCode.correctLongDesc : null,
+            "assignTo":                this.selectedCaCode.assignTo ? this.selectedCaCode.assignTo : null,
+            "templateName":            this.domain.selectedTemplateName.templateName,
+            "templateLlsn":            this.selectedCaCode.templateLlsn ? this.selectedCaCode.templateLlsn : 0,
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+            "taskSequence":            this.selectedCaCode.taskSequence ? this.selectedCaCode.taskSequence : 1,
+            "whoModified":             this.userData.loginId,
+            "dateModified":            this.getCurrentDate(),
+            "attachGrpTaskPlan":       this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
+            "memoText":                this.selectedCaCode.memoText ? this.selectedCaCode.memoText : null
         };
         data.push(param);
         if (!this.multiSelectCaCodeFindForm) {
@@ -404,7 +405,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": !this.domain.screenIsViewOnly,
         };
         gridConfig.onContentReady = (e) => {
@@ -434,7 +435,6 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -455,8 +455,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 e.cancel = true;
             }
             self.selectedCaCodeCopy = angular.copy(self.selectedCaCode);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -490,8 +489,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_TASK_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_TASK_CODE
                         },
                     ];
                 }
@@ -499,10 +498,10 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         };
 
         gridConfig.onRowUpdating = (e) => {
-            if(e.oldData.correctCode !== e.newData.correctCode) {
+            if (e.oldData.correctCode !== e.newData.correctCode) {
                 e.newData.correctCode = e.newData.correctCode.toUpperCase();
             }
-        }
+        };
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
@@ -519,7 +518,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         gridConfig.stateStoring = initGridStateStoring(self, self.caTaskPlanTemplateResultListGridContainer, self.caTaskPlanTemplateResultListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.caTaskPlanTemplateResultListGridContainer, self.caTaskPlanTemplateResultListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
 
         return gridConfig;
     }
@@ -555,18 +554,17 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.LocationGridkey.correctCode = data.correctCode;
             this.LocationGridkey.correctLongDesc = data.correctLongDesc;
             this.LocationGridkey.taskSequence = 1;
-//            this.LocationGridkey.skillLevel = data.skillLevel;
-//            this.LocationGridkey.preventPriorTaskEditSeq = data.preventPriorTaskEditSeq;
-//            this.LocationGridkey.taskPlanType = data.taskPlanType;
+            //            this.LocationGridkey.skillLevel = data.skillLevel;
+            //            this.LocationGridkey.preventPriorTaskEditSeq = data.preventPriorTaskEditSeq;
+            //            this.LocationGridkey.taskPlanType = data.taskPlanType;
             this.LocationGridkey.whoModified = data.whoModified;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data.businessUnit;
             this.domain.caCodeDataEdited = true;
             this.templateNameNewRecord = true;
         }
-
     }
-    
+
     caCodeFindFormGridMutipleClickOK(data) {
         angular.element('#caCodeQuery').modal('hide');
         if (this.multiSelectCaCodeFindForm) {
@@ -581,7 +579,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
         let params = {
             "taskPlanTemplateLowerData": [],
-            "templateName": null
+            "templateName":              null,
+            "businessUnit":              this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
             // var exists = false;
@@ -600,20 +599,20 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             // if (!exists) {
             var taskPlanCaCodeTemplateLower = {
                 "caTaskPlanTemplateLowPk": data[i].caTaskPlanTemplateLowPk ? data[i].caTaskPlanTemplateLowPk : 0,
-                "templateName": this.domain.selectedTemplateName.templateName,
-                "templateLlsn": data[i].templateLlsn ? data[i].templateLlsn : 0,
-                "templateUlsn": this.domain.selectedTemplateName.templateUlsn,
-                "correctCode": data[i].correctCode,
-                "correctLongDesc": data[i].correctLongDesc,
-                "taskSequence": data[i].taskSequence ? data[i].taskSequence : 1,
+                "templateName":            this.domain.selectedTemplateName.templateName,
+                "templateLlsn":            data[i].templateLlsn ? data[i].templateLlsn : 0,
+                "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+                "correctCode":             data[i].correctCode,
+                "correctLongDesc":         data[i].correctLongDesc,
+                "taskSequence":            data[i].taskSequence ? data[i].taskSequence : 1,
                 // "preventPriorTaskEditSeq": "N",
                 // "taskPlanType": "B",
-                "whoModified": this.userData.loginId,
-                "dateModified": this.getCurrentDate(),
-                "businessUnit": data[i].businessUnit,
-                "assignTo": data[i].assignTo,
-                "attachGrpTaskPlan": data[i].attachGrpTaskPlan,
-                "memoText": data[i].memoText
+                "whoModified":             this.userData.loginId,
+                "dateModified":            this.getCurrentDate(),
+                "businessUnit":            data[i].businessUnit,
+                "assignTo":                data[i].assignTo,
+                "attachGrpTaskPlan":       data[i].attachGrpTaskPlan,
+                "memoText":                data[i].memoText
             };
             params.taskPlanTemplateLowerData.push(taskPlanCaCodeTemplateLower);
             // if (this.oldRecord) {
@@ -660,7 +659,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     getCaCodeNotesData(data) {
-        if(data) {
+        if (data) {
             this.caCodeAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
             this.caCodeNotes = data.memoText;
         } else {
@@ -668,7 +667,6 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.caCodeNotes = '';
         }
         this.currunCaCodeNotesCopy = angular.copy(this.caCodeNotes);
-
     }
 
     updateText() {
@@ -688,7 +686,6 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.selectedCaCode.attachGrpTaskPlan = grp;
         this.domain.caCodeDataEdited = true;
     }
-
 }
 
 export default caTaskPlanTemplateResultController;

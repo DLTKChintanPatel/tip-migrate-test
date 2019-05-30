@@ -1,8 +1,8 @@
-// LINT_TAG 70B4E52625B8A26DCA0FB59BDD58111E36F788D2C8C689A3E22DDAB9007082B7
+// LINT_TAG 90B72D39E62D1066EC10F46C9BE5F8EF4FDAC47030D401F61DC03252AF6D1A5E
 'use strict';
 import $log from 'hlog';
 import dmEscalationController from '../dmEscalation.controller';
-import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmEscalationResultController extends dmEscalationController {
     constructor(dmEscalationResultService, dataService, $state, dmescalationdomain, $stateParams, $q, $scope, $location, $timeout, dmescalationservice, messageDialogBoxService) {
@@ -29,8 +29,8 @@ class dmEscalationResultController extends dmEscalationController {
 
     saveRecord() {
         let params = {
-            dmDocument: this.convertDateToString(this.record),
-            businessUnit: this.userData.businessUnit
+            "dmDocument":   this.convertDateToString(this.record),
+            "businessUnit": this.userData.businessUnit
         };
         this.dmEscalationResultService.updateRecord(params).then(data => {
             if (data.message) {
@@ -67,7 +67,9 @@ class dmEscalationResultController extends dmEscalationController {
     }
 
     findEscalationId() {
-        openPersonApprovalGroupModal(this, "DM_ESC", false, false);
+        if (!this.fieldReadOnly()) {
+            openPersonApprovalGroupModal(this, "DM_ESC", false, false);
+        }
     }
 
     approvalGroupFindFormGridClickOK(newApprover) {
