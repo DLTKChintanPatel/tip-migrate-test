@@ -1,4 +1,4 @@
-// LINT_TAG 58BBCDB2A9F764EDCF83941FF58D0CF25211879152898508628282D4D56D0A89
+// LINT_TAG 7785D4B5BA6ABDE4AFAD2AA9493AE9C7916B7BAE698E3D9608A2DAC99009CBC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,23 @@ public class InterfaceAgentOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    // Purge successful record older than <Number> days
+    @JsonProperty("noOfDays")
+    public Integer noOfDays;
+    
+    // If weekly then the value will be either of {"", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun"}
+    @JsonProperty("ScheduleDay")
+    public String scheduleDay;
+    
+    // If monthly then the value will between 1 to 28
+    @JsonProperty("ScheduleDate")
+    public Integer scheduleDate;
+    
+    // If monthly, weekly or daily then the vlaue will indicate the time for scheduling which is a string of format "HH:mm"
+    // eg: 23:31, 14:2 (not 14:02)
+    @JsonProperty("ScheduleTime")
+    public String scheduleTime;
 
     public InterfaceAgentOptions() {
     }

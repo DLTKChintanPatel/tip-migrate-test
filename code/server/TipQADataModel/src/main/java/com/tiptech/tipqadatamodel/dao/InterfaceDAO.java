@@ -1,4 +1,4 @@
-// LINT_TAG 2F85C9F8A7C33EAD429C568834D43F87EA441B89C610CF876A8FB64D5B29E539
+// LINT_TAG 330EFCB0C30980FC813066D8D95F363688CD2CA54C66FCA676C8FB13C1F41857
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -267,6 +268,27 @@ public class InterfaceDAO {
 
         return response;
     }
+
+    public AgentInfoDTO getAgentsInfoByStatusPk(long pk) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where AGENT_STATUS_PK = :agentStatusPk ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("agentStatusPk", pk);
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response == null || response.isEmpty() ? null : response.get(0);
+    }
     
     public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent) throws SQLException, IOException {
         StringBuilder sql = new StringBuilder(1024);
@@ -398,6 +420,23 @@ public class InterfaceDAO {
                 throw e;
             }
         }
+    }
+    
+    public boolean updateAgentOptions(long optionPk, String optionString, Date dateRevised, String revisedBy) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" UPDATE G_AGENT_OPTIONS "
+                + " SET AGENT_OPTIONS = :optionString, "
+                + " REVISED_BY = :revisedBy, "
+                + " DATE_REVISED = :dateRevised ");
+        sb.append("	WHERE (AGENT_OPTIONS_PK = :optionPk)  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("optionPk", optionPk);
+        query.setParameter("optionString", optionString);
+        query.setParameter("dateRevised", dateRevised);
+        query.setParameter("revisedBy", revisedBy);
+        query.executeUpdate();
+        return true;
     }
 
 }
