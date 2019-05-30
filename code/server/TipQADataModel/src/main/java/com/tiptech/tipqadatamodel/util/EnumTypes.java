@@ -1,5 +1,9 @@
-// LINT_TAG 7AB289202912FD8994F8941978A4F820FBB28C00552A28A8C188CB0B59A0E161
+// LINT_TAG 97FE521DF39F888D98589413A9CB1B342F952A6E6F824F492F05BE0AB970E934
 package com.tiptech.tipqadatamodel.util;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class EnumTypes {
     
@@ -128,7 +132,7 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    }
+    };
               
     public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {
         RECEIVE,
@@ -196,7 +200,7 @@ public final class EnumTypes {
 
             return isSupported;
         }
-    }
+    };
 
     public static enum INFO_DRILLDOWN_TYPE {
         ASSIGNTO(0),
@@ -252,8 +256,132 @@ public final class EnumTypes {
         public char getValue() {
             return value;
         }
+    };
+    
+    public static enum MRP_TYPE {
+        DELTEK ("DELTEK"),
+        INFOR ("INFOR"),
+        MANUGISTICS ("MANU"),
+        ORACLE ("ORACLE"),
+        SAP ("SAP"),
+        TIPQA ("TIPQA");
+
+        private final String value;
+        private MRP_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
         
+        //public MRP_TYPE getType(String value) {
+        //    return this;
+        //}
+    };
+    
+    public static enum INTERFACE_TYPE {
+        DELTEKTOQA ("DELTEKTOQA"),
+        QATODELTEK ("QATODELTEK"),
+        INFORTOQA ("INFORTOQA"),
+        QATOINFOR ("QATOINFOR"),
+        QAVALIDATION ("QAVALIDATION"),    //Infor To QA
+        QATRANSACTION ("QATRANSACTION"),  //QA To Infor
+        ORACETOQA ("ORACLETOQA"),
+        QATOORACLE ("QATOORACLE"),
+        SAPTOQA ("SAPTPQA"),
+        QATOSAP ("QATOSAP"),
+        HOSTTOQA ("HOSTTOQA"),
+        QATOHOST ("QATOHOST");
+
+        private final String value;
+        private INTERFACE_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+        //public MRP_TYPE getType(String value) {
+        //    return this;
+        //}
+    };
+    
+    public static enum MRP_ORACLE_VERSION {
+        V11 ("V11.0"),
+        R12 ("R12"),
+        R1225 ("R12.2.5");
+
+        private final String value;
+        private MRP_ORACLE_VERSION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT {
+        ASL ("ASL"),
+        BOM ("BOM"),
+        COMMODITY ("Commodity"),
+        CONTRACT ("Contract"),
+        CUSTOMER ("Customer"),
+        ITEM_MASTER ("ItemMaster"),
+        PO_LINE ("POLine"),
+        RECEIVER ("Receiver"),
+        REPAIR_ORDER ("RepairOrder"),
+        ROUTING ("Routing"),
+        SN_ASSIGN ("SNAssign"),
+        VENDOR ("Vendor"),
+        WORK_ORDER ("WorkOrder"),
+        ASL_OUT ("ASLOut"),
+        RCEIVER_OUT ("ReceiverOut");
+
+        private final String value;
+
+        private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;
+
+        private BACKGROUND_AGENT(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, BACKGROUND_AGENT> map = new ConcurrentHashMap<String, BACKGROUND_AGENT>();
+            for (BACKGROUND_AGENT instance : BACKGROUND_AGENT.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_LOG_LEVEL {
+        FATAL (1),
+        EXCEPTION (2),
+        ERROR (3),
+        WARNING (4),
+        DETAIL (5),
+        DEBUG (6);
+
+        private final int value;
+        private BACKGROUND_AGENT_LOG_LEVEL(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
     
     
-}
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F72875350ABAA5E3FF8D37762744740BDBA4635E38C010F10D089932B4F8B97E
+// LINT_TAG 60BD6BA6CE175717E913F21C40F232064CCF018984FFA6777C24B331F4213444
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -345,6 +345,15 @@ public class DateUtils {
         return daysWithoutSunday - fromWeek + toWeek;
     }
     
+    //Add or subtract seconds to a Date. Add (+)seconds, Subtract (-)seconds
+    public static Date addOrSubtractSeconds(Date date, int seconds) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.SECOND, seconds);
+        Date result = cal.getTime();
+        return result;        
+    }
+    
     //Add or subtract months to a Date. Add (+)months, Subtract (-)months
     public static Date addOrSubtractMonths(Date date, int months) {
         Calendar cal = Calendar.getInstance();
@@ -354,7 +363,7 @@ public class DateUtils {
         return result;        
     }
     
-    //Add or subtract months to a Date. Add (+)months, Subtract (-)months
+    //Add or subtract weeks to a Date. Add (+)weeks, Subtract (-)weeks
     public static Date addOrSubtractWeeks(Date date, int weeks) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);

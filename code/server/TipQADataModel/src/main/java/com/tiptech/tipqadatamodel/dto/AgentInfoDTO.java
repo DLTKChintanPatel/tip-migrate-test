@@ -1,4 +1,4 @@
-// LINT_TAG 63184174CA79B262A9CDCFB6D2E0DF5154A95AC188C91B451F66198E189BA145
+// LINT_TAG 3189DFEA73589203B696AE879E339D88753D2279189AB9517A2415D68856ECFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,7 +74,7 @@ public class AgentInfoDTO {
     private <T> T jsonToTypeOptions(Class<T> classType, Object obj) throws IOException, SQLException {
         T response = null;
         if (!isNull(obj)) {
-            System.out.println(clobToString(obj));
+            //System.out.println(clobToString(obj));
             ObjectMapper mapper = new ObjectMapper();
             response = mapper.readValue(clobToString(obj), classType);
         }

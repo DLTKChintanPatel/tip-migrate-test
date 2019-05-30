@@ -1,4 +1,4 @@
-// LINT_TAG B432C6F6CECFFC5007BD919014FAB0C9887E950BA4E44867634B0B12C20673DA
+// LINT_TAG 3912CA28635442AC807BF80894CF12807015C88783C02AAE4C1DFC91EA6981CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-//import com.fasterxml.jackson.annotation.JsonProperty;
-//import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.fasterxml.jackson.databind.PropertyNamingStrategy;
-//import com.fasterxml.jackson.databind.cfg.MapperConfig;
-//import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
@@ -34,6 +29,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.Callable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,16 +96,15 @@ public class InterfaceService {
         return interfaceDAO.getInterfaceProfileBu(businessUnit);
     }
     
-    private static Connection getDbConnection(DbConnectionRequestDTO request) throws Exception {
+    public static Connection getDbConnection(String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
         Connection conn = null;
-        String dbConnUrl = request.getDbConnUrl(); 
         Boolean foundDriver = false;
         try {
-            if (request.getDbConnUrl().toLowerCase().contains("oracle")) {
+            if (dbConnUrl.toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
             }
-            else if (request.getDbConnUrl().toLowerCase().contains("sqlserver")) {
+            else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
             }
@@ -117,7 +112,7 @@ public class InterfaceService {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
-                conn = DriverManager.getConnection(dbConnUrl, request.getSchemaName(), request.getSchemaPassword());
+                conn = DriverManager.getConnection(dbConnUrl, schemaName, schemaPassword);
             }
         }
         catch (ClassNotFoundException | SQLException e) {
@@ -133,7 +128,7 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         Connection connection = null;
         try {
-            connection = getDbConnection(request);
+            connection = getDbConnection(request.getDbConnUrl(), request.getSchemaName(), request.getSchemaPassword());
             if (connection.isValid(0)) {
                 response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -162,6 +157,59 @@ public class InterfaceService {
         
         List<AgentLogDTO> agentLogs = interfaceDAO.getAgentLog(businessUnit, serviceType, processType, agentType);
         response.setAgentLogList(agentLogs);
+        
+        return response;
+    }
+    
+    public long pushAgentLog(AgentLogDTO agentLogDTO, boolean insertOnlyDetail) throws SQLException, IOException {
+        //return interfaceDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
+        
+        return new Callable() {
+            long response = 0L; 
+            public long callable() {
+                try {
+                    response = interfaceDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
+                }
+                catch (Exception e) {
+                    logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
+                    e.printStackTrace();
+                }
+                return response;
+            }
+
+            @Override
+            public Object call() throws Exception {
+                throw new Exception("Exception Occured in pushAgentLog");
+            }
+        }.callable();
+        
+    }
+    
+    public long pushAgentLogHeader(AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {
+            
+        long response = 0L;
+        AgentLogDTO agentLogDTO = new AgentLogDTO(agentInfo.getMrpType(), 
+                agentInfo.getInterfaceType(), agentInfo.getAgentType(), 
+                agentInfo.getBusinessUnit(), logLevel.getValue(), logTrace);
+        
+        if (!Objects.isNull(agentLogDTO)) {
+            response = pushAgentLog(agentLogDTO, false);
+        }
+        
+        return response;
+    }
+    
+    public long pushAgentLogDetail(long logId, AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {
+            
+        long response = 0L;
+        
+        if (logId > 0L) {
+            AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace); 
+            if (!Objects.isNull(agentLogDTO)) {
+                agentLogDTO.setLogId(logId);
+                response = pushAgentLog(agentLogDTO, true);
+            }    
+        }
         
         return response;
     }

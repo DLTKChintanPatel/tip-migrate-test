@@ -1,4 +1,4 @@
-// LINT_TAG A8DA33F7A657C5E09E6653CDEFF698753E7994389C7AFE512372EA68002A9D20
+// LINT_TAG 6E57DE718AA3746B68898CAA4EE47DE659F61A09A0815C3A31EA83B5F9475D81
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3828,6 +3828,7 @@ public class NonconformanceService {
                 boolean phyAcct = isPhysicalAccountabilityOk(aNonconformance, ncTypeHistObj);
                 if ( clsOpen && (phyAcct || (!phyAcct && req.getUserAcceptedAllWarnings()))) {
                     insertDataInIntermediateStatses(aNonconformance, true);
+                    this.updateGWorkOrderOperationsSteps(aNonconformance);
                     aNonconformance.setNcStatus("CLS");
                     aNonconformance.setNextEscDate(null);
                     aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
