@@ -1,4 +1,4 @@
-// LINT_TAG 11AB09EF345D582E696DCEF5DC9627790091BCD2E893D90B149D8109C8145DB9
+// LINT_TAG 1F06A18F4B1495CD7AA573AAEB92D2811EA79884CC03239497371E43A48D1D0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -453,7 +453,7 @@ public class GInspSkillLevelDAO {
             GInspSkillLevelAudit gInspSkillLevelAudit = new GInspSkillLevelAudit();
             org.springframework.beans.BeanUtils.copyProperties(gInspSkillLevel, gInspSkillLevelAudit);
             gInspSkillLevelAudit.setGInspSkillLevelAuditPk(0);
-//            session.save(gInspSkillLevelAudit);
+            session.save(gInspSkillLevelAudit);
 
             session.flush();
             transaction.commit();
