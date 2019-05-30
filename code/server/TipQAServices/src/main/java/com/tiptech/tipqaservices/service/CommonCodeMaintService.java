@@ -3544,8 +3544,10 @@ public class CommonCodeMaintService {
             response.setGtCalRecord(gtCalRecord);
         }
         //get existing tool criteria
-        response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
-        
+        if(req.getGtsn() != null) {
+            response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
+        }
+       
         return response;
     }
     
