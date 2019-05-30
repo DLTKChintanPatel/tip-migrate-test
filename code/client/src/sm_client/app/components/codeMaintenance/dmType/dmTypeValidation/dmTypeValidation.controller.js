@@ -1,26 +1,26 @@
-// LINT_TAG FFDA3DE8835A26EE19CD506EC9D2241B25FD780836D76D7AD167164278D9A557
+// LINT_TAG 584504B30799F6A235696B4C5D71954DEDCB8EF27BADB1ED535E56FB1A3E78DA
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 
 class dmTypeValidationController extends dmTypeController {
-    constructor(dmTypeValidationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
+    constructor(dmTypeValidationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
         super('dmTypeValidation', dataService, dmtypedomain, dmTypeValidationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = dmtypedomain;
         this.dmTypeValidationService = dmTypeValidationService;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
-        this.partNumTypes = ['O','L','V'];
-        this.priorityRatingTypes = ['O','L','V'];
-        this.codeTypes = ['O','L','V','N'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
+        this.partNumTypes = [ 'O', 'L', 'V' ];
+        this.priorityRatingTypes = [ 'O', 'D',  ];
+        this.codeTypes = [ 'O', 'L', 'V', 'N' ];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -48,9 +48,9 @@ class dmTypeValidationController extends dmTypeController {
     manageScreenAccess() {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly
+            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 
@@ -81,7 +81,7 @@ class dmTypeValidationController extends dmTypeController {
         return doLogout;
     }
 
-    activateSprEdit(val){
+    activateSprEdit(val) {
         this.domain.setEditedNcType('activateSpr', val);
     }
 }

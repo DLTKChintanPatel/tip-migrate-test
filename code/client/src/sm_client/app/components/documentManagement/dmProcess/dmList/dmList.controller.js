@@ -1,4 +1,4 @@
-// LINT_TAG E7F1DE71D057B4D9E9B1D216DA28442E18827B2581C36F487035EC57E0EF83B9
+// LINT_TAG AAC23B826DF1750A6C0E718112255D20956FCAED75634A87FD1221ED430A4003
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -17,12 +17,12 @@ class dmListController extends dmProcessController {
         this.scope = $scope;
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
-            "queryType": 'DM',
-            "accessName": '',
-            "useDefault": true,
+            "queryType":    'DM',
+            "accessName":   '',
+            "useDefault":   true,
             "loadFunction": this.loadDmListGrid,
-            "autoLoad": this.autoload,
-            "ctx": this
+            "autoLoad":     this.autoload,
+            "ctx":          this
         };
 
         this.firstLoad = true;
@@ -60,8 +60,6 @@ class dmListController extends dmProcessController {
                 self.springlogout();
             }
         });
-
-
     }
 
     listGetGridConfig(self) {
@@ -84,10 +82,10 @@ class dmListController extends dmProcessController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit',
+            'editing.allowAdding':   'vm.gridcanedit',
         };
         gridConfig.selection = {
             "mode": 'single'
@@ -194,10 +192,10 @@ class dmListController extends dmProcessController {
             getToolBarConfig(e, self, self.dmListGridContainer, self.dmListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
                 "location": "after",
-                "widget": "dxButton",
-                "options": {
-                    "hint": self.vari[0].REFRESH,
-                    "icon": "refresh",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
                     "onClick": () => {
                         self.refreshData();
                     }
@@ -212,10 +210,10 @@ class dmListController extends dmProcessController {
 
     ourInitGridStateStoring(gridContainer, genericConfigName) {
         let config = {
-            "enabled": true,
+            "enabled":       true,
             "savingTimeout": 5000,
-            "type": 'custom',
-            "customLoad": () => {
+            "type":          'custom',
+            "customLoad":    () => {
                 return this.dataService.getGridLayout(this.getUser(), genericConfigName, null);
             },
             "customSave": (e) => {
@@ -246,14 +244,14 @@ class dmListController extends dmProcessController {
                         self.dmListGridData = data.data.resultList ? data.data.resultList : [];
                         self.pivotGridConfig = updatePivotGridConfig(self.dmListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
-                            "store": self.dmListGridData,
+                            "store":    self.dmListGridData,
                             "paginate": false
                         });
                         self.domain.dmResults = data.data.resultList;
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
-                        if(data.data.resultList && data.data.resultList.length == 1) {
+                        if (data.data.resultList && data.data.resultList.length == 1) {
                             //this.listGridSelect(data.data.resultList[0]);
                         }
                     }
@@ -262,7 +260,6 @@ class dmListController extends dmProcessController {
         }
     }
 
-    
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.dmListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
@@ -283,15 +280,15 @@ class dmListController extends dmProcessController {
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM - unless no dmsn then bypass because its either creating or just naving tabs
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -299,7 +296,7 @@ class dmListController extends dmProcessController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -322,7 +319,6 @@ class dmListController extends dmProcessController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -330,13 +326,12 @@ class dmListController extends dmProcessController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
     }
-   
 }
 
 export default dmListController;

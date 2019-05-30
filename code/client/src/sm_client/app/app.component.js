@@ -1,3 +1,4 @@
+// LINT_TAG E286F27358009D3FA983529608ACC73014BC91D17FF96975EA1EDC24CC7D4C4B
 'use strict';
 
 import template from './app.html!text';
@@ -8,14 +9,14 @@ import './app.css!';
 import controller from './app.controller';
 
 let appComponent = function() {
-	return {
+    return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default appComponent;

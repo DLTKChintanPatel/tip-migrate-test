@@ -1,10 +1,10 @@
-// LINT_TAG 4324F4627DB83669F022F0E213D0B55C0F92E25EA6C8C773AAB88074D17F27BF
+// LINT_TAG DF04E9A66391FEA2B6A946E2A94A1A465454C910C05BA05B04249B8E10662452
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 
 class dmTypeEscalationController extends dmTypeController {
-    constructor(dmTypeEscalationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
+    constructor(dmTypeEscalationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
         super('dmTypeEscalation', dataService, dmtypedomain, dmTypeEscalationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -14,9 +14,9 @@ class dmTypeEscalationController extends dmTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
-        
+
         let self = this;
-                
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -44,9 +44,9 @@ class dmTypeEscalationController extends dmTypeController {
     manageScreenAccess() {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly
+            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 

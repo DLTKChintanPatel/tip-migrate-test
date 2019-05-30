@@ -1,4 +1,4 @@
-// LINT_TAG 85376814482137A02683ECF8A53FE266F3BFB729EAEC57E8CF132C419E657E35
+// LINT_TAG E83D32A648E505242DD3A157C553EB865899CDC05B70337D13E0CEEE8E02DBC6
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -81,7 +81,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
     loadBusinessUnitData() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
-        this.tmBusinessUnitListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
+        this.tmBusinessUnitListData = angular.copy(this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.tmpersonnelJobDTO : []);
         this.originalTmBusinessUnitListData = angular.copy( this.tmBusinessUnitListData );
         this.convertDate(this.record);
     }

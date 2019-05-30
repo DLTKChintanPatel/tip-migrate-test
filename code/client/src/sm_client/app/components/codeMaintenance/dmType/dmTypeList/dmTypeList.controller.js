@@ -1,20 +1,19 @@
-// LINT_TAG 300F3C0CAF3E39830799A1B99F4F99EB12FFC5E751EE504E335FBDCE753FB650
+// LINT_TAG CC9901DAA69F3FE70FB6C209283F15BF00C8023F23119953A5ECFB72130B756A
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
-
 class dmTypeListController extends dmTypeController {
-    constructor(dmTypeListService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
+    constructor(dmTypeListService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
         super('dmTypeList', dataService, dmtypedomain, dmTypeListService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.dmTypeListService = dmTypeListService;
         this.$state = $state;
 
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
@@ -23,9 +22,9 @@ class dmTypeListController extends dmTypeController {
         this.getDMTypeList();
 
         let self1 = this;
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-        })
+        });
         // this.mapSource = new DevExpress.data.DataSource({
         //     store: this.domain.dmTypeListGridData,
         //     paginate: false
@@ -34,7 +33,7 @@ class dmTypeListController extends dmTypeController {
 
     getDMTypeList ( refresh ) {
         //Clear domain data
-        if(!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh){
+        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.$state.previousState.name.includes("app.dmtype") || refresh) {
             this.dmTypeListService.getDMTypeList()
                 .then( data => {
                     $log.info( 'Received: ', data );
@@ -46,8 +45,7 @@ class dmTypeListController extends dmTypeController {
                         this.domain.firstLoad = true;
                     }
                 } );
-        }
-        else{
+        } else {
             this.dmTypeListGridData = this.domain.dmTypeListGridData;
             this.domain.firstLoad = true;
             // this.mapSource = new DevExpress.data.DataSource({
@@ -58,7 +56,6 @@ class dmTypeListController extends dmTypeController {
     }
 
     getDmTypeListGridConfigs () {
-
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dmTypeListService.getDMTypeListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -69,7 +66,7 @@ class dmTypeListController extends dmTypeController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -78,10 +75,10 @@ class dmTypeListController extends dmTypeController {
 
                 let lastSelectedRow = this.domain.dmType;
                 //let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.setDMType(rowData);
                         this.formatDate();
@@ -104,12 +101,11 @@ class dmTypeListController extends dmTypeController {
             this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
             this.domain.dmTypeOriginal = angular.copy(this.domain.dmType);
             this.formatDate();
-            if(gridDoubleClick(e)) {
-                this.$state.go("app.dmtype.dmtypeactivation");  
+            if (gridDoubleClick(e)) {
+                this.$state.go("app.dmtype.dmtypeactivation");
             }
         };
         return gridConfig;
-
     }
 
     changeSelectedRow() {
@@ -119,19 +115,18 @@ class dmTypeListController extends dmTypeController {
         this.isDMTypeModuleViewOnly();
     }
 
-    getDispositionCodes(){
+    getDispositionCodes() {
         let defer = $.Deferred();
-        if(this.domain.dmType && this.domain.dmType.typeCode){
+        if (this.domain.dmType && this.domain.dmType.typeCode) {
             let params = {
-                dmType: this.domain.dmType.typeCode,
-                businessUnit: this.domain.dmType.businessUnit
-            }
+                "dmType":       this.domain.dmType.typeCode,
+                "businessUnit": this.domain.dmType.businessUnit
+            };
             this.dataService.getDispositionCodeListForDMType(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element( "#dmtypelistWarningMess" ).modal( "show" );
-                }
-                else{
+                } else {
                     this.domain.dispositionCodeList = data.data.gDMTypeToDispCodeList ? data.data.gDMTypeToDispCodeList : (data.data.gDispCodes ? data.data.gDispCodes : []);
                 }
                 defer.resolve([]);
@@ -139,7 +134,6 @@ class dmTypeListController extends dmTypeController {
         }
         return defer.promise();
     }
-
 }
 
 export default dmTypeListController;

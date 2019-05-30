@@ -1,4 +1,4 @@
-// LINT_TAG BAB439267D43133E172E0E7506EDE4499148D8F88326C10C7A55F70E8772325B
+// LINT_TAG 4CBF0F374B4C12303DDA22E638E47F347B265CC17B391A2CA9CE4A9B46F72CF5
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -232,7 +232,7 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     navToQueryTab() {
-        this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterquery');
+        this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
     }
 
     navToFormViewTab() {
