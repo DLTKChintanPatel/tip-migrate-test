@@ -1,4 +1,4 @@
-// LINT_TAG 7FD58E14C8272F71BB489D5F7FC8B41260535F52B785DAD76277297C0129F478
+// LINT_TAG CBF4696DCEE84F62E0C6749F1C9184951CD1FCBB68923C5FF129F93DCFACD6D8
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1042,22 +1042,24 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
             this.unassigned = [];
+            this.twoPaneDone();
+        } else {
+            let lrparams = {
+                "title":        this.vari[0].Allocated_SN_FROM_WO,
+                "itemOneTitle": this.vari[0].PART_NUMBER,
+                "itemOne":      this.ncRecord.ncPn,
+                "itemTwoTitle": this.vari[0].WORK_ORDER,
+                "itemTwo":      this.ncRecord.workOrder,
+                "leftTitle":    this.vari[0].UNASSIGNED,
+                "leftItems":    this.unassigned,
+                "rightTitle":   this.vari[0].ASSIGNED,
+                "rightItems":   this.assigned,
+                "minLeft":      minLeft,
+                "minRight":     minRight
+            };
+            openTwoPaneForm(this, lrparams);
+            angular.element("#twoPaneForm").modal("show");
         }
-        let lrparams = {
-            "title":        this.vari[0].Allocated_SN_FROM_WO,
-            "itemOneTitle": this.vari[0].PART_NUMBER,
-            "itemOne":      this.ncRecord.ncPn,
-            "itemTwoTitle": this.vari[0].WORK_ORDER,
-            "itemTwo":      this.ncRecord.workOrder,
-            "leftTitle":    this.vari[0].UNASSIGNED,
-            "leftItems":    this.unassigned,
-            "rightTitle":   this.vari[0].ASSIGNED,
-            "rightItems":   this.assigned,
-            "minLeft":      minLeft,
-            "minRight":     minRight
-        };
-        openTwoPaneForm(this, lrparams);
-        angular.element("#twoPaneForm").modal("show");
     }
 
     tracebilityModal() {
@@ -4810,6 +4812,8 @@ class NcIdentificationController extends NonconformanceController {
                             this.traceGridData.splice(elementIndex, 1);
                             this.assignGridDataIndexMap.push(this.traceGridDataIndexMap[elementIndex]);
                             this.traceGridDataIndexMap.splice(elementIndex, 1);
+                            angular.element("#allocateDeallocateTraceableModal").modal("hide");
+                            this.saveAllocateDeallocateTraceable();
                         }
                     }
                 }
