@@ -10,6 +10,10 @@
 
 */
 
+alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE date;
+alter table G_COMM_CODE add HOST_MRP_TYPE varchar2(20 char);
+alter table G_COMM_CODE add HOST_ORGANIZATION varchar2(10 char);
+
 create table G_AGENT_LOG_HEADER (
   LOG_ID number(10,0) not null,
   SERVICE_TYPE varchar2(20 char) not null,
@@ -51,7 +55,3 @@ alter table STG_COMM_CODE add constraint STG_COMM_CODE_PK primary key (COMM_CODE
 CREATE SEQUENCE STG_COMM_CODE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20;
 
 create or replace TRIGGER STG_COMM_CODE_TRG BEFORE INSERT ON STG_COMM_CODE FOR EACH ROW WHEN ((NEW.COMM_CODE_ID IS NULL) OR (NEW.COMM_CODE_ID = 0)) BEGIN :NEW.COMM_CODE_ID := STG_COMM_CODE_SEQ.NEXTVAL; END;
-
-alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE date;
-alter table G_COMM_CODE add HOST_MRP_TYPE varchar2(20 char);
-alter table G_COMM_CODE add HOST_ORGANIZATION varchar2(10 char);

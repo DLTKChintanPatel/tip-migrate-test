@@ -1,4 +1,4 @@
-// LINT_TAG 10977CB8F9BE53806F83E0201762AF8C5AB738853DEBB56C6278BE46B65F277F
+// LINT_TAG 181E59337BCE2754DE4C1D6CB706C5B457B9D927A104F846B598B71E6962741
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
@@ -192,6 +194,22 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AgentInfoListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/saveAgentsInfo", method = RequestMethod.PUT)
+    public @ResponseBody
+    UpdateAgentStatusViewResponseDTO saveAgentsInfo(@RequestBody UpdateAgentStatusViewRequestDTO request) {
+        UpdateAgentStatusViewResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.saveAgentsInfo(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UpdateAgentStatusViewResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
