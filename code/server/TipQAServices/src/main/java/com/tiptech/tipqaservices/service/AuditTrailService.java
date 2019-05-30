@@ -1,4 +1,4 @@
-// LINT_TAG A37569A23F446EB4FEB7D1BB088DA1E81A8C69D211C5E22FA3B4A2808220619F
+// LINT_TAG E9DBFA4E464992AB5EA65D31665BABFE1DBEC2C7E509BD90A7406D53F6EE9859
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtStdUsedHist;
@@ -169,6 +170,7 @@ public class AuditTrailService {
         
         //DM  audit trail config
         Map dmChildDocsHistTables = new LinkedHashMap();
+        dmChildDocsHistTables.put( DmDocumentHist.class, "dmsn" );
         dmChildDocsHistTables.put( DmChildDocsHist.class, "dmsn" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.DM.toString(), dmChildDocsHistTables);
         
