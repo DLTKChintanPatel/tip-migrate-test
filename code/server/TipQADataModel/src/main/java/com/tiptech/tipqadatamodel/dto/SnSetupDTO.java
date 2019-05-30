@@ -1,4 +1,4 @@
-// LINT_TAG 92A1F9DBD8F705F1C8EED5F36291857C812871B94D1AB5B93EAED46512B36D3
+// LINT_TAG F0D2D5BEFBCDDE625D40F398A94D4939AB26087E24A074F8B14D6127B2F7551A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,6 +157,7 @@ public class SnSetupDTO {
     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
+    private String inventoryItemNumberValidate;
 
     // not in any table
     private String isActive = "F";
@@ -180,6 +181,14 @@ public class SnSetupDTO {
 
     public void setSnsetupSn(long snsetupSn) {
         this.snsetupSn = snsetupSn;
+    }
+
+    public void setInventoryItemNumberValidate(String inventoryItemNumberValidate) {
+        this.inventoryItemNumberValidate = inventoryItemNumberValidate;
+    }
+
+    public String getInventoryItemNumberValidate() {
+        return inventoryItemNumberValidate;
     }
 
     public Date getRevisionDate() {

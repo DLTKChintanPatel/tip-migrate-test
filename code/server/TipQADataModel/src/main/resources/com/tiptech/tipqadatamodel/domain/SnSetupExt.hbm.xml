@@ -32,5 +32,8 @@
         <property name="evlNonroutSpcFailAsExcept" type="string">
             <column length="1" name="EVL_NONROUT_SPC_FAIL_AS_EXCEPT" not-null="true" default="F"/>
         </property>
+        <property name="inventoryItemNumberValidate" type="string">
+            <column length="1" name="INVENTORY_ITEM_NUMBER_VALIDATE" not-null="true" default="O"/>
+        </property>
     </class>
 </hibernate-mapping>

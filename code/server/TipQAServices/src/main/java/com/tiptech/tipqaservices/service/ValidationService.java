@@ -1,4 +1,4 @@
-// LINT_TAG D7140B73A2C9EA376B6FA4F0B6891BEC5AC6EEAEBBA35494019C3AFBF475F18F
+// LINT_TAG 35B4DCF105867700BA4AE31C5CB75AF5591E3BCC27D7573C0B24F002B3700CC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
@@ -271,6 +273,8 @@ public class ValidationService {
 
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
+    
+    @Autowired TcmInventoryDAO tcmInventoryDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -340,6 +344,23 @@ public class ValidationService {
             }
         }
 
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateInventoryItemNumber(String inventoryItemNumber, String businessUnit, ValidationType validationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        
+        if(commonValidate(inventoryItemNumber, validationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            TcmInventory inventory = tcmInventoryDAO.getTCMInventory(businessUnits, inventoryItemNumber);
+            resultPair.isSuccessful = !isNull(inventory);
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(validationType, "Inventory Number", inventoryItemNumber);
+            }
+        }
+        
         return resultPair;
     }
 
@@ -1802,6 +1823,7 @@ public class ValidationService {
         String heatCode = requestDTO.getHeatCode();
         String receiverNumber = requestDTO.getReceiverNumber();
         String workOrder = requestDTO.getWorkOrder();
+        String inventoryItemNumber = requestDTO.getInventoryItemNumber();
         boolean isValidateLotCode = requestDTO.isValidateLotCode();
         boolean isValidateDateCode = requestDTO.isValidateDateCode();
         boolean isValidateTraceCode = requestDTO.isValidateTraceCode();
@@ -1821,6 +1843,7 @@ public class ValidationService {
             boolean isTraceCodeValid = !isValidateTraceCode;
             boolean isReceiverNumberValid = !isValidateReceiverNumber;
             boolean isWorkOrderValid = !isValidateWorkOrder;
+            boolean isInventoryValid = true;
 //            boolean hasError = false;
 
             StringBuilder debugMessage = new StringBuilder(300);
@@ -1844,6 +1867,7 @@ public class ValidationService {
             ValidationType snSetUpPartNumberValidationType = ValidationType.fromString(snSetup.getPnValidate());
             ValidationType receiverNumberValidationType = ValidationType.fromString(snSetup.getReceiverValidate());
             ValidationType workOrderValidationType = ValidationType.fromString(snSetup.getLowerWorkOrderValidate());
+            ValidationType inventoryValidationType = ValidationType.fromString(snSetup.getInventoryItemNumberValidate());
 
             debugMessage = new StringBuilder(300);
             debugMessage.append(" traceBySerialNumber = ").append(traceBySerialNumber);
@@ -1860,6 +1884,16 @@ public class ValidationService {
                     } else {
                         setValueinInvalidAndNotFoundFieldHashMaps("PN", notFoundFieldResultMap, requestDTO.getId());
                     }
+                }
+            }
+            
+            ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, businessUnit, inventoryValidationType);
+            isInventoryValid = inResultAndMessage.isIsSuccessful();
+            if(!isInventoryValid) {
+                if(inResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
+                    setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", invalidFieldResultMap, requestDTO.getId());
+                } else {
+                    setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", notFoundFieldResultMap, requestDTO.getId());
                 }
             }
 

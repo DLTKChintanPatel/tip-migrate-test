@@ -1,3 +1,4 @@
+// LINT_TAG CBBC2EE8859FF6EEB2758F1170FEA2993AF35226E4FFFDEC14F052D1A8EA6754
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -12,6 +13,7 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private String traceCode;
     private String heatCode;
     private String componentBomConfigID;
+    private String inventoryItemNumber;
     private boolean validateLotCode;
     private boolean validateDateCode;
     private boolean validateTraceCode;
@@ -20,6 +22,14 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private boolean validateWorkOrder;
 //    private boolean validateSerialNumber;
     private Integer id;
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
 
     public boolean isValidateLotCode() {
         return validateLotCode;

@@ -1,4 +1,4 @@
-// LINT_TAG 971199161C9E15B3A3876F3029218332AB158B5A1CE6EF3C45C97A1AD2713F7D
+// LINT_TAG B2786852D1DB3FFF5BECE271A497D7F9D1DC4EB62692E9443C35C41B8720A4F5
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -15,6 +15,7 @@ public class SnSetupExt {
     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
+    private String inventoryItemNumberValidate;
     // one-to-one
     private SnSetup snSetup;
 
@@ -26,6 +27,7 @@ public class SnSetupExt {
         this.showAllNonUniqTraceByRi = "F";
         this.showAllNonUniqTraceByIp = "F";
         this.showSerialSntestInspFail = "F";
+        this.inventoryItemNumberValidate = "0";
     }
 
     public long getSnSetupPk() {
@@ -34,6 +36,14 @@ public class SnSetupExt {
 
     public void setSnSetupPk(long snSetupPk) {
         this.snSetupPk = snSetupPk;
+    }
+
+    public void setInventoryItemNumberValidate(String inventoryItemNumberValidate) {
+        this.inventoryItemNumberValidate = inventoryItemNumberValidate;
+    }
+
+    public String getInventoryItemNumberValidate() {
+        return inventoryItemNumberValidate;
     }
 
     public String getAlwDvaprSerialAccept() {
