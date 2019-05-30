@@ -781,14 +781,14 @@ class tcDetailService {
                 "alignment":          'center',
                 "dataField":          'traceByInventoryItemNumber',
                 "dataType":           'boolean',
-                "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "allowEditing":       userCanEdit,
                 "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
-                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    var newValue = (value == true || value == 'T') ? 'T' : 'F';
                     this.defaultSetCellValue( rowData, newValue );
                 }
             }
@@ -2028,6 +2028,7 @@ class tcDetailService {
                             e.oldData.traceByLotCode = data.traceByLotCode;
                             e.oldData.traceByHeatCode = data.traceByHeatCode;
                             e.oldData.partDesc = data.partDesc;
+                            e.oldData.traceByInventoryItemNumber = data.traceByInventoryItemNumber;
                             d.resolve();
                         } else {
                             let errors = JSON.parse( data.invalidFieldMessage );

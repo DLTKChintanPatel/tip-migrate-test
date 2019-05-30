@@ -196,7 +196,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.traceByWorkOrder = "F";
         this.itemMasterRecord.traceByTraceCode = "F";
         this.itemMasterRecord.traceByUid = "F";
-        this.itemMasterRecord.traceByInventoryItemNumber = false;
+        this.itemMasterRecord.traceByInventoryItemNumber = "F";
         this.itemMasterRecord.shelfLife = 0;
         this.itemMasterRecord.itemType = "E";
         this.itemMasterRecord.appliesToFracas = "F";
