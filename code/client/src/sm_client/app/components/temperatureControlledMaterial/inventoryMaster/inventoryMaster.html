@@ -14,7 +14,7 @@
                         ng-click="vm.openChangeStatusPrompt()">
                     {{vm.vari[0].CHANGE_STATUS}}
                 </button>
-                <button class="btn btn-md bg-primary" type="button">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.downloadReport('Label')">
                     {{vm.vari[0].PRINT_LABEL}}
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i
