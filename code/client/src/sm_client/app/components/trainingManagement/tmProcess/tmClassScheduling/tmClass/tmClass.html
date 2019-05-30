@@ -3,9 +3,12 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
-                <div class="col-md-4 col-sm-10">
+                <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}">{{vm.vari[0].COURSE_ID}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                    <span ng-click="!vm.isScreenReadOnly() && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly>

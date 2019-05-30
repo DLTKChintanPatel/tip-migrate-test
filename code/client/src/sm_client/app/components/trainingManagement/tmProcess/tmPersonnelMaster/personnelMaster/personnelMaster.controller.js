@@ -1,9 +1,10 @@
-// LINT_TAG 6410AA1D6ED782E3C1E2F73B3E8C0262F5D80DBDD1A438A185DA3FEA0F147AAC
+// LINT_TAG 6D45EAEB7F5E1CAE0FFDFAC46E83AF33EE923D385372B5DB6F860EA336051C24
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 
 class PersonnelMasterController extends TmPersonnelMasterController {
     constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -88,6 +89,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
     loginIdValModified() {
         this.domain.loginIdModified = true;
+        this.domain.recordIsEdited();
     }
 
     openLoginIdFindFormModal() {
@@ -99,6 +101,18 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.record.loginid = rowData[0].loginId;
         // this.loginIdModified();
         this.domain.loginIdModified = true;
+        this.domain.recordIsEdited();
+    }
+
+    openWorkCenterFindFormModal() {
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(workCenterRec) {
+        if (workCenterRec) {
+            this.record.workCenter = workCenterRec.workCenter;
+            this.domain.recordIsEdited();
+        }
     }
 
     auditTrailBtnClicked() {

@@ -1,4 +1,4 @@
-// LINT_TAG E50504FFD730C9ECE357C134CD78ACBC4588D4313BD0A2C1741E7B06DEC2AA8F
+// LINT_TAG 2317F942CE6A990E96EF556BBD1A552CC9E6255DA573FB05E8E5E3E70211E9C
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2141,6 +2141,10 @@ class tcDetailService {
                     case "PN":
                         notFoundFields += " " + lang.PART_NUMBER;
                         notFoundFieldsArray.push( "PN" );
+                        break;
+                    case "SN":
+                        notFoundFields += lang.SERIAL_NUMBER;
+                        notFoundFieldsArray.push( "SERIAL_NUMBER" );
                         break;
                 }
             }, this );

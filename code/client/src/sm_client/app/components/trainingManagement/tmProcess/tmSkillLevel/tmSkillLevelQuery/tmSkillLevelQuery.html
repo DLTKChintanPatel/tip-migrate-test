@@ -39,34 +39,34 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row">
                             <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToAm" ></div> <label>{{vm.vari[0].AM_MODULE}} </label>
+                                <div id="amModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToAm" ></div> <label>{{vm.vari[0].AM_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToNc" ></div> <label>{{vm.vari[0].NC_MODULE}} </label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToCa" ></div> <label>{{vm.vari[0].CA_MODULE}} </label>
-                            </div>
-                            <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToRi" ></div> <label>{{vm.vari[0].RI_MODULE}} </label>
+                                <div id="ncModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToNc" ></div> <label>{{vm.vari[0].NC_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToGt" ></div> <label>{{vm.vari[0].GT_MODULE}} </label>
+                                <div id="caModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToCa" ></div> <label>{{vm.vari[0].CA_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToSn" ></div> <label>{{vm.vari[0].SN_MODULE}} </label>
+                                <div id="riModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToRi" ></div> <label>{{vm.vari[0].RI_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToIp" ></div> <label>{{vm.vari[0].IP_MODULE}} </label>
+                                <div id="gtModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToGt" ></div> <label>{{vm.vari[0].GT_MODULE}} </label>
                             </div>
                             <div class="col-md-2">
-                                <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToTm" ></div> <label>{{vm.vari[0].TM_MODULE}} </label>
+                                <div id="snModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToSn" ></div> <label>{{vm.vari[0].SN_MODULE}} </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div id="ipModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToIp" ></div> <label>{{vm.vari[0].IP_MODULE}} </label>
+                            </div>
+                            <div class="col-md-2">
+                                <div id="tmModule" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.appliesToTm" ></div> <label>{{vm.vari[0].TM_MODULE}} </label>
                             </div>
                         </div>
                     </fieldset>

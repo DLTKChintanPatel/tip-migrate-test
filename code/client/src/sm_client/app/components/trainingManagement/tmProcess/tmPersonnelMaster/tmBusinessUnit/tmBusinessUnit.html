@@ -76,6 +76,18 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR}}">{{vm.vari[0].INSTRUCTOR}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.instructor" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
                 </div>
+                <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.record.instructorType" class="form-control">
+                                <option value=''></option>
+                                <option value="I">I</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                    </div> 
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER }}">{{vm.vari[0].SUPPLIER}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supplier" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
