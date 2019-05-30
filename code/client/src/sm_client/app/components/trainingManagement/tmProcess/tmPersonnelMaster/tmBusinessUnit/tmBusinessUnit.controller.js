@@ -1,8 +1,8 @@
-// LINT_TAG BC45BF7C17C4E9DE25248CFC2FBF059D4CBFB0D6176250A68FDE2FE3658535C6
+// LINT_TAG 85376814482137A02683ECF8A53FE266F3BFB729EAEC57E8CF132C419E657E35
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
 // import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class TmBusinessUnitController extends TmPersonnelMasterController {
@@ -252,7 +252,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     triggerDeleteRelation () {
         let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.jobCode ) {
+        if ( selectedRows && this.domain.currentSelectedRecord ) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
             angular.forEach( rowKeys, ( row, key ) => {
@@ -322,7 +322,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             locList.push(record);
             let params = {
                 "isDeleting":        true,
-                "tmpersonnelJobDTO": jobList,
+                "tmpersonnelJobDTO": locList,
                 "businessUnit":      this.userData.businessUnit,
                 "pisn":              this.domain.currentSelectedRecord.pisn
             };
@@ -331,10 +331,9 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#locationCodeBinLocationWarningModal").modal("show");
                 } else {
-                    this.tmBusinessUnitListData = data.locToBinLocRel;
-                    this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
-                    this.domain.recordEdited = false;
-                    this.domain.saveDataDisable = true;
+                    this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
+                    this.originalBinRelationData = angular.copy(this.tmBusinessUnitListData);
+                    this.saveData(this.record);
                     this.selectedRelationKey = null;
                     this.newRelation = false;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9C8AB6F6EAA84D9E7975F628DB4C42295591191F5FF7A6A5AA5FD20EBB77038A
+// LINT_TAG 8C4BB0C60874666C204B9450C36C0AA8F7D026EC4828B5397F48790AB19533EC
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -16,7 +16,7 @@ class dmReleaseController extends dmProcessController {
         this.$stateParams = $stateParams;
         this.domain = dmprocessdomain;
         this.saveDataDisable = false;
-        this.ncScope = $scope;
+        this.dmScope = $scope;
         this.disObsoleteBtn(false);
         this.dmReleaseService = dmReleaseService;
         this.lookUp = {};
@@ -706,7 +706,7 @@ class dmReleaseController extends dmProcessController {
                             container.append(`${""} `);
                         }
                         if (this.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.dmScope));
                         }
                     };
                 }
