@@ -1,4 +1,4 @@
-// LINT_TAG 820A4713F0915D03CE94BE471028DE20BB312271336670F03DB84853A4B2F5C0
+// LINT_TAG E67D170598CE90FD50BA983395BAD331035923C559E785A6860CED43695F6F4E
 'use strict';
 import $log from 'hlog';
 import dmVoidDocumentController from '../dmVoidDocument.controller';
@@ -175,6 +175,11 @@ class dmVoidDocumentListController extends dmVoidDocumentController {
                 "alignment": 'center',
                 "dataField": 'dmTypeCode',
                 "caption":   lang.DM_TYPE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNumber',
+                "caption":   lang.DEPARTMENT_NUMBER,
             },
             {
                 "alignment": 'center',

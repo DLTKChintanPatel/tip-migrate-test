@@ -1,9 +1,8 @@
-// LINT_TAG 364A8C05B77BD679BAD86D54F6EB15EA744BE2712FD9780B5290D5F327A6FBD5
+// LINT_TAG 2B1F51E4ECBBE33C356DFF2300A2D4A8FD34A81D77AF6B8FFF59DAFDFF742B0F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
-
 
 class dmSecondaryDocumentController extends dmEvaluationController {
     constructor(dmSecondaryDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
@@ -19,7 +18,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         this.$http = $http;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        if(this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly == false) {
+        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly == false) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -46,41 +45,40 @@ class dmSecondaryDocumentController extends dmEvaluationController {
 
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        }); 
-        
+        });
     }
 
-    allowInsert(){
-        if(this.relationIsScreenReadOnly){
+    allowInsert() {
+        if (this.relationIsScreenReadOnly) {
             return true;
         }
-        if(!this.domain.dmData.dmRecord.filenameSecondary){
+        if (!this.domain.dmData.dmRecord.filenameSecondary) {
             return false;
         }
         return true;
     }
 
-    allowUpdate(){
-        if(this.relationIsScreenReadOnly){
+    allowUpdate() {
+        if (this.relationIsScreenReadOnly) {
             return true;
         }
-        if(this.domain.dmData.dmRecord.filenameSecondary){
+        if (this.domain.dmData.dmRecord.filenameSecondary) {
             return false;
         }
         return true;
     }
 
-    allowDelete(){
-        if(this.relationIsScreenReadOnly){
+    allowDelete() {
+        if (this.relationIsScreenReadOnly) {
             return true;
         }
-        if(this.domain.dmData.dmRecord.filenameSecondary){
+        if (this.domain.dmData.dmRecord.filenameSecondary) {
             return false;
         }
         return true;
     }
 
-    insertSecondary(fileSelected){
+    insertSecondary(fileSelected) {
         if (fileSelected) {
             let params = this.insertReqDto;
             params.dmsn = this.domain.dmData.dmRecord.dmsn;
@@ -151,8 +149,6 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         }
     }
 
-
-
     delete() {
         if (this.fileRef.name != this.domain.dmData.dmRecord.filename) {
             let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_WARN_ON_NEW_DOC;
@@ -169,17 +165,17 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         }
     }
 
-    deleteSecondary(){
+    deleteSecondary() {
         let warningMessage = this.vari[0].DELETE_SECONDARY_DOC;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        dmsn: this.domain.dmData.dmRecord.dmsn,
-                        businessUnit: this.domain.dmData.dmRecord.businessUnit,
-                        loginId: this.userData.loginId,
-                        isDeleting: true,
-                    }
+                        "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                        "businessUnit": this.domain.dmData.dmRecord.businessUnit,
+                        "loginId":      this.userData.loginId,
+                        "isDeleting":   true,
+                    };
                     this.dataService.updateSecondaryDmDocument(params).then(data => {
                         if (data.data.message) {
                             this.warningMessage = this.getVariMessage(data.data.message);
@@ -194,12 +190,12 @@ class dmSecondaryDocumentController extends dmEvaluationController {
     }
 
     drilldownAssignedTo() {
-        if(this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoModifiedSecondary){
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoModifiedSecondary) {
             this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoModifiedSecondary, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
-    downloadImage(){
+    downloadImage() {
         this.downloadFile(this.domain.dmData.dmRecord);
     }
 
@@ -207,7 +203,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         let self = this;
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        let downloadFileParams = {}
+        let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
         downloadFileParams.fileName = data.filenameSecondary;
@@ -216,14 +212,14 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         downloadFileParams._csrf = this.xsrf;
         this.dataService.updateRequests(false); //Show load panel
         return this.$http({
-            method: 'POST',
-            url: url,
-            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filenameSecondary + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            headers: {
+            "method":  'POST',
+            "url":     url,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filenameSecondary + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "headers": {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept': 'text/html, */*'
+                'Accept':       'text/html, */*'
             },
-            responseType: 'arraybuffer'
+            "responseType": 'arraybuffer'
         }).then(function (resp, status) {
             self.dataService.updateReponses(false); //Hide load panel
             let respData = resp.data;
@@ -235,15 +231,15 @@ class dmSecondaryDocumentController extends dmEvaluationController {
 
             var linkElement = document.createElement('a');
             try {
-                var blob = new Blob([respData], { type: contentType });
+                var blob = new Blob([ respData ], { "type": contentType });
                 var downloadUrl = window.URL.createObjectURL(blob);
 
                 linkElement.setAttribute('href', downloadUrl);
                 linkElement.setAttribute("download", data.filename);
 
                 var clickEvent = new MouseEvent("click", {
-                    "view": window,
-                    "bubbles": true,
+                    "view":       window,
+                    "bubbles":    true,
                     "cancelable": false
                 });
                 linkElement.dispatchEvent(clickEvent);
@@ -252,26 +248,25 @@ class dmSecondaryDocumentController extends dmEvaluationController {
             }
             return true;
         },
-            function (response) {
-                self.dataService.updateReponses(false);
-                console.log('error');
-                return false;
-            }
-        );
+        function (response) {
+            self.dataService.updateReponses(false);
+            console.log('error');
+            return false;
+        });
     }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -279,7 +274,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -302,7 +297,6 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -310,13 +304,12 @@ class dmSecondaryDocumentController extends dmEvaluationController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
     }
-
 }
 
 export default dmSecondaryDocumentController;
