@@ -1,9 +1,7 @@
+// LINT_TAG AF8946ECA286A5F4456C01E8F61D372323034E0FE10B0DEB7EA8DC97E80F9E99
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
@@ -16,6 +14,7 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
     String invalidFieldMessage;
     String notFoundFieldMessage;
     String notValidSnPnCombination;
+    String traceByInventoryItemNumber;
     Integer id;
     
 
@@ -25,6 +24,14 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
     public void setIsValid(boolean isValid) {
         this.isValid = isValid;
+    }
+
+    public String getTraceByInventoryItemNumber() {
+        return traceByInventoryItemNumber;
+    }
+
+    public void setTraceByInventoryItemNumber(String traceByInventoryItemNumber) {
+        this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 
     public String getBusinesUnit() {

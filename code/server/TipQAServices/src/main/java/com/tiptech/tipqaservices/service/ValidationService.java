@@ -1,4 +1,4 @@
-// LINT_TAG 35B4DCF105867700BA4AE31C5CB75AF5591E3BCC27D7573C0B24F002B3700CC1
+// LINT_TAG 1059F9F63382063B16AEB39D6661EFA24E827E74027921B41FCA5E532F0DF909
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -1856,6 +1857,8 @@ public class ValidationService {
 
             List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
+            GItemMasterExt gItemMasterExt;
+            gItemMasterExt = itemDAO.getItemMasterExt(partNumber, businessUnits);
             String traceBySerialNumber = gItemMaster != null ? gItemMaster.getTraceBySerialNumber() : "";
 //            String traceByLotCode = gItemMaster != null ? gItemMaster.getTraceByLotCode() : "";
 
@@ -2055,6 +2058,9 @@ public class ValidationService {
                 responseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
                 responseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
                 responseDTO.setPartDesc(gItemMaster.getPartDesc());
+                if(gItemMasterExt != null) {
+                    responseDTO.setTraceByInventoryItemNumber(gItemMasterExt.getTraceByInventoryItemNumber());
+                }
             }
 
         } catch (Exception ex) {
