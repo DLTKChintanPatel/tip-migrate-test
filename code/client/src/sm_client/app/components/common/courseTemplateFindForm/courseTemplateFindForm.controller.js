@@ -1,107 +1,104 @@
-// LINT_TAG E6B65DD56874BF551C2F4A4FD10E916126964E09E4D5C2A0FE50FBC690C49C18
+// LINT_TAG 20511C8E1E6D7695887B0AA95866DC27A77E8ACF46C170B1FEC746D143885B32
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-var parentScope = {}
+var parentScope = {};
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 var multipleSelect = false;
 
-class CourseTemplateFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class CourseTemplateFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'courseTemplateFindForm';
-        this.dataService = dataService
-        this.courseTemplateListGridContainer = 'courseTemplateListGridContainer'
+        this.dataService = dataService;
+        this.courseTemplateListGridContainer = 'courseTemplateListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.courseTemplateListGridConfig = this.getCourseTemplateListGridConfig();
         this.courseTemplateListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findCourseTemplate(){
+    findCourseTemplate() {
         angular.element('#courseTemplateListTab').trigger('click');
 
         this.courseTemplateListGridData = [];
-        let params ={
-            courseId: this.findForm.courseId,
-            courseDesc: this.findForm.courseDesc,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "courseId":     this.findForm.courseId,
+            "courseDesc":   this.findForm.courseDesc,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.getTmCourseTemplateList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.courseTemplateListGridData = data.data.tmCourseTemplateList;
             }
         });
     }
 
-    getCourseTemplateListGridConfig(){
+    getCourseTemplateListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCourseTemplateListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-           if (multipleSelect) {
-               getGridInstance(this.courseTemplateListGridContainer).option('selection.mode', 'multiple');
-           } else {
-               getGridInstance(this.courseTemplateListGridContainer).option('selection.mode', 'single');
-           }
+            if (multipleSelect) {
+                getGridInstance(this.courseTemplateListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.courseTemplateListGridContainer).option('selection.mode', 'single');
+            }
 
             var dataGrid = getGridInstance(this.courseTemplateListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                if(!multipleSelect){
+                if (!multipleSelect) {
                     this.courseTemplateRowData = e.component.getSelectedRowsData(0)[0];
                 }
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if(!multipleSelect){
+            if (!multipleSelect) {
                 this.courseTemplateRowData = e.data;
             }
-            
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getCourseTemplateListGridColumns(lang){
+    getCourseTemplateListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'courseId',
-                caption: lang.SKILL_LEVEL,
+                "alignment": 'center',
+                "dataField": 'courseId',
+                "caption":   lang.SKILL_LEVEL,
             },
             {
-                alignment: 'center',
-                dataField: 'courseDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'courseDesc',
+                "caption":   lang.DESCRIPTION,
             },
             // {
             //     alignment: 'center',
@@ -154,48 +151,46 @@ class CourseTemplateFindFormController{
             //     caption: lang.SKILL_CLASSIFICATION,
             // },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    courseTemplateGridClickOK(){
-        if(!multipleSelect){
+    courseTemplateGridClickOK() {
+        if (!multipleSelect) {
             parentScope.courseTemplateFindFormGridClickOK(this.courseTemplateRowData);
-        }
-        else{
+        } else {
             let dataGrid = getGridInstance( this.courseTemplateListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
             parentScope.courseTemplateFindFormGridMutipleClickOK(selectedRows);
         }
 
-        angular.element("#courseTemplateQuery").modal("hide")
+        angular.element("#courseTemplateQuery").modal("hide");
     }
 
-    courseTemplateGridClickCancel(){
+    courseTemplateGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.courseTemplateRowData = {}
+        this.courseTemplateRowData = {};
     }
 }
 
-export function openCourseTemplateFindForm(pageScope,  selectionModeMultiple){
+export function openCourseTemplateFindForm(pageScope,  selectionModeMultiple) {
     angular.element('#courseTemplateQueryTab').trigger('click');
     parentScope = pageScope;
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
             multipleSelect = true;
-        }
-        else {
+        } else {
             multipleSelect = false;
         }
     } else {

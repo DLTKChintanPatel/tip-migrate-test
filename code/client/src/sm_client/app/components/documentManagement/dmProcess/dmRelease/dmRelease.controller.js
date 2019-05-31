@@ -1,4 +1,4 @@
-// LINT_TAG 8C4BB0C60874666C204B9450C36C0AA8F7D026EC4828B5397F48790AB19533EC
+// LINT_TAG EBEF9A274CCBAF95F65690CDE855E9A1B729F1F7229E5D732AD595C4C6760A0B
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -836,6 +836,12 @@ class dmReleaseController extends dmProcessController {
     displayErrorMessage(message) {
         this.warningMessage = message;
         angular.element('#warningMessNcDiscrep').modal('show');
+    }
+
+    drilldownAssignedTo(fieldValue) {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
+            this.viewInfoDrilldown(fieldValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO, this.Scope.$id);
+        }
     }
 }
 

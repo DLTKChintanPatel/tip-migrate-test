@@ -1,4 +1,4 @@
-// LINT_TAG 8DB801B9FE5A9B66A791D04F8FA46F32EC847BAC9760BC71FB021A34F5B120A2
+// LINT_TAG B8082E83184BA07748DC5EEC8356F748697BC172A865752DF62B594AEF918E49
 
 'use strict';
 import $log from 'hlog';
@@ -182,10 +182,10 @@ class TmCourseTemplateController extends ComponentController {
             "testingReq":          "F",
             "refresherCourseOnly": "F"
         };
-        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+        $("#coursePurposeMemo").html('');
         this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse');
     }
 }

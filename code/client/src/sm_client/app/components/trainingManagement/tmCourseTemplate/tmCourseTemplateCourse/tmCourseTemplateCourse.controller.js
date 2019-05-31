@@ -1,4 +1,4 @@
-// LINT_TAG F0AA1AA0241E118E2056162BB8F4DD1D505CABF0DAC9452C325ED25161B9BA31
+// LINT_TAG 31D96D97184F23634B0160ABAB54FA3FD43AA7A561D2EF86A111349A67ABE4DE
 
 'use strict';
 import $log from 'hlog';
@@ -62,9 +62,9 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
     }
 
     loadInstructionMemoText () {
-        if(this.domain.currentSelectedRecord){
+        if (this.domain.currentSelectedRecord) {
             this.coursePurposeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0;
-            this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I'
+            this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I';
             $('#coursePurposeMemo').attr('contenteditable', !this.domain.isScreenReadOnly  && this.domain.currentSelectedRecord.rstatus != 'I' );
             // crit instruction
             let memoTextReqDto = {
@@ -96,7 +96,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
 
     getTrainingMethodList() {
         this.dataService
-            .getTmTrainingMethodList({businessUnit: this.userData.businessUnit})
+            .getTmTrainingMethodList({ "businessUnit": this.userData.businessUnit })
             .then(result => result.data)
             .then(data => {
                 this.domain.trainingMethodList = data.trainingMethodList.map(item => item.trainingMethod) || [];
@@ -105,7 +105,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
 
     getRoomSetupList() {
         this.dataService
-            .getTmRoomSetupList({businessUnit: this.userData.businessUnit})
+            .getTmRoomSetupList({ "businessUnit": this.userData.businessUnit })
             .then(result => result.data)
             .then(data => {
                 this.domain.roomSetupList = data.roomSetupList.map(item => item.roomSetup) || [];
@@ -114,7 +114,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
 
     getFollowupFrequencyList() {
         this.dataService
-            .getTmSurveyFollowUpFreqList({businessUnit: this.userData.businessUnit})
+            .getTmSurveyFollowUpFreqList({ "businessUnit": this.userData.businessUnit })
             .then(result => result.data)
             .then(data => {
                 this.domain.followUpFrequencyList = data.surveyFollowUpList.map(item => item.surveyFreq) || [];
@@ -126,8 +126,8 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         openSkillLevelFindForm(this);
     }
 
-    skillLevelFindFormGridClickOK(selectedRowData){
-        if(selectedRowData){
+    skillLevelFindFormGridClickOK(selectedRowData) {
+        if (selectedRowData) {
             this.domain.currentSelectedRecord.skillLevel = selectedRowData.skillLevel;
             this.dataChanged();
         }
@@ -143,7 +143,7 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         this.dataChanged();
     }
 
-    coursePurposeAttachmentSaveEvent(attachmentGrp){
+    coursePurposeAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
 }
