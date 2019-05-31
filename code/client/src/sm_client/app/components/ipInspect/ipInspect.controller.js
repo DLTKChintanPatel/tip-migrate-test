@@ -1,4 +1,4 @@
-// LINT_TAG D9E6A528E39334654A52C5696BD7C04B5D1DCE0AFB93D3F7F21F6045C9C5EB37
+// LINT_TAG D7C676531A070317CFEBA11527C52F41352640D6911CA81310736026F20ECEF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1853,7 +1853,7 @@ class IpInspectController extends ComponentController {
                 let minLeft = 0;
                 let minRight = 1;
                 let lrparams = {
-                    "title":        self.vari[0].Allocated_SN_FROM_WO,
+                    "title":        self.vari[0].ALLOCATED_SN_FROM_WO,
                     "itemOneTitle": self.vari[0].PART_NUMBER,
                     "itemOne":      self.newRec.partNumber,
                     "itemTwoTitle": self.vari[0].WORK_ORDER,
