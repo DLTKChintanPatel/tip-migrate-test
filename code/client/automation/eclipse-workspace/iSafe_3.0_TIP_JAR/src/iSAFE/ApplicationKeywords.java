@@ -568,24 +568,39 @@ public class ApplicationKeywords extends GenericKeywords {
 
 	public void verifyRecordIsDeleted(String headerName, String expectedResult, String gridId) {
 		String actualResult = null;
+		List<WebElement> tableRows = null;
+		String gridRow = null;
+		boolean flag = false;
 		try {
-			String table = "Grid Table#xpath=//div[@id='"+gridId+"']";
-			int coloumnheaderIndex = getTableColumnIndex(table,GOR.tableHeader, headerName);
-			int rowIndex = getTableRowIndex(expectedResult);
-			List < WebElement > tableRows = getTableRows(table,GOR.tableHeader);
+			String tablexpath = "Grid Table#xpath=//div[@id='"+gridId+"']";
+			int coloumnheaderIndex = getTableColumnIndex(tablexpath,GOR.tableHeader, headerName);
+			WebElement table = findWebElement(tablexpath);
+			tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow: tableRows) {
-					actualResult = tableRow.findElement(By.xpath("//div[@id='"+gridId+"']//tr[contains(@class,'dx-data-row')][" + rowIndex + "]/td[" + coloumnheaderIndex + "]")).getText().trim();
-					if (!isElementPresent(actualResult)) {
-						testStepPassed("User can allow to delete existing record.");
+				for (int index =1;index<=tableRows.size();index++) {
+					 gridRow = "GridRow#xpath=//div[@id='"+gridId+"']//tr[contains(@class,'dx-data-row')][" + index + "]/td[" + coloumnheaderIndex + "]";
+					actualResult =findWebElement(gridRow).getText().trim();
+					if (!actualResult.equals(expectedResult)) {
+						flag = true;
 						break;
 
 					} else {
-						testStepFailed("User can't allow to delete existing record.");
-						break;
-
+						scrolltoGivenData(gridRow);
+						flag = false;
+						tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+						actualResult = findWebElement(gridRow).getText().trim();
+						if (!actualResult.equals(expectedResult)) {
+							testStepPassed("" + actualResult+ " is displayed in the list table.");
+							flag = true;
+							break;
+						}
 					}
 				}
+			}
+			if(flag){
+				testStepPassed("User can allow to delete existing record.");
+			}else {
+				testStepFailed("User can't allow to delete existing record.");
 			}
 		} catch (Exception e ) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
@@ -1037,7 +1052,7 @@ public void explicitWait(String objectLocator) {
 	try {
 		parseidentifyByAndlocator(objectLocator);
 		System.out.println(locator);
-		WebDriverWait wait = new WebDriverWait(driver, 20);
+		WebDriverWait wait = new WebDriverWait(driver, 30);
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(""+locator+"")));		
 	} catch (Exception e) {
 		testStepFailed("No element is present");

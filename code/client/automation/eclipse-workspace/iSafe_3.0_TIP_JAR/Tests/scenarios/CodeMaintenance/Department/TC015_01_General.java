@@ -1,10 +1,7 @@
 	package scenarios.CodeMaintenance.Department;
 	
 	import java.util.Random;
-
-import org.apache.http.impl.conn.tsccm.WaitingThreadAborter;
-
-import baseClass.BaseClass;
+	import baseClass.BaseClass;
 	import iSAFE.ApplicationKeywords;
 	import pages.AccessControl;
 	import pages.Administration;
@@ -36,10 +33,6 @@ import baseClass.BaseClass;
 			String departmentNumber = retrieve("DepartmentNumber");
 			String departmentCode = retrieve("DepartmentCode");
 			String departmentName = retrieve("DepartmentName");
-			String inactiveDepartmentNumber = retrieve("InactiveDepartmentNumber");
-			String newDepartmentName = retrieve("NewDepartmentName");
-			String mbu = retrieve("MasterBusinessUnit");
-			String cbu = retrieve("ChildBusinessUnit");
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Login ID");	
 			accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -52,7 +45,7 @@ import baseClass.BaseClass;
 			clickOnConfigurationButton("New","pageContent");
 			administration.verifyCurrentTab("Department");
 			administration.verifyInputFieldEnabled("Department Number");
-			String newDepartmentNumber = departmentCode+new Random().nextInt(9999);
+			String newDepartmentNumber = departmentNumber+"_"+new Random().nextInt(9999);
 			administration.enterdepartmentcodeI1("Department Number",newDepartmentNumber);
 			administration.enterdepartmentcodeI1("Department Code",departmentCode);	
 			administration.enterdepartmentcodeI1("Department  Name",departmentName);	
@@ -72,14 +65,16 @@ import baseClass.BaseClass;
 			waitTime(5);
 			administration.movetobutton("Delete");
 			administration.clickonPopupButton("Delete Record?", "No");
-	
+			administration.verifyTableContains("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+
 			//WR-35484-MK0030.05
 			testStepInfo("WR-35484-MK0030.05");
 			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 			administration.movetobutton("Delete");
 			waitTime(2);
 			administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		
+			verifyRecordIsDeleted("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+
 			//WR-35484-MK0030.09
 			testStepInfo("WR-35484-MK0030.09");
 			clickOnTab("Query");
@@ -177,7 +172,7 @@ import baseClass.BaseClass;
 			clickOnConfigurationButton("Save","pageContent");
 			waitTime(2);
 			administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");	
-			clickOnConfigurationButton("Save","pageContent");
+			clickOnConfigurationButton("Cancel","pageContent");
 
 			//WR-35484-MK0030.01
 			testStepInfo("WR-35484-MK0030.01");
@@ -236,7 +231,20 @@ import baseClass.BaseClass;
 			administration.verifyACTabMayPresent("Department");
 			clickOnAccessControlTab("Department");
 			administration.verifyQueryTabByDefault("Query", "Department Number");
+			administration.clickOnTabs("List");
 			administration.verifyButtonIsEnabled("pageContent", "New");
+			
+			testStepInfo("To Stablize the application");
+			administration.clickOnTabs("Query");
+			clickOnButton("Ok");
+			waitTime(2);
+			administration.clickOnExistingRow("Department Number", newDepartmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			administration.movetobutton("Delete");
+			waitTime(2);
+			administration.clickonDeletePopupButton("Delete Record?", "Yes");
+			
+			
+			
 	
 			//TODO: WR-35484-MK0030.10 - Must be logged in to MBU for this one
 			//TODO: WR-35484-MK0030.11 - Must be logged in to MBU for this one

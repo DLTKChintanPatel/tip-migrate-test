@@ -1065,6 +1065,7 @@ return actualResult;
 				WebElement dropdownColumns = findWebElement(dropdownColumn);
 
 				if (isElementPresent(dropdownColumn)) {
+					waitTime(1);
 					tableRows = getTableRows(table_Approval, tableRow);
 					// JavascriptExecutor js = (JavascriptExecutor) driver;
 					WebElement scrollBar = driver
@@ -1149,7 +1150,7 @@ return actualResult;
 			List<WebElement> tableRows = getTableRows(menuItemAccesstable_List, tableRow);
 			if (!tableRows.isEmpty()) {
 				actualResult = "Dropdown Value#xpath=//div[@role='option']//div[text()='" + dropdownValue + "']";
-				explicitWait(actualResult);
+				waitTime(1);
 				if (isElementDisplayed(actualResult)) {
 					clickOn(actualResult);
 					testStepPassed(dropdownValue + " dropdown option is clicked");
@@ -1551,14 +1552,14 @@ return actualResult;
 			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName
 					+ "')]";
 			if (isElementPresent(btn_tabName)) {
-				testStepPassed("The " + tabName + " should display in this list");
+				testStepPassed("The " + tabName + " tab is display in this list");
 			} else {
-				testStepFailed("The " + tabName + " should not display present in this list");
+				testStepFailed("The " + tabName + " tab is not display in this list");
 
 			}
 		} catch (Exception e) {
 
-			testStepFailed("The " + tabName + " should not display present in this list");
+			testStepFailed("The " + tabName + " tab is not present in this list");
 		}
 	}
 
@@ -1620,6 +1621,7 @@ return actualResult;
 						break;
 					} else {
 						flag = false;
+						explicitWait(GridRow);
 						scrolltoGivenData(GridRow);
 						tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 						actualResult = findWebElement(GridRow).getText().trim();
@@ -4163,17 +4165,15 @@ try {
 		
 	}
 
-	public void clickonPopupButton(String popupText, String value) {
-
+	public void clickonPopupButton(String popupText, String buttonName) {
 		try {
-
-			String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[@title='"+ value + "']";
+			String button = "" + buttonName + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[@title='"+ buttonName + "']";
 			explicitWait(button);
 			if (isElementDisplayed(button)) {
 				clickOnSpecialElement(button);
-				testStepPassed("Pop up " + value + " button is clicked.");
+				testStepPassed("Pop up " + buttonName + " button is clicked.");
 			} else {
-				testStepFailed("Pop up " + value + " button is not displayed.");
+				testStepFailed("Pop up " + buttonName + " button is not displayed.");
 			}
 		} catch (Exception e) {
 			testStepFailed("Pop up with desired text and button could not be found.");
@@ -7687,15 +7687,15 @@ public void verifyGroupHeaderValue(String fieldName) {
 
 }
 
-public void VerifyACRecordLockCheckboxstatusisTrue(String checkboxValue) {
-	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+public void VerifyACRecordLockCheckboxstatusisTrue(String checkboxName) {
+	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
 	try {
 		explicitWait(checkbox);
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if (check.equalsIgnoreCase("true")) {
-			testStepPassed(checkboxValue + " checkbox is Checked");
+			testStepPassed(checkboxName + " checkbox is Checked");
 		} else {
-			testStepFailed(checkboxValue + " checkbox is not Checked");
+			testStepFailed(checkboxName + " checkbox is not Checked");
 		}
 
 	} catch (Exception e) {
@@ -7704,15 +7704,15 @@ public void VerifyACRecordLockCheckboxstatusisTrue(String checkboxValue) {
 
 }
 
-public void VerifyACRecordLockCheckboxstatusisFalse(String checkboxValue) {
-	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+public void VerifyACRecordLockCheckboxstatusisFalse(String checkboxName) {
+	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
 	try {
 		explicitWait(checkbox);
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if (check.equalsIgnoreCase("false")) {
-			testStepPassed(checkboxValue + " checkbox is unchecked");
+			testStepPassed(checkboxName + " checkbox is unchecked");
 		} else {
-			testStepFailed(checkboxValue + " checkbox is not unchecked");
+			testStepFailed(checkboxName + " checkbox is not unchecked");
 		}
 
 	} catch (Exception e) {
@@ -7721,15 +7721,15 @@ public void VerifyACRecordLockCheckboxstatusisFalse(String checkboxValue) {
 
 }
 
-public void VerifyACRecordLockCheckboxstatusisMixed(String checkboxValue) {
-	String checkbox =  checkboxValue+" Checkbox#xpath=//label[text()='"+checkboxValue+"']/parent::div//following-sibling::div[@role='checkbox']";
+public void VerifyACRecordLockCheckboxstatusisMixed(String checkboxName) {
+	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
 	try {
 		explicitWait(checkbox);
 		String check = findWebElement(checkbox).getAttribute("aria-checked");
 		if (check.equalsIgnoreCase("mixed")) {
-			testStepPassed(checkboxValue + " checkbox is Mixed State");
+			testStepPassed(checkboxName + " checkbox is Mixed State");
 		} else {
-			testStepFailed(checkboxValue + " checkbox is not Mixed State");
+			testStepFailed(checkboxName + " checkbox is not Mixed State");
 		}
 
 	} catch (Exception e) {
@@ -7737,6 +7737,29 @@ public void VerifyACRecordLockCheckboxstatusisMixed(String checkboxValue) {
 	}
 
 }
+
+public String getACRecordLockCheckboxstatus(String checkboxName) {
+	String checkbox =  checkboxName+" Checkbox#xpath=//label[text()='"+checkboxName+"']/parent::div//following-sibling::div[@role='checkbox']";
+	String checkboxStatus = null;
+	try {
+		explicitWait(checkbox);
+		checkboxStatus = findWebElement(checkbox).getAttribute("aria-checked");
+		if(checkboxStatus.equals("true")) {
+			testStepInfo(checkboxName+" checkbox is checked");
+
+		}else if(checkboxStatus.equals("false")){
+			testStepInfo(checkboxName+" checkbox is unchecked");
+			
+		}
+		else {
+			testStepFailed(checkboxName+" is not present");
+		}
+	} catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	return checkboxStatus;
+}
+
 
 public void enterDatainNumberInputBox(String fieldName, String inputValues) {
 	try {
@@ -7801,14 +7824,16 @@ public void unCheckedACRecordLockCheckbox(String checkboxValue) {
 
 }
 
-public void ClickOnFirstRow() {
+public String ClickOnFirstRow() {
 	String tableID = tableIDGetter();
 	String table = "Table#xpath=//div[@id='"+tableID+"']";
+	String columnValue = null;
 	List < WebElement > tableRows = null;
 	try {
 		tableRows = getTableRows(table,tableRow);
 		if (!tableRows.isEmpty()) {
 			String firstRow = "Table Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+			columnValue = findWebElement(firstRow).getAttribute("innerHTML");
 			clickOnSpecialElement(firstRow);
 			}
 		else {
@@ -7817,6 +7842,7 @@ public void ClickOnFirstRow() {
 	} catch (Exception e) {
 		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 	}
+	return columnValue;
 }
 
 public void doubleClickOnFirstRow() {

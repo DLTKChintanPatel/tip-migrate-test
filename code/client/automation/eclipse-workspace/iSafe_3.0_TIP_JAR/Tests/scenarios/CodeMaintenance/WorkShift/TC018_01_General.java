@@ -35,6 +35,10 @@
 			String mbu = retrieve("MasterBusinessUnit");
 			String cbu = retrieve("ChildBusinessUnit");
 			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Login ID");	
+			accessControl.enterQueryDetails(loginIdFieldName, loginId);
+			administration.clickOnButton("Ok");
+			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Work Shift");
 					
 					
@@ -67,14 +71,16 @@
 		    //clickOnButton("Delete");
 			administration.movetobutton("Delete");
 			administration.clickonPopupButton("Delete Record?", "No");
-						
+			administration.verifyTableContains("Work Shift", "DAY", "CodeMaintenanceWorkShiftGridContainer");
+				
 
 			//WR-35484-MK0060.05
 			testStepInfo("WR-35484-MK0060.05");
 			administration.clickOnExistingRow("Work Shift", "DAY", "CodeMaintenanceWorkShiftGridContainer");
 			administration.movetobutton("Delete");
 			administration.clickonDeletePopupButton("Delete Record?", "Yes");
-			
+			verifyRecordIsDeleted("Work Shift", "DAY", "CodeMaintenanceWorkShiftGridContainer");
+
 			
 			//WR-35484-MK0060.09
 			testStepInfo("WR-35484-MK0060.09");
@@ -174,6 +180,7 @@
 	
 			//WR-35484-MK0060.01
 			testStepInfo("WR-35484-MK0060.01");
+			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Menu Item Access");
 			accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 			accessControl.selectDropdownMenuItemAccessValue("AC");

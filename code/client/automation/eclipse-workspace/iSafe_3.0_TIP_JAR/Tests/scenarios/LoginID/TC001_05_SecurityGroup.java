@@ -126,7 +126,15 @@ public class TC001_05_SecurityGroup extends ApplicationKeywords{
 		clickOnTab("Security Group List");
 		administration.verifyButtonIsEnabled("pageContent", "New");
 		
-		
+		testStepInfo("to stablize the application");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		accessControl.SelectValueFromDropdownMenuItemAccess("E");
+		clickOnButton("Default All");
+		clickOnAccessControlButton("Save","tab_identification");
 		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

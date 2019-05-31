@@ -4898,4 +4898,20 @@ public class AccessControl extends ApplicationKeywords {
 			testStepFailed(e.getMessage());
 		}
 	}
+	
+	
+
+	public void clickOnACCheckbox(String fieldName) {
+		String checkBox = "Checkbox#xpath=//label[text()='"+fieldName+"']/parent::div//following-sibling::div[@role='checkbox']";
+		try {
+		if(isElementDisplayed(checkBox)) {
+			clickOn(checkBox);							
+		}
+		else {
+			testStepFailed("checkbox is not displayed");
+		}
+	} catch (Exception e) {
+		testStepFailed(e.getMessage());
+	}
+	}
 }

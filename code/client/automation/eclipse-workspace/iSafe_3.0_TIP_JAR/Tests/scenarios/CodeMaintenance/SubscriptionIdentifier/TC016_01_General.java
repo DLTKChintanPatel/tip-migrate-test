@@ -33,9 +33,10 @@ public class TC016_01_General extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String subscriptionIdentifier = retrieve("SubscriptionIdentifier");
 		String description = retrieve("Description");
-		String inactiveSubscriptionIdentifier = retrieve("InactiveSubscriptionIdentifier");
-		String mbu = retrieve("MasterBusinessUnit");
-		String cbu = retrieve("ChildBusinessUnit");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");	
+		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		administration.clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Subscription Identifier");
 
@@ -43,12 +44,9 @@ public class TC016_01_General extends ApplicationKeywords{
 		testStepInfo("WR-35484-MK0040.04");
 		clickOnConfigurationButton("New","pageContent");
 		administration.verifyCurrentTab("Subscription Identifier");
-		administration.verifyInputFieldEnabled("Subscription Identifier");
-		//administration.validateInputFieldContains("Subscription Identifier", "INDIUM");
-		String newSubscriptionIdentifier = subscriptionIdentifier+new Random().nextInt(9999);
+		String newSubscriptionIdentifier = subscriptionIdentifier+"_"+new Random().nextInt(9999);
 		administration.validateSubscriptionIdentifier("Subscription Identifier", newSubscriptionIdentifier);
 		administration.validateSubscriptionIdentifier("Description", description);
-		//administration.clickOnDivCheckbox("TIP Default");
 		clickOnConfigurationButton("Save","pageContent");
 		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newSubscriptionIdentifier);
 		clickOnConfigurationButton("Save","pageContent");
@@ -62,14 +60,16 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
 		administration.clickonPopupButton("Delete Record?", "No");
-		
+		administration.verifyTableContains("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+
 		
 		//WR-35484-MK0040.05
 		testStepInfo("WR-35484-MK0040.05");
 		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		
+		verifyRecordIsDeleted("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+
 		
 		//WR-35484-MK0040.09
 		testStepInfo("WR-35484-MK0040.09");
@@ -163,12 +163,8 @@ public class TC016_01_General extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","pageContent");
 		waitTime(2);
 		administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
-	//	administration.enterDatainInputBox("Subscription Identifier", subscriptionIdentifier);
-	//	administration.enterDatainInputBox("Description", description);
-	//	clickOnButton("Save");
-		//administration.clickonPopupButton("A duplicate record already exists. Please re-enter.", "Ok");		
-		//clickOnButton("Cancel");
-		
+		clickOnConfigurationButton("Cancel","pageContent");
+	
 	
 		//WR-35484-MK0040.01
 		testStepInfo("WR-35484-MK0040.01");
@@ -228,8 +224,16 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.verifyACTabMayPresent("Subscription Identifier");
 		clickOnAccessControlTab("Subscription Identifier");
 		administration.verifyQueryTabByDefault("Query", "Subscription Identifier");
+		administration.clickOnTabs("List");
 		administration.verifyButtonIsEnabled("pageContent", "New");
 			
+		testStepInfo("To Stablize the application");
+		administration.clickOnTabs("Query");
+		clickOnButton("Ok");
+		waitTime(2);
+		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.movetobutton("Delete");
+		administration.clickonDeletePopupButton("Delete Record?", "Yes");
 		
 	
 		//TODO: WR-35484-MK0040.10 - Must be logged in to MBU for this one

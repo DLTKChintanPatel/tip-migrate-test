@@ -1,6 +1,8 @@
 	package scenarios.CodeMaintenance.Title_Occupation;
 	
-	import baseClass.BaseClass;
+	import java.util.Random;
+
+import baseClass.BaseClass;
 	import iSAFE.ApplicationKeywords;
 	import pages.AccessControl;
 	import pages.Administration;
@@ -31,48 +33,51 @@
 			String loginId = retrieve("LoginId");
 			String title_Occupation = retrieve("Title_Occupation");
 			String description = retrieve("Description");
-			String inactiveTitle_Occupation = retrieve("InactiveTitle_Occupation");
-			String mbu = retrieve("MasterBusinessUnit");
-			String cbu = retrieve("ChildBusinessUnit");
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Login ID");	
+			accessControl.enterQueryDetails(loginIdFieldName, loginId);
+			administration.clickOnButton("Ok");
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Title/Occupation");
-	
+			
 			//WR-35484-MK0050.04
 			testStepInfo("WR-35484-MK0050.04");			
 			administration.clickOnTabs("Title/Occupation");
 			administration.verifyCurrentTab("Title/Occupation");
 			clickOnConfigurationButton("New","pageContent");
 			administration.verifyInputFieldEnabled("Title/Occupation");
-			administration.validateInputFieldTitle("Title/Occupation","TEST");
-			administration.validateInputFieldTitle("Description","TEST");
+			String newTitleOrOccupation = title_Occupation+"_"+new Random().nextInt(9999);
+			administration.validateInputFieldTitle("Title/Occupation",newTitleOrOccupation);
+			administration.validateInputFieldTitle("Description",description);
 			clickOnConfigurationButton("Save","pageContent");
 			//administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
-			administration.clickonPopupButton("A duplicate active Personnel Title exist. Please re-enter.", "Ok");
+			administration.verifyDataisAlreadyCreated("Country Code","A duplicate active Personnel Title exist. Please re-enter.","A duplicate Inactive Personnel Title exist. Please re-enter.", "Ok",newTitleOrOccupation);
 			//A duplicate active Personnel Title exist. Please re-enter.
 			clickOnConfigurationButton("Cancel","pageContent");
 			clickOnTab("Query");
 			//administration.clickOnDivCheckbox("Active");
 			administration.clickTitleok("Ok");
 			clickOnTab("List");
-			administration.verifyuserMayCreateRecord("specificInstructionListGridContainer", "TEST","Title/Occupation");
+			administration.verifyuserMayCreateRecord("specificInstructionListGridContainer", newTitleOrOccupation,"Title/Occupation");
 	
 	
 	
 			//WR-35484-MK0050.19
 			testStepInfo("WR-35484-MK0050.19");
-			administration.clickOnExistingRow("Title/Occupation", "TEST", "specificInstructionListGridContainer");
+			administration.clickOnExistingRow("Title/Occupation", newTitleOrOccupation, "specificInstructionListGridContainer");
 			scrollToTop();
-		
 			administration.movetobutton("Delete");
 			administration.clickonPopupButton("Do you want to Delete the Record?", "No");
-	
+			administration.verifyTableContains("Title/Occupation", newTitleOrOccupation, "specificInstructionListGridContainer");
+
 			//WR-35484-MK0050.05
 			testStepInfo("WR-35484-MK0050.05");
-			administration.clickOnExistingRow("Title/Occupation", "TEST", "specificInstructionListGridContainer");
+			administration.clickOnExistingRow("Title/Occupation", newTitleOrOccupation, "specificInstructionListGridContainer");
 			administration.movetobutton("Delete");
 			//Do you want to Delete the Record?
 			administration.clickonDeletePopupButton("Do you want to Delete the Record?", "Yes");
-	
+			verifyRecordIsDeleted("Title/Occupation", newTitleOrOccupation, "specificInstructionListGridContainer");
+
 			//WR-35484-MK0050.09
 			testStepInfo("WR-35484-MK0050.09");
 			administration.clickOnTabs("Query");
@@ -81,21 +86,16 @@
 			administration.clickTitleok("Ok");
 			// here it should redirect to List page but it is redirecting to titlepage 
 			administration.clickOnTabs("List");
-			administration.verifyTableContains("Title/Occupation", "TEST", "specificInstructionListGridContainer");
+			administration.verifyTableContains("Title/Occupation",newTitleOrOccupation, "specificInstructionListGridContainer");
 	
 	
 			//WR-35484-MK0050.06
 			testStepInfo("WR-35484-MK0050.06");
-			administration.clickOnExistingRow("Title/Occupation", "TEST", "specificInstructionListGridContainer");
+			administration.clickOnExistingRow("Title/Occupation",newTitleOrOccupation, "specificInstructionListGridContainer");
 			scrollToTop();
 			administration.clickOnButtonTitle("Reactivate");
-			//TODO: find out name of button; don't see it anywhere presently		
-			//Go back to query tab and reset check box to active for future test steps:
 			administration.clickOnTabs("Query");
-			//administration.clickOnDivCheckboxTitle("Active");
-			//administration.clickok("Ok");
-			/*administration.clickOnDivCheckbox("Active");
-			administration.verifyDivCheckboxState("Active","true");*/
+			
 			administration.clickTitleok("Ok");
 			
 			
@@ -105,12 +105,7 @@
 			administration.verifyTabMayPresent("Title/Occupation");
 			administration.validateInputFieldDisplayed("Title/Occupation");
 			administration.validateInputFieldDisplayed("Description");
-			//administration.verifyButtonisDisplayedI1("Ok");
-			//administration.verifyButtonisDisplayedI1("Clear");
-			//administration.validateDivCheckboxDisplayedI1("Active");
-			//administration.verifyDivCheckboxisActiveTitle("Active");
-	
-			
+		
 			
 			//WR-35484-MK0050.16
 			testStepInfo("WR-35484-MK0050.16");
@@ -153,13 +148,11 @@
 			testStepInfo("WR-35484-MK0050.20");
 			administration.clickOnTabs("Title/Occupation");
 			clickOnConfigurationButton("New","pageContent");
-			administration.validateInputFieldTitle("Title/Occupation", "TEST");
-			administration.validateInputFieldTitle("Description", "TEST");
+			administration.validateInputFieldTitle("Title/Occupation", newTitleOrOccupation);
+			administration.validateInputFieldTitle("Description",description);
 			clickOnConfigurationButton("Save","pageContent");
 			waitTime(2);
 			administration.clickonPopupButton("A duplicate active Personnel Title exist. Please re-enter", "Ok");
-			//administration.clickonPopupButton("A duplicate record already exists. Please re-enter.", "OK");
-			//A duplicate active Personnel Title exist. Please re-enter
 			clickOnConfigurationButton("Cancel","pageContent");
 			
 			//WR-35484-MK0050.01
@@ -222,7 +215,17 @@
 			administration.verifyACTabMayPresent("Title/Occupation");
 			clickOnAccessControlTab("Title/Occupation");
 			administration.verifyQueryTabByDefault("Query", "Title/Occupation");
+			administration.clickOnTabs("Title/Occupation");
 			administration.verifyButtonIsEnabled("pageContent", "New");
+			
+			testStepInfo("To Stablize the application");
+			administration.clickOnTabs("Query");
+			clickOnButton("Ok");
+			waitTime(2);
+			administration.clickOnExistingRow("Title/Occupation", newTitleOrOccupation, "specificInstructionListGridContainer");
+			administration.movetobutton("Delete");
+			//Do you want to Delete the Record?
+			administration.clickonDeletePopupButton("Do you want to Delete the Record?", "Yes");
 	
 			//TODO: WR-35484-MK0050.10 - Must be logged in to MBU for this one
 			//TODO: WR-35484-MK0050.11 - Must be logged in to MBU for this one
