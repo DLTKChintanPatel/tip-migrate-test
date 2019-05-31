@@ -1,4 +1,4 @@
-// LINT_TAG F3689FAACF6CCA6F4A8337A085B1E8CAE24768E475EE7415EF5C0331E70CD989
+// LINT_TAG 23C720A10D6FA46BD00F803622C9D536E57BBBC6A9B82C3F88658597535B0D86
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -127,9 +127,37 @@ class GtProcessController extends ComponentController {
                 angular.element('#gtWarn').modal('show');
             } else {
                 this.domain.toolCriteria = data.toolCriteria;
-                this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+                if (data.toolCriteria.length > 0) {
+                    this.reloadData(data.toolCriteria[0]);
+                }
+                //this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
             }
         });
+    }
+
+    reloadData(crit) {
+        self = this;
+        let request = {
+            "businessUnit": self.userData.businessUnit,
+            "gtsn":         crit.gtsn,
+            "gtype":        this.domain.gtSelectRow.gtype,
+            "status":       self.domain.calStatus,
+            "stockRoom":    this.domain.gtSelectRow.stockRoom
+        };
+        this.dataService.getgtProcessData(request)
+            .then(data => {
+                if ( data.data.message ) {
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    angular.element( '#gtWarn' ).modal( 'show' );
+                } else {
+                    self.domain.selectedGtProcessData = data.data;
+                    self.domain.gtCalRecord = data.data.gtCalRecord;
+                    self.domain.setToolCriteria(data.data.toolCriteria);
+                    this.domain.gtSelectRow.inspStatus = "S";
+                    //this.navigateToState('app.gtprocess.gtprocessident');
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
+                }
+            });
     }
 
     getProcedureListGridConfigs (self) {
