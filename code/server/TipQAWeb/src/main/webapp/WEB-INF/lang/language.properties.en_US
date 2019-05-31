@@ -7982,3 +7982,4 @@ CHCCAAUDIT=Cause Corrective Action
 RECEIVING_DATE_MRP_NEEDED=Receiving Date MRP Needed
 DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT = Do you want to reverse the current document?
 DUPLICATE_DMTYPE_CODE = This DM Type already exists.
+CORRECTIVE_ACTION_CODE_DESCRIPTION = Corrective Action Code Description
