@@ -1,4 +1,4 @@
-// LINT_TAG 5DD263C6ADDB62A873A08F26733E35EF335B7765C24D0505A4A4D0C9C174BC87
+// LINT_TAG 94A8B86A0EEB958781268C7C3748851C4C4A575F5B36220434A87E22983E4637
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -73,6 +73,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
             this.domain.clear();
+            this.casn = null;
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
@@ -1639,7 +1640,7 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info("isElementValid");
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
