@@ -1,4 +1,4 @@
-// LINT_TAG 89AF8C01196172EF20111887B702AF86CF5DC3734D0EE81BEE30AF894C25D7DE
+// LINT_TAG A9CB6C36319211C376F7E83EC8E2E5192CF715D20D543F687C0FB1CB5B393FEF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -435,10 +435,14 @@ class CaTaskPlanController extends CorrectiveActionController {
                         $log.info( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
+                            /*if ( message.indexOf( "exception" ) >= 0 ) {
                                 this.warningMessage = message;
                             } else {
                                 this.warningMessage = this.vari[0][message];
+                            }*/
+                            this.warningMessage = this.vari[0][message];
+                            if (!this.warningMessage) {
+                                this.warningMessage = message;
                             }
                             angular.element( '#warningMessCaTask' ).modal( 'show' );
                         } else {
@@ -454,6 +458,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                         }
                     } );
             }
+        } else {
+            let deferred = this.$q.defer();
+            deferred.resolve([]);
+            return deferred.promise;
         }
     }
 
