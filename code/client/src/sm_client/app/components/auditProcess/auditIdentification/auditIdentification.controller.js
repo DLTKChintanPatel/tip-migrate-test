@@ -1,4 +1,4 @@
-// LINT_TAG 30140D480FAC8DDE18ED31D01AB8C76B73AA2BFBA51F2F4386937097B3C59EED
+// LINT_TAG 3A98A27A512CE37CA9505FA40A911A99762F11EFC80DAB2CA83E154F9E238DD8
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1072,8 +1072,10 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     dataUpdated() {
-        this.dataChanged = true;
-        this.markRecordChanged();
+        if (!(this.domain && this.domain.isAuditReadOnly)) {
+            this.dataChanged = true;
+            this.markRecordChanged();
+        }
     }
 
     changeState() {
