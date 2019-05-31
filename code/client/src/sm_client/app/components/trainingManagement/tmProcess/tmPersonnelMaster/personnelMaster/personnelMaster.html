@@ -110,7 +110,7 @@
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                         <input type="text" class="form-control" maxlength="30" ng-model="vm.record.workCenter" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()">
-                        <span ng-click="!vm.isScreenReadOnly() && vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="!vm.isScreenReadOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
