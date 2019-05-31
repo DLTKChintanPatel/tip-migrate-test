@@ -1,4 +1,4 @@
-// LINT_TAG F72ABEA3C490766A388866C177704E8539E7D918BDF6C5CBB5486B269F74A9C5
+// LINT_TAG 66D59A5DD8414BDD9EEF4BD065EE7996978ADB1D6EDB6D22DFA0E00ECFC0579D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -51,7 +50,7 @@ public class GDmItemMasterService {
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
             gDmItemMasterRel = gDmItemMasterDAO.getGDmItemMasterRel(req.getDmsn(), gDmItemMasterRelObj.getPartNumber(), gDmItemMasterRelObj.getBusinessUnit());
             if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() == 0) {
-                response.setMessage("DUPLICATE_PART_NUMBER");
+                response.setMessage("DUPLICATE_PART_NUMBER_EXIST");
                 return response;
             } else {
                 if(!StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber())){
