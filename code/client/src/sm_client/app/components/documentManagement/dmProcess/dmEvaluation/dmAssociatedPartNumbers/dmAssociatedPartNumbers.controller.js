@@ -291,6 +291,9 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.relationDataEdited = false;
+                for (var i = 0; i < this.gridData.length;i++) {
+                    this.gridData[i].modified = false;
+                }
                 this.domain.dmData.items = angular.copy(this.gridData);
                 this.domain.makeDmCopy();
             }
