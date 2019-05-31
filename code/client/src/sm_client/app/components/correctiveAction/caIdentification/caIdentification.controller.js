@@ -1640,7 +1640,7 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info("isElementValid");
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
