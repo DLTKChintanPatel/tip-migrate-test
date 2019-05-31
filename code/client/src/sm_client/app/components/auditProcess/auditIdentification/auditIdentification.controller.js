@@ -1,4 +1,4 @@
-// LINT_TAG 30140D480FAC8DDE18ED31D01AB8C76B73AA2BFBA51F2F4386937097B3C59EED
+// LINT_TAG E918869B89071DE77A8AB3C8F46D00EE98C2EACD78F04199FA7DF8CC7D86B2D2
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -357,17 +357,19 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     updateSiteCode() {
-        this.dataChanged = true;
-        this.markRecordChanged();
-        if (this.userData.restrictSupplier) {
-            this.auditIdentificationData.amRecord.siteCodeList = [];
-            let supplier = this.auditIdentificationData.amRecord.supplier;
-            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
-                this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+        if (!this.domain.isAuditReadOnly) {
+            this.dataChanged = true;
+            this.markRecordChanged();
+            if (this.userData.restrictSupplier) {
+                this.auditIdentificationData.amRecord.siteCodeList = [];
+                let supplier = this.auditIdentificationData.amRecord.supplier;
+                for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                    this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+                }
+                this.auditIdentificationData.amRecord.siteCodeList.push("");
+            } else {
+                this.validateSupplierAndGetSiteCodes();
             }
-            this.auditIdentificationData.amRecord.siteCodeList.push("");
-        } else {
-            this.validateSupplierAndGetSiteCodes();
         }
     }
 
@@ -1072,8 +1074,10 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     dataUpdated() {
-        this.dataChanged = true;
-        this.markRecordChanged();
+        if (!this.domain.isAuditReadOnly) {
+            this.dataChanged = true;
+            this.markRecordChanged();
+        }
     }
 
     changeState() {
@@ -1975,8 +1979,10 @@ class AuditIdentificationController extends AuditProcessController {
     // }
 
     updatedObjComment() {
-        this.auditIdentificationData.amRecord.isTextRevised = "T";
-        this.dataChanged = true;
+        if (!this.domain.isAuditReadOnly) {
+            this.auditIdentificationData.amRecord.isTextRevised = "T";
+            this.dataChanged = true;
+        }
     }
 
     saveObjectiveAttachments(attachmentGrp) {
