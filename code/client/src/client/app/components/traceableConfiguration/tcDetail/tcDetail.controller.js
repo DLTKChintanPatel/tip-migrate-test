@@ -525,7 +525,7 @@ class TcDetailController extends TraceableConfigurationController {
                 // queryData.substWorkOrder = this.substWorkOrder;
                 // this.setDataElements(result, queryData);
                 this.stopNav = false;
-                if(isConfigComplete && result.success === 'T'){
+                if(isConfigComplete && result.success === 'T' && this.approvalAllowed){
                     angular.element('#DeviceApprovalQuestion').modal('show');
                 }
             });
