@@ -1,4 +1,4 @@
-// LINT_TAG 765F693E79AFFC0F34F8E64AA8B8B51730CDBE0A1BAE995A648B159A42B86EEF
+// LINT_TAG C33B4C783D4901B1CA702F363B3B2DF05F2BEFDDFAAF63C54D701D01B914E3C8
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2051,8 +2051,20 @@ class TcDetailController extends TraceableConfigurationController {
 
     clickApplyChanges () {
         this.isApplyClicked = true;
+        this.validateRowChanges();
+        // else{
+        //      this.warningMessage = "An error occured while saving changes.";
+        //      angular.element('#warningMess').modal('show');
+        // }
+    }
+
+    saveGridChanges() {
+        this.isApplyClicked = true;
         this.skipDupRowValidation = true;
         this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
+    }
+
+    validateRowChanges() {
         this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
             if ( result ) {
                 if ( !this.massDataEntry ) {
@@ -2066,10 +2078,6 @@ class TcDetailController extends TraceableConfigurationController {
                 this.updateRows();
             }
         } );
-        // else{
-        //      this.warningMessage = "An error occured while saving changes.";
-        //      angular.element('#warningMess').modal('show');
-        // }
     }
 
     openZoomMemoForm ( element ) {
