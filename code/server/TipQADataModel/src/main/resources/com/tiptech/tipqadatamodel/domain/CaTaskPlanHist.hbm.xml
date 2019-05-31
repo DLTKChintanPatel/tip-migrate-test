@@ -35,7 +35,7 @@
       <column length="3" name="CORRECT_CODE"/>
     </property>
     <property name="correctLongDesc" type="string">
-      <column length="50" name="CORRECT_LONG_DESC"/>
+      <column length="80" name="CORRECT_LONG_DESC"/>
     </property>
     <property name="taskPlanMtsn" type="java.lang.Long">
       <column name="TASK_PLAN_MTSN" precision="10" scale="0">
