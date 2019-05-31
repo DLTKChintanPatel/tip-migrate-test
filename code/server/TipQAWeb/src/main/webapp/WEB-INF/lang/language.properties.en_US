@@ -7935,3 +7935,4 @@ CONFIRM = Confirm
 DUPLICATE_DMCATEGORY_CODE = A Duplicate Category Code Already Exists
 DUPLICATE_DMTYPE_CODE_IN_HIST = This DM Type already exists in the history record. Do you want to use the history data?
 DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT = Do you want to reverse the current document?
+DUPLICATE_DMTYPE_CODE = This DM Type already exists.

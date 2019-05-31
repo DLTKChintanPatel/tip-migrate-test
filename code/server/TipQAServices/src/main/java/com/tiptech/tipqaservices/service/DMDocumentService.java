@@ -1,4 +1,4 @@
-// LINT_TAG BB8FB97DA46C11D592A422268FC986FC9782CFA6D6301BA24565C181AF504F4F
+// LINT_TAG 33DEF34A0B1D6BF97A82809CCF479D6B03ACB3D5B85BAEECA0ED426A72D1D22C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1784,12 +1784,12 @@ public class DMDocumentService {
     
     public UpdateDmEscalationResponseDTO dmEscalationUpdate(UpdateDmEscalationRequestDTO request) throws IllegalAccessException, InvocationTargetException, SQLException, Throwable {
         UpdateDmEscalationResponseDTO response = new UpdateDmEscalationResponseDTO();
-        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         request.getDmDocument().setDateModified(dateUtils.getCurrentDBDate());
         request.getDmDocument().setWhoModified(userInfo.getLoginId());
         request.getDmDocument().setRevision(request.getDmDocument().getRevision() + 1);
         dmDocumentDAO.saveOrUpdateDmDocument(request.getDmDocument());
-        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), businessUnitsWithMBU);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), request.getDmDocument().getBusinessUnit());
         getNcRecordForDm(dmDocument);
         response.setDmDocument(dmDocument);
         return response;

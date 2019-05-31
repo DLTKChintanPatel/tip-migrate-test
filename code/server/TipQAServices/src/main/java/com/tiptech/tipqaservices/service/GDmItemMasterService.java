@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDmItemMasterDAO;
 import com.tiptech.tipqadatamodel.domain.GDmItemMasterRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,11 +40,14 @@ public class GDmItemMasterService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public ResultDTO saveOrUpdateGDmItemMasterRel(GDmItemMasterRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         GDmItemMasterRel gDmItemMasterRel = null;
-
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
             gDmItemMasterRel = gDmItemMasterDAO.getGDmItemMasterRel(req.getDmsn(), gDmItemMasterRelObj.getPartNumber(), gDmItemMasterRelObj.getBusinessUnit());
             if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() == 0) {
@@ -50,7 +55,7 @@ public class GDmItemMasterService {
                 return response;
             } else {
                 if(!StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber())){
-                  GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber());
+                  GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
                   if(gItemMaster == null){
                    response.setMessage("PART_NUMBER_IS_NOT_VALID");
                    return response;
