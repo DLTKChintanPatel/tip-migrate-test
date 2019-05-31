@@ -289,6 +289,9 @@
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                     </div>
                     <div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
+                    </div>
+                    <div>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div>
