@@ -1,4 +1,4 @@
-// LINT_TAG CBF4696DCEE84F62E0C6749F1C9184951CD1FCBB68923C5FF129F93DCFACD6D8
+// LINT_TAG 4A79A12E2C1977D58EB6252C069ADC23A1206846C16F91E2FA577FB54296546A
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1045,7 +1045,7 @@ class NcIdentificationController extends NonconformanceController {
             this.twoPaneDone();
         } else {
             let lrparams = {
-                "title":        this.vari[0].Allocated_SN_FROM_WO,
+                "title":        this.vari[0].ALLOCATED_SN_FROM_WO,
                 "itemOneTitle": this.vari[0].PART_NUMBER,
                 "itemOne":      this.ncRecord.ncPn,
                 "itemTwoTitle": this.vari[0].WORK_ORDER,

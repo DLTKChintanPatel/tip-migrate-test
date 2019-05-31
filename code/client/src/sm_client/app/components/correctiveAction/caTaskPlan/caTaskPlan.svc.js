@@ -1,4 +1,4 @@
-// LINT_TAG F4D782BA550C3EFDF9A3B534BDC027F9295651F9B9357C752AC1AE9594FBB463
+// LINT_TAG A9A93061EF54277E0E22147BDB0483E6A07A4BAE199F9ADF485942E5357F022
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -30,14 +30,14 @@ class caTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'correctCode',
-                "caption":      lang.CATEGORY_CODE,
+                "caption":      lang.CA_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'correctLongDesc',
-                "caption":      lang.CATEGORY_CODE_DESC,
+                "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -61,10 +61,10 @@ class caTaskPlanService {
                 "caption":   lang.CORRECT_OR_PREVENT
             },
             {
-                "alignment": 'center',
-                "dataField": 'assignTo',
-                "caption":   lang.ASSIGNED_TO,
-                cellTemplate: (container, options) => {
+                "alignment":    'center',
+                "dataField":    'assignTo',
+                "caption":      lang.ASSIGNED_TO,
+                "cellTemplate": (container, options) => {
                     if (options.data.assignTo) {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
@@ -102,7 +102,7 @@ class caTaskPlanService {
                 "dataField":    'verifiedBy',
                 "allowEditing": false,
                 "caption":      lang.COMPLETED_BY,
-                cellTemplate: (container, options) => {
+                "cellTemplate": (container, options) => {
                     if (options.data.verifiedBy) {
                         container.append(`${options.data.verifiedBy} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
