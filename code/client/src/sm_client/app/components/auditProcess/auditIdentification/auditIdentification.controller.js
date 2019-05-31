@@ -1,4 +1,4 @@
-// LINT_TAG E918869B89071DE77A8AB3C8F46D00EE98C2EACD78F04199FA7DF8CC7D86B2D2
+// LINT_TAG F25AF25EF14E7CA9F883730C41B025285AC57A6D82C3CD4165EFE639601F6F42
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -123,7 +123,12 @@ class AuditIdentificationController extends AuditProcessController {
     assignVariables() {
         this.fromAssignedTo = false;
         this.fromToBeAudited = true;
-        this.domain.isAuditReadOnly = (this.auditParams && this.auditParams.isAuditViewOnly) ? true : false;
+        this.domain.isAuditReadOnly = true;
+        if (this.userData.menuAccessMap.AMfrmAMAudit384) {
+            if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
+                this.domain.isAuditReadOnly = false;
+            }
+        }
         this.isAmSchedulingDisabled = true;
     }
 

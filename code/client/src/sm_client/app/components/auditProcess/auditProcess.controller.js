@@ -1,4 +1,4 @@
-// LINT_TAG 1F975104CDEDBB712DF14E1FA61AD392269A520319D75A866B3BEBC0535D9A1
+// LINT_TAG A82970BB3B1835275E49E7538F3F8A44A6F29F7FBFFA880BD545BC6B15E9A318
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -497,7 +497,7 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name != 'app.auditprocess.auditidentification') {
             return canView;
         }
-        if (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.auditIdentificationTabParams.isAuditViewOnly) {
+        if (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.isAuditReadOnly) {
             canView = true;
         }
         return canView;
