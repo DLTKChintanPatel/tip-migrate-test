@@ -1,4 +1,4 @@
-// LINT_TAG EF00DE804A6ADACDEBDF7980F3BBDC070D2D40D361BAA99983099E36B1A6391D
+// LINT_TAG BAE76344156E29A73DD03C601C120E2D637D6136F27F2D616870BCF823C05651
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2783,10 +2783,10 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public SnBomUpper getBomUpper(long ulsn, BigDecimal rev, List<String> businessUnits) {
+    public SnBomUpper getBomUpper(long ulsn, BigDecimal rev, String businessUnit) {
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulsn", ulsn));
         if(rev != null){
            cr.add(Restrictions.eq("ulRev",  rev)); 

@@ -1,4 +1,4 @@
-// LINT_TAG FFFE1C400155843BC1AD2D15B0975A3D40268CEBB6E39FCBB8C63F22AFEE84B2
+// LINT_TAG BFEB4C2F7BBDAE92F6464789CF7889911D9DA06A791DA76764A117E1F5CC80F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -32,6 +33,7 @@ public class GRiskAssessmentLevelDAO {
         Criteria cr = session.createCriteria(GRiskAssessmentLevel.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("displayOrder"));
         List<GRiskAssessmentLevel> riskAssessmentLevel = cr.list();
         return riskAssessmentLevel;
     }
@@ -68,6 +70,7 @@ public class GRiskAssessmentLevelDAO {
         } else {
             cr.add(Restrictions.eq("RStatus", "A"));
         }
+        cr.addOrder(Order.asc("displayOrder"));
         List<GRiskAssessmentLevel> riskAssessmentLevels = cr.list();
         return riskAssessmentLevels;
     }
