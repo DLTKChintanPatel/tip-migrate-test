@@ -1,4 +1,4 @@
-<div class="container">
+<div class="container" style="overflow-y:auto; height: 458px;">
     <div class="row">
         <div class="col-xs-9 h2 margin2">Nonconformance Task Plan</div>
         <div class="col-xs-3 ">
@@ -38,32 +38,36 @@
     </div>
 
     <div class="row">
-        <div style="z-index: 1" class="col-xs-6">
+        <div style="z-index: 1" class="col-xs-12">
             <form>
                 <div class="form-group margin2">
                     <h5 class="margin2">Disposition Task Instructions</h5>
                     <textarea class="form-control" rows="3" readonly id="inputDispositionTaskInstructions" ng-model="vm.dispositionTaskInstructionsMemo"></textarea>
-                </div>
-            </form>
-        </div>
-        <div style="z-index: 0" class="col-xs-6">
-            <form>
-                <div class="form-group margin2">
-                    <h5 class="margin2" ng-class="{'invalid-label': vm.validations.resultsMemo.invalid}">Results</h5>
-                    <textarea class="form-control" ng-class="{'required-field': vm.validations.resultsMemo.required}" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="resultsMemo" 
-                        ng-model="vm.resultsMemo" ng-change="vm.isRowUpdated = true" ng-attr-title="{{vm.validations.resultsMemo.tooltip}}"></textarea>
+                    <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
                 </div>
             </form>
         </div>
     </div>
     <div class="row">
+        <div style="z-index: 0" class="col-xs-12">
+            <form>
+                <div class="form-group margin2">
+                    <h5 class="margin2" ng-class="{'invalid-label': vm.validations.resultsMemo.invalid}">Results</h5>
+                    <textarea class="form-control" ng-class="{'required-field': vm.validations.resultsMemo.required}" ng-readonly="vm.resultsMemoIsReadOnly" rows="3" id="resultsMemo" 
+                        ng-model="vm.resultsMemo" ng-change="vm.isRowUpdated = true" ng-attr-title="{{vm.validations.resultsMemo.tooltip}}"></textarea>
+                        <attachmentbar class="dropup" settings="vm.resultAttachSettings" save-parent="vm.saveResultAttach(attachmentGrp)"></attachmentbar>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- <div class="row">
         <div class="col-xs-6">
             <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
         </div>
         <div class="col-xs-6">
             <attachmentbar class="dropup" settings="vm.resultAttachSettings" save-parent="vm.saveResultAttach(attachmentGrp)"></attachmentbar>
         </div>
-    </div>
+    </div> -->
 </div>
 <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
     <div class="modal-dialog" role="document">
