@@ -1,4 +1,4 @@
-// LINT_TAG 1D1BB7C0D1A27BBC9B24A3848B1E3B8E48A9857565306B297EFE735F1F46CE3C
+// LINT_TAG F8AABC96131F618E2BE2EB90D351B170A1577CE33DCEBCA4607648D697B52746
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -811,7 +811,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
         this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
 
-        this.setElementState( "detailTaskPlanReq", this.caType.allowTypeEditTaskPlanReq == 'T' ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
+        this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
         this.setElementState( "causeCode", "F", "O", "T" );
         this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
         this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
