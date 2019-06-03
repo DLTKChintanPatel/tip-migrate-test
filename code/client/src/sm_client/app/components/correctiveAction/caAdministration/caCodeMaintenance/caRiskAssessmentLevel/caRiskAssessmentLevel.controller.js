@@ -1,4 +1,4 @@
-// LINT_TAG 5AD791DEAA7368A2EC820A8DA4711FF9045AECAD505CDACF684D1F204CE3CB5
+// LINT_TAG 29F2246C40195455A3266143B3471D318936FFC05B6E54AA0CECDC87CBAE59A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -33,7 +33,7 @@ class CARiskAssessmentLevelController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -51,19 +51,16 @@ class CARiskAssessmentLevelController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     getLoginIdRelationByModule( allRelations, module ) {
         let relationForModule = allRelations.filter( relation => {
             return relation.appliesToModule == module;
-        })
+        });
         return relationForModule;
     }
 
-
     updateRecord(record, newStatus) {
-
         let idx = this.domain.caRiskAssessmentLevelGridData.findIndex( function(elem) {
             return (elem.riskAssessmentLevel == record.riskAssessmentLevel && elem.businessUnit == record.businessUnit);
         });
@@ -73,17 +70,11 @@ class CARiskAssessmentLevelController extends ComponentController {
         params.RStatus = newStatus;
         this.dataService.saveRiskAssessmentLevelData(params).then( data => {
             $log.info("saveRiskAssessmentLevelData:", data);
-            if (!data.data.success) {
+            if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#agWarningModal").modal("show");
             } else {
-                done = data.data.success;
-                if (!done) {
-                    // should never get here
-                    this.warningMessage = this.vari[0].UPDATE_FAILED;
-                    angular.element("#agWarningModal").modal("show");
-                }
-                if ( done && idx >= 0 ) {
+                if ( idx >= 0 ) {
                     this.domain.caRiskAssessmentLevelGridData.splice(idx, 1);
                     if (this.domain.caRiskAssessmentLevelGridData.length > 0) {
                         this.domain.currentRecordIndex = 0;
@@ -95,28 +86,27 @@ class CARiskAssessmentLevelController extends ComponentController {
                 }
             }
         });
-        
     }
 
     // save data
-    saveData(){
+    saveData() {
         this.scope.$broadcast('SAVE_DATA');
     }
 
-    cancelData(){
+    cancelData() {
         this.scope.$broadcast('CANCEL_DATA');
     }
 
-    createRecord(){
+    createRecord() {
         $log.info("createRecord");
         if (this.$state.current.name != 'app.cariskassessmentlevel.cariskassessmentlevelformview') {
-            this.$state.go('app.cariskassessmentlevel.cariskassessmentlevelformview', {redirectToState: 'new'});
+            this.$state.go('app.cariskassessmentlevel.cariskassessmentlevelformview', { "redirectToState": 'new' });
         } else {
             this.scope.$broadcast('CREATE_RECORD');
         }
     }
 
-    deleteRecord(){
+    deleteRecord() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -127,7 +117,7 @@ class CARiskAssessmentLevelController extends ComponentController {
         this.scope.$broadcast('DELETE_RECORD');
     }
 
-    reactivate(){
+    reactivate() {
         this.updateRecord(this.domain.currentSelectedRecord, "A");
         // this.scope.$broadcast('REACTIVATE_RECORD');
     }
@@ -172,8 +162,6 @@ class CARiskAssessmentLevelController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
-
-
 }
 
 export default CARiskAssessmentLevelController;

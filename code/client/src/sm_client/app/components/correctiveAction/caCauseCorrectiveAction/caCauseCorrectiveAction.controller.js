@@ -1,4 +1,4 @@
-// LINT_TAG F8AABC96131F618E2BE2EB90D351B170A1577CE33DCEBCA4607648D697B52746
+// LINT_TAG 229EBBF7E0C0B1F296CA90B1D3FF63EE1CDC14EFEEA7A7251DEC573373A246DC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -34,7 +34,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.defaultContacts = [];
         this.savedDataWarningMsgs = [];
         this.userAcceptedAllWarnings = false;
-
+        this.warningMessage = '';
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -1169,52 +1169,72 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } );
     }
 
+    addWarningMessageToList(message) {
+        if (message) {
+            if (this.warningMessage) {
+                this.warningMessage = this.warningMessage + '\n';
+            } else {
+                this.warningMessage = message;
+            }
+        }
+    }
+
     validateRequiredFields () {
         this.warningMessage = '';
         this.savedDataWarningMsgs = [];
 
         for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
             if ( !this.caData.calineCaCo[i].causeCode ) {
-                this.warningMessage = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
             // if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && !this.caData.calineCaCo[i].correctCode ) {
             //     this.warningMessage = this.vari[0].ENTER_CA_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
             // }
             if ( this.caData.calineCaCo[i].rcaDefined === 'F' && this.caType.typeStyle === 'T' ) {
-                this.warningMessage = this.vari[0].CHECK_RCA_VERIFIED_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].CHECK_RCA_VERIFIED_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
             if ( this.caData.calineCaCo[i].pcaDefined === 'F' && this.caType.typeStyle === 'T' ) {
-                this.warningMessage = this.vari[0].CHECK_CA_VERIFIED_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].CHECK_CA_VERIFIED_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
             if ( this.caType.fillCcWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].causeCode ) ) {
-                this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].CAUSE_CODE_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
             if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && this.caType.fillCaWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctCode ) ) {
-                this.warningMessage = this.vari[0].CORRECTIVE_ACTION_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].CORRECTIVE_ACTION_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
             if ( this.lookUpUIElementById.costOfQuality.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].costOfQuality ) ) {
-                this.warningMessage = this.vari[0].COST_OF_QUALITY_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].COST_OF_QUALITY_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
             if ( this.lookUpUIElementById.subtierSupplier.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].subtierSupplier ) ) {
-                this.warningMessage = this.vari[0].SUBTIER_SUPPLIER_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                let message = this.vari[0].SUBTIER_SUPPLIER_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
             }
 
             if ( this.lookUpUIElementById.causeDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].causeDescription ) ) {
-                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
-                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.causeDescription.displayLabelID] );
+                let message = this.vari[0].ENTER_VALID_VARIABLE;
+                message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.causeDescription.displayLabelID] );
+                this.addWarningMessageToList(message);
             }
             if ( this.lookUpUIElementById.correctiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].correctiveActionDescription ) ) {
-                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
-                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.correctiveActionDescription.displayLabelID] );
+                let message = this.vari[0].ENTER_VALID_VARIABLE;
+                message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.correctiveActionDescription.displayLabelID] );
+                this.addWarningMessageToList(message);
             }
             if ( this.lookUpUIElementById.preventiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].preventiveActionDescription ) ) {
-                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
-                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.preventiveActionDescription.displayLabelID] );
+                let message = this.vari[0].ENTER_VALID_VARIABLE;
+                message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.preventiveActionDescription.displayLabelID] );
+                this.addWarningMessageToList(message);
             }
         }
 
         if ( this.warningMessage ) {
-            angular.element( '#warningMessCaCause' ).modal( 'show' );
+            this.displayErrorMessage(this.warningMessage);
             return false;
         }
 
