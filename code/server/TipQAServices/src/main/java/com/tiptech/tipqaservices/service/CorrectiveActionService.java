@@ -1,4 +1,4 @@
-// LINT_TAG EC48A1A4BDB672A2162D9884913C378733624C430012DC2ABF2F136BC8B6BBBE
+// LINT_TAG 8FBA31186861EEA0055BE2C468B1E9BA6E712E3556291F566BEDF437189B3486
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2599,6 +2599,7 @@ public class CorrectiveActionService extends BaseDAO {
                 MemoResponseDTO memoText = memoService.getMemoText(memoReq, caTaskPlanTemplateLowerData.get(i).getBusinessUnit());
                 obj.setMemoText(memoText.getText());
             }
+            obj.setTextEdited(Boolean.FALSE);
             res.add(obj);
         }
         response.setTaskPlanTemplateNameData(res);
@@ -2614,7 +2615,7 @@ public class CorrectiveActionService extends BaseDAO {
             if (!isNull(caCodeData)) {
                 List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
                 List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
-                if(existingRecs.size() > 0){
+                if(existingRecs.size() > 0 && (request.getTaskPlanTemplateLowerData().get(i).getTextEdited() == null || !request.getTaskPlanTemplateLowerData().get(i).getTextEdited())){
                     response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
                     return response;
                 }
