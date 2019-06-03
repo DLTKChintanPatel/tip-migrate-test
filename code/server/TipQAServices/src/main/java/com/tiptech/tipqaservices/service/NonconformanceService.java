@@ -1,4 +1,4 @@
-// LINT_TAG 6E57DE718AA3746B68898CAA4EE47DE659F61A09A0815C3A31EA83B5F9475D81
+// LINT_TAG 95D24DD63D86B7A25F1DC9F2E71647C33FCF964F9F35FBB199AF3B0661205F38
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2347,7 +2347,7 @@ public class NonconformanceService {
                     if(!isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals(EnumTypes.MODULE_NAME.NC.toString()) && req.isIsNcCreating()){
                         //get parent document
                         Nonconform parentNc = nonconformanceDAO.getNonconformance(ncRecord.getNcReferenceDoc(), ncRecord.getBusinessUnit());
-                        if(ncRecord.getNcFailChainLvl() == null) {
+                        if(ncRecord.getNcFailChainLvl() == null && parentNc != null) {
                             //if null parent document will be set to 1
                             ncRecord.setNcFailChainLvl(2L);
                             parentNc.setNcFailChainLvl(1L);
@@ -4569,12 +4569,14 @@ public class NonconformanceService {
             if(!isNull(gApprGroupsRecord)){
                 if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
                     List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList, "NC");
-                    for(GApprGroupsToLoginRel rel : recordList){
-                        AcIds acIds = userDAO.getAcIds(rel.getLoginid());
-                        rel.setFirstName(acIds.getFirstname());
-                        rel.setLastName(acIds.getLastname());
+                    if (recordList != null) {
+                        for (GApprGroupsToLoginRel rel : recordList) {
+                            AcIds acIds = userDAO.getAcIds(rel.getLoginid());
+                            rel.setFirstName(acIds.getFirstname());
+                            rel.setLastName(acIds.getLastname());
+                        }
+                        response.setLoginIdList(recordList);
                     }
-                    response.setLoginIdList(recordList);
                 }
                 response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
             }

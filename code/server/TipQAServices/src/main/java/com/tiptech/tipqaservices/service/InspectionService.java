@@ -1,4 +1,4 @@
-// LINT_TAG 43F1435F0AB19D3F8834E4023BC52E034694170A1CEB6DB71C553B654A0A14C5
+// LINT_TAG FF1C171133C8A6A82D9FA990AF81D22D3A22303DEF89EA7415AAE4D5FED5B442
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4431,14 +4431,20 @@ public class InspectionService {
             case "1916":
                 letter = receivingInspectionService.getSampleLetter(session, businessUnit, inspectLevel, lotQty);
                 if(session != null) {
-                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, currentLevel, letter, measurementType);
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, inspectLevel, letter, measurementType);
                 } else {
-                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, measurementType);
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, inspectLevel, letter, measurementType);
                 }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             default:
-                sampleSize = BigDecimal.ZERO;
+                letter = receivingInspectionService.getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, planCode, letter, null);
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
+                }
+                sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
         if(sampleSize.compareTo(lotQty) > 0) {
@@ -4541,7 +4547,7 @@ public class InspectionService {
                     // find index of currentLevel
                     int idx = 0;
                     for(idx = 0; idx < milLevels.size(); idx++) {
-                        if(currentLevel.equals(milLevels.get(idx).getAutoLevel())) {
+                        if(inspectionLevel.equals(milLevels.get(idx).getAutoLevel())) {
                             break;
                         }
                     }
@@ -4556,6 +4562,7 @@ public class InspectionService {
 
                 break;
             default:
+                inspectLevel = inspectionLevel;
                 break;
         }
         return inspectLevel;

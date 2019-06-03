@@ -1,4 +1,4 @@
-// LINT_TAG 78F24AD8FFC3709C8E12FCD32F782E761F3F543832130E5D2E272B4BD98694E3
+// LINT_TAG C96C515C1330167311766CAF0A9DA78EDA69A19CC0B5B5C214731ECC8AA5B982
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -551,7 +551,7 @@ public class ReceivingInspectionService {
                     // find index of currentLevel
                     int idx = 0;
                     for(idx = 0; idx < milLevels.size(); idx++) {
-                        if(currentLevel.equals(milLevels.get(idx).getAutoLevel())) {
+                        if(dto.getInspectionLevel().equals(milLevels.get(idx).getAutoLevel())) {
                             break;
                         }
                     }
@@ -566,6 +566,7 @@ public class ReceivingInspectionService {
 
                 break;
             default:
+                inspectLevel = dto.getInspectionLevel();
                 break;
         }
         return inspectLevel;
@@ -597,6 +598,7 @@ public class ReceivingInspectionService {
                 aql = BigDecimal.ZERO;
                 break;
             default:
+                aql = dto.getAql() != null ? dto.getAql() : BigDecimal.ZERO;
                 break;
         }
         return aql;
@@ -653,14 +655,21 @@ public class ReceivingInspectionService {
             case "1916":
                 letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
                 if(session != null) {
-                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, inspectLevel, letter, dto.getMeasurementType());
                 } else {
-                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, inspectLevel, letter, dto.getMeasurementType());
                 }
                 rejectQty = (gas != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
                 break;
             default:
                 rejectQty = BigDecimal.ZERO;
+                letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, planCode, letter, null);
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
+                }
+                rejectQty = (gas != null ? BigDecimal.valueOf(gas.getRejectQty()) : BigDecimal.ZERO);
                 break;
         }
         return rejectQty;
@@ -712,14 +721,20 @@ public class ReceivingInspectionService {
             case "1916":
                 letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
                 if(session != null) {
-                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, inspectLevel, letter, dto.getMeasurementType());
                 } else {
-                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, dto.getMeasurementType());
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, inspectLevel, letter, dto.getMeasurementType());
                 }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             default:
-                sampleSize = BigDecimal.ZERO;
+                letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, planCode, letter, null);
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
+                }
+                sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
         if(sampleSize.compareTo(lotQty) > 0) {
