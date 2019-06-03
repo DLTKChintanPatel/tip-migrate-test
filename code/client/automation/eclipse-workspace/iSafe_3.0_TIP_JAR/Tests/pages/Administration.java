@@ -1787,8 +1787,6 @@ return actualResult;
 
 	public void verifyButtonisDisplayed(String buttonName) {
 
-//		String buttonNameXpath = "" + buttonName + " Button#xpath=//button[contains(text(),'" + buttonName + "')]";
-//		moveToElement(buttonNameXpath);
 		try {
 			String buttonTitleXpath = "" + buttonName + " Button#xpath=//button[contains(@title,'" + buttonName + "')] | //button[contains(text(),'" + buttonName + "')]";
 			moveToElement(buttonTitleXpath);
@@ -4439,7 +4437,7 @@ try {
 
 	}
 	
-	public void verifyTableINotsEmpty(String tabName) {
+	public void verifyTableINotEmpty(String tabName) {
 		String tableID = tableIDGetter();
 		String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
 		try {
@@ -7493,8 +7491,9 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 public List<String> getTableColumnData(String headerName) {
 	List<String> countryCodeList = new ArrayList<String>();
 	List<WebElement> tableRows = null;
+	String tableID = null;
 	try {
-		String tableID = tableIDGetter();
+		 tableID = tableIDGetter();
 		String tableGrid = "Grid Table#xpath=//div[@id='" + tableID + "']";
 		WebElement table = findWebElement(tableGrid);
 		int columnIndex = getTableColumnIndexs(tableID, tableGrid, tableHeader, headerName);
@@ -7517,6 +7516,10 @@ public List<String> getTableColumnData(String headerName) {
 	}
 			catch (Exception e) {
 		testStepFailed(e.getMessage());
+	}
+	finally {
+		String firstRow = "GridRow#xpath=//div[@id='" + tableID + "']//tr[contains(@class,'dx-data-row')][1]//td[1]";
+		scrolltoGivenData(firstRow);
 	}
 	return countryCodeList;
 }
@@ -7867,7 +7870,7 @@ public void doubleClickOnFirstRow() {
 	}
 }
 
-public List<String>getTableRowData () {
+public List<String>getTableRowData() {
 	List<String> tableColumnList = new ArrayList<String>();
 	List<WebElement> tableColumns = null;
 	try {
@@ -7948,6 +7951,93 @@ public void verifyRecordIsNotDeleted(String expectedResult, List<String> gridLis
 		
 	} catch (Exception e) {
 		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
+	}
+}
+
+public boolean verifyRecordLockTableINotsEmpty() {
+	String tableID = tableIDGetter();
+	String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
+	boolean flag = false; 
+	try {
+		WebElement table = findWebElement(tableXpath);
+		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+		if (!tableRows.isEmpty()) {
+			testStepPassed("As expected, the table is not empty.");
+			flag = true;
+		} else {
+			flag = false;
+			testStepInfo("Table is empty");
+		}	
+	} catch (Exception e) {
+		testStepFailed("Table is Not Present "+e.getMessage());
+
+	}
+	return flag;
+}
+
+public void verifyDataContainsinLockStatusIsTrue() {
+	try {
+		boolean lockStatusChecked = false;
+		boolean lockStatusUnchecked = false;
+		checkedACRecordLockCheckbox("Lock Status");
+		VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+		clickOnButton("Ok");
+		lockStatusChecked =   verifyRecordLockTableINotsEmpty();
+		
+		if(lockStatusChecked) {
+			testStepPassed("Record Lock list table containing data.");
+		}else {
+			clickOnTab("Query");
+			unCheckedACRecordLockCheckbox("Lock Status");
+			VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
+			clickOnButton("Ok");
+			lockStatusUnchecked =   verifyRecordLockTableINotsEmpty();
+		
+		}
+		
+		if(lockStatusUnchecked) {
+			List<String> allSequenceNumber = getTableColumnData("Sequence Number");
+			for(int index = 1;index<=allSequenceNumber.size();index++) {
+				clickOnTab("Query");
+				unCheckedACRecordLockCheckbox("Lock Status");
+				VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
+				clickOnButton("Ok");
+				ClickOnFirstRow();
+				clickOnTab("Record Lock");
+				checkedACRecordLockCheckbox("Lock Status");
+				VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+				checkedACRecordLockCheckbox("Locked For Offline");
+				VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
+				clickOnConfigurationButton("Save", "pageContent");
+			}
+			
+		}
+		else if(!lockStatusChecked && !lockStatusUnchecked) {
+			testStepFailed("No data is Present in Record Lock");
+		}
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getMessage());
+	}
+	finally {
+		clickOnTab("Query");
+		checkedACRecordLockCheckbox("Lock Status");
+		VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+		clickOnButton("Ok");
+	}
+}
+public void verifyGridContainsSameBeforeClickingUnlockAll(int rowSize,String headerName) {
+	try {
+		
+		List<String> afterClickingUnlockAllButton = getTableColumnData(headerName);
+		int finalRowSize  = afterClickingUnlockAllButton.size();
+		if(rowSize == finalRowSize) {
+			testStepPassed("None of the data is deleted from grid");
+		}
+		else {
+			testStepFailed("Data has been deleted from the grid.");
+		}
+	} catch (Exception e) {
+		// TODO: handle exception
 	}
 }
 }

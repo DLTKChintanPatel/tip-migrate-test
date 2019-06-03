@@ -1,5 +1,4 @@
 package scenarios.AccessControl.General.RecordLock;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -91,7 +90,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0002.06");
 		clickOnButton("Ok");
 		administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
-		administration.verifyTableINotsEmpty("Record Lock");
+		administration.verifyTableINotEmpty("Record Lock");
 		//WR-AC/NC-JMW0002.07
 		testStepInfo("WR-AC/NC-JMW0002.07");
 		administration.verifyColumnHeader("Sequence Number", recordLockGridId);

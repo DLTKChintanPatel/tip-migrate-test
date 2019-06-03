@@ -32,25 +32,6 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String inputboxFieldNames = retrieve("InputboxFieldNames");
-		String sequenceNumber = retrieve("SequenceNumber"); //NOTE: This sequence number will need to be from the same Business Unit as the user is currently logged in to for requirement WR-AC/NC-JMW0003.05 to work
-		String lockValue = retrieve("LockValue");
-		String lockedBy = retrieve("LockedBy");
-		String dateLocked = retrieve("DateLocked");
-		String module = retrieve("Module");
-		String lockStatus = retrieve("LockStatus");
-		String businessUnit = retrieve("BusinessUnit");
-		String lockedForOffline = retrieve("LockedForOffline");
-		String sequenceNumber2 = retrieve("SequenceNumber2");
-		String lockValue2 = retrieve("LockValue2");
-		String lockedBy2 = retrieve("LockedBy2");
-		String dateLocked2 = retrieve("DateLocked2");
-		String module2 = retrieve("Module2");
-		String lockStatus2 = retrieve("LockStatus2");
-		String businessUnit2 = retrieve("BusinessUnit2");
-		String lockedForOffline2 = retrieve("LockedForOffline2");
-		String recordLockGridId = "recordLockListGridData";
-		String fromDate = retrieve("FromDate");
-		String toDate = retrieve("ToDate");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -58,10 +39,14 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Record Lock");
 		clickOnButton("Clear");
-		clickOnButton("Ok");
+		
+		//verify Data is present in while Lock Status is true
+		testStepInfo("verify Data is present while Lock Status is true");
+		administration.verifyDataContainsinLockStatusIsTrue();
 
 		//WR-AC/NC-JMW0003.01
 		testStepInfo("WR-AC/NC-JMW0003.01");
+		waitTime(4);
 		administration.verifyTabMayPresent("Record Lock");
 		clickOnTab("Record Lock");
 		administration.verifyCurrentTab("Record Lock");
@@ -73,7 +58,25 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		accessControl.verifyCheckboxisDisplayed("Lock Status");
 		accessControl.verifyCheckboxisDisplayed("Locked For Offline");
 
-		
+		//WR-AC/NC-JMW0003.02
+		testStepInfo("WR-AC/NC-JMW0003.02");
+		clickOnTab("List");
+		administration.doubleClickOnFirstRow();
+		administration.verifyCurrentTab("Record Lock");
+
+		//WR-AC/NC-JMW0003.03 & WR-AC/NC-JMW0003.04
+		testStepInfo("WR-AC/NC-JMW0003.03 & WR-AC/NC-JMW0003.04");
+		clickOnTab("List");
+		administration.ClickOnFirstRow();
+		List<String> grisRowExistingData = administration.getTableRowData();
+		clickOnTab("Record Lock");
+		administration.verifyListTabDataisSameasInRecordLock(grisRowExistingData, inputboxFieldNames);
+		administration.verifyNavigationbuttonShallAllowtoChangeRecord("Sequence Number", "Forward");
+
+		//WR-AC/NC-JMW0003.06
+		testStepInfo("WR-AC/NC-JMW0003.06");
+		administration.verifyInputFieldDisabled("Sequence Number");
+	
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
