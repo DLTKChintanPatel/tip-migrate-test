@@ -1,10 +1,10 @@
-// LINT_TAG E9F498EE87BB53119FA49F227682D560B40FBEC2CF15006B40C268B2D4E484DC
+// LINT_TAG FDA5A8A8B0BDCCC33AD13CF0C8EC043D51A10EF149C254E7FD14594C01645262
 'use strict';
 import $log from 'hlog';
 import CARiskAssessmentLevelController from '../caRiskAssessmentLevel.controller';
 
 class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelController {
-    constructor(caRiskAssessmentLevelFormViewService, dataService, $state, cariskassessmentleveldomain, $stateParams, $q, $scope, $location,$compile, $timeout, cariskassessmentlevelservice, messageDialogBoxService) {
+    constructor(caRiskAssessmentLevelFormViewService, dataService, $state, cariskassessmentleveldomain, $stateParams, $q, $scope, $location, $compile, $timeout, cariskassessmentlevelservice, messageDialogBoxService) {
         super('riskAssessmentLevelFormView', dataService, cariskassessmentleveldomain, caRiskAssessmentLevelFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
@@ -35,7 +35,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
                 this.springlogout();
             }
         });
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -45,7 +45,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.segmentRecord.riskAssessmentLevel === '' || self.segmentRecord.riskAssessmentLevel === null){
+            if (self.segmentRecord.riskAssessmentLevel === '' || self.segmentRecord.riskAssessmentLevel === null) {
                 let warningMessage = self.vari[0].PLEASE_ENTER_RISK_ASSESSMENT_LEVEL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -84,7 +84,6 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
                 if (this.isNew) {
                     this.screenIsViewOnly = false;
                     this.domain.createNewDisable = true;
-
                 } else {
                     this.screenIsViewOnly = true;
                     this.domain.createNewDisable = false;
@@ -115,18 +114,17 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
                 let warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                done = data.data.success;
-                if (done) {
-                    if (idx < 0) {
-                        let newrec = angular.copy(record);
-                        this.domain.caRiskAssessmentLevelGridData.push(newrec);
-                        this.domain.currentSelectedRecord = newrec;
-                        this.domain.currentRecordIndex = this.domain.caRiskAssessmentLevelGridData.length - 1;
-                    } else {
-                        this.domain.currentSelectedRecord = this.domain.caRiskAssessmentLevelGridData[idx];
-                        angular.copy(record, this.domain.currentSelectedRecord);
-                        this.domain.currentRecordIndex = idx;
-                    }
+                let updatedRecord = angular.copy(data.data);
+                delete updatedRecord.message;
+                delete updatedRecord.messageType;
+                if (idx < 0) {
+                    this.domain.caRiskAssessmentLevelGridData.push(updatedRecord);
+                    this.domain.currentSelectedRecord = updatedRecord;
+                    this.domain.currentRecordIndex = this.domain.caRiskAssessmentLevelGridData.length - 1;
+                } else {
+                    this.domain.currentSelectedRecord = updatedRecord;
+                    this.domain.caRiskAssessmentLevelGridData.splice(idx, 1, updatedRecord);
+                    this.domain.currentRecordIndex = idx;
                 }
             }
         });
@@ -148,18 +146,17 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.rstatus = "A";
+        this.segmentRecord.displayOrder = 1;
         this.isNew = true;
         this.setUserAccess();
     }
 
     saveFormData() {
-        if (!this.segmentRecord.riskAssessmentLevel) {
-        } else {
+        if (this.segmentRecord.riskAssessmentLevel) {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
             });
-    
         }
     }
 
@@ -205,8 +202,6 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
         }
         return doLogout;
     }
-    
-  
 }
 
 export default CARiskAssessmentLevelFormViewController;

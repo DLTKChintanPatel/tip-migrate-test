@@ -1,4 +1,4 @@
-// LINT_TAG 7AC5D784C827A822A16B16505766D12A94D3A749409C5204A01DD489C2418B65
+// LINT_TAG 896603D2BB5208FBB8D707EDDF8B2F04AF091F7FE5DD9A3D2470DB45D5FC02C1
 
 'use strict';
 import $log from 'hlog';
@@ -585,7 +585,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 "id":                      "riskAssessmentLevel",
-                "elementType":             "dropdown",
+                "elementType":             "dropdownOper",
                 "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -766,7 +766,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.riskAssessmentList = [];
         if ( this.caDiscrepancyData.riskAssessmentLevels ) {
             for ( i = 0; i < this.caDiscrepancyData.riskAssessmentLevels.length; i++ ) {
-                this.caLineItem.riskAssessmentList.push( this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentLevel );
+                this.caLineItem.riskAssessmentList.push({
+                    "id":   this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentLevel,
+                    "name": this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentLevel + ' - ' + this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentDescription
+                });
             }
         }
     }
