@@ -1,4 +1,4 @@
-// LINT_TAG EC48A1A4BDB672A2162D9884913C378733624C430012DC2ABF2F136BC8B6BBBE
+// LINT_TAG 39E7B7ADBC9D3F370CC171A1D2EA19BBED9306DA3DBB1228AD3B61388AB372EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -151,6 +151,7 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
@@ -2474,7 +2475,7 @@ public class CorrectiveActionService extends BaseDAO {
 
         boolean isSuccess = correctiveActionDAO.updateCaRecord(request.getCorrect());
         if (isSuccess) {
-            PropertyHelper.copyProperties(request, req);
+            copyProperties(request, req);
             response = getCaListForEsca(req);
         }
         return response;
@@ -2502,7 +2503,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         CaCategory caCategory = new CaCategory();
-        PropertyHelper.copyProperties(request, caCategory);
+        copyProperties(request, caCategory);
         boolean isSuccess = caCategoryDAO.updateCategoryRecord(caCategory);
 
         response.setSuccess(isSuccess);
@@ -2531,7 +2532,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
-        PropertyHelper.copyProperties(request, caHumanFactorCategory);
+        copyProperties(request, caHumanFactorCategory);
         boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
 
         response.setSuccess(isSuccess);
@@ -2547,12 +2548,12 @@ public class CorrectiveActionService extends BaseDAO {
         return response;
     }
 
-    public ResultDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
-        ResultDTO response = new ResultDTO();
-
+    public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
+        RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
             if (riskAssessmentLevel != null) {
                 response.setMessage("DUPLICATE_RISK_ASSESSMENT_LEVEL_EXISTS");
@@ -2561,11 +2562,20 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         GRiskAssessmentLevel riskAssessmentLevel = new GRiskAssessmentLevel();
-        PropertyHelper.copyProperties(request, riskAssessmentLevel);
+        copyProperties(request, riskAssessmentLevel);
         boolean isSuccess = gRiskAssessmentLevelDAO.updateRiskAssessmentLevelRecord(riskAssessmentLevel);
-
-        response.setSuccess(isSuccess);
-
+        if(!isSuccess) {
+            response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
+        if(riskAssessmentLevel == null) {
+            response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        copyProperties(riskAssessmentLevel, response);
         return response;
     }
 
@@ -2588,7 +2598,7 @@ public class CorrectiveActionService extends BaseDAO {
 
         for (int i = 0; i < caTaskPlanTemplateLowerData.size(); i++) {
             CaTaskPlanTemplateLowerDTO obj = new CaTaskPlanTemplateLowerDTO();
-            PropertyHelper.copyProperties(caTaskPlanTemplateLowerData.get(i), obj);
+            copyProperties(caTaskPlanTemplateLowerData.get(i), obj);
 
             if ((caTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn()) != 0) {
                 MemoRequestDTO memoReq = new MemoRequestDTO();
@@ -2622,7 +2632,7 @@ public class CorrectiveActionService extends BaseDAO {
 //                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
 //                }
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
-                PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
+                copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
 //                if(memo Text updateRelation){
                 caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), caTaskPlanTemplateLower.getTaskPlanMtsn()));
 //                }
@@ -2667,7 +2677,7 @@ public class CorrectiveActionService extends BaseDAO {
                 return response;
             }
         }
-        PropertyHelper.copyProperties(request, obj);
+        copyProperties(request, obj);
         if (obj.getTemplateUlsn() == 0) {
             caTaskPlanTemplateUpperNext = getNext("CA_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
             obj.setTemplateUlsn(caTaskPlanTemplateUpperNext.getNextId());
@@ -2990,7 +3000,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-        PropertyHelper.copyProperties(request.getLinkedDocument(), linkedDocument);
+        copyProperties(request.getLinkedDocument(), linkedDocument);
         correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
 
         return response;
