@@ -1,4 +1,4 @@
-// LINT_TAG 793BDFB7C5331069E5B1D3C49142CD9A6B2D71F1C82064F04FA129CCF1FED411
+// LINT_TAG F4717D29EA2437A7B07F539A17D74C848466F36818A6C17FD4F5BDBD2A3E3841
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,27 +21,27 @@ class CaTaskPlanTemplateController extends ComponentController {
     }
 
     getTemplateNameData(templateNameData, onClick) {
-        let params = {
-            businessUnit: templateNameData.businessUnit,
-            templateUlsn: templateNameData.templateUlsn
-        }
-        this.dataService.getCaTaskPlanTemplateNameData(params)
-            .then(data => {
-                $log.info('getCaTaskPlanTemplateNameData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalTaskPlanWarningModal').modal('show');
-                }
-                else {
-                    this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
-                    if (onClick) {
-                        this.navigateToResultTab();
+        if (templateNameData && templateNameData.businessUnit) {
+            let params = {
+                "businessUnit": templateNameData.businessUnit,
+                "templateUlsn": templateNameData.templateUlsn
+            };
+            this.dataService.getCaTaskPlanTemplateNameData(params)
+                .then(data => {
+                    $log.info('getCaTaskPlanTemplateNameData: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#generalTaskPlanWarningModal').modal('show');
                     } else {
-                        this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
+                        this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
+                        if (onClick) {
+                            this.navigateToResultTab();
+                        } else {
+                            this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
+                        }
                     }
-
-                }
-            });
+                });
+        }
     }
 
     navigateToListTab() {
@@ -51,39 +51,37 @@ class CaTaskPlanTemplateController extends ComponentController {
     navigateToResultTab() {
         this.$state.go('app.cataskplantemplate.cataskplantemplateresult');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1 && this.domain.selectedTemplateNameIndex > 0) {
             this.domain.selectedTemplateNameIndex--;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
     }
 
     nextRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1 && this.domain.selectedTemplateNameIndex < this.domain.templateNameList.length - 1) {
             this.domain.selectedTemplateNameIndex++;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
-
     }
 
     firstRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1) {
             this.domain.selectedTemplateNameIndex = 0;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
-
     }
 
     lastRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1) {
             this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
     }
 
@@ -125,24 +123,23 @@ class CaTaskPlanTemplateController extends ComponentController {
         return result;
     }
 
-    addTemplateNameData(){
+    addTemplateNameData() {
         this.Scope.$broadcast('ADD_NEW_TEMPLATE');
         this.domain.disabledNavigationBar = true;
         this.domain.addNewTemplate = true;
         this.navigateToResultTab();
     }
 
-    saveTemplateNameData(){
+    saveTemplateNameData() {
         this.Scope.$broadcast('SAVE_NEW_TEMPLATE');
     }
 
-    templateCancelChanges(){
+    templateCancelChanges() {
         this.Scope.$broadcast('CANCEL_NEW_TEMPLATE');
     }
 
-    deleteTemplateNameData(){
+    deleteTemplateNameData() {
         this.Scope.$broadcast('DELETE_NEW_TEMPLATE');
     }
-
 }
 export default CaTaskPlanTemplateController;

@@ -1,4 +1,4 @@
-// LINT_TAG A82970BB3B1835275E49E7538F3F8A44A6F29F7FBFFA880BD545BC6B15E9A318
+// LINT_TAG 23CD84A7F4B8C4F28A52D4C8CB91BC27A7A56A0A30DD62C559D6951886F273D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -497,7 +497,7 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name != 'app.auditprocess.auditidentification') {
             return canView;
         }
-        if (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.isAuditReadOnly) {
+        if (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
             canView = true;
         }
         return canView;
@@ -513,7 +513,7 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly) {
+            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
                 canView = true;
             } else {
                 canView = false;

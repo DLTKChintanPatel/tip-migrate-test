@@ -1,4 +1,4 @@
-// LINT_TAG FA13FCAF0A59CC33DAAB922A1FB5E3DA409DB009B1F67AB505F9612072379E5F
+// LINT_TAG FA6DA5BCDE918F9C3FC1D93F99AA7C2F67100AA997072C71CDD9D53E494490CB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -663,6 +663,8 @@ class CorrectiveActionController extends ComponentController {
 
     caTypeSelectOKClick () {
         $log.info( 'Submit CA type' );
+        let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let newCaRecord = {
             "revision":     1,
             "caStatus":     'NA',
@@ -672,11 +674,9 @@ class CorrectiveActionController extends ComponentController {
             "siteCode":     this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,
             "modLinkFrom":  '',
-            "canumber":     'CA-NEW'
+            "canumber":     selectedRows[0] ? selectedRows[0].type + '-NEW' : 'CA-NEW'
         };
         this.setHeaderInfo( newCaRecord, this.Scope );
-        let dataGrid = getGridInstance( this.caTypeListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let self = this;
         angular.element( '#CaTypeSelect' ).modal( 'hide' );
 

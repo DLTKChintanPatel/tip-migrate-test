@@ -1,4 +1,4 @@
-// LINT_TAG 41564BB833824C89EDFA39DCB2C26009DE629C4B7AA17A41E1FFCADED2444BFE
+// LINT_TAG 645794B3FF40B5F78CB0D19D2D1F6C5675C04561F5522B003DC0DDE92D14E021
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -291,6 +291,9 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.relationDataEdited = false;
+                for (var i = 0; i < this.gridData.length;i++) {
+                    this.gridData[i].modified = false;
+                }
                 this.domain.dmData.items = angular.copy(this.gridData);
                 this.domain.makeDmCopy();
             }
