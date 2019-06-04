@@ -707,12 +707,13 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.getNcRecordInfo(data).then(() => {
                                 //Can not save cutom element data without NCSN
-                                this.saveCustomElementsData();
-                                this.dataService.childNcCreating = false;
-                                super.ncDataWasSaved();
-                                if (this.domain.isShopFloorNc) {
-                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                                }
+                                this.saveCustomElementsData().then(() => {
+                                    this.dataService.childNcCreating = false;
+                                    super.ncDataWasSaved();
+                                    if (this.domain.isShopFloorNc) {
+                                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                    }
+                                });
                             });
                         }
                     });

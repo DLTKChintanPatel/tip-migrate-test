@@ -1,4 +1,4 @@
-// LINT_TAG 650EA8402A4AB69388CA5DBA0A0B8A6089AB6CC0A71D67E2DED9ED4153D6CB88
+// LINT_TAG B42EC753438DE0E565E5E80289AB3B21D37A16B96A93A2725545C068F363F9F7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -68,14 +68,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         });
 
         $scope.$on( 'NC_RECORD_SAVE', function () {
-            self.saveCustomElementsData( self.ncLineItem.ncLetter );
+            // self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.saveData();
         } );
         //        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.saveCustomElementsData( self.ncLineItem.ncLetter );
+            // self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.process();
         } );
 
@@ -365,48 +365,55 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     saveData ( cleanup ) {
-        let ncLineList = angular.copy( this.ncDomainData.nclinesCaCo );
-        let self = this;
-        let params = {
-            "ncLineCList":  ncLineList,
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
+        return this.$q((resolve, reject) => {
+            let ncLineList = angular.copy(this.ncDomainData.nclinesCaCo);
+            let self = this;
+            let params = {
+                "ncLineCList":  ncLineList,
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
 
-        this.domain.clearMemoText();
+            this.domain.clearMemoText();
 
-        if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
-        } else {
-            return this.ncCaCoService.saveCaCoForNc( params )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    let message = data.message;
-                    if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            self.warningMessage = message;
+            if (cleanup) {
+                super.saveAndCleanup(params, cleanup);
+                resolve([]);
+            } else {
+                this.ncCaCoService.saveCaCoForNc(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                self.warningMessage = message;
+                            } else {
+                                self.warningMessage = self.vari[0][message];
+                            }
+                            angular.element('#warningMessNcCause').modal('show');
+                            resolve([]);
                         } else {
-                            self.warningMessage = self.vari[0][message];
+                            self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                                self.ncDomainData.nclinesCaCo = data.ncLineCList;
+                                super.ncDataWasSaved();
+                                self.dataLoading = true;
+                                self.ncLineItem = self.getNCLine(self.ncDomainData.nclinesCaCo, self.getLetterFromNumber(self.scope.currentNumber));
+                                self.checkModifyNclineC();
+                                self.updateViews();
+                                self.resetMemoTextFlags();
+                                if (!self.processClick) {
+                                    self.checkFromState();
+                                }
+                                setTimeout(function () {
+                                    self.dataLoading = false;
+                                }, 250);
+                                resolve([]);
+                            });
                         }
-                        angular.element( '#warningMessNcCause' ).modal( 'show' );
-                    } else {
-                        self.ncDomainData.nclinesCaCo = data.ncLineCList;
-                        super.ncDataWasSaved ();
-                        self.dataLoading = true;
-                        self.ncLineItem = self.getNCLine( self.ncDomainData.nclinesCaCo, self.getLetterFromNumber( self.scope.currentNumber ) );
-                        self.checkModifyNclineC();
-                        self.updateViews();
-                        self.resetMemoTextFlags();
-                        if ( !self.processClick ) {
-                            self.checkFromState();
-                        }
-                        setTimeout( function () {
-                            self.dataLoading = false;
-                        }, 250 );
-                    }
-                } );
-        }
+                    });
+            }
+        });
     }
 
     checkFromState () {
@@ -420,15 +427,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setActiveRecord ( index ) {
-        this.scope.currentNumber = index;
-        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-        this.loadCustomElementsData( this.ncLineItem.ncLetter );
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
+            this.scope.currentNumber = index;
+            this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.loadCustomElementsData( this.ncLineItem.ncLetter );
             this.checkModifyNclineC();
             this.updateViews();
         } else {
             this.saveData().then( () => {
+                this.scope.currentNumber = index;
+                this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+                this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 this.checkModifyNclineC();
                 this.updateViews();
             } );
