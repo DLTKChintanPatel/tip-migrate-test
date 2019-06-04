@@ -1,4 +1,4 @@
-// LINT_TAG 8FBA31186861EEA0055BE2C468B1E9BA6E712E3556291F566BEDF437189B3486
+// LINT_TAG AE5C3214BFFB0D7B6298AD5B894D6D9DD46EA3BC728091C971F3A09CE0578F5C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -671,6 +671,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CorrectiveActionResponseDTO getCorrectiveAction(CorrectiveActionRequestDTO request) throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
+        Date caDateReq = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         CaTypeHist caTypes;
@@ -678,6 +679,10 @@ public class CorrectiveActionService extends BaseDAO {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         } else {
             caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType());
+        }
+        if (isNull(caRecords) && caTypes.getDfltRespDays() != null) {
+            caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
+            response.setCaDateReq(caDateReq);
         }
 
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
@@ -1117,9 +1122,9 @@ public class CorrectiveActionService extends BaseDAO {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-            if (caType.getDfltRespDays() != null) {
-                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
-            }
+//            if (caType.getDfltRespDays() != null) {
+//                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
+//            }
             //Set next escalation date
             if (caType.getEscNotifyNew() != null) {
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
