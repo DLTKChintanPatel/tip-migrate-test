@@ -1,9 +1,10 @@
-// LINT_TAG 766F1966B793B04457E519B9C92AF9E3683CD5DC13900715BB2B8F62EEFF3342
+// LINT_TAG 8DBB5BE0E8BDB1C0ED1557272CD16A30968914D730A87A27B977E8234E07374E
 
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
@@ -594,6 +595,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "codePropertyName":        "id",
                 "descriptionPropertyName": "description",
                 "bindValue":               "riskAssessmentLevel",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -776,7 +778,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    saveData ( cleanup ) {
+    saveData ( cleanup, riskAssesment ) {
+        if (this.caLineItem.riskInitiated) {
+            if (!riskAssesment) {
+                this.checkRiskAssesment();
+                return Promise.resolve("REJECT");
+            }
+        }
         this.saveCustomElementsData(this.caLineItem.caLetter);
 
         let calineDList = angular.copy( this.caDiscrepancyData.calineD );
@@ -790,8 +798,13 @@ class caDiscrepancyController extends CorrectiveActionController {
             "caLineDList":  calineDList,
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId":      this.userData.loginId,
+            "correct":      angular.copy(this.caRecord),
         };
+
+        params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
+        super.formatDatesDB(params.correct);
+
         if ( cleanup ) {
             super.saveAndCleanup( params, cleanup );
         } else {
@@ -807,11 +820,38 @@ class caDiscrepancyController extends CorrectiveActionController {
                         }
                         angular.element( '#warningMessCaDis' ).modal( 'show' );
                     } else {
-                        this.caDiscrepancyData.calineD = data.caLineDList;
-                        this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
-                        this.updateViewsSave();
+                        if (!this.caLineItem.riskInitiated) {
+                            this.caDiscrepancyData.calineD = data.caLineDList;
+                            this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
+                            this.updateViewsSave();
+                        } else {
+                            this.caRecord = this.caData.caResults = angular.copy(data.correct);
+                            super.setHeaderInfo(this.caRecord, this.parentScope);
+                            this.domain.setCaRecord(this.caRecord);
+                            this.domain.setSelectedListRow(this.caRecord);
+                            this.domain.caData.caResults = this.caRecord;
+                            this.domain.setIsCaUpdating(false);
+                            this.$state.go( "app.correctiveaction.caidentification", { } );
+                        }
                     }
                 } );
+        }
+    }
+
+    checkRiskAssesment() {
+        if (this.caLineItem.riskInitiated) {
+            let warningMessage = this.vari[0].SELECT_NEW_CA_FROM_RISK;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.openCaTypeChangeModal();
+                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        delete this.caLineItem.riskInitiated;
+                        this.saveData(false, true);
+                    }
+                });
+        } else {
+            this.saveData(false, true);
         }
     }
 
@@ -871,7 +911,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
             return;
         }
-        this.saveData().then( () => {
+        this.saveData(false, true).then( () => {
             this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
             this.caLineItem =
                 {
@@ -934,7 +974,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
         this.scope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
         this.updateViews();
-        this.saveData();
+        this.saveData(false, true);
     }
 
     clickCancel () {
@@ -1188,9 +1228,13 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     setResetRiskAssessment () {
         console.log( "setResetRiskAssessment" );
+        this.caLineItem.riskInitiated = false;
         let today = new Date();
         this.caLineItem.riskCompleted === 'T' ? this.caLineItem.dateRiskCompleted = this.dateToFrmtDate( today ) : this.caLineItem.dateRiskCompleted = null;
         this.caLineItem.riskCompleted === 'T' ? this.caLineItem.riskCompletedBy = this.userData.loginId : this.caLineItem.riskCompletedBy = null;
+        if (this.caLineItem.riskCompleted === 'T' && this.caRecord.caRev === "A") {
+            this.caLineItem.riskInitiated = true;
+        }
         this.dataModified();
     }
 
@@ -1805,6 +1849,53 @@ class caDiscrepancyController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaDis' ).modal( 'show' );
+    }
+
+    openCaTypeChangeModal() {
+        this.caTypeListGridConfig = this.getCaTypeListGrid();
+        this.caTypeListGridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
+                this.changeDocumentType();
+            }
+        };
+
+        this.correctiveactionservice.getCaTypeList()
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.caTypeListGridData = data.caTypes;
+                    angular.element( '#CaChangeSelect' ).modal( 'show' );
+                }
+            } );
+    }
+
+    changeDocumentType( confirm ) {
+        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+        if ( confirm ) {
+            let dataGrid = getGridInstance( this.caTypeListGridContainer );
+            let selectedRows = dataGrid.getSelectedRowsData( 0 );
+            if ( selectedRows.length > 0 ) {
+                let caType = selectedRows[0];
+                this.domain.setCaType( caType );
+                this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
+                this.caRecord.caType = caType.type;
+                this.caRecord.typeRev = caType.typeRev;
+                this.caRecord.caRev = "B";
+                this.caType = this.domain.getCaType();
+                super.setHeaderInfo(this.caRecord, this.parentScope);
+                this.saveData(false, true);
+            }
+        } else {
+            let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.changeDocumentType(true);
+                    }
+                });
+        }
     }
 }
 
