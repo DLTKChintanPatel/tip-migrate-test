@@ -1,4 +1,4 @@
-// LINT_TAG BFEB4C2F7BBDAE92F6464789CF7889911D9DA06A791DA76764A117E1F5CC80F0
+// LINT_TAG 44B03B8E6528E86DF959D71F2221C843D88EA4BAC0B2EEB72D1323F64994396E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ public class GRiskAssessmentLevelDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.addOrder(Order.asc("displayOrder"));
+        cr.addOrder(Order.asc("riskAssessmentLevel"));
         List<GRiskAssessmentLevel> riskAssessmentLevel = cr.list();
         return riskAssessmentLevel;
     }
@@ -71,6 +72,7 @@ public class GRiskAssessmentLevelDAO {
             cr.add(Restrictions.eq("RStatus", "A"));
         }
         cr.addOrder(Order.asc("displayOrder"));
+        cr.addOrder(Order.asc("riskAssessmentLevel"));
         List<GRiskAssessmentLevel> riskAssessmentLevels = cr.list();
         return riskAssessmentLevels;
     }
