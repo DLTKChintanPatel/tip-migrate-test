@@ -1,4 +1,4 @@
-// LINT_TAG CA2CF6613CE5F2040158783FD5DB549134155BD20B0787A61DE78482EC288487
+// LINT_TAG 37B3654E397EA0D559B7FB73E72544DFABA2552C69C5A6CC433FECE2A99DF7E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import org.junit.After;
 import org.junit.AfterClass;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -170,4 +171,17 @@ public class StringHelperTest {
         assertEquals("ALL GOOD BOYs.", StringHelper.getConcatenatedString(list, delim));
     }
     
+    @Test
+    public void testExtractEndingNumber() {
+        String a = "RI000000046";
+        String b = "WERTG0001";
+        String c = "BUSYBEESAREGOOD000";
+        String d = "12345670";
+        
+        assertEquals("46", StringHelper.extractEndingNumber(a));
+        assertEquals("1", StringHelper.extractEndingNumber(b));
+        assertNull("", StringHelper.extractEndingNumber(c));
+        assertEquals("12345670", StringHelper.extractEndingNumber(d));
+        
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A666B56082483F9187D1CA20C47A7C9CAC23042506015D90228F156210DAB8A6
+// LINT_TAG A62A49238B03392A3145C82538F53BB2F695FF8A1E821D325068C57A128747F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -204,6 +204,27 @@ public final class StringHelper {
             }
         }
         return false;
+    }
+    
+    public static String extractEndingNumber(String source) {
+        if(source == null || source.length() == 0) {
+            return null;
+        }
+        boolean found = false;
+        int idx;
+        // find first non-zero number in string
+        char[] arr = source.toCharArray();
+        for(idx = 0; idx < arr.length; idx++) {
+            if(Character.isDigit(arr[idx]) && arr[idx] != '0') {
+                found = true;
+                break;
+            }
+        }
+        if(found) {
+            return source.substring(idx);
+        } else {
+            return null;
+        }
     }
 
 }
