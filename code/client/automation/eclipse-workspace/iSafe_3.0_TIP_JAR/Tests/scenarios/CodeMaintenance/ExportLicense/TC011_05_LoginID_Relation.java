@@ -43,12 +43,12 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
 		administration.doubleClickOnElement("Export License",exportLicense);
 		clickOnTab("Login ID Relation");
-	
+		administration.deleteExistingRowFromGrid("Login ID", "print-view-container", "Delete","Do you want to Delete the Record?", "Yes");
+
 		
 		//WR-V-35484-0440.01
 		testStepInfo("WR-V-35484-0440.01");
 		administration.verifyTabMayPresent("Login ID Relation");
-		
 		//WR-V-35484-0440.03
 		testStepInfo("WR-V-35484-0440.03");
 		administration.verifyExportLicenseGridContainingData("Login ID","Login Id",exportLoginId , "loginIdExportRelListGridContainer", "loginIdQuery");
@@ -117,7 +117,7 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		//WR-V-35484-0440.18
 		testStepInfo("WR-V-35484-0440.18");
 		administration.clickonGridButton("pageContent","Insert Multiple");
-		accessControl.enterQueryDetailsofProjectAccess("Login ID","u_250019");
+		accessControl.enterQueryDetailsofProjectAccess("Login ID",loginId);
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Cancel","pageContent");
@@ -129,17 +129,20 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
 		clickOnButton("Query");
-		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		clickOnConfigurationButton("Ok", "findLoginIdQueryResult");
 		clickOnConfigurationButton("Save","pageContent");
 		administration.verifyDataAddedInGrid("Login ID", exportLoginId,"loginIdExportRelListGridContainer" );
 		
 		//WR-V-35484-0440.20
 		testStepInfo("WR-V-35484-0440.20");
 		int revisionNoBeforeClickApply=administration.verifyRevisionNoInLoginIdRelationTab("Revision",exportLoginId,"loginIdExportRelListGridContainer" );
+		administration.clickOnExistingGridColumns("Login ID", exportLoginId, "loginIdExportRelListGridContainer");
+		clickOnConfigurationButton("Delete", "print-view-container");
+		administration.clickonPopupButton("Do you want to Delete the Record?", "Yes");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
 		clickOnButton("Query");
-		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		clickOnConfigurationButton("Ok", "findLoginIdQueryResult");
 		clickOnConfigurationButton("Save","pageContent");
 		int revisionNoAfterClickApply =administration.verifyRevisionNoInLoginIdRelationTab("Revision",exportLoginId,"loginIdExportRelListGridContainer" );
 		administration.verifyRevisionIncrement(revisionNoBeforeClickApply,revisionNoAfterClickApply);
@@ -147,7 +150,7 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		//WR-V-35484-0440.12
 		testStepInfo("WR-V-35484-0440.12");
 		administration.clickOnExistingGridColumns("Login ID", exportLoginId, "loginIdExportRelListGridContainer");
-		administration.deleteExistingGridRow("Login ID", "print-view-container", "Delete", "Do you want to Delete the Record?", "Yes");
+		administration.deleteExistingRowFromGrid("Login ID", "print-view-container", "Delete","Do you want to Delete the Record?", "Yes");
 		clickOnConfigurationButton("Save","pageContent");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		clickOnButton("Query");
@@ -156,7 +159,8 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","pageContent");
 		
 		//WR-V-35484-0440.11  
-		testStepInfo("WR-V-35484-0420.16");
+		testStepInfo("WR-V-35484-0440.11 ");
+		administration.deleteExistingRowFromGrid("Login ID", "print-view-container", "Delete","Do you want to Delete the Record?", "Yes");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		administration.verifyPopUpWindow(popupHeaderName);
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);

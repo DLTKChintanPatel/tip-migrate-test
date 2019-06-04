@@ -32,6 +32,9 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String inputboxFieldNames = retrieve("InputboxFieldNames");
+		String recordLockGridId = "recordLockListGridData";
+		String fromDate = retrieve("FromDate");
+		String toDate = retrieve("ToDate");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -46,7 +49,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0003.01
 		testStepInfo("WR-AC/NC-JMW0003.01");
-		waitTime(4);
+		waitTime(2);
 		administration.verifyTabMayPresent("Record Lock");
 		clickOnTab("Record Lock");
 		administration.verifyCurrentTab("Record Lock");
@@ -58,11 +61,19 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		accessControl.verifyCheckboxisDisplayed("Lock Status");
 		accessControl.verifyCheckboxisDisplayed("Locked For Offline");
 
-		//WR-AC/NC-JMW0003.02
+		/*//WR-AC/NC-JMW0003.28
+		testStepInfo("WR-AC/NC-JMW0003.28");
+		administration.verifyButtonIsNotDisplayed("//recordlock", "Report");
+		administration.verifyButtonIsNotDisplayed("//recordlock", "Download");
+		clickOnTab("Query");
+		clickOnButton("Clear");
+		clickOnButton("OK");*/
+
+/*		//WR-AC/NC-JMW0003.02
 		testStepInfo("WR-AC/NC-JMW0003.02");
 		clickOnTab("List");
 		administration.doubleClickOnFirstRow();
-		administration.verifyCurrentTab("Record Lock");
+		administration.verifyCurrentTab("Record Lock");*/
 
 		//WR-AC/NC-JMW0003.03 & WR-AC/NC-JMW0003.04
 		testStepInfo("WR-AC/NC-JMW0003.03 & WR-AC/NC-JMW0003.04");
@@ -76,7 +87,23 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		//WR-AC/NC-JMW0003.06
 		testStepInfo("WR-AC/NC-JMW0003.06");
 		administration.verifyInputFieldDisabled("Sequence Number");
+		
+		//WR-AC/NC-JMW0003.07
+		testStepInfo("WR-AC/NC-JMW0003.07");
+		administration.verifyInputFieldDisabled("Lock Value");
+		
+		//WR-AC/NC-JMW0003.08
+		testStepInfo("WR-AC/NC-JMW0003.08");
+		administration.verifyInputFieldDisabled("Locked By");
+		
+		//WR-AC/NC-JMW0003.09
+		testStepInfo("WR-AC/NC-JMW0003.09");
+		administration.verifyInputFieldDisabled("Date Locked");
 	
+		//WR-AC/NC-JMW0003.10
+		testStepInfo("WR-AC/NC-JMW0003.10");
+		administration.verifyInputFieldDisabled("Module");
+		
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}

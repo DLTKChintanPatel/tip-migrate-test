@@ -3052,7 +3052,7 @@ return actualResult;
 								+ index + "']//td[" + columnIndex + "]")).getText().trim();
 						if (actualResult.equals(cells)) {
 							waitTime(2);
-							clickOn(checkBox);
+							clickOnSpecialElement(checkBox);
 							WebElement scrollBar = driver
 									.findElement(By.xpath("//div[@id='" + divId + "']//tr[@aria-rowindex='1']//td[1]"));
 							((JavascriptExecutor) driver).executeScript(
@@ -4016,9 +4016,9 @@ return actualResult;
 	}
 
 	public void verifyCurrentTab(String tabName) {
-		String tabClass = driver.findElement(By.xpath("//a[contains(text(),'" + tabName + "')]/parent::li"))
-				.getAttribute("class");
-
+		String tabClass = driver.findElement(By.xpath("//a[contains(text(),'" + tabName + "')]/parent::li")).getAttribute("class");
+		String tabXpath=tabName+" tab#xpath=//a[contains(text(),'" + tabName + "')]/parent::li";
+		explicitWait(tabXpath);
 		if (tabClass.equalsIgnoreCase("active")) {
 			testStepPassed("" + tabName + " is the currently selected tab.");
 		} else {
@@ -4027,7 +4027,7 @@ return actualResult;
 	}
 
 	public void verifyCurrentTab1(String tabName) {
-		// tring tabClass = driver.findElement(By.xpath("//a[contains(text(),'" +
+		// String tabClass = driver.findElement(By.xpath("//a[contains(text(),'" +
 		// tabName + "')]")).getAttribute("class");
 		String Tabnamexpath = "Tab name#xpath=//a[normalize-space()='" + tabName + "']";
 		String Tabname = getText(Tabnamexpath);
@@ -4239,15 +4239,20 @@ try {
 			} else {
 				testStepFailed(headerName + " can't contain the user declare " + gridActualResult + " that are " + gridActualResult + "");
 			}
-			clickOnExistingGridColumns("Login ID", "admin", "loginIdExportRelListGridContainer");
-			deleteExistingGridRow("Login ID", "loginIdExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
-
+			
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
 		
-	}	public void verifyExportLicenseGridContainDataWithLoginIdRelation(String headerName, String formHeaderName,
+		finally {
+			clickOnExistingGridColumns("Login ID", expectedResult, "loginIdExportRelListGridContainer");
+			clickOnConfigurationButton("Delete", "print-view-container");
+			clickonPopupButton("Do you want to Delete the Record?", "Yes");
+		}
+	}	
+	
+	public void verifyExportLicenseGridContainDataWithLoginIdRelation(String headerName, String formHeaderName,
 			String expectedResult, String gridId, String formId) {
 		String gridActualResult = null;
 		String formActualResult = null;
@@ -4437,7 +4442,7 @@ try {
 
 	}
 	
-	public void verifyTableINotEmpty(String tabName) {
+	public void verifyTableIsNotEmpty(String tabName) {
 		String tableID = tableIDGetter();
 		String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
 		try {
@@ -6625,12 +6630,15 @@ try {
 			} else {
 				testStepFailed(headerName + " can't contain the user declare  " + formHeaderName + "  that are " + gridActualResult + "");
 			}
-			clickOnExistingGridColumns("Login ID", "admin", "loginIdExportRelListGridContainer");
-			deleteExistingGridRow("Login ID", "loginIdExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
-
+			
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}
+		finally {
+			clickOnExistingGridColumns("Login ID", expectedResult, "loginIdExportRelListGridContainer");
+			clickOnConfigurationButton("Delete", "print-view-container");
+			clickonPopupButton("Do you want to Delete the Record?", "Yes");
 		}
 		
 	}
@@ -7455,7 +7463,6 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 		WebElement table = findWebElement(tablexpath);
 		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 		if (!tableRows.isEmpty()) {
-			// int rowindex = tableRows.size();
 			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
 			for (WebElement tableRow : tableRows) {
 				actualResult = tableRow
@@ -7835,7 +7842,7 @@ public String ClickOnFirstRow() {
 	try {
 		tableRows = getTableRows(table,tableRow);
 		if (!tableRows.isEmpty()) {
-			String firstRow = "Table Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+			String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
 			columnValue = findWebElement(firstRow).getAttribute("innerHTML");
 			clickOnSpecialElement(firstRow);
 			}
@@ -7855,7 +7862,7 @@ public void doubleClickOnFirstRow() {
 	try {
 		tableRows = getTableRows(table,tableRow);
 		if (!tableRows.isEmpty()) {
-			String firstRow = "Table Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+			String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
 			clickOnSpecialElement(firstRow);
 			waitTime(2);
 			Actions action = new Actions(driver);
@@ -8037,7 +8044,43 @@ public void verifyGridContainsSameBeforeClickingUnlockAll(int rowSize,String hea
 			testStepFailed("Data has been deleted from the grid.");
 		}
 	} catch (Exception e) {
-		// TODO: handle exception
+		testStepFailed(e.getMessage());
 	}
 }
+
+public void deleteExistingRowFromGrid(String headerName,String gridID, String deleteFieldName, String popup,String popupButton) {
+	List<String> gridRow = new ArrayList<String>();
+	String tableId = tableIDGetter();
+	try {
+		String tableID = "Grid Table#xpath=//div[@id='" + tableId + "']";
+		WebElement table = findWebElement(tableID);
+		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
+		if (!tableRows.isEmpty()) {
+			System.out.println(tableRows.size());
+			for (int index =1;index<=tableRows.size();index++) {
+				String row = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
+				String uniqueText = findWebElement(row).getText().trim();
+				gridRow.add(uniqueText);
+				scrolltoGivenData(row);
+				tableRows = table.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+			}
+			String firstrow = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+			scrolltoGivenData(firstrow);
+			
+			for (String countryCode :gridRow) {
+				table.findElement(By.xpath("//tr//td[contains(text(),'" + countryCode + "')]")).click();
+				clickOnConfigurationButton(deleteFieldName, gridID);
+				clickonPopupButton(popup, popupButton);
+			}
+		} else {
+			testStepPassed("No any table row is have in grid");
+		}
+
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+}
+
 }

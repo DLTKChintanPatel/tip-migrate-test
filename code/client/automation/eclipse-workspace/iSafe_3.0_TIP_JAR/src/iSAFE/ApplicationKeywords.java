@@ -423,7 +423,7 @@ public class ApplicationKeywords extends GenericKeywords {
 
 	public void clickOnTab(String tabName) {
 		try {
-			String btn_tabName = "" + tabName + " Tab name#xpath=//a[contains(text(),'"+ tabName +"')]";
+			String btn_tabName = "" + tabName + " Tab#xpath=//a[contains(text(),'"+ tabName +"')]";
 			if(isElementPresent(btn_tabName)) {
 				clickOnSpecialElement(btn_tabName);
 			}

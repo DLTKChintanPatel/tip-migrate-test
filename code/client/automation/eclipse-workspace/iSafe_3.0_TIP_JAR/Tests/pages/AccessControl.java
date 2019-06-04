@@ -4502,15 +4502,28 @@ public class AccessControl extends ApplicationKeywords {
 	}
 	
 	public void enterDateinInputBox(String fieldName, String inputValues, String id) {
-
+		boolean flag = false;
 		try {
 			String[] date = inputValues.split("/");
 			for (int index = 0; index < date.length; index++) {
 				// typeIn(fieldLabel, date[index]);
-				WebElement dateField = driver.findElement(By.xpath("(//div[@id='" + id + "']//label[text()='" + fieldName
-						+ "']/..//following-sibling::div//input)[1]"));
-				dateField.sendKeys(date[index]);
-				dateField.sendKeys(Keys.ENTER);
+				String dataInputField = fieldName+" inputfield#xpath=(//div[@id='"+id+"']//label[text()='"+fieldName+"']/..//following-sibling::div//input)[1]";
+				WebElement dateField = driver.findElement(By.xpath("(//div[@id='" + id + "']//label[text()='" + fieldName+ "']/..//following-sibling::div//input)[1]"));
+				if(isElementDisplayed(dataInputField)) {
+					dateField.sendKeys(date[index]);
+					dateField.sendKeys(Keys.ENTER);
+					flag = true;
+				}else {
+					flag = false;
+					break;
+				}
+			}
+			
+			if(flag) {
+				testStepPassed(inputValues+" date is typed in "+fieldName+" input field");
+			}else {
+				testStepFailed(inputValues+" date is not typed in "+fieldName+" input field");
+
 			}
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());

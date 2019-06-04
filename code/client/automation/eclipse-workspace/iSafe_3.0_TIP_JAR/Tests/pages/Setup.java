@@ -1253,11 +1253,11 @@ public class Setup extends ApplicationKeywords {
 			for (String buttonTitle : button) {
 				String buttonNames = "Button Title Name#xpath=//button[@title='" + buttonTitle + "']";
 				if (isElementDisplayed(buttonNames)) {
-					testStepPassed("" + buttonNames + " button is displayed");
+					testStepPassed("" + buttonTitle + " button is displayed");
 					break;
 				} else {
 
-					testStepFailed("" + buttonNames + " button is not displayed");
+					testStepFailed("" + buttonTitle + " button is not displayed");
 					break;
 
 				}
@@ -1345,6 +1345,7 @@ public class Setup extends ApplicationKeywords {
 
 	public void verifyRevisionNumberDefaultSortedByDescending(String headerName, String model) {
 		String actualResult = null;
+		boolean flag = false;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
 			String inputBox = "Approval Group input box#xpath=//label[text()='" + headerName
@@ -1357,8 +1358,7 @@ public class Setup extends ApplicationKeywords {
 			inputTextValue = Integer.parseInt(inputText);
 			List<WebElement> tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
-				int tableRowSize = tableRows.size();
-				for (int index = 1, headerindex = inputTextValue; index <= tableRowSize; index++, headerindex--) {
+				for (int index = 1, headerindex = inputTextValue; index <= tableRows.size(); index++, headerindex--) {
 
 					for (WebElement tableRow : tableRows) {
 						actualResult = tableRow.findElement(By.xpath(
@@ -1379,6 +1379,7 @@ public class Setup extends ApplicationKeywords {
 							actualValue = Integer.parseInt(actualResult);
 							break;
 						} else {
+							
 							actualValue = Integer.parseInt(actualResult);
 							break;
 						}
@@ -1386,14 +1387,22 @@ public class Setup extends ApplicationKeywords {
 					}
 
 					if (actualValue == headerindex) {
-						testStepPassed(actualValue + " is sorted descending by Revision Number by default ");
+						flag = true;
 					} else {
-						testStepFailed(actualValue + "is not sorted descending by Revision Number by default ");
+						flag = false;
+						break;
 
 					}
 				}
 			} else {
 				testStepFailed("No data present in the column");
+			}
+			
+			if (flag) {
+				testStepPassed("Business Unit Business Setup screen 'Revision History' tab shall display a grid listing the Revision Number, Date Revised, and Revised By Login Id, sorted descending by Revision Number by default");
+			} else {
+				testStepFailed("Business Unit Business Setup screen is not sorted descending by Revision Number by default ");
+
 			}
 
 		} catch (Exception e) {
@@ -1414,6 +1423,8 @@ public class Setup extends ApplicationKeywords {
 			List<WebElement> tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
+					String gridRow = "GridRow #xpath=//div[@id='businessUnitSetupListGridContainer']//div[@class='dx-scrollable-wrapper']//tr[1]//td["+ coloumnheaderIndex +"]";
+					scrolltoGivenData(gridRow);
 					actualResult = tableRow.findElement(By.xpath(
 							"//div[@id='businessUnitSetupListGridContainer']//div[@class='dx-scrollable-wrapper']//tr[1]//td["
 									+ coloumnheaderIndex + "]"))
@@ -1425,12 +1436,13 @@ public class Setup extends ApplicationKeywords {
 			}
 			clickOnTab(verifyingTab);
 			WebElement businessunitInputBox = findWebElement(inputBox);
+			scrolltoGivenData(inputBox);
 			String inputText = businessunitInputBox.getAttribute("value");
 
 			if (actualResult.equals(inputText)) {
-				testStepPassed(actualResult + " is Displayed in header field");
+				testStepPassed(inputText + " is Displayed in header field");
 			} else {
-				testStepFailed(actualResult + " is not Displayed in header field");
+				testStepFailed(inputText + " is not Displayed in header field");
 
 			}
 		} catch (Exception e) {
@@ -2394,14 +2406,15 @@ public void validateInputFieldContainsNegativeValues(String type, String fieldNa
 			}
 			clickOnTab(verifyingTab);
 			WebElement businessunitInputBox = findWebElement(inputBox);
+			scrolltoGivenData(inputBox);
 			String inputText = businessunitInputBox.getAttribute("value");
 			// Date date = new Date();  
-			 Date formatter = new SimpleDateFormat("M/dd/yyyy").parse(inputText); 
-			   SimpleDateFormat formatters = new SimpleDateFormat("M/dd/yyyy");  
+			 Date formatter = new SimpleDateFormat("M/d/yyyy").parse(inputText); 
+			   SimpleDateFormat formatters = new SimpleDateFormat("M/d/yyyy");  
 			    String strDate= formatters.format(formatter); 
 			 System.out.println(strDate);
 
-			if (actualResult.equals(strDate)) {
+			if (strDate.contains(actualResult)) {
 				testStepPassed(actualResult + " is Displayed in header field");
 			} else {
 				testStepFailed(actualResult + " is not Displayed in header field");
