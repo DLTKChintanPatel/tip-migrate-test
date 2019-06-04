@@ -1,4 +1,4 @@
-// LINT_TAG EF0F79A947BD8D69CCFA9C76BBF6C15A6D4FAB46D449AC7F6943693D4C1BE8DB
+// LINT_TAG 9EF70482CF4742BE0E45FBBD2CDE4BAEC1A315FEDC1ECF13CE7FC0274C598E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,24 +149,22 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.eq("typeCode", aTypeCode));
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType)cr.uniqueResult();
-            if(isNull(ncType)){
-                return response;
-            }
-            else{
+            
+            if (ncType != null) {
                 ncTypeExt = ncType.getNcTypeExt();
-            }
-            if(ncTypeExt == null) {
-                ncTypeExt = new NcTypeExt();
+                if (ncTypeExt == null) {
+                    ncTypeExt = new NcTypeExt();
+                }
                 ncTypeExt.setBusinessUnit(aBusinessUnit);
                 ncTypeExt.setTypeCode(aTypeCode);
                 ncTypeExt.setNcType(ncType);
                 ncType.setNcTypeExt(ncTypeExt);
                 session.saveOrUpdate(ncType);
-            }
-            PropertyHelper.copyProperties(ncType, response);
-            String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
-            PropertyHelper.copyProperties(ncTypeExt, response, exclude);
+                PropertyHelper.copyProperties(ncType, response);
+                String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
+                PropertyHelper.copyProperties(ncTypeExt, response, exclude);
 
+            }
         }
         return response;
     }
