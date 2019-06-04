@@ -1,4 +1,4 @@
-// LINT_TAG EC48A1A4BDB672A2162D9884913C378733624C430012DC2ABF2F136BC8B6BBBE
+// LINT_TAG BD0BCB828F37CD2573297CAF4606E349CB5C1A43474DAECAC4E08A69C8D3046A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1053,6 +1053,28 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
 
+                //changed caType
+                if(originalCaRecord != null && originalCaRecord.getCaType() != null && !originalCaRecord.getCaType().equals(caRecord.getCaType())) {
+                    //change esc date
+                    if(("NEW").equals(originalCaRecord.getCaStatus()) && caType.getEscNotifyNew() != null) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), caType.getBusinessUnit()));
+                    }
+                    //change modlinks
+                    if(!isNullorEmpty(caRecord.getModLinkFrom()) && ("AM").equals(caRecord.getModLinkFrom())){
+                        List<AmResult> amResults = auditDAO.getAmResultForCa(originalCaRecord.getModLinkSn(), originalCaRecord.getBusinessUnit(), originalCaRecord.getCanumber());
+                        for (AmResult amResult : amResults){
+                            amResult.setCaNumber(caRecord.getCanumber());
+                            auditDAO.saveOrUpdate(amResult);
+                        }
+                    } else if(!isNullorEmpty(caRecord.getModLinkFrom()) && ("NC").equals(caRecord.getModLinkFrom())) {
+                        List<Ncline> nclines = nonconformanceDAO.getNclineForCa(originalCaRecord.getCanumber(), originalCaRecord.getModLinkSn(), originalCaRecord.getBusinessUnit());
+                        for (Ncline ncline : nclines){
+                            ncline.setCanumber(caRecord.getCanumber());
+                            nonconformanceDAO.saveOrUpdate((ncline));
+                        }
+                    }
+                }
+                
                 // Insert/updateRelation record into CORRECT/history table.
                 if (canSave) {
                     isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
@@ -1268,6 +1290,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 continue;
+            }
+            
+            //update type if risk changed ca type
+            if(req.isRiskInitiated()){
+                CaCreateOrUpdateRequestDTO updatedCa = new CaCreateOrUpdateRequestDTO(userInfo.getLoginId(), false, true, false, false, userInfo.getBusinessUnit(), req.getCorrect());
+                CaCreateOrUpdateResponseDTO updateCaResponse = createOrUpdate(updatedCa);
+                response.setCorrect(updateCaResponse.getCaRecord());
             }
 
             calineDUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
