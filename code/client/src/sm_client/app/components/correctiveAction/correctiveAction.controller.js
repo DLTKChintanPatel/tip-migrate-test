@@ -31,6 +31,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModified = false;
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
+        this.caTypeListGridData = [];
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
         };

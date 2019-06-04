@@ -1,4 +1,4 @@
-// LINT_TAG DF4863B43579BA0A8D93BBF23F3523E95D6E7B9A6FF5759BC2F474AF68461365
+// LINT_TAG 720BBBAAAD7D8C40421E5D9515D9EED00F7B8296ED596D4CFDFAEB89773217E1
 'use strict';
 
 class caIdentificationService {
@@ -80,6 +80,40 @@ class caIdentificationService {
                 "caption":   lang.IS_MASTER
             }
         ];
+    }
+
+    getCaTypeListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang.CA_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.CA_TYPE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeStyle',
+                "caption":   lang.TYPE_STYLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caTypeClass',
+                "caption":   lang.TYPE_CLASSIFICATION
+            }
+        ];
+        return columns;
+    }
+
+    getCaTypeList () {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit
+        };
+        return this.dataService.getCaTypeList( request ).then( result => result.data );
     }
 
     static factory ( dataService ) {
