@@ -1,4 +1,4 @@
-// LINT_TAG FBE994780912861F334176EFB5E97C3F2F6674A2F5F28E1E7F81B1877CD67F96
+// LINT_TAG 5E1610BB634A1CDE1861639FE8F3E9A57390BCF9F3AF6332BDF2E595BE9C9518
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -697,6 +697,7 @@ class CorrectiveActionController extends ComponentController {
                 .then( data => {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         self.domain.setCaData( data );
+                        newCaRecord.caDateReq = this.dateToFrmtDate(data.caDateReq);
                         self.domain.setCaRecord( newCaRecord );
                         self.domain.setSelectedListRow( null );
                         self.domain.setIsCaCreating( true );
