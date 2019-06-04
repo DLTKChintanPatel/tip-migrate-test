@@ -1,4 +1,4 @@
-// LINT_TAG DAF0ED73AABC99C49AD3D4475CA394A5C99D96E186652FDFC47ADC1A12469F41
+// LINT_TAG 89D6B31D6E9380F80E3783E6A79F54347AF778933ED2D6C16195EB44087B03CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,6 +350,16 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         Ncline nclineRecord = (Ncline)cr.uniqueResult();
         return nclineRecord;
+    }
+    
+    public List<Ncline> getNclineForCa(String canumber, long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Ncline.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("canumber", canumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<Ncline> nclineRecords = cr.list();
+        return nclineRecords;
     }
 
     public void saveNcLine(Ncline anNcline, String lineText, String investigationText) throws IllegalAccessException, InvocationTargetException {

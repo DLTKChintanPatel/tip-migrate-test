@@ -1,4 +1,4 @@
-// LINT_TAG 53A1028FF80E8725964FA8C744C16C843965DB005DD724B9E55075D2A9C26D0E
+// LINT_TAG F5827F1EC47B7362DF315B9ECF901FF3AC7A077345ECA5C936994FC4153A90FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,19 @@ public class CaCreateOrUpdateRequestDTO {
     private String followupText;
     private String effectivenessText;
     private String dateExtendedComments;
+
+    public CaCreateOrUpdateRequestDTO(String loginId, boolean isCaCreating, boolean isCaUpdating, boolean isCaDeleting, boolean userAcceptedAllWarnings, String businessUnit, Correct correct) {
+        this.loginId = loginId;
+        this.isCaCreating = isCaCreating;
+        this.isCaUpdating = isCaUpdating;
+        this.isCaDeleting = isCaDeleting;
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+        this.businessUnit = businessUnit;
+        this.correct = correct;
+    }
+
+    public CaCreateOrUpdateRequestDTO() {
+    }
     
 //    private long typeRev;
 //    private String modLinkFrom;

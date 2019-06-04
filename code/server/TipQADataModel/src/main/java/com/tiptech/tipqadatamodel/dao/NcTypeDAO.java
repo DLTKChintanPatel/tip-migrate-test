@@ -126,7 +126,7 @@ public class NcTypeDAO extends BaseDAO {
     public NcTypeExtDTO getNcTypeExtDTO(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
         NcTypeExtDTO response = new NcTypeExtDTO();
         NcType ncType;
-        NcTypeExt ncTypeExt;
+        NcTypeExt ncTypeExt = null;
 
         if(aTypeRev > 0) {
             NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit);

@@ -1059,6 +1059,28 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
 
+                //changed caType
+                if(originalCaRecord != null && originalCaRecord.getCaType() != null && !originalCaRecord.getCaType().equals(caRecord.getCaType())) {
+                    //change esc date
+                    if(("NEW").equals(originalCaRecord.getCaStatus()) && caType.getEscNotifyNew() != null) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), caType.getBusinessUnit()));
+                    }
+                    //change modlinks
+                    if(!isNullorEmpty(caRecord.getModLinkFrom()) && ("AM").equals(caRecord.getModLinkFrom())){
+                        List<AmResult> amResults = auditDAO.getAmResultForCa(originalCaRecord.getModLinkSn(), originalCaRecord.getBusinessUnit(), originalCaRecord.getCanumber());
+                        for (AmResult amResult : amResults){
+                            amResult.setCaNumber(caRecord.getCanumber());
+                            auditDAO.saveOrUpdate(amResult);
+                        }
+                    } else if(!isNullorEmpty(caRecord.getModLinkFrom()) && ("NC").equals(caRecord.getModLinkFrom())) {
+                        List<Ncline> nclines = nonconformanceDAO.getNclineForCa(originalCaRecord.getCanumber(), originalCaRecord.getModLinkSn(), originalCaRecord.getBusinessUnit());
+                        for (Ncline ncline : nclines){
+                            ncline.setCanumber(caRecord.getCanumber());
+                            nonconformanceDAO.saveOrUpdate((ncline));
+                        }
+                    }
+                }
+                
                 // Insert/updateRelation record into CORRECT/history table.
                 if (canSave) {
                     isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
@@ -1274,6 +1296,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 continue;
+            }
+            
+            //update type if risk changed ca type
+            if(req.isRiskInitiated()){
+                CaCreateOrUpdateRequestDTO updatedCa = new CaCreateOrUpdateRequestDTO(userInfo.getLoginId(), false, true, false, false, userInfo.getBusinessUnit(), req.getCorrect());
+                CaCreateOrUpdateResponseDTO updateCaResponse = createOrUpdate(updatedCa);
+                response.setCorrect(updateCaResponse.getCaRecord());
             }
 
             calineDUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
@@ -2556,7 +2585,7 @@ public class CorrectiveActionService extends BaseDAO {
     public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
+
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
             GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
@@ -2572,8 +2601,8 @@ public class CorrectiveActionService extends BaseDAO {
         if(!isSuccess) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }
+        return response;
+    }
         riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
