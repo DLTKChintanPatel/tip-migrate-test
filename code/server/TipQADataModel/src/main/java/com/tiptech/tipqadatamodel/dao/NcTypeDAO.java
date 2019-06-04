@@ -1,4 +1,4 @@
-// LINT_TAG 1C8C26B0A947B9B41CAB55BF96193F53B6DA6343BBC95CDDC6C8E3A63B2B1B48
+// LINT_TAG EF0F79A947BD8D69CCFA9C76BBF6C15A6D4FAB46D449AC7F6943693D4C1BE8DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,9 @@ public class NcTypeDAO extends BaseDAO {
 
         if(aTypeRev > 0) {
             NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit);
+            if(ncTypeHist == null) {
+                return response;
+            }
             PropertyHelper.copyProperties(ncTypeHist, response, PropertyHelper.getNullPropertyNames(ncTypeHist));
             NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
             if (ext == null) {
@@ -138,7 +141,8 @@ public class NcTypeDAO extends BaseDAO {
             String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
             PropertyHelper.copyProperties(ext, response, exclude );
             
-        } else { //lgh 12/9/2015: get current type from NC_TYPE
+        } else { 
+            //get current type from NC_TYPE
 
             Criteria cr = session.createCriteria(NcType.class);
 
@@ -146,7 +150,7 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType)cr.uniqueResult();
             if(isNull(ncType)){
-                ncTypeExt = null;
+                return response;
             }
             else{
                 ncTypeExt = ncType.getNcTypeExt();
