@@ -1,4 +1,4 @@
-// LINT_TAG 88B41361D5711BBD636CC07ED0750088A0B66701F1C647FA8E5557CBA3313B14
+// LINT_TAG 899D48E8727CEAE873A9D2CE062D420E9425AC13F279BBBF7A65B14E83569383
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,6 +31,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModified = false;
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
+        this.caTypeListGridData = [];
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
         };
@@ -697,6 +698,7 @@ class CorrectiveActionController extends ComponentController {
                 .then( data => {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         self.domain.setCaData( data );
+                        newCaRecord.caDateReq = this.dateToFrmtDate(data.caDateReq);
                         self.domain.setCaRecord( newCaRecord );
                         self.domain.setSelectedListRow( null );
                         self.domain.setIsCaCreating( true );

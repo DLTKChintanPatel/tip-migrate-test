@@ -1,4 +1,4 @@
-// LINT_TAG 94A8B86A0EEB958781268C7C3748851C4C4A575F5B36220434A87E22983E4637
+// LINT_TAG 7DDE24DF9BFD7162C52B5A4363B71C8A2D2D64585A659BEE7C4AD99223BEC12D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1554,6 +1554,9 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
+                                        this.domain.setCaRecord(this.caRecord);
+                                        this.domain.setSelectedListRow(this.caRecord);
+                                        this.domain.caData.caResults = this.caRecord;
                                         // this.eraseRedBorders();
                                         this.updateViews();
                                     } else {
@@ -2905,6 +2908,54 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
         });
+    }
+
+    openCaTypeChangeModal() {
+        this.caTypeListGridConfig = this.getCaTypeListGrid();
+        this.caTypeListGridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
+                this.changeDocumentType();
+            }
+        };
+
+        this.correctiveactionservice.getCaTypeList()
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.caTypeListGridData = data.caTypes;
+                    angular.element( '#CaChangeSelect' ).modal( 'show' );
+                }
+            } );
+    }
+
+    changeDocumentType( confirm ) {
+        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+        if ( confirm ) {
+            let dataGrid = getGridInstance( this.caTypeListGridContainer );
+            let selectedRows = dataGrid.getSelectedRowsData( 0 );
+            if ( selectedRows.length > 0 ) {
+                let caType = selectedRows[0];
+                this.domain.setCaType( caType );
+                this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
+                this.caRecord.caType = caType.type;
+                this.caRecord.typeRev = caType.typeRev;
+                this.caRecord.caRev = "B";
+                this.caType = this.domain.getCaType();
+                super.setHeaderInfo(this.caRecord, this.parentScope);
+                this.dataModified();
+                this.loadUILayout();
+            }
+        } else {
+            let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.changeDocumentType(true);
+                    }
+                });
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 36BCC8D9AF2048A9756FCEA5B95F242E1A0A4A28B91EDCB4D78522FE9B07364C
+// LINT_TAG 212FD13ECB11B8F194ED83AB0F7818511B66759E333E542AFD7F6E53BF90251A
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1318,11 +1318,7 @@ class NcIdentificationController extends NonconformanceController {
 
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
-                if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
-                }
-            }
+            this.traceBySerialGridData = this.traceBySerialGridData.filter(element => !this.traceBySerialGridSelectedData.includes(element.serialNumber));
             if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
             } else {
@@ -3537,8 +3533,11 @@ class NcIdentificationController extends NonconformanceController {
     getTraceBySerialGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncIdentificationService.getTraceBySerialGridColumns(this.vari[0]);
-        gridConfig.editing = {
-            "mode": 'cell'
+        // gridConfig.editing = {
+        //     "mode": 'cell'
+        // };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
@@ -3561,32 +3560,18 @@ class NcIdentificationController extends NonconformanceController {
                 let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 if (this.selectedRowIndex !== currentRow) {
                     gridSaveEditData(this.traceBySerialGridContainer);
-                    // this.saveTaskPlans(true);
-                    // this.updateMemoText(e.selectedRowsData[0]);
-                    // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
-                    // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
-                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
+                this.traceBySerialGridSelectedData = e.selectedRowsData ? e.selectedRowsData.map(function(snElement) {
+                    return snElement.serialNumber;
+                }) : [];
             }
-            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
-            }
+            // if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+            //     e.component.selectRowsByIndexes(this.selectedRowIndex);
+            // }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            // let defer = this.getCA(e.data);
-            // defer.then(data => {
-            //     $log.info('Received Selected Row Data: ', data);
-            //     if (data.message) {
-            //         this.$state.go('error', { data: data.message });
-            //     }else{
-            //         if(data){
-            //             this.domain.setDomainData(data);
-            //             this.navigateToIdentificationTab(data.caResults);
-            //         }
-            //     }
-            // });
         };
         return gridConfig;
     }
