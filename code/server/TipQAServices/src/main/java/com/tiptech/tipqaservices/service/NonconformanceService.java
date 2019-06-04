@@ -1,4 +1,4 @@
-// LINT_TAG 95D24DD63D86B7A25F1DC9F2E71647C33FCF964F9F35FBB199AF3B0661205F38
+// LINT_TAG BEE42675CE288A74A206DFBA661C7641B139E41E01F898B5A3B9F9BFE64DEDF1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1999,7 +1999,7 @@ public class NonconformanceService {
         Session session = sessionFactory.getCurrentSession();
 
         if(request.isNewNcType() && !request.isHistoryRecord() && !request.isUseHistory()){
-            NcTypeExtDTO dbNcType = ncTypeDAO.getNcTypeExtDTO(session, request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
+            NcType dbNcType = ncTypeDAO.getNcType(session, request.getNcType().getTypeCode(), 0, request.getNcType().getBusinessUnit());
             if(!isNull(dbNcType)){
                 response.setMessage("NC_TYPE_EXIST");
             } else {
