@@ -1,4 +1,4 @@
-// LINT_TAG 8FBA31186861EEA0055BE2C468B1E9BA6E712E3556291F566BEDF437189B3486
+// LINT_TAG AE5C3214BFFB0D7B6298AD5B894D6D9DD46EA3BC728091C971F3A09CE0578F5C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -671,6 +671,7 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CorrectiveActionResponseDTO getCorrectiveAction(CorrectiveActionRequestDTO request) throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
+        Date caDateReq = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         CaTypeHist caTypes;
@@ -678,6 +679,10 @@ public class CorrectiveActionService extends BaseDAO {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         } else {
             caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType());
+        }
+        if (isNull(caRecords) && caTypes.getDfltRespDays() != null) {
+            caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
+            response.setCaDateReq(caDateReq);
         }
 
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
@@ -1054,6 +1059,28 @@ public class CorrectiveActionService extends BaseDAO {
                     return response;
                 }
 
+                //changed caType
+                if(originalCaRecord != null && originalCaRecord.getCaType() != null && !originalCaRecord.getCaType().equals(caRecord.getCaType())) {
+                    //change esc date
+                    if(("NEW").equals(originalCaRecord.getCaStatus()) && caType.getEscNotifyNew() != null) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), caType.getBusinessUnit()));
+                    }
+                    //change modlinks
+                    if(!isNullorEmpty(caRecord.getModLinkFrom()) && ("AM").equals(caRecord.getModLinkFrom())){
+                        List<AmResult> amResults = auditDAO.getAmResultForCa(originalCaRecord.getModLinkSn(), originalCaRecord.getBusinessUnit(), originalCaRecord.getCanumber());
+                        for (AmResult amResult : amResults){
+                            amResult.setCaNumber(caRecord.getCanumber());
+                            auditDAO.saveOrUpdate(amResult);
+                        }
+                    } else if(!isNullorEmpty(caRecord.getModLinkFrom()) && ("NC").equals(caRecord.getModLinkFrom())) {
+                        List<Ncline> nclines = nonconformanceDAO.getNclineForCa(originalCaRecord.getCanumber(), originalCaRecord.getModLinkSn(), originalCaRecord.getBusinessUnit());
+                        for (Ncline ncline : nclines){
+                            ncline.setCanumber(caRecord.getCanumber());
+                            nonconformanceDAO.saveOrUpdate((ncline));
+                        }
+                    }
+                }
+                
                 // Insert/updateRelation record into CORRECT/history table.
                 if (canSave) {
                     isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
@@ -1117,9 +1144,9 @@ public class CorrectiveActionService extends BaseDAO {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-            if (caType.getDfltRespDays() != null) {
-                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
-            }
+//            if (caType.getDfltRespDays() != null) {
+//                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
+//            }
             //Set next escalation date
             if (caType.getEscNotifyNew() != null) {
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
@@ -1269,6 +1296,13 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 continue;
+            }
+            
+            //update type if risk changed ca type
+            if(req.isRiskInitiated()){
+                CaCreateOrUpdateRequestDTO updatedCa = new CaCreateOrUpdateRequestDTO(userInfo.getLoginId(), false, true, false, false, userInfo.getBusinessUnit(), req.getCorrect());
+                CaCreateOrUpdateResponseDTO updateCaResponse = createOrUpdate(updatedCa);
+                response.setCorrect(updateCaResponse.getCaRecord());
             }
 
             calineDUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
@@ -2551,7 +2585,7 @@ public class CorrectiveActionService extends BaseDAO {
     public RiskAssessmentLevelSaveUpdateRequestDTO saveUpdateRiskAssessmentLevelData(RiskAssessmentLevelSaveUpdateRequestDTO request) throws Exception {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
+
         //Save or Update
         if (request.getGRiskAssessmentLevelPk() == 0) {
             GRiskAssessmentLevel riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
@@ -2567,8 +2601,8 @@ public class CorrectiveActionService extends BaseDAO {
         if(!isSuccess) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }
+        return response;
+    }
         riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");

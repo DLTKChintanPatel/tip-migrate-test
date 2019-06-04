@@ -1,4 +1,4 @@
-// LINT_TAG 83AA74CF9203A6D7B78C9306AF520C98DC999BBABD9105D7DC0C84622D6C543B
+// LINT_TAG D627F09E300010061F8E86B677C7263EC274C4DC41E6C7AA6BE399A96F129955
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CalineD;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import java.util.List;
 
 /**
@@ -15,6 +16,25 @@ import java.util.List;
  */
 public class CalineDListDTO extends CaBaseDTO{
     private List<CalineD> caLineDList;
+    //added for risk assesment 
+    private Correct correct;
+    private boolean riskInitiated;
+
+    public boolean isRiskInitiated() {
+        return riskInitiated;
+    }
+
+    public void setRiskInitiated(boolean riskInitiated) {
+        this.riskInitiated = riskInitiated;
+    }
+
+    public Correct getCorrect() {
+        return correct;
+    }
+
+    public void setCorrect(Correct correct) {
+        this.correct = correct;
+    }
 
     public List<CalineD> getCaLineDList() {
         return caLineDList;

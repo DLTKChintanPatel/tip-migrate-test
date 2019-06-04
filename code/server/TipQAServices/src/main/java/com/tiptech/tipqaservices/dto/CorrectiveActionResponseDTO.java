@@ -1,4 +1,4 @@
-// LINT_TAG 1DAD03BFDBCC1C590CAD0C6A01C07D1665ABA929E4793EC95D41CE601A2EE73F
+// LINT_TAG 2D9EAF827D166C928528CC5BC561F1A252458BF29B8F7FD4ADF058488373636C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
@@ -24,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -51,6 +56,9 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<GFracasIdentifier> gFracasIdentifierList;
     private List<GPartCriticality> gPartCriticalityList;
     private List<CaHumanFactorCategory> caHumanFactorCategoryList;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caDateReq;
 
     public List<String> getFactoryCodes() {
         return factoryCodes;
@@ -211,6 +219,16 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setCaHumanFactorCategoryList(List <CaHumanFactorCategory> caHumanFactorCategoryList) {
         this.caHumanFactorCategoryList = caHumanFactorCategoryList;
     }
+
+    public Date getCaDateReq() {
+        return caDateReq;
+    }
+
+    public void setCaDateReq(Date caDateReq) {
+        this.caDateReq = caDateReq;
+    }
+    
+    
 
     @Override
     public String toString() {

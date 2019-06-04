@@ -1,4 +1,4 @@
-// LINT_TAG 274BCC24AD59D23D0E42F2CAF25ED2A1352DBD16FFFDC31A407C0128EA236AA6
+// LINT_TAG A88E0ED2BFE6D36F6556273F178D8A1D5700A1C7A26A827B0500D0A5CC228F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -894,6 +894,17 @@ public class AuditDAO extends BaseDAO{
         
     }
     
+    public List<AmResult> getAmResultForCa(long amSn, String businessUnits, String caNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmResult.class);
+        cr.add(Restrictions.eq("amsn", amSn));
+        cr.add(Restrictions.eq("caNumber", caNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
+        List<AmResult> amResults = cr.list();
+        return amResults; 
+        
+    }
+    
     public List<AmCommCrit> getAMCommonCriteria(List<String> buList) {   
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
@@ -1267,7 +1278,7 @@ public class AuditDAO extends BaseDAO{
         }
         return list.get(0);
     }
-    
+        
     public List<String> getPartsByAudit(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT PART_NUMBER\n" +
