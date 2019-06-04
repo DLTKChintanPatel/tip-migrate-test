@@ -1,4 +1,4 @@
-// LINT_TAG 802F9537D7B18624DB84EA983DF265CAC81936BEDFA37551E37E37DFA5D8B1A0
+// LINT_TAG 7B274DF9BE5841B7F79ED131B48714577A6E39BA60ADFE284B6F0CF90DFF23A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,7 @@ public class NcTypeDAO extends BaseDAO {
     public NcTypeExtDTO getNcTypeExtDTO(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
         NcTypeExtDTO response = new NcTypeExtDTO();
         NcType ncType;
-        NcTypeExt ncTypeExt;
+        NcTypeExt ncTypeExt = null;
 
         if(aTypeRev > 0) {
             NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit);
@@ -135,10 +135,12 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.eq("typeCode", aTypeCode));
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType)cr.uniqueResult();
-            ncTypeExt = ncType.getNcTypeExt();
+            if (ncType != null) {
+                ncTypeExt = ncType.getNcTypeExt();
+            }
             if(ncTypeExt == null) {
                 ncTypeExt = new NcTypeExt();
-                ncTypeExt.setBusinessUnit(ncType.getBusinessUnit());
+                ncTypeExt.setBusinessUnit(aBusinessUnit);
                 ncTypeExt.setTypeCode(ncType.getTypeCode());
                 ncTypeExt.setNcType(ncType);
                 ncType.setNcTypeExt(ncTypeExt);
