@@ -1,4 +1,4 @@
-// LINT_TAG 6FEAABCCD185BD062A7EC57C2ED40483706EA44EADF81BBB1286A9C4755CF3DA
+// LINT_TAG 6C9BF8B9134A349CE9B7374C3968CBB4D1FDE08D2EADB2005BB104D060D9A134
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,6 +31,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModified = false;
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
+        this.caTypeListGridData = [];
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
         };
