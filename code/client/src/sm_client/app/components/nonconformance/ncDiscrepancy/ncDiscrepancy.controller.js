@@ -1,4 +1,4 @@
-// LINT_TAG 8172EFE13D934328ACD2ED5EE1E1E2EAC6212F9E96D3943B41FA7521A57A52BD
+// LINT_TAG FF678241F38F8995DCBB3DBCB0AB42B15301DF9481BD6D4D2792149AB997F0A7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1771,11 +1771,12 @@ class ncDiscrepancyController extends NonconformanceController {
 
     addLine () {
         this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
+        let lineQty = this.getLineQtyBasedOnTraceability();
         this.ncLineItem =
             {
                 "ncsn":                       this.ncRecord.ncsn,
                 "ncLetter":                   this.getLetterFromNumber( this.scope.currentNumber ),
-                "lineQty":                    0,
+                "lineQty":                    lineQty,
                 "causeCode":                  '',
                 "disposition":                '',
                 "defectCode":                 '',
@@ -1785,7 +1786,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "canumber":                   '',
                 "ncLetterOrd":                0,
                 "popupComplete":              'F',
-                "defectQty":                  0,
+                "defectQty":                  lineQty,
                 "attachmentGrp":              0,
                 "businessUnit":               this.userData.businessUnit,
                 "defectLocation":             '',
@@ -1838,8 +1839,17 @@ class ncDiscrepancyController extends NonconformanceController {
         this.checkModifyNcline();
         this.getAllocatedBasedOnLetter();
         this.updateViews();
-        this.creatingNc = false;
+        this.creatingNC = false;
         this.domain.isNcUpdating = true;
+    }
+
+    getLineQtyBasedOnTraceability() {
+        if (this.creatingNC) {
+            if ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.ncRecord.ncQtyNc == 1) {
+                return 1;
+            }
+        }
+        return 0;
     }
 
     getDefectCodeDesc() {
@@ -2348,7 +2358,7 @@ class ncDiscrepancyController extends NonconformanceController {
     getTraceGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDiscrepancyService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -2376,7 +2386,7 @@ class ncDiscrepancyController extends NonconformanceController {
     getAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDiscrepancyService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
