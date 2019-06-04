@@ -1,4 +1,4 @@
-// LINT_TAG A2D31863FC633D882B1FBCC2400F3B2D477D0D3A4A9DAFDC52123B0BA6AFC70E
+// LINT_TAG C3222E83BF6DB10CBBF5CC7FAE49424E07FA2BDF2CDA1870D037EF7BB4907544
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -438,9 +438,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         switch ( pcode ) {
             case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                // this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                // this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
 
                 switch ( level ) {
                     case 'Minor':

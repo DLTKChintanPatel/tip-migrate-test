@@ -1,4 +1,4 @@
-// LINT_TAG 8D34C79BCD48409D188CDD95660DAC1A8A5A0FF624711DCF7826A408E223FADF
+// LINT_TAG AEDE146CF22281A7341430C65DEC375E46E01E13A61B56FC226EDDA5CA939ED0
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -21,9 +21,9 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         this.userData = this.dataService.getUser().getUserData();
         this.originalGridData = [];
         this.domain.inspectionLevelLotQtyRelGridData = [];
+        this.gridcanupdate = !this.domain.isScreenReadOnly;
         this.refreshMapSource();
         this.inspectionLevelLotQtyRelListGridConfig = this.getLotQtyRelCurrentGridConfig(this);
-        this.gridcanupdate = !this.domain.isScreenReadOnly;
         this.domain.relationDataEdited = false;
         this.loadLotQtyRelList();
         var self = this;

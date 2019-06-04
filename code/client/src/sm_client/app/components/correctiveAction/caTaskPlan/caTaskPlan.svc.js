@@ -1,4 +1,4 @@
-// LINT_TAG A9A93061EF54277E0E22147BDB0483E6A07A4BAE199F9ADF485942E5357F022
+// LINT_TAG E2D1DD247163AA022C5E76C2E7935BD8A5B5E7881411166DD893C2FFCD66560C
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -30,14 +30,14 @@ class caTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'correctCode',
-                "caption":      lang.CA_CODE,
+                "caption":      lang.CORRECTIVE_ACTION_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'correctLongDesc',
-                "caption":      lang.DESCRIPTION,
+                "caption":      lang.CORRECTIVE_ACTION_CODE_DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
