@@ -1,4 +1,4 @@
-// LINT_TAG 6C575A66610E6EB051E6250623FB5F6CF45D8C98D7582C1E32814FFDB20133B3
+// LINT_TAG FC94B9AB70E7B265A291CB50847E41B9949E17EDDDECA6FDDF1F3A522604B52
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2164,24 +2164,29 @@ class NonconformanceController extends ComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(ncLetter, ncLine) {
         let dataToSave = this.createCustomElemenetDataDto();
-        if (this.ncRecord.ncsn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "ncsn":               this.ncRecord.ncsn,
-                "screenName":         this.name,
-                "ncLetter":           ncLetter,
-                "ncLine":             ncLine
-            };
-            this.nonconformanceservice.saveCustomElementDataForNc(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMessNc').modal('show');
-                }
-            });
-        }
+        return this.$q((resolve, reject) => {
+            if (this.ncRecord.ncsn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "ncsn":               this.ncRecord.ncsn,
+                    "screenName":         this.name,
+                    "ncLetter":           ncLetter,
+                    "ncLine":             ncLine
+                };
+                this.nonconformanceservice.saveCustomElementDataForNc(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessNc').modal('show');
+                    }
+                    resolve([]);
+                });
+            } else {
+                resolve([]);
+            }
+        });
     }
 
     /**Creat custom element data dto for save request*/

@@ -1,4 +1,4 @@
-// LINT_TAG 8174CF10E43FC90065BCF05DE04924BF63217F65EF35018DA992F1BD1FCA1D44
+// LINT_TAG 36BCC8D9AF2048A9756FCEA5B95F242E1A0A4A28B91EDCB4D78522FE9B07364C
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -707,12 +707,13 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.getNcRecordInfo(data).then(() => {
                                 //Can not save cutom element data without NCSN
-                                this.saveCustomElementsData();
-                                this.dataService.childNcCreating = false;
-                                super.ncDataWasSaved();
-                                if (this.domain.isShopFloorNc) {
-                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                                }
+                                this.saveCustomElementsData().then(() => {
+                                    this.dataService.childNcCreating = false;
+                                    super.ncDataWasSaved();
+                                    if (this.domain.isShopFloorNc) {
+                                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                    }
+                                });
                             });
                         }
                     });

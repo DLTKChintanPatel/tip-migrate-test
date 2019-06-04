@@ -1,4 +1,4 @@
-// LINT_TAG 88A5B3A5CB712FA7C0DC6FEE2A484481D09E4B660E86D18C5BA0F23E53FCF16B
+// LINT_TAG E74FFA21F9D4256D00FD2D2CA4149BD7805A5773D07F211A154EA1DDB2F6D2A2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -455,24 +455,26 @@ class ncClosureController extends NonconformanceController {
                 if ( message ) {
                     self.warningMessage = self.getVariMessage(message);
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
+                    deferred.resolve([]);
                 } else {
-                    self.ncData.nclinesCls = data.ncLineClsList;
-                    super.ncDataWasSaved ();
-                    self.dataLoading = true;
-                    self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber);
-                    self.ncLineItem = self.getNCLine( self.scope.currentNumber );
-                    self.ncLineItem.lineQty = self.getLineQtyFromNclineD( self.ncLineItem.letterAndLine );
-                    self.domain.setNcData( self.ncData );
-                    self.updateWithNcRecord(self.ncData.ncRecord);
-                    if ( !self.processClick ) {
-                        self.checkFromState();
-                    }
-                    self.updateViews(self).then( () => {
-                        deferred.resolve();
+                    self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
+                        self.ncData.nclinesCls = data.ncLineClsList;
+                        super.ncDataWasSaved();
+                        self.dataLoading = true;
+                        self.ncLineItem = self.getNCLine(self.scope.currentNumber);
+                        self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
+                        self.domain.setNcData(self.ncData);
+                        self.updateWithNcRecord(self.ncData.ncRecord);
+                        if (!self.processClick) {
+                            self.checkFromState();
+                        }
+                        self.updateViews(self).then(() => {
+                            deferred.resolve([]);
+                        });
+                        setTimeout(function () {
+                            self.dataLoading = false;
+                        }, 250);
                     });
-                    setTimeout( function () {
-                        self.dataLoading = false;
-                    }, 250 );
                 }
             } );
         }
