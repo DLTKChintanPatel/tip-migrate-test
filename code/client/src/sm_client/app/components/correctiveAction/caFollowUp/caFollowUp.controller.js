@@ -1,4 +1,4 @@
-// LINT_TAG 441513024FC068148D516E4F94B61BC0ABA226BCFB80C82B523FF7E50EF0C4F3
+// LINT_TAG B437FDC9D60E329A892FDE6600460E2FEA3781A957C3C907A4C96DFE6A80E22A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1093,11 +1093,14 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     process () {
-        if ( this.validateCaFlw() ) {
-            this.saveData().then( () => {
-                this.processToWCL();
-            } );
-        }
+        let promise1 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
+        Promise.all( [ promise1 ] ).then( () => {
+            if ( this.validateCaFlw() ) {
+                this.saveData().then( () => {
+                    this.processToWCL();
+                } );
+            }
+        });
     }
 
     validateCaFlw () {
@@ -1111,11 +1114,44 @@ class CaFollowUpController extends CorrectiveActionController {
         } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
+        this.criticalView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.quantityView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.standardView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.partView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
             return false;
         }
         return true;
+    }
+
+    isElementValid(element) {
+        $log.info("isElementValid");
+        if (element.isRequired && (element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
     }
 
     openTaskPlanning () {

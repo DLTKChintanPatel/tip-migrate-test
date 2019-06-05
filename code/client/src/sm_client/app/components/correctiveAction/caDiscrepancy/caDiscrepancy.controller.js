@@ -1,4 +1,4 @@
-// LINT_TAG 8ECAD033D08D38F25026FBB7EAB04D4425A81D06A40ED4E19FCBC37CFB3B83E8
+// LINT_TAG 2AAC85F9AAF9A4DE5C7E76531FAA48804F0FF6F9C27349479CF26262CB921C2F
 
 'use strict';
 import $log from 'hlog';
@@ -1397,14 +1397,13 @@ class caDiscrepancyController extends CorrectiveActionController {
             let deferred = this.$q.defer();
             // self.origIdx = self.scope.currentNumber;
             let promise1 = self.preloadAllMemos();
-            promise1.then( () => {
+            let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
+            Promise.all( [ promise1, promise2 ] ).then( () => {
                 if ( self.validateCaLines() ) {
                     this.acceptedDescFailLetterList = [];
                     self.processToWCA();
                 }
-            }, () => {
-                deferred.reject( "nclines not valid" );
-            } );
+            });
 
             return deferred.promise;
         } );
@@ -1441,6 +1440,29 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%", this.caDiscrepancyData.calineD[i].caLetter);
                 this.descValidFailedLetter = this.caDiscrepancyData.calineD[i].caLetter;
             }
+            let self = this;
+            this.validData = true;
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].chLetter);
+            });
+            this.responseActionView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].chLetter);
+            });
+            this.containmentActionView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].chLetter);
+            });
+            this.riskAssessmentView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caDiscrepancyData.calineD[i].chLetter);
+            });
+            if (!this.validData) {
+                //TODO - Navigate to letter where error is occurred
+                // this.loadCustomElementsData(this.caLineItem.caLetter);
+                // this.checkModifyNcline();
+                // this.checkViewUpdate();
+            }
+            /* Custom Element validation ends */
             if ( this.warningMessage || this.warningYesNoMessage) {
                 break;
             }

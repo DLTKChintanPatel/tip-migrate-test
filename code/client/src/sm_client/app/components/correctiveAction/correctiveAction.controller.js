@@ -1,4 +1,4 @@
-// LINT_TAG 29EE3A51EF148B69CA89373FC2C5AA20AB6822142B305D91A57E2B5C40DF334B
+// LINT_TAG AA9526A03FC7A0E9FEC2A6D97CB591612136AA26421F9A660EA6076A8557CA04
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1669,7 +1669,8 @@ class CorrectiveActionController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, validationOnly ) {
+        let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
@@ -1679,33 +1680,39 @@ class CorrectiveActionController extends ComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
+                                        });
+                                    }
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if ( !validationOnly ) {
+                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
@@ -1713,6 +1720,91 @@ class CorrectiveActionController extends ComponentController {
                     }
                 }
             }
+        }
+        return customElementData;
+    }
+
+    loadCustomElementsDataForValidation ( caLines ) {
+        var deferred = this.$q.defer();
+        var promiseList = [];
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+        this.customElementDataByLetter = {};
+        for ( let i = 0; i < caLines.length;i++ ) {
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
+            promiseList.push( promise );
+        }
+
+        Promise.all( promiseList ).then( function () {
+            deferred.resolve( [] );
+        } );
+        return deferred.promise;
+    }
+
+    loadCustomElementDataForLine ( lineIndex, elementIdList, caLines, caLetter ) {
+        var deferred = this.$q.defer();
+        if ( lineIndex > -1 && caLines.length > lineIndex && elementIdList.length > 0 ) {
+            let promise1 = this.getCustomElementsDataByLetterForValidation( elementIdList, caLetter );
+            Promise.all( [ promise1 ] ).then( function () {
+                deferred.resolve( [] );
+            } );
+        } else {
+            deferred.resolve( [] );
+        }
+        return deferred.promise;
+    }
+
+    /**Get custom element data from DB */
+    getCustomElementsDataByLetterForValidation(elementIdList, caLetter) {
+        //No need to call if there are no custom elements in screen
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && elementIdList.length > 0) {
+            let params = {
+                "elementId":    elementIdList,
+                "casn":         this.domain.getCaRecord().casn,
+                "screenName":   this.name,
+                "caLetter":     caLetter,
+                "businessUnit": this.domain.getCaRecord().businessUnit
+            };
+            return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
+                data = data.data;
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMessCa').modal('show');
+                } else {
+                    if (data.customElementsData) {
+                        let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
+                        this.customElementDataByLetter[caLetter] = angular.copy(customElementData);
+                    }
+                }
+            });
+        }
+    }
+
+    isCustomElementValid(element, chLetter) {
+        $log.info("isElementValid --> " + element);
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && this.isNullOrEmpty(customElementData[element.bindValue])) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
         }
     }
 

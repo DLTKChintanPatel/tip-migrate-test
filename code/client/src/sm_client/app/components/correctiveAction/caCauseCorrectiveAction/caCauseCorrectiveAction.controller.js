@@ -1,4 +1,4 @@
-// LINT_TAG 181FD742A08143BD4C8351DC4C7B2B4632601EB202E274DC292B6BC580C96E51
+// LINT_TAG 72D2E2B3CE3006DA360B63E0DD1D8CBAAC3711C63FD98DBC6814C19FF8A390E5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1163,9 +1163,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     process () {
         this.saveData().then( () => {
-            if (this.validateRequiredFields()) {
-                this.processToWA();
-            }
+            let promise1 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
+            Promise.all( [ promise1 ] ).then( () => {
+                if (this.validateRequiredFields()) {
+                    this.processToWA();
+                }
+            });
         } );
     }
 
@@ -1231,6 +1234,41 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.preventiveActionDescription.displayLabelID] );
                 this.addWarningMessageToList(message);
             }
+            let self = this;
+            this.validData = true;
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.subTierSupplierView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.causeDescriptionView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.correctiveActionDescView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.preventiveActionDescView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.rootCauseView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.humanFactorView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            this.permanentView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+            });
+            if (!this.validData) {
+                //TODO - Navigate to letter where error is occurred
+                // this.loadCustomElementsData(this.caLineItem.caLetter);
+                // this.checkModifyNcline();
+                // this.checkViewUpdate();
+            }
+            /* Custom Element validation ends */
         }
 
         if ( this.warningMessage ) {

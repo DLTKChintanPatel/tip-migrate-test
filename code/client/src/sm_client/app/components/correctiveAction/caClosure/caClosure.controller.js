@@ -1,4 +1,4 @@
-// LINT_TAG 154C62510577651FA382229147DBABC7FA24E022D3B4B5BB912456146601EE92
+// LINT_TAG C408BCCDD44859DC5BA5B0AC0A41D7AE401628428E5BCC697C993B2EB6FAA6AD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -518,12 +518,17 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     process () {
-        if ( this.validateCaLines() ) {
-            let self = this;
-            this.saveData().then( () =>{
-                self.processToCLS();
+        let self = this;
+        let promise1 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
+        Promise.all( [ promise1 ] ).then( () => {
+            self.saveData().then( () =>{
+                if ( self.validateCaLines() ) {
+                    self.processToCLS();
+                }
             } );
-        }
+        }, () => {
+            deferred.reject( "nclines not valid" );
+        } );
     }
 
     validateCaLines () {
@@ -532,6 +537,23 @@ class CaClosureController extends CorrectiveActionController {
             if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
             }
+            let self = this;
+            this.validData = true;
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.caClosure[i].chLetter);
+            });
+            this.teamRecognitionView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.caClosure[i].chLetter);
+            });
+            if (!this.validData) {
+                //TODO - Navigate to letter where error is occurred
+                // this.loadCustomElementsData(this.caLineItem.caLetter);
+                // this.checkModifyNcline();
+                // this.checkViewUpdate();
+            }
+            /* Custom Element validation ends */
         }
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaClo' ).modal( 'show' );

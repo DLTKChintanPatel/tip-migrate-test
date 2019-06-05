@@ -1,4 +1,4 @@
-// LINT_TAG 6B9BFB4B1599C1E468A98490FA95D3EB60929B230002F0DB0E73DB1C87AC0537
+// LINT_TAG A8820F295B9CE93D93E3E5564E5EC1635573449F5A490CE03BBBB63E51B5F4F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2167,7 +2167,7 @@ class NonconformanceController extends ComponentController {
         }
         this.customElementDataByLetter = {};
         for ( let i = 0; i < ncLines.length;i++ ) {
-            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].lineNumber );
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push( promise );
         }
 
@@ -2177,9 +2177,9 @@ class NonconformanceController extends ComponentController {
         return deferred.promise;
     }
 
-    loadCustomElementDataForLine ( lineIndex, elementIdList, ncLetter, ncLine ) {
+    loadCustomElementDataForLine ( lineIndex, elementIdList, ncLines, ncLetter, ncLine ) {
         var deferred = this.$q.defer();
-        if ( lineIndex > -1 && this.ncData.nclines.length > lineIndex && elementIdList.length > 0 ) {
+        if ( lineIndex > -1 && ncLines.length > lineIndex && elementIdList.length > 0 ) {
             let promise1 = this.getCustomElementsDataByLetterForValidation( elementIdList, ncLetter, ncLine );
             Promise.all( [ promise1 ] ).then( function () {
                 deferred.resolve( [] );
