@@ -1,4 +1,4 @@
-// LINT_TAG 85AC08A17B3865488590E5332346E7C0F6DD01054E8217D34CA48752B6CB8BC4
+// LINT_TAG C105FA0DBFEF976BA4B927A71CCF9AA521FFF377F208CBE50C66C42EA987CF37
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -197,7 +197,7 @@ class LinkedCaCreationPromptController {
                 "caLocation":           this.parentRecord[this.propertyMap.caLocation] ? this.parentRecord[this.propertyMap.caLocation] : '',
                 "caFactoryCode":        this.parentRecord[this.propertyMap.caFactoryCode] ? this.parentRecord[this.propertyMap.caFactoryCode] : '',
                 "fracasIdentifier":     this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
-                "caProgramCode":        this.parentRecord[this.propertyMap.caProgramCode] ? this.parentRecord[this.propertyMap.caProgramCode] : '',
+                "caProgramcode":        this.parentRecord[this.propertyMap.caProgramCode] ? this.parentRecord[this.propertyMap.caProgramCode] : '',
                 "caSummary":            this.parentRecord[this.propertyMap.caSummary] ? this.parentRecord[this.propertyMap.caSummary] : '',
                 "caBuyer":              this.parentRecord[this.propertyMap.caBuyer] ? this.parentRecord[this.propertyMap.caBuyer] : '',
                 "caSupPn":              this.parentRecord[this.propertyMap.caSupPn] ? this.parentRecord[this.propertyMap.caSupPn] : '',

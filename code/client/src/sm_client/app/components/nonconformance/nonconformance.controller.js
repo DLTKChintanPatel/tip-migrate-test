@@ -1,4 +1,4 @@
-// LINT_TAG D71C6B9E2709B082AFFBA818C3E4FC573654E21DAF1F186C410565BD631D7B3B
+// LINT_TAG 6B9BFB4B1599C1E468A98490FA95D3EB60929B230002F0DB0E73DB1C87AC0537
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2446,7 +2446,7 @@ class NonconformanceController extends ComponentController {
             "caLocation":           "ncLocation",
             "caFactoryCode":        "ncFactoryCode",
             "fracasIdentifier":     "fracasIdentifier",
-            "caProgramcode":        "ncProgramcode",
+            "caProgramCode":        "ncProgramcode",
             "caSummary":            "ncSummary",
             "caBuyer":              "ncBuyer",
             "caSupPn":              "ncSupPn",
