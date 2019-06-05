@@ -1,4 +1,4 @@
-// LINT_TAG 9EF70482CF4742BE0E45FBBD2CDE4BAEC1A315FEDC1ECF13CE7FC0274C598E1
+// LINT_TAG 23A6EEBE7F57043CEDB09C25CDBD6A8613C1B22E8161D921900349B3126F9FE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -978,7 +978,7 @@ public class NcTypeDAO extends BaseDAO {
     public List<caRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
         List<caRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC  \n" +
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
                     " FROM  CA_TYPE_HIST ca \n" +
                     " INNER JOIN  \n" +
                     "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
@@ -998,6 +998,7 @@ public class NcTypeDAO extends BaseDAO {
             caRelationDTO temp = new caRelationDTO();
             temp.setType((String) item[0]);
             temp.setTypeDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
             response.add(temp);
         }
         return response;
