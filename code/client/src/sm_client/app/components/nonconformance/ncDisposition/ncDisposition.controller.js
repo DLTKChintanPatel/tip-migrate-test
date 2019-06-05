@@ -2482,7 +2482,7 @@ class ncDispositionController extends NonconformanceController {
     getTraceGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDispositionService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -2510,7 +2510,7 @@ class ncDispositionController extends NonconformanceController {
     getAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncDispositionService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

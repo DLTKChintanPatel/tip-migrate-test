@@ -1022,7 +1022,7 @@ class ncClosureController extends NonconformanceController {
     getTraceGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -1050,7 +1050,7 @@ class ncClosureController extends NonconformanceController {
     getAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };

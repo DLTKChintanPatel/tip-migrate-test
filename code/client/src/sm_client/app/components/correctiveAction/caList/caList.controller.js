@@ -1,4 +1,4 @@
-// LINT_TAG F2414259B26B0A9968CCE251CC446F71F9FC164C679C20CFFCE1755ECF5F6154
+// LINT_TAG AD2AF630D3BCF3F90FE6F56AE70563C108C8C13633AAAC61E54CE634C44AFD00
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -15,7 +15,7 @@ class CaListController extends CorrectiveActionController {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
-        this.domain.clear();
+        //this.domain.clear();
         this.caListService = caListService;
         this.pivotGridConfig = null;
         this.caListGridContainer = 'caListGridContainer';

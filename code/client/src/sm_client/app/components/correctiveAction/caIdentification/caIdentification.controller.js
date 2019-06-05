@@ -1,4 +1,4 @@
-// LINT_TAG 63E05F84C0E9EF1B87F45C90D9BBAE8BE6425702C6AF8DA19D16279038FAF61D
+// LINT_TAG 5A2D2917140F7DA302A5E8796755A2488E454DA1AD49C3AC4D4C28136134BCF9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2911,51 +2911,52 @@ class CaIdentificationController extends CorrectiveActionController {
         });
     }
 
-    openCaTypeChangeModal() {
-        this.caTypeListGridConfig = this.getCaTypeListGrid();
-        this.caTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.changeDocumentType();
-            }
-        };
-
-        this.correctiveactionservice.getCaTypeList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypeListGridData = data.caTypes;
-                    angular.element( '#CaChangeSelect' ).modal( 'show' );
-                }
-            } );
-    }
-
-    changeDocumentType( confirm ) {
-        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+    openCaTypeChangeModal( confirm ) {
         if ( confirm ) {
-            let dataGrid = getGridInstance( this.caTypeListGridContainer );
-            let selectedRows = dataGrid.getSelectedRowsData( 0 );
-            if ( selectedRows.length > 0 ) {
-                let caType = selectedRows[0];
-                this.domain.setCaType( caType );
-                this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
-                this.caRecord.caType = caType.type;
-                this.caRecord.typeRev = caType.typeRev;
-                this.caRecord.caRev = "B";
-                this.caType = this.domain.getCaType();
-                super.setHeaderInfo(this.caRecord, this.parentScope);
-                this.dataModified();
-                this.loadUILayout();
-            }
+            this.caTypeListGridConfig = this.getCaTypeListGrid();
+            this.caTypeListGridConfig.onRowClick = ( e ) => {
+                if ( gridDoubleClick( e ) ) {
+                    this.changeDocumentType();
+                }
+            };
+
+            this.correctiveactionservice.getCaTypeList()
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.caTypeListGridData = data.caTypes;
+                        angular.element( '#CaChangeSelect' ).modal( 'show' );
+                    }
+                } );
         } else {
             let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.changeDocumentType(true);
+                        this.openCaTypeChangeModal(true);
                     }
                 });
+        }
+    }
+
+    changeDocumentType() {
+        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+        let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        if ( selectedRows.length > 0 ) {
+            let caType = selectedRows[0];
+            this.domain.setCaType( caType );
+            this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
+            this.caRecord.caType = caType.type;
+            this.caRecord.typeRev = caType.typeRev;
+            this.caRecord.caRev = "B";
+            this.caRecord.caWhoResp = this.userData.loginId;
+            this.caType = this.domain.getCaType();
+            super.setHeaderInfo(this.caRecord, this.parentScope);
+            this.dataModified();
+            this.loadUILayout();
         }
     }
 }
