@@ -1,4 +1,4 @@
-// LINT_TAG A265C6BC8FCADC05C2712984346BD060556D3B24276CF2670C57B52CABB672E0
+// LINT_TAG 95460785F762C44BDFD1FBF04AE444073D44F9E40A57C88066D51F2527FA50B0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -999,7 +999,7 @@ class ncClosureController extends NonconformanceController {
     getTraceGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -1027,7 +1027,7 @@ class ncClosureController extends NonconformanceController {
     getAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
