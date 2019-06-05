@@ -1,4 +1,4 @@
-// LINT_TAG 223A1D07D5A82FA65819BC03260531BA3EF147D48F80CB245574E5730834713D
+// LINT_TAG A9B76AA5956993323013D7091ABC0368B83914076AB386C4083AF126738FCF6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1799,6 +1799,13 @@ class CorrectiveActionController extends ComponentController {
             }
         }
         return customElementDataDTO;
+    }
+
+    isZeroNullOrEmpty ( field ) {
+        if ( !field || field == '' || field == null || field == 0 ) {
+            return true;
+        }
+        return false;
     }
 }
 

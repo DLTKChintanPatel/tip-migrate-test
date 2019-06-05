@@ -1,4 +1,4 @@
-// LINT_TAG 126410EF466767C7A51255E5298DD40680B5051DB76EBA6F7F033391FFDEAD19
+// LINT_TAG F2818527CC870F860932E0737810821D05CD14FA191691CCA2ED0B39D95306D
 
 'use strict';
 import $log from 'hlog';
@@ -1794,13 +1794,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
             } );
         }
-    }
-
-    isZeroNullOrEmpty ( field ) {
-        if ( !field || field == '' || field == null || field == 0 ) {
-            return true;
-        }
-        return false;
     }
 
     cleanup ( eventType ) {
