@@ -1,4 +1,4 @@
-// LINT_TAG DFECAEC99F5332DA10FA7D2349D903E9B574FCF2C7B4EB136D0D2F4CA34F1B11
+// LINT_TAG 8B53294B537492EF4F418922652892D062B680955FF75917673DC3CD015047E5
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -152,6 +152,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         for (var i = 0; i < this.caTypeList.length ; i++) {
             if (row.type == this.caTypeList[i].type) {
                 row.typeDesc = this.caTypeList[i].typeDesc;
+                row.businessUnit = this.caTypeList[i].businessUnit;
                 break;
             } else {
                 row.typeDesc = "";
@@ -185,8 +186,9 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
     newRelation() {
         this.isEdited = true;
         let row = {
-            "caType": "",
-            "caDesc": ""
+            "type":         "",
+            "typeDesc":     "",
+            "businessUnit": ""
         };
         this.ncTypeSetupCaTypeRelationGridData.push(row);
         this.selectedRow = row;
@@ -212,28 +214,30 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
     }
 
     saveRelation() {
-        let params = {
-            "caTypeRelation": this.ncTypeSetupCaTypeRelationGridData,
-            "ncType":         this.domain.originalNcType.typeCode,
-            "businessUnit":   this.userData.businessUnit,
-        };
-        this.ncTypeSetupCATypeRelationService.updateNcTypeCaRelation(params)
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    if (data.message == 'DUPLICATE_NC_RELATION_EXISTS') {
-                        this.scope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_NC_RELATION_EXISTS);
-                        angular.element('#caTypeRelWarningMess').modal('show');
+        if (this.ncTypeSetupCaTypeRelationGridData) {
+            let params = {
+                "caTypeRelation": this.ncTypeSetupCaTypeRelationGridData,
+                "ncType":         this.domain.originalNcType.typeCode,
+                "businessUnit":   this.userData.businessUnit,
+            };
+            this.ncTypeSetupCATypeRelationService.updateNcTypeCaRelation(params)
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        if (data.message == 'DUPLICATE_NC_RELATION_EXISTS') {
+                            this.scope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_NC_RELATION_EXISTS);
+                            angular.element('#caTypeRelWarningMess').modal('show');
+                        } else {
+                            this.scope.$emit("SET_WARNING_MESS", data.message);
+                            angular.element('#caTypeRelWarningMess').modal('show');
+                        }
                     } else {
-                        this.scope.$emit("SET_WARNING_MESS", data.message);
-                        angular.element('#caTypeRelWarningMess').modal('show');
+                        this.originalRelationData = data.caRelation;
+                        this.ncTypeSetupCaTypeRelationGridData = angular.copy(this.originalRelationData);
+                        this.isEdited = false;
                     }
-                } else {
-                    this.originalRelationData = data.caRelation;
-                    this.ncTypeSetupCaTypeRelationGridData = angular.copy(this.originalRelationData);
-                    this.isEdited = false;
-                }
-            } );
+                } );
+        }
     }
 
     cancelRelation() {

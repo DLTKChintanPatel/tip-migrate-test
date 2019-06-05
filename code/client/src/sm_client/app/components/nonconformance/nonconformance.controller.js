@@ -1,4 +1,4 @@
-// LINT_TAG A2D48CDC6857C60FFA591F040A89540B4FC68897BAF4BFF1507F9499B38ECB0F
+// LINT_TAG 1CC3AC23470376A6663F157BE61EA2BE0522046B1F5DC9F927A5394D53CFCE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2129,7 +2129,7 @@ class NonconformanceController extends ComponentController {
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
                                         this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
-                                    } 
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -2167,7 +2167,7 @@ class NonconformanceController extends ComponentController {
         }
         this.customElementDataByLetter = {};
         for ( let i = 0; i < ncLines.length;i++ ) {
-            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].ncLine );
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push( promise );
         }
 
@@ -2210,7 +2210,8 @@ class NonconformanceController extends ComponentController {
                 } else {
                     if (data.customElementsData) {
                         let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
-                        this.customElementDataByLetter[ncLetter] = angular.copy(customElementData);    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
+                        let key = ncLetter + (ncLine ? ncLine : '');
+                        this.customElementDataByLetter[key] = angular.copy(customElementData);    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
                     }
                 }
             });
@@ -2219,7 +2220,8 @@ class NonconformanceController extends ComponentController {
 
     isCustomElementValid(element) {
         $log.info("isElementValid --> " + element);
-        let customElementData = this.customElementDataByLetter[this.ncLineItem.ncLetter];
+        let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
+        let customElementData = this.customElementDataByLetter[key];
         if (element.isRequired && element.isCustomElement && customElementData && this.isNullOrEmpty(customElementData[element.bindValue])) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;

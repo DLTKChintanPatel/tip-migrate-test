@@ -1,4 +1,4 @@
-// LINT_TAG 3BDC0DE31963648B3B1D08BBC99F2120A89FB79981EBAB64E125AE02324B5040
+// LINT_TAG E4CD16068CFCED2984C2C585C98974455D2238D422BFCBA9924D6D595A3C695A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -976,6 +976,8 @@ class CaFollowUpController extends CorrectiveActionController {
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
                 this.$state.go( 'app.correctiveaction.caclosure', {} );
             }

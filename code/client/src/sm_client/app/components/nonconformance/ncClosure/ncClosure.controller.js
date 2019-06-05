@@ -1,4 +1,4 @@
-// LINT_TAG A265C6BC8FCADC05C2712984346BD060556D3B24276CF2670C57B52CABB672E0
+// LINT_TAG 44D7504BBD66E21AA007D03B926A68FABBFD29472403815641C85A7B6C7886B0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -396,12 +396,20 @@ class ncClosureController extends NonconformanceController {
         let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            self.validateNclinesData();
+            let promise1 = self.loadCustomElementsDataForValidation(self.ncData.nclinesCls);
+            Promise.all( [ promise1 ] ).then( () => {
+                self.validateNclinesData();
+            }, () => {
+                deferred.reject( "nclines not valid" );
+            } );
         } );
     }
 
     validateNclinesData ( continueWithEmptyComments ) {
+        this.origIdx = this.scope.currentNumber;
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            this.scope.currentNumber = i;
+            this.ncLineItem = this.getNCLine(i);
             if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.ncData.nclinesCls[i].closeMtsn ) ) {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -414,6 +422,24 @@ class ncClosureController extends NonconformanceController {
                     return false;
                 }
             }
+            let self = this;
+            this.validData = true;
+            this.focusId = "";
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.standardView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element('#warningMessNcClose').modal('show');
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.updateViews(self);
+                return false;
+            }
+            /* Custom Element validation ends */
         }
         //Total physical qty must be equal to nonconforming qty
         let physicalQty = 0;
@@ -424,6 +450,10 @@ class ncClosureController extends NonconformanceController {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
             return false;
+        }
+        if ( this.scope.currentNumber != this.origIdx ) {
+            this.scope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine(this.scope.currentNumber);
         }
         this.processToNextNcStatus();
     }
@@ -999,7 +1029,7 @@ class ncClosureController extends NonconformanceController {
     getTraceGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -1027,7 +1057,7 @@ class ncClosureController extends NonconformanceController {
     getAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };

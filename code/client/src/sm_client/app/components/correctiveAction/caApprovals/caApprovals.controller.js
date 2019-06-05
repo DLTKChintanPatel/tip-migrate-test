@@ -1,4 +1,4 @@
-// LINT_TAG EB090524804EFD9EAFFA0BA42632A7DAB2BA5A2717C576604901C173696EBADB
+// LINT_TAG 190315E58464A539F2FA4CE2A445B7FA0DDADC046CFF50F95F4906B18090BC66
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -618,6 +618,8 @@ class CaApprovalsController extends CorrectiveActionController {
                 angular.element( '#warningMessCaAppr' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 this.$state.go( 'app.correctiveaction.cafollowup', params );
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
             }
