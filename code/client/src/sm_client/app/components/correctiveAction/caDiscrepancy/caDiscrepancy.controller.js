@@ -1893,7 +1893,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        this.caTypeListGridData = data.caTypes;
+                        this.caTypeListGridData = data.caTypeList;
                         angular.element( '#CaChangeSelect' ).modal( 'show' );
                     }
                 } );
