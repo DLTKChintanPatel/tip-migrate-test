@@ -1,4 +1,4 @@
-// LINT_TAG E9D0B393461AC80FF162ADA9679B1E30D915D2EFE62A54E2BF9C5B494CB4369A
+// LINT_TAG 26DC125C96ECB5572A4AB447A3D6F37AE69080FEDBE99B44843DE4A88A8DF72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -360,7 +360,18 @@ public class ApprovalGroupService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-
+        
+        if (result != null) {
+            for (GApprGroupsToLoginRel rel : result) {
+                if (rel.getLoginid() != null) {
+                    AcIds acIds = userDAO.getAcIds(rel.getLoginid());
+                    if (acIds != null) {
+                        rel.setFirstName(acIds.getFirstname());
+                        rel.setLastName(acIds.getLastname());
+                    }
+                }
+            }
+        }
         response.setRelations(result);
 
         return response;
