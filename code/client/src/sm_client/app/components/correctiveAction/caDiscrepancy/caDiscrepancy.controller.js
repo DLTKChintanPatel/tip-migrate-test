@@ -1,4 +1,4 @@
-// LINT_TAG 8ECAD033D08D38F25026FBB7EAB04D4425A81D06A40ED4E19FCBC37CFB3B83E8
+// LINT_TAG 647C502585769B96248ABD5737E08A06576BEE1019D97E5AB33A72CB1708C02E
 
 'use strict';
 import $log from 'hlog';
@@ -1857,7 +1857,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
             };
 
-            this.correctiveactionservice.getCaTypeList()
+            this.caDiscrepancyService.getCaTypeCurrentList(true)
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
