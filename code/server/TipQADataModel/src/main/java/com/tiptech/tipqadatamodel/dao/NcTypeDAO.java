@@ -1,4 +1,4 @@
-// LINT_TAG 1C8C26B0A947B9B41CAB55BF96193F53B6DA6343BBC95CDDC6C8E3A63B2B1B48
+// LINT_TAG 9EF70482CF4742BE0E45FBBD2CDE4BAEC1A315FEDC1ECF13CE7FC0274C598E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,9 @@ public class NcTypeDAO extends BaseDAO {
 
         if(aTypeRev > 0) {
             NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit);
+            if(ncTypeHist == null) {
+                return response;
+            }
             PropertyHelper.copyProperties(ncTypeHist, response, PropertyHelper.getNullPropertyNames(ncTypeHist));
             NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
             if (ext == null) {
@@ -138,31 +141,30 @@ public class NcTypeDAO extends BaseDAO {
             String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
             PropertyHelper.copyProperties(ext, response, exclude );
             
-        } else { //lgh 12/9/2015: get current type from NC_TYPE
+        } else { 
+            //get current type from NC_TYPE
 
             Criteria cr = session.createCriteria(NcType.class);
 
             cr.add(Restrictions.eq("typeCode", aTypeCode));
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType)cr.uniqueResult();
-            if(isNull(ncType)){
-                ncTypeExt = null;
-            }
-            else{
+            
+            if (ncType != null) {
                 ncTypeExt = ncType.getNcTypeExt();
-            }
-            if(ncTypeExt == null) {
-                ncTypeExt = new NcTypeExt();
+                if (ncTypeExt == null) {
+                    ncTypeExt = new NcTypeExt();
+                }
                 ncTypeExt.setBusinessUnit(aBusinessUnit);
                 ncTypeExt.setTypeCode(aTypeCode);
                 ncTypeExt.setNcType(ncType);
                 ncType.setNcTypeExt(ncTypeExt);
                 session.saveOrUpdate(ncType);
-            }
-            PropertyHelper.copyProperties(ncType, response);
-            String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
-            PropertyHelper.copyProperties(ncTypeExt, response, exclude);
+                PropertyHelper.copyProperties(ncType, response);
+                String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
+                PropertyHelper.copyProperties(ncTypeExt, response, exclude);
 
+            }
         }
         return response;
     }

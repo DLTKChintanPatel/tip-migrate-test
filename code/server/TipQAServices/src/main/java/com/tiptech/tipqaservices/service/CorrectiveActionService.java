@@ -1,4 +1,4 @@
-// LINT_TAG AE5C3214BFFB0D7B6298AD5B894D6D9DD46EA3BC728091C971F3A09CE0578F5C
+// LINT_TAG B0CAE9DA579A12C0385DDE897CC796071771346332DB13594AFF95C68D7DF18
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -124,6 +124,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
+import com.tiptech.tipqadatamodel.dto.CalineDDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -1089,6 +1090,28 @@ public class CorrectiveActionService extends BaseDAO {
                         if (request.isIsCaUpdating() && updateAging) {
                             this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), originalCaRecord.getCaStatus(), request.getDateExtendedComments());
                         }
+                        if (request.isIsCaCreating() && caRecord.getCaNcnumber() != null ) {
+                            String substr = StringHelper.extractEndingNumber(caRecord.getCaNcnumber());
+                            if(substr != null) {
+                                long ncsn = 0;
+                                try {
+                                    ncsn = Long.parseLong(substr);
+                                } catch (NumberFormatException e) {
+                                    logger.debug("Unable to parse: " + substr, e);
+                                    ncsn = 0;
+                                }
+                                if(ncsn > 0) {
+                                    CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+                                    linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
+                                    linkedDocument.setModLinkSn(ncsn);
+                                    linkedDocument.setModLinkFrom("NC");
+                                    linkedDocument.setModLinkNum(request.getModLinkNum());
+                                    linkedDocument.setCasn(caRecord.getCasn());
+                                    linkedDocument.setIsmaster("T");
+                                    correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+                                }
+                            }
+                        }
                     }
                 } else {
                     response.setCaRecord(originalCaRecord);
@@ -1234,8 +1257,8 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception {
         CalineDListDTO response = new CalineDListDTO();
-        List<CalineD> calineDListResponse = new ArrayList<>();
-        List<CalineD> calineDList = req.getCaLineDList();
+        List<CalineDDTO> calineDListResponse = new ArrayList<>();
+        List<CalineDDTO> calineDList = req.getCaLineDList();
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
         if (!isNull(calineDListFromDb)) {
             calineDListFromDb.forEach((calineDFromDb) -> {
@@ -1253,7 +1276,7 @@ public class CorrectiveActionService extends BaseDAO {
             });
         }
 
-        for (CalineD calineD : calineDList) {
+        for (CalineDDTO calineD : calineDList) {
             CalineD calineDUpdate = null;
             CalineD fetchedCalineD = null;
             calineD.setCasn(req.getCasn());
@@ -1276,7 +1299,12 @@ public class CorrectiveActionService extends BaseDAO {
                 canSave = true;
                 calineDUpdate = updatesCalineD;
                 //SET DEFAULT PEOPERTIES
-                setDeafultCalineDFields(calineDUpdate);
+                setDefaultCalineDFields(calineDUpdate);
+                // Copy memo if passed
+                if (calineD.getDiscrepSourceMtsn() != null && calineD.getDiscrepSourceMtsn() > 0) {
+                    long newMtsn = memosDAO.copyMemo(calineD.getDiscrepSourceModule(), calineD.getDiscrepSourceMtsn(), calineD.getDiscrepSourceBU(), "CA", req.getBusinessUnit());
+                    calineDUpdate.setDiscrepMtsn(newMtsn);
+                }
             } else {
                 updatesCalineD.setRevision(fetchedCalineD.getRevision());
                 String[] excludedProperties = {"revisedDate", "dateEraComplete", "dateContainComplete", "dateContainmentDue", "dateRiskCompleted", "descriptionText", "eraText", "containmentText", "riskAssessmentText", "isAttachmentRevised", "isEraAttachmentRevised", "isContainAttachmentRevised", "isRiskAttachmentRevised"};
@@ -1288,11 +1316,15 @@ public class CorrectiveActionService extends BaseDAO {
                         || ("T".equalsIgnoreCase(calineD.getIsAttachmentRevised()))
                         || ("T".equalsIgnoreCase(calineD.getIsEraAttachmentRevised()))
                         || ("T".equalsIgnoreCase(calineD.getIsContainAttachmentRevised()))
-                        || ("T".equalsIgnoreCase(calineD.getIsRiskAttachmentRevised())));
+                        || ("T".equalsIgnoreCase(calineD.getIsRiskAttachmentRevised()))
+                        //added if risk is flipped on and off wont reconize a change but user might have changed the type.
+                        || req.isRiskInitiated());
                 calineDUpdate = fetchedCalineD;
             }
             if (!canSave) {
-                calineDListResponse.add(calineDUpdate);
+                CalineDDTO rdto = new CalineDDTO();
+                BeanUtils.copyProperties(calineDUpdate, rdto);
+                calineDListResponse.add(rdto);
             }
             if (!canSave) {
                 continue;
@@ -1319,13 +1351,15 @@ public class CorrectiveActionService extends BaseDAO {
                 calineDUpdate.setRevision(calineDUpdate.getRevision() + 1);
                 correctiveActionDAO.updateCalineD(calineDUpdate);
             }
-            calineDListResponse.add(calineDUpdate);
+            CalineDDTO rdto = new CalineDDTO();
+            BeanUtils.copyProperties(calineDUpdate, rdto);
+            calineDListResponse.add(rdto);
         }
         response.setCaLineDList(calineDListResponse);
         return response;
     }
 
-    private void setDeafultCalineDFields(CalineD calineDUpdate) {
+    private void setDefaultCalineDFields(CalineD calineDUpdate) {
         calineDUpdate.setPopupComplete("F");
         calineDUpdate.setIsPopupRevised("F");
         if (isNullorEmpty(calineDUpdate.getEraImplemented())) {
