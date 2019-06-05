@@ -1316,7 +1316,9 @@ public class CorrectiveActionService extends BaseDAO {
                         || ("T".equalsIgnoreCase(calineD.getIsAttachmentRevised()))
                         || ("T".equalsIgnoreCase(calineD.getIsEraAttachmentRevised()))
                         || ("T".equalsIgnoreCase(calineD.getIsContainAttachmentRevised()))
-                        || ("T".equalsIgnoreCase(calineD.getIsRiskAttachmentRevised())));
+                        || ("T".equalsIgnoreCase(calineD.getIsRiskAttachmentRevised()))
+                        //added if risk is flipped on and off wont reconize a change but user might have changed the type.
+                        || req.isRiskInitiated());
                 calineDUpdate = fetchedCalineD;
             }
             if (!canSave) {
