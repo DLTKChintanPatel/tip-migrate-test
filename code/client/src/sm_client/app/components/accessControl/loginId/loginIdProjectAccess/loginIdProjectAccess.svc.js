@@ -1,4 +1,4 @@
-// LINT_TAG AE00F1AC7B0CEEA849B602A38CEF020918B05E532B170DB9072206D1AA14BB89
+// LINT_TAG 8DD0203B082C728C262EE7075B523E53ADE6FC2E264C51E3779631049AB549BE
 'use strict';
 
 class loginIdProjectAccessService {
@@ -6,77 +6,79 @@ class loginIdProjectAccessService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
+        let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'project',
+                "caption":      lang.PROJECT,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'contract',
+                "caption":      lang.CONTRACT,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'priorityRating',
+                "caption":      lang.PRIORITY,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                allowEditing: false,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
-                dataType : 'date'
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "allowEditing":       false,
+                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified),
+                "dataType":           'date'
             }
         ];
         return columns;
     }
 
     getHistoryGridColumns(lang) {
+        let self = this;
         const columns = [
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
-                dataType : 'date'
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified),
+                "dataType":           'date'
             },
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'priority',
-                caption: lang.PRIORITY
+                "alignment": 'center',
+                "dataField": 'priority',
+                "caption":   lang.PRIORITY
             },
             {
-                alignment: 'center',
-                dataField: 'recordStatus',
-                caption: lang.RECORD_STATUS
+                "alignment": 'center',
+                "dataField": 'recordStatus',
+                "caption":   lang.RECORD_STATUS
             }
         ];
 
@@ -86,29 +88,29 @@ class loginIdProjectAccessService {
     getAllBusinessUnitsGridColumns(lang) {
         const columns = [
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'projectAccess',
-                caption: lang.PROJECT_ACCESS
+                "alignment": 'center',
+                "dataField": 'projectAccess',
+                "caption":   lang.PROJECT_ACCESS
             },
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
             },
             {
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "caption":   lang.PRIORITY
             }
         ];
 
@@ -136,9 +138,9 @@ class loginIdProjectAccessService {
     addProjectAccess(newProjectAccessList) {
         const promises = newProjectAccessList.map(projectAccess => {
             return this.dataService.addLoginIdProjectAccess({
-                loginId: projectAccess.loginId,
-                businessUnit: projectAccess.businessUnit,
-                project: projectAccess.project
+                "loginId":      projectAccess.loginId,
+                "businessUnit": projectAccess.businessUnit,
+                "project":      projectAccess.project
             });
         });
 
@@ -148,7 +150,7 @@ class loginIdProjectAccessService {
     deleteProjectAccess(deletedProjectAccessList) {
         const promises = deletedProjectAccessList.map(projectAccess => {
             return this.dataService.deleteLoginIdProjectAccess({
-                gProjectIdRelPk: projectAccess.gProjectIdRelPk
+                "gProjectIdRelPk": projectAccess.gProjectIdRelPk
             });
         });
 

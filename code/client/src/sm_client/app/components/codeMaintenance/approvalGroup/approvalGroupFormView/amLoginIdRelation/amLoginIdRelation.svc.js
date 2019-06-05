@@ -1,4 +1,4 @@
-// LINT_TAG F719184D5F34F757297E102CCC0900D549201F96BAAF3A586D576AE1F4BA8B8
+// LINT_TAG 4B841B0F3F9036DBCE4348B27970D3F2ABE4866A30E27EA496C5E9100C29110B
 'use strict';
 
 class amLoginIdRelationService {
@@ -7,43 +7,63 @@ class amLoginIdRelationService {
     }
 
     getListGridColumns ( lang ) {
+        let self = this;
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID,
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID,
                 // "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'useAsPrimary',
-                "caption":      lang.PRIMARY_AM_EMAIL_RECIPIENT,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
+                "allowEditing": false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'useAsPrimary',
+                "caption":            lang.PRIMARY_AM_EMAIL_RECIPIENT,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment":          'center',
+                "dataField":          'whoModified',
+                "caption":            lang.REVISED_BY,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.whoModified) ? data.whoModified : null;
+                    return cellvalue;
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                 calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
-                 dataType : 'date'
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.dateModified) ? self.dataService.dateToFrmtDateDetailed(data.dateModified) : null;
+                    return cellvalue;
+                },
+                "dataType": 'date'
             },
             {
                 "alignment":    'center',
