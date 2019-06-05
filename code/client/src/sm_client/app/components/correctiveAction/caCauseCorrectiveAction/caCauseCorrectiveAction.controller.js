@@ -1,4 +1,4 @@
-// LINT_TAG 72D2E2B3CE3006DA360B63E0DD1D8CBAAC3711C63FD98DBC6814C19FF8A390E5
+// LINT_TAG 9499A64AD3FE9C24357892965A3853E0103FB3EBC1A9ED27C23492EC9CC29A4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1239,28 +1239,28 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.subTierSupplierView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.causeDescriptionView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.correctiveActionDescView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.preventiveActionDescView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.rootCauseView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.humanFactorView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.permanentView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.calineCaCo[i].chLetter);
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             if (!this.validData) {
                 //TODO - Navigate to letter where error is occurred

@@ -1,4 +1,4 @@
-// LINT_TAG C408BCCDD44859DC5BA5B0AC0A41D7AE401628428E5BCC697C993B2EB6FAA6AD
+// LINT_TAG 5A342104C347F34DE9D90794A45BEAD23ADB3D25E33B34A0508539D9860462A7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -542,10 +542,10 @@ class CaClosureController extends CorrectiveActionController {
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
             this.generalView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.caClosure[i].chLetter);
+                self.isCustomElementValid(element, self.caData.caClosure[i].caLetter);
             });
             this.teamRecognitionView.forEach(function (element) {
-                self.isCustomElementValid(element, self.caData.caClosure[i].chLetter);
+                self.isCustomElementValid(element, self.caData.caClosure[i].caLetter);
             });
             if (!this.validData) {
                 //TODO - Navigate to letter where error is occurred
