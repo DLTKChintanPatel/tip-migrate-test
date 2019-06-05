@@ -1,4 +1,4 @@
-// LINT_TAG E878A2FA00CD7F9645344A0F05A6DABF82BC9A11B8DE9D4B93691609FE1DFA20
+// LINT_TAG 4B2205F775E0254F17F7F121A1111C42F0104EE3975AAF8F7270198580079190
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -419,10 +419,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             response.setFound(queryResponse.size() > 0);
             response.setInNcTypeToCaTypeRelation(req.getNcTypeToLimitTo() == null);
             
-            for (Object item[] : queryResponse) {
-                if(req.getNcTypeToLimitTo() != null && "T".equals(item[1])) {
-                    response.setInNcTypeToCaTypeRelation(true);
-                    break;
+            if(req.getNcTypeToLimitTo() != null){
+                for (Object[] item : queryResponse) {
+                    if(req.getNcTypeToLimitTo() != null && "T".equals(item[1])) {
+                        response.setInNcTypeToCaTypeRelation(true);
+                        break;
+                    }
                 }
             }
         }
