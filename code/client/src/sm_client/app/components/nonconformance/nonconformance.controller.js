@@ -2446,7 +2446,7 @@ class NonconformanceController extends ComponentController {
             "caLocation":           "ncLocation",
             "caFactoryCode":        "ncFactoryCode",
             "fracasIdentifier":     "fracasIdentifier",
-            "caProgramCode":        "ncProgramcode",
+            "caProgramcode":        "ncProgramcode",
             "caSummary":            "ncSummary",
             "caBuyer":              "ncBuyer",
             "caSupPn":              "ncSupPn",
