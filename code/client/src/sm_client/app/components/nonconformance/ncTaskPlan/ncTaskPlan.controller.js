@@ -1,4 +1,4 @@
-// LINT_TAG 1358874CABCC8F0E5BF5CB705E801BD119EC166F46BF978BB18FB262F4FDBA84
+// LINT_TAG E4B792B9B811293EEB4A2EC83336725E360B002DFD6A95DBE00F5B4A2D0D5516
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -671,6 +671,8 @@ class NcTaskPlanController extends NonconformanceController {
                         this.warningMessage = this.vari[0].ENTER_TASK_CODE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
                         angular.element( '#warningMessNcTask' ).modal( 'show' );
                         this.validFail = true;
+                        this.ncTaskPlanGridData[i].taskComplete = 'F';
+                        this.ncTaskPlanGridData[i].isTaskCompleting = false;
                         return deferred.promise;
                     }
                 }
@@ -679,6 +681,10 @@ class NcTaskPlanController extends NonconformanceController {
                 this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                 angular.element( '#warningMessNcTask' ).modal( 'show' );
                 this.validFail = true;
+                if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
+                    this.ncTaskPlanGridData[i].taskComplete = 'F';
+                    this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                }
                 return deferred.promise;
             }
             if ( this.ncTaskPlanGridData[i].dateExtended && this.ncTaskPlanGridData[i].dateActionDue ) {
