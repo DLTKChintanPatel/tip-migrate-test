@@ -1,4 +1,4 @@
-// LINT_TAG 8292562A58C3B6C9EB012FA5D01A9E289BD2C7DF9A91AE3B743B9210AF0CEAEA
+// LINT_TAG ECC09A1D9E709DF3E4FBE4165095E70D9262064B48F4C5F0590B1A943BF3E8F9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -467,11 +467,17 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     clickComplete () {
         let row = this.getSelectedRow();
-        if ( row && this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA ) ) {
-            row.isTaskCompleting = !row.dateVerified ? true : false;
-            row.isTaskReopening = row.dateVerified ? true : false;
-            this.isModified = true;
-            this.saveTaskPlans();
+        if ( row ) {
+            let canCompleteOrReopen = true;
+            if (this.caData.caTypes.restrictTaskCompletion === 'T' && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA )) {
+                canCompleteOrReopen = false;
+            }
+            if ( canCompleteOrReopen ) {
+                row.isTaskCompleting = !row.dateVerified ? true : false;
+                row.isTaskReopening = row.dateVerified ? true : false;
+                this.isModified = true;
+                this.saveTaskPlans();
+            }
         }
     }
 
