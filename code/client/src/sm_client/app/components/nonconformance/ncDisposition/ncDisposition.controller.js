@@ -1,4 +1,4 @@
-// LINT_TAG 6D21BF35FACC3B1C2B94BDBF69D6EFCCCD1F877DE9287C0084193FF6B4D9960D
+// LINT_TAG 2B997B6FE231E2187F6C558CBF86530AAB54DC3D6E159B977A1F3EBC1990CED6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -124,7 +124,7 @@ class ncDispositionController extends NonconformanceController {
         });
 
         $scope.$on( 'NC_RECORD_SAVE', () => {
-            this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            // this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             if (!this.useDispositionManager) {
                 this.validateNclinesData().then(() => {
                     this.saveData();
@@ -138,7 +138,7 @@ class ncDispositionController extends NonconformanceController {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', () => {
-            this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            // this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             this.process();
         } );
 
@@ -999,7 +999,9 @@ class ncDispositionController extends NonconformanceController {
                     this.processToNextNcStatus();
                 });
             } else {
-                this.processToNextNcStatus();
+                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                    this.processToNextNcStatus();
+                });
             }
         }
     }
@@ -1208,57 +1210,63 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveData ( cleanup ) {
-        let ncLineList = angular.copy( this.ncData.nclinesD );
-        for ( var i = 0; i < ncLineList.length; i++ ) {
-            ncLineList[i].ndate = this.dateToFrmtDate( ncLineList[i].ndate );
-        }
-        let params = {
-            "ncLineDList":  ncLineList,
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
-        if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
-        } else {
-            this.updateMemosTextForLetter();
-            return this.ncDispositionService.saveNcDisposition(params).then(data => {
-                $log.info( 'Received: ', data );
-                let message = data.message;
-                if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
-                        this.warningMessage = message;
-                        //angular.element( '#warningMessNcDisp' ).modal( 'show' );
-                        this.displayErrorMessage(this.warningMessage);
-                    } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                        this.processChildNc();
+        return this.$q((resolve, reject) => {
+            let ncLineList = angular.copy(this.ncData.nclinesD);
+            for (var i = 0; i < ncLineList.length; i++) {
+                ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+            }
+            let params = {
+                "ncLineDList":  ncLineList,
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            if (cleanup) {
+                super.saveAndCleanup(params, cleanup);
+                resolve([]);
+            } else {
+                this.updateMemosTextForLetter();
+                this.ncDispositionService.saveNcDisposition(params).then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                            //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                            this.displayErrorMessage(this.warningMessage);
+                        } else if (message == "FORCE_TO_CREATE_CHILD_NC") {
+                            this.processChildNc();
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.displayErrorMessage(this.warningMessage);
+                        }
+                        resolve([]);
                     } else {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.displayErrorMessage(this.warningMessage);
+                        let self = this;
+                        this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                            this.ncData.nclinesD = data.ncLineDList;
+                            this.resetMemoTextFlags();
+                            super.ncDataWasSaved();
+                            self.dataLoading = true;
+                            this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+                            this.domain.setNcData(this.ncData);
+                            this.updateWithNcRecord(this.ncData.ncRecord);
+                            if (!this.processClick) {
+                                this.checkFromState();
+                            }
+                            this.textLoadedSet.clear();
+                            this.investTextLoadedSet.clear();
+                            this.checkModifyNclineD();
+                            this.updateViews();
+                            setTimeout(function () {
+                                self.dataLoading = false;
+                            }, 250);
+                            resolve([]);
+                        });
                     }
-                } else {
-                    let self = this;
-                    this.ncData.nclinesD = data.ncLineDList;
-                    this.resetMemoTextFlags();
-                    super.ncDataWasSaved ();
-                    self.dataLoading = true;
-
-                    this.ncLineItem = this.getNCLine( this.scope.currentNumber );
-                    this.domain.setNcData( this.ncData );
-                    this.updateWithNcRecord(this.ncData.ncRecord);
-                    if ( !this.processClick ) {
-                        this.checkFromState();
-                    }
-                    this.textLoadedSet.clear();
-                    this.investTextLoadedSet.clear();
-                    this.checkModifyNclineD();
-                    this.updateViews();
-                    setTimeout( function () {
-                        self.dataLoading = false;
-                    }, 250 );
-                }
-            } );
-        }
+                });
+            }
+        });
     }
 
     processChildNc() {
@@ -3125,7 +3133,9 @@ class ncDispositionController extends NonconformanceController {
                 c.attachmentGrp = this.ncDescriptionAttachSettings.attachmentGrp;
             }
         });
-        return this.saveExistingNCData(this.ncData, cleanup);
+        return this.saveExistingNCData(this.ncData, cleanup).then(() => {
+            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+        });
     }
 
     saveDispositionManagerData(rowData) {
@@ -3136,33 +3146,34 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveDispositionManager(data, cleanup) {
-        this.saveNcLine(data, cleanup);
-        const dispositionSaveRequest = new NcDispositionManagerSaveRequestDto();
-        dispositionSaveRequest.loginId = this.userData.loginId;
-        dispositionSaveRequest.ncsn = data.ncsn;
-        dispositionSaveRequest.ncLine = data.ncLine;
-        dispositionSaveRequest.businessUnit = this.userData.businessUnit;
-        dispositionSaveRequest.actionComplete = data.actionComplete;
-        dispositionSaveRequest.actionCompletedBy = data.actionCompletedBy;
-        dispositionSaveRequest.inspectionComplete = data.inspectionComplete;
-        dispositionSaveRequest.inspectedBy = data.inspectedBy;
-        dispositionSaveRequest.attachmentGrpActionNeeded = this.actionNeededAttachSettings.attachmentGrp;
-        dispositionSaveRequest.attachmentGrpActionTaken = this.actionTakenAttachSettings.attachmentGrp;
-        dispositionSaveRequest.whoModified = this.userData.loginId;
-        dispositionSaveRequest.disposition = this.dispositionCode;
-        dispositionSaveRequest.revision = data.revision + 1;
-        dispositionSaveRequest.actionNeededText = this.actionNeededMemo;
-        dispositionSaveRequest.actionTakenText = this.actionTakenMemo;
-        dispositionSaveRequest.actionNeededMtsn = data.actionNeededMtsn;
-        dispositionSaveRequest.actionTakenMtsn = data.actionTakenMtsn;
-        dispositionSaveRequest.isActionNeededTextRevised = this.originalActionNeededMemo !== this.actionNeededMemo ? 'T' : 'F';
-        dispositionSaveRequest.isActionTakenTextRevised = this.originalActionTakenMemo !== this.actionTakenMemo ? 'T' : 'F';
-        dispositionSaveRequest.updateDateActionCompleted = data.updateDateActionCompleted;
-        dispositionSaveRequest.updateDateInspected = data.updateDateInspected;
-        dispositionSaveRequest.dateActionCompleted = data.dateActionCompleted;
-        dispositionSaveRequest.dateInspected = data.dateInspected;
-        console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
-        return this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup) ;
+        return this.saveNcLine(data, cleanup).then(() => {
+            const dispositionSaveRequest = new NcDispositionManagerSaveRequestDto();
+            dispositionSaveRequest.loginId = this.userData.loginId;
+            dispositionSaveRequest.ncsn = data.ncsn;
+            dispositionSaveRequest.ncLine = data.ncLine;
+            dispositionSaveRequest.businessUnit = this.userData.businessUnit;
+            dispositionSaveRequest.actionComplete = data.actionComplete;
+            dispositionSaveRequest.actionCompletedBy = data.actionCompletedBy;
+            dispositionSaveRequest.inspectionComplete = data.inspectionComplete;
+            dispositionSaveRequest.inspectedBy = data.inspectedBy;
+            dispositionSaveRequest.attachmentGrpActionNeeded = this.actionNeededAttachSettings.attachmentGrp;
+            dispositionSaveRequest.attachmentGrpActionTaken = this.actionTakenAttachSettings.attachmentGrp;
+            dispositionSaveRequest.whoModified = this.userData.loginId;
+            dispositionSaveRequest.disposition = this.dispositionCode;
+            dispositionSaveRequest.revision = data.revision + 1;
+            dispositionSaveRequest.actionNeededText = this.actionNeededMemo;
+            dispositionSaveRequest.actionTakenText = this.actionTakenMemo;
+            dispositionSaveRequest.actionNeededMtsn = data.actionNeededMtsn;
+            dispositionSaveRequest.actionTakenMtsn = data.actionTakenMtsn;
+            dispositionSaveRequest.isActionNeededTextRevised = this.originalActionNeededMemo !== this.actionNeededMemo ? 'T' : 'F';
+            dispositionSaveRequest.isActionTakenTextRevised = this.originalActionTakenMemo !== this.actionTakenMemo ? 'T' : 'F';
+            dispositionSaveRequest.updateDateActionCompleted = data.updateDateActionCompleted;
+            dispositionSaveRequest.updateDateInspected = data.updateDateInspected;
+            dispositionSaveRequest.dateActionCompleted = data.dateActionCompleted;
+            dispositionSaveRequest.dateInspected = data.dateInspected;
+            console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
+            return this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup);
+        });
     }
 
     saveNcDescriptionAttachments(attachmentGrp) {

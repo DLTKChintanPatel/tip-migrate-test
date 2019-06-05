@@ -1,4 +1,4 @@
-// LINT_TAG 5B12365BE2245B048050AA9923519ECA6022603CADECD24FCB9DA6AB90B405CB
+// LINT_TAG 89759284C79988CF47F6A8A937CDC5D0AFA1447695348363EA4448B6BE8E4F4A
 'use strict';
 
 class AmTypeListService {
@@ -7,44 +7,45 @@ class AmTypeListService {
     }
 
     getAmTypeListCurrentGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'auditTypeCode',
-                caption: lang.AM_TYPE
-            },
-            {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'typeRev',
-                caption: lang.REVISION
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'revDate',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.revDate),
-                dataType : 'date'
-            },
-            {
-                alignment: 'center',
-                dataField: 'typeAdmin',
-                caption: lang.ADMINISTRATOR
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }
-        ]
+        let self = this;
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'auditTypeCode',
+            "caption":   lang.AM_TYPE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'typeDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'typeRev',
+            "caption":   lang.REVISION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'revDate',
+            "caption":            lang.DATE_REVISED,
+            "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.revDate),
+            "dataType":           'date'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'typeAdmin',
+            "caption":   lang.ADMINISTRATOR
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        }
+        ];
         return columns;
     }
 
@@ -53,5 +54,5 @@ class AmTypeListService {
     }
 }
 
-AmTypeListService.factory.$inject = ['dataService'];
+AmTypeListService.factory.$inject = [ 'dataService' ];
 export default AmTypeListService;

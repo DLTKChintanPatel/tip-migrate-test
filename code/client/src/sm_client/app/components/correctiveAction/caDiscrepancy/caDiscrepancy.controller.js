@@ -1,4 +1,4 @@
-// LINT_TAG 766F1966B793B04457E519B9C92AF9E3683CD5DC13900715BB2B8F62EEFF3342
+// LINT_TAG 126410EF466767C7A51255E5298DD40680B5051DB76EBA6F7F033391FFDEAD19
 
 'use strict';
 import $log from 'hlog';
@@ -825,13 +825,15 @@ class caDiscrepancyController extends CorrectiveActionController {
                             this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
                             this.updateViewsSave();
                         } else {
-                            this.caRecord = this.caData.caResults = angular.copy(data.correct);
-                            super.setHeaderInfo(this.caRecord, this.parentScope);
-                            this.domain.setCaRecord(this.caRecord);
-                            this.domain.setSelectedListRow(this.caRecord);
-                            this.domain.caData.caResults = this.caRecord;
-                            this.domain.setIsCaUpdating(false);
-                            this.$state.go( "app.correctiveaction.caidentification", { } );
+                            if (data.correct) {
+                                this.caRecord = this.caData.caResults = angular.copy(data.correct);
+                                super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.domain.setCaRecord(this.caRecord);
+                                this.domain.setSelectedListRow(this.caRecord);
+                                this.domain.caData.caResults = this.caRecord;
+                                this.domain.setIsCaUpdating(false);
+                                this.$state.go( "app.correctiveaction.caidentification", { } );
+                            }
                         }
                     }
                 } );

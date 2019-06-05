@@ -1,4 +1,4 @@
-// LINT_TAG 8001D359DF81733278EF11E123CA4B9A066951B6FFC7975C44E02AC33E981F5D
+// LINT_TAG F9A09FAD6E50AF0C49ECAD347625A3F8B62CB8EDB8D2C3A203F8544DCE890D1E
 'use strict';
 import $log from 'hlog';
 
@@ -6,7 +6,7 @@ class ncCauseCorrectiveActionService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    
+
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
@@ -15,15 +15,15 @@ class ncCauseCorrectiveActionService {
     //     return this.dataService.saveCauseCorrectiveAction(request).then(result => result.data);
     // }
 
-    reassignNc(request){
+    reassignNc(request) {
         return this.dataService.reassignNc(request).then(result => result.data);
     }
 
-    saveCaCoForNc(request){
+    saveCaCoForNc(request) {
         return this.dataService.saveCaCoForNc(request).then(result => result.data);
     }
 
-    processToNextNcStatus(request){
+    processToNextNcStatus(request) {
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
 
@@ -31,11 +31,11 @@ class ncCauseCorrectiveActionService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
-    getNextStatusAssignTo(request){
+    getNextStatusAssignTo(request) {
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
@@ -43,33 +43,43 @@ class ncCauseCorrectiveActionService {
         return this.dataService.checkModifyNclineC(request).then(result => result.data);
     }
 
-    getLoginIdGridColumns(lang){
+    getLoginIdGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                caption: lang.APPROVAL_GROUP
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
             }
 
         ];
@@ -97,5 +107,5 @@ class ncCauseCorrectiveActionService {
     }
 }
 
-ncCauseCorrectiveActionService.factory.$inject = ['dataService'];
+ncCauseCorrectiveActionService.factory.$inject = [ 'dataService' ];
 export default ncCauseCorrectiveActionService;

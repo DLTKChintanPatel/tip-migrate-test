@@ -1,4 +1,4 @@
-// LINT_TAG E0AF334D57179A970AEDBE7B383ED654FDEFBB44E7E45CC8B5CCB5FE29400C1D
+// LINT_TAG E8C9F6EBBF62993A834A4F1994BEB4F76DE60794403CE01BDC2A58DB589D799D
 'use strict';
 import $log from 'hlog';
 
@@ -19,15 +19,15 @@ class ncDiscrepancyService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    reassignNc(request){
+    reassignNc(request) {
         return this.dataService.reassignNc(request).then(result => result.data);
     }
 
-    getNcSerialMaster(request){
+    getNcSerialMaster(request) {
         return this.dataService.getNcSerialMaster(request).then(result => result.data);
     }
 
-    getAllocatedBasedOnLetter(request){
+    getAllocatedBasedOnLetter(request) {
         return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
     }
 
@@ -35,31 +35,31 @@ class ncDiscrepancyService {
         return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
     }
 
-    getDefectCodesBasedOnProcCodeForNc(request){
-         return this.dataService.getDefectCodesBasedOnProcCodeForNc(request).then(result => result.data);
+    getDefectCodesBasedOnProcCodeForNc(request) {
+        return this.dataService.getDefectCodesBasedOnProcCodeForNc(request).then(result => result.data);
     }
 
-    getDefectCodeBasedOnDefLocationForNc(request){
+    getDefectCodeBasedOnDefLocationForNc(request) {
         return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
     }
 
-    saveNcSerialCreatePerLetterPerTracebility(request){
+    saveNcSerialCreatePerLetterPerTracebility(request) {
         return this.dataService.saveNcSerialCreatePerLetterPerTracebility(request).then(result => result.data);
     }
 
-    deleteNcSerialCreate(request){
+    deleteNcSerialCreate(request) {
         return this.dataService.deleteNcSerialCreate(request).then(result => result.data);
     }
 
-    validatePartNum(request){
+    validatePartNum(request) {
         return this.dataService.validatePartNum(request).then(result => result.data);
     }
 
-    validateSerialAllotment(request){
+    validateSerialAllotment(request) {
         return this.dataService.validateSerialAllotment(request).then(result => result.data);
     }
 
-    processToNextNcStatus(request){
+    processToNextNcStatus(request) {
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
 
@@ -67,11 +67,11 @@ class ncDiscrepancyService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
-    getNextStatusAssignTo(request){
+    getNextStatusAssignTo(request) {
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
@@ -88,170 +88,180 @@ class ncDiscrepancyService {
         };
         return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
-    
-    getSerialAssignGridColumns(lang){
+
+    getSerialAssignGridColumns(lang) {
         let columns = [
-          {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE
             }
         ];
         return columns;
     }
 
-    getTraceGridColumns(lang){
+    getTraceGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY,
+                "width":     80
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
-            }
-
-        ];
-        return columns;
-    }
-
-    getAssignGridColumns(lang){
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
-            }
-        ];
-        return columns;
-    }
-
-     getStandardDispoGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.STANDARD_TEXT_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                alignment: 'center',
-                dataField: 'standardDispMtsn',
-                visible: false
-            },
-            {
-                alignment: 'center',
-                dataField: 'attachmentGrp',
-                visible: false
-            },
-            {
-                alignment: 'center',
-                dataField: 'standardDispMtsn',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE,
+                "width":     110
             }
 
         ];
         return columns;
     }
 
-    getLoginIdGridColumns(lang){
+    getAssignGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                caption: lang.APPROVAL_GROUP
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY,
+                "width":     80
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE,
+                "width":     110
+            }
+        ];
+        return columns;
+    }
+
+    getStandardDispoGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.STANDARD_TEXT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'standardDispMtsn',
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'attachmentGrp',
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'standardDispMtsn',
+                "visible":   false
+            }
+
+        ];
+        return columns;
+    }
+
+    getLoginIdGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
             }
 
         ];
@@ -298,5 +308,5 @@ class ncDiscrepancyService {
     }
 }
 
-ncDiscrepancyService.factory.$inject = ['dataService'];
+ncDiscrepancyService.factory.$inject = [ 'dataService' ];
 export default ncDiscrepancyService;
