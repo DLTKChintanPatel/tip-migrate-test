@@ -1,4 +1,4 @@
-// LINT_TAG FC94B9AB70E7B265A291CB50847E41B9949E17EDDDECA6FDDF1F3A522604B52
+// LINT_TAG 8369D05997033C9661B07F99C334FAACCF4ADAC3252A0BE02225E9587A365306
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2376,6 +2376,10 @@ class NonconformanceController extends ComponentController {
             "defaultLine":       null,     //allowLetterSelect is false than set the current line as default line
             "caDataField":       'canumber'       //casn or canumber in defaultLine/parentLines
         };
+        if (this.domain.ncData.nclines.length == 1) {
+            params.allowLetterSelect = false;
+            params.defaultLine = this.domain.ncData.nclines[0];
+        }
         openLinkedCaCreationPrompt( this, params);
     }
 
