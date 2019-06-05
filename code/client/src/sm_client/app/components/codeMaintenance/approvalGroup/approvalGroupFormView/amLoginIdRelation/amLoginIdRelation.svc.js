@@ -1,4 +1,4 @@
-// LINT_TAG D0E24594557471DB570908C8EB7BA169C467B05EEADACE6DF9EC353B549D3F1C
+// LINT_TAG 4B841B0F3F9036DBCE4348B27970D3F2ABE4866A30E27EA496C5E9100C29110B
 'use strict';
 
 class amLoginIdRelationService {
@@ -7,6 +7,7 @@ class amLoginIdRelationService {
     }
 
     getListGridColumns ( lang ) {
+        let self = this;
         let columns = [
             {
                 "alignment": 'center',
@@ -15,14 +16,16 @@ class amLoginIdRelationService {
                 // "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
-                "alignment": 'center',
-                "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME
+                "alignment":    'center',
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
+                "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'lastName',
-                "caption":   lang.LAST_NAME
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
+                "allowEditing": false
             },
             {
                 "alignment":          'center',
@@ -57,7 +60,7 @@ class amLoginIdRelationService {
                 "allowEditing":       false,
                 "cssClass":           'readonly',
                 "calculateCellValue": function (data) {
-                    let cellvalue = (data.dateModified) ? this.dataService.dateToFrmtDateDetailed(data.dateModified) : null;
+                    let cellvalue = (data.dateModified) ? self.dataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
                 },
                 "dataType": 'date'

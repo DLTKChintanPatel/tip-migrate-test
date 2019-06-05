@@ -1,4 +1,4 @@
-// LINT_TAG 66FEA44DF54AB50DFFA4350092EC0B6DD6E6994E535B45F81D68C332A0F98A68
+// LINT_TAG 7BD005D87ACC37E2EE7CB3B76E49FE1CE6C02B84EB41D222CE45B7F8A57E6DCF
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -11,7 +11,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
     constructor(tmLoginIdRelationService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
         // super(tmLoginIdRelationService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice);
         super('tmLoginIdRelation', dataService, approvalgroupdomain, tmLoginIdRelationService, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -40,7 +40,6 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
@@ -48,7 +47,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             }
             self.relationDataEdited = false;
         });
-        
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             console.log('save: ' + 'tmLoginIdRelation');
             // if(self.domain.currentSelectedRecord.securityGroup) {
@@ -66,28 +65,26 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                 angular.element('#tmLoginIdRelationWarningModal').modal('show');
             }
         });
-
     }
 
     loadTmLoginIdRelationGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            approvalGroup: this.domain.currentSelectedRecord.approvalGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+        };
         this.dataService.getApprovalLoginIdRelation(params)
             .then(data => {
                 $log.info('tmLoginIdRelationGridData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#tmLoginIdRelationWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (data.data.relations) {
                         this.tmLoginIdRelationGridData = this.getLoginIdRelationByModule(data.data.relations, this.appliesToModule);
                     } else {
                         this.tmLoginIdRelationGridData = [];
                     }
-                    this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -95,14 +92,16 @@ class TmLoginIdRelationController extends ApprovalGroupController {
 
     initDefaultRow() {
         let params = {
-            approvalGroup: this.domain.currentSelectedRecord.approvalGroup,
-            businessUnit: this.userData.businessUnit,
-            loginid: "",
-            appliesToModule: this.appliesToModule,
-            useAsPrimary: this.tmLoginIdRelationGridData.length > 0 ? "F" : "T",
-            useAsEscalation: this.tmLoginIdRelationGridData.length > 0 ? "F" : "T",
-            appliesToApprovals: "F"
-        }
+            "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
+            "businessUnit":       this.userData.businessUnit,
+            "loginid":            "",
+            "firstName":          "",
+            "lastName":           "",
+            "appliesToModule":    this.appliesToModule,
+            "useAsPrimary":       this.tmLoginIdRelationGridData.length > 0 ? "F" : "T",
+            "useAsEscalation":    this.tmLoginIdRelationGridData.length > 0 ? "F" : "T",
+            "appliesToApprovals": "F"
+        };
         return params;
     }
 
@@ -129,10 +128,10 @@ class TmLoginIdRelationController extends ApprovalGroupController {
 
     deleteRelation() {
         let params = {
-            "approvalGroup": this.selectedRelation.approvalGroup,
-            "businessUnit" : this.userData.businessUnit,
-            "appliesToModule" : this.appliesToModule,
-            "loginid": this.selectedRelation.loginid
+            "approvalGroup":   this.selectedRelation.approvalGroup,
+            "businessUnit":    this.userData.businessUnit,
+            "appliesToModule": this.appliesToModule,
+            "loginid":         this.selectedRelation.loginid
         };
         this.dataService.removeApprovalLoginIdRelation(params).then(data => {
             if (data.data.message) {
@@ -165,24 +164,24 @@ class TmLoginIdRelationController extends ApprovalGroupController {
         this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
-        angular.element("#loginIdQuery").modal("show")
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this, false);
     }
 
     openLoginIdFindFormToInsertMultiple() {
         // angular.element('#locationQuery').modal('show');
         this.multiSelectFindForm = true;
-        angular.element("#loginIdQuery").modal("show")
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this, true);
     }
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if( this.multiSelectFindForm ) {
+        if ( this.multiSelectFindForm ) {
             //For multiple
-            if( data && data.length > 0) {
+            if ( data && data.length > 0) {
                 let newRows = [];
-                for(let i=0; i< data.length; i++) {
+                for (let i = 0; i < data.length; i++) {
                     let params = this.initDefaultRow();
                     params.loginid = data[i].loginId;
                     newRows.push(params);
@@ -192,7 +191,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             }
         } else {
             //For Single
-            if( data && data[0] ) {
+            if ( data && data[0] ) {
                 this.gridKey.loginid = data[0].loginId;
                 this.gridKey.businessUnit = this.userData.businessUnit;
                 this.relationDataEdited = true;
@@ -200,7 +199,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             }
         }
     }
-    
+
     saveRelation() {
         let data = [];
         let param = angular.copy(this.selectedRelation);
@@ -246,7 +245,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -274,7 +273,6 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                 self.disableDeleteButton = false;
             }
             getGridInstance( this.gridListContainer ).repaint();
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -295,25 +293,23 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             var index = self.tmLoginIdRelationGridData.indexOf(e.data);
-            if(!this.domain.screenIsViewOnly){
+            if (!this.domain.screenIsViewOnly) {
                 if (index != self.selectedRelationIndex) {
-                    if(e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ){
+                    if (e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ) {
                         e.cancel = true;
                     }
-                    if(self.relationDataEdited == true) {
+                    if (self.relationDataEdited == true) {
                         e.cancel = true;
                     }
-                } else if(index == self.selectedRelationIndex){
+                } else if (index == self.selectedRelationIndex) {
                     self.oldRecord.gapprGroupsToLoginRelPk = e.data.gapprGroupsToLoginRelPk;
                 }
-            }
-            else{
+            } else {
                 e.cancel = true;
             }
 
@@ -393,39 +389,36 @@ class TmLoginIdRelationController extends ApprovalGroupController {
         this.newRec = this.selectedRelationIndex;
 
         let params = {
-            "relations": [],
-            "approvalGroup": null,
-            "businessUnit": this.userData.businessUnit,
+            "relations":       [],
+            "approvalGroup":   null,
+            "businessUnit":    this.userData.businessUnit,
             "appliesToModule": this.appliesToModule
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].loginid){
+            if (data[i].loginid) {
                 var exists = false;
                 for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
-    
+
                     if (this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid) && this.relationNewRecord) {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     let ncLoginIdRel = angular.copy(data[i]);
                     params.relations.push(ncLoginIdRel);
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_REL_EXIST;
                     angular.element('#tmLoginIdRelationWarningModal').modal('show');
                     if (data[i].gapprGroupsToLoginRelPk == 0) {
-                        this.setParamOnError();    
+                        this.setParamOnError();
                     } else {
                         this.multiSelectFindForm = false;
                     }
-    
                 }
                 params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
-
-            }else{
+            } else {
                 this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
                 angular.element('#tmLoginIdRelationWarningModal').modal('show');
                 exists = true;
@@ -441,10 +434,10 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadTmLoginIdRelationGridData();
                         }
-                    } else if(result.data.message == "LOGIN_ID_NOT_CONFIGURED") {
+                    } else if (result.data.message == "LOGIN_ID_NOT_CONFIGURED") {
                         let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
                         this.warningMessage = warningMessage.replace( "%1%", this.appliesToModule );
-                        for(let k = 0; k < result.data.invalidLoginIds.length; k++) {
+                        for (let k = 0; k < result.data.invalidLoginIds.length; k++) {
                             this.warningMessage = this.warningMessage.concat( "\n" + result.data.invalidLoginIds[k] );
                         }
                         angular.element('#tmLoginIdRelationWarningModal').modal('show');
@@ -462,14 +455,14 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     this.tmLoginIdRelationGridData = this.getLoginIdRelationByModule(result.data.relations, this.appliesToModule);
-                    this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData)
+                    this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
