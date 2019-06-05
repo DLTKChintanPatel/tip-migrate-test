@@ -1,4 +1,4 @@
-// LINT_TAG 896525D4E08CBAE7A1150D08EEE7916678D7371CE8E75E6A3FBD74DAA67A525F
+// LINT_TAG AF6CC1326901669DD5DDA09576DE67355F88EBD33D1F591338726F4083935BE5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1129,7 +1129,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
             this.origIdx = this.scope.currentNumber;
             let promise1 = this.preloadAllMemos();
-            promise1.then( () => {
+            let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
+            Promise.all( [ promise1, promise2 ] ).then( () => {
                 this.validateNclinesRequired( 0, deferred );
             }, () => {
                 deferred.reject( "nclines not valid" );
@@ -1152,6 +1153,9 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     validateNclinesRequired ( index, deferred ) {
+        let self = this;
+        this.validData = true;
+        this.focusId = "";
         if ( index < this.ncData.nclines.length ) {
             this.scope.currentNumber = index;
             this.ncLineItem = this.getNCLine( index );
@@ -1248,6 +1252,27 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 }
             }
+
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.subAssyView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.standardView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element('#warningMessNcDiscrep').modal('show');
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
+                this.checkModifyNcline();
+                this.checkViewUpdate();
+                deferred.reject( "Custom elements validation failed" );
+                return;
+            }
+            /* Custom Element validation ends */
 
             if ( this.ncLineItem.canumber && this.lookUpUIElementById.canumber.isVisible && !this.lookUpUIElementById.canumber.readOnly ) {
                 let params = {
