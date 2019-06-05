@@ -1,4 +1,4 @@
-// LINT_TAG 8C397F6DC9A1B59632DF5F238858EC252F512DAD9F9187806FA18AAB82C85633
+// LINT_TAG CBD3A79B5E50B08E44034C21301BB644115DDC37C566834C670096614A337D1A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -120,6 +120,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.initUISortingOptions();
             self.loadCAIdentificationData();
             self.showCaLinkedDocuments();
+            //self.$state.go( 'app.correctiveaction.caidentification', {}, { "reload": true } );
         });
 
         setTimeout(() => {
