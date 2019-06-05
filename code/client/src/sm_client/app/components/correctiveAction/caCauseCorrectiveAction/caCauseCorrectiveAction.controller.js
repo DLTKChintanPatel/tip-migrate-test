@@ -1,4 +1,4 @@
-// LINT_TAG A6A0FACA10234E3F69C071BD0C0BD6A67DD58F7511511D1CAAAEAD24568E746F
+// LINT_TAG 181FD742A08143BD4C8351DC4C7B2B4632601EB202E274DC292B6BC580C96E51
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1326,6 +1326,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     openPersonApprovalGroupModal( this, "CA_APPROVALS" );
                 } else {
                     this.caData.caResults = data.caRecord;
+                    this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                    this.domain.setSelectedListRow(this.caData.caResults);
                     this.$state.go( 'app.correctiveaction.caapprovals', params );
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );

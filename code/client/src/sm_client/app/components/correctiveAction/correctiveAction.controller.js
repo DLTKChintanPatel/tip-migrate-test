@@ -1,4 +1,4 @@
-// LINT_TAG A9B76AA5956993323013D7091ABC0368B83914076AB386C4083AF126738FCF6C
+// LINT_TAG 29EE3A51EF148B69CA89373FC2C5AA20AB6822142B305D91A57E2B5C40DF334B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -637,6 +637,7 @@ class CorrectiveActionController extends ComponentController {
 
     createCorrectiveAction () {
         //Clear domain data
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListGridConfig = this.getCaTypeListGrid();
         this.correctiveactionservice.getCaTypeList()
             .then( data => {
@@ -664,8 +665,10 @@ class CorrectiveActionController extends ComponentController {
 
     caTypeSelectOKClick () {
         $log.info( 'Submit CA type' );
-        let dataGrid = getGridInstance( this.caTypeListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        // let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        // let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let selectedRows = [];
+        selectedRows.push(this.caTypeSelect);
         let newCaRecord = {
             "revision":     1,
             "caStatus":     'NA',
@@ -711,8 +714,11 @@ class CorrectiveActionController extends ComponentController {
     }
 
     navigateToIdentificationCreate () {
-        this.$state.go( 'app.correctiveaction.caidentification', {} );
-        this.scope.$broadcast( 'CA_RECORD_CREATE' );
+        if (this.$state.current.name.includes('app.correctiveaction.caidentification')) {
+            this.scope.$broadcast( 'CA_RECORD_CREATE' );
+        } else {
+            this.$state.go( 'app.correctiveaction.caidentification', {} );
+        }
     }
 
     getCaTypeListGrid () {
@@ -728,15 +734,21 @@ class CorrectiveActionController extends ComponentController {
             var dataGrid = getGridInstance( this.caTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                // this.caType = e.component.getSelectedRowsData(0)[0];
-                // if(this.caType){
-                //     this.getCA(this.caType);
-                // }
+                if (this.caTypeListGridData.length > 0) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.caTypeSelect = this.caTypeListGridData[0];
+                }
+            // this.caType = e.component.getSelectedRowsData(0)[0];
+            // if(this.caType){
+            //     this.getCA(this.caType);
+            // }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            if (e.currentSelectedRowKeys.length > 0) {
+                this.caTypeSelect = e.currentSelectedRowKeys[0];
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
