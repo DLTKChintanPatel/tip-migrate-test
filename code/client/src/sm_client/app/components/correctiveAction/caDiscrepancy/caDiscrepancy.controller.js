@@ -1,4 +1,4 @@
-// LINT_TAG F0D41EEE7380E87C5F75B5423A652DD19D4596309B5780B01B5A62BA206A2849
+// LINT_TAG 8ECAD033D08D38F25026FBB7EAB04D4425A81D06A40ED4E19FCBC37CFB3B83E8
 
 'use strict';
 import $log from 'hlog';
@@ -1492,6 +1492,8 @@ class caDiscrepancyController extends CorrectiveActionController {
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( data.caRecord, this.parentScope );
                 this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
             }
