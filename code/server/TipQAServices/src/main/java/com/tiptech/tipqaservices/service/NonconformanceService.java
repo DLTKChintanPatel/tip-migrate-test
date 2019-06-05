@@ -4815,16 +4815,6 @@ public class NonconformanceService {
             nonconformanceDAO.saveNcAppr(ncAppr);
         }
         
-        if(!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ")){
-            NcAppr ncApprNew = new NcAppr();
-            ncApprNew.setNcsn(req.getNcsn());
-            ncApprNew.setPresp(req.getGroupId());
-            ncApprNew.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
-            ncApprNew.setBusinessUnit(nonconform.getBusinessUnit());
-            ncApprNew.setAsmntOrder(req.getAsmntOrder());
-            nonconformanceDAO.saveOrUpdate(ncApprNew);
-        }
-        
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
             if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
@@ -4840,6 +4830,17 @@ public class NonconformanceService {
             }
             
         }
+        
+        if(!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ") && isNullorEmpty(response.getMessage())){
+            NcAppr ncApprNew = new NcAppr();
+            ncApprNew.setNcsn(req.getNcsn());
+            ncApprNew.setPresp(req.getGroupId());
+            ncApprNew.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
+            ncApprNew.setBusinessUnit(nonconform.getBusinessUnit());
+            ncApprNew.setAsmntOrder(req.getAsmntOrder());
+            nonconformanceDAO.saveOrUpdate(ncApprNew);
+        }
+        
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;
