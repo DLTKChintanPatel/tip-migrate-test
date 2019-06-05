@@ -1,4 +1,4 @@
-// LINT_TAG E2EB3E4334E3312BC5B2FE4CED81D0E75B9D83062D10A2B016CD1766BC48670E
+// LINT_TAG 6B1F1C2D560E3C3B54148E5FE4DE6672C22C22716FB3BC4FDD4A92BAB4F04ED4
 'use strict';
 import $log from 'hlog';
 
@@ -53,12 +53,14 @@ class caDiscrepancyService {
         return columns;
     }
 
-    getCaTypeList () {
+    getCaTypeCurrentList (useRisk) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
+            "useRisk":      useRisk ? true : false,
             "businessUnit": userData.businessUnit
         };
-        return this.dataService.getCaTypeList( request ).then( result => result.data );
+
+        return this.dataService.getCaTypeCurrentList( request ).then( result => result.data );
     }
 
     getStandardTextGridColumns(lang) {

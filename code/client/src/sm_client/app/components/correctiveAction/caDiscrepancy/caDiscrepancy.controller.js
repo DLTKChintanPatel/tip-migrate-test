@@ -779,12 +779,19 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     saveData ( cleanup, riskAssesment ) {
+        let promise;
         if (this.caLineItem.riskInitiated) {
             if (!riskAssesment) {
-                this.checkRiskAssesment();
-                return Promise.resolve("REJECT");
+                promise = this.checkRiskAssesment();
+            } else {
+                promise = this.$q.resolve(true);
             }
+        } else {
+            promise = this.$q.resolve(true);
         }
+        return this.$q((resolve, reject) => {
+            promise.then(flag => {
+                if (flag) {
         this.saveCustomElementsData(this.caLineItem.caLetter);
 
         let calineDList = angular.copy( this.caDiscrepancyData.calineD );
@@ -807,6 +814,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         if ( cleanup ) {
             super.saveAndCleanup( params, cleanup );
+                        resolve(true);
         } else {
             return this.caDiscrepancyService.saveCaDiscrepancy( params )
                 .then( data => {
@@ -819,6 +827,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                             this.warningMessage = this.vari[0][message];
                         }
                         angular.element( '#warningMessCaDis' ).modal( 'show' );
+                                    resolve(true);
                     } else {
                         if (!this.caLineItem.riskInitiated) {
                             this.caDiscrepancyData.calineD = data.caLineDList;
@@ -835,26 +844,35 @@ class caDiscrepancyController extends CorrectiveActionController {
                                 this.$state.go( "app.correctiveaction.caidentification", { } );
                             }
                         }
+                                    resolve(true);
                     }
                 } );
         }
+                } else {
+                    resolve(false);
+    }
+            });
+        });
     }
 
     checkRiskAssesment() {
+        return this.$q((resolve, reject) => {
         if (this.caLineItem.riskInitiated) {
             let warningMessage = this.vari[0].SELECT_NEW_CA_FROM_RISK;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.openCaTypeChangeModal();
+                            resolve(false);
                     } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         delete this.caLineItem.riskInitiated;
-                        this.saveData(false, true);
+                            resolve(true);
                     }
                 });
         } else {
-            this.saveData(false, true);
+                resolve(true);
         }
+        });
     }
 
     clickPrevious () {
@@ -863,10 +881,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             return;
         }
         let self = this;
-        this.saveData().then( () => {
+        this.saveData().then( (flag) => {
+            if (flag) {
             self.scope.currentNumber--;
             self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
             self.updateViews();
+            }
         } );
     }
 
@@ -876,10 +896,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             return;
         }
         let self = this;
-        this.saveData().then( () => {
+        this.saveData().then( (flag) => {
+            if (flag) {
             self.scope.currentNumber++;
             self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
             self.updateViews();
+            }
         } );
     }
 
@@ -889,10 +911,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             return;
         }
         let self = this;
-        this.saveData().then( () => {
+        this.saveData().then( (flag) => {
+            if (flag) {
             self.scope.currentNumber = 0;
             self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
             self.updateViews();
+            }
         } );
     }
 
@@ -913,7 +937,8 @@ class caDiscrepancyController extends CorrectiveActionController {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
             return;
         }
-        this.saveData(false, true).then( () => {
+        this.saveData(false, true).then( (flag) => {
+            if (flag) {
             this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
             this.caLineItem =
                 {
@@ -962,6 +987,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.caDiscrepancyData.calineD.push( this.caLineItem );
             this.scope.letterHighest = this.caLineItem.caLetter;
             this.updateViews();
+            }
         } );
     }
 
@@ -1392,9 +1418,10 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     process () {
-        this.saveData().then( () => {
+        let deferred = this.$q.defer();
+        this.saveData().then( flag => {
+            if (flag) {
             let self = this;
-            let deferred = this.$q.defer();
             // self.origIdx = self.scope.currentNumber;
             let promise1 = self.preloadAllMemos();
             let promise2 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
@@ -1404,9 +1431,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                     self.processToWCA();
                 }
             });
-
-            return deferred.promise;
+            } else
+                deferred.resolve([]);
         } );
+            return deferred.promise;
     }
 
     validateCaLines () {
@@ -1414,7 +1442,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.warningYesNoMessage = "";
         let caType = this.caData.caTypes;
         for ( let i = 0; i < this.caDiscrepancyData.calineD.length; i++ ) {
-            if ( this.lookUpUIElementById.containmentText.isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].containMtsn ) ) {
+            if ( this.lookUpUIElementById.containmentText.isRequired && (this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].containMtsn ) && this.isZeroNullOrEmpty(this.caLineItem.containmentText))) {
             // if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caLineItem.containmentText)){
                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             } else if ( this.lookUpUIElementById.riskAssessmentLevel.isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
@@ -1850,8 +1878,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
-                    this.saveData( true );
+                    this.saveData( true ).then(() => {
                     super.unlockCa( this.caRecord.casn );
+                    });
                 }
                 doLogout = false;
                 break;
@@ -1879,13 +1908,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
             };
 
-            this.correctiveactionservice.getCaTypeList()
+            this.caDiscrepancyService.getCaTypeCurrentList(true)
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.$state.go( 'error', { "data": data.message } );
                     } else {
-                        this.caTypeListGridData = data.caTypes;
+                        this.caTypeListGridData = data.caTypeList;
                         angular.element( '#CaChangeSelect' ).modal( 'show' );
                     }
                 } );
