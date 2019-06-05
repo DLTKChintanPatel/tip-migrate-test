@@ -1,4 +1,4 @@
-// LINT_TAG 8A99DCB2A81A2A9228CCBE33627BBD53DA9884FD79EF6C5024F9533A09A24E69
+// LINT_TAG 5069CC523115F518BF58BECDD1C231611F9FFA50C6FB310A37F9799EE70CEC02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,15 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class CaTypeRequestDTO extends BaseRequestDTO {
 
     private String type;
+    private boolean useRisk;
+
+    public boolean isUseRisk() {
+        return useRisk;
+    }
+
+    public void setUseRisk(boolean useRisk) {
+        this.useRisk = useRisk;
+    }
 
     public String getType() {
         return type;
