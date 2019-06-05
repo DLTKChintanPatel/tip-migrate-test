@@ -1,4 +1,4 @@
-// LINT_TAG 9999A42AA01BE5AFF9222CE238583E88F1D675C9C4506B2C388F124EDF7F9B96
+// LINT_TAG 80BCAD5E6F419CC856AFC08E5430E72ED7F87ED6E0A3622F57F6E6D0FA82482D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -432,7 +432,7 @@ class ncClosureController extends NonconformanceController {
             });
             if (!this.validData) {
                 angular.element('#warningMessNcClose').modal('show');
-                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.updateViews(self);
                 return false;
             }
