@@ -1,4 +1,4 @@
-// LINT_TAG 8292562A58C3B6C9EB012FA5D01A9E289BD2C7DF9A91AE3B743B9210AF0CEAEA
+// LINT_TAG 5DDC52C033D6E943CBC22CFDF06D70091CF18ECA2800155431390F203C470B23
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -467,7 +467,10 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     clickComplete () {
         let row = this.getSelectedRow();
-        if ( row && this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA ) ) {
+        if (this.caData.caTypes.restrictTaskCompletion == 'T' && row && !row.dateVerified &&  !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA )) {
+            this.warningMessage = this.vari[0].RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID;
+            angular.element( '#warningMessCaTask' ).modal( 'show' );
+        } else if ( row ) {
             row.isTaskCompleting = !row.dateVerified ? true : false;
             row.isTaskReopening = row.dateVerified ? true : false;
             this.isModified = true;

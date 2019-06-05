@@ -59,9 +59,11 @@
         </button>
       </div>
     </div>
-    <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" ng-click="captureImage()"
-                ng-disabled="settings.isViewOnly || !isCameraAvailable" ng-class="{'disabled': settings.isViewOnly || !isCameraAvailable, 'enabled': !settings.isViewOnly && isCameraAvailable}">
-    </button>
+    <div class="btn-group">
+      <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" ng-click="captureImage()"
+            ng-disabled="settings.isViewOnly || !isCameraAvailable" ng-class="{'disabled': settings.isViewOnly || !isCameraAvailable, 'enabled': !settings.isViewOnly && isCameraAvailable}">
+      </button>
+    </div>
     <div uib-keyboard-nav uib-dropdown class="btn-group">
       <button type="button" class="glyphicon glyphicon-search noMargin" uib-dropdown-toggle title="List Attachments"
                 ng-disabled="!hasAttachments" ng-class="{'disabled': !hasAttachments, 'enabled': hasAttachments}">
