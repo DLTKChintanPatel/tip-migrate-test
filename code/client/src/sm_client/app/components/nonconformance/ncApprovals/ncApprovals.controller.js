@@ -1,4 +1,4 @@
-// LINT_TAG C6998BD1239291FCF96704FA8791E8B2BA638CD5BE4A937EE48E193CDD1F1BDD
+// LINT_TAG 3D917C8EE07F35320044B9F1FFEC4FC30125A3822274A9F80E15C7349872F0C9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -608,7 +608,7 @@ class NcApprovalsController extends NonconformanceController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.ncRecord, "N/A");
+                            this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -672,7 +672,7 @@ class NcApprovalsController extends NonconformanceController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.ncRecord, "ACC");
+                            this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -691,7 +691,7 @@ class NcApprovalsController extends NonconformanceController {
     getApprovalData(record, status) {
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "approvalGroup": record.ncWhoResp
+            "approvalGroup": record
         };
         this.ncApprovalsService.getApprovalData( params )
             .then( appData =>  {
@@ -802,7 +802,7 @@ class NcApprovalsController extends NonconformanceController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.ncRecord, "REJ");
+                            this.getApprovalData(this.selectedRowData.presp, "REJ");
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
