@@ -1,4 +1,4 @@
-// LINT_TAG F766050DE99D6B3B94F75DBBA2E132115F2B3FB76A996CB644887D21A78D8786
+// LINT_TAG CD78AFDA7842CEF280B57011CC5DBADA0D27F8ABBAF2F0957747F68779B17B87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1416,7 +1416,7 @@ public class CustomDataCaptureService {
                 && ((ncCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (ncCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((ncCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (ncCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
-                && ((ncCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (ncCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                && ((ncCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null) && (ncCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
