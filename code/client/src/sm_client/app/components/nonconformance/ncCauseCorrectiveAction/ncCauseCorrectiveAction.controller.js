@@ -1,4 +1,4 @@
-// LINT_TAG 1DAFDC3B6D56FE9D460C333E0C0454B2C6B945FB52DFD1B1E8559DB73BB2B5B1
+// LINT_TAG 66D6FCDB8EDD30E3C191DB8307ABD538C8CB49195178C90E49A073C43B6B879C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -658,9 +658,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     process () {
         this.processClick = true;
         this.saveData().then( () => {
-            if ( this.validateNcLinesCaCo() ) {
-                this.processToNextNcStatus();
-            }
+            let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
+            Promise.all( [ promise1 ] ).then( () => {
+                if ( this.validateNcLinesCaCo() ) {
+                    this.processToNextNcStatus();
+                }
+            }, () => {
+                return false;
+            } );
         } );
     }
 
@@ -695,12 +700,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     validateNcLinesCaCo () {
         this.warningMessage = '';
         this.origIdx = this.scope.currentNumber;
+
         for ( let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++ ) {
             if ( this.scope.currentNumber != i ) {
                 this.scope.currentNumber = i;
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             }
-
             if ( this.isRequired( "caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
                 this.checkModifyNclineC();
                 return false;
@@ -713,6 +718,22 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.checkModifyNclineC();
                 return false;
             }
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            let self = this;
+            this.validData = true;
+            this.focusId = "";
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
+                this.checkViewUpdate();
+                this.checkModifyNclineC();
+                return false;
+            }
+            /* Custom Element validation ends */
         }
         if ( this.scope.currentNumber != this.origIdx ) {
             this.scope.currentNumber = this.origIdx;

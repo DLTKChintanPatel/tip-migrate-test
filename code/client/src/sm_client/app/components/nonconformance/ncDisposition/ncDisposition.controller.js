@@ -1,4 +1,4 @@
-// LINT_TAG BA9F1300904259ABF298750BD5E4A00CDFB5B2BA6DB3E90B59BA536DE958E93C
+// LINT_TAG 4D47E06BAA2C49B052262B3E6A0471DF899BB9372695246D9F377556B81E8D60
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -126,10 +126,7 @@ class ncDispositionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', () => {
             // this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
             if (!this.useDispositionManager) {
-                this.validateNclinesData().then(() => {
-                    this.saveData();
-                }, () => {
-                });
+                this.saveData();
             } else {
                 this.saveDataForDispositionManager();
             }
@@ -1089,7 +1086,8 @@ class ncDispositionController extends NonconformanceController {
         let deferred = this.$q.defer();
         this.origIdx = this.scope.currentNumber;
         let promise1 = this.preloadAllMemos();
-        promise1.then(() => {
+        let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclinesD);
+        Promise.all( [ promise1, promise2 ] ).then(() => {
             if (!this.validateNclinesRequired()) {
                 deferred.reject("nclines not valid");
             } else {
@@ -1155,6 +1153,32 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             }
+
+            let self = this;
+            this.validData = true;
+            this.focusId = "";
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.subAssyView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.standardView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.childView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.checkModifyNclineD();
+                this.checkViewUpdate();
+                return false;
+            }
+            /* Custom Element validation ends */
         }
 
         this.scope.currentNumber = this.origIdx;
@@ -1775,10 +1799,7 @@ class ncDispositionController extends NonconformanceController {
     clickAdd () {
         $log.info( 'clickAdd' );
         if (this.letterList.length > 1) {
-            this.validateNclinesData().then(() => {
-                angular.element( '#letterSelect' ).modal( 'show' );
-            }, () => {
-            });
+            angular.element( '#letterSelect' ).modal( 'show' );
         } else {
             this.selectedLetter  = this.letterList[0];
             this.saveData().then(() => {

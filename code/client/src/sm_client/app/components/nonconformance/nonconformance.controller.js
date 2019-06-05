@@ -1,4 +1,4 @@
-// LINT_TAG A2D48CDC6857C60FFA591F040A89540B4FC68897BAF4BFF1507F9499B38ECB0F
+// LINT_TAG 949A32DB7AC487905CEBBFB43D3F21416C8A1218C7F396E65AF8B5DD111BCC6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2129,7 +2129,7 @@ class NonconformanceController extends ComponentController {
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
                                         this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
-                                    } 
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -2167,7 +2167,7 @@ class NonconformanceController extends ComponentController {
         }
         this.customElementDataByLetter = {};
         for ( let i = 0; i < ncLines.length;i++ ) {
-            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].ncLine );
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push( promise );
         }
 
@@ -2444,7 +2444,7 @@ class NonconformanceController extends ComponentController {
             "caLocation":           "ncLocation",
             "caFactoryCode":        "ncFactoryCode",
             "fracasIdentifier":     "fracasIdentifier",
-            "caProgramCode":        "ncProgramcode",
+            "caProgramcode":        "ncProgramcode",
             "caSummary":            "ncSummary",
             "caBuyer":              "ncBuyer",
             "caSupPn":              "ncSupPn",

@@ -1,4 +1,4 @@
-// LINT_TAG 95460785F762C44BDFD1FBF04AE444073D44F9E40A57C88066D51F2527FA50B0
+// LINT_TAG E37A5DEACA2DA117021FF52C75D18E76333DE530D9B24C7055614967F666255A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -396,7 +396,12 @@ class ncClosureController extends NonconformanceController {
         let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            self.validateNclinesData();
+            let promise1 = self.loadCustomElementsDataForValidation(self.ncData.nclinesCls);
+            Promise.all( [ promise1 ] ).then( () => {
+                self.validateNclinesData();
+            }, () => {
+                deferred.reject( "nclines not valid" );
+            } );
         } );
     }
 
@@ -414,6 +419,24 @@ class ncClosureController extends NonconformanceController {
                     return false;
                 }
             }
+            let self = this;
+            this.validData = true;
+            this.focusId = "";
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.standardView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element('#warningMessNcClose').modal('show');
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.updateViews(self);
+                return false;
+            }
+            /* Custom Element validation ends */
         }
         //Total physical qty must be equal to nonconforming qty
         let physicalQty = 0;
