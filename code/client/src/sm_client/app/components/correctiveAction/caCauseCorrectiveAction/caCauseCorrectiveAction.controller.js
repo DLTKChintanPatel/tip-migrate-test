@@ -1,4 +1,4 @@
-// LINT_TAG 84C48B069D7038422DB6565F8D6F579A66C0F3E8CBE591E0C27FE6245D04A146
+// LINT_TAG A6A0FACA10234E3F69C071BD0C0BD6A67DD58F7511511D1CAAAEAD24568E746F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1216,17 +1216,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.addWarningMessageToList(message);
             }
 
-            if ( this.lookUpUIElementById.causeDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].causeDescription ) ) {
+            if ( this.lookUpUIElementById.causeDescription.isRequired && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].causeMtsn ) ) {
                 let message = this.vari[0].ENTER_VALID_VARIABLE;
                 message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.causeDescription.displayLabelID] );
                 this.addWarningMessageToList(message);
             }
-            if ( this.lookUpUIElementById.correctiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].correctiveActionDescription ) ) {
+            if ( this.lookUpUIElementById.correctiveActionDescription.isRequired && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].correctMtsn ) ) {
                 let message = this.vari[0].ENTER_VALID_VARIABLE;
                 message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.correctiveActionDescription.displayLabelID] );
                 this.addWarningMessageToList(message);
             }
-            if ( this.lookUpUIElementById.preventiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].preventiveActionDescription ) ) {
+            if ( this.lookUpUIElementById.preventiveActionDescription.isRequired && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].preventMtsn ) ) {
                 let message = this.vari[0].ENTER_VALID_VARIABLE;
                 message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.preventiveActionDescription.displayLabelID] );
                 this.addWarningMessageToList(message);
@@ -1241,13 +1241,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         // now create warning message list for "M" (warning message) types that can be skipped by user
         if ( !this.userAcceptedAllWarnings ) {
             for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
-                if ( this.caType.mustEnterCauseDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].causeDescription ) ) {
+                if ( this.caType.mustEnterCauseDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].causeMtsn ) ) {
                     this.savedDataWarningMsgs.push( "causeDescription" );
                 }
-                if ( this.caType.mustEnterCaDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctiveActionDescription ) ) {
+                if ( this.caType.mustEnterCaDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].correctMtsn ) ) {
                     this.savedDataWarningMsgs.push( "correctiveActionDescription" );
                 }
-                if ( this.caType.mustEnterCaDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].preventiveActionDescription ) ) {
+                if ( this.caType.mustEnterCaDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].preventMtsn ) ) {
                     this.savedDataWarningMsgs.push( "preventiveActionDescription" );
                 }
             }

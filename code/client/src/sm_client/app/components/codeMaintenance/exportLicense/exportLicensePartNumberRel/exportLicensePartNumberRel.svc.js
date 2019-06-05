@@ -1,11 +1,11 @@
-// LINT_TAG 80BD7D5C44DE7E43F6CB0F7ED168CAFFDBF1D3D180C1199232DD9690C63BA3CE
+// LINT_TAG A59384E2B70133F0D9B36878724FDB605E4FCB47A5041FC39A81940ED3C05C7F
 'use strict';
 
 class exportLicensePartNumberRelService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
-    
+
     getBomPartRevListColumns ( lang ) {
         return [
             {
@@ -27,104 +27,106 @@ class exportLicensePartNumberRelService {
         ];
     }
 
-    getUpperPartExportRelListColumn(lang){
+    getUpperPartExportRelListColumn(lang) {
+        let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                "allowEditing": true,
-                caption: lang.UPPER_PART_NUMBER,
-                validationRules: [
+                "alignment":       'center',
+                "dataField":       'partNumber',
+                "allowEditing":    true,
+                "caption":         lang.UPPER_PART_NUMBER,
+                "validationRules": [
                     {
-                        type: "required",
-                        message: lang.PART_NUMBER_REQUIRED
+                        "type":    "required",
+                        "message": lang.PART_NUMBER_REQUIRED
                     }
                 ]
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
+                "alignment":    'center',
+                "dataField":    'partDesc',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'partType',
+                "alignment":    'center',
+                "dataField":    'partType',
                 "allowEditing": false,
-                caption: lang.PART_TYPE,
-                cssClass: 'readonly'
+                "caption":      lang.PART_TYPE,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                "alignment":    'center',
+                "dataField":    'revision',
                 "allowEditing": false,
-                caption: lang.REVISION,
-                cssClass: 'readonly',
+                "caption":      lang.REVISION,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "allowEditing":       false,
+                "caption":            lang.DATE_REVISED,
+                "dataType":           'date',
+                "cssClass":           'readonly',
+                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly',
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly',
             }
         ];
         return columns;
     }
 
-    getLowerPartExportRelListColumn(lang){
+    getLowerPartExportRelListColumn(lang) {
+        let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                "allowEditing": true,
-                caption: lang.LOWER_PART_NUMBER,
-                validationRules: [
+                "alignment":       'center',
+                "dataField":       'partNumber',
+                "allowEditing":    true,
+                "caption":         lang.LOWER_PART_NUMBER,
+                "validationRules": [
                     {
-                        type: "required",
-                        message: lang.PART_NUMBER_REQUIRED
+                        "type":    "required",
+                        "message": lang.PART_NUMBER_REQUIRED
                     }
                 ]
             },
             {
-                alignment: 'center',
-                dataField: 'partDesc',
+                "alignment":    'center',
+                "dataField":    'partDesc',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                "alignment":    'center',
+                "dataField":    'revision',
                 "allowEditing": false,
-                caption: lang.REVISION,
-                cssClass: 'readonly',
+                "caption":      lang.REVISION,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "allowEditing":       false,
+                "caption":            lang.DATE_REVISED,
+                "dataType":           'date',
+                "cssClass":           'readonly',
+                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly',
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly',
             }
         ];
         return columns;
