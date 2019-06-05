@@ -1,4 +1,4 @@
-// LINT_TAG F0D41EEE7380E87C5F75B5423A652DD19D4596309B5780B01B5A62BA206A2849
+// LINT_TAG D0E3B69E4A5B3546969B5596775D0B99300610139B5EF43B47F032CD9B421DF
 
 'use strict';
 import $log from 'hlog';
@@ -779,82 +779,100 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     saveData ( cleanup, riskAssesment ) {
+        let promise;
         if (this.caLineItem.riskInitiated) {
             if (!riskAssesment) {
-                this.checkRiskAssesment();
-                return Promise.resolve("REJECT");
+                promise = this.checkRiskAssesment();
+            } else {
+                promise = this.$q.resolve(true);
             }
-        }
-        this.saveCustomElementsData(this.caLineItem.caLetter);
-
-        let calineDList = angular.copy( this.caDiscrepancyData.calineD );
-        for ( var i = 0; i < calineDList.length; i++ ) {
-            calineDList[i].dateContainmentDue = this.dateToFrmtDate( calineDList[i].dateContainmentDue );
-        }
-
-        this.domain.clearMemoText();
-
-        let params = {
-            "caLineDList":  calineDList,
-            "casn":         this.caRecord.casn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "correct":      angular.copy(this.caRecord),
-        };
-
-        params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
-        super.formatDatesDB(params.correct);
-
-        if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
         } else {
-            return this.caDiscrepancyService.saveCaDiscrepancy( params )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    let message = data.message;
-                    if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element( '#warningMessCaDis' ).modal( 'show' );
-                    } else {
-                        if (!this.caLineItem.riskInitiated) {
-                            this.caDiscrepancyData.calineD = data.caLineDList;
-                            this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
-                            this.updateViewsSave();
-                        } else {
-                            if (data.correct) {
-                                this.caRecord = this.caData.caResults = angular.copy(data.correct);
-                                super.setHeaderInfo(this.caRecord, this.parentScope);
-                                this.domain.setCaRecord(this.caRecord);
-                                this.domain.setSelectedListRow(this.caRecord);
-                                this.domain.caData.caResults = this.caRecord;
-                                this.domain.setIsCaUpdating(false);
-                                this.$state.go( "app.correctiveaction.caidentification", { } );
-                            }
-                        }
-                    }
-                } );
+            promise = this.$q.resolve(true);
         }
+        return this.$q((resolve, reject) => {
+            promise.then(flag => {
+                if (flag) {
+                    this.saveCustomElementsData(this.caLineItem.caLetter);
+
+                    let calineDList = angular.copy(this.caDiscrepancyData.calineD);
+                    for (var i = 0; i < calineDList.length; i++) {
+                        calineDList[i].dateContainmentDue = this.dateToFrmtDate(calineDList[i].dateContainmentDue);
+                    }
+
+                    this.domain.clearMemoText();
+
+                    let params = {
+                        "caLineDList":  calineDList,
+                        "casn":         this.caRecord.casn,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId":      this.userData.loginId,
+                        "correct":      angular.copy(this.caRecord),
+                    };
+
+                    params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
+                    super.formatDatesDB(params.correct);
+
+                    if (cleanup) {
+                        super.saveAndCleanup(params, cleanup);
+                        resolve(true);
+                    } else {
+                        return this.caDiscrepancyService.saveCaDiscrepancy(params)
+                            .then(data => {
+                                $log.info('Received: ', data);
+                                let message = data.message;
+                                if (message) {
+                                    if (message.indexOf("exception") >= 0) {
+                                        this.warningMessage = message;
+                                    } else {
+                                        this.warningMessage = this.vari[0][message];
+                                    }
+                                    angular.element('#warningMessCaDis').modal('show');
+                                    resolve(true);
+                                } else {
+                                    if (!this.caLineItem.riskInitiated) {
+                                        this.caDiscrepancyData.calineD = data.caLineDList;
+                                        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+                                        this.updateViewsSave();
+                                    } else {
+                                        if (data.correct) {
+                                            this.caRecord = this.caData.caResults = angular.copy(data.correct);
+                                            super.setHeaderInfo(this.caRecord, this.parentScope);
+                                            this.domain.setCaRecord(this.caRecord);
+                                            this.domain.setSelectedListRow(this.caRecord);
+                                            this.domain.caData.caResults = this.caRecord;
+                                            this.domain.setIsCaUpdating(false);
+                                            this.$state.go("app.correctiveaction.caidentification", {});
+                                        }
+                                    }
+                                    resolve(true);
+                                }
+                            });
+                    }
+                } else {
+                    resolve(false);
+                }
+            });
+        });
     }
 
     checkRiskAssesment() {
-        if (this.caLineItem.riskInitiated) {
-            let warningMessage = this.vari[0].SELECT_NEW_CA_FROM_RISK;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.openCaTypeChangeModal();
-                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        delete this.caLineItem.riskInitiated;
-                        this.saveData(false, true);
-                    }
-                });
-        } else {
-            this.saveData(false, true);
-        }
+        return this.$q((resolve, reject) => {
+            if (this.caLineItem.riskInitiated) {
+                let warningMessage = this.vari[0].SELECT_NEW_CA_FROM_RISK;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.openCaTypeChangeModal();
+                            resolve(false);
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            delete this.caLineItem.riskInitiated;
+                            resolve(true);
+                        }
+                    });
+            } else {
+                resolve(true);
+            }
+        });
     }
 
     clickPrevious () {
@@ -863,10 +881,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             return;
         }
         let self = this;
-        this.saveData().then( () => {
-            self.scope.currentNumber--;
-            self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
-            self.updateViews();
+        this.saveData().then( (flag) => {
+            if (flag) {
+                self.scope.currentNumber--;
+                self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
+                self.updateViews();
+            }
         } );
     }
 
@@ -876,10 +896,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             return;
         }
         let self = this;
-        this.saveData().then( () => {
-            self.scope.currentNumber++;
-            self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
-            self.updateViews();
+        this.saveData().then( (flag) => {
+            if (flag) {
+                self.scope.currentNumber++;
+                self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
+                self.updateViews();
+            }
         } );
     }
 
@@ -889,10 +911,12 @@ class caDiscrepancyController extends CorrectiveActionController {
             return;
         }
         let self = this;
-        this.saveData().then( () => {
-            self.scope.currentNumber = 0;
-            self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
-            self.updateViews();
+        this.saveData().then( (flag) => {
+            if (flag) {
+                self.scope.currentNumber = 0;
+                self.caLineItem = self.getCALine( self.getLetterFromNumber( self.scope.currentNumber ) );
+                self.updateViews();
+            }
         } );
     }
 
@@ -913,55 +937,57 @@ class caDiscrepancyController extends CorrectiveActionController {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
             return;
         }
-        this.saveData(false, true).then( () => {
-            this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
-            this.caLineItem =
-                {
-                    "casn":                       this.caRecord.casn,
-                    "caLetter":                   this.getLetterFromNumber( this.scope.currentNumber ),
-                    "discrepMtsn":                0,
-                    "revisedBy":                  null,
-                    "revisedDate":                null,
-                    "popupComplete":              'F',
-                    "attachmentGrp":              0,
-                    "caCategory":                 '',
-                    "businessUnit":               this.userData.businessUnit,
-                    "revision":                   1,
-                    "isTextRevised":              'F',
-                    "processCode":                '',
-                    "caLetterOrd":                0,
-                    "isPopupRevised":             'F',
-                    "isAttachmentRevised":        'F',
-                    "eraImplemented":             'F',
-                    "eraPerformedBy":             '',
-                    "dateEraComplete":            null,
-                    "eraMtsn":                    0,
-                    "eraAttachmentGrp":           0,
-                    "isEraTextRevised":           'F',
-                    "isEraAttachmentRevised":     'F',
-                    "containImplemented":         'F',
-                    "containPerformedBy":         '',
-                    "dateContainComplete":        null,
-                    "containMtsn":                0,
-                    "containAttachmentGrp":       0,
-                    "isContainTextRevised":       'F',
-                    "isContainAttachmentRevised": 'F',
-                    "d2ProblemDefined":           'F',
-                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? this.getNextDateInRange() : null,
-                    "isLetterDeleted":            'F',
-                    "defectLocation":             '',
-                    "riskCompleted":              'F',
-                    "riskCompletedBy":            '',
-                    "dateRiskCompleted":          null,
-                    "riskMtsn":                   0,
-                    "riskAttachmentGrp":          0,
-                    "isRiskTextRevised":          'F',
-                    "isRiskAttachmentRevised":    'F',
-                    "riskAssessmentLevel":        ''
-                };
-            this.caDiscrepancyData.calineD.push( this.caLineItem );
-            this.scope.letterHighest = this.caLineItem.caLetter;
-            this.updateViews();
+        this.saveData(false, true).then( (flag) => {
+            if (flag) {
+                this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
+                this.caLineItem =
+                    {
+                        "casn":                       this.caRecord.casn,
+                        "caLetter":                   this.getLetterFromNumber(this.scope.currentNumber),
+                        "discrepMtsn":                0,
+                        "revisedBy":                  null,
+                        "revisedDate":                null,
+                        "popupComplete":              'F',
+                        "attachmentGrp":              0,
+                        "caCategory":                 '',
+                        "businessUnit":               this.userData.businessUnit,
+                        "revision":                   1,
+                        "isTextRevised":              'F',
+                        "processCode":                '',
+                        "caLetterOrd":                0,
+                        "isPopupRevised":             'F',
+                        "isAttachmentRevised":        'F',
+                        "eraImplemented":             'F',
+                        "eraPerformedBy":             '',
+                        "dateEraComplete":            null,
+                        "eraMtsn":                    0,
+                        "eraAttachmentGrp":           0,
+                        "isEraTextRevised":           'F',
+                        "isEraAttachmentRevised":     'F',
+                        "containImplemented":         'F',
+                        "containPerformedBy":         '',
+                        "dateContainComplete":        null,
+                        "containMtsn":                0,
+                        "containAttachmentGrp":       0,
+                        "isContainTextRevised":       'F',
+                        "isContainAttachmentRevised": 'F',
+                        "d2ProblemDefined":           'F',
+                        "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? this.getNextDateInRange() : null,
+                        "isLetterDeleted":            'F',
+                        "defectLocation":             '',
+                        "riskCompleted":              'F',
+                        "riskCompletedBy":            '',
+                        "dateRiskCompleted":          null,
+                        "riskMtsn":                   0,
+                        "riskAttachmentGrp":          0,
+                        "isRiskTextRevised":          'F',
+                        "isRiskAttachmentRevised":    'F',
+                        "riskAssessmentLevel":        ''
+                    };
+                this.caDiscrepancyData.calineD.push(this.caLineItem);
+                this.scope.letterHighest = this.caLineItem.caLetter;
+                this.updateViews();
+            }
         } );
     }
 
@@ -1392,22 +1418,25 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     process () {
-        this.saveData().then( () => {
-            let self = this;
-            let deferred = this.$q.defer();
-            // self.origIdx = self.scope.currentNumber;
-            let promise1 = self.preloadAllMemos();
-            promise1.then( () => {
-                if ( self.validateCaLines() ) {
-                    this.acceptedDescFailLetterList = [];
-                    self.processToWCA();
-                }
-            }, () => {
-                deferred.reject( "nclines not valid" );
-            } );
-
-            return deferred.promise;
+        let deferred = this.$q.defer();
+        this.saveData().then( flag => {
+            if (flag) {
+                let self = this;
+                // self.origIdx = self.scope.currentNumber;
+                let promise1 = self.preloadAllMemos();
+                promise1.then( () => {
+                    if ( self.validateCaLines() ) {
+                        this.acceptedDescFailLetterList = [];
+                        self.processToWCA();
+                    }
+                    deferred.resolve([]);
+                }, () => {
+                    deferred.reject( "nclines not valid" );
+                } );
+            } else
+                deferred.resolve([]);
         } );
+        return deferred.promise;
     }
 
     validateCaLines () {
@@ -1415,7 +1444,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.warningYesNoMessage = "";
         let caType = this.caData.caTypes;
         for ( let i = 0; i < this.caDiscrepancyData.calineD.length; i++ ) {
-            if ( this.lookUpUIElementById.containmentText.isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].containMtsn ) ) {
+            if ( this.lookUpUIElementById.containmentText.isRequired && (this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].containMtsn ) && this.isZeroNullOrEmpty(this.caLineItem.containmentText))) {
             // if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caLineItem.containmentText)){
                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             } else if ( this.lookUpUIElementById.riskAssessmentLevel.isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
@@ -1826,8 +1855,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
-                    this.saveData( true );
-                    super.unlockCa( this.caRecord.casn );
+                    this.saveData( true ).then(() => {
+                        super.unlockCa( this.caRecord.casn );
+                    });
                 }
                 doLogout = false;
                 break;
