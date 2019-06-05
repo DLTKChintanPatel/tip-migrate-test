@@ -1,4 +1,4 @@
-// LINT_TAG A2D48CDC6857C60FFA591F040A89540B4FC68897BAF4BFF1507F9499B38ECB0F
+// LINT_TAG 478B8A255FF4FC62D82944E0970BEB35896A24C27826C3993BA4ECE8A74BBF7C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2167,7 +2167,7 @@ class NonconformanceController extends ComponentController {
         }
         this.customElementDataByLetter = {};
         for ( let i = 0; i < ncLines.length;i++ ) {
-            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].ncLine );
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push( promise );
         }
 
