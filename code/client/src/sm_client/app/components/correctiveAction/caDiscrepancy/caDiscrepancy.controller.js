@@ -1,4 +1,4 @@
-// LINT_TAG F2818527CC870F860932E0737810821D05CD14FA191691CCA2ED0B39D95306D
+// LINT_TAG F0D41EEE7380E87C5F75B5423A652DD19D4596309B5780B01B5A62BA206A2849
 
 'use strict';
 import $log from 'hlog';
@@ -1846,50 +1846,51 @@ class caDiscrepancyController extends CorrectiveActionController {
         angular.element( '#warningMessCaDis' ).modal( 'show' );
     }
 
-    openCaTypeChangeModal() {
-        this.caTypeListGridConfig = this.getCaTypeListGrid();
-        this.caTypeListGridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
-                this.changeDocumentType();
-            }
-        };
-
-        this.correctiveactionservice.getCaTypeList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypeListGridData = data.caTypes;
-                    angular.element( '#CaChangeSelect' ).modal( 'show' );
-                }
-            } );
-    }
-
-    changeDocumentType( confirm ) {
-        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+    openCaTypeChangeModal(confirm) {
         if ( confirm ) {
-            let dataGrid = getGridInstance( this.caTypeListGridContainer );
-            let selectedRows = dataGrid.getSelectedRowsData( 0 );
-            if ( selectedRows.length > 0 ) {
-                let caType = selectedRows[0];
-                this.domain.setCaType( caType );
-                this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
-                this.caRecord.caType = caType.type;
-                this.caRecord.typeRev = caType.typeRev;
-                this.caRecord.caRev = "B";
-                this.caType = this.domain.getCaType();
-                super.setHeaderInfo(this.caRecord, this.parentScope);
-                this.saveData(false, true);
-            }
+            this.caTypeListGridConfig = this.getCaTypeListGrid();
+            this.caTypeListGridConfig.onRowClick = ( e ) => {
+                if ( gridDoubleClick( e ) ) {
+                    this.changeDocumentType();
+                }
+            };
+
+            this.correctiveactionservice.getCaTypeList()
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.caTypeListGridData = data.caTypes;
+                        angular.element( '#CaChangeSelect' ).modal( 'show' );
+                    }
+                } );
         } else {
             let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.changeDocumentType(true);
+                        this.openCaTypeChangeModal(true);
                     }
                 });
+        }
+    }
+
+    changeDocumentType(  ) {
+        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+        let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        if ( selectedRows.length > 0 ) {
+            let caType = selectedRows[0];
+            this.domain.setCaType( caType );
+            this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
+            this.caRecord.caType = caType.type;
+            this.caRecord.typeRev = caType.typeRev;
+            this.caRecord.caRev = "B";
+            this.caRecord.caWhoResp = this.userData.loginId;
+            this.caType = this.domain.getCaType();
+            super.setHeaderInfo(this.caRecord, this.parentScope);
+            this.saveData(false, true);
         }
     }
 }

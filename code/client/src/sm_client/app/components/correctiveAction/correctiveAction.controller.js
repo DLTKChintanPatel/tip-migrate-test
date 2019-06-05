@@ -1,4 +1,4 @@
-// LINT_TAG A9B76AA5956993323013D7091ABC0368B83914076AB386C4083AF126738FCF6C
+// LINT_TAG 29EE3A51EF148B69CA89373FC2C5AA20AB6822142B305D91A57E2B5C40DF334B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1816,7 +1816,7 @@ class CorrectiveActionController extends ComponentController {
     isZeroNullOrEmpty ( field ) {
         if ( !field || field == '' || field == null || field == 0 ) {
             return true;
-}
+        }
         return false;
     }
 }
