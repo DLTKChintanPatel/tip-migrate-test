@@ -825,13 +825,15 @@ class caDiscrepancyController extends CorrectiveActionController {
                             this.caLineItem = this.getCALine( this.getLetterFromNumber( this.scope.currentNumber ) );
                             this.updateViewsSave();
                         } else {
-                            this.caRecord = this.caData.caResults = angular.copy(data.correct);
-                            super.setHeaderInfo(this.caRecord, this.parentScope);
-                            this.domain.setCaRecord(this.caRecord);
-                            this.domain.setSelectedListRow(this.caRecord);
-                            this.domain.caData.caResults = this.caRecord;
-                            this.domain.setIsCaUpdating(false);
-                            this.$state.go( "app.correctiveaction.caidentification", { } );
+                            if (data.correct) {
+                                this.caRecord = this.caData.caResults = angular.copy(data.correct);
+                                super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.domain.setCaRecord(this.caRecord);
+                                this.domain.setSelectedListRow(this.caRecord);
+                                this.domain.caData.caResults = this.caRecord;
+                                this.domain.setIsCaUpdating(false);
+                                this.$state.go( "app.correctiveaction.caidentification", { } );
+                            }
                         }
                     }
                 } );
