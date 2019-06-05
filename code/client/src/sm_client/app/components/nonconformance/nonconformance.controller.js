@@ -1,4 +1,4 @@
-// LINT_TAG 478B8A255FF4FC62D82944E0970BEB35896A24C27826C3993BA4ECE8A74BBF7C
+// LINT_TAG D71C6B9E2709B082AFFBA818C3E4FC573654E21DAF1F186C410565BD631D7B3B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2210,7 +2210,8 @@ class NonconformanceController extends ComponentController {
                 } else {
                     if (data.customElementsData) {
                         let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
-                        this.customElementDataByLetter[ncLetter] = angular.copy(customElementData);    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
+                        let key = ncLetter + (ncLine ? ncLine : '');
+                        this.customElementDataByLetter[key] = angular.copy(customElementData);    //Key will be (ncLetter + ncLine) in Disposition and Closure screen
                     }
                 }
             });
@@ -2219,7 +2220,8 @@ class NonconformanceController extends ComponentController {
 
     isCustomElementValid(element) {
         $log.info("isElementValid --> " + element);
-        let customElementData = this.customElementDataByLetter[this.ncLineItem.ncLetter];
+        let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
+        let customElementData = this.customElementDataByLetter[key];
         if (element.isRequired && element.isCustomElement && customElementData && this.isNullOrEmpty(customElementData[element.bindValue])) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;

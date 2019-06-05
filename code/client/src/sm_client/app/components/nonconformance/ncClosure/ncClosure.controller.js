@@ -1,4 +1,4 @@
-// LINT_TAG 80BCAD5E6F419CC856AFC08E5430E72ED7F87ED6E0A3622F57F6E6D0FA82482D
+// LINT_TAG 934D7881FD71EEECFD720B85F90D9992A524A2EDA88FBC7AF0B8471880AED97B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -406,7 +406,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     validateNclinesData ( continueWithEmptyComments ) {
+        this.origIdx = this.scope.currentNumber;
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            this.scope.currentNumber = i;
+            this.ncLineItem = this.getNCLine(i);
             if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.ncData.nclinesCls[i].closeMtsn ) ) {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -447,6 +450,10 @@ class ncClosureController extends NonconformanceController {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
             return false;
+        }
+        if ( this.scope.currentNumber != this.origIdx ) {
+            this.scope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine(this.scope.currentNumber);
         }
         this.processToNextNcStatus();
     }
