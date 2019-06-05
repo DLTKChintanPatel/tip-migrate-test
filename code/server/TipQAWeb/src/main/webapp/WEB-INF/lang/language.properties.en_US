@@ -7984,5 +7984,6 @@ DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT = Do you want to reverse the current
 DUPLICATE_DMTYPE_CODE = This DM Type already exists.
 CORRECTIVE_ACTION_CODE_DESCRIPTION = Corrective Action Code Description
 PLEASE_ASSIGN_THE_BEFORE_COMPLETING = Please Assign the task before completing.
-SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED = Saving/updating Risk Assessment Level failedCA_TYPE_CHANGE_WARNING = Changing CA type will impact on what you see in the screen and how it validates data in the screen. You may have to enter data in existing or new fields based validation setup in changed CA type. Do you still want to continue?
+SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED = Saving/updating Risk Assessment Level failed
+CA_TYPE_CHANGE_WARNING = Changing CA type will impact on what you see in the screen and how it validates data in the screen. You may have to enter data in existing or new fields based validation setup in changed CA type. Do you still want to continue?
 SELECT_NEW_CA_FROM_RISK = Would you like to select a different CA Type based on this Risk Assessment?
