@@ -1,4 +1,4 @@
-// LINT_TAG 9703731F188E680182204D12D970C82D432E4960F1954895D68745047059BE99
+// LINT_TAG 326F6A79013902FC64F178881A5AA3BF66082E149C8FC9A55AAA75218C11467D
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -62,7 +62,9 @@ class DmEvaluationController extends dmProcessController {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd);
-                    this.adminDrawerView.push(newElementToAdd);
+                    if (this.isFromUIConfiguration && this.adminDrawerView) {
+                        this.adminDrawerView.push(newElementToAdd);
+                    }
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -75,9 +77,9 @@ class DmEvaluationController extends dmProcessController {
     loadCustomElements() {
         let params = {
             "moduleFk":     ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
-            "moduleRev":    ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 0),
+            "moduleRev":    ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 1),
             "moduleSn":     this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
-            "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit ? this.domain.dmData.dmRecord.businessUnit : this.userData.businessUnit,
             "screenName":   this.name,
             "moduleName":   "DM"
         };
@@ -96,7 +98,9 @@ class DmEvaluationController extends dmProcessController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
+                            if (this.isFromUIConfiguration && this.adminDrawerView) {
+                                this.adminDrawerView.push(data.elements[i]);
+                            }
                         }
                     }
                 }
@@ -177,7 +181,7 @@ class DmEvaluationController extends dmProcessController {
                 "businessUnit": this.domain.amRecord.businessUnit,
                 "screenName":   this.name,
             };
-            return this.dmEvaluationService.getSavedCustomElementDataForAm(params).then(data => {
+            return this.dmEvaluationService.getSavedCustomElementDataForDM(params).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -265,7 +269,7 @@ class DmEvaluationController extends dmProcessController {
                 "dmsn":               this.domain.dmData.dmRecord.dmsn,
                 "screenName":         this.name,
             };
-            this.dmEvaluationService.saveCustomElementDataForAm(params).then(data => {
+            this.dmEvaluationService.saveCustomElementDataForDM(params).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -346,7 +350,7 @@ class DmEvaluationController extends dmProcessController {
             let params = {
                 "enableDataCapture": true,
                 "moduleFk":          this.domain.dmData.dmType.dmTypePk,
-                "moduleRev":         this.domain.dmData.dmType.revision,
+                "moduleRev":         1,
                 "moduleName":        "DM",
                 "loginId":           this.userData.loginId,
                 "elementIds":        elementIds,

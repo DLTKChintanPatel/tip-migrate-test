@@ -1,4 +1,4 @@
-// LINT_TAG FA67B7BE9511366DBC58D7E95951B5B32A8C5F1B8892CF6CA36991CDCAD091AC
+// LINT_TAG 178DAEA4889C28A3BC66C0553B7A76DAA91787BD9202B220C623EF0E24C22A10
 'use strict';
 
 class dmParentDocumentService {
@@ -6,25 +6,25 @@ class dmParentDocumentService {
         this.dataService = dataService;
     }
 
-    retriveDMDocuments(params){
+    retriveDMDocuments(params) {
         return this.dataService.retriveDMDocuments(params);
     }
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    getSavedCustomElementDataForAm ( request ) {
-        return this.dataService.getSavedCustomElementDataForAm( request ).then( result => result.data );
+    getSavedCustomElementDataForDM ( request ) {
+        return this.dataService.getSavedCustomElementDataForDM( request ).then( result => result.data );
     }
 
-    saveCustomElementDataForAm ( request ) {
-        return this.dataService.saveCustomElementDataForAm( request ).then( result => result.data );
+    saveCustomElementDataForDM ( request ) {
+        return this.dataService.saveCustomElementDataForDM( request ).then( result => result.data );
     }
-    
+
     getAllCustomElements ( params ) {
         return this.dataService.getAllCustomElements( params ).then( result => result.data );
     }
-    
+
     updateRecordsToElementsRelation ( params ) {
         return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
