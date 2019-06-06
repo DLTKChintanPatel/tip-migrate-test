@@ -1,4 +1,4 @@
-// LINT_TAG A7712D6FFAA6D52FAEAAD24E56FB926EC8EB69110A92030987CD1A17D65AB27E
+// LINT_TAG 5D426F190B638F5FAF0342DE88D2BC5A0A38D8435E9C3641D2747C6746998A08
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -54,8 +54,8 @@ class ProcedureCodeController extends CodeMaintenanceController {
             "commRefNum":           record.commRefNum,
             "commDesc":             record.commDesc,
             "status":               "A",
-            "appliesToCalibration": record.appliesToCalibration,
-            "appliesToPm":          record.appliesToPm,
+            "appliesToCalibration": record.appliesToCalibration == 'T' ? 'T' : 'F',
+            "appliesToPm":          record.appliesToPm == 'T' ? 'T' : 'F',
 
         };
 
@@ -64,11 +64,12 @@ class ProcedureCodeController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateProcedureCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessProcedureCode').modal('show');
+                    angular.element('#warningMessprocedureCodeFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( params);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord = params;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].commDesc = data.commDesc;
                         this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
@@ -131,7 +132,7 @@ class ProcedureCodeController extends CodeMaintenanceController {
                 $log.info( 'deleteProcedureCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessprocedureCodeFormView').modal('show');
+                    angular.element('#warningMessProcedureCode').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                     if (this.domain.originalGridData.length > 0) {
@@ -168,7 +169,7 @@ class ProcedureCodeController extends CodeMaintenanceController {
                 $log.info( 'deleteProcedureCode: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessprocedureCodeFormView').modal('show');
+                    angular.element('#warningMessProcedureCode').modal('show');
                 } else {
                     this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
                     if (this.domain.originalGridData.length > 0) {
