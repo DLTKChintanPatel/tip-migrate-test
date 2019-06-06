@@ -1,10 +1,10 @@
-// LINT_TAG 3F488C81F0977CB08F55F66268D0B4D419F97E687D2882B755C689F9D42430DA
+// LINT_TAG 22A888B8BBEFC6D3D8CBEF616F0FEE7F9EB432BAA7D8DAEB56B00AC7F34A4FDE
 'use strict';
-import ProcedureCodeController from '../procedureCode.controller'
+import ProcedureCodeController from '../procedureCode.controller';
 
 class ProcedureCodeFormViewController extends ProcedureCodeController {
     constructor(procedureCodeFormViewService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope, $location, $timeout, procedurecodeservice) {
-        super(procedureCodeFormViewService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope)
+        super(procedureCodeFormViewService, dataService, $state, procedurecodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,39 +16,38 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
-            this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;
-            this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;
+            this.record.appliesToPm = this.domain.currentSelectedRecord.appliesToPm;
+            this.record.appliesToCalibration = this.domain.currentSelectedRecord.appliesToCalibration;
             // if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==true)
             // {
-            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
-            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;
             // }
             // else if(this.domain.currentSelectedRecord.appliesToCalibration==true && this.domain.currentSelectedRecord.appliesToPm==false)
             // {
-            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
-            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;
             // }
             // else if(this.domain.currentSelectedRecord.appliesToCalibration==false && this.domain.currentSelectedRecord.appliesToPm==true)
             // {
-            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;    
-            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;    
+            //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration;
+            //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm;
             // }
             // else
             // {
             //     this.record.appliesToCalibration=this.domain.currentSelectedRecord.appliesToCalibration=== "T" ? true : false;
             //     this.record.appliesToPm=this.domain.currentSelectedRecord.appliesToPm== "T" ? true : false;
             // }
-            
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToCalibration: this.domain.queryData.appliesToCalibration,
-                appliesToPm: this.domain.queryData.appliesToPm               
-            }
+                "businessUnit":         this.userData.businessUnit,
+                "appliesToCalibration": this.domain.queryData.appliesToCalibration,
+                "appliesToPm":          this.domain.queryData.appliesToPm
+            };
         }
 
         let self = this;
@@ -57,13 +56,15 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.commRefNum && self.record.commRefNum != ""){
+            if (self.record.commRefNum && self.record.commRefNum != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_PROCEDURE_CODE;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#commRefNum').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#commRefNum').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessProcedureCodeFormView').modal('show');
             }
         } );
@@ -73,16 +74,16 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToCalibration: 'F',
-                appliesToPm: 'F'
-                
-            }
+                "businessUnit":         self.userData.businessUnit,
+                "appliesToCalibration": 'F',
+                "appliesToPm":          'F'
+
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -97,7 +98,7 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
