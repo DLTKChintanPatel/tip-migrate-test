@@ -1,4 +1,4 @@
-// LINT_TAG 895A8E7B48C29422EF6AC00C1B9855A678E58A43BA855F01999B64A26D09EC6B
+// LINT_TAG DD587D3F7D74D662D2114CCB807FB579B0035E3D319472E0F77445DCC9316829
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1101,6 +1101,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     validateCaFlw () {
+        let self = this;
         this.warningMessage = '';
         if ( this.caRecord.caFlwOk === 'F' ) {
             this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
