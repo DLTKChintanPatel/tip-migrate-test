@@ -1,4 +1,4 @@
-// LINT_TAG 4B2205F775E0254F17F7F121A1111C42F0104EE3975AAF8F7270198580079190
+// LINT_TAG B52CB3FDDDB910EBDC83B04FF6230FCB67616F757AEB06AE20F301EE231C683B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1258,6 +1258,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnits));
         cr.add(Restrictions.eq("casn", casn));
         cr.addOrder(Order.asc("asmntOrder"));
+        cr.addOrder(Order.asc("revision"));
         List<CaAppr> caApprovals = (List<CaAppr>) cr.list();
         return caApprovals;
     }
