@@ -1,4 +1,4 @@
-// LINT_TAG 326F6A79013902FC64F178881A5AA3BF66082E149C8FC9A55AAA75218C11467D
+// LINT_TAG CFCF55D074A0B3A8FA207DD1CB0019266B7EAE9AE482F716F440D6099DFEBC6F
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -62,7 +62,7 @@ class DmEvaluationController extends dmProcessController {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd);
-                    if (this.isFromUIConfiguration && this.adminDrawerView) {
+                    if (this.adminDrawerView) {
                         this.adminDrawerView.push(newElementToAdd);
                     }
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
@@ -98,7 +98,7 @@ class DmEvaluationController extends dmProcessController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            if (this.isFromUIConfiguration && this.adminDrawerView) {
+                            if (this.adminDrawerView) {
                                 this.adminDrawerView.push(data.elements[i]);
                             }
                         }
