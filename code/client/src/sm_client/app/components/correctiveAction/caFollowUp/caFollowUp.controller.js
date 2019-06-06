@@ -1,4 +1,4 @@
-// LINT_TAG A216E7F87AF91503B6EE38BB3B69A2799AF3A48C68C07CAA0D8DE6B5893939E8
+// LINT_TAG 895A8E7B48C29422EF6AC00C1B9855A678E58A43BA855F01999B64A26D09EC6B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1111,16 +1111,19 @@ class CaFollowUpController extends CorrectiveActionController {
         } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
-        this.criticalView.forEach(function (element) {
+        this.followUpView.forEach(function (element) {
             self.isElementValid(element);
         });
-        this.quantityView.forEach(function (element) {
+        this.reinspectionResultView.forEach(function (element) {
             self.isElementValid(element);
         });
-        this.standardView.forEach(function (element) {
+        this.effectivityView.forEach(function (element) {
             self.isElementValid(element);
         });
-        this.partView.forEach(function (element) {
+        this.d6PermanentCorrectiveView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.d7EffectivenessView.forEach(function (element) {
             self.isElementValid(element);
         });
 
