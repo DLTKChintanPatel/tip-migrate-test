@@ -1,4 +1,4 @@
-// LINT_TAG 6B1F1C2D560E3C3B54148E5FE4DE6672C22C22716FB3BC4FDD4A92BAB4F04ED4
+// LINT_TAG 26B6536D154E54555D2B67485B19C1ED3A2DE6D1B84C4E349AB4BDE3C5E92C7A
 'use strict';
 import $log from 'hlog';
 
@@ -56,7 +56,7 @@ class caDiscrepancyService {
     getCaTypeCurrentList (useRisk) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "useRisk":      useRisk ? true : false,
+            "useRisk":      useRisk,
             "businessUnit": userData.businessUnit
         };
 
