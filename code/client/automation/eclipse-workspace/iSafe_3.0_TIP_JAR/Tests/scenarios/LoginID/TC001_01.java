@@ -82,7 +82,7 @@ public class TC001_01 extends ApplicationKeywords{
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Approval Group");
+		administration.verifyACTabMayPresent("Login ID");
 		clickOnTab("Login ID");	
 		administration.verifyInputFieldisDisplayed("Login ID");
 		
@@ -107,7 +107,7 @@ public class TC001_01 extends ApplicationKeywords{
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Approval Group");
+		administration.verifyACTabMayPresent("Login ID");
 		clickOnAccessControlTab("Login ID");	
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Default Business Unit", bu, "accessControlLoginIdListGridContainer");

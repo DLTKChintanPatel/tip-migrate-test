@@ -23,7 +23,8 @@ public class MasterData extends ApplicationKeywords {
 	private static final String Save_icon = "Save icon in processcode page#xpath=//button[@title='Save']//i[@class='glyphicon glyphicon-ok noMargin']";
 	private static final String ModuleDropdown = "Module dropdown#xpath=//label[normalize-space()='Module']/../following-sibling::div//select[@class='form-control ng-pristine ng-untouched ng-valid ng-empty']";
 	private static final String DefaultAllDropdown = "DefaultAll dropdown#xpath=//button[normalize-space()='Default All']/../following-sibling::div//select";
-	
+	private static final String warehouseTableHeader = "Table Header Xpath#xpath=//div[@class='dx-datagrid-headers']//tr//td[@role='columnheader']";
+
 	
 	String processCode1;
 	public MasterData(BaseClass obj) {
@@ -223,13 +224,17 @@ public class MasterData extends ApplicationKeywords {
 	public void verifyWarehouseListColumnHeader(String headerName) {
 		boolean flag = false;
 		String actualResult = null;
+		String tableId = tableIDGetter();
+		String table = "Table#xpath=//div[@id='"+tableId+"']";
 		try {
-			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
-			List < WebElement > tableRows = getTableRows(table, tableHeader);
+			int coloumnheaderIndex = getTableColumnIndexs(tableId, table, warehouseTableHeader, headerName);
+			List < WebElement > tableRows = getTableRows(table, warehouseTableHeader);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow: tableRows) {
-					actualResult = tableRow.findElement(By.xpath("//div[@id='masterDataWarehouseListGridData']//div[@class='dx-datagrid-headers']//tr//td[" + coloumnheaderIndex + "]")).getText();
-					if (actualResult.equals(headerName)) {
+					actualResult = tableRow.findElement(By.xpath("//div[@id='"+tableId+"']//div[@class='dx-datagrid-headers']//tr//td[" + coloumnheaderIndex + "]")).getText().trim();
+					String columnHeader = headerName+" header#xpath=//div[@id='"+tableId+"']//div[@class='dx-datagrid-headers']//tr//td[" + coloumnheaderIndex +"]";
+						scrolltoGivenData(columnHeader);
+					if (actualResult.equalsIgnoreCase(headerName)) {
 						testStepPassed("" + headerName + " is displayed in the column Header");
 						flag = true;
 						break;
@@ -245,6 +250,10 @@ public class MasterData extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}
+		finally {
+			String firstRow = headerName+" header#xpath=//div[@id='"+tableId+"']//div[@class='dx-datagrid-headers']//tr//td[1]";
+			scrolltoGivenData(firstRow);
 		}
 
 	}
@@ -282,13 +291,17 @@ public class MasterData extends ApplicationKeywords {
 
 	public void clickOnWarehouseElipseIcon(String fieldName) {
 		String elipseIcon = null;
-
-		elipseIcon = "ElipseIcon#xpath=//label[contains(text(),'" + fieldName + "')]/sibling::span//i[contains(@class, 'fa-ellipsis-v')]";
-		if (isElementDisplayed(elipseIcon)) {
-			clickOn(elipseIcon);
-		} else {
-			testStepFailed("No elipse icon element is present for the " + fieldName + " field.");
+		try {
+			elipseIcon = "ElipseIcon#xpath=//label[contains(text(),'" + fieldName + "')]/following-sibling::span//i[contains(@class, 'fa-ellipsis-v')]";
+			if (isElementDisplayed(elipseIcon)) {
+				clickOn(elipseIcon);
+			} else {
+				testStepFailed("No elipse icon element is present for the " + fieldName + " field.");
+			}
+		} catch (Exception e) {
+			testStepFailed(fieldName+" is not present.");
 		}
+		
 	}
 
 	public void clickOnCheckbox(String fieldName) {
@@ -478,4 +491,148 @@ public class MasterData extends ApplicationKeywords {
 		return processCode1;
 	}
 	
+	public void verifyButtonisDisplayed(String buttonName) {
+
+		try {
+			String buttonTitleXpath = "" + buttonName + " Button#xpath=//button[contains(@class,'btn-primary')][text()='"+buttonName+"']";
+			moveToElement(buttonTitleXpath);
+			if (isElementDisplayed(buttonTitleXpath)) {
+				testStepPassed("[" + buttonName + "] button is available");
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(e.getMessage());
+		}
+	}
+	
+	
+	public void clickOnActiveCheckboxtoMakeInactive(String fieldName) {
+		String checkBox = " Checkbox#xpath=//span[normalize-space(text()) ='" + fieldName+ "']/ancestor::div[@role='checkbox']";
+		try {
+		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
+			explicitWait(checkBox);
+			if (activeCheckbox.equals("true")) {
+				clickOn(checkBox);
+			}
+			
+			else {
+				testStepInfo("Already Checkbox is unchecked");
+			}
+		} catch (Exception e) {
+				String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
+
+			if (activeCheckbox.equals("false")) {
+				testStepInfo("Already Checkbox is unchecked");
+			}
+
+		}
+
+	}
+	
+	public void clickOnInActiveCheckboxtoMakeActive(String fieldName) {
+		String checkBox = " Checkbox#xpath=//span[normalize-space(text()) ='" + fieldName+ "']/ancestor::div[@role='checkbox']";
+		try {
+			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
+			if (activeCheckbox.equals("false")) {
+				clickOn(checkBox);
+			}else{
+				testStepInfo("Already Checkbox is checked");
+			}
+
+		} catch (Exception e) {
+
+			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
+			if (activeCheckbox.equals("true")) {
+				testStepInfo("Already Checkbox is checked");
+			}
+
+		}
+	}
+	public void clickOnButton(String buttonName) {
+
+		try {
+			String button = "" + buttonName + " Button#xpath=//button[contains(@class,'btn-primary')][text()='"+buttonName+"']";
+			moveToElement(button);
+			if (isElementDisplayed(button)) {
+				clickOnSpecialElement(button);
+				testStepPassed("[" + buttonName + "] button is clicked");
+			} else {
+				testStepFailed("[" + buttonName + "] button is not clicked");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("[" + buttonName + "] button is not availabe."+e.getMessage());
+		}
+	}
+	public void clickonPopupButton(String popupText, String buttonName) {
+		try {
+			String button = "" + buttonName + " button#xpath=//div[contains(text(),'" + popupText + "')]/..//button[text()='"+ buttonName + "']";
+			explicitWait(button);
+			if (isElementDisplayed(button)) {
+				clickOnSpecialElement(button);
+				testStepPassed("Pop up " + buttonName + " button is clicked.");
+			} else {
+				testStepFailed("Pop up " + buttonName + " button is not displayed.");
+			}
+		} catch (Exception e) {
+			testStepFailed("Pop up with desired text and button could not be found.");
+		}
+	}
+	
+	public boolean veriftTableisNotEmpty(String headerName, String expectedResult) {
+		String tableID = tableIDGetter();
+		String table = "Table#xpath=//div[@id='"+tableID+"']";
+		String actualResult = null;
+		List<WebElement> tableRows =null;
+	
+		boolean flag = false;
+		try {
+			int coloumnheaderIndex = getTableColumnIndexs(tableID,table, warehouseTableHeader, headerName);
+			tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				for (int index = 1;index<=tableRows.size();index++) {
+					String gridRow = "Grid Row #xpath=//div[@id='" + tableID + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]";
+					actualResult = findWebElement(gridRow).getText().trim();
+					if (actualResult.equalsIgnoreCase(expectedResult)) {
+						testStepPassed("" + headerName + " : " + expectedResult + " is displayed in the list table.");
+						flag = true;
+						break;
+					}
+					else {
+					 tableRows = getTableRows(table, tableRow);
+						scrolltoGivenData(gridRow);
+						flag = false;
+						index++;
+					}
+				}
+			} else {
+				testStepFailed(expectedResult+" is not present in grid. Table is empty");
+			}
+			if (!flag) {
+				testStepFailed("" + headerName + " : " + expectedResult+ " is not displayed in the list table, Instead we get [" + actualResult + "]");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :"+e.getMessage());
+		}
+		return flag;
+	}
+	
+	public void createNewLocationCode(boolean flag, String locationHeaderName,String locationCode,String descriptionHeaderName, String description) {
+		try {
+			
+			if(!flag) {
+				EnterValIntextbox(locationHeaderName, locationCode);
+				EnterValIntextbox(descriptionHeaderName, description);
+			}
+			else {
+				testStepInfo("Already Location code is created");
+			}
+			
+		} catch (Exception e) {
+			testStepFailed("Validate Input field Cointaining details functionality failed.ERROR :"+e.getMessage());
+		}
+	}
 }

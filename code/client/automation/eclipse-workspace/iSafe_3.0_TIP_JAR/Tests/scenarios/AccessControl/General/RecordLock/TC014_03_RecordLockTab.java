@@ -42,7 +42,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Record Lock");
 		clickOnButton("Clear");
-		
+
 		//verify Data is present in while Lock Status is true
 		testStepInfo("verify Data is present while Lock Status is true");
 		administration.verifyDataContainsinLockStatusIsTrue();
@@ -69,7 +69,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		clickOnButton("Clear");
 		clickOnButton("OK");*/
 
-/*		//WR-AC/NC-JMW0003.02
+		/*		//WR-AC/NC-JMW0003.02
 		testStepInfo("WR-AC/NC-JMW0003.02");
 		clickOnTab("List");
 		administration.doubleClickOnFirstRow();
@@ -87,23 +87,42 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		//WR-AC/NC-JMW0003.06
 		testStepInfo("WR-AC/NC-JMW0003.06");
 		administration.verifyInputFieldDisabled("Sequence Number");
-		
+
 		//WR-AC/NC-JMW0003.07
 		testStepInfo("WR-AC/NC-JMW0003.07");
 		administration.verifyInputFieldDisabled("Lock Value");
-		
+
 		//WR-AC/NC-JMW0003.08
 		testStepInfo("WR-AC/NC-JMW0003.08");
 		administration.verifyInputFieldDisabled("Locked By");
-		
+
 		//WR-AC/NC-JMW0003.09
 		testStepInfo("WR-AC/NC-JMW0003.09");
 		administration.verifyInputFieldDisabled("Date Locked");
-	
+
 		//WR-AC/NC-JMW0003.10
 		testStepInfo("WR-AC/NC-JMW0003.10");
 		administration.verifyInputFieldDisabled("Module");
-		
+
+		//WR-AC/NC-JMW0003.11
+		testStepInfo("WR-AC/NC-JMW0003.11");
+		administration.verifyInputFieldDisabled("Business Unit");
+
+
+		//WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24
+		testStepInfo("WR-AC/NC-JMW0003.23 & WR-AC/NC-JMW0003.24");
+		clickOnTab("List");
+		String recordLockFirstRow = administration.ClickOnFirstRow();
+		clickOnConfigurationButton("Delete", "pageContent");
+		administration.verifyPopupMessage("Delete Record ?");
+		administration.clickonPopupButton("Delete Record ?", "No");
+		administration.verifyTableContains("Sequence Number", recordLockFirstRow, "recordLockListGridData");
+
+		//WR-AC/NC-JMW0003.12
+		testStepInfo("WR-AC/NC-JMW0003.12");
+		clickOnTab("Record Lock");
+		administration.verifyDivCheckboxEnabled("Lock Status");
+
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
@@ -111,8 +130,6 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 	}
 
 	public void login() {
-
-
 		try {
 			login_logout = new Login_Logout(obj);
 			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
@@ -123,7 +140,6 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
 			e.printStackTrace();
 		}
-
 	}
 
 	public void logout() {

@@ -238,7 +238,7 @@ public class ApplicationKeywords extends GenericKeywords {
 		}
 	}
 
-	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
+	/*public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
 		List<WebElement> tableHeadersXpath;
 		try { 
@@ -254,9 +254,9 @@ public class ApplicationKeywords extends GenericKeywords {
 		scrolltoElement(id, index, columnIndex);
 		rowData = element.getText().trim();
 		if (rowData.equals(expectedResult)) {
-		/*WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
+		WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')][1]//td[1]"));
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
-		*/break;
+		break;
 		} else {
 		index++;
 		}
@@ -268,6 +268,55 @@ public class ApplicationKeywords extends GenericKeywords {
 		break;
 		} else {
 		index++;
+		tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
+
+		}
+		}
+
+
+		}
+
+		} catch (Exception e) {
+		testStepFailed("Retrieving table header index functionality failed. ERROR :" + e.getMessage());
+		e.printStackTrace();
+		}
+		return index;
+		}
+*/
+	
+	
+	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
+		int index = 1;
+		List<WebElement> tableHeadersXpath;
+		try { 
+		String table = "Table#xpath=//div[@id='"+id+"']";
+		int columnIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+		WebElement tableXpath=findWebElement(table);
+		String rowvalue = "Rows#xpath=//tr[contains(@class,'dx-data-row')]//td["+columnIndex+"]";
+		tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
+
+		for (index =1; index<=tableHeadersXpath.size();index++ ) {
+			String iterationRow = "#xpath//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+columnIndex+"]";
+			String rowData = findWebElement(iterationRow).getText().trim();
+		if(rowData.equals("")) {
+		scrolltoGivenData(iterationRow);
+		rowData = findWebElement(iterationRow).getText().trim();
+		if (rowData.equals(expectedResult)) {
+		break;
+		} else {
+		index++;
+		scrolltoGivenData(iterationRow);
+		tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
+		}
+		}
+		else {
+		if (rowData.equals(expectedResult)) {
+		WebElement scrolltoBegining = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-header-row')][1]//td[1]"));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({behavior: 'instant', block: 'start', inline: 'start'});", scrolltoBegining);
+		break;
+		} else {
+		index++;
+		scrolltoGivenData(iterationRow);
 		tableHeadersXpath = findWebElementsFrom(tableXpath, rowvalue);
 
 		}
@@ -296,7 +345,7 @@ public class ApplicationKeywords extends GenericKeywords {
 
 				if(textColumnHeader.equals("")) {
 					String element1 = ""+headerName+" field#xpath=//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]//td["+index+"]";
-					moveToElement(element1);
+					scrolltoGivenData(element1);
 					textColumnHeader = element.getText().trim();
 					if (textColumnHeader.contains(headerName)) {
 

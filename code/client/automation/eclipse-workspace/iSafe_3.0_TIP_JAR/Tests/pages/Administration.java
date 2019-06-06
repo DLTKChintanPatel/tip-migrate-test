@@ -78,11 +78,11 @@ public class Administration extends ApplicationKeywords {
 
 		try {
 			String inputField = "Input field#xpath=//label[text()='" + fieldName + "']/following-sibling::input";
-
+			scrolltoGivenData(inputField);
 			if (isElementDisplayed(inputField)) {
-				testStepPassed(fieldName + " is displayed.");
+				testStepPassed(fieldName + " input field is displayed.");
 			} else {
-				testStepFailed(fieldName + " is not displayed.");
+				testStepFailed(fieldName + " input field is not displayed.");
 			}
 		} catch (Exception e) {
 					e.printStackTrace();
@@ -92,14 +92,14 @@ public class Administration extends ApplicationKeywords {
 	}
 	public void verifycheckboxStateasFalse(String fieldName) {
 		try {
-			String checkBox = "Checkbox#xpath=//span[text()='"+fieldName+"']/../parent::div";
+			String checkBox = fieldName+" Checkbox#xpath=//span[text()='"+fieldName+"']/../parent::div";
 
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equalsIgnoreCase("false")) {
-				testStepPassed(fieldName + "checkbox status "+activeCheckbox);
+				testStepPassed(fieldName + " checkbox status "+activeCheckbox+" as expected");
 			} else {
-				testStepFailed(fieldName + "checkbox status "+activeCheckbox);
+				testStepFailed(fieldName + " checkbox status "+activeCheckbox+". But it default to false ");
 			}
 		} catch (Exception e) {
 			testStepFailed("Failed to verify "+fieldName+" checkbox status");
@@ -114,9 +114,9 @@ public class Administration extends ApplicationKeywords {
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equalsIgnoreCase("false")) {
-				testStepPassed(fieldName + "checkbox status "+activeCheckbox);
+				testStepPassed(fieldName + " checkbox status "+activeCheckbox);
 			} else {
-				testStepFailed(fieldName + "checkbox status "+activeCheckbox);
+				testStepFailed(fieldName + " checkbox status "+activeCheckbox);
 			}
 		} catch (Exception e) {
 			testStepFailed("Failed to verify "+fieldName+" checkbox status");
@@ -1350,8 +1350,8 @@ return actualResult;
 		String actualResult = null;
 		String tablepath = "Table#xpath=//div[@id='" + findFormId + "'] ";
 		try {
-			int coloumnheaderIndex = getTableColumnIndex(tablepath, tableHeader, headerName);
-			int rowIndex = getTableRowIndex(expectedResult);
+			int coloumnheaderIndex = getTableColumnIndexs(findFormId,tablepath, tableHeader, headerName);
+			int rowIndex = getTableRowIndexs(findFormId, tableHeader, headerName, expectedResult);
 			List<WebElement> tableRows = getTableRows(tablepath, tableHeader);
 			if (!tableRows.isEmpty()) {
 				for (WebElement tableRow : tableRows) {
@@ -3749,7 +3749,7 @@ return actualResult;
 
 	public void verifyDivCheckboxisIntermediate(String fieldLabel) {
 		String checkboxStatus = "CheckBox Value Status#xpath=//span[@class='dx-checkbox-text'][text()='" + fieldLabel
-				+ "']/parent::div[contains(class(), 'dx-checkbox')][@aria-checked='mixed']";
+				+ "']/ancestor::div[contains(@class,'dx-checkbox')][@aria-checked='mixed']";
 		try {
 			if (isElementDisplayed(checkboxStatus)) {
 				testStepPassed(fieldLabel + " checkbox is defaulting to intermediate option");
@@ -3834,7 +3834,7 @@ return actualResult;
 				for (int index=1;index<=tableRows.size();index++) {
 					String GridRow = "Grid row#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[" + coloumnheaderIndex + "]";
 					actualResult = findWebElement(GridRow).getText().trim();
-					if (actualResult.equals(expectedResult)) {
+					if (actualResult.equalsIgnoreCase(expectedResult)) {
 						desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
 						clickOnSpecialElement(desiredCell);
 						testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
@@ -3847,7 +3847,7 @@ return actualResult;
 						scrolltoGivenData(GridRow);
 						tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 						actualResult = findWebElement(GridRow).getText().trim();
-						if (actualResult.equals(expectedResult)) {
+						if (actualResult.equalsIgnoreCase(expectedResult)) {
 							desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
 							clickOnSpecialElement(desiredCell);
 							testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
