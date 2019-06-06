@@ -1,4 +1,4 @@
-// LINT_TAG CFCF55D074A0B3A8FA207DD1CB0019266B7EAE9AE482F716F440D6099DFEBC6F
+// LINT_TAG 21E0F61486C066590B37D48B3517B4DC7CF7A0A463D01C9B314964AB1927687A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -128,7 +128,7 @@ class DmEvaluationController extends dmProcessController {
             }
         }
         elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
+        elementToView.ngChangeEventName = "dataUpdated";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -269,7 +269,8 @@ class DmEvaluationController extends dmProcessController {
                 "dmsn":               this.domain.dmData.dmRecord.dmsn,
                 "screenName":         this.name,
             };
-            this.dmEvaluationService.saveCustomElementDataForDM(params).then(data => {
+            this.dataService.saveCustomElementDataForDM(params).then(data => {
+                data = data.data;
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
