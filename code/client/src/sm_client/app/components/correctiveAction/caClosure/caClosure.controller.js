@@ -1,4 +1,4 @@
-// LINT_TAG 5A342104C347F34DE9D90794A45BEAD23ADB3D25E33B34A0508539D9860462A7
+// LINT_TAG 9EAA29234335BA833AA7F597444B7C47A3401CE76F02C57A3D4695115CD37A32
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -519,7 +519,7 @@ class CaClosureController extends CorrectiveActionController {
 
     process () {
         let self = this;
-        let promise1 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
+        let promise1 = this.loadCustomElementsDataForValidation(this.caData.caClosure);
         Promise.all( [ promise1 ] ).then( () => {
             self.saveData().then( () =>{
                 if ( self.validateCaLines() ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 9499A64AD3FE9C24357892965A3853E0103FB3EBC1A9ED27C23492EC9CC29A4
+// LINT_TAG 61FA4123C3BF95221B951C7F123B6A5DAD5D6156FCC3D7A967A86AE8A210EA19
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1163,7 +1163,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     process () {
         this.saveData().then( () => {
-            let promise1 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
+            let promise1 = this.loadCustomElementsDataForValidation(this.caData.calineCaCo);
             Promise.all( [ promise1 ] ).then( () => {
                 if (this.validateRequiredFields()) {
                     this.processToWA();

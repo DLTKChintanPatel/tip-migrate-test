@@ -1,4 +1,4 @@
-// LINT_TAG B437FDC9D60E329A892FDE6600460E2FEA3781A957C3C907A4C96DFE6A80E22A
+// LINT_TAG A216E7F87AF91503B6EE38BB3B69A2799AF3A48C68C07CAA0D8DE6B5893939E8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1093,14 +1093,11 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     process () {
-        let promise1 = this.loadCustomElementsDataForValidation(this.caDiscrepancyData.calineD);
-        Promise.all( [ promise1 ] ).then( () => {
-            if ( this.validateCaFlw() ) {
-                this.saveData().then( () => {
-                    this.processToWCL();
-                } );
-            }
-        });
+        if ( this.validateCaFlw() ) {
+            this.saveData().then( () => {
+                this.processToWCL();
+            } );
+        }
     }
 
     validateCaFlw () {
