@@ -1,4 +1,4 @@
-// LINT_TAG 2CBD1E9C2C98C26277495BBFE6D9B6A06980018DE08BB7E743E8FE4AB381444B
+// LINT_TAG 893B3F58C8F1DBC844D916AF7CFCB001EEBCD040F616A83D0827D11CD1487B1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,15 @@ package com.tiptech.tipqaservices.dto;
 public class ApprovalGroupRequestDTO extends NcBaseDTO {
 
     private String approvalGroup;
+    private String module;
+
+    public String getModule() {
+        return module;
+    }
+
+    public void setModule(String module) {
+        this.module = module;
+    }
 
     public String getApprovalGroup() {
         return approvalGroup;

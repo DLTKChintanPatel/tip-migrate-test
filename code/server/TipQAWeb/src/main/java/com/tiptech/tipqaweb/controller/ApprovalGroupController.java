@@ -1,4 +1,4 @@
-// LINT_TAG 9FF5A13482479E7E85689829B86BAC83498F320A0B0F6082424C96E2FB158708
+// LINT_TAG DB425FA81AB7CF8AB389F2CD7F656666E45076EFF1C192341845C59D4FA8BAD0
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -7,6 +7,8 @@ import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.removeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.service.ApprovalGroupService;
@@ -136,6 +138,22 @@ public class ApprovalGroupController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsOverviewResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ac/checkApprForceLoginId", method = RequestMethod.PUT)
+    public ApprovalGroupResponseDTO checkApprForceLoginId(@RequestBody ApprovalGroupRequestDTO req) {
+        ApprovalGroupResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = approvalGroupService.checkApprForceLoginId(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprovalGroupResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
