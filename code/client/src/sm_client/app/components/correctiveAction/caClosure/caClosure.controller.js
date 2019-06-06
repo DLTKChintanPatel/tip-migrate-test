@@ -1,4 +1,4 @@
-// LINT_TAG 1C82ADC6FEECF326325776BDF31A7E1E73A845EE8085496AAAF74D42AB9A8C0
+// LINT_TAG 17F03D59D5895A4DE07B047D7A11C0D587A464EA372B9F4CB1C7A19A49F44494
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -521,15 +521,13 @@ class CaClosureController extends CorrectiveActionController {
 
     process () {
         let self = this;
-        let promise1 = this.loadCustomElementsDataForValidation(this.caData.caClosure);
-        Promise.all( [ promise1 ] ).then( () => {
-            self.saveData().then( () =>{
+        self.saveData().then( () =>{
+            let promise1 = self.loadCustomElementsDataForValidation(self.caData.caClosure);
+            Promise.all( [ promise1 ] ).then( () => {
                 if ( self.validateCaLines() ) {
                     self.processToCLS();
                 }
-            } );
-        }, () => {
-            deferred.reject( "nclines not valid" );
+            });
         } );
     }
 
