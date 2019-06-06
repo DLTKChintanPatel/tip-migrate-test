@@ -1,4 +1,4 @@
-// LINT_TAG B0CAE9DA579A12C0385DDE897CC796071771346332DB13594AFF95C68D7DF18
+// LINT_TAG 927B311658CD94C627D09F57DDF39483B220E052B8CD30AB0F132A2EF25DEBE6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1688,102 +1688,61 @@ public class CorrectiveActionService extends BaseDAO {
                     if (correctObj.getDateResponseReceived() == null) {
                         correctObj.setDateResponseReceived(dateUtils.getCurrentDBDate());
                     }
-                    if (correctiveActionDAO.getCaApprovals(req.getCasn(), req.getBusinessUnit()).isEmpty()) {
-                        List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(), req.getLocateCode(), req.getEnableApprovalByLocateCode(), businessUnitList);
-                        if (approvalGroups.isEmpty() && req.getIsInternalUser() && "F".equals(caTypeObj.getAutoAssignAuthorWa()) && !req.getIsCreateApprovalGroup()) {
-                            response.setIsCreateApprovalGroup(true);
-                            return response;
-                        }
-                        for (int i = 0; i < approvalGroups.size(); i++) {
-                            //Reassign to fist approval group in list
-                            if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
-                            } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
-                            } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
-                                //Send parallel emails to all approval rows id enabled
-                                List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(null, EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
-                                if (loginIdsToNotify != null) {
-                                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
-                                    while (loginIdsToNotifyIter.hasNext()) {
-                                        createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit());
-                                    }
+                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(), req.getLocateCode(), req.getEnableApprovalByLocateCode(), businessUnitList);
+                    if (approvalGroups.isEmpty() && req.getIsInternalUser() && "F".equals(caTypeObj.getAutoAssignAuthorWa()) && !req.getIsCreateApprovalGroup()) {
+                        response.setIsCreateApprovalGroup(true);
+                        return response;
+                    }
+                    for (int i = 0; i < approvalGroups.size(); i++) {
+                        //Reassign to fist approval group in list
+                        if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
+                        } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
+                        } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
+                            //Send parallel emails to all approval rows id enabled
+                            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                            Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(null, EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
+                            if (loginIdsToNotify != null) {
+                                Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                                while (loginIdsToNotifyIter.hasNext()) {
+                                    createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit());
                                 }
                             }
-                            CaAppr caAppr = new CaAppr();
-                            caAppr.setCasn(req.getCasn());
-                            caAppr.setPresp(approvalGroups.get(i).getGroupId());
-                            caAppr.setRevision(correctObj.getCaRev());
-                            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                            caAppr.setAsmntOrder(new Long(0));
-                            correctiveActionDAO.saveCaAppr(caAppr);
                         }
-                        if (approvalGroups.isEmpty()) {
-                            CaAppr caAppr = new CaAppr();
-                            caAppr.setCasn(req.getCasn());
+                        CaAppr caAppr = new CaAppr();
+                        caAppr.setCasn(req.getCasn());
+                        caAppr.setPresp(approvalGroups.get(i).getGroupId());
+                        caAppr.setRevision(correctObj.getCaRev());
+                        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                        caAppr.setAsmntOrder(new Long(0));
+                        correctiveActionDAO.saveCaAppr(caAppr);
+                    }
+                    if (approvalGroups.isEmpty()) {
+                        CaAppr caAppr = new CaAppr();
+                        caAppr.setCasn(req.getCasn());
+                        if (req.getIsCreateApprovalGroup()) {
+                            caAppr.setPresp(req.getGroupId());
+                        } else {
+                            caAppr.setPresp(correctObj.getCaInspector());
+                        }
+                        caAppr.setRevision(correctObj.getCaRev());
+                        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                        caAppr.setAsmntOrder(new Long(0));
+                        correctiveActionDAO.saveCaAppr(caAppr);
+                        String assignedTo = null;
+                        if ("T".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                            assignedTo = correctObj.getCaInspector();
+                        } else {
+                            //If auto assign is off, reassign to selected login id, else assign to author
                             if (req.getIsCreateApprovalGroup()) {
-                                caAppr.setPresp(req.getGroupId());
+                                assignedTo = req.getGroupId();
                             } else {
-                                caAppr.setPresp(correctObj.getCaInspector());
-                            }
-                            caAppr.setRevision(correctObj.getCaRev());
-                            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                            caAppr.setAsmntOrder(new Long(0));
-                            correctiveActionDAO.saveCaAppr(caAppr);
-                            String assignedTo = null;
-                            if ("T".equals(caTypeObj.getAutoAssignAuthorWa())) {
+                                //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
                                 assignedTo = correctObj.getCaInspector();
-                            } else {
-                                //If auto assign is off, reassign to selected login id, else assign to author
-                                if (req.getIsCreateApprovalGroup()) {
-                                    assignedTo = req.getGroupId();
-                                } else {
-                                    //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
-                                    assignedTo = correctObj.getCaInspector();
-                                }
-                            }
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
-                        }
-                    } else {
-                        List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(), req.getLocateCode(), req.getEnableApprovalByLocateCode(), businessUnitList);
-                        if (approvalGroups.isEmpty() && req.getIsInternalUser() && "F".equals(caTypeObj.getAutoAssignAuthorWa()) && !req.getIsCreateApprovalGroup()) {
-                            response.setIsCreateApprovalGroup(true);
-                            return response;
-                        }
-                        for (int i = 0; i < approvalGroups.size(); i++) {
-                            //Reassign to fist approval group in list
-                            if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
-                            } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
-                            } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
-                                //Send parallel emails to all approval rows id enabled
-                                List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(null, EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
-                                if (loginIdsToNotify != null) {
-                                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
-                                    while (loginIdsToNotifyIter.hasNext()) {
-                                        createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit());
-                                    }
-                                }
                             }
                         }
-                        if (approvalGroups.isEmpty()) {
-                            String assignedTo = null;
-                            if ("T".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                                assignedTo = correctObj.getCaInspector();
-                            } else {
-                                //If auto assign is off, reassign to selected login id, else assign to author
-                                if (req.getIsCreateApprovalGroup()) {
-                                    assignedTo = req.getGroupId();
-                                } else {
-                                    //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
-                                    assignedTo = correctObj.getCaInspector();
-                                }
-                            }
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
-                        }
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
                     }
                 } else {
                     response.setMessage(baseObj.getMessage());
