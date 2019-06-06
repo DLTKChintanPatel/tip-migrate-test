@@ -1,4 +1,4 @@
-// LINT_TAG 61FA4123C3BF95221B951C7F123B6A5DAD5D6156FCC3D7A967A86AE8A210EA19
+// LINT_TAG 19ECFDF5FA7141465C85CAF7081DAD4CB21F77EC45FAC2808771928D7C51C6AA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1185,7 +1185,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     validateRequiredFields () {
         this.warningMessage = '';
         this.savedDataWarningMsgs = [];
-
+        let self = this;
         for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
             if ( !this.caData.calineCaCo[i].causeCode ) {
                 let message = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
@@ -1234,7 +1234,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 message = message.replace( "%1%", this.vari[0][this.lookUpUIElementById.preventiveActionDescription.displayLabelID] );
                 this.addWarningMessageToList(message);
             }
-            let self = this;
             this.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
@@ -1273,6 +1272,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         if ( this.warningMessage ) {
             this.displayErrorMessage(this.warningMessage);
+            self.cascope.$apply(function () {
+                self.warningMessage = self.warningMessage + "";
+            });
             return false;
         }
 

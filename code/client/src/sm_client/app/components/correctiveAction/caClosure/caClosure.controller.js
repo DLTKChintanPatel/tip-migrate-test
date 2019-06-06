@@ -1,4 +1,4 @@
-// LINT_TAG 9EAA29234335BA833AA7F597444B7C47A3401CE76F02C57A3D4695115CD37A32
+// LINT_TAG 9D9166349EB3A5D8447D0F2052BD5F7DC0B395682FF94D203E819405C7AB4D0F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -533,11 +533,11 @@ class CaClosureController extends CorrectiveActionController {
 
     validateCaLines () {
         this.warningMessage = '';
+        let self = this;
         for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
             if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
             }
-            let self = this;
             this.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
@@ -557,6 +557,9 @@ class CaClosureController extends CorrectiveActionController {
         }
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaClo' ).modal( 'show' );
+            self.cascope.$apply(function () {
+                self.warningMessage = self.warningMessage + "";
+            });
             return false;
         }
         return true;
@@ -816,6 +819,11 @@ class CaClosureController extends CorrectiveActionController {
                 break;
         }
         return doLogout;
+    }
+
+    dataModified () {
+        this.userAcceptedClientWarnings = false;
+        this.domain.setIsCaUpdating( true );
     }
 
     openZoomMemoForm ( element ) {

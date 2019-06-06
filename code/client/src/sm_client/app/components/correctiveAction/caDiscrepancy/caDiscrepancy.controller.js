@@ -1,4 +1,4 @@
-// LINT_TAG 28C238F5DAD6D3DED5B22D4C60D3DECA89A9F4059AB63DD7EA10C1F11096AEA7
+// LINT_TAG F1BB96897F2BF743AC23CD9295E174B3DDF53A456F84838976543022A8AF9723
 
 'use strict';
 import $log from 'hlog';
@@ -1430,6 +1430,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                         this.acceptedDescFailLetterList = [];
                         self.processToWCA();
                     }
+                    deferred.resolve([]);
                 });
             } else
                 deferred.resolve([]);
@@ -1438,6 +1439,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     validateCaLines () {
+        let self = this;
         this.warningMessage = '';
         this.warningYesNoMessage = "";
         let caType = this.caData.caTypes;
@@ -1468,7 +1470,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.warningYesNoMessage = this.warningYesNoMessage.replace("%1%", this.caDiscrepancyData.calineD[i].caLetter);
                 this.descValidFailedLetter = this.caDiscrepancyData.calineD[i].caLetter;
             }
-            let self = this;
             this.validData = true;
             /* Custom Element validation starts */
             //Include all view except adminDrawerView
@@ -1498,6 +1499,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaDis' ).modal( 'show' );
+            self.cascope.$apply(function () {
+                self.warningMessage = self.warningMessage + "";
+            });
             return false;
         } else if (this.warningYesNoMessage) {
             angular.element( '#warningMessCaDisYesNo' ).modal( 'show' );

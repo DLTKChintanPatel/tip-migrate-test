@@ -1,4 +1,4 @@
-// LINT_TAG DD587D3F7D74D662D2114CCB807FB579B0035E3D319472E0F77445DCC9316829
+// LINT_TAG 933B5D3F5581BB4D540EB5DD29EA5DCF87E0B7D682BCF8B83A690845BD5B6A55
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1130,6 +1130,9 @@ class CaFollowUpController extends CorrectiveActionController {
 
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
+            self.cascope.$apply(function () {
+                self.warningMessage = self.warningMessage + "";
+            });
             return false;
         }
         return true;
