@@ -1,4 +1,4 @@
-// LINT_TAG C175AB106765C5D0239C8357A65B69371DD730DA2C5B2B8FA948E11E45205C85
+// LINT_TAG EB23FD139EBA826B51419BF35CFC2CBD548362FED7EC0043EBB9534927D60911
 'use strict';
 import $log from 'hlog';
 
@@ -25,17 +25,17 @@ class DmProcessDomain {
         this.sessionVariables = null;
 
         this.dmData = {
-            dmRecord: null,
-            approvals: {},
-            childDocs: {},
-            customers: {},
-            suppliers: {}, 
-            items: {}, 
-            released: null, 
-            releasedList: {},
-            history: {},
-            keyword: {}
-        }
+            "dmRecord":     {},
+            "approvals":    {},
+            "childDocs":    {},
+            "customers":    {},
+            "suppliers":    {},
+            "items":        {},
+            "released":     null,
+            "releasedList": {},
+            "history":      {},
+            "keyword":      {}
+        };
 
         this.copyDmData = null;
     }
@@ -53,60 +53,60 @@ class DmProcessDomain {
     setDefaults(userData, dmType, filename) {
         this.clearDmData();
         this.dmData.dmRecord = {
-            "allowViewFromPortal": "F",
-            "alwEditPeriodicReviewC": "F",
-            "alwReleaseSecdOnly": "F",
-            "attachGrpAppr": 0,
-            "attachGrpEval": 0,
-            "attachGrpRel": 0,
-            "businessUnit": userData.businessUnit,
-            "detailTaskPlanReq": "F",
-            "dmrsn": 0,
-            "dmrsnSecondary": 0,
-            "dmsn": "",
-            "dmDocumentPk": 0,
-            "docLinkActive": "F",
-            "docRev": dmType.docRev,
-            "docSuperseded": "F",
-            "docTitle": dmType.docTitle,
-            "filename": filename,
+            "allowViewFromPortal":         "F",
+            "alwEditPeriodicReviewC":      "F",
+            "alwReleaseSecdOnly":          "F",
+            "attachGrpAppr":               0,
+            "attachGrpEval":               0,
+            "attachGrpRel":                0,
+            "businessUnit":                userData.businessUnit,
+            "detailTaskPlanReq":           "F",
+            "dmrsn":                       0,
+            "dmrsnSecondary":              0,
+            "dmsn":                        "",
+            "dmDocumentPk":                0,
+            "docLinkActive":               "F",
+            "docRev":                      dmType.docRev,
+            "docSuperseded":               "F",
+            "docTitle":                    dmType.docTitle,
+            "filename":                    filename,
             "isApprovalAttachmentRevised": "F",
-            "isApprovalTextRevised": "F",
-            "isFillInTemplate": "F",
-            "isVerified": "F",
-            "parentDocument": "F",
-            "revision": 1,
-            "revSupersedesPreRev": "F",
-            "statusSecondary": "F",
-            "taskPlanReadyToExecute": "F",
-            "dmStatus": "WE",
-            "dmTypeCode": dmType.type.dmTypeCode,
-            "documentRevision": dmType.documentRevision,
-            "whoResp": userData.loginId,
-            "factoryCode": dmType.factoryCode ? dmType.factoryCode : null,
-            "programCode": dmType.programCode ? dmType.programCode : null,
-            "location": dmType.location ? dmType.location : null,
-            "dmDocumentToKeywordList": []
-        }
-        if(dmType.type.autoAssignDocAuthor === "T"){
+            "isApprovalTextRevised":       "F",
+            "isFillInTemplate":            "F",
+            "isVerified":                  "F",
+            "parentDocument":              "F",
+            "revision":                    1,
+            "revSupersedesPreRev":         "F",
+            "statusSecondary":             "F",
+            "taskPlanReadyToExecute":      "F",
+            "dmStatus":                    "WE",
+            "dmTypeCode":                  dmType.type.dmTypeCode,
+            "documentRevision":            dmType.documentRevision,
+            "whoResp":                     userData.loginId,
+            "factoryCode":                 dmType.factoryCode ? dmType.factoryCode : null,
+            "programCode":                 dmType.programCode ? dmType.programCode : null,
+            "location":                    dmType.location ? dmType.location : null,
+            "dmDocumentToKeywordList":     []
+        };
+        if (dmType.type.autoAssignDocAuthor === "T") {
             this.dmData.dmRecord.docAuthor = userData.loginId;
         }
-        this.dmData.dmRecord.whoModified = userData.loginId; 
-        if(!dmType.type.autoAssignDocOwner){
+        this.dmData.dmRecord.whoModified = userData.loginId;
+        if (!dmType.type.autoAssignDocOwner) {
             this.dmData.dmRecord.owner = dmType.type.autoAssignDocOwner;
         }
-        if(dmType.type.autoFillTitle === "T"){
+        if (dmType.type.autoFillTitle === "T") {
             this.dmData.dmRecord.docTitle = filename;
         }
         this.dmData.dmType = dmType.type;
-        if(dmType.type.autoLinkDoc != "O"){
-            if(dmType.type.autoLinkDoc === "A"){
+        if (dmType.type.autoLinkDoc != "O") {
+            if (dmType.type.autoLinkDoc === "A") {
                 this.dmData.dmRecord.docLinkFrom = "AM";
-                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn
-            } else if(dmType.type.autoLinkDoc === "R"){
+                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn;
+            } else if (dmType.type.autoLinkDoc === "R") {
                 this.dmData.dmRecord.docLinkFrom = "RI";
-                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn
-            } else if(dmType.type.autoLinkDoc === "P"){
+                this.dmData.dmRecord.docLinkSn = dmType.docLinkSn;
+            } else if (dmType.type.autoLinkDoc === "P") {
                 this.dmData.dmRecord.poNumber = "PO";
                 this.dmData.dmRecord.poNumber = dmType.poNumber;
                 this.dmData.dmRecord.poLine = dmType.poLine;
@@ -123,45 +123,41 @@ class DmProcessDomain {
         this.clearMemoText();
     }
 
-    clearDmData(){
+    clearDmData() {
         this.dmData = {
-            dmRecord: null,
-            approvals: {},
-            childDocs: {},
-            customers: {},
-            suppliers: {}, 
-            items: {}, 
-            released: null, 
-            releasedList: {},
-            history: {},
-            keyword: {},
-        }
+            "dmRecord":     null,
+            "approvals":    {},
+            "childDocs":    {},
+            "customers":    {},
+            "suppliers":    {},
+            "items":        {},
+            "released":     null,
+            "releasedList": {},
+            "history":      {},
+            "keyword":      {},
+        };
     }
 
-    setDmData(data){
+    setDmData(data) {
         this.dmData = data;
         this.copyDmData = angular.copy(data);
     }
 
     //for when only certain screens are updated and not all data is returned
-    makeDmCopy(){
+    makeDmCopy() {
         this.copyDmData = angular.copy(this.dmData);
     }
 
-    resetDmData(){
+    resetDmData() {
         this.clearDmData();
-        if(this.copyDmData){
+        if (this.copyDmData) {
             let data = angular.copy(this.copyDmData);
             this.setDmData(data);
-        } 
+        }
     }
 
     setPwadmin(pwadmin) {
         this.pwAdmin = pwadmin;
-    }
-
-    setProcessEnabled(status) {
-        this.isProcessEnable = status;
     }
 
     getPwadmin() {
@@ -233,19 +229,19 @@ class DmProcessDomain {
         this.reassignEnabled = reassignEnabled;
     }
 
-    setSessionVariables(data){
+    setSessionVariables(data) {
         this.sessionVariables = data;
     }
 
-    getSessionVariables(){
+    getSessionVariables() {
         return this.sessionVariables;
     }
 
-    setScreenViewOnly(data){
+    setScreenViewOnly(data) {
         this.screenViewOnly = data;
     }
 
-    getScreenViewOnly(){
+    getScreenViewOnly() {
         return this.screenViewOnly;
     }
 
