@@ -1,4 +1,4 @@
-// LINT_TAG C22C09E5F0A03874BFCFBA5E425018D6C205A12D7E664DAA460F77BA0579698B
+// LINT_TAG FCB5118701ED0DBB280ACB268FEAB51E64DE036A099168987B948FA13748D174
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -109,10 +110,10 @@ public class CaTypeService {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaType> caTypeList = new ArrayList<>();
-        if(!request.isUseRisk()) {
+        if(isNullorEmpty(request.getUseRisk())) {
             caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList);
         } else {
-            caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList);
+            caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk());
         }
         response.setCaTypeList(caTypeList);
         return response;

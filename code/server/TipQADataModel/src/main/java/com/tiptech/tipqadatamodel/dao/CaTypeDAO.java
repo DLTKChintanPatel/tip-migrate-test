@@ -1,4 +1,4 @@
-// LINT_TAG 49856893081D83ABE5CAED3DA96B5629BA3135938BF930F61A03CB9FEB140361
+// LINT_TAG ABD653E794D08F4E42E292DA92F7BD26FC7A3552E0EB5E14B2C0868928BC185D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,14 +145,14 @@ public class CaTypeDAO {
         return response;
     }
     
-    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList) {
+    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         if(!isNullorEmpty(type)) {
             ca.add(Restrictions.like("type", type));
         }
-        ca.add(Restrictions.eq("useRiskAssessment", "T"));
+        ca.add(Restrictions.eq("useRiskAssessment", riskAssesment));
         List<CaType> caTypes = (List<CaType>)ca.list();
         List<CaType> response = new ArrayList<>();
         if(caTypes != null && !caTypes.isEmpty()) {
