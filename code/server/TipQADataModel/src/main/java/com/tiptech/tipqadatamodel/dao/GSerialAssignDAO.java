@@ -1,4 +1,4 @@
-// LINT_TAG 2FD8C977A987B578FF087A666F0EFDAC991F2FAA51A3A8EBE653DBA4C311A491
+// LINT_TAG 5E15FE8019AA4926CAF70A5D64B396F84E00900178F96C42554F79D6CA47FB17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -961,7 +961,6 @@ public class GSerialAssignDAO {
                     "         SN_TRANS_HIST.OPDATETIME \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("loginId", loginId);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(serialnum)){
             query.setParameter("serialnum", serialnum);
