@@ -1,4 +1,4 @@
-// LINT_TAG 9D9166349EB3A5D8447D0F2052BD5F7DC0B395682FF94D203E819405C7AB4D0F
+// LINT_TAG 1C82ADC6FEECF326325776BDF31A7E1E73A845EE8085496AAAF74D42AB9A8C0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -355,6 +355,8 @@ class CaClosureController extends CorrectiveActionController {
                         angular.element( '#warningMessCaClo' ).modal( 'show' );
                     } else {
                         this.caData.caClosure = data.calineClsList;
+                        this.domain.setIsCaCreating(false);
+                        this.domain.setIsCaUpdating(false);
                     }
                 } );
         }
@@ -591,6 +593,8 @@ class CaClosureController extends CorrectiveActionController {
                 this.caData.caResults = data.caRecord;
                 this.caRecord = data.caRecord;
                 this.setScreenViewOnly();
+                this.domain.setIsCaCreating(false);
+                this.domain.setIsCaUpdating(false);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
                 if (this.domain.getCaReturnState()) {
                     super.returnToParent();
