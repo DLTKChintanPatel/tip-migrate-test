@@ -593,6 +593,8 @@ class CaClosureController extends CorrectiveActionController {
                 this.setScreenViewOnly();
                 this.domain.setIsCaCreating(false);
                 this.domain.setIsCaUpdating(false);
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
                 if (this.domain.getCaReturnState()) {
                     super.returnToParent();
