@@ -1,4 +1,4 @@
-// LINT_TAG 83B964ED6E5FAFDBE9C49B83524C499D6FD6596908C622C1DB9086EF4978E204
+// LINT_TAG A2D2349FF5756D64D556FD00F1C7C2B341382974F26EFFB694415A43FF8E1EA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,7 +142,7 @@ public class CustomElementDAO extends BaseDAO {
     
     public AmCustomData getAlreadyAmSavedDataForElement(long elementId, long amsn, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(ChCustomData.class);
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(AmCustomData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("amsn", amsn));
@@ -161,7 +161,7 @@ public class CustomElementDAO extends BaseDAO {
     
     public DmCustomData getAlreadyDmSavedDataForElement(long elementId, long dmsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(ChCustomData.class);
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(DmCustomData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("dmsn", dmsn));
@@ -239,12 +239,12 @@ public class CustomElementDAO extends BaseDAO {
         }
         maxRevisionQuery.setProjection(proj);
 
-        Criteria cr = session.createCriteria(ChCustomData.class);
+        Criteria cr = session.createCriteria(CaCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
-        cr.add(Restrictions.eq("chsn", casn));
+        cr.add(Restrictions.eq("casn", casn));
         cr.add(Restrictions.eq("screenName", screenName));
         if(!StringHelper.isNullorEmpty(caLetter)) {
-            cr.add(Restrictions.eq("chLetter", caLetter));
+            cr.add(Restrictions.eq("caLetter", caLetter));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
