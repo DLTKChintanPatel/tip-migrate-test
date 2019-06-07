@@ -1,4 +1,4 @@
-// LINT_TAG B84456AD1D0A70AB168A155EEB5DB2FBA34252C252EA51548DDFAA829E7F2635
+// LINT_TAG 3EACC1F62D88ACDF8542045D6F62E4A9506797E4B0B78BD16DC471319FBD7A40
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1786,9 +1786,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveConfiguration() {
-        let type = this.domain.dmData.dmType.dmTypeCode;
-        this.updateRecordsToElementsRelation();
-        this.saveUILayout(type);
+        if (this.domain.dmData.dmType && !isNullOrEmpty(this.domain.dmData.dmType.dmTypePk)) {
+            let type = this.domain.dmData.dmType.dmTypeCode;
+            this.updateRecordsToElementsRelation();
+            this.saveUILayout(type);
+        }
     }
 
     displayErrorMessage(message) {
