@@ -1,4 +1,4 @@
-// LINT_TAG 97FE521DF39F888D98589413A9CB1B342F952A6E6F824F492F05BE0AB970E934
+// LINT_TAG F1813B064A06DA5FA0BD87D1D9F8CB67C33CC35C15E1278BDC5DBED0CA6344B2
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -287,7 +287,7 @@ public final class EnumTypes {
         QATOINFOR ("QATOINFOR"),
         QAVALIDATION ("QAVALIDATION"),    //Infor To QA
         QATRANSACTION ("QATRANSACTION"),  //QA To Infor
-        ORACETOQA ("ORACLETOQA"),
+        ORACLETOQA ("ORACLETOQA"),
         QATOORACLE ("QATOORACLE"),
         SAPTOQA ("SAPTPQA"),
         QATOSAP ("QATOSAP"),
@@ -366,15 +366,85 @@ public final class EnumTypes {
     };
     
     public static enum BACKGROUND_AGENT_LOG_LEVEL {
-        FATAL (1),
-        EXCEPTION (2),
-        ERROR (3),
-        WARNING (4),
-        DETAIL (5),
-        DEBUG (6);
+        FATAL (0),
+        EXCEPTION (1),
+        ERROR (2),
+        WARNING (3),
+        DETAIL (4),
+        DEBUG (5);
 
         private final int value;
+
         private BACKGROUND_AGENT_LOG_LEVEL(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_LOG_OPTION {
+        ERROR ("Errors"),
+        WARNING ("Warnings"),
+        DETAIL ("Detailed"),
+        DEBUG ("All Msgs");
+
+        private final String value;
+
+        private static final Map<String, BACKGROUND_AGENT_LOG_OPTION> ENUM_MAP;
+
+        private BACKGROUND_AGENT_LOG_OPTION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+        static {
+            Map<String, BACKGROUND_AGENT_LOG_OPTION> map = new ConcurrentHashMap<String, BACKGROUND_AGENT_LOG_OPTION>();
+            for (BACKGROUND_AGENT_LOG_OPTION instance : BACKGROUND_AGENT_LOG_OPTION.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT_LOG_OPTION getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+
+        public int getIntValue() {
+            int response = 6;  //DEBUG
+            switch (value) {
+                case "Errors":
+                    response = 3;
+                    break;
+                case "Warnings":
+                    response = 4;
+                    break;
+                case "Detailed":
+                    response = 5;
+                    break;
+                case "All Msgs":
+                    response = 6;
+                    break;
+                default:
+                    response = -1;
+                    break;
+            }
+            return response;
+        }
+    };
+    
+    public static enum AGENT_STAT {
+        SUCCESS (0),
+        WARNING (1),
+        FAILURE (2);
+
+        private final int value;
+
+        private AGENT_STAT(int value) {
             this.value = value;
         }
 

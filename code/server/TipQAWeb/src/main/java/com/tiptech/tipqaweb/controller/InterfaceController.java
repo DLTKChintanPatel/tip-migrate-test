@@ -1,4 +1,4 @@
-// LINT_TAG 181E59337BCE2754DE4C1D6CB706C5B457B9D927A104F846B598B71E6962741
+// LINT_TAG 590EBD910F763716E03CAFD92764B3FD158233966F59029FDF7175047ABC1114
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
@@ -55,6 +56,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceToTipQaService interfaceToTipQaService;
+
+    @Autowired
+    private AgentLog agentLog;
 
 //    @Autowired
 //    ProcessAgentService processAgentService;
@@ -221,7 +225,7 @@ public class InterfaceController {
         AgentLogListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = interfaceService.getAgentLog(request.getBusinessUnit(), request.getServiceType(), request.getProcessType(), request.getAgentType());
+                response = agentLog.getAgentLog(request.getBusinessUnit(), request.getServiceType(), request.getProcessType(), request.getAgentType());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -238,7 +242,7 @@ public class InterfaceController {
         long logId = 0L;
         try {
             if (request != null && request.validate()) {
-                logId = interfaceService.pushAgentLog(request, false);
+                logId = agentLog.pushAgentLog(request, false);
                 if (logId > 0L) {
                     response.setMessage("Log posted: " + logId);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -260,7 +264,7 @@ public class InterfaceController {
         long logId = 0L;
         try {
             if (request != null && request.validate()) {
-                logId = interfaceService.pushAgentLog(request, true);
+                logId = agentLog.pushAgentLog(request, true);
                 if (logId > 0L) {
                     response.setMessage("Log posted: " + logId);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

@@ -1,4 +1,4 @@
-// LINT_TAG 72407D392D91C4230CD19B7B95137D876FDDFA91E6FA19D640D740B7D898FFF2
+// LINT_TAG 8BF3D41F939E91F4EE1ACFD1B8998EE21EE40DAFCCA3170D3FBDCE8F91381ED5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.sql.SQLException;
 import java.util.Objects;
 import java.util.Properties;
 import org.apache.logging.log4j.LogManager;
@@ -39,7 +40,7 @@ public final class HostConnectionUtils {
      *  Oracle EBS + R12.2.5
      *  Probably, we should create a list or a map of ConnectionFactories
      */
-    public static Boolean generateConnectionFactory(String url, String schemaName, String schemaPassword) {
+    public static Boolean generateConnectionFactory(String url, String schemaName, String schemaPassword) throws SQLException {
         Boolean response = false;
         if (Objects.isNull(sessionFactoryORA)) {
             try {
@@ -58,16 +59,24 @@ public final class HostConnectionUtils {
                     response = true;
                 }
             }
-            catch (Throwable th) {
-                System.err.println("Oracle EBS SessionFactory creation failed" + th);
-                throw new ExceptionInInitializerError(th);
+            catch (Exception e) {
+                System.err.println("Oracle EBS SessionFactory creation failed: " + e.getMessage());
+//                agentLog.pushAgentLog(EnumTypes.MRP_TYPE.ORACLE.getValue(), 
+//                        EnumTypes.INTERFACE_TYPE.ORACETOQA.getValue(), 
+//                        "???", 
+//                        schemaName,
+//                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.FATAL.getValue(), 
+//                        "Oracle EBS SessionFactory creation failed: " + e.getMessage());
+                //throw new ExceptionInInitializerError(th);
             }
         }
         return response;
     }
 
     public static void destroyConnectionFactory() throws HibernateException {
-        sessionFactoryORA.close();
+        if (!Objects.isNull(sessionFactoryORA)) {
+            sessionFactoryORA.close();
+        }
     }
     
     

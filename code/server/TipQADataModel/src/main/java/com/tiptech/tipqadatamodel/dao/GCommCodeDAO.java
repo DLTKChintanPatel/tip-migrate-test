@@ -1,4 +1,4 @@
-// LINT_TAG E3DFADCB0C9416D137CD66C66823A97D74B2DFE47C85FBBA42F7DDB624939959
+// LINT_TAG 4B2B5319A2042902A59CCC2F4BF16F05C6F77AF78E7911053B96EEF583C57C60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,14 +16,6 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-/*
-import java.lang.annotation.Annotation;
-import javax.persistence.ColumnResult;
-import javax.persistence.ConstructorResult;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.SqlResultSetMapping;*/
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -97,22 +89,6 @@ public class GCommCodeDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GCommCode commCodes = (GCommCode) cr.uniqueResult();   
         return commCodes;
-    }
-    
-    public GCommCode getCommodityCode(String businessUnit, String commodityCode){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCommCode.class);
-        cr.add(Restrictions.eq("commRefNum", commodityCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GCommCode commCode = (GCommCode) cr.uniqueResult();   
-        if (Objects.isNull(commCode)) {
-            commCode = new GCommCode();
-            commCode.setCommRefNum(commodityCode);
-            commCode.setBusinessUnit(businessUnit);
-            commCode.setRStatus("A");
-            commCode.setOpportunityCount(1);
-        }
-        return commCode;
     }
     
     public List<CommCodeLoginIdRelationDTO> getCommodityCodeToLoginIdRelationRecords(

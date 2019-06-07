@@ -1,4 +1,4 @@
-// LINT_TAG 60F221508A7946D5D2085892C8909E909EDEA668341BDAA2710D07C8670108FF
+// LINT_TAG 680F119098C0E335BC1E9CC35BF6DA8083E73746CB0DCC1B8EC8E0335C99F84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,14 +47,14 @@ public class ProcessHostAgentThreadSchedule implements Runnable {
         String debugStr = "Thread: " + Thread.currentThread().getName();
         
         if (!Objects.isNull(this.agentInfo)) {
-            debugStr = debugStr.concat(String.format(" - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
+            debugStr = debugStr.concat(String.format(" - Host - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
         }
         
         logger.debug(debugStr);  
 
         try {
-            if (!Objects.isNull(agentRequest) && (!Objects.isNull(agentInfo))
-                && EnumTypes.INTERFACE_TYPE.ORACETOQA.equals(agentInfo.getInterfaceType())) {
+            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)
+                && EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue().equals(agentInfo.getInterfaceType())) {
                     interfaceOracleToTipQaService.processAgent(agentRequest, agentInfo);
                     //((InterfaceOracleToTipQaService)backgroundServiceIntfc).processAgent(agentRequest, agentInfo);
             }

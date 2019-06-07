@@ -1,4 +1,4 @@
-// LINT_TAG AB1FA8A2AAAFF92B83A6C9BE2147E92770B0BE69B5D30BB019FE56BDBF58F396
+// LINT_TAG 43C7F9EF4D59FB64A495E1D74B814787F4B96654CB36C0DF77B7F5CB2C3029CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -42,14 +43,14 @@ public class AgentLogDTO extends BaseDTO {
         this.agentType = agentType;
         this.businessUnit = businessUnit;
         this.logLevel = logLevel;
-        this.logTrace = logTrace;
+        this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
     }
 
     /* Only Detail */
     public AgentLogDTO(long logId, int logLevel, String logTrace) {
         this.logId = logId;
         this.logLevel = logLevel;
-        this.logTrace = logTrace;
+        this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
     }
     
     public AgentLogDTO(Object[] queryResult) throws SQLException, IOException {
@@ -60,7 +61,8 @@ public class AgentLogDTO extends BaseDTO {
         this.businessUnit = (String)queryResult[4];
         this.logDate = (Date)queryResult[5];
         this.logLevel = ((BigDecimal)queryResult[6]).intValue();
-        this.logTrace = (String)queryResult[7];
+        String lTrace = (String)queryResult[7];
+        this.logTrace = (!StringHelper.isNullorEmpty(lTrace) && (lTrace.length() > 255)) ? lTrace.substring(0, 254) : lTrace;
     }
 
     public long getLogId() {

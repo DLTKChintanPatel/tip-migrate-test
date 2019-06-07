@@ -1,4 +1,4 @@
-// LINT_TAG F3E1545B445200BCA7480E8CC0922B3976090A407E7952516532B28FA8DD9625
+// LINT_TAG 6FAA8FDA1DF534E555D27F85E9C657CBAA4E00C3A4A213C8C622C37A2F3B191E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,6 +32,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     //@Autowired
     //HostConnectionUtils hostConnectionUtils;
     
+    @Autowired
+    private AgentLog agentLog;
+
     @Autowired
     private InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
 
@@ -86,10 +90,15 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
+        long logId = 0L;
         try {
-            response = interfaceOracleToTipQaDAO.processAgentCommodity(businessUnit, agentInfo);
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface to staging");
         }    
         catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentCommodity Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         
