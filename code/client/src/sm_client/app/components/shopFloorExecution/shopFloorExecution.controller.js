@@ -1,4 +1,4 @@
-// LINT_TAG EA463FD16EB5F696D13F808888C45EA01C0A891914B425A1910CA9397CBE04B6
+// LINT_TAG 867CB71A7FE4354A730566E113E1459361BF1488EF4038EA754C01FC647FF6CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1402,7 +1402,6 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element("#warningModalParent").modal("show");
                 } else {
                     angular.element("#serialNumbersModal").modal("show");
-
                     if (data.data.assignedSerialNumberList) {
                         this.serialNumbersGridData = data.data.assignedSerialNumberList;
                     }
@@ -1477,9 +1476,15 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'serialNum',
-                "caption":   lang.ASSIGNED_SERIAL_NUMBERS
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang.ASSIGNED_SERIAL_NUMBERS,
+                "cellTemplate": function (container, options) {
+                    if (options.data.isScrapped) {
+                        container.addClass('tip-red-background');
+                    }
+                    container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
+                }
             },
             {
                 "alignment": 'center',
@@ -2501,6 +2506,10 @@ class ShopFloorExecutionController extends ComponentController {
                             this.serialNumbers = [];
                             this.assignedSerialNumbers = [];
                             this.serialNumbers = data.data.gSerialUnassigned;
+                            this.scrapStatusBySerial = {};
+                            for (let key in data.data.gSerialAssignList) {
+                                this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                            }
                             this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                             if (completeAll) {
                                 if (this.serialNumbers.length > 0) {
@@ -2547,7 +2556,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     snCompletionRightAll() {
-        var selectedOpts = $('#unassignedSerial option');
+        var selectedOpts = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
