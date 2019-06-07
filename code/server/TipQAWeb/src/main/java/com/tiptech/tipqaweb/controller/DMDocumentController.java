@@ -1,4 +1,4 @@
-// LINT_TAG 9ABF11899CF305521AC12A46A216ECD05AB67BF270FCC4EA44DB47F7F77B7FAE
+// LINT_TAG 409B560B11CB63C272C5BA175F289A1AE587BD14ECE969E126E47A05E78A86D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1018,7 +1018,7 @@ public class DMDocumentController {
     public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody DmRecordGetRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
         try {
-            if (aRequest != null && aRequest.validate()) {
+            if (aRequest != null && aRequest.validate() && aRequest.getDmsn() != null) {
                 return recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
             }
         } catch (Exception e) {
