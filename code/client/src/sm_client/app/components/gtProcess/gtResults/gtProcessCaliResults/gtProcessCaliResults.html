@@ -61,7 +61,7 @@
             <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
             <!-- <button type="button" class="btn btn-primary" ng-click="" ng-if="vm.domain.gtSelectRow.inspStatus == 'C'"> {{vm.vari[0].PRINT_LABELS}} </button> -->
             <!-- <button type="button" class="btn btn-primary" ng-click="" ng-disabled="vm.domain.gtSelectRow.inspStatus != 'C' || vm.userData.gtData.gtPwadmin.allowPrintCert == 'F'"> {{vm.vari[0].PRINT_CERTIFICATE}} </button> -->
-            <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click=""> {{vm.completeLabel}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.validateBeforeCompletion()"> {{vm.completeLabel}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
         </div>
     </div>

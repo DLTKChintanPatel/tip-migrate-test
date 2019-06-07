@@ -1,4 +1,4 @@
-// LINT_TAG 5206BE18DE910828172425DEA164C120C5E9DE4E82C0999C7EC64CCFBEB925B3
+// LINT_TAG CF4258229EB42AA2E4A773427FC98CCC6E539061F35EE9238BAEF40C69C41C73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,6 +35,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.editingField = false;
         this.validationData = null;
         this.validationMap = new Map();
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSkillLevelValueSn = null;
         this.toolNumEntry = {
             "toolNum":            "",
             "toolNumDesc":        "",
@@ -116,6 +119,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             self.changeSelectedRow();
             self.loadInspectionData();
         });
+    }
+
+    checkSkillValidation(params) {
+        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
+            this.validatingSkillLevel = true;
+            this.validatingSkillLevelValue = params.value;
+            this.validatingSkillLevelValueSn = params.valueSn;
+            checkSkillValidation(this, params);
+        }
     }
 
     hasTriedValidation (critCode, riResultPk) {
@@ -462,7 +474,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         "valueType": "riCriteria"
                     };
                     this.validationData = this.domain.currentSelectedRICriteria;
-                    checkSkillValidation(self, params);
+                    self.checkSkillValidation(params);
                 }
                 this.loadInspectionData();
             }
@@ -475,7 +487,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
-                e.editorOptions.disabled = true;
+                // e.editorOptions.disabled = true;
+                e.cancel = true;
             } else {
                 if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                     e.editorOptions.onFocusIn = function (e1) {
@@ -488,7 +501,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     "valueType": "riCriteria"
                                 };
                                 self.validationData = e.row.data;
-                                checkSkillValidation(self, params);
+                                self.checkSkillValidation(params);
                             }
                         }
                     };
@@ -587,7 +600,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 "valueType": "riCriteria"
                             };
                             self.validationData = e.row.data;
-                            checkSkillValidation(self, params);
+                            self.checkSkillValidation(params);
                         }
                     }
                 };
@@ -634,7 +647,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             "valueType": "riCriteria"
                         };
                         this.validationData = e.data;
-                        checkSkillValidation(self, params);
+                        self.checkSkillValidation(params);
                     }
                 }
             }
@@ -698,14 +711,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
                 this.validatedCriteria = false;
-                if (this.getInspStatus() != 'C') {
+                if (this.getInspStatus() != 'C' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                     let params = {
                         "value":     selectedRowsData[0].critCode,
                         "valueSn":   selectedRowsData[0].riResultPk,
                         "valueType": "riCriteria"
                     };
                     this.validationData = selectedRowsData[0];
-                    checkSkillValidation(this, params);
+                    this.checkSkillValidation(params);
                 }
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                 this.domain.currentRICriteriaIndex = currentRow;
@@ -733,7 +746,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 this.domain.currentRICriteriaIndex = currentRow;
                                 // dxdatagrid.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                                 this.validatedCriteria = false;
-                                if (this.getInspStatus() != 'C') {
+                                if (this.getInspStatus() != 'C' && !this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
                                     // Begin newly added code
                                     let params = {
                                         "value":     selectedRowsData[0].critCode,
@@ -741,7 +754,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                         "valueType": "riCriteria"
                                     };
                                     this.validationData = selectedRowsData[0];
-                                    checkSkillValidation(this, params);
+                                    this.checkSkillValidation(params);
                                     // End newly added code
                                 }
                                 this.loadInspectionData();
@@ -771,6 +784,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     skillValidationDone(validation, overrideComments, attachmentGrp, whoApproved) {
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSKillLevelValueSn = null;
         this.validatedCriteria = validation;
         let key = `${this.validationData.critCode}:${this.validationData.riResultPk}`;
         let mapEntry = {

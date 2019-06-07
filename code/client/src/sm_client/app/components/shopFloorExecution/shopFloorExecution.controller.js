@@ -1298,7 +1298,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
     openSupervisorOverrideModal() {
         this.errorMessageShow = false;
-        this.supervisorLoginId = "";
+        this.supervisorLoginId = this.userData.supervisor;
         this.supervisorPassword = "";
         this.overrideComments = "";
         this.supervisorAuthenticateSuccess = false;
@@ -1350,7 +1350,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.dataService.saveSkillOverride(params).then(data => {
                 if (data.data.message) {
-                    self.warningMessage = data.data.message;
+                    self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element("#warningModalParent").modal("show");
                 } else {
                     self.domain.currentOperationInfo.isOperationEditable = true;
@@ -1364,6 +1364,8 @@ class ShopFloorExecutionController extends ComponentController {
                     self.enableShopData(self, true);
                     self.enableClockOn(self, true);
                     angular.element("#supervisorOverride").modal("hide");
+                    this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+                    angular.element('#warningModalParent').modal('show');
                 }
             });
         } else {
