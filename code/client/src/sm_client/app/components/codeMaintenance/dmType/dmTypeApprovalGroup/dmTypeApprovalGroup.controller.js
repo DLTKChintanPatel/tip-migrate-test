@@ -1,10 +1,11 @@
-// LINT_TAG CD255757CFCD200D5943362AD9C8142322A8CEA060728E5DF826F6628C18ADA6
+// LINT_TAG E40933BF9C4EEDBD779DD615140B0F33A5EB0BD65AEAFE1444E7634FD37EBF6
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmTypeApprovalGroupController extends dmTypeController {
     constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile) {
@@ -426,6 +427,23 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
 
     openGridPersonApprovalGroupModal(index) {
+        if (!this.isScreenReadOnlyGrid) {
+            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
+            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            openPersonApprovalGroupModal(this, "DM_TYPE_APPR", false);
+        }
+    }
+
+    approvalGroupClickOk(apprGroup) {
+        if (apprGroup) {
+            this.gridDataKey.approvalGroup = apprGroup;
+            this.gridDataKey.isEdited = "T";
+            this.dataChangedInGrid();
+        }
+    }
+
+    /*
+    openGridPersonApprovalGroupModal(index) {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
@@ -450,6 +468,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
         }
         angular.element('#loginIdQuery').modal('hide');
     }
+    */
 
     locationChange() {
         getGridInstance(this.approvalGroupDMTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.dmType.enableApprovalRelation == "T" );

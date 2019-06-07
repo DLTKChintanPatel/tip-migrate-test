@@ -1,4 +1,4 @@
-// LINT_TAG A176B3F69CB9B3AC8E337066C18D7B51AC7B78B1DF9401CEC9484AF86D94CB54
+// LINT_TAG D29B8866193BCF9AD944301A0B2F669ED6BD0A51B3BF0E645E2384D6E4BCD558
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -67,7 +67,10 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") || (fromModuleScreen == "LOGIN_ID")) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
+            (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
+            (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR")) {
             angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
@@ -527,7 +530,7 @@ class ReassigneeFindFormController {
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     }
-                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID") {
+                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR") {
                     angular.element('#findAssigneeModel').modal('hide');
                     parentScope.approvalGroupClickOk(this.newWhoResp);
                 } else if (fromModuleScreen == "APPROVAL_FIND_FORM") {
