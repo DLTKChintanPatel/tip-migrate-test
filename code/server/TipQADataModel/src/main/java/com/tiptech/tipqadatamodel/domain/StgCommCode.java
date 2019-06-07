@@ -1,4 +1,4 @@
-// LINT_TAG CE130EE9FAB8ADEDD3498002434CC14DD992DAA61E5C2506F6F63269F4BC4EFE
+// LINT_TAG 3D080907467AF1766F15C1E0C5D3116255A29D8681A2E80E1CB33818728A07B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,16 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.io.IOException;
 import java.sql.Clob;
-import java.sql.SQLException;
 import java.util.Date;
 
 /**
  *
  * @author mob
  */
-public class StgCommCode {
+public class StgCommCode extends StgBase {
     
     private long commCodeId;
     private String businessUnit;
@@ -31,6 +29,7 @@ public class StgCommCode {
     private Clob errorMsg;
 
     public StgCommCode() {
+        super();
     }
 
     public StgCommCode(long commCodeId, String businessUnit, String commRefNum, String commDesc, String rStatus, String transType) {
@@ -42,13 +41,6 @@ public class StgCommCode {
         this.transType = transType;
     }
 
-    public StgCommCode(Object[] queryResult) throws SQLException, IOException {
-        this.commRefNum = (String)queryResult[4];
-        this.commDesc = (String)queryResult[5];
-        this.setTransType("A");
-        this.setrStatus("A");
-    }
-    
     public long getCommCodeId() {
         return commCodeId;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 49EEE75B3570A595BBAA61EEB2C9F10CE8E754707419A63E2026E28E1831053E
+// LINT_TAG 40AF4788D3C1CC575963BFE8CE31EB80C8EC40D1E20EDBAB6618EED19CF9C9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_LEVEL;
 import org.apache.logging.log4j.LogManager;
@@ -28,7 +29,7 @@ import org.springframework.stereotype.Service;
 public class InterfaceToTipQaService extends BaseBackgroundService {
     
     @Autowired
-    private InterfaceService interfaceService;
+    private AgentLog agentLog;
 
     @Autowired
     private InterfaceToTipQaDAO interfaceToTipQaDAO;
@@ -79,13 +80,16 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
     private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
+        long logId = 0L;
         try {
             /** @TODO put the messages in language file */
-            long logId = interfaceService.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface staging to TipQa");
-            response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo);
-            logId = interfaceService.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa");
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa");
         }    
         catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         

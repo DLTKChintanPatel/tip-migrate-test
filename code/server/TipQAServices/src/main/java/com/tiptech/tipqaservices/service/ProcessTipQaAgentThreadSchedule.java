@@ -1,4 +1,4 @@
-// LINT_TAG 554501719C1E1075C865E63C916803C997966B7AFA5F03E18F26A30B565D440B
+// LINT_TAG B7752B0243A1958FE70120EA1D0CE5C7F54518CF807FB525383150BB56DF0EC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -22,6 +24,8 @@ import org.springframework.stereotype.Service;
 @Scope(value="prototype", proxyMode=ScopedProxyMode.TARGET_CLASS)
 public class ProcessTipQaAgentThreadSchedule implements Runnable {
     
+    private final static Logger logger = LogManager.getLogger(ProcessTipQaAgentThreadSchedule.class);
+
     private InterfaceToTipQaService interfaceToTipQaService;
     private AgentInfoDTO agentInfo;
     private AgentProcessRequestDTO agentRequest;
@@ -41,18 +45,18 @@ public class ProcessTipQaAgentThreadSchedule implements Runnable {
         String debugStr = "Thread: " + Thread.currentThread().getName();
         
         if (!Objects.isNull(this.agentInfo)) {
-            debugStr = debugStr.concat(String.format(" - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
+            debugStr = debugStr.concat(String.format(" - TIPQA - %s-%s-%s", agentInfo.getBusinessUnit(), agentInfo.getInterfaceType(), agentInfo.getAgentType()));
         }
         
-        System.out.println(debugStr);
+        logger.debug(debugStr);  
 
         try {
-            if (!Objects.isNull(agentRequest) && (!Objects.isNull(agentInfo))) {
+            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)) {
                 this.interfaceToTipQaService.processAgent(agentRequest, agentInfo);
             }
         }
         catch (Exception ex) {
-            System.err.println(ProcessTipQaAgentThreadSchedule.class.getName() + ": " + ex);
+            logger.error(ProcessTipQaAgentThreadSchedule.class.getName() + ": " + ex);
         }
     }
     
