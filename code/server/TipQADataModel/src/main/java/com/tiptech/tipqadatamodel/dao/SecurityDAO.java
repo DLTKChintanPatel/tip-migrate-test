@@ -1,4 +1,4 @@
-// LINT_TAG B39595E837114A144FA003C1CCA4D3896D31DD5783214A54E3AA5810B5F4448D
+// LINT_TAG 9C693C965E6EA5BF84EBE08D1CF9685EC11961F499471EAC126F19A77CC67742
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -435,6 +435,27 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return menuItemChanges;
+    }
+    
+    public Object saveObjectInDb(Object object) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.save(object);
+                
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+        return object;
     }
 
     private List<MenuItemAccessSaveDTO> readAndUpdatePKForRecordsInDB(List<AcModuleAccess> newRecordsInsertedToDb) {

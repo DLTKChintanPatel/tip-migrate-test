@@ -1,4 +1,4 @@
-// LINT_TAG 39B4417BB18181FA7EBA047BA5CAEF8E98AFBC2E4CCF9260054FCCCDA635D4A9
+// LINT_TAG 52E26CCD37A42F76C5E66D3135E9C967A5A635F76B940C809C4DACE741192F21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -987,9 +989,11 @@ public class GtTypeDOA extends BaseDAO {
     
     public Boolean saveOrUpdateAcGtAccess(AcGtAccess acGtAccess){    
         ZNextId zNextId = null;
+        GtPwadmin gtPwadmin = null;
         if(acGtAccess.getAcGtAccessPk() == 0) {
             zNextId = getNext("AC_GT_ACCESS", acGtAccess.getBusinessUnit(), "AC_GTSN");
             acGtAccess.setAcGtsn(zNextId.getNextId());
+            gtPwadmin = new GtPwadmin(0, acGtAccess.getAcGtsn(), "F", "T", "F", "F", acGtAccess.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
         }
         Transaction tx = null;
         Boolean isSuccess = false;
@@ -998,6 +1002,9 @@ public class GtTypeDOA extends BaseDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(acGtAccess); 
+            if(!isNull(gtPwadmin)){
+                session.save(gtPwadmin);
+            }
             tx.commit(); 
             isSuccess = true;
         } catch (Exception e) { 
