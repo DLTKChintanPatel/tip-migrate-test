@@ -1,4 +1,4 @@
-// LINT_TAG 9BC44C2BD107D1CB184DF0456FCE4FC7616B9860D11698A5AA355DD04710C02E
+// LINT_TAG 108446C2F3A53E9E8D53494DF4598CFBCFE4AB866E5593F6101628F1D4057706
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,7 +191,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
         this.uniqueId = 0;
-        this.siteCodesList = ["", " ", "  "];
+        this.siteCodesList = [ "", " ", "  " ];
         this.lastSupplier = null;
         this.focusId = null;
         this.BOMRefDesList = null;
@@ -218,13 +218,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     activate() {
         super.activate();
         let parms = {
-            "workOrder": this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "subStepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "businessUnit": super.getUser().getUserData().businessUnit,
+            "workOrder":          this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "operationCode":      this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "subStepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "businessUnit":       super.getUser().getUserData().businessUnit,
             "masterBusinessUnit": super.getUser().getUserData().masterBusinessUnit,
-            "loginId": super.getUser().getUserData().loginId
+            "loginId":            super.getUser().getUserData().loginId
         };
         this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => {
             this.thenSetupData(data);
@@ -331,7 +331,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     'ui-floating': true,
         //     'disabled': true
         // };
-        if(this.previousState == "/sfetestinspectnccreate"){
+        if (this.previousState == "/sfetestinspectnccreate") {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
         }
@@ -347,14 +347,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             //mode: 'row',
-            "mode": 'batch',
-            "allowColumnResizing": true,
+            "mode":                  'batch',
+            "allowColumnResizing":   true,
             "allowColumnReordering": true,
-            "columnAutoWidth": false,
+            "columnAutoWidth":       false,
             "rowAlternationEnabled": true,
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
         gridConfig.selection = {
@@ -398,7 +398,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     clearPartial() {
         $log.info('Reset Partial Data');
-        //clearing fields one by one. commented out lines are fields, 
+        //clearing fields one by one. commented out lines are fields,
         //this.dataObject.loginId; //operator
         //this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
         this.dataObject.serialNumberList = null; //this.serialNumberList[0] = null;
@@ -440,7 +440,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";
-                // first Item in the list is an empty object. 
+                // first Item in the list is an empty object.
                 for (let i = 1; i < e.column.lookup.dataSource.length && !found; i++) {
                     found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
                     if (found) {
@@ -629,10 +629,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     launchTcDetail() {
-        if (this.isMultiple) { getGridInstance(this.multiDefectGridContainer).saveEditData(); }
+        if (this.isMultiple) {
+            getGridInstance(this.multiDefectGridContainer).saveEditData(); 
+        }
         let params = {
             "fromState": 'app.testinspect.testinspectcreate',
-            "serials": this.dataObject.selectedSerials
+            "serials":   this.dataObject.selectedSerials
         };
         $log.info('navigateToTCList');
         this.$state.go('app.traceableconfiguration.tclist', { "data": params });
@@ -662,9 +664,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) {
         var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
-    //save current state
+        //save current state
         this.saveCurrentState();
-        $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
+        $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
         this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate', { "data": params });
     }
     // navigateToQtySelect(nonconformanceListDto, ipStateData, fromState) {
@@ -672,12 +674,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     //         this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
     // }
 
-    saveCurrentState(){
+    saveCurrentState() {
         let dataObj = angular.copy(this.dataObject);
         let param = {
             "componentDetails": this.componentDetails,
-            "dataObject": dataObj
-        }
+            "dataObject":       dataObj
+        };
         this.domain.currentTestInspection = param;
     }
 
@@ -686,16 +688,16 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.isSerialized) {
             this.dataObject.selectedSerials.forEach(serial => {
                 traceableElements.push({
-                    "businessUnit": this.userData.businessUnit,
-                    "transactSn": 0,
-                    "serialNumber": serial,
-                    "dateCode": null,
-                    "heatCode": null,
-                    "lotCode": null,
-                    "traceCode": null,
-                    "quantity": 1,
+                    "businessUnit":      this.userData.businessUnit,
+                    "transactSn":        0,
+                    "serialNumber":      serial,
+                    "dateCode":          null,
+                    "heatCode":          null,
+                    "lotCode":           null,
+                    "traceCode":         null,
+                    "quantity":          1,
                     "modLinkTransactSn": 0,
-                    "modLinkFrom": "SN"
+                    "modLinkFrom":       "SN"
                 });
             });
         }
@@ -704,18 +706,18 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.isMultiple) {
             this.dataObject.component.forEach(row => {
                 let param = {
-                    "serials": this.dataObject.selectedSerials,
-                    "defectCode": row.defectCode,
-                    "defectQty": row.defectQty,
+                    "serials":                  this.dataObject.selectedSerials,
+                    "defectCode":               row.defectCode,
+                    "defectQty":                row.defectQty,
                     "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
-                    "resultRemarks": this.dataObject.resultRemarks,
-                    "loginId": this.dataService.getUser().getLoginId(),
-                    "partNumber": row.partNumber,
-                    "serialNumber": row.serialNumber,
-                    "refDesignator": row.refDesignator,
-                    "supplier": null,
-                    "siteCode": null,
-                    "isNcRequired": row.isNcRequired
+                    "resultRemarks":            this.dataObject.resultRemarks,
+                    "loginId":                  this.dataService.getUser().getLoginId(),
+                    "partNumber":               row.partNumber,
+                    "serialNumber":             row.serialNumber,
+                    "refDesignator":            row.refDesignator,
+                    "supplier":                 null,
+                    "siteCode":                 null,
+                    "isNcRequired":             row.isNcRequired
                 };
                 if (param.isNcRequired == true) {
                     defects.push(this.service.createNCDefectRecord(param));
@@ -723,37 +725,37 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             });
         } else {
             let param = {
-                "serials": this.dataObject.selectedSerials,
-                "defectCode": JSON.parse(this.dataObject.selectedDefectCode).defectCode,
-                "defectQty": this.dataObject.defectQty,
+                "serials":                  this.dataObject.selectedSerials,
+                "defectCode":               JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+                "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
-                "resultRemarks": this.dataObject.resultRemarks,
-                "loginId": this.dataService.getUser().getLoginId(),
-                "partNumber": this.componentDetails.partNumber,
-                "serialNumber": this.componentDetails.serialNumber,
-                "refDesignator": this.componentDetails.refDesignator,
-                "supplier": this.componentDetails.supplier,
-                "siteCode": this.componentDetails.siteCode
+                "resultRemarks":            this.dataObject.resultRemarks,
+                "loginId":                  this.dataService.getUser().getLoginId(),
+                "partNumber":               this.componentDetails.partNumber,
+                "serialNumber":             this.componentDetails.serialNumber,
+                "refDesignator":            this.componentDetails.refDesignator,
+                "supplier":                 this.componentDetails.supplier,
+                "siteCode":                 this.componentDetails.siteCode
             };
             defects.push(this.service.createNCDefectRecord(param));
         }
 
         let nonconformanceListDto = {
-            "modLinkSn": null,
-            "modLinkFrom": "SN",
-            "isSerialized": this.isSerialized,
-            "lotQty": this.dataObject.inspQty,
-            "ncQtyNc": this.dataObject.inspQty,
-            "ncQtyInsp": this.dataObject.inspQty,
+            "modLinkSn":         null,
+            "modLinkFrom":       "SN",
+            "isSerialized":      this.isSerialized,
+            "lotQty":            this.dataObject.inspQty,
+            "ncQtyNc":           this.dataObject.inspQty,
+            "ncQtyInsp":         this.dataObject.inspQty,
             "traceableElements": traceableElements,
-            "defects": defects,
-            "partNumber": this.dataObject.partNumber,
-            "workOrder": this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "subStepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "lineNumber": 0,
-            "releaseNumber": 0
+            "defects":           defects,
+            "partNumber":        this.dataObject.partNumber,
+            "workOrder":         this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "operationCode":     this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":         this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "subStepOrder":      this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "lineNumber":        0,
+            "releaseNumber":     0
         };
         //if (this.isSerialized){
         setTimeout(() => {
@@ -789,7 +791,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     createNCButtonClick() {
         $log.info("createNCButtonClick");
-        if (this.isMultiple) { getGridInstance(this.multiDefectGridContainer).saveEditData(); }
+        if (this.isMultiple) {
+            getGridInstance(this.multiDefectGridContainer).saveEditData(); 
+        }
         this.createNC();
     }
     // End NC Create Functions
@@ -818,10 +822,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         }
         return {
-            "decimalFields": decimalFields,
+            "decimalFields":             decimalFields,
             "decimalFieldsEnableStatus": decimalFieldsEnableStatus,
-            "stringFields": stringFields,
-            "stringFieldsEnableStatus": stringFieldsEnableStatus
+            "stringFields":              stringFields,
+            "stringFieldsEnableStatus":  stringFieldsEnableStatus
         };
     }
     setBaseParams() {
@@ -829,7 +833,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (!this.isMultiple) {
             this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
             this.componentDetails.defectQty = this.dataObject.defectQty;
-            componentArr = [this.componentDetails];
+            componentArr = [ this.componentDetails ];
         }
         componentArr.forEach(row => {
             row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber;
@@ -853,23 +857,23 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         let customPopupData = this.getOperationCustomPopupUserData();
 
         return {
-            businessUnit: this.userData.businessUnit,
-            masterBusinessUnit: this.userData.masterBusinessUnit,
-            workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-            operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            selectedSerials: this.dataObject.selectedSerials,
-            components: componentArr,
-            retestInsp: this.isRetest,
-            partNumber: this.dataObject.partNumber,
-            isPass: this.dataObject.isPass,
-            inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: temp,
-            operationCustomPopupDTO: customPopupData,
-            inspectionQty: this.dataObject.inspQty,
-            skipPartValidation: this.skipPartValidation ? this.skipPartValidation : false,
-            skipSupplierValidation: this.skipSupplierValidation ? this.skipSupplierValidation : false
+            "businessUnit":            this.userData.businessUnit,
+            "masterBusinessUnit":      this.userData.masterBusinessUnit,
+            "workOrder":               this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "operationCode":           this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":               this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub":            this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "selectedSerials":         this.dataObject.selectedSerials,
+            "components":              componentArr,
+            "retestInsp":              this.isRetest,
+            "partNumber":              this.dataObject.partNumber,
+            "isPass":                  this.dataObject.isPass,
+            "inspectionPartRev":       this.dataObject.inspPartRevision,
+            "toolNums":                temp,
+            "operationCustomPopupDTO": customPopupData,
+            "inspectionQty":           this.dataObject.inspQty,
+            "skipPartValidation":      this.skipPartValidation ? this.skipPartValidation : false,
+            "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false
         };
     }
     isNeedsFailChain() {
@@ -883,7 +887,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.isNeedsFailChain()) {
             let componentArr = this.dataObject.component;
             if (!this.isMultiple) {
-                componentArr = [this.componentDetails];
+                componentArr = [ this.componentDetails ];
             }
             missing = componentArr.some(row => !row.partNumber || !row.serialNumber);
         }
@@ -897,23 +901,23 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
         let params = this.setBaseParams();
         let extendParms = {
-            "loginId": this.dataService.getUser().getLoginId(),
-            "ncsn": this.dataObject.ncsn,
-            "workCenter": "",
+            "loginId":             this.dataService.getUser().getLoginId(),
+            "ncsn":                this.dataObject.ncsn,
+            "workCenter":          "",
             "specialInstructions": this.dataObject.specialInstructions,
-            "snDefectPopupDTO": this.dataObject.tIPopup,
-            "isFailChain": this.dataObject.isFailChain,
-            "needsFailChain": this.needsFailChain,
-            "failureSn": this.dataObject.failureSn,
-            "failureGrouping": this.dataObject.failureGrouping,
-            "failureParent": this.dataObject.failureParent,
-            "attachmentGrp": this.dataObject.resultAttachmentGrp,
+            "snDefectPopupDTO":    this.dataObject.tIPopup,
+            "isFailChain":         this.dataObject.isFailChain,
+            "needsFailChain":      this.needsFailChain,
+            "failureSn":           this.dataObject.failureSn,
+            "failureGrouping":     this.dataObject.failureGrouping,
+            "failureParent":       this.dataObject.failureParent,
+            "attachmentGrp":       this.dataObject.resultAttachmentGrp,
             "isAttachmentRevised": (this.dataObject.resultAttachmentGrp > 0),
-            "resultsMemo": this.dataObject.resultRemarks,
-            "inspectionQty": this.dataObject.isTraceBySerialNumber? 1 : this.dataObject.inspQty,
-            "snPopupType": this.dataObject.operation.snPopupType,
+            "resultsMemo":         this.dataObject.resultRemarks,
+            "inspectionQty":       this.dataObject.isTraceBySerialNumber ? 1 : this.dataObject.inspQty,
+            "snPopupType":         this.dataObject.operation.snPopupType,
             "customPopupRevision": customPopupRevision,
-            "itemMasterPartRev": this.dataObject.itemMasterPartRev,
+            "itemMasterPartRev":   this.dataObject.itemMasterPartRev,
             // "customElementsData": this.getCustomElementDataToSave(),
         };
         let fullParams = angular.merge(params, extendParms);
@@ -956,12 +960,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
             } else if (!validRtn.data.validated) {
-                this.warningMessage = validRtn.data.message.includes("YES_NO")? this.vari[0][validRtn.data.message] :validRtn.data.message;
-                if(this.warningMessage.includes("?")){
+                this.warningMessage = validRtn.data.message.includes("YES_NO") ? this.vari[0][validRtn.data.message] : validRtn.data.message;
+                if (this.warningMessage.includes("?")) {
                     this.modalYesEvent = this.pre2DoTestInspectComplete;
                     angular.element('#warningMessYesNo').modal('show');
-                }
-                else{
+                } else {
                     angular.element('#warningMess').modal('show');
                 }
             } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
@@ -974,7 +977,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     pre2DoTestInspectComplete() {
         if (this.validRtn.data.createNc || this.getDefectsForceNC()) {
-            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed. 
+            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
                 this.warningMessage = this.validRtn.data.message;
                 this.warningMessOkEvent = this.doCreateNC;
                 angular.element('#warningMess').modal('show');
@@ -996,8 +999,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     setSupplierFromReceiver() {
         if (this.componentDetails.serialNumber && this.componentDetails.serialNumber.length > 0 && this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0) {
             let params = {
-                "serialnum": this.componentDetails.serialNumber.toUpperCase(),
-                "partNumber": this.componentDetails.partNumber.toUpperCase(),
+                "serialnum":    this.componentDetails.serialNumber.toUpperCase(),
+                "partNumber":   this.componentDetails.partNumber.toUpperCase(),
                 "businessUnit": this.userData.businessUnit
             };
             this.service.getSupplierFromReceiver(params).then(results => {
@@ -1015,8 +1018,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     setSiteCodes(selectSiteCode) {
         this.lastSupplier = this.componentDetails.supplier;
         let parms = {
-            "supplier": this.componentDetails.supplier,
-            "businessUnit": this.userData.businessUnit,
+            "supplier":           this.componentDetails.supplier,
+            "businessUnit":       this.userData.businessUnit,
             "masterBusinessUnit": this.userData.masterBusinessUnit
         };
         this.service.getSupplierSiteCodes(parms).then((results) => {
@@ -1104,10 +1107,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.isSingleOrMultipleDefect = e;
         $log.info("defectToggle::e", e);
     }
-    modalContinue() {
-        this.modalYesEvent();
-        this.modalYesEvent = null;
-    }
+    // modalContinue() {
+    //     this.modalYesEvent();
+    //     this.modalYesEvent = null;
+    // }
     defaultWarningOkEvent() { }
     warningMessOkClick() {
         if (this.isToolsValidationFail) {
@@ -1117,7 +1120,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.warningMessOkEvent = this.defaultWarningOkEvent;
     }
     navBack() {
-        this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data. 
+        this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
         this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
     }
     selectDefectCode() {
@@ -1162,14 +1165,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
                     this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
                     this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
-                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain. 
+                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
                     this.dataObject.parentPartNumber = this.dataObject.partNumber;
                     this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
                     this.dataObject.selectedSerials.length = 0;
                     this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
                     this.dataObject.defectFCChildNum++;
-                } else { //TI record is a single defect, thus only one FC child per parent. 
-                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain. 
+                } else { //TI record is a single defect, thus only one FC child per parent.
+                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
                     this.dataObject.parentPartNumber = this.dataObject.partNumber;
                     this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
                     this.dataObject.selectedSerials.length = 0;
@@ -1195,7 +1198,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.dataObject.toolUsageData = [];
                 this.hidePartRevision = true;
                 this.hideWorkOrderPartRev = true;
-                //clear serial list used to select on the modal screen. 
+                //clear serial list used to select on the modal screen.
             } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
                 if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length) {
                     this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
@@ -1224,11 +1227,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.dataObject.toolUsageData = [];
                     this.hidePartRevision = true;
                     this.hideWorkOrderPartRev = true;
-                } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view. 
+                } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
                     this.checkClockOff();
                 }
                 // this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                this.updateOperationStepRow()
+                this.updateOperationStepRow();
             }
             // this.$scope.$emit('UPDATE_OP_STATUS');
         });
@@ -1237,20 +1240,21 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     updateOperationStepRow() {
         if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.routeRev) {
             let params = {
-                "workOrder": this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "routeRev": this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
-                "businessUnit": this.userData.businessUnit,
+                "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                "routeRev":      this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
+                "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             this.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
                 if (data.data.message) {
+                    //
                 } else {
                     let operationList = data.data.workOrderOperationsList;
-                    for(let i = 0; i< operationList.length; i++) {
-                        if(operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+                    for (let i = 0; i < operationList.length; i++) {
+                        if (operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
                             let index = this.domain.originalOperationGridData.indexOf(this.domain.currentOperationInfo.woOperationStepRecord);
-                            if(index > -1) {
+                            if (index > -1) {
                                 this.domain.originalOperationGridData[index] = operationList[i];
                                 this.domain.currentOperationInfo.woOperationStepRecord =  this.domain.originalOperationGridData[index];
                             }
@@ -1285,7 +1289,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
     }
 
-
     clearComponents() {
         this.componentDetails.partNumber = null;
         this.componentDetails.serialNumber = null;
@@ -1318,14 +1321,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.tIPopup = {
             "chamber": null,
             "station": null,
-            "temp": null,
+            "temp":    null,
             "testSet": null,
             "channel": null,
             "voltage": null,
-            "system": null,
-            "cycle": null,
-            "vib": null,
-            "notes": null
+            "system":  null,
+            "cycle":   null,
+            "vib":     null,
+            "notes":   null
         };
     }
     createTimeStamp() {
@@ -1345,14 +1348,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "ff" : (document.selection ? "ie" : false));
         if (browser == "ie") { // pre IE9
             input.focus();
-            var range = document.selection.createRange();
+            let range = document.selection.createRange();
             range.moveStart("character", -input.value.length);
             pos = range.text.length;
         } else {
             pos = input.selectionStart;
         }
 
-        // if the text in this.resultRemarks does not have a line break 
+        // if the text in this.resultRemarks does not have a line break
         // at the end, put one there.
         let remarks = this.dataObject.resultRemarks;
         if (remarks && remarks.indexOf('\n') < remarks.length - 1) {
@@ -1368,7 +1371,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         pos = pos + timeStamp.length;
         if (browser == "ie") { // pre IE9
             input.focus();
-            var range = document.selection.createRange();
+            let range = document.selection.createRange();
             range.moveStart("character", -input.value.length);
             range.moveStart("character", pos);
             range.moveEnd("character", 0);
@@ -1387,12 +1390,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     loadSerials() {
         let currentOp = this.domain.currentOperationInfo;
         let params = {
-            "workOrder": this.domain.selectedWorkOrderData.workOrder,
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "operation": currentOp.woOperationStepRecord.operationCode,
-            "stepOrder": currentOp.woOperationStepRecord.stepOrder,
+            "operation":    currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
-            "controlMfg": currentOp.operation.opControlManufacturing
+            "controlMfg":   currentOp.operation.opControlManufacturing
         };
 
         this.dataService.getGSerialAssignRecords(params).then(data => {
@@ -1404,6 +1407,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.serialNumbers = [];
                     this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
+                    this.scrapStatusBySerial = {};
+                    for (let key in data.data.gSerialAssignList) {
+                        this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                    }
                     this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                     if (this.serialNumbers && this.serialNumbers.length > 0) {
                         if (this.serialNumbers.length == 1) {
@@ -1447,9 +1454,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
             }
             this.dataObject.inspQty = this.assignedSerialNumbers.length;
-            if(this.assignedSerialNumbers.length == 0){
+            if (this.assignedSerialNumbers.length == 0) {
                 this.disOkButton = true;
-            }else{
+            } else {
                 this.disOkButton = false;
             }
         }
@@ -1461,7 +1468,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     snCompletionRightAll() {
-        var selectedOpts = $('#unassignedSerial option');
+        var selectedOpts = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
@@ -1480,7 +1487,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         var selectedOpts = $('#assignedSerial option');
         for (var i = 0; i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
-                var found = true;
                 this.manageAssignedUnassignedSerialsInput(this.assignedSerialNumbers, this.serialNumbers, selectedOpts[i]);
                 $('#inputAssignedSerial').val("");
             }
@@ -1488,9 +1494,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (found == false) {
             selectedOpts = $('#unassignedSerial option');
             // console.log($('#inputAssignedSerial').val());
-            for (var i = 0; i < selectedOpts.length; i++) {
+            for (let i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
-                    var found = true;
                     this.manageAssignedUnassignedSerialsInput(this.serialNumbers, this.assignedSerialNumbers, selectedOpts[i]);
                     $('#inputAssignedSerial').val("");
                 }
@@ -1525,8 +1530,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.serialNumberList = this.assignedSerialNumbers;
         this.openNcSnList = [];
         let params = {
-            "workOrder": this.dataObject.gWorkOrders.workOrder,
-            "businessUnit": this.dataObject.gWorkOrders.businessUnit,
+            "workOrder":     this.dataObject.gWorkOrders.workOrder,
+            "businessUnit":  this.dataObject.gWorkOrders.businessUnit,
             "serialNumbers": this.dataObject.serialNumberList,
         };
         this.dataService.getOpenNcSnList(params).then(result => {
@@ -1541,17 +1546,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") {
                     this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
                     angular.element("#openNCSNproceedModal").modal("show");
-                }
+                }   // eslint-disable-line
                 //if warn is true allowOpen is false, show "not allowed" modal
                 else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
                     this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
                     angular.element("#openNCSNNotAllowedModal").modal("show");
-                }
+                }  // eslint-disable-line
                 //if allowOpen is still false show "not allowed" modal
                 else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
                     this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
                     angular.element("#openNCSNNotAllowedModal").modal("show");
-                }
+                }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
                 else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") {
                     if (this.dataObject.serialNumberList) {
@@ -1564,14 +1569,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     checkforNotCompeteSnOperations(serialNumberList) {
         if ("T" == this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) {
             let openParams = {
-                "workOrder": this.domain.selectedWorkOrderData.workOrder,
-                "routeRev": this.domain.selectedWorkOrderData.routeRev,
+                "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+                "routeRev":     this.domain.selectedWorkOrderData.routeRev,
                 "businessUnit": this.userData.businessUnit,
 
                 "serialNumList": this.assignedSerialNumbers,
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             };
 
             this.dataService.getNotCompleteSnOperations(openParams).then(result => {
@@ -1590,8 +1595,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                                     + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
                                     + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
                                 if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
-                                    && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) { opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF; }
-                                else if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection) {
+                                    && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
+                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF; 
+                                } else if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection) {
                                     opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
                                 } else if (serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
                                     opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
@@ -1620,8 +1626,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     sortSerialNum(snOpList) {
         snOpList.sort(function (a, b) {
-            if (a.serialNum < b.serialNum) { return -1; }
-            if (a.serialNum > b.serialNum) { return 1; }
+            if (a.serialNum < b.serialNum) {
+                return -1; 
+            }
+            if (a.serialNum > b.serialNum) {
+                return 1; 
+            }
         });
         return snOpList;
     }
@@ -1662,7 +1672,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
     }
     setGridRefDesignator(refDes) {
-        let gridKeys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys(); // selected keys from primary grid     
+        let gridKeys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys(); // selected keys from primary grid
         if (refDes && gridKeys[0]) {
             gridKeys[0].refDesignator = refDes;
         }
@@ -1670,7 +1680,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     validatePartNumber(e) {
         if ((this.dataObject.snSetup.componentValidate === 'L' || this.dataObject.snSetup.componentValidate === 'V' || this.dataObject.snSetup.componentValidate === 'N') && (this.componentDetails.partNumber || this.selectedRowPartNumber)) {
             let qryParams = {
-                partNumber: this.componentDetails.partNumber ? this.componentDetails.partNumber : this.selectedRowPartNumber
+                "partNumber": this.componentDetails.partNumber ? this.componentDetails.partNumber : this.selectedRowPartNumber
             };
             this.lastPartNumber = qryParams.partNumber;
             return this.dataService.checkPartNumber(qryParams).then(data => {
@@ -1764,8 +1774,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             && (!this.componentDetails.refDesignator)
             && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                "partNumber": this.dataObject.partNumber,
-                "component": this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "",
+                "partNumber":   this.dataObject.partNumber,
+                "component":    this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "",
                 "businessUnit": this.dataService.getUser().getUserData().businessUnit
             };
             this.fromGridRefDes = 'false';
@@ -1827,10 +1837,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             (!this.componentDetails.partNumber) &&
             (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                "serialnum": this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
-                "partNumber": this.dataObject.partNumber,
-                "partRev": '',
-                "businessUnit": this.dataService.getUser().getUserData().businessUnit,
+                "serialnum":     this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                "partNumber":    this.dataObject.partNumber,
+                "partRev":       '',
+                "businessUnit":  this.dataService.getUser().getUserData().businessUnit,
                 "refDesignator": this.componentDetails.refDesignator.toUpperCase()
             };
             this.service.getComponentPartFromBOM(qryParams).then(data => {
@@ -1854,8 +1864,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     setGridRefDesFromBOM(e) {
         let qryParams = {
-            "partNumber": this.dataObject.partNumber,
-            "component": e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
+            "partNumber":   this.dataObject.partNumber,
+            "component":    e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
             "businessUnit": this.dataService.getUser().getUserData().businessUnit
         };
         this.fromGridRefDes = 'true';
@@ -1879,10 +1889,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     setGridPartFromBOM(e) {
         if (e.row.data.refDesignator) {
             let qryParams = {
-                "serialnum": this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
-                "partNumber": this.dataObject.partNumber,
-                "partRev": '',
-                "businessUnit": this.dataService.getUser().getUserData().businessUnit,
+                "serialnum":     this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                "partNumber":    this.dataObject.partNumber,
+                "partRev":       '',
+                "businessUnit":  this.dataService.getUser().getUserData().businessUnit,
                 "refDesignator": e.row.data.refDesignator ? e.row.data.refDesignator.toUpperCase() : ""
             };
             this.service.getComponentPartFromBOM(qryParams).then(data => {
@@ -1920,14 +1930,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     toolGrid() {
         return $("#tiToolUsageGridContainer").dxDataGrid('instance');
     }
-    deleteTool() {
-        let grid = this.toolGrid();
-        let keys = grid.getSelectedRowKeys();
-        if (keys[0]) {
-            grid.deleteRow(grid.getRowIndexByKey(keys[0]));
-        }
-        grid.saveEditData();
-    }
+    // deleteTool() {
+    //     let grid = this.toolGrid();
+    //     let keys = grid.getSelectedRowKeys();
+    //     if (keys[0]) {
+    //         grid.deleteRow(grid.getRowIndexByKey(keys[0]));
+    //     }
+    //     grid.saveEditData();
+    // }
 
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
@@ -1991,17 +2001,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     saveToolNumEntered(toolNumEntry, shopToolsGridData) {
         //add tool to grid.
         let newTool = {
-            "moduleSn": 0,
-            "module": "SN",
-            "toolNum": toolNumEntry.toolNum,
-            "loginid": this.userData.loginId,
-            "dateUsed": 0,
-            "businessUnit": this.userData.businessUnit,
-            "partNumber": this.domain.selectedWorkOrderData.partNumber,
-            "workOrder": this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-            "operation": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "moduleSn":        0,
+            "module":          "SN",
+            "toolNum":         toolNumEntry.toolNum,
+            "loginid":         this.userData.loginId,
+            "dateUsed":        0,
+            "businessUnit":    this.userData.businessUnit,
+            "partNumber":      this.domain.selectedWorkOrderData.partNumber,
+            "workOrder":       this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "operation":       this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "gtMasterUsagePk": 0
         };
         $log.info('New Tool entered. ', newTool);
@@ -2043,9 +2053,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         if (index > -1) {
             let params = {
-                "toolNum": shopToolsGridData[index].toolNum,
-                "operation": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "toolNum":      shopToolsGridData[index].toolNum,
+                "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 "businessUnit": this.userData.businessUnit
             };
@@ -2096,7 +2106,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     validateLoginPwd() {
         if (this.dataObject.loginId && this.dataObject.password) {
             let params = {
-                "loginId": this.dataObject.loginId,
+                "loginId":  this.dataObject.loginId,
                 "password": this.dataObject.password
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
@@ -2125,11 +2135,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "partNumber": this.domain.selectedWorkOrderData.partNumber,
-                "workOrder": this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "partNumber":    this.domain.selectedWorkOrderData.partNumber,
+                "workOrder":     this.domain.selectedWorkOrderData.workOrder,
+                "businessUnit":  this.userData.businessUnit
             };
             this.dataService.getShopRecordToolsData(params)
                 .then(data => {
