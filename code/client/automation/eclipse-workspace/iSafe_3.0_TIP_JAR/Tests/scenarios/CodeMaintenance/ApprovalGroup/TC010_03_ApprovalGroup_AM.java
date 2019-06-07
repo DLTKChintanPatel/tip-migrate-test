@@ -74,7 +74,12 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 	//	accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
 		verifyRecordIsInserted("Login ID", loginID2, "gridListContainer");
 
-
+		//WR-V-35484-0330.19
+		testStepInfo("WR-V-35484-0330.19");
+		administration.clickOnelipseIcon("Login ID", "right");
+		administration.verifyDataMayPresentinElipse("Login ID",loginId);
+		waitTime(2);
+		administration.clickonElipseOkButton("OK");
 
 		//WR-V-35484-0330.03
 		testStepInfo("WR-V-35484-0330.03");

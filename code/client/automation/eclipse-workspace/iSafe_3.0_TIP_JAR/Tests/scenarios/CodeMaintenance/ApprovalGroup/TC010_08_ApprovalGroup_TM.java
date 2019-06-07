@@ -185,8 +185,8 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 		administration.verifyEmailIdMayNotHave("Ok","Cancel","tmLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
-		//WR-V-35484-0380.22
-		testStepInfo("WR-V-35484-0380.22");
+		//WR-V-35484-0350.22
+		testStepInfo("WR-V-35484-0350.22");
 		testStepInfo("partial verification only. The 'TM Login ID Relation' sub-tab shall validate inserted Login ID's are configured to receive email notifications via the Login ID");
 		clickOnConfigurationButton( "New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
@@ -224,8 +224,8 @@ public class TC010_08_ApprovalGroup_TM extends ApplicationKeywords{
 				administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 				
-		//WR-V-35484-0380.23
-		testStepInfo("WR-V-35484-0380.23");
+		//WR-V-35484-0350.23
+		testStepInfo("WR-V-35484-0350.23");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", inactiveLoginId);

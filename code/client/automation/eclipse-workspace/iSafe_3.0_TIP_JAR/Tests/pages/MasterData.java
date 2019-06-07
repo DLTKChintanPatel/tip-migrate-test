@@ -293,6 +293,7 @@ public class MasterData extends ApplicationKeywords {
 		String elipseIcon = null;
 		try {
 			elipseIcon = "ElipseIcon#xpath=//label[contains(text(),'" + fieldName + "')]/following-sibling::span//i[contains(@class, 'fa-ellipsis-v')]";
+				scrolltoGivenData(elipseIcon);
 			if (isElementDisplayed(elipseIcon)) {
 				clickOn(elipseIcon);
 			} else {

@@ -191,8 +191,7 @@ public class TC003_05 extends ApplicationKeywords {
 		  
 		  //WR-V-35484-0005.36 
 		  testStepInfo("WR-V-35484-0005.36");
-		  accessControl.verifyFieldNameToTheRight("Supervisor(Login Id)",
-		  "First Name");
+		  accessControl.verifyFieldNameToTheRight("Supervisor(Login Id)","First Name");
 		  accessControl.verifyFieldNameToTheRight("Supervisor(Login Id)", "Last Name");
 		  
 		  //WR-V-35484-0005.37 

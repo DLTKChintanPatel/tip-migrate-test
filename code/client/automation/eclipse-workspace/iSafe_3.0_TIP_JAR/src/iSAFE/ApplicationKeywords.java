@@ -238,7 +238,7 @@ public class ApplicationKeywords extends GenericKeywords {
 		}
 	}
 
-	/*public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
+	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
 		List<WebElement> tableHeadersXpath;
 		try { 
@@ -282,10 +282,10 @@ public class ApplicationKeywords extends GenericKeywords {
 		}
 		return index;
 		}
-*/
+
 	
 	
-	public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
+	/*public int getTableRowIndexs(String id, String tableHeader, String headerName,String expectedResult) {
 		int index = 1;
 		List<WebElement> tableHeadersXpath;
 		try { 
@@ -331,7 +331,7 @@ public class ApplicationKeywords extends GenericKeywords {
 		}
 		return index;
 		}
-
+*/
 	public int getTableColumnIndexs(String id, String table, String tableHeader, String headerName) {
 			int index = 1;
 			try { 

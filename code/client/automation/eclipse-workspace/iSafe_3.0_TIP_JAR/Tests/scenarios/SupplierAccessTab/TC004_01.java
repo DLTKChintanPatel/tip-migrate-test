@@ -64,8 +64,8 @@ accessControl.verifyGridConfigurationFieldLabels("Revised By");
 testStepInfo("WR-V-35484-0006.06");
 accessControl.verifyGridConfigurationFieldLabels("Date Revised");
 
-//WR-V-35484-0006.09
-testStepInfo("WR-V-35484-0006.09");
+//WR-V-35484-0006.09 & WR-V-35484-0006.07
+testStepInfo("WR-V-35484-0006.09 & WR-V-35484-0006.07");
 clickOnConfigurationButton("New","reporting");
 accessControl.enterQueryDetailsofProjectAccess("Supplier",suppilerFieldValue1);
 accessControl.enterQueryDetailsofProjectAccess("Site Code",sitecode1);
@@ -73,7 +73,7 @@ clickOnButton("Query");
 administration.clickOnExistingRow("Number",suppilerFieldValue1, "findSupplierQueryResult");
 accessControl.clickOnOkButtonForFindProject("findSupplierQueryResult","Ok");
 clickOnConfigurationButton("Save","pageContent");
-
+administration.verifyTableContains("Supplier", suppilerFieldValue1, "reporting");
 //WR-V-35484-0006.10
 testStepInfo("WR-V-35484-0006.10");
 accessControl.verifyGridFieldValues("loginIdSupplierAccessGridContainer",sitecode1,suppilerFieldValue1,suppilerFieldName);
@@ -117,12 +117,12 @@ administration.verifyTableContains("Site Code",sitecode1 , AllBussinessUnitGridI
 administration.verifyTableContains("Site Code",sitecode1 , AllBussinessUnitGridId);
 administration.verifyTableContains("Bussiness Unit",bussinessUnit , AllBussinessUnitGridId);*/
 
-testStepInfo("Delete existing table row");
+testStepInfo("WR-V-35484-0006.08");
 /*accessControl.deleteSuppilerExistingGridRow("reporting", "Delete");
 accessControl.clickPopupOK();
 accessControl.deleteSuppilerExistingGridRow("reporting", "Delete");
 clickOnConfigurationButton("Save","pageContent");*/
-accessControl.deleteTablerecord("MILW SITE1");
+accessControl.deleteTablerecord(sitecode2);
 accessControl.deleteTablerecord("1");
 
 

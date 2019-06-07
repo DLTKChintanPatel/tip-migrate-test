@@ -660,6 +660,23 @@ return actualResult;
 
 	}
 
+	
+	public void verifyTabisDisplayed(String id, String fieldName) {
+
+		try {
+			String fieldLabel = "List Tab#xpath=//div[@id='" + id + "']//div[text() = '" + fieldName + "']";
+			if (isElementDisplayed(fieldLabel)) {
+				testStepPassed(" List Tab is displayed ");
+			} else {
+				testStepFailed(" List Tab is not displayed");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed(" List Tab is not displayed when query tab is executed");
+		}
+
+	}
+	
 	public void verifyScreenHeaderData(String fieldClassName, String inputFields) {
 		String inputBox = "Security Group input box#xpath=//div[@class='" + fieldClassName + "']//input[@type='text']";
 		WebElement securityGroupInputBox = findWebElement(inputBox);
@@ -3837,7 +3854,7 @@ return actualResult;
 					if (actualResult.equalsIgnoreCase(expectedResult)) {
 						desiredCell = "Cell#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["+ index + "]/td[2]";
 						clickOnSpecialElement(desiredCell);
-						testStepPassed("" + actualResult+ " is displayed in the list table. So user is allowed to edit existing column ");
+						testStepPassed("" + actualResult+ " is displayed in the list table.");
 						flag = true;
 						break;
 					}
@@ -3871,21 +3888,24 @@ return actualResult;
 	public void verifyTableContains(String headerName, String expectedResult, String id) {
 		boolean flag = false;
 		String actualResult = null;
+		List<WebElement> tableRows = null;
 		String table = "Table#xpath=//div[@id='" + id + "']";
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
-			int rowIndex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
-			List<WebElement> tableRows = getTableRows(table, tableRow);
+			tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
-				for (WebElement tableRow : tableRows) {
-					actualResult = tableRow
-							.findElement(By.xpath("//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["
-									+ rowIndex + "]//td[" + coloumnheaderIndex + "]"))
-							.getText();
+				for (int index =1; index<=tableRows.size();index++) {
+					String gridRow = "TableRow#xpath=//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]";
+					actualResult = findWebElement(gridRow).getText().trim();
 					if (actualResult.equals(expectedResult)) {
 						testStepPassed("" + headerName + " : " + expectedResult + " is displayed in the list table.");
 						flag = true;
 						break;
+					}
+					else {
+						flag = false;
+						tableRows = getTableRows(table, tableRow);
+						scrolltoGivenData(gridRow);
 					}
 				}
 			} else {
@@ -4986,7 +5006,7 @@ try {
 	public void clickonDeletePopupButtoninApprovalGroup(String popupText, String value) {
 
 		String button = "" + value + " button#xpath=//div[contains(text(),'" + popupText
-				+ "')]/parent::div//following-sibling::div/button[normalize-space(text())='" + value + "']";
+				+ "')]/parent::div//following-sibling::div/button[normalize-space()='" + value + "']";
 
 		if (isElementDisplayed(button)) {
 			clickOn(button);

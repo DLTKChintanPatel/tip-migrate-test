@@ -242,24 +242,18 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		testStepInfo("WR-35484-MK0020.32");
 		clickOnTab("Warehouse");
 		administration.validateInputFieldDisplayedI1("Warehouse");
-		administration.validateInputFieldDisplayedI1("Default Location Code");
+		administration.validateInputFieldDisplayedI1("Default location code");
 		administration.validateInputFieldDisplayedI1("Country");
 		administration.validateInputFieldDisplayedI1("Business Unit");
-		administration.validateDivCheckboxDisplayedI1("Automate Inspection for Certified and Source Inspected, and Skippable Receivers");
-		administration.validateDivCheckboxDisplayedI1("Automatically Complete all Receivers associated with this Warehouse");
+		administration.validateDivCheckboxDisplayedI1("Automate Inspection for Certified and Source Inspected Receivers");
+		administration.validateDivCheckboxDisplayedI1("Automatically complete all receivers associated with this warehouse");
 		administration.validateInputFieldDisplayedI1("Accept Location Code");
 		administration.validateInputFieldDisplayedI1("Reject/RTV Location Code");
 		administration.validateInputFieldDisplayedI1("MRB Location Code");
 		administration.validateInputFieldDisplayedI1("Scrap Location Code");
-		administration.validateInputFieldDisplayedI1("DIT Location Code");
-		administration.validateInputFieldDisplayedI1("Accept Bin Location");
-		administration.validateInputFieldDisplayedI1("Reject/RTV Bin Location");
-		administration.validateInputFieldDisplayedI1("MRB Bin Location");
-		administration.validateInputFieldDisplayedI1("Scrap Bin Location");
-		administration.validateInputFieldDisplayedI1("DIT Bin Location");
 		administration.validateInputFieldDisplayedI1("Scrap Reason Code");
 		administration.validateInputFieldDisplayedI1("Reject/RTV Reason Code");
-		administration.validateInputFieldDisplayedI1("Destroyed in Test Reason Code");
+		administration.validateInputFieldDisplayedI1("DIT Reason Code");
 
 		//WR-35484-MK0020.36
 		testStepInfo("WR-35484-MK0020.36");
@@ -268,20 +262,18 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		clickOnConfigurationButton("Query", "locationQuery");
 		administration.verifyFindFormData("locationQuery", "Location Code", locationCode);
 		administration.clickOnExistingRow("Location Code", locationCode, "findLocationQueryResult");
-		clickOnButton("OK");
+		clickOnConfigurationButton("Ok", "findLocationQueryResult");
 		administration.validateInputFieldContains("Accept Location Code", locationCode);
-		clickOnButton("Cancel");
 
 		//WR-35484-MK0020.37
-		/*testStepInfo("WR-35484-MK0020.37");
+		testStepInfo("WR-35484-MK0020.37");
 		masterData.clickOnWarehouseElipseIcon("Default Location Code");
 		administration.verifyFindFormPresent("locationQuery");
-		clickOnButton("Query");
+		clickOnConfigurationButton("Query", "locationQuery");
 		administration.verifyFindFormData("locationQuery", "Location Code", locationCode);
 		administration.clickOnExistingRow("Location Code", locationCode, "findLocationQueryResult");
-		clickOnButton("OK");
+		clickOnConfigurationButton("Ok", "findLocationQueryResult");
 		administration.validateInputFieldContains("Default Location Code", locationCode);
-		clickOnButton("Cancel");
 
 
 		//WR-35484-MK0020.12
@@ -292,7 +284,7 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		//  3. WR-35484-MK0020.12: Perform search with check box checked and ensure results include Child BU data
 
 		//WR-35484-MK0020.14
-		 *  testStepInfo("WR-35484-MK0020.14");
+		/*	testStepInfo("WR-35484-MK0020.14");
 	//	 TODO: Unsure of the best way to include a step to check the part of the requirement that mentions the 
 	//	 * Business Unit Setup "Interface" "Enable Warehouse Item Relation" checkbox needs to be checked for this page to display.
 

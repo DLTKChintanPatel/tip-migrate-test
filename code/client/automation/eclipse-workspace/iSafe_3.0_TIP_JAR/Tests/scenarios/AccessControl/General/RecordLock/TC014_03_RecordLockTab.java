@@ -118,10 +118,25 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		administration.clickonPopupButton("Delete Record ?", "No");
 		administration.verifyTableContains("Sequence Number", recordLockFirstRow, "recordLockListGridData");
 
+		//WR-AC/NC-JMW0003.22 & WR-AC/NC-JMW0003.25
+		testStepInfo("WR-AC/NC-JMW0003.22 & WR-AC/NC-JMW0003.25");
+		administration.ClickOnFirstRow();
+		clickOnConfigurationButton("Delete", "pageContent");
+		administration.verifyPopupMessage("Delete Record ?");
+		administration.clickonPopupButton("Delete Record ?", "Yes");
+		verifyRecordIsDeleted("Sequence Number", recordLockFirstRow, "recordLockListGridData");
+				
 		//WR-AC/NC-JMW0003.12
 		testStepInfo("WR-AC/NC-JMW0003.12");
 		clickOnTab("Record Lock");
 		administration.verifyDivCheckboxEnabled("Lock Status");
+		
+		//WR-AC/NC-JMW0003.13
+		testStepInfo("WR-AC/NC-JMW0003.13");
+		administration.unCheckedACRecordLockCheckbox("Lock Status");
+		administration.VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
+		administration.checkedACRecordLockCheckbox("Lock Status");
+		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
 
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

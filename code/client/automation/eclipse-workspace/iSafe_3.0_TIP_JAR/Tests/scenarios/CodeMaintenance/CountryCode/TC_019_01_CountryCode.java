@@ -30,7 +30,6 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		String loginId = retrieve("LoginID");
 		String countryCode = retrieve("CountryCode");
 		String countryName = retrieve("CountryName");
-		String inactiveCountryCode = retrieve("InactiveCountryCode");
 		String nonexistentCountryCode = retrieve("NonexistentCountryCode");
 		String alphanumericCountryCode = retrieve("AlphanumericCountryCode");
 		String alphanumericCountryName = retrieve("AlphanumericCountryName");
@@ -55,12 +54,42 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyButtonisDisplayed("Ok");
 		administration.verifyButtonisDisplayed("Clear");
 		administration.validateDivCheckboxDisplayed("Active");
+		
+		//WR-IV-AC/NC-0009.02
+		testStepInfo("WR-IV-AC/NC-0009.02");
+		clickOnConfigurationButton("New", "pageContent");
+		String newCountryCodes = "I"+new Random().nextInt(99);
+		administration.enterDatainInputBox("Country Code", newCountryCodes);
+		administration.enterDatainInputBox("Country Name", countryName);
+		clickOnConfigurationButton("Save", "pageContent");
+		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newCountryCodes);
+		administration.verifyInputFieldEnabled("Country Name");
+		clickOnConfigurationButton("Save", "pageContent");
+
+		//WR-IV-AC/NC-0009.04
+		testStepInfo("WR-IV-AC/NC-0009.04");
+		administration.clickOnTabs("Query"); 
+		administration.enterDatainInputBox("Country Code", "");
+		clickOnButton("Ok");
+		accessControl.verifyRecordIsInserted("Country Code", newCountryCodes);
+
+		//WR-IV-AC/NC-0009.05
+		testStepInfo("WR-IV-AC/NC-0009.05");
+		administration.clickOnTabs("List");
+		administration.verifyTableContains("Country Code", newCountryCodes, countryCodeGridId);
+		administration.clickOnExistingRow("Country Code", newCountryCodes, countryCodeGridId);
+		administration.clickOnTabs("Country Code");
+		administration.enterDatainInputBox("Country Name", countryName);
+		administration.verifyButtonIsEnabled("pageContent", "Save");
+		clickOnConfigurationButton("Cancel", "pageContent");
+
 
 		//WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03
 		testStepInfo("WR-IV-AC/NC-0009.07, WR-IV-AC/NC-0010.01, and WR-IV-AC/NC-0010.03");
+		administration.clickOnTabs("Query"); 
 		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 		clickOnButton("Ok");
-		administration.deleteExistingRow("Country Code", inactiveCountryCode, countryCodeGridId, countryCodePageID);
+		administration.deleteExistingRow("Country Code", newCountryCodes, countryCodeGridId, countryCodePageID);
 
 
 		//WR-IV-AC/NC-0008.03 - Continued below
@@ -71,16 +100,16 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
 		administration.verifycountryCodeCheckboxStatusisFalse("Active");
 		clickOnButton("Ok");
-		administration.verifyTableContains("Country Code", inactiveCountryCode, countryCodeGridId);
+		administration.verifyTableContains("Country Code", newCountryCodes, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.15
 		testStepInfo("WR-IV-AC/NC-0008.15");
-		administration.clickOnExistingRow("Country Code", inactiveCountryCode, countryCodeGridId);
+		administration.clickOnExistingRow("Country Code", newCountryCodes, countryCodeGridId);
 		clickOnButton("Reactivate");
 
 		//WR-IV-AC/NC-0008.16
 		testStepInfo("WR-IV-AC/NC-0008.16");
-		administration.verifyTableDoesNotContain("Country Code", inactiveCountryCode, countryCodeGridId);
+		administration.verifyTableDoesNotContain("Country Code", newCountryCodes, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.03 - Continued from above
 		testStepInfo("WR-IV-AC/NC-0008.03");
@@ -88,7 +117,7 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 		administration.verifycountryCodeCheckboxStatusisTrue("Active");
 		clickOnButton("Ok");
-		administration.verifyTableContains("Country Code", inactiveCountryCode, countryCodeGridId);
+		administration.verifyTableContains("Country Code", newCountryCodes, countryCodeGridId);
 
 		//WR-IV-AC/NC-0008.05 & WR-IV-AC/NC-0008.06
 		testStepInfo("WR-IV-AC/NC-0008.05 & WR-IV-AC/NC-0008.06");
@@ -148,12 +177,12 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyTabMayPresent("Country Code");
 		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
+
 		administration.clickOnExistingRow("Country Code", countryCode, countryCodeGridId);
 		clickOnConfigurationButton("Delete", "pageContent");
-		administration.clickonPopupButton("Delete Record?", "No");
+		administration.clickonDeletePopupButton("Delete Record?", "No");
 		clickOnConfigurationButton("Cancel", "pageContent");
-		List<String> countryCodeData = administration.getTableColumnData("Country Code");
-		administration.verifyRecordIsNotDeleted(countryCode, countryCodeData);
+
 		//WR-IV-AC/NC-0008.12
 		testStepInfo("WR-IV-AC/NC-0008.12");
 		administration.verifyTabMayPresent("Country Code");
@@ -192,23 +221,6 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.verifyInputFieldisEditable("Country Code");
 		clickOnConfigurationButton("Cancel", "pageContent");
 
-		//WR-IV-AC/NC-0009.02
-		testStepInfo("WR-IV-AC/NC-0009.02");
-		clickOnConfigurationButton("New", "pageContent");
-		String newCountryCodes = "I"+new Random().nextInt(99);
-		administration.enterDatainInputBox("Country Code", newCountryCodes);
-		administration.enterDatainInputBox("Country Name", countryName);
-		administration.verifyInputFieldEnabled("Country Code");
-		administration.verifyInputFieldEnabled("Country Name");
-		clickOnConfigurationButton("Save", "pageContent");
-		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newCountryCodes);
-
-		//WR-IV-AC/NC-0009.04
-		testStepInfo("WR-IV-AC/NC-0009.04");
-		administration.clickOnTabs("Query"); 
-		administration.enterDatainInputBox("Country Code", "");
-		clickOnButton("Ok");
-		accessControl.verifyRecordIsInserted("Country Code", newCountryCodes);
 
 		//WR-IV-AC/NC-0010.08
 		testStepInfo("WR-IV-AC/NC-0010.08");
@@ -235,13 +247,9 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		administration.clickonPopupButton("Please enter Country Code before continuing.", "Ok");
 		clickOnConfigurationButton("Cancel", "pageContent");
 
-		//WR-IV-AC/NC-0009.05
-		testStepInfo("WR-IV-AC/NC-0009.05");
-		administration.clickOnTabs("List");
-		administration.verifyTableContains("Country Code", newCountryCodes, countryCodeGridId);
-
 		//WR-IV-AC/NC-0010.09
 		testStepInfo("WR-IV-AC/NC-0010.09");
+		administration.clickOnTabs("List");
 		administration.clickOnExistingRow("Country Code", "MEX", countryCodeGridId);
 		administration.clickOnTabs("Country Code");
 		administration.enterDatainInputBox("Country Name", "Mexico");
@@ -257,7 +265,6 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		clickOnConfigurationButton("Save", "pageContent");
 		administration.verifyPopupMessage("A duplicate record exists. Please re-enter.");
 		administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
-		
 		//WR-IV-AC/NC-0010.10
 		testStepInfo("WR-IV-AC/NC-0010.10");
 		waitTime(2);
@@ -371,13 +378,6 @@ public class TC_019_01_CountryCode extends ApplicationKeywords{
 		clickOnAccessControlTab("Country Code");
 		clickOnButton("Ok");
 		accessControl.listData();
-		
-		//To stablize the application
-		testStepInfo("To stablize the application");
-		administration.clickOnExistingRow("Country Code", newCountryCodes, countryCodeGridId);
-		clickOnConfigurationButton("Delete", "pageContent");
-		administration.clickonPopupButton("Delete Record?", "Yes");
-		clickOnConfigurationButton("Save", "pageContent");
 
 		//WR-IV-AC/NC-0007.06 - Out of Scope: Has invalid requirement highlight color and marked as "Unable to test" on spreadsheet.
 		//WR-IV-AC/NC-0010.05 - Out of Scope: Invalid requirement

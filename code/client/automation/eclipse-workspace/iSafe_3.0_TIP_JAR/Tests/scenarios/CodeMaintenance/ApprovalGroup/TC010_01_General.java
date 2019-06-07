@@ -106,6 +106,10 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnTab("List");
 		administration.verifyuserMayCreateRecord("tab_identification", newApprovalGroup, "Approval Group");
 		
+		//WR-V-35484-0300.15
+			testStepInfo("WR-V-35484-0300.15");
+			administration.verifyTabisDisplayed("tab_identification", "Approval Group");
+				
 		//WR-V-35484-0300.13
 		testStepInfo("WR-V-35484-0300.13");
 		administration.clickOnExistingRow("Approval Group", newApprovalGroup, "tab_identification");

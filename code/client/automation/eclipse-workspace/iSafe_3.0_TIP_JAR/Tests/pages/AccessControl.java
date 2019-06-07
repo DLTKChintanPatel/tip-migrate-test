@@ -1845,9 +1845,9 @@ public class AccessControl extends ApplicationKeywords {
 		try {
 			if (isElementDisplayed(Button)) {
 				clickOn(Button);
-				testStepPassed(Button + " is Clicked");
+				testStepPassed(fieldLabel + " is Clicked");
 			} else {
-				testStepPassed(Button + " is not Clicked");
+				testStepPassed(fieldLabel + " is not Clicked");
 			}
 
 		} catch (Exception e) {

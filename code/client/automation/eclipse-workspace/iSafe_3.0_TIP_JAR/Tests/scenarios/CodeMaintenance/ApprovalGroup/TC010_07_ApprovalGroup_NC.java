@@ -191,8 +191,8 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		//To delete all existing Rows	
 		//administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
-		//WR-V-35484-0370.27
-		testStepInfo("WR-V-35484-0370.27");
+		//WR-V-35484-0350.27
+		testStepInfo("WR-V-35484-0350.27");
 		testStepInfo("partial verification only. The 'NC Login ID Relation' sub-tab shall validate inserted Login ID's are configured to receive email notifications via the Login ID");
 		//TODO: Wait and see if this requirement is staying as is or if the message is changing. But, for the requirement as-written currently (11/30/2018) the below test is complete.
 		clickOnConfigurationButton( "New","tab_secGrpToNcType");
@@ -222,8 +222,8 @@ public class TC010_07_ApprovalGroup_NC extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
 		
-		//WR-V-35484-0370.28	
-		testStepInfo("WR-V-35484-0370.28");
+		//WR-V-35484-0350.28	
+		testStepInfo("WR-V-35484-0350.28");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", inactiveLoginId);

@@ -133,8 +133,8 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		administration.verifyDataAddedInGrid("Country Code", countryCode,"countryCodeExportRelListGridContainer");
 		
 		
-		//WR-V-35484-0440.18
-		testStepInfo("WR-V-35484-0440.18");
+		//WR-V-35484-0450.18
+		testStepInfo("WR-V-35484-0450.18");
 		
 		int revisionNoBeforeClickApply=administration.verifyRevisionNoInCountryCodeTab("Revision",countryCode,"countryCodeExportRelListGridContainer" );
 		administration.clickonGridButton("pageContent","Insert Multiple");

@@ -176,8 +176,8 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
 			
-			//WR-V-35484-0360.22
-			testStepInfo("WR-V-35484-0360.22");
+			//WR-V-35484-0350.22
+			testStepInfo("WR-V-35484-0350.22");
 			clickOnConfigurationButton( "New","tab_secGrpToNcType");
 			administration.clickonRightScopeIcon("Login ID");
 			accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIdEmailNotConfigured);
@@ -207,8 +207,8 @@ public class TC010_06_ApprovalGroup_DM extends ApplicationKeywords{
 			clickOnConfigurationButton("Save","tab_secGrpToNcType");
 			administration.verifyApprovedGroupGridData("Login ID", "indium,indium1");
 			
-			//WR-V-35484-0360.23
-			testStepInfo("WR-V-35484-0360.23");
+			//WR-V-35484-0350.23
+			testStepInfo("WR-V-35484-0350.23");
 			clickOnConfigurationButton("New","tab_secGrpToNcType");
 			administration.clickonRightScopeIcon("Login ID");
 			accessControl.enterQueryDetailsofProjectAccess("Login ID", inactiveLoginId);
