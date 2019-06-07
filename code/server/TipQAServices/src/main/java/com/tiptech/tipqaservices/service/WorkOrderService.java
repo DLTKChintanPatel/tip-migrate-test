@@ -1,4 +1,4 @@
-// LINT_TAG 78230603FF0C849F909FCD5FD74F6B0D03BD731BF621C81C8159C1BF22A1EFDD
+// LINT_TAG 678BD197851280FFDF7DFCD81B904C34601C338B4B01207DF5805A023225712E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,7 @@ import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
@@ -87,6 +88,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -154,6 +156,9 @@ public class WorkOrderService {
 
     @Autowired
     TransactionDAO transactionDAO;
+    
+    @Autowired
+    private SerialService serialService;
 
     private static final String TRUE_FLAG = "T";
 
@@ -313,9 +318,23 @@ public class WorkOrderService {
 
     }
 
-    public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request) {
+    public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request) throws Exception {
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
         List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), request.getBusinessUnit());
+        if(!gSerialAssignList.isEmpty()) {
+            String partNumber = gSerialAssignList.get(0).getPartNumber();
+            List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials );
+            for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
+                for(GSerialAssign serialAssignObj : gSerialAssignList) {
+                    if(serialAssignObj.getSerialnum().equals(serialNuber) ) {
+                        serialAssignObj.setIsScrapped(true);
+                    }
+                }
+            }
+        }
+        
         List<String> gSerialUnassigned = gSerialAssignDAO.getGSerialUnassigned(request.getWorkOrder(), request.getBusinessUnit(), request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
 
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());

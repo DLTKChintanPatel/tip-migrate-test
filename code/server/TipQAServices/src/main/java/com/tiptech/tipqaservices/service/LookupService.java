@@ -1,4 +1,4 @@
-// LINT_TAG 55A8ADFE77BF1440912ED74666D200D9C957290B095EC4EF397EE78CE1F86FC4
+// LINT_TAG FC34B679F91610A3F0AFDA6027E295209D7A859E83D22EA221D1E9DD7993065
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -399,6 +399,9 @@ public class LookupService {
     @Autowired
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
     
+    @Autowired
+    private SerialService serialService;
+    
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -639,10 +642,23 @@ public class LookupService {
         return response;
     }
 
-    public FindFormSerialAssignResponseDTO getSerialAssignList(FindFormSerialAssignRequestDTO req) {
+    public FindFormSerialAssignResponseDTO getSerialAssignList(FindFormSerialAssignRequestDTO req) throws Exception {
         FindFormSerialAssignResponseDTO response = new FindFormSerialAssignResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
+        if(!serialAssignList.isEmpty()) {
+            String partNumber = serialAssignList.get(0).getPartNumber();
+            List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+            //Get serials which are dispositioned to scrap or distroyed
+            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials );
+            for(String serialNuber : serialWithFailedDisposition) {
+                for(GSerialAssign serialAssignObj : serialAssignList) {
+                    if(serialAssignObj.getSerialnum().equals(serialNuber) ) {
+                        serialAssignObj.setIsScrapped(true);
+                    }
+                }
+            }
+        }
         response.setSerialAssignList(serialAssignList);
         return response;
     }
