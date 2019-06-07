@@ -1,4 +1,4 @@
-// LINT_TAG 4D293CFFE4C9C330059C630511214B54362319C8EF6B2003B04C4B4AA3A7D290
+// LINT_TAG 4EA3B279D630269D189F48178417A29051F2DADC97255FB8F864218A4E76143A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -220,6 +220,7 @@ public class UserService {
             return userLoginResponseDTO;
         }
         userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
+        userLoginResponseDTO.setSupervisor(acIdsBum.getSupervisor());
 
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
