@@ -1,10 +1,10 @@
 <div class="white-bk">
-    <div class="sidenav" style="height: 100%">
+    <div class="sidenav" style="padding: 5px">
         <fieldset> 
            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INBOUND_AGENTS}}">{{vm.vari[0].INBOUND_AGENTS}}</legend> 
             <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
-                <!-- <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: 'T' }"> -->
-                <li ng-repeat="agents in vm.domain.originalGridData">
+                <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: 'T' }">
+                <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-8">
@@ -24,8 +24,8 @@
         <fieldset> 
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OUTBOUND_AGENTS}}">{{vm.vari[0].OUTBOUND_AGENTS}}</legend> 
              <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
-                 <!-- <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: !'T' }"> -->
-                 <li ng-repeat="agents in vm.domain.originalGridData">
+                 <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: 'F' }">
+                 <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                      <div class="col-md-12">
                          <div class="row">
                              <div class="col-md-8">
@@ -45,6 +45,11 @@
     </div>
     <div class="main">
         <div class="Header-drawable-wrapper">
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <button class="btn btn-default" style="padding-left: 30px; padding-right: 30px;" ng-disabled="vm.domain.recordEdited" ng-click="vm.goBackToBusinessScreen()">{{vm.vari[0].UPPER_OK}}</button>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-md-12">
                     <ul class="nav nav-tabs" role="tablist">
