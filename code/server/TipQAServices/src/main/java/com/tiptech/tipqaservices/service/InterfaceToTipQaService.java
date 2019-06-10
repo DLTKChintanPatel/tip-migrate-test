@@ -64,7 +64,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 break;
             case 
                 CONTRACT:
-                //response = processAgentContract(businessUnit, agentInfo);
+                response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
@@ -158,5 +158,22 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         return response;
 
     }
+
+    private Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        
+        Boolean response = false;
+        try {
+            /** @TODO put the messages in language file */
+            long logId = interfaceService.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Contract interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentContract(businessUnit, agentInfo);
+            logId = interfaceService.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Contract interface staging to TipQa");
+        }    
+        catch (Exception e) {
+            logger.error(e.getMessage());
+        }
+        
+        return response;
+    }
+    
 
 }

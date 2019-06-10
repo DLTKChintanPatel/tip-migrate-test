@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgContract;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -74,6 +75,7 @@ public class InterfaceToTipQaDAO {
 
 
 
+    private StgContractDAO stgContractDAO;
     
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
@@ -124,6 +126,32 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
                     "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage());
         }
+        return response;
+    }
+
+    public Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+        
+//        List<StgContract> stgContract = stgContractDAO.getCommodities(businessUnit);
+//        for (StgContract stgContract : StgContract) {
+//            GCommCode commodity = gCommCodeDAO.getCommodityCode(businessUnit, stgContract.getCommRefNum());
+//            Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
+//            if ("A".equals(commodity.getRStatus())) {
+//                if ((newRecord) || (!StringHelper.isNullorEmpty(stgContract.getCommDesc()) && !(stgContract.getCommDesc().equals(commodity.getCommDesc())))) {
+//                    commodity.setCommDesc(stgContract.getCommDesc());
+//                }
+//                commodity.setHostLastImportDate(stgContract.getHostLastImportDate());
+//                commodity.setHostMrpType(stgContract.getHostMrpType());
+//                commodity.setHostOrganization(stgContract.getHostOrganization());
+//
+//                response = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
+//                stgContract.setTransType(response ? "C" : "E");
+//                response = stgContractDAO.saveCommodityCode(stgContract, false);
+//            }
+//        }
+        logger.debug("Completed InterfaceToTipQaDAO");
+        
         return response;
     }
 
