@@ -1,4 +1,4 @@
-// LINT_TAG B9E2FECD530EB600C566D3E9CD09F3AC1A95551AE0D125D885D2A537C1D053D2
+// LINT_TAG E38661B0F4D38559FCEC4750D35A44DA873CE224FDE587723EF9F447C640F6BD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -795,6 +795,9 @@ class CaFollowUpController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin().allowProcWfl !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 171ED55C7491B91F1EFCB8CAD89249329D75E598A50B4556E7593DC3D89E7E4F
+// LINT_TAG 16782911985302EB8FB1DA872D422284125D752B726C9E6579720A3632A08B50
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -18,7 +18,6 @@ class CaApprovalsController extends CorrectiveActionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.caApprovalsGridContainer = 'caApprovalsGridContainer';
-        this.domain.setProcessEnabled( false );
         this.setIsStatusViewOnly( true );
         this.forceLoginIdApprAction = null;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -27,6 +26,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.forceLoginIdApprContainer = 'forceLoginIdApprContainer';
         this.forceLoginIdApprGridConfig = this.forceLoginIdApprGridConfig();
         this.forceLoginIdApprGridData = [];
+        this.messageDialogBoxService = messageDialogBoxService;
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -118,6 +118,12 @@ class CaApprovalsController extends CorrectiveActionController {
             this.applyMenuItemAccess();
             this.loadCommentMemoText();
             super.lockCa( this.caRecord.casn );
+        }
+
+        if (this.caRecord && this.caRecord.caStatus != "WA") {
+            this.domain.setProcessEnabled( false );
+        } else {
+            this.domain.setProcessEnabled( true );
         }
     }
 
@@ -598,6 +604,9 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     forceLoginIdApprOk() {
+        let dataGrid = getGridInstance( this.forceLoginIdApprContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToNext = selectedRows[0].loginid;
         angular.element( '#forceLoginIdApprModal' ).modal( 'hide' );
         let action = this.forceLoginIdApprAction;
         this.forceLoginIdApprAction = null;
@@ -733,7 +742,10 @@ class CaApprovalsController extends CorrectiveActionController {
         }
         if ( count == 0 ) {
             this.processToWFL(reassignTo);
-        }
+        } //else {
+        //     let warningMessage = this.vari[0].PLEASE_COMPLETE_ALL_APPROVALS;
+        //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // }
     }
 
     processToWFL (reassignTo) {
