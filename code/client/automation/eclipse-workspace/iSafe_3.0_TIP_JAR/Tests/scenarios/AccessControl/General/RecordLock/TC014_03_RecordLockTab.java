@@ -149,7 +149,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 				administration.checkedACRecordLockCheckbox("Locked For Offline");
 				administration.VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
 
-		/*		//WR-AC/NC-JMW0003.26
+				//WR-AC/NC-JMW0003.26
 				testStepInfo("WR-AC/NC-JMW0003.26");
 				clickOnTab("List");
 				administration.verifyPopupMessage("Please save or cancel your changes before continuing.");
@@ -160,7 +160,7 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 				administration.clickonPopupButton("Please save or cancel your changes before continuing.", "Ok");
 				administration.verifyButtonIsEnabled("pageContent", "Save");
 				administration.verifyCurrentTab("Record Lock");
-*/
+
 				
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
