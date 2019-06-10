@@ -1,4 +1,4 @@
-// LINT_TAG D12DCCCF8E5A06634B44EB4ADD27D1F9813D13050C6CCA9CF469193A82BFA818
+// LINT_TAG D42DC734B5F302E3E8F02F848A32F2DA84960A9EDFB0A2366C2B15D23D2569F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -53,6 +54,9 @@ public class InterfaceOracleToTipQaDAO {
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
     
+    @Autowired
+    private StgItemMasterDAO stgItemMasterDAO;
+
     @Autowired
     private AgentLog agentLog;
 
@@ -169,7 +173,111 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-    
+    public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+            if (agentOptions.itemMaster.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ItemMaster filter 'ItemMaster Category Set' is empty");
+                return false;
+            }
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ITEM_MASTER");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_ITEM_MASTER_V ");
+            //@TODO : SET FILTER
+
+            if (!Objects.isNull(lastRan)) {
+                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            Date hostRecordDate = null;
+            //Date hostRecordDateSets = null;
+            Date currentDate = null;
+
+            if (!Objects.isNull(sessionFactoryORA)) {
+                //Session session = HostConnectionUtils.getHostSession();
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    //@TODO : SET FILTER
+                    if (!Objects.isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostItemMasters = query.list();
+                    for (Object[] queryResult : hostItemMasters) {
+
+                        String partNumber = (String) queryResult[3];
+
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber);
+
+                        StgItemMaster stgItemMaster = new StgItemMaster();
+                        stgItemMaster.setHostOrganization((String) queryResult[0]);
+
+                        hostRecordDate = (Date) queryResult[2];
+
+                        stgItemMaster.setPartPlanner((String) queryResult[4]);
+                        stgItemMaster.setClassCode((String) queryResult[5]);
+                        stgItemMaster.setPartRevision((String) queryResult[6]);
+                        stgItemMaster.setPartDesc((String) queryResult[7]);
+                        stgItemMaster.setPartBuyer((String) queryResult[8]);
+                        stgItemMaster.setPartGroup((String) queryResult[9]);
+                        stgItemMaster.setCommRefNum((String) queryResult[10]);
+                        stgItemMaster.setInvCode((String) queryResult[11]);
+                        stgItemMaster.setFactoryCode((String) queryResult[12]);
+                        stgItemMaster.setShelfLife((long) queryResult[13]);
+
+                        stgItemMaster.setTraceBySerialNumber((String) queryResult[15]);
+                        stgItemMaster.setTraceByLotCode((String) queryResult[16]);
+                        stgItemMaster.setTraceByDateCode((String) queryResult[17]);
+                        stgItemMaster.setTraceByShelfLife((String) queryResult[18]);
+                        stgItemMaster.setTraceByReceiverNumber((String) queryResult[19]);
+                        stgItemMaster.setUnitOfMeasure((String) queryResult[20]);
+                        stgItemMaster.setModelNumber((String) queryResult[21]);
+                        stgItemMaster.setItemMake((String) queryResult[22]);
+                        stgItemMaster.setItemBuy((String) queryResult[23]);
+                        stgItemMaster.setInspRequired((String) queryResult[24]);
+                        stgItemMaster.setRiPlanningRequired((String) queryResult[25]);
+                        stgItemMaster.setTransType((String) queryResult[26]);
+                        stgItemMaster.setrStatus("A");
+                        stgItemMaster.setBusinessUnit(businessUnit);
+                        stgItemMaster.setHostLastImportDate(dateUtils.getDateTime());
+                        stgItemMaster.setHostMrpType(agentInfo.getMrpType());
+
+                        stgItemMaster.setHostLastModifiedDate(hostRecordDate);  //or hostRecordDateSets
+
+                        response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage());
+        }
+        return response;
+    }
+
     public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
         Boolean response = false;
@@ -248,4 +356,5 @@ public class InterfaceOracleToTipQaDAO {
         }
         return response;
     }
+
 }

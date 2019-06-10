@@ -1,4 +1,4 @@
-// LINT_TAG 821383EAE46D6A2042E9393553474ADDE63166EFC95364EA63B8C589A0CCA9B7
+// LINT_TAG E093D12F579D5DD87776D7B4799D11F30C3ED6E0D763A8255E7DF44991B3B1BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 CONTRACT:
                 //response = processAgentContract(businessUnit, agentInfo);
                 break;
+            case ITEM_MASTER:
+                response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             case WORK_ORDER:
                 response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
@@ -98,6 +101,25 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         
         return response;
     }
+
+    private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentItemMaster(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
     
     private Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         
@@ -114,4 +136,6 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         
         return response;
     }
+    
+    
 }

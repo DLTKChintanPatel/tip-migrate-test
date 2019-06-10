@@ -1,4 +1,4 @@
-// LINT_TAG 96A113C0C8BC0B852E658858BAFD6A6005F72F0BDC70B9D9B6D37E8A0DDDCF5F
+// LINT_TAG EA916BB1288881E58927358B911ACF30D790D444470AE079D9418251C8828742
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,10 +76,12 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 CONTRACT:
                 //response = processAgentContract(businessUnit, agentInfo);
                 break;
+            case ITEM_MASTER:
+                response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+
             case WORK_ORDER:
                 response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
-            
-            //and so on...add the rest....
                 
             default:
                 logger.error("Invalid Agent Type!");
@@ -106,7 +108,24 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         
         return response;
     }
-    
+
+    private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentItemMaster(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
     private Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
@@ -124,4 +143,6 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         
         return response;
     }
+    
+    
 }

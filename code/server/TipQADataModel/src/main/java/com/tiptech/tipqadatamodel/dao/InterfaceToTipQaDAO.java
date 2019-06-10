@@ -1,4 +1,4 @@
-// LINT_TAG D0F17C5A6AA78D2B07741D8D82B79BD2072D0170412CAC8F0B0B437F5711DE5
+// LINT_TAG 645A471131EB457C58BCB2BE140FE5A5BED66C459B81DEA33BE46B6FBAFB7CFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -23,6 +25,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 
 /**
  *
@@ -38,10 +42,16 @@ public class InterfaceToTipQaDAO {
     private GCommCodeDAO gCommCodeDAO;
     
     @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
+
+    @Autowired
+    private StgItemMasterDAO stgItemMasterDAO;
     
     @Autowired
     private StgWorkOrderDAO stgWorkOrderDAO;
@@ -100,8 +110,60 @@ public class InterfaceToTipQaDAO {
         }
         return response;
     }
-    
-    
+
+    public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
+
+            List<StgItemMaster> stgItemMasters = stgItemMasterDAO.getItemMasters(businessUnit);
+            for (StgItemMaster stgItemMaster : stgItemMasters) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Item Master record: " + stgItemMaster.getPartNumber());
+                GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
+                Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
+                if ("A".equals(itemMaster.getRStatus())) {
+                    /* transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
+                    if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
+                        itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
+                    }
+
+                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgItemMaster.getPartDesc()) && !(stgItemMaster.getPartDesc().equals(itemMaster.getPartDesc())))) {
+                        itemMaster.setPartDesc(stgItemMaster.getPartDesc());
+                    }
+                    itemMaster.setHostLastImportDate(stgItemMaster.getHostLastImportDate());
+                    itemMaster.setHostMrpType(stgItemMaster.getHostMrpType());
+                    itemMaster.setHostOrganization(stgItemMaster.getHostOrganization());
+
+                    copyProperties(stgItemMaster, itemMaster, getNullPropertyNames(stgItemMaster));
+
+                    Boolean saveResult = true;
+
+                    try {
+                        itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
+                    } catch (Exception e) {
+                        saveResult = false;
+                    }
+
+                    stgItemMaster.setrStatus(saveResult ? "C" : "E");
+                    stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo);
+                }
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage());
+        }
+        return response;
+    }
+
     public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
         Boolean response = false;
@@ -178,6 +240,5 @@ public class InterfaceToTipQaDAO {
         }
         return response;
     }
+
 }
-
-
