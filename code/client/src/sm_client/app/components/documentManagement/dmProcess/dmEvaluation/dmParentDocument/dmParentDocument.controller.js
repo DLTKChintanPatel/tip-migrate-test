@@ -1,4 +1,4 @@
-// LINT_TAG 7C2990E32E5EC7F7AF7403BF9B8734603F3FFCB634A41DE253213D6AA1D9006F
+// LINT_TAG E021C27550E88517DAAA7888B7BBEA715C7C05A9B492DA28E82D43D185E8651D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1424,6 +1424,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     loadUILayout(dmType) {
+        this.defaultUiFields();
         //dm does not have type so default to 1 always get the latest config
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
@@ -1436,7 +1437,6 @@ class DmParentDocumentController extends dmEvaluationController {
             };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
-                    this.defaultUiFields();
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
@@ -1786,9 +1786,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveConfiguration() {
-        let type = this.domain.dmData.dmType.dmTypeCode;
-        this.updateRecordsToElementsRelation();
-        this.saveUILayout(type);
+        if (this.domain.dmData && this.domain.dmData.dmType && !this.isNullOrEmpty(this.domain.dmData.dmType.dmTypePk)) {
+            let type = this.domain.dmData.dmType.dmTypeCode;
+            this.updateRecordsToElementsRelation();
+            this.saveUILayout(type);
+        }
     }
 
     displayErrorMessage(message) {
@@ -2517,7 +2519,8 @@ class DmParentDocumentController extends dmEvaluationController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
-            "dmsn":         this.domain.copyDmData.dmRecord.dmsn
+            "dmsn":         ((this.domain.dmData && this.domain.dmData.dmRecord) ? this.domain.dmData.dmRecord.dmsn :
+                ((this.domain.copyDmData && this.domain.copyDmData.dmRecord) ? this.domain.copyDmData.dmRecord.dmsn : 0))
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);

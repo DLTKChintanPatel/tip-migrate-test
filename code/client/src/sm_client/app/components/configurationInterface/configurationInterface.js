@@ -1,4 +1,4 @@
-// LINT_TAG 9705FCBD66F9A413F153D8D0394FCDF10AF4D7DEF25189DE93DD31923DF8B89
+// LINT_TAG BB7B43E4BFA3342B53C645D004E8528E5BC5F39426137343D7C337BCCB606B53
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -31,8 +31,9 @@ let configurationInterface = angular.module( 'app.configurationInterface', [
                 "abstract": true,
                 "url":      '/configurationinterface',
                 "params":   {
-                    "listData":  null,
-                    "agentData": null
+                    "listData":        null,
+                    "agentData":       null,
+                    "currentBuRecord": null
                 },
                 "template": '<configurationinterface></configurationinterface>'
             } );

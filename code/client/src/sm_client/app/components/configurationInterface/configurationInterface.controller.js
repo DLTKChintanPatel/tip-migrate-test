@@ -1,4 +1,4 @@
-// LINT_TAG 834882F65B12D3CBB1C4E5E5D29B844B927A1175FE784B7E4654A6816EC8532C
+// LINT_TAG 3AADC8F42B666DF849FDADF99B78D001C6BE8BD2488B43F346E5F45D4B2126D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,10 +54,18 @@ class configurationInterfaceController extends ComponentController {
         this.dataService.getAgentsInfo(params).then(data => {
             if (data.data.agentInfoList) {
                 this.domain.originalGridData = data.data.agentInfoList;
+                this.domain.originalGridData = this.domain.originalGridData.map(agent => {
+                    if (agent.agentType.toLowerCase().split('out').pop() == '') {
+                        agent.isInbound = 'F';
+                    } else {
+                        agent.isInbound = 'T';
+                    }
+                    return agent;
+                });
             } else {
                 this.domain.originalGridData = [];
             }
-            console.log(JSON.stringify(data.data.agentInfoList));
+            // console.log(JSON.stringify(data.data.agentInfoList));
         });
     }
 
@@ -85,6 +93,12 @@ class configurationInterfaceController extends ComponentController {
         //     console.log(typeof base_url);
         this.scope.$broadcast('SCHEDULE', params);
         this.$state.go('app.configurationinterface.schedule', { 'listData': this.domain.originalGridDataFromInterface, 'agentData': params });
+    }
+
+    goBackToBusinessScreen() {
+        if (!this.domain.recordEdited) {
+            this.$state.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+        }
     }
 
     cleanup(eventType, event) {

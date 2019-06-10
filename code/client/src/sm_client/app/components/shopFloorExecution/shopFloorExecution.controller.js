@@ -1,4 +1,4 @@
-// LINT_TAG E260F6995BDAE13F9EFD5B4BA5B7E9B1FE30D1B3AC2469937915D6531EC66C2F
+// LINT_TAG 867CB71A7FE4354A730566E113E1459361BF1488EF4038EA754C01FC647FF6CA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1298,7 +1298,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
     openSupervisorOverrideModal() {
         this.errorMessageShow = false;
-        this.supervisorLoginId = "";
+        this.supervisorLoginId = this.userData.supervisor;
         this.supervisorPassword = "";
         this.overrideComments = "";
         this.supervisorAuthenticateSuccess = false;
@@ -1350,7 +1350,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.dataService.saveSkillOverride(params).then(data => {
                 if (data.data.message) {
-                    self.warningMessage = data.data.message;
+                    self.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element("#warningModalParent").modal("show");
                 } else {
                     self.domain.currentOperationInfo.isOperationEditable = true;
@@ -1364,6 +1364,8 @@ class ShopFloorExecutionController extends ComponentController {
                     self.enableShopData(self, true);
                     self.enableClockOn(self, true);
                     angular.element("#supervisorOverride").modal("hide");
+                    this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+                    angular.element('#warningModalParent').modal('show');
                 }
             });
         } else {
@@ -1400,7 +1402,6 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element("#warningModalParent").modal("show");
                 } else {
                     angular.element("#serialNumbersModal").modal("show");
-
                     if (data.data.assignedSerialNumberList) {
                         this.serialNumbersGridData = data.data.assignedSerialNumberList;
                     }
@@ -1475,9 +1476,15 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'serialNum',
-                "caption":   lang.ASSIGNED_SERIAL_NUMBERS
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang.ASSIGNED_SERIAL_NUMBERS,
+                "cellTemplate": function (container, options) {
+                    if (options.data.isScrapped) {
+                        container.addClass('tip-red-background');
+                    }
+                    container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
+                }
             },
             {
                 "alignment": 'center',
@@ -2499,6 +2506,10 @@ class ShopFloorExecutionController extends ComponentController {
                             this.serialNumbers = [];
                             this.assignedSerialNumbers = [];
                             this.serialNumbers = data.data.gSerialUnassigned;
+                            this.scrapStatusBySerial = {};
+                            for (let key in data.data.gSerialAssignList) {
+                                this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                            }
                             this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                             if (completeAll) {
                                 if (this.serialNumbers.length > 0) {
@@ -2545,7 +2556,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     snCompletionRightAll() {
-        var selectedOpts = $('#unassignedSerial option');
+        var selectedOpts = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 

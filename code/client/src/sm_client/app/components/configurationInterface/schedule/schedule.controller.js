@@ -1,4 +1,4 @@
-// LINT_TAG 4A40BEA37AB97BA15A53215FA89C183432B2E5CE5F41FAE8DCE426D460D4384C
+// LINT_TAG C9D393BE3AC705C8A45F9BB8F4E16FD120F9053D723636F9E5844BBAF3CF4085
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -23,7 +23,7 @@ class scheduleController extends configurationInterface {
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
-            console.log(JSON.stringify(this.queryData));
+            // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
                 this.setScheduleTime();
@@ -42,30 +42,96 @@ class scheduleController extends configurationInterface {
     }
 
     setScheduleTime() {
-        let hh = 0;
-        let mm = 0;
-        if (this.interfaceAgentOptionsData.ScheduleTime) {
-            let timeList = this.interfaceAgentOptionsData.ScheduleTime.split(':');
-            if (timeList.length == 2) {
-                hh = Number.parseInt(timeList[0]);
-                mm = Number.parseInt(timeList[1]);
-                this.interfaceAgentOptionsData.ScheduleTime = new Date();
-                this.interfaceAgentOptionsData.ScheduleTime.setHours(hh, mm, 0, 0);
+        if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
+            let timeList = this.interfaceAgentOptionsData.ScheduleInterval.split(':');
+            if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
+                this.convertStringToTime(timeList.slice(0));
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+                let i = 0;
+                this.ScheduleDay = this.daysList[Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 0];
+                i++;
+                this.convertStringToTime(timeList.slice(1));
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+                let i = 0;
+                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.convertStringToTime(timeList.slice(1));
+            } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = this.interfaceAgentOptionsData.ScheduleInterval ? Number.parseInt(this.interfaceAgentOptionsData.ScheduleInterval) : null;
+            } else {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
             }
         }
         this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
     }
 
+    convertStringToTime(timeList, i = 0) {
+        if (!timeList.length) return;
+        let hh;
+        let mm = 0;
+        let ss = 0;
+        if (timeList.length > i) {
+            hh = Number.parseInt(timeList[i]);
+        }
+        i++;
+        if (timeList.length > i) {
+            mm = Number.parseInt(timeList[i]);
+        }
+        i++;
+        if (timeList.length > i) {
+            ss = Number.parseInt(timeList[i]);
+            if (timeList[i].includes('PM')) {
+                hh = hh == 12 ? 12 : (hh + 12);
+            } else {
+                hh = hh == 12 ? 0 : hh;
+            }
+        }
+        i++;
+        this.ScheduleTime = new Date();
+        this.ScheduleTime.setHours(hh, mm, ss, 0);
+    }
+
     convertScheduleTimeToString() {
-        if (!this.interfaceAgentOptionsData.ScheduleTime) return '';
-        return "" + this.interfaceAgentOptionsData.ScheduleTime.getHours() + ':' + this.interfaceAgentOptionsData.ScheduleTime.getMinutes();
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Daily' && this.ScheduleTime) {
+            return this.convertTimeToString();
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+            return '' + this.daysList.indexOf(this.ScheduleDay) + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+            return '' + this.ScheduleDate + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
+        } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily' ) {
+            return '' + this.ScheduleIntervalNumber;
+        } else {
+            return '';
+        }
+    }
+
+    convertTimeToString() {
+        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
+        const minutes = this.ScheduleTime.getMinutes();
+        const seconds = this.ScheduleTime.getSeconds();
+        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        return '' +
+            (hours < 10 ? '0' : '') +
+            hours +
+            ':' +
+            (minutes < 10 ? '0' : '') +
+            minutes +
+            ':' +
+            (seconds < 10 ? '0' : '') +
+            seconds +
+            '' +
+            suffix;
     }
 
     saveScheduleData() {
         let agentOptionsString = this.queryData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
-        agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleTime = this.convertScheduleTimeToString();
+        agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":  this.queryData.agentStatusPk,

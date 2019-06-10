@@ -1,4 +1,4 @@
-// LINT_TAG 6E7861A4FEF875EA254F44E02894052C7F64E3FADD0CF247CB6C4DA1AE0160A5
+// LINT_TAG 2DE821F1FAAFB04417B8A2B83430FFB02579F07B89DF50E4E6A475EAF4EA2EA2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,12 +7,13 @@ import 'angular-sanitize';
 import dmTypeApprovalGroupComponent from './dmTypeApprovalGroup.component';
 import dmTypeApprovalGroupService from './dmTypeApprovalGroup.svc';
 import openLoginIdFindForms from '../../../common/loginIdFindForm/loginIdFindForm';
+import openPersonApprovalGroupModals from '../../../common/reassigneeFindForm/reassigneeFindForm';
 let dmtypeapprovalgroup = angular.module( 'dmtypeapprovalgroup', [
     'ui.router',
-    'ui.bootstrap', 
+    'ui.bootstrap',
     'dispositioncodefindform',
     'locationfindform',
-    'reassigneefindform', openLoginIdFindForms.name
+    'reassigneefindform', openLoginIdFindForms.name, openPersonApprovalGroupModals.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

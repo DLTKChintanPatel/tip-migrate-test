@@ -1,4 +1,4 @@
-// LINT_TAG FA5810434D746F4B2BFF63F38B4FD57A3738444BE29E73E3F65DDB0A371F05FC
+// LINT_TAG 11086277054C0C50C38892988D93B13C15DB2A5178BBACCF3A3DD4094C65C5F1
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -183,7 +183,12 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     redirectTo(to, query) {
         let params = query;
-        this.$state.go('app.configurationinterface.agentlog', { 'listData': params, 'agentData': null });
+        let buRecord = this.domain.currentBuRecord;
+        this.$state.go('app.configurationinterface.agentlog', {
+            'listData':        params,
+            'agentData':       null,
+            'currentBuRecord': buRecord
+        });
     }
 
     exportDclDml() {

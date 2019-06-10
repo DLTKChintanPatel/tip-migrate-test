@@ -1,4 +1,4 @@
-// LINT_TAG 36BD0A0B3091AFFEA44E50FECC4F287EED11A2DA40F7ACB42AE6EA79D88B3DDC
+// LINT_TAG A56155614F54B011A607B09FE28F6850D67E96D326B52ADC4E82593E3CE20129
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -47,6 +47,20 @@ class GtTypeActivationController extends GtTypeController {
                 self.springlogout();
             }
         } );
+
+        $scope.$on( 'SAVE_DATA', function () {
+            self.convertRadioButtonsNumberToString();
+        } );
+
+        $scope.$on( 'CANCEL_DATA', function () {
+            self.convertRadioButtonsNumberToString();
+        } );
+
+        $scope.$on( 'RECORD_CHANGED', function () {
+            self.convertRadioButtonsNumberToString();
+        } );
+
+        this.convertRadioButtonsNumberToString();
     }
 
     manageScreenAccess() {
@@ -54,6 +68,12 @@ class GtTypeActivationController extends GtTypeController {
         // if(this.isNcTypeModuleViewOnly()){
         //     this.screenIsViewOnly = true;
         // }
+    }
+
+    convertRadioButtonsNumberToString() {
+        if (this.domain.gtType && this.domain.gtType.maintScreen >= 0) {
+            this.domain.gtType.maintScreen = this.domain.gtType.maintScreen.toString();
+        }
     }
 }
 
