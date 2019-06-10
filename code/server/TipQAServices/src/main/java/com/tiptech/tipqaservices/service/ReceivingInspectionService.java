@@ -1,4 +1,4 @@
-// LINT_TAG C96C515C1330167311766CAF0A9DA78EDA69A19CC0B5B5C214731ECC8AA5B982
+// LINT_TAG 5697AC488916B004CD1EED35EB5C40F5F8D34E72D0F691A669B44B66487F37A4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2544,6 +2544,7 @@ public class ReceivingInspectionService {
                 riCritRecord.setCritRev(new Long(1));
                 riCritRecord.setIsInstTextRevised("F");
                 //riCritRecord.setIsReviewTextRevised("F");
+                riCritRecord.setRStatus("A");
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCritRecord, true);
                 riCritList.add(riCritRecord);
             }

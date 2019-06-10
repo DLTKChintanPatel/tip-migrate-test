@@ -1,4 +1,4 @@
-// LINT_TAG 70FDE517D45A38E886F58502D6D3EC38D314E016A166D648C92CEA6211B9CABC
+// LINT_TAG 473C6ADD0220C4ADFB98FC8D410B0F513D841C85A0CA6D81B17B7DA5D25D6998
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import java.io.IOException;
@@ -32,7 +33,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.Callable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,6 +57,12 @@ public class InterfaceService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private GBusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -158,8 +164,37 @@ public class InterfaceService {
         return response;
     }
     
-    public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException {
+    public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
+        if(request.isUpdateVendorOptions() == true) {
+            GBusinessUnit bu = businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit());
+            
+            if(request.getOraPurchaseSupplierOnly() == null) {
+                request.setOraPurchaseSupplierOnly("F");
+            }
+            if(request.getOraDeleteSupplier() == null) {
+                request.setOraDeleteSupplier("F");
+            }
+            if(request.getOraVendorSupplierOnly() == null) {
+                request.setOraVendorSupplierOnly("F");
+            }
+            
+            bu.setOraPurchaseSupplierOnly(request.getOraPurchaseSupplierOnly());
+            bu.setOraDeleteSupplier(request.getOraDeleteSupplier());
+            bu.setOraVendorSupplierOnly(request.getOraVendorSupplierOnly());
+            
+            SaveOrUpdateBusinessUnitRequestDTO saveBuRequestDto = new SaveOrUpdateBusinessUnitRequestDTO();
+            bu.setIsCommentRevised("F");
+            saveBuRequestDto.setBusinessUnitObj(bu);
+            saveBuRequestDto.setIsUpdating(true);
+            saveBuRequestDto.setIsDeleting(false);
+            saveBuRequestDto.setIsCreating(false);
+            businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
+            
+            UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
+            response.setCurrentBusinsessUnit(businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit()));
+            return response;
+        }
         if(agentStatus == null) {
             return new UpdateAgentStatusViewResponseDTO();
         }
@@ -181,68 +216,6 @@ public class InterfaceService {
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
-        return response;
-    }
-    
-    public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
-        AgentLogListResponseDTO response = new AgentLogListResponseDTO();
-        
-        List<AgentLogDTO> agentLogs = interfaceDAO.getAgentLog(businessUnit, serviceType, processType, agentType);
-        response.setAgentLogList(agentLogs);
-        
-        return response;
-    }
-    
-    public long pushAgentLog(AgentLogDTO agentLogDTO, boolean insertOnlyDetail) throws SQLException, IOException {
-        //return interfaceDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
-        
-        return new Callable() {
-            long response = 0L; 
-            public long callable() {
-                try {
-                    response = interfaceDAO.pushAgentLog(agentLogDTO, insertOnlyDetail);
-                }
-                catch (Exception e) {
-                    logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
-                    e.printStackTrace();
-                }
-                return response;
-            }
-
-            @Override
-            public Object call() throws Exception {
-                throw new Exception("Exception Occured in pushAgentLog");
-            }
-        }.callable();
-        
-    }
-    
-    public long pushAgentLogHeader(AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {
-            
-        long response = 0L;
-        AgentLogDTO agentLogDTO = new AgentLogDTO(agentInfo.getMrpType(), 
-                agentInfo.getInterfaceType(), agentInfo.getAgentType(), 
-                agentInfo.getBusinessUnit(), logLevel.getValue(), logTrace);
-        
-        if (!Objects.isNull(agentLogDTO)) {
-            response = pushAgentLog(agentLogDTO, false);
-        }
-        
-        return response;
-    }
-    
-    public long pushAgentLogDetail(long logId, AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace) throws SQLException, IOException {
-            
-        long response = 0L;
-        
-        if (logId > 0L) {
-            AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace); 
-            if (!Objects.isNull(agentLogDTO)) {
-                agentLogDTO.setLogId(logId);
-                response = pushAgentLog(agentLogDTO, true);
-            }    
-        }
-        
         return response;
     }
     

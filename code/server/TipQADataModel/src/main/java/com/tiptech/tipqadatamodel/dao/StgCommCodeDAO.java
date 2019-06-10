@@ -1,4 +1,4 @@
-// LINT_TAG A3EF00FBB16D107BA5EC8CFBE8AB557A1CCEB53F5F3A8E7F582BB6A1F1121792
+// LINT_TAG D8C0AC7D15010EA94EEEC7727D901ED283992B900501E0CDFC8A2CDF6EC6D460
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -15,11 +21,8 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,23 +40,8 @@ public class StgCommCodeDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public StgCommCode getCommodityCode(String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(StgCommCode.class);
-        Projection proj = Projections.max("intCommodityCodeSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
-        maxRevisionQuery.setProjection(proj); 
- 
-        Criteria cr = session.createCriteria(StgCommCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("intCommodityCodeSn", maxRevisionQuery));
-        StgCommCode commCode = (StgCommCode) cr.uniqueResult();   
-        if (Objects.isNull(commCode)) {
-            commCode = new StgCommCode();
-        }
-        return commCode;
-    }
+    @Autowired
+    private AgentLog agentLog;
     
     public List<StgCommCode> getCommodities(String businessUnit){
 
@@ -61,12 +49,13 @@ public class StgCommCodeDAO {
         Criteria cr = session.createCriteria(StgCommCode.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
         List<StgCommCode> response = (List<StgCommCode>) cr.list();
         return response;
     }
     
-//    //This can be moved to intBaseDAO, maybe?
+//    //This can be moved to StgBaseDAO, maybe?
 //    public long getNextId(String businessUnit) {
 //        Session session = sessionFactory.getCurrentSession();
 //        Criteria cr = session.createCriteria(StgCommCode.class);
@@ -77,26 +66,36 @@ public class StgCommCodeDAO {
 //        return response;
 //    }
 
-    public Boolean saveCommodityCode(StgCommCode commCode, Boolean isNewRecord) throws Exception{
+    public Boolean saveCommodityCode(StgCommCode commCode, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
         Boolean response = false;
         Transaction tx = null;
+        
+        
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            
-            if (isNewRecord) {
-                session.save(commCode);
-            }
-            else{
-                session.update(commCode);
-            }
+            validateCommodity(commCode, logId, agentInfo);
+            if (commCode.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
-            tx.commit();
-            session.close();
+                if (isNewRecord) {
+                    session.save(commCode);
+                }
+                else{
+                    session.update(commCode);
+                }
+
+                tx.commit();
+                session.close();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                        "Saved commodity: " + commCode.getCommRefNum());
+            }
             response = true;
         } 
         catch (Exception e) {
+            commCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage());
             if (tx != null) {
                 tx.rollback();
             }
@@ -106,5 +105,62 @@ public class StgCommCodeDAO {
         
         return response;
     }
+    
+    public boolean updateOpportunityCount(StgCommCode commCode) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("UPDATE G_ITEM_MASTER SET RECEIVING_OPPORTUNITY_COUNT = :roc ");
+        sb.append("WHERE (COMM_REF_NUM = :commodityCode) and (RECEIVING_OPPORTUNITY_COUNT is null) and (BUSINESS_UNIT = :businessUnit)");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("roc", 1);  //default 1
+        query.setParameter("commodityCode", commCode.getCommRefNum());
+        query.setParameter("businessUnit", commCode.getBusinessUnit());
+        query.executeUpdate();
+        return true;
+    }
+
+    private void validateCommodity(StgCommCode commCode, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+
+        commCode.setCommRefNum(commCode.validate("COMM_REF_NUM", commCode.getCommRefNum(), 81, true, logId, agentInfo, agentLog));
+        commCode.setCommDesc(commCode.validate("COMM_DESC", commCode.getCommDesc(), 120, false, logId, agentInfo, agentLog));
+        commCode.setrStatus(commCode.validate("R_STATUS", commCode.getrStatus(), 1, true, logId, agentInfo, agentLog));
+
+    }
+    
+    public GCommCode getCommodityCode(String businessUnit, String commodityCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCode.class);
+        cr.add(Restrictions.eq("commRefNum", commodityCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GCommCode commCode = (GCommCode) cr.uniqueResult();   
+        if (Objects.isNull(commCode)) {
+            commCode = new GCommCode();
+            commCode.setCommRefNum(commodityCode);
+            commCode.setBusinessUnit(businessUnit);
+            
+            //defaults for new record
+            commCode.setRStatus("A");
+            commCode.setOpportunityCount(1);
+        }
+        return commCode;
+    }
+    
+//    public StgCommCode getCommodityCode(String businessUnit){
+//        Session session = sessionFactory.getCurrentSession();
+//        
+//        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(StgCommCode.class);
+//        Projection proj = Projections.max("intCommodityCodeSn");
+//        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
+//        maxRevisionQuery.setProjection(proj); 
+// 
+//        Criteria cr = session.createCriteria(StgCommCode.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Subqueries.propertyEq("intCommodityCodeSn", maxRevisionQuery));
+//        StgCommCode commCode = (StgCommCode) cr.uniqueResult();   
+//        if (Objects.isNull(commCode)) {
+//            commCode = new StgCommCode();
+//        }
+//        return commCode;
+//    }
     
 }

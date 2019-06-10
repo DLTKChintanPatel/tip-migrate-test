@@ -1,4 +1,4 @@
-// LINT_TAG BE6642C66C7065F00B96493AD762478B844AEBEC286FC1DC389CF75E9D8D70ED
+// LINT_TAG F565A662F1FCC19837B205A57DE81AE037105452A73145F198098BEAABA59B4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -983,10 +983,24 @@ public class ShopFloorService {
         return response;
     }
 
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) {
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response;
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder() );
+        List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = response.getAssignedSerialNumberList();
+        if(!assignedSerialNumberList.isEmpty()) {
+            String partNumber = assignedSerialNumberList.get(0).getPartNumber();
+            List<String> assignedSerials = assignedSerialNumberList.stream().map(AssignedSerialNumberForWorkOrderDTO::getSerialNum).collect(Collectors.toList());
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials );
+            for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
+                for(AssignedSerialNumberForWorkOrderDTO serialAssignObj : assignedSerialNumberList) {
+                    if(serialAssignObj.getSerialNum().equals(serialNuber) ) {
+                        serialAssignObj.setIsScrapped(true);
+                    }
+                }
+            }
+        }
         return response;
     }
 
