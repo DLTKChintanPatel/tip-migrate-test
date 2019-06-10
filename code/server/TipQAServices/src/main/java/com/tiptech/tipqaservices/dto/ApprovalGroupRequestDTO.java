@@ -1,4 +1,4 @@
-// LINT_TAG 893B3F58C8F1DBC844D916AF7CFCB001EEBCD040F616A83D0827D11CD1487B1C
+// LINT_TAG 96BDF68A3C55ADE8D027F417333E5BE593C3A332AEC37C636393C4C7689D2FDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,15 @@ public class ApprovalGroupRequestDTO extends NcBaseDTO {
 
     private String approvalGroup;
     private String module;
+
+    public ApprovalGroupRequestDTO() {
+    }
+
+    public ApprovalGroupRequestDTO(String approvalGroup, String module, String businessUnit) {
+        this.approvalGroup = approvalGroup;
+        this.module = module;
+        this.setBusinessUnit(businessUnit);
+    }
 
     public String getModule() {
         return module;
