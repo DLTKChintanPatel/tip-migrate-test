@@ -1,4 +1,4 @@
-// LINT_TAG 5962AF0A4A733DED2974E1B1801B0E047121D78080E35CAA03D13164259C9C42
+// LINT_TAG 9C67CDC4326687E3BD784722EAAA0A0AAEBA2BB49FA183A5DF773E311E700D21
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -13,7 +13,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 
 class ncDispositionController extends NonconformanceController {
     constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
-        super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+        super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -759,7 +759,7 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":      "ncStatus"
             },
             {
-                "id":             "childNcsn",
+                "id":             "ncWhoResp",
                 "elementType":    "input",
                 "displayLabelID": "ASSIGNED_TO",
                 "isVisible":      true,
@@ -970,10 +970,10 @@ class ncDispositionController extends NonconformanceController {
         let self = this;
         this.saveData().then( () => {
             let params = {
-                "currentLetter":    this.ncLineItem.ncLetter,
-                "fromState":        this.$state.current.name,
-                "recordIsViewOnly": !this.domain.userHasEditAccess,
-                "lineNumber":       this.ncLineItem.lineNumber
+                "currentLetter":    self.ncLineItem.ncLetter,
+                "fromState":        self.$state.current.name,
+                "recordIsViewOnly": !self.domain.userHasEditAccess,
+                "lineNumber":       self.ncLineItem.lineNumber
             };
             // this.$state.go('app.nonconformance.nctaskplan', params);
             super.navigateToPage( 'nctaskplan', params );
