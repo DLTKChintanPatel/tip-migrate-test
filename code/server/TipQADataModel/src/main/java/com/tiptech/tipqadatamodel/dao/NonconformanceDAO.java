@@ -1,4 +1,4 @@
-// LINT_TAG 89D6B31D6E9380F80E3783E6A79F54347AF778933ED2D6C16195EB44087B03CC
+// LINT_TAG 31848FB2333FC0FA41FF8AB6DADA7EE0DED590844EFA6A973C667BDC53432FF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,10 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
@@ -330,6 +334,30 @@ public class NonconformanceDAO extends BaseDAO {
         return aNonconformance.getNcsn();
     }
     
+    public long writeNonconformance(Session session, Nonconform aNonconformance, boolean isNewRecord) throws Exception {
+        ZNextId zNextIdNonconform = null;
+
+        if(isNewRecord) {
+            zNextIdNonconform = getNext("NONCONFORM", aNonconformance.getBusinessUnit(), "NCSN");
+            aNonconformance.setNcsn(zNextIdNonconform.getNextId());
+
+            String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
+            aNonconformance.setNcnumber(ncNumber);
+        }
+
+        if (isNewRecord) {
+            session.save(aNonconformance);
+        } else {
+            session.update(aNonconformance);
+        }
+
+        NonconformHist ncHist = new NonconformHist();
+        
+        BeanUtils.copyProperties(aNonconformance, ncHist); //lgh: copying after main table save
+        session.save(ncHist);
+
+        return aNonconformance.getNcsn();
+    }
     
     public List<Ncline> getNclines(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -829,12 +857,15 @@ public class NonconformanceDAO extends BaseDAO {
         return record.size();
     }
 
-    
-    public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit) {
+    public NcSerialMaster getNcSerialMaster(long ncTransactSn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcSerialMaster(session, ncTransactSn, busUnit);
+    }
+    
+    public NcSerialMaster getNcSerialMaster(Session session, long ncTransactSn, String busUnit) {
         Criteria cr = session.createCriteria(NcSerialMaster.class);
-        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        cr.add(Restrictions.eq("ncTransactSn", ncTransactSn));
+        cr.add(Restrictions.eq("businessUnit", busUnit));
         NcSerialMaster record = (NcSerialMaster)cr.uniqueResult();
         return record;
     }
@@ -920,7 +951,17 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public void writeNcSerialMaster(Session session, NcSerialMaster traceableElement, boolean isNewRecord) throws Exception {
+        if(isNewRecord) {
+            ZNextId transactNext = getNext("NC_SERIAL_MASTER", traceableElement.getBusinessUnit(), "NC_TRANSACT_SN");
+            traceableElement.setNcTransactSn(transactNext.getNextId());
 
+            session.save(traceableElement);
+        } else {
+            session.update(traceableElement);
+        }
+    }
     
     public void deleteNcSerialMaster(long ncsn, String businessUnit) {
         Session session = sessionFactory.openSession();
@@ -959,20 +1000,23 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
-
     
     public List<NcSerialCreate> getNcSerialCreates(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcSerialCreates(session, ncsn, aBusinessUnit);
+    }
+    
+    public List<NcSerialCreate> getNcSerialCreates(Session session, long ncsn, String aBusinessUnit) {
         Criteria cr = session.createCriteria(NcSerialCreate.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        cr.addOrder(Order.asc("ncLetter"));
         List<NcSerialCreate> records = cr.list();
         if(records == null) {
             records = new ArrayList<>();
         }
         return records;
     }
-
     
     public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit, boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
@@ -1947,6 +1991,22 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public List<NcMultipleReceivers> getNcMultipleReceiversList(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcMultipleReceivers> criteria = builder.createQuery(NcMultipleReceivers.class);
+        Root<NcMultipleReceivers> root = criteria.from(NcMultipleReceivers.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<NcMultipleReceivers> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
     
     public List<NcMutipleReceiversResponseDTO> getNcMultipleAssociatedReceivers(long ncsn, String businessUnit) throws Exception {
         StringBuilder sql = new StringBuilder(2048);
@@ -1984,6 +2044,22 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
 //    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+    public List<NcMultipleWorkOrders> getNcMultipleWorkOrdersList(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcMultipleWorkOrders> criteria = builder.createQuery(NcMultipleWorkOrders.class);
+        Root<NcMultipleWorkOrders> root = criteria.from(NcMultipleWorkOrders.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<NcMultipleWorkOrders> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
     
     public List<NcAssocWorkOrder> getAssociatedWorkOrders(Long ncsn, String businessUnit, String parentBu) {
         Session session = sessionFactory.getCurrentSession();
