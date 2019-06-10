@@ -1,4 +1,4 @@
-// LINT_TAG 196D62F552FECDB641FD3FBDE5EEA5F651A982B528120033D58BACA3060DA026
+// LINT_TAG AC1B165D0E2877B81726EE401CE1433E7CB60D3339DBBC64A21C30D4478EB13
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -604,6 +604,9 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     forceLoginIdApprOk() {
+        let dataGrid = getGridInstance( this.forceLoginIdApprContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToNext = selectedRows[0].loginid;
         angular.element( '#forceLoginIdApprModal' ).modal( 'hide' );
         let action = this.forceLoginIdApprAction;
         this.forceLoginIdApprAction = null;

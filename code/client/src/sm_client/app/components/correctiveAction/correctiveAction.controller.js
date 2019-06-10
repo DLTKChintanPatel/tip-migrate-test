@@ -1,4 +1,4 @@
-// LINT_TAG 13E2C92982E798204E2C8566C98149AD2C3FAF9B193B72A8A2D2AA656853322F
+// LINT_TAG CC5ED17F40FD61FBEF08CB9191FEEFD61F0DC04D5B66C279398D26774F17A981
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2010,6 +2010,9 @@ class CorrectiveActionController extends ComponentController {
     }
 
     forceLoginIdModalClickOk() {
+        let dataGrid = getGridInstance( this.loginIdContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToTemp = selectedRows[0].loginid;
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
         console.log("parent", this.assignToTemp);
         this.scope.$broadcast( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
