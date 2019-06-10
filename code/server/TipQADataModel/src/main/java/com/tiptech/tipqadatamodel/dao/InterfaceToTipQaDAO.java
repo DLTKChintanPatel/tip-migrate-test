@@ -1,4 +1,4 @@
-// LINT_TAG 48EA78866C7EFF9D37842CA6C9111B822F855A18C3850FF6D065650F5192A816
+// LINT_TAG D0F17C5A6AA78D2B07741D8D82B79BD2072D0170412CAC8F0B0B437F5711DE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -131,7 +132,26 @@ public class InterfaceToTipQaDAO {
                     workOrder.setHostLastImportDate(stgWorkOrder.getHostLastImportDate());
                     workOrder.setHostMrpType(stgWorkOrder.getHostMrpType());
                     workOrder.setHostOrganization(stgWorkOrder.getHostOrganization());
-
+                    
+                    workOrder.setPartNumber(stgWorkOrder.getPartNumber());
+                    workOrder.setPartRevision(stgWorkOrder.getPartRevision());
+                    workOrder.setOrderQty(BigDecimal.valueOf(stgWorkOrder.getOrderQty()));
+                    workOrder.setPlanner(stgWorkOrder.getPlanner());
+                    workOrder.setJobdate(stgWorkOrder.getJobDate());
+                    workOrder.setSchCompleteDate(stgWorkOrder.getSchCompleteDate());
+                    workOrder.setProject(stgWorkOrder.getProject());
+                    workOrder.setWarehouse(stgWorkOrder.getWarehouse());
+                    workOrder.setWorkOrderType(stgWorkOrder.getWorkOrderType());
+                    workOrder.setAcctClassCode(stgWorkOrder.getAcctClassCode());
+                    workOrder.setRepairNumber(stgWorkOrder.getRepairNumber());
+                    workOrder.setActualCost(BigDecimal.valueOf(stgWorkOrder.getActualCost()));
+                    workOrder.setPartStdCost(BigDecimal.valueOf(stgWorkOrder.getPartStdCost()));
+                    workOrder.setTotalIncurredCost(BigDecimal.valueOf(stgWorkOrder.getTotalIncurredCost()));
+                    workOrder.setConfigEffDate(stgWorkOrder.getConfigEffDate());
+                    workOrder.setWorkOrderStatus(stgWorkOrder.getWorkOrderStatus());
+                    workOrder.setWorkSupervisor(stgWorkOrder.getWorkSupervisor());
+                    workOrder.setProductGroup(stgWorkOrder.getProductGroup());
+                    workOrder.setProductSubgroup(stgWorkOrder.getProductSubgroup());
                      
                     
                     //For new work order, need to update Opportunity Count in ItemMaster

@@ -1,4 +1,4 @@
-// LINT_TAG DCFF6573ED76D0A1D2EE7FD473EA6123E782D59CDFE766E65741F2E21D15FD1C
+// LINT_TAG 7CB85BEE1486DF3EB2068EB4DEC37E9F1E92CD8A2BEFA0A7836A926C2BEF9598
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,11 +19,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 
 
@@ -35,24 +31,6 @@ public class StgWorkOrderDAO extends BaseDAO{
     
     @Autowired
     private AgentLog agentLog;
-    
-    public StgWorkOrder getWorkOrder(String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(StgWorkOrder.class);
-        Projection proj = Projections.max("stgWorkOrderSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
-        maxRevisionQuery.setProjection(proj); 
- 
-        Criteria cr = session.createCriteria(StgWorkOrder.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("stgWorkOrderSn", maxRevisionQuery));
-        StgWorkOrder workOrder = (StgWorkOrder) cr.uniqueResult();   
-        if (Objects.isNull(workOrder)) {
-            workOrder = new StgWorkOrder();
-        }
-        return workOrder;
-    }
     
     public GWorkOrders getWorkOrder(String businessUnit, String workOrder){
         Session session = sessionFactory.getCurrentSession();
