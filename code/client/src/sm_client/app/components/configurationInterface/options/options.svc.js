@@ -1,4 +1,4 @@
-// LINT_TAG 3B23B19235566DB37F73634E201B107D7D5640355A59BE57F44EF900CD22A770
+// LINT_TAG A545C1BE85EB682ABAA67B73E9E4A75CAA061040BFB1DD5824EA32626E215AE
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +7,7 @@ class optionsService {
         this.dataService = dataService;
     }
 
-    getGridAgentWipOperationColumns(lang) {
+    getGridAgentWipOperationColumns(lang, context) {
         let columns = [
             {
                 "alignment": 'center',
@@ -26,9 +26,47 @@ class optionsService {
                 "caption":   lang.TRANSACTION_TYPE
             },
             {
-                "alignment": 'center',
-                "dataField": 'SNAssignOperation',
-                "caption":   lang.SN_ASSIGN_OPERATIONS
+                "alignment":    'center',
+                "dataField":    'SNAssignOperation',
+                "caption":      lang.SN_ASSIGN_OPERATIONS,
+                "cellTemplate": (cellElement, cellInfo) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxRadioGroup({
+                            "items": [ {
+                                "text": lang.ASSIGN,
+                                "id":   'A'
+                            }, {
+                                "text": lang.UNASSIGN,
+                                "id":   'U'
+                            } ],
+                            "valueExpr": 'id',
+                            "value":     cellInfo.data.SNAssignOperation == 'A' ? 'A' : 'U',
+                            "layout":    'horizontal',
+                            "readOnly":  true
+                        });
+                },
+                "editCellTemplate": (cellElement, cellInfo) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxRadioGroup({
+                            "items": [ {
+                                "text": lang.ASSIGN,
+                                "id":   'A'
+                            }, {
+                                "text": lang.UNASSIGN,
+                                "id":   'U'
+                            } ],
+                            "valueExpr":      'id',
+                            "value":          cellInfo.data.SNAssignOperation == 'A' ? 'A' : 'U',
+                            "layout":         'horizontal',
+                            "readOnly":       false,
+                            "onValueChanged": (e) => {
+                                cellInfo.setValue(e.value);
+                                // context.domain.recordEdited = true;
+                            }
+                        });
+                }
             },
         ];
         return columns;

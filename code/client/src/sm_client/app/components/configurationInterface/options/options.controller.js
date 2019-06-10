@@ -1,4 +1,4 @@
-// LINT_TAG 536ABFBA3F547B0AE62E8EF42A50D162641068395FD2F3C87B0CD2C9688380CA
+// LINT_TAG 2C3DC52FC63173C79F01F38F9D9EE4423E61B2AD9E8FFD10A8445B14752FA3F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -41,7 +41,7 @@ class optionsController extends configurationInterface {
 
     getGridAgentWipOperationConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0]);
+        gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0], this);
         gridConfig.height = 200;
         gridConfig.editing = {
             "mode":          'row',
