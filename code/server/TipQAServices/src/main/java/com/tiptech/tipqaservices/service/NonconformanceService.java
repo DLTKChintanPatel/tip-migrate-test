@@ -1,4 +1,4 @@
-// LINT_TAG BEE42675CE288A74A206DFBA661C7641B139E41E01F898B5A3B9F9BFE64DEDF1
+// LINT_TAG FA2E2E9E796AD9D2E12480D5831517AFF6B08AE3BC03F5D0C9CCD51782878E27
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4081,16 +4081,16 @@ public class NonconformanceService {
             //If NC is non serialized 
             //Has multiple letter 
             //WCL is not skipped
-            if(isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
+            if (isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
                 physicalQty = BigDecimal.ZERO;  //Then set physical qty to ZERO, then let user to enter the value
             } else {
-            if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
-                physicalQty = nclineD.getLineQty();
-                physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
-            } else {
-                physicalQty = physicalQtyLeft;
-                physicalQtyLeft = BigDecimal.ZERO;
-            }
+                if (nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
+                    physicalQty = nclineD.getLineQty();
+                    physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
+                } else {
+                    physicalQty = physicalQtyLeft;
+                    physicalQtyLeft = BigDecimal.ZERO;
+                }
             }
             
             if(checkModifyNclineD(req).isModifiable()) {
@@ -4783,17 +4783,17 @@ public class NonconformanceService {
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
         List<NcAppr> approvalList = nonconformanceDAO.getNcApprovals(req.getNcsn(), req.getBusinessUnit());
         boolean isUpdate = false;
-        if(isNullorEmpty(req.getGroupId())){
+        if (isNullorEmpty(req.getGroupId())) {
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
         }
-        if(req.isIsCreateApprovalGroup()) {
-        for(NcAppr ncApproval : approvalList){
-                if(ncApproval.getPresp().equals(req.getGroupId())){
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                return response;
+        if (req.isIsCreateApprovalGroup()) {
+            for (NcAppr ncApproval : approvalList) {
+                if (ncApproval.getPresp().equals(req.getGroupId())) {
+                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                    return response;
+                }
             }
-        }
         }
         
         NcAppr ncAppr = new NcAppr();
@@ -4821,12 +4821,25 @@ public class NonconformanceService {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 this.updateNc(nonconform, "", true);
             } else if (!isNullorEmpty(req.getApprGroup())) {
-                nonconformanceDAO.saveNcAppr(ncAppr);
-                nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true);
+                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
+                assert (!isNull(gApprGroupsRecord)) : "Approval Groups Record cannot be null";
+                if(!isNull(gApprGroupsRecord)){
+                    if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
+                        response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                        return response;
+                    } else {
+                        nonconformanceDAO.saveNcAppr(ncAppr);
+                        nonconform.setNcWhoResp(req.getApprGroup());
+                        this.updateNc(nonconform, "", true);
+                    }
+                }
+                
             } else {
                 response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                return response;
             }
             
         }
