@@ -62,9 +62,9 @@ function serve() {
 
     PlugIn link: https://www.npmjs.com/package/gulp-sass
     */
-    // gulp.src('./src/sm_client/app/sass/**/*.scss')
-    //         .pipe(sass().on('error', sass.logError))
-    //         .pipe(gulp.dest('./src/sm_client/app'));
+    gulp.src('./src/sm_client/app/sass/**/*.scss')
+            .pipe(sass().on('error', sass.logError))
+            .pipe(gulp.dest('./src/sm_client/app'));
     
 
     return $.nodemon(nodeOptions)
