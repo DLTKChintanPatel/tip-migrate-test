@@ -1,4 +1,4 @@
-// LINT_TAG 645A471131EB457C58BCB2BE140FE5A5BED66C459B81DEA33BE46B6FBAFB7CFD
+// LINT_TAG B3858919BBD2BEA5DF2A1EDFE67A63611C9AD2F10F48CF82CC00962E4FC8726B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,13 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -58,6 +62,18 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private StgVendorDAO stgVendorDAO;
+
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+
+
+
     
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
@@ -238,6 +254,71 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
         }
+        return response;
+    }
+
+    public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+        try{
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
+            List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
+            for(StgVendor stgVendor : stgVendors) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Vendor record: " + stgVendor.getvNumber());
+                GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
+                Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
+
+                if("A".equals(gVendor.getRStatus())) {
+                    /** transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
+                    if("D".equals(stgVendor.getTransType()) && !newRecord) {
+                        gVendor.setRStatus("I");
+                    }
+
+                    gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
+                    gVendor.setHostMrpType(stgVendor.getHostMrpType());
+                    gVendor.setHostOrganization(stgVendor.getHostOrganization());
+                    copyProperties(stgVendor, gVendor , getNullPropertyNames(stgVendor));
+
+                    Boolean saveResult = gVendorDAO.updateSmRecord(gVendor);
+
+                    stgVendor.setrStatus(saveResult ? "C" : "E");
+                    stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo);
+                }
+            }
+            List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
+            for(StgVendorSites sites : stgVendorSites) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "VendorSites record: " + sites.getvNumber());
+                GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, sites.getvNumber(), sites.getSiteCode());
+                Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
+                if("A".equals(vendorSites.getRStatus())) {
+                    if ("D".equals(sites.getTransType()) && !newRecord) {
+                        vendorSites.setRStatus("I");  //Inactivate the commodity in main table
+                    }
+
+                    vendorSites.setHostLastImportDate(sites.getHostLastImportDate());
+                    vendorSites.setHostMrpType(sites.getHostMrpType());
+                    vendorSites.setHostOrganization(sites.getHostOrganization());
+
+                    copyProperties(sites, vendorSites , getNullPropertyNames(sites));
+
+                    Boolean saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
+
+                    sites.setrStatus(saveResult ? "C" : "E");
+                    stgVendorDAO.saveVendorSites(sites, false,logId, agentInfo);
+                }
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+        }
+
         return response;
     }
 

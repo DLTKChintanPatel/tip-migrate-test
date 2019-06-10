@@ -1,4 +1,4 @@
-// LINT_TAG EA916BB1288881E58927358B911ACF30D790D444470AE079D9418251C8828742
+// LINT_TAG CF78019DA21F7092796ADAC8DDF2378DE5AB593E96BB5206D7032F81194BC669
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,11 +78,14 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
+            	break;
+            case VENDOR:
+                response = processAgentVendor(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
 
             case WORK_ORDER:
                 response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
-                
+                break;
             default:
                 logger.error("Invalid Agent Type!");
                 break;
@@ -141,6 +144,23 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             logger.error(e.getMessage());
         }
         
+        return response;
+    }
+
+    private Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentVendor(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentVendor Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
         return response;
     }
     

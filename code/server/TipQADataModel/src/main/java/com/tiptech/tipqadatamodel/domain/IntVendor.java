@@ -1,4 +1,4 @@
-// LINT_TAG F8D701752AC912D6398FDE48BCDDB245B989E9A683F0C03442C1FC3188C208B8
+// LINT_TAG 37049A6DA0614D61577CAB1758E2D1D2D71FAECE89416DA39D61B33721853E23
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -25,6 +25,8 @@ public class IntVendor  extends DomainBase {
      private BigDecimal prevsYrPoTotalAmt;
      private Boolean errorCode;
      private Clob errorMsg;
+    private String hostMrpType;
+    private String hostOrganization;
 
     public IntVendor() {
     }
@@ -146,9 +148,21 @@ public class IntVendor  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
 
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
 
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
 
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
 
 

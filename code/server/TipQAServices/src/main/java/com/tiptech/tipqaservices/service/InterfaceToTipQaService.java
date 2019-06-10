@@ -1,4 +1,4 @@
-// LINT_TAG E093D12F579D5DD87776D7B4799D11F30C3ED6E0D763A8255E7DF44991B3B1BA
+// LINT_TAG ED8F5B1FA038A67EBE02614CC46D430C429AEB7580333A765EBA4EFD04FE7786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
+		break;
+            case VENDOR:
+                response = processAgentVendor(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case WORK_ORDER:
                 response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
@@ -100,7 +103,6 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         }
         
         return response;
-    }
 
     private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
@@ -136,6 +138,24 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         
         return response;
     }
-    
-    
+
+    private Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentVendor(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+
+    }
+
 }
