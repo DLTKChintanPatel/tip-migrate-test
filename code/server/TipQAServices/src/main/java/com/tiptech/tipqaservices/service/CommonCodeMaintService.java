@@ -2642,7 +2642,7 @@ public class CommonCodeMaintService {
         gtCommCode = gtCommCodeDAO.duplicateProcedureCode(req.getCommRefNum(), businessUnits);
         if(gtCommCode != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("DUPLICATE_REPAIR_CODE");
+            response.setMessage("DUPLICATE_PROCEDURE_CODE");
         } else {
             if(req.isIsNew()) {
                 gtCommCode = new GtCommCode(0, req.getCommRefNum(), req.getCommDesc(),

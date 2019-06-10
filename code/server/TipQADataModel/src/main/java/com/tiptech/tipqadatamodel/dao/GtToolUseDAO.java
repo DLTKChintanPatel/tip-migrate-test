@@ -1,4 +1,4 @@
-// LINT_TAG C97F4155422C885DC8E7608F3FBCF01468357C6AB78C05BC05468543B81C2EBC
+// LINT_TAG D33C6E385D020EAD6A83368F5E77E08A31C484C02395BCDDBD59CC57846D76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -309,7 +309,7 @@ public class GtToolUseDAO extends BaseDAO{
         sql.append("SELECT GT_STATUS.PREVENT_MOD_USAGE, GT_MASTER.TOOL_NUM FROM GT_MASTER GT_MASTER \n");
         sql.append(" LEFT JOIN GT_STATUS GT_STATUS ON (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE) AND (GT_STATUS.BUSINESS_UNIT IN (:businessUnitList)) \n");
         sql.append(" WHERE ((GT_MASTER.TOOL_NUM = :toolNum ) \n");
-        sql.append(" AND ((GT_MASTER.CAL_DUE_DATE < :currentDate ) OR (GT_STATUS.PREVENT_MOD_USAGE = 'T'))");
+        sql.append(" AND ((GT_MASTER.CAL_DUE_DATE is not null AND GT_MASTER.CAL_DUE_DATE < :currentDate ) OR (GT_STATUS.PREVENT_MOD_USAGE = 'T'))");
         sql.append(" AND (GT_MASTER.BUSINESS_UNIT = :businessUnit ))");
         
         Session session = sessionFactory.getCurrentSession();

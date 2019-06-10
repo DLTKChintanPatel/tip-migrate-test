@@ -1,3 +1,4 @@
+// LINT_TAG 9F2843FE4F7E7F2AD9C0D229FBF4822BDB79277B0CC13565BB5170853DF6D6BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +42,7 @@ public class AssignedSerialNumberForWorkOrderDTO {
     private String configCreated;
     private String itemType;
     private String partDesc;
+    private boolean isScrapped;
 
     public AssignedSerialNumberForWorkOrderDTO(Object[] element) {
         this.serialNum = (String)element[0];
@@ -239,6 +241,12 @@ public class AssignedSerialNumberForWorkOrderDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
-    
-    
+
+    public boolean isIsScrapped() {
+        return isScrapped;
+    }
+
+    public void setIsScrapped(boolean isScrapped) {
+        this.isScrapped = isScrapped;
+    }   
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 57C9CF9E4D8CD29E36B86B9E3B2D59BFFD3FBC2E1A7D60B08F208D1B593F8AF1
+// LINT_TAG 4BC0C17ED4D45190322FC715FF202186B6209583B56D9B8D612281A692E65E6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -237,7 +237,7 @@ public class CustomDataCaptureController {
     }
     
     @RequestMapping(value = "dm/dataCapture/getSavedData", method = RequestMethod.PUT)
-    public @ResponseBody DmCustomDataGetResponseDTO getSavedCustomElementDataForDm(@RequestBody DmCustomDataGetRequestDTO request) {
+    public @ResponseBody DmCustomDataGetResponseDTO getSavedCustomElementDataForDM(@RequestBody DmCustomDataGetRequestDTO request) {
         DmCustomDataGetResponseDTO response = null;
         try {
             if(request != null && request.validate()){
@@ -252,7 +252,7 @@ public class CustomDataCaptureController {
     }
 
     @RequestMapping(value = "dm/dataCapture/saveData", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody DmCustomDataSaveRequestDTO request) {
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForDM(@RequestBody DmCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
         try {
             if(request != null && request.validate()){

@@ -1,0 +1,115 @@
+// LINT_TAG EA3C8F5117D7C428ED0E7EB85F229293D194B44FD2CBAD2DAC7081539DFEFFD8
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GAgentLogDetail;
+import com.tiptech.tipqadatamodel.domain.GAgentLogHeader;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author mob
+ */
+@Repository(value = "AgentLogDAO")
+@Transactional
+public class AgentLogDAO {
+    
+    final static Logger logger = LogManager.getLogger(AgentLogDAO.class);
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private DateUtils dateUtils;
+    
+    public List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        List<AgentLogDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE ");
+		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
+		sql.append("where H.LOG_ID = D.LOG_ID");
+		sql.append("  and BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("  and PROCESS_TYPE = :processType ");
+		sql.append("  and AGENT_TYPE = :agentType ");
+		sql.append("order by H.LOG_ID, D.LOG_DATE ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+
+        List<Object[]> agentLogs = query.list();
+        for (Object[] queryResult : agentLogs) {
+            AgentLogDTO dto = new AgentLogDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
+    
+    public long pushAgentLog(AgentLogDTO agentLogDTO, boolean insertOnlyDetail) throws SQLException {
+        long response = 0L; 
+        if (!Objects.isNull(agentLogDTO)) {
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                if (insertOnlyDetail) {
+                    response = agentLogDTO.getLogId();
+                }
+                else{
+                    GAgentLogHeader logHeader = new GAgentLogHeader();
+                    BeanUtils.copyProperties(agentLogDTO, logHeader);
+                    session.save(logHeader);
+                    response = logHeader.getLogId();
+                }
+
+                if (response > 0L) {
+                    GAgentLogDetail logDetail = new GAgentLogDetail();
+                    BeanUtils.copyProperties(agentLogDTO, logDetail);
+                    logDetail.setLogLevel(agentLogDTO.getLogLevel());
+                    logDetail.setLogId(response);
+                    logDetail.setLogDate(dateUtils.getCurrentSQLDate());
+                    session.save(logDetail);
+                    tx.commit();
+                }    
+                session.close();
+            }
+            catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+                session.close();
+                throw e;
+            }
+        }
+        return response;
+    }
+
+}
