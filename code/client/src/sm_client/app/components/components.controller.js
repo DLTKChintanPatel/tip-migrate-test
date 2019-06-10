@@ -1236,7 +1236,15 @@ class ComponentController {
 
     getAuditTrailGridColumns(index) {
         let dataFromDb = this.allAuditTrails[index];
-        return dataFromDb.columnNames;
+        return this.getAuditTrailCaptions(dataFromDb.columnNames);
+    }
+
+    getAuditTrailCaptions(columnNames) {
+        columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
+            dataField: nameObj.dataField, caption: "R Status"
+        } : nameObj);
+
+        return columnNames;
     }
 
     getAuditTrailGridData(index) {
