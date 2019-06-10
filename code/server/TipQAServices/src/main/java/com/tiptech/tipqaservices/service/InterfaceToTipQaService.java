@@ -101,8 +101,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                     "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
-        
+
         return response;
+    }
 
     private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
