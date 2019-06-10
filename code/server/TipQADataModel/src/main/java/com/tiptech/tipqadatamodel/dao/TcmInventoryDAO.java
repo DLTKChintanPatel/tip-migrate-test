@@ -1,4 +1,4 @@
-// LINT_TAG BB6B9CB4A672CE93EA757CE96A79F821CFD32E64AB6796AD7150EB96D0397AB
+// LINT_TAG 178A67D1A7668322CC3472AA35F417599AA7158A41183ACDE47D7E398B65FCD5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -964,7 +964,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("  SELECT ATTACHMENT_GRP, COMMENT_MTSN FROM TCM_INVENTORY_REQUALIFICATION \n");
         sql.append("  WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber  \n");
         sql.append("  AND BUSINESS_UNIT = :businessUnit \n");
-        sql.append("  ORDER BY DATE_OF_REQUALIFICATION DESC \n");
+        sql.append("  ORDER BY TCM_INV_REQUALIFICATION_PK DESC \n");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("inventoryItemNumber", req.getInventoryItemNumber());
