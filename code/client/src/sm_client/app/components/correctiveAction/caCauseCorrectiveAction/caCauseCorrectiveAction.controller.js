@@ -1,4 +1,4 @@
-// LINT_TAG 92826140296F204A1A522D2E896B99E4F70DF021686849610B91C59D60552E0B
+// LINT_TAG BD8212E3A64D61F541D2BFF04F6897AAD9C0ED93B54F5527E862F8BE37FEC1DA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1141,6 +1141,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WCA") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 

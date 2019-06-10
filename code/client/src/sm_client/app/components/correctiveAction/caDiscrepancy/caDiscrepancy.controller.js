@@ -1,4 +1,4 @@
-// LINT_TAG 7858C0DCADB53A6A736A42D71A7036C797F7A3701CB47A0CC29DE828CB2E3DE1
+// LINT_TAG AD023DE7306B3FF26AAE782736A94863E569D03574E78E16CA8D2BC743588240
 
 'use strict';
 import $log from 'hlog';
@@ -1320,6 +1320,9 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "NEW") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
