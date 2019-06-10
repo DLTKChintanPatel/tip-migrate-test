@@ -37,6 +37,7 @@ public class Login_Logout extends ApplicationKeywords{
 	
 	public void Login(String username, String password) {
 		try {
+			testStepInfo("Login");
 			typeIn(txt_username, username);
 			typeIn(txt_password, password);
 			clickOn(btn_login);
@@ -101,6 +102,7 @@ public class Login_Logout extends ApplicationKeywords{
 	
 	public void logout() {
 		try {
+			testStepInfo("Logout");
 			selectFromSettingsDropDown("Logout");
 		} catch (Exception e) {
 			testStepFailed("Logout functionality failed. ERROR :"+e.getMessage());

@@ -118,13 +118,13 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		administration.clickonPopupButton("Delete Record ?", "No");
 		administration.verifyTableContains("Sequence Number", recordLockFirstRow, "recordLockListGridData");
 
-		//WR-AC/NC-JMW0003.22 & WR-AC/NC-JMW0003.25
+	/*	//WR-AC/NC-JMW0003.22 & WR-AC/NC-JMW0003.25
 		testStepInfo("WR-AC/NC-JMW0003.22 & WR-AC/NC-JMW0003.25");
 		administration.ClickOnFirstRow();
 		clickOnConfigurationButton("Delete", "pageContent");
 		administration.verifyPopupMessage("Delete Record ?");
 		administration.clickonPopupButton("Delete Record ?", "Yes");
-		verifyRecordIsDeleted("Sequence Number", recordLockFirstRow, "recordLockListGridData");
+		verifyRecordIsDeleted("Sequence Number", recordLockFirstRow, "recordLockListGridData");*/
 				
 		//WR-AC/NC-JMW0003.12
 		testStepInfo("WR-AC/NC-JMW0003.12");
@@ -137,7 +137,31 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 		administration.VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
 		administration.checkedACRecordLockCheckbox("Lock Status");
 		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+		
+		//WR-AC/NC-JMW0003.14
+				testStepInfo("WR-AC/NC-JMW0003.14");
+				administration.verifyDivCheckboxEnabled("Locked For Offline");
+				
+				//WR-AC/NC-JMW0003.15
+				testStepInfo("WR-AC/NC -JMW0003.15");
+				administration.unCheckedACRecordLockCheckbox("Locked For Offline");
+				administration.VerifyACRecordLockCheckboxstatusisFalse("Locked For Offline");
+				administration.checkedACRecordLockCheckbox("Locked For Offline");
+				administration.VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
 
+		/*		//WR-AC/NC-JMW0003.26
+				testStepInfo("WR-AC/NC-JMW0003.26");
+				clickOnTab("List");
+				administration.verifyPopupMessage("Please save or cancel your changes before continuing.");
+				
+				//WR-AC/NC-JMW0003.27
+				testStepInfo("WR-AC/NC-JMW0003.27");
+				administration.verifyPopupMessage("Please save or cancel your changes before continuing.");
+				administration.clickonPopupButton("Please save or cancel your changes before continuing.", "Ok");
+				administration.verifyButtonIsEnabled("pageContent", "Save");
+				administration.verifyCurrentTab("Record Lock");
+*/
+				
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}

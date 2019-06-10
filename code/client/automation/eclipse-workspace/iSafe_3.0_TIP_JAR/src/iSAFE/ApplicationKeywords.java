@@ -992,17 +992,15 @@ public class ApplicationKeywords extends GenericKeywords {
 	
 	public void scrollToTop()
 	{
-		/*String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";*/
 		try {
-			//if(isElementDisplayed(buttonXpath))
-			//{
+	
 			JavascriptExecutor js = (JavascriptExecutor) driver;
-			js.executeScript("window.scrollTo(0, 0);");
-		//} 
+			js.executeScript("window.scrollBy(0,-250)", "");
+		
 		}catch (Exception e) {
 			testStepFailed("Failed to scroll to an Top");
 		}
-	}
+	} 
 	
 	public void click(String tag , String value )
 	{
@@ -1203,6 +1201,20 @@ public String PopupTableIDGetter(String popupHeaderName) {
 	String id = null;
 	try {
 		tableID = "Run time ID Getter#xpath=//*[text()='"+popupHeaderName+"']/ancestor::div[@class='modal-content']//div[contains(@style,'block')]/ancestor::div[@role='presentation']";
+		id = findWebElement(tableID).getAttribute("id");
+
+	} catch (Exception e) {
+		testStepFailed("Failed to get Table ID:" +e.getMessage());
+	}
+	return id;
+}
+
+
+public String formTableIDGetter(String popupHeaderName) {
+	String tableID = null;
+	String id = null;
+	try {
+		tableID = "Run time ID Getter#xpath=//*[text()='"+popupHeaderName+"']/ancestor::div[@class='modal-content']//div[contains(@style,'block')]";
 		id = findWebElement(tableID).getAttribute("id");
 
 	} catch (Exception e) {

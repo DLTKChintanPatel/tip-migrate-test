@@ -4927,4 +4927,149 @@ public class AccessControl extends ApplicationKeywords {
 		testStepFailed(e.getMessage());
 	}
 	}
+	
+	public void isInsertMultipleButtonPresentinGridHeader(String id) {
+		String insertMultipleButton = "Insert Multiple Button#xpath=//div[@id='" + id
+				+ "']/..//preceding-sibling::div//button[contains(text(),'Insert Multiple')]";
+
+		if (isElementPresent(insertMultipleButton)) {
+			testStepPassed("Insert Multiple button is present.");
+		} else {
+			testStepFailed("Insert Multiple button is not present.");
+		}
+
+	}
+	
+	public void verifyPartNumberColumnHeaderisPresent(String headerName, String id, String tableName) {
+		boolean flag = false;
+		String actualResult = null;
+		String table = "Table#xpath=//div[@id='" + id + "']";
+		try {
+			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
+			List<WebElement> tableRows = getTableRows("Table#xpath=//div[@id='" + id + "']", tableHeader);
+			if (!tableRows.isEmpty()) {
+				for (WebElement tableRow : tableRows) {
+					actualResult = tableRow.findElement(By.xpath("//div[@id='" + id+ "']//div[@class='dx-datagrid-headers']//tr//td[@role='columnheader'][" + coloumnheaderIndex + "]")).getText();
+					if (actualResult.equals(headerName)) {
+						testStepPassed("" + headerName + " is displayed in the "+tableName+" column Header");
+						flag = true;
+						break;
+					}
+				}
+			} else {
+				testStepFailed("No data present in the column");
+			}
+			if (!flag) {
+				testStepFailed(
+						"" + headerName + "is not displayed in the list table, Instead we get [" + actualResult + "]");
+			}
+
+		} catch (Exception e) {
+			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			e.printStackTrace();
+		}
+
+	}
+	
+	public void verifyTheFindPartNumber(String formName)
+	{
+		try {
+			String form = formName+" form#xpath=//h5[text()='"+formName+"']/ancestor::div[@class='modal-content']";
+			if(isElementDisplayed(form)) {
+				testStepPassed(formName+" form is displayed");
+			}else {
+				testStepFailed(formName+" form is not displayed");
+
+			}
+		} catch (Exception e) {
+			testStepFailed(formName+" form is not present");
+		}
+	}
+	
+		public void verifyTheEditPartNumberRelation(String buttonName ) {
+		String button= buttonName+" Button#xpath=//div[@id='pageContent']//button[@title='"+buttonName+"']";
+		try {
+			
+			WebElement buttonStatus = findWebElement(button);
+			if (buttonStatus.isEnabled()) {
+				testStepPassed(buttonName+" button is enabled in edit mode");
+			} else {
+				testStepFailed(buttonName+" button is not enabled in edit mode");
+
+			}
+			
+		} catch (Exception e) {
+			testStepFailed(buttonName+" button is not Present");
+
+		}
+	}
+	
+		public String clickOnFindFormFirstThreeRow(String formHeaderName) {
+			String tableID = formTableIDGetter(formHeaderName);
+			String table = "Table#xpath=//div[@id='"+tableID+"']";
+			String columnValue = null;
+			List < WebElement > tableRows = null;
+			try {
+				doubleClickFindFromCheckBox(formHeaderName);
+				tableRows = getTableRows(table,tableRow);
+				if (!tableRows.isEmpty()) {
+					for (int index = 1; index<=3; index++) {
+
+					String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
+					columnValue = findWebElement(firstRow).getAttribute("innerHTML");
+					clickOnSpecialElement(firstRow);
+					}
+				}
+		else {
+					testStepFailed("No row is Present in grid");
+				
+			}
+				
+			} catch (Exception e) {
+				testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			}
+			return columnValue;
+		}
+		
+		public String clickOnFindFormFirstRow(String formHeaderName) {
+			String tableID = formTableIDGetter(formHeaderName);
+			String table = "Table#xpath=//div[@id='"+tableID+"']";
+			String columnValue = null;
+			List < WebElement > tableRows = null;
+			try {
+				tableRows = getTableRows(table,tableRow);
+				if (!tableRows.isEmpty()) {
+					
+					String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+					columnValue = findWebElement(firstRow).getAttribute("innerHTML");
+					clickOnSpecialElement(firstRow);
+					}
+				else {
+					testStepFailed("No row is Present in grid");
+				}
+			} catch (Exception e) {
+				testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			}
+			return columnValue;
+		}
+		public void doubleClickFindFromCheckBox(String findFormHeaderName)
+		{
+			String tableId = formTableIDGetter(findFormHeaderName);
+			String checkBox="Table checkbox#xpath=//div[@id='"+tableId+"']//tr[contains(@class,'dx-header-row')]/td/div[@role='checkbox']";
+			try {
+				if(isElementDisplayed(checkBox)) {
+					WebElement element = findWebElement(checkBox);
+					((JavascriptExecutor)driver).executeScript("arguments[0].doubleClick();", element);
+					
+				}else {
+					testStepFailed("Checkbox is Not double clicked");
+				}
+				
+			} catch (Exception e) {
+				testStepFailed("Checkbox is not present");
+
+			}
+		}
 }
+
+

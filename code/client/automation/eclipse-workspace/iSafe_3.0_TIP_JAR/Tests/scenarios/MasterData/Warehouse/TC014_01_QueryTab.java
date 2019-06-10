@@ -267,13 +267,14 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 
 		//WR-35484-MK0020.37
 		testStepInfo("WR-35484-MK0020.37");
-		masterData.clickOnWarehouseElipseIcon("Default Location Code");
+		scrollToTop();
+		masterData.clickOnWarehouseElipseIcon("Default location code");
 		administration.verifyFindFormPresent("locationQuery");
 		clickOnConfigurationButton("Query", "locationQuery");
 		administration.verifyFindFormData("locationQuery", "Location Code", locationCode);
 		administration.clickOnExistingRow("Location Code", locationCode, "findLocationQueryResult");
 		clickOnConfigurationButton("Ok", "findLocationQueryResult");
-		administration.validateInputFieldContains("Default Location Code", locationCode);
+		administration.validateInputFieldContains("Default location code", locationCode);
 
 
 		//WR-35484-MK0020.12

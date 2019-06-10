@@ -516,6 +516,8 @@ public class MasterData extends ApplicationKeywords {
 			explicitWait(checkBox);
 			if (activeCheckbox.equals("true")) {
 				clickOn(checkBox);
+				testStepPassed(fieldName+" checkbox is clicked to make inactive");
+
 			}
 			
 			else {
@@ -538,6 +540,7 @@ public class MasterData extends ApplicationKeywords {
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 			if (activeCheckbox.equals("false")) {
 				clickOn(checkBox);
+				testStepPassed(fieldName+" checkbox is clicked to make active");
 			}else{
 				testStepInfo("Already Checkbox is checked");
 			}

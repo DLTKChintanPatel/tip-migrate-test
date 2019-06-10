@@ -113,10 +113,10 @@ public class Administration extends ApplicationKeywords {
 
 			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
-			if (activeCheckbox.equalsIgnoreCase("false")) {
+			if (activeCheckbox.equalsIgnoreCase("true")) {
 				testStepPassed(fieldName + " checkbox status "+activeCheckbox);
 			} else {
-				testStepFailed(fieldName + " checkbox status "+activeCheckbox);
+				testStepFailed(fieldName + " checkbox status "+activeCheckbox+" . But as we expected as true");
 			}
 		} catch (Exception e) {
 			testStepFailed("Failed to verify "+fieldName+" checkbox status");
@@ -3259,17 +3259,19 @@ return actualResult;
 
 	public void deleteExistingGridRow(String headerName, String id, String deleteFieldName, String popup,
 			String popupButton) {
+		List<WebElement> tableRows;
 		List<String> loginIdList = new ArrayList<String>();
 		try {
 			String tableID = "Grid Table#xpath=//div[@id='" + id + "']";
 			WebElement table = findWebElement(tableID);
-			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+			tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 
 			if (!tableRows.isEmpty()) {
 				System.out.println(tableRows.size());
 				for (WebElement tableRow : tableRows) {
 					String loginIdText = tableRow.findElement(By.xpath(".//td[1]")).getText();
 					loginIdList.add(loginIdText);
+
 				}
 
 				for (String loginId : loginIdList) {
@@ -7475,13 +7477,13 @@ public void deleteExistingRow(String headerName, String expectedResult, String i
 	boolean flag = false;
 	String actualResult = null;
 	String desiredCell = null;
-	
+	List<WebElement> tableRows;
 	try {
 		String tablexpath = "table path#xpath=//div[@id='" + id + "']";
 		explicitWait(tablexpath);
 		int coloumnheaderIndex = getTableColumnIndex(tablexpath, tableHeader, headerName);
 		WebElement table = findWebElement(tablexpath);
-		List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+		tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
 		if (!tableRows.isEmpty()) {
 			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
 			for (WebElement tableRow : tableRows) {
