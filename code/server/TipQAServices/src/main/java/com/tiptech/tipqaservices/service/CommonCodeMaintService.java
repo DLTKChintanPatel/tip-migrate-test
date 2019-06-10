@@ -1,4 +1,4 @@
-// LINT_TAG A170D64044AD689B58260475886225C32AD4C36D56910C9E865FB6E7D97368D
+// LINT_TAG 4AF4F3FE8D9E15075FF3DCDC212CB8FF620CA3DA3FEE63AFD6F38ACED2F72EE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5323,7 +5323,10 @@ public class CommonCodeMaintService {
         } else {
             if(request.isIsNew()) {
                 request.getRepairOrderRecord().setRStatus("A");
+                request.getRepairOrderRecord().setDateCreated(dateUtils.getCurrentDBDate());
             }
+            request.getRepairOrderRecord().setDateModified(dateUtils.getCurrentDBDate());
+            request.getRepairOrderRecord().setWhoModified(userInfo.getLoginId());
             gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
             response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
