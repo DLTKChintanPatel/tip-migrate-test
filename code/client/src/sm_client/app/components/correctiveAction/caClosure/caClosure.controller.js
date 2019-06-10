@@ -1,4 +1,4 @@
-// LINT_TAG 4BC3941D655F661F549C5B0A1E85B1B2E6A6F8A043DE18ED642C046CF86942AD
+// LINT_TAG 5FA7DDDF0DCCD51BFA5A3ED7A8A87942B5A545DAAF7F6A25662748459ED89E3E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -503,7 +503,7 @@ class CaClosureController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isCaViewOnly = disabled;
-        if (this.caRecord && this.caRecord.caStatus != "WCL") {
+        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl !== "T") {
             disabled = true;
         }
         this.domain.setProcessEnabled( !disabled );
