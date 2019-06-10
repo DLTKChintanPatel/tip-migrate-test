@@ -1,4 +1,4 @@
-// LINT_TAG 19ECFDF5FA7141465C85CAF7081DAD4CB21F77EC45FAC2808771928D7C51C6AA
+// LINT_TAG 2AD88ABF3321027DD1BF7FE922A7203D9F3FF6E3BFBA5D9A9769511E58D3468A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -74,8 +74,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'CA_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
+            if (opt && opt.assignTo) {
+                console.log("child", opt.assignTo);
+                self.process(opt.assignTo);
+            } else {
+                self.process();
+            }
         } );
 
         this.activate();
@@ -1136,6 +1141,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin().allowProcWca !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -1161,12 +1169,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    process () {
+    process (reassignTo) {
         this.saveData().then( () => {
             let promise1 = this.loadCustomElementsDataForValidation(this.caData.calineCaCo);
             Promise.all( [ promise1 ] ).then( () => {
                 if (this.validateRequiredFields()) {
-                    this.processToWA();
+                    this.processToWA(reassignTo);
                 }
             });
         } );
@@ -1338,7 +1346,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    processToWA () {
+    processToWA (reassignTo) {
         let params = {
             "nextState":                  'WA',
             "currentState":               this.caRecord.caStatus,
@@ -1349,17 +1357,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.userData.loginId,
             "isCreateApprovalGroup":      false,
-            "isInternalUser":             this.internalUser
+            "isInternalUser":             this.internalUser,
+            "reassignTo":                 reassignTo,
         };
         this.processCa( params ).then( data => {
             let message = data.message;
             if ( message ) {
-                if ( message.indexOf( "exception" ) >= 0 ) {
+                if (message === "ASSIGN_LOGIN") {
+                    this.parentScope.forceLoginIdOpen(data.loginIdList);
+                } else if ( message.indexOf( "exception" ) >= 0 ) {
                     this.warningMessage = message;
+                    angular.element( '#warningMessCaCause' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0][message];
+                    angular.element( '#warningMessCaCause' ).modal( 'show' );
                 }
-                angular.element( '#warningMessCaCause' ).modal( 'show' );
             } else {
                 if ( data.isCreateApprovalGroup ) {
                     this.isCreateApprovalGroup = data.isCreateApprovalGroup;

@@ -1,4 +1,4 @@
-// LINT_TAG 7FD7C304212A08594CAB2558281553EF3ED127973D7D852073522B8507615330
+// LINT_TAG 3BD053C049E46B2B6B5010AC79478EBE2622FF056340560CBF279A33427AA031
 
 'use strict';
 import $log from 'hlog';
@@ -72,8 +72,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'CA_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
+            if (opt && opt.assignTo) {
+                console.log("child", opt.assignTo);
+                self.process(opt.assignTo);
+            } else {
+                self.process();
+            }
         } );
 
         this.activate();
@@ -1315,6 +1320,9 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin().allowProcNew !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -1417,7 +1425,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         return deferred.promise;
     }
 
-    process () {
+    process (reassignTo) {
         let deferred = this.$q.defer();
         this.saveData().then( flag => {
             if (flag) {
@@ -1428,7 +1436,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 Promise.all( [ promise1, promise2 ] ).then( () => {
                     if ( self.validateCaLines() ) {
                         this.acceptedDescFailLetterList = [];
-                        self.processToWCA();
+                        self.processToWCA(reassignTo);
                     }
                     deferred.resolve([]);
                 });
@@ -1524,25 +1532,29 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    processToWCA () {
+    processToWCA (reassignTo) {
         let params = {
             "nextState":    'WCA',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId":      this.userData.loginId,
+            "reassignTo":   reassignTo,
         };
         $log.info( "processToWCA:params", params );
         this.processCa( params ).then( data => {
             let message = data.message;
             if ( message ) {
-                if ( message.indexOf( "exception" ) >= 0 ) {
+                if (message === "ASSIGN_LOGIN") {
+                    this.parentScope.forceLoginIdOpen(data.loginIdList);
+                } else if ( message.indexOf( "exception" ) >= 0 ) {
                     this.warningMessage = message;
+                    angular.element( '#warningMessCaDis' ).modal( 'show' );
                 } else {
                     //this.warningMessage = this.vari[0][message];
                     this.warningMessage = ( ( this.vari[0][message] ) ? this.vari[0][message] : message );
+                    angular.element( '#warningMessCaDis' ).modal( 'show' );
                 }
-                angular.element( '#warningMessCaDis' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;

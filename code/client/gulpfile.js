@@ -1,4 +1,4 @@
-// LINT_TAG EEE00D4295B19D33C4FA267D544F8FF11522F038DCA27B7A44883E863773B92B
+// LINT_TAG 1756E3293D0E3A146CBD0CE25182862566DC9E75916CEF4CC8A6227A2C400C15
 /* eslint-disable */
 'use strict';
 
@@ -62,9 +62,9 @@ function serve() {
 
     PlugIn link: https://www.npmjs.com/package/gulp-sass
     */
-    // gulp.src('./src/sm_client/app/sass/**/*.scss')
-    //         .pipe(sass().on('error', sass.logError))
-    //         .pipe(gulp.dest('./src/sm_client/app'));
+    gulp.src('./src/sm_client/app/sass/**/*.scss')
+            .pipe(sass().on('error', sass.logError))
+            .pipe(gulp.dest('./src/sm_client/app'));
     
 
     return $.nodemon(nodeOptions)

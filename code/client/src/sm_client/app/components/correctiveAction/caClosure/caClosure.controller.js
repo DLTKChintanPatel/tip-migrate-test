@@ -1,4 +1,4 @@
-// LINT_TAG 17F03D59D5895A4DE07B047D7A11C0D587A464EA372B9F4CB1C7A19A49F44494
+// LINT_TAG 7963ADACAB294692E442F9D29B7D1A0290BCF6D9298A3FB32E3D363F96DCEE71
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -63,8 +63,13 @@ class CaClosureController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'CA_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
+            if (opt && opt.assignTo) {
+                console.log("child", opt.assignTo);
+                self.process(opt.assignTo);
+            } else {
+                self.process();
+            }
         } );
 
         var displayAdminPane = false;
@@ -498,6 +503,9 @@ class CaClosureController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isCaViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -519,13 +527,13 @@ class CaClosureController extends CorrectiveActionController {
         }
     }
 
-    process () {
+    process (reassignTo) {
         let self = this;
         self.saveData().then( () =>{
             let promise1 = self.loadCustomElementsDataForValidation(self.caData.caClosure);
             Promise.all( [ promise1 ] ).then( () => {
                 if ( self.validateCaLines() ) {
-                    self.processToCLS();
+                    self.processToCLS(reassignTo);
                 }
             });
         } );
@@ -570,23 +578,27 @@ class CaClosureController extends CorrectiveActionController {
         this.lookUpUIElementById.teamRecognized.isRequired = this.caType.typeStyle === 'T' ? true : false;
     }
 
-    processToCLS () {
+    processToCLS (reassignTo) {
         let params = {
             "nextState":    'CLS',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId":      this.userData.loginId,
+            "reassignTo":   reassignTo,
         };
         this.processCa( params ).then( data => {
             let message = data.message;
             if ( message ) {
-                if ( message.indexOf( "exception" ) >= 0 ) {
+                if (message === "ASSIGN_LOGIN") {
+                    this.parentScope.forceLoginIdOpen(data.loginIdList);
+                } else if ( message.indexOf( "exception" ) >= 0 ) {
                     this.warningMessage = message;
+                    angular.element( '#warningMessCaClo' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0][message];
+                    angular.element( '#warningMessCaClo' ).modal( 'show' );
                 }
-                angular.element( '#warningMessCaClo' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caRecord = data.caRecord;
