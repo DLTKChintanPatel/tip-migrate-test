@@ -1,4 +1,4 @@
-// LINT_TAG 3BAAF36A3402460352C60F607B907134466BC0864C919F6A6A3C9195CAADFD90
+// LINT_TAG E58F5AC02DA59897FF2F1A6B62434FBD9501590F864B8BBF95DC748A2A2B0750
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -456,7 +456,8 @@ public class TCMInventoryMasterService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response,  "TESTING_" + "TCM Label.pdf");
+        String split[] = request.getInventoryItemNumber().split("/");
+        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
 
         return response;
     }
