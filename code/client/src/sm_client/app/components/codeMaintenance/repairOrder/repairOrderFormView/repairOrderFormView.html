@@ -69,7 +69,7 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].DATE_CREATED}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</label>
                             <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateCreated" readonly>
                         </div>
                     </div>
@@ -139,7 +139,9 @@
             </fieldset>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-primary" title="CHECK_REPAIR_ORDER_CLOSE" ng-disabled="vm.domain.currentSelectedRecord && vm.domain.recordEdited == true" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
+            <div class="row">
+                <button class="btn btn-primary" title="{{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} " ng-disabled="vm.domain.currentSelectedRecord && vm.domain.recordEdited == true" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
+            </div>
         </div>
     </div>
 </div>

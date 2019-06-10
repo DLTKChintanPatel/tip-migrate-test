@@ -1,9 +1,10 @@
-// LINT_TAG DB45C4EA349B7207A3075D26F2AC927F8848AC261EB2BEF1C0CBA185BF65D9A4
+// LINT_TAG B83D1CB936652F8B88911771A1F4FECD36CD36E250591A17FB3297156BC4048D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 var parentScope = {};
 var params = {};
@@ -21,6 +22,35 @@ class AlternatePartFindFormController {
         this.$scope = $scope;
         this.$compile = $compile;
         ffo = this;
+
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if (e.value == undefined) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": false
+                });
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        "value": true
+                    });
+                }
+            }
+        };
     }
 
     initialize() {
@@ -30,6 +60,12 @@ class AlternatePartFindFormController {
         this.findForm.routingReleased = true;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierPartNumberMRUValues = this.dataService.getMRUList("supplierPartNumberMRU");
+        this.supplierPartRevisionMRUValues = this.dataService.getMRUList("supplierPartRevisionMRU");
+        this.manufacturerMRUValues = this.dataService.getMRUList("manufacturerMRU");
+        this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
+        this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
+        this.alternatePartRowData = {};
     }
 
     isNullOrEmpty(field) {
@@ -40,34 +76,49 @@ class AlternatePartFindFormController {
     }
 
     setup() {
-        if (this.isNullOrEmpty(params.partNumber)) {
-            //parentScope.warningMessage = this.lang.ENTER_VALID_PART_NUMBER;
+        // if (this.isNullOrEmpty(params.partNumber)) {
+        //     //parentScope.warningMessage = this.lang.ENTER_VALID_PART_NUMBER;
 
-            //emit to component controller to set warning mess scope
-            childScope.$emit("SET_WARNING_MESS", this.lang.ENTER_VALID_PART_NUMBER);
-            angular.element('#alternatePartQuery').modal('hide');
-            angular.element('#warningMess').modal('show');
-            return false;
-        } else {
-            this.findForm.partNumber = params.partNumber;
-            return true;
-        }
+        //     //emit to component controller to set warning mess scope
+        //     childScope.$emit("SET_WARNING_MESS", this.lang.ENTER_VALID_PART_NUMBER);
+        //     angular.element('#alternatePartQuery').modal('hide');
+        //     angular.element('#warningMess').modal('show');
+        //     return false;
+        // } else {
+        this.findForm.partNumber = params.partNumber;
+        //     return true;
+        // }
     }
 
     findAlternatePart() {
         angular.element('#alternatePartListTab').trigger('click');
 
+        if (this.findForm.partNumber) {
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        }
         if (this.findForm.supplier) {
             this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
         }
-        if (this.findForm.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
+        if (this.findForm.supplierPartNumber) {
+            this.dataService.addMRUEntry("supplierPartNumberMRU", this.findForm.supplierPartNumber);
+        }
+        if (this.findForm.supplierPartRevision) {
+            this.dataService.addMRUEntry("supplierPartRevisionMRU", this.findForm.supplierPartRevision);
+        }
+        if (this.findForm.manufacturer) {
+            this.dataService.addMRUEntry("manufacturerMRU", this.findForm.manufacturer);
+        }
+        if (this.findForm.manufacturerPartNumber) {
+            this.dataService.addMRUEntry("manufacturerPartNumberMRU", this.findForm.manufacturerPartNumber);
+        }
+        if (this.findForm.manufacturerPartRevision) {
+            this.dataService.addMRUEntry("manufacturerPartRevisionMRU", this.findForm.manufacturerPartRevision);
         }
 
         this.alternatePartListGridData = [];
         let findParams = {
             "partNumber":         this.findForm.partNumber,
-            "preferredPart":      this.findForm.preferred,
+            "preferredPart":      this.findForm.preferred == true ? 'T' : this.findForm.preferred == false ? 'F' : null,
             "supplier":           this.findForm.supplier,
             "supplierPartNumber": this.findForm.supplierPartNumber,
             "supplierPartRev":    this.findForm.supplierPartRevision,
@@ -131,7 +182,7 @@ class AlternatePartFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PN,
+                "caption":   lang.PART_NUMBER,
             },
             {
                 "alignment": 'center',
@@ -140,18 +191,18 @@ class AlternatePartFindFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'supplier',
-                "caption":   lang.SUPPLIER,
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'preferredPart',
                 "caption":   lang.PREFERRED,
             },
             {
                 "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'supplierPartNumber',
-                "caption":   lang.SUPPLIER_PN,
+                "caption":   lang.SUPPLIER_PART_NUMBER,
             },
             {
                 "alignment": 'center',
@@ -161,7 +212,7 @@ class AlternatePartFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'mfgPartNumber',
-                "caption":   lang.MANUFACTURER_PN,
+                "caption":   lang.MANUFACTURER_PART_NUMBER,
             },
             {
                 "alignment": 'center',
@@ -240,6 +291,16 @@ class AlternatePartFindFormController {
         this.alternatePartRowData = {};
     }
 
+    queryPartNumber () {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK (rowsData) {
+        if (rowsData && rowsData.length > 0 && rowsData[0] && rowsData[0].partNumber) {
+            this.findForm.partNumber = rowsData[0].partNumber;
+        }
+    }
+
     queryManufacturer() {
         this.handleQuery('manufacturerQuery');
         openManufacturerFindForm(this);
@@ -283,7 +344,7 @@ export function openAlternatePartFindForm(pageScope, param, scope) {
     parentScope = pageScope;
     params.partNumber = param;
     childScope = scope;
-    //ffo.setup();
+    ffo.setup();
 
     angular.element('#alternatePartQuery').modal('show');
     angular.element('#alternatePartQueryTab').trigger('click');
