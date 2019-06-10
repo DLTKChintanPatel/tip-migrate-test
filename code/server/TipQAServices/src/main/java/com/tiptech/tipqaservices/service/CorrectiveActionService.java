@@ -1,4 +1,4 @@
-// LINT_TAG E14362838BF054E51BE43B5CF3736B80797ABBB25C37CC8A557CB895E17B9D82
+// LINT_TAG D96F72E921CF6CB8CE286A087319C95B9D367DFD9C54B99397FB0FEA963466E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1651,6 +1651,11 @@ public class CorrectiveActionService extends BaseDAO {
         }
         switch (req.getNextState()) {
             case "WCA":
+                //server check to make sure processing from right state
+                if(!("NEW").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
                 if (calineDList == null || calineDList.isEmpty()) {
                     response.setMessage("WARN_DISCREPANCY_LETTER");
@@ -1691,6 +1696,11 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 break;
             case "WA":
+                //server check to make sure processing from right state
+                if(!("WCA").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 BaseDTO baseObj = new BaseDTO();
                 baseObj = hasTaskPlans(correctObj, caTypeObj);
                 if (isNullorEmpty(baseObj.getMessage())) {
@@ -1771,6 +1781,11 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 break;
             case "WFL":
+                //server check to make sure processing from right state
+                if(!("WA").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (calineCaCoByA.getActionDueDate() != null) {
@@ -1801,6 +1816,11 @@ public class CorrectiveActionService extends BaseDAO {
 
                 break;
             case "WCL":
+                //server check to make sure processing from right state
+                if(!("WFL").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
                 String assignedToWcl = null;
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
