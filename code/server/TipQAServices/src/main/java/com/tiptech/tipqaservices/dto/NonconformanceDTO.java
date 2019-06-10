@@ -1,4 +1,4 @@
-// LINT_TAG 7BB5C4F1DFE5418ECDC420A87E4B88381AE0CFDD4794DB9631B78760CAAB5798
+// LINT_TAG E41FBF4BEC16890C8AD4A06187AF95FC7EBC08CC41D4039D2837DC388A205B28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
+import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
+import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -62,6 +64,8 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
     private boolean doNotLockRecord;
+    private List<NcMultipleWorkOrders> workOrderList;
+    private List<NcMultipleReceivers> receiverList;
 
     public NonconformanceDTO() {
     }
@@ -280,6 +284,22 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setViewLetterList(List<NcLineDDTO> viewLetterList) {
         this.viewLetterList = viewLetterList;
+    }
+
+    public List<NcMultipleWorkOrders> getWorkOrderList() {
+        return workOrderList;
+    }
+
+    public void setWorkOrderList(List<NcMultipleWorkOrders> workOrderList) {
+        this.workOrderList = workOrderList;
+    }
+
+    public List<NcMultipleReceivers> getReceiverList() {
+        return receiverList;
+    }
+
+    public void setReceiverList(List<NcMultipleReceivers> receiverList) {
+        this.receiverList = receiverList;
     }
 
     @Override
