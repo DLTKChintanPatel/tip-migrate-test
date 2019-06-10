@@ -7988,3 +7988,4 @@ CA_TYPE_CHANGE_WARNING = Changing CA type will impact on what you see in the scr
 SELECT_NEW_CA_FROM_RISK = Would you like to select a different CA Type based on this Risk Assessment?
 CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT = Click to Copy a Link to this Document
 DUPLICATE_PROCEDURE_CODE = A duplicate active or inactive Procedure Code already exists in the database. Please re-enter.
+TRANSFER_OUT_TRANSACTION = Transfer Out Transactions
