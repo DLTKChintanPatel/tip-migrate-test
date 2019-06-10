@@ -1,4 +1,4 @@
-// LINT_TAG FF1C171133C8A6A82D9FA990AF81D22D3A22303DEF89EA7415AAE4D5FED5B442
+// LINT_TAG E8B6AEA819E9D9B426E9DC8A010E5E9360646E5F8B180F8FC49533E3D206C42E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,6 +167,7 @@ import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -311,6 +312,9 @@ public class InspectionService {
     
     @Autowired
     private ShopFloorService shopFloorService;
+    
+    @Autowired
+    private SerialService serialService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -499,8 +503,8 @@ public class InspectionService {
         return response;
     }
     
-    public SerialListResponseDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) {
-        SerialListResponseDTO response = new SerialListResponseDTO();
+    public SerialMapDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) throws Exception {
+        SerialMapDTO response = new SerialMapDTO();
         String busUnit = req.getBusinessUnit();
         if ( StringUtils.isEmpty( busUnit ) ) {
             busUnit = userInfo.getBusinessUnit();
@@ -534,7 +538,24 @@ public class InspectionService {
 //            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
 
         }
-        response.setSerialList( serialList );
+        Map<String, Boolean> serialByScrapStatus = new HashMap<>();
+        if(!serialList.isEmpty()) {
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList );
+            //Set scrap status for all serials to False
+            for(String serialNumberTemp : serialList) {
+                serialByScrapStatus.put(serialNumberTemp, Boolean.FALSE);
+            }
+            //Set the correct scrap status
+            for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
+                for(String serialNumberTemp : serialList) {
+                    if(serialNumberTemp.equals(serialNuber) ) {
+                        serialByScrapStatus.put(serialNuber, Boolean.TRUE);
+                    }
+                }
+            }
+        }
+        response.setSerialList( serialByScrapStatus );
         return response;
     }
     
