@@ -1,4 +1,4 @@
-// LINT_TAG D545854730A331D8A9C2DC7B6A4D152452CCEAEE17190DC581A01E69953B82B5
+// LINT_TAG 382947A9B30CBB96A6DE39A319E311B34D23DEBD9FA0CC7ED53E6CCCB091391B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1830,7 +1830,8 @@ class IpInspectController extends ComponentController {
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
                 }
             } else {
-                self.unassigned = data.data.serialList;
+                self.scrapStatusBySerial = data.data.serialList;
+                self.unassigned = Object.keys(data.data.serialList);
             }
             return data;
         } );
@@ -1853,17 +1854,18 @@ class IpInspectController extends ComponentController {
                 let minLeft = 0;
                 let minRight = 1;
                 let lrparams = {
-                    "title":        self.vari[0].ALLOCATED_SN_FROM_WO,
-                    "itemOneTitle": self.vari[0].PART_NUMBER,
-                    "itemOne":      self.newRec.partNumber,
-                    "itemTwoTitle": self.vari[0].WORK_ORDER,
-                    "itemTwo":      self.newRec.workOrder,
-                    "leftTitle":    self.vari[0].UNASSIGNED,
-                    "leftItems":    self.unassigned,
-                    "rightTitle":   self.vari[0].ASSIGNED,
-                    "rightItems":   self.assigned,
-                    "minLeft":      minLeft,
-                    "minRight":     minRight
+                    "title":               self.vari[0].ALLOCATED_SN_FROM_WO,
+                    "itemOneTitle":        self.vari[0].PART_NUMBER,
+                    "itemOne":             self.newRec.partNumber,
+                    "itemTwoTitle":        self.vari[0].WORK_ORDER,
+                    "itemTwo":             self.newRec.workOrder,
+                    "leftTitle":           self.vari[0].UNASSIGNED,
+                    "leftItems":           self.unassigned,
+                    "rightTitle":          self.vari[0].ASSIGNED,
+                    "rightItems":          self.assigned,
+                    "minLeft":             minLeft,
+                    "minRight":            minRight,
+                    "scrapStatusBySerial": self.scrapStatusBySerial
                 };
                 openTwoPaneForm( self, lrparams );
                 angular.element( "#twoPaneForm" ).modal( "show" );

@@ -1,4 +1,4 @@
-// LINT_TAG 8446626AD5B9D3EA4DCF9BC77C85FA07CC358D7F2B9EBF2BB0F59F96644D45F6
+// LINT_TAG C3931752247536BB1A2B55F7EA6CC4BD19AC5088E8310CE503855970FFDE37CF
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -939,18 +939,21 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord.workOrder) {
             let foundSerial = false;
             let params = {
+                "partNumber":   this.ncRecord.ncPn,
                 "workOrder":    this.ncRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+            this.dataService.findSerialAssignList(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
+                data = data.data;
                 if (data.message) {
                     self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
-                    for (let entry of data.snTransCurrList) {
+                    for (let entry of data.serialAssignList) {
                         let serialNumObj = {
-                            "serialNumber": entry.serialnum
+                            "serialNumber": entry.serialnum,
+                            "isScrapped":   entry.isScrapped
                         };
                         self.workOrderSerials.push(serialNumObj);
                         foundSerial = true;
@@ -1040,23 +1043,28 @@ class NcIdentificationController extends NonconformanceController {
         }
         let minLeft = 0;
         let minRight = this.ncRecord.ncQtyNc;
+        let scrapStatusBySerial = {};
+        for (let key in this.workOrderSerials) {
+            scrapStatusBySerial[this.workOrderSerials[key].serialNumber] = this.workOrderSerials[key].isScrapped;
+        }
         if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
             this.unassigned = [];
             this.twoPaneDone();
         } else {
             let lrparams = {
-                "title":        this.vari[0].ALLOCATED_SN_FROM_WO,
-                "itemOneTitle": this.vari[0].PART_NUMBER,
-                "itemOne":      this.ncRecord.ncPn,
-                "itemTwoTitle": this.vari[0].WORK_ORDER,
-                "itemTwo":      this.ncRecord.workOrder,
-                "leftTitle":    this.vari[0].UNASSIGNED,
-                "leftItems":    this.unassigned,
-                "rightTitle":   this.vari[0].ASSIGNED,
-                "rightItems":   this.assigned,
-                "minLeft":      minLeft,
-                "minRight":     minRight
+                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
+                "itemOneTitle":        this.vari[0].PART_NUMBER,
+                "itemOne":             this.ncRecord.ncPn,
+                "itemTwoTitle":        this.vari[0].WORK_ORDER,
+                "itemTwo":             this.ncRecord.workOrder,
+                "leftTitle":           this.vari[0].UNASSIGNED,
+                "leftItems":           this.unassigned,
+                "rightTitle":          this.vari[0].ASSIGNED,
+                "rightItems":          this.assigned,
+                "minLeft":             minLeft,
+                "minRight":            minRight,
+                "scrapStatusBySerial": scrapStatusBySerial
             };
             openTwoPaneForm(this, lrparams);
             angular.element("#twoPaneForm").modal("show");
@@ -4380,7 +4388,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     snTraceMoveRightAll() {
-        var selectedOpts = $('#unassignedSerial option');
+        var selectedOpts = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts);
     }
 
@@ -4778,10 +4786,19 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
                 this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
-
                 if (defaultAssigned) {
+                    //Keep scrapped serial at left side
                     this.traceGridData = [];
-                    this.assignGridData = data.data.serialAssignList;
+                    this.traceGridData = data.data.serialAssignList.filter(function (x) {
+                        return x.isScrapped == true;
+                    });
+                    this.traceGridDataIndexMap = this.traceGridData.map(function (x) {
+                        return x.serialnum;
+                    });
+                    //Keep rest serials to the right
+                    this.assignGridData = data.data.serialAssignList.filter(function (x) {
+                        return x.isScrapped == false;
+                    });
                     this.assignGridDataIndexMap = this.assignGridData.map(function (x) {
                         return x.serialnum;
                     });
@@ -4792,7 +4809,7 @@ class NcIdentificationController extends NonconformanceController {
                     });
                     this.assignGridData = [];
                     //Autoselect serial if only 1 is available
-                    if (this.traceGridData && this.traceGridData.length == 1 && this.assignGridData.length == 0) {
+                    if (this.traceGridData && this.traceGridData.length == 1 && this.traceGridData[0].isScrapped == false && this.assignGridData.length == 0) {
                         let serialToAutoSelect = this.traceGridData[0].serialnum;
                         let elementIndex = this.traceGridDataIndexMap.indexOf(serialToAutoSelect);
                         if (elementIndex > -1) {

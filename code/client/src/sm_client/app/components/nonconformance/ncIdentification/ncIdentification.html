@@ -768,7 +768,7 @@
                     <div class="col-sm-5">
                         <label>{{vm.vari[0].UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple>
-                            <option ng-repeat="options in vm.traceGridData" value="{{options.serialnum}}">{{options.serialnum}}</option>
+                            <option ng-repeat="options in vm.traceGridData" value="{{options.serialnum}}" ng-class="{ 'red-bg' : options.isScrapped }" ng-disabled="options.isScrapped">{{options.serialnum}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">

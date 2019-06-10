@@ -1,4 +1,4 @@
-// LINT_TAG 64276CF127166A35DA8A664F1E8B2E96BC2835B45EEB223CA8C8B11464B3ED52
+// LINT_TAG 1537AA27493730C18CF1980199B0834F10F2FDF016E0830F9C01FECE71D3C0F9
 'use strict';
 import $log from 'hlog';
 
@@ -37,7 +37,7 @@ class TwoPaneFormController {
     }
 
     lToRall () {
-        var selectedOpts = $( '#leftSide option' );
+        var selectedOpts = $( '#leftSide option:enabled' );
         this.moveItems( this.leftItems, this.rightItems, selectedOpts );
     }
 
@@ -56,7 +56,6 @@ class TwoPaneFormController {
         var selectedOpts = $( '#rightSide option' );
         for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
             if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
-                var found = true;
                 this.moveItems( this.rightItems, this.leftItems, selectedOpts[i] );
                 $( '#inputField' ).val( "" );
                 break;
@@ -64,9 +63,8 @@ class TwoPaneFormController {
         }
         if ( found == false ) {
             selectedOpts = $( '#leftSide option' );
-            for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
+            for ( let i = 0 ;i < selectedOpts.length ;i++ ) {
                 if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
-                    var found = true;
                     this.moveItems( this.leftItems, this.rightItems, selectedOpts[i] );
                     $( '#inputField' ).val( "" );
                     break;
@@ -89,11 +87,12 @@ class TwoPaneFormController {
         this.minLeft = params.minLeft;
         this.minRight = params.minRight;
         this.twoPaneCaller = params.twoPaneCaller;
+        this.scrapStatusBySerial = params.scrapStatusBySerial ? params.scrapStatusBySerial : {};
     }
 
     sendResult () {
         this.parentScope.twoPaneDone.call ( this.parentScope );
-		angular.element( "#twoPaneForm" ).modal( "hide" );
+        angular.element( "#twoPaneForm" ).modal( "hide" );
     }
 }
 

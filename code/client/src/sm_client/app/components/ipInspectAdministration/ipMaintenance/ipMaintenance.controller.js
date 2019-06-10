@@ -1,4 +1,4 @@
-// LINT_TAG 7C69C58FCC7432CC1AC8F5B1D0CBED8782059CA03DF7F3F7853BD59BAD76BE21
+// LINT_TAG 2E9F52A9985FAE4817F80164FF9A42CD633B96EBA755B71F2516048EAE37C730
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -40,7 +40,7 @@ class IpMaintenanceController extends ComponentController {
                 super.cleanup();
                 doLogout = false;
                 break;
-            case "stateChange":
+            case "stateChange": {
                 let goingTo = super.getGoingToState();
                 if ( event ) {
                     //Need to show warning when user wants to navigate to different screen without saving
@@ -60,6 +60,7 @@ class IpMaintenanceController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
             case "tip:download":
                 if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
@@ -125,33 +126,32 @@ class IpMaintenanceController extends ComponentController {
         return promise;
     }
 
-    getGSerialAssign(){
+    getGSerialAssign() {
         let params = {
-            workOrder: this.domain.inspectDetails.ipRec.workOrder,
-            businessUnit: this.userData.businessUnit
-        }
+            "workOrder":    this.domain.inspectDetails.ipRec.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.findSerialAssignList( params ).then( data => {
             $log.info( "serialAssign: ", data );
             if ( data.data.message ) {
-
+                //
             } else {
                 this.domain.gSerialAssign = data.data.serialAssignList;
-                if(this.domain.gSerialAssign.length > 0){
-                    //get avaliable serial numbers 
+                if (this.domain.gSerialAssign.length > 0) {
+                    //get avaliable serial numbers
                     this.getSerialNumbers();
                 }
             }
         } );
     }
 
-    getSerialNumbers(){
+    getSerialNumbers() {
         this.domain.inspectDetails.assignedSerialNumbers = [];
-        for(var i=0;i<this.domain.inspectDetails.serialList.length;i++){
+        for (var i = 0;i < this.domain.inspectDetails.serialList.length;i++) {
             //only allow O status to be moved otherwise you can curupt your data
-            if(this.domain.inspectDetails.serialList[i].mrpStatus == "O"){
-              this.domain.inspectDetails.assignedSerialNumbers.push(this.domain.inspectDetails.serialList[i].serialNum);  
+            if (this.domain.inspectDetails.serialList[i].mrpStatus == "O") {
+                this.domain.inspectDetails.assignedSerialNumbers.push(this.domain.inspectDetails.serialList[i].serialNum);
             }
-            
         }
         //get serial numbers
         let params = {
@@ -174,7 +174,8 @@ class IpMaintenanceController extends ComponentController {
                 }
                 //angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
-                self.domain.inspectDetails.serialNumbers = data.data.serialList;
+                self.scrapStatusBySerial = data.data.serialList;
+                self.domain.inspectDetails.serialNumbers = Object.keys(data.data.serialList);
             }
         } );
     }
@@ -203,12 +204,11 @@ class IpMaintenanceController extends ComponentController {
         if ( this.userData.menuAccessMap.IPfrmIpRecord121.accessType != 'E' ||  this.getFlagChange() ) {
             return false;
         } else {
-            if(this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W"){
+            if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W") {
                 return true;
             } else {
                 return false;
             }
-            
         }
     }
 
@@ -246,8 +246,8 @@ class IpMaintenanceController extends ComponentController {
     }
 
     prevIP () {
-            this.domain.currentIpRecordIndex--;
-            this.doRecordChange();
+        this.domain.currentIpRecordIndex--;
+        this.doRecordChange();
     }
 
     nextIP () {
@@ -266,8 +266,6 @@ class IpMaintenanceController extends ComponentController {
             this.scope.$broadcast( 'IP_RECORD_CHANGED' );
         });
     }
-
-    
 }
 
 export default IpMaintenanceController;
