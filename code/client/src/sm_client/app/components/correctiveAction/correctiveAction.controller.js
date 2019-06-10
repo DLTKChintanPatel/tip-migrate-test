@@ -1,4 +1,4 @@
-// LINT_TAG AA9526A03FC7A0E9FEC2A6D97CB591612136AA26421F9A660EA6076A8557CA04
+// LINT_TAG 13E2C92982E798204E2C8566C98149AD2C3FAF9B193B72A8A2D2AA656853322F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1910,6 +1910,109 @@ class CorrectiveActionController extends ComponentController {
             return true;
         }
         return false;
+    }
+
+    forceLoginIdOpen(loginList) {
+        this.loginIdContainer = 'loginIdContainer';
+        this.loginIdGridConfig = this.getLoginIdGridConfig();
+        this.loginIdGridData = loginList;
+        angular.element( '#forceLoginIdModal' ).modal( 'show' );
+    }
+
+    getLoginIdGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            if (this.loginIdGridData.length > 0) {
+                $log.info( 'onContentReady', e );
+                superOnContentReady(e);
+                let dataGrid = getGridInstance( this.loginIdContainer );
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            this.setData( e.data );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    getLoginIdGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    forceLoginIdModalClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalClickOk() {
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+        console.log("parent", this.assignToTemp);
+        this.scope.$broadcast( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
     }
 }
 
