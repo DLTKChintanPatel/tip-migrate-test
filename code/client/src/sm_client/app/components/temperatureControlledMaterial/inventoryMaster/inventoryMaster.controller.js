@@ -101,13 +101,13 @@ class InventoryMasterController extends ComponentController {
     prepParamsForReport() {
         let params = {};
         params.inventoryItemNumber = this.domain.currentSelectedIM.inventoryItemNumber;
-        params.description = this.domain.currentSelectedIM.partDesc;
-        params.supplier = this.domain.currentSelectedIM.supplier;
-        params.siteCode = this.domain.currentSelectedIM.siteCode;
-        params.partNumber = this.domain.currentSelectedIM.partNumber;
-        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory;
-        params.supplierLotCode = this.domain.currentSelectedIM.lotCode;
-        params.container = this.domain.currentSelectedIM.container;
+        params.description = this.domain.currentSelectedIM.partDesc ? this.domain.currentSelectedIM.partDesc : '';
+        params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
+        params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
+        params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
+        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? this.domain.currentSelectedIM.dateOfInventory : '';
+        params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
+        params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
         params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate;
         params.businessUnit = this.userData.businessUnit;
 
