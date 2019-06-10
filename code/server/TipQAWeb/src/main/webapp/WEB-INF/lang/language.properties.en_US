@@ -8003,3 +8003,4 @@ SN_ASSIGN_OPERATIONS = SN Assign Operations
 LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY = Limit Suppliers to "Vendor" Type Suppliers Only
 LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY = Limit Supplier Sites to "Purchase Sites" Only
 DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED = Delete a Supplier in TIPQA when the date to inactivate a Supplier in Oracle is reached
+PLEASE_COMPLETE_ALL_APPROVALS = Please Complete All Approvals
