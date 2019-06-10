@@ -1,4 +1,4 @@
-// LINT_TAG 6FAA8FDA1DF534E555D27F85E9C657CBAA4E00C3A4A213C8C622C37A2F3B191E
+// LINT_TAG 96A113C0C8BC0B852E658858BAFD6A6005F72F0BDC70B9D9B6D37E8A0DDDCF5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 CONTRACT:
                 //response = processAgentContract(businessUnit, agentInfo);
                 break;
+            case WORK_ORDER:
+                response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
             
             //and so on...add the rest....
                 
@@ -105,5 +107,21 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
     
-    
+    private Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
+        }    
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 17070207F71912959646C1AB4C18341931B6001647C0ED2F6CBB30D0B2EBB6F
+// LINT_TAG F0F03805634B053DF252900B05605FBF7412C7DCA95A87D9F4802E7ECA3CDBCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,9 @@ public class OracleToQAOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonProperty("WorkOrder")
+    public String workOrder;
 
 
     @Override

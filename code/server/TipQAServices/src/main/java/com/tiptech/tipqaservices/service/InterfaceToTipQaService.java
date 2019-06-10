@@ -1,4 +1,4 @@
-// LINT_TAG 40AF4788D3C1CC575963BFE8CE31EB80C8EC40D1E20EDBAB6618EED19CF9C9F
+// LINT_TAG 821383EAE46D6A2042E9393553474ADDE63166EFC95364EA63B8C589A0CCA9B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 CONTRACT:
                 //response = processAgentContract(businessUnit, agentInfo);
                 break;
+            case WORK_ORDER:
+                response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             
             //and so on...add the rest....
                 
@@ -96,5 +99,19 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         return response;
     }
     
-    
+    private Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        
+        Boolean response = false;
+        try {
+            /** @TODO put the messages in language file */
+            long logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentWorkOrder(businessUnit, agentInfo, logId);
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface staging to TipQa");
+        }    
+        catch (Exception e) {
+            logger.error(e.getMessage());
+        }
+        
+        return response;
+    }
 }
