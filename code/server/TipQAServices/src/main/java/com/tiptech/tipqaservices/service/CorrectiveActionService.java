@@ -1766,7 +1766,7 @@ public class CorrectiveActionService extends BaseDAO {
                         } else {
                             //If auto assign is off, reassign to selected login id, else assign to author
                             if (req.getIsCreateApprovalGroup()) {
-                                assignedTo = req.getGroupId();
+                                assignedTo = req.getCaWhoResp();
                             } else {
                                 //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
                                 assignedTo = correctObj.getCaInspector();
