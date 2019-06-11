@@ -1,4 +1,4 @@
-// LINT_TAG B71236B6B4CD7448C4516868196A1238C6F77029E71AE438A282BF43DE4739DA
+// LINT_TAG F829529814A07831CC12CEB552A0BB32EBD9D1A66ACF089EC001D15A84FF94FC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -444,6 +444,13 @@ class ReassigneeFindFormController {
                     break;
             }
         }
+    }
+
+    approvalIdsCancelClick() {
+        //added in cancel incase user does not see login id they want to assign to
+        angular.element('#approvalIds').modal('hide');
+        angular.element('#findAssigneeModel').modal('show');
+        angular.element('#approvalGroupQueryTab').trigger('click');
     }
 
     commentTextChanged() {
