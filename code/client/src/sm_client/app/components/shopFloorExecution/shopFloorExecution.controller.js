@@ -1,4 +1,4 @@
-// LINT_TAG 867CB71A7FE4354A730566E113E1459361BF1488EF4038EA754C01FC647FF6CA
+// LINT_TAG 3DA4D2AE3F03F44EFB5907F7A26BFE05142960E334CCECE90590BA8C123A68
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2483,6 +2483,7 @@ class ShopFloorExecutionController extends ComponentController {
         //     return;
         // }
         let currentOp = this.domain.currentOperationInfo;
+        let self = this;
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
@@ -2501,6 +2502,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#warningModalParent").modal("show");
                     } else {
                         console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
+                        this.scrapQty = 0;
                         if (data.data.serializedWorkOrder == true) {
                             // Serializes WO
                             this.serialNumbers = [];
@@ -2510,8 +2512,16 @@ class ShopFloorExecutionController extends ComponentController {
                             for (let key in data.data.gSerialAssignList) {
                                 this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
                             }
+                            for (let key in this.scrapStatusBySerial) {
+                                if (this.scrapStatusBySerial[key]) {
+                                    this.scrapQty++;
+                                }
+                            }
                             this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                             if (completeAll) {
+                                this.serialNumbers = this.serialNumbers.filter(function (x) {
+                                    return !self.scrapStatusBySerial[x];
+                                });
                                 if (this.serialNumbers.length > 0) {
                                     this.completionQty = this.serialNumbers.length;
                                     this.completionSerialNumbersValidation(this.serialNumbers);
@@ -2589,21 +2599,23 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkForDispositions(assignedSerialNumbers) {
-        let params = {
-            "partNumber":   this.domain.selectedWorkOrderData.partNumber,
-            "businessUnit": this.userData.businessUnit,
-            "serialList":   assignedSerialNumbers
-        };
-        this.dataService.getSerialDispositionFail(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#warningModalParent").modal("show");
-            } else {
-                var serialDispList = data.data.serialList;
-                if (serialDispList && serialDispList.length > 0) {
-                    this.warningMessage = this.vari[0].NO_USE_SERIALS.replace("%1%", serialDispList.toString());
-                    angular.element("#dispSerialMessModal").modal("show");
-                } else {
+        /*eslint-disable*/
+        //Skip the check for failed disposition because we already have disposition details with serials
+        // let params = {
+        //     "partNumber":   this.domain.selectedWorkOrderData.partNumber,
+        //     "businessUnit": this.userData.businessUnit,
+        //     "serialList":   assignedSerialNumbers
+        // };
+        // this.dataService.getSerialDispositionFail(params).then(data => {
+        //     if (data.data.message) {
+        //         this.warningMessage = data.data.message;
+        //         angular.element("#warningModalParent").modal("show");
+        //     } else {
+        //         this.serialDispList = data.data.serialList;
+                // if (this.serialDispList && this.serialDispList.length > 0) {
+                //     this.warningMessage = this.vari[0].NO_USE_SERIALS.replace("%1%", this.serialDispList.toString());
+                //     angular.element("#dispSerialMessModal").modal("show");
+                // } else {
                     if (this.domain.currentOperationInfo.operation.launchExternalType == 'N') {
                         if (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'N') {
                             this.updateCompletionQuantities(assignedSerialNumbers);
@@ -2613,9 +2625,10 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.updateCompletionQuantities(assignedSerialNumbers);
                     }
-                }
-            }
-        });
+                // }
+        //     }
+        // });
+        /*eslint-enable*/
     }
 
     checkForWitnesses(assignedSerialNumbers) {
@@ -2732,7 +2745,7 @@ class ShopFloorExecutionController extends ComponentController {
         let workOrderOperationStep = {
             "workOrder":             this.domain.selectedWorkOrderData.workOrder,
             "operationCode":         this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "operationStatus":       this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty) ? "C" : "S",
+            "operationStatus":       this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty + this.scrapQty) ? "C" : "S",
             "whoModifiedStep":       this.userData.loginId,
             "stepOrder":             this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
             "stepOrderSub":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
