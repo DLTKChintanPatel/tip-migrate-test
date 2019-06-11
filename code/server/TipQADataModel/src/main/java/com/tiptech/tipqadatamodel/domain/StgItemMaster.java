@@ -5,7 +5,7 @@ package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
 
 public class StgItemMaster extends StgBase {
-    private String itemMasterPk;
+    private String itemMasterId;
     private String partNumber;
     private String partDesc;
     private String commRefNum;
@@ -68,7 +68,6 @@ public class StgItemMaster extends StgBase {
     private String productSubgroup;
     private String cotsItem;
     private String externallyManaged;
-    private long stgItemMasterSn;
     private String transType;
     private String rStatus;
     private long errorCode;
@@ -78,12 +77,12 @@ public class StgItemMaster extends StgBase {
     private String hostMrpType;
     private String hostOrganization;
 
-    public String getItemMasterPk() {
-        return itemMasterPk;
+    public String getItemMasterId() {
+        return itemMasterId;
     }
 
-    public void setItemMasterPk(String itemMasterPk) {
-        this.itemMasterPk = itemMasterPk;
+    public void setItemMasterId(String itemMasterId) {
+        this.itemMasterId = itemMasterId;
     }
 
     public String getPartNumber() {
@@ -580,14 +579,6 @@ public class StgItemMaster extends StgBase {
 
     public void setExternallyManaged(String externallyManaged) {
         this.externallyManaged = externallyManaged;
-    }
-
-    public long getStgItemMasterSn() {
-        return stgItemMasterSn;
-    }
-
-    public void setStgItemMasterSn(long stgItemMasterSn) {
-        this.stgItemMasterSn = stgItemMasterSn;
     }
 
     public String getTransType() {

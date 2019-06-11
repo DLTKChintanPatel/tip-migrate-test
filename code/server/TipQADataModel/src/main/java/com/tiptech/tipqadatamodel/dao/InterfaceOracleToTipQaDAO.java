@@ -257,7 +257,7 @@ public class InterfaceOracleToTipQaDAO {
                         stgItemMaster.setItemBuy((String) queryResult[23]);
                         stgItemMaster.setInspRequired((String) queryResult[24]);
                         stgItemMaster.setRiPlanningRequired((String) queryResult[25]);
-                        stgItemMaster.setTransType((String) queryResult[26]);
+                        stgItemMaster.setTransType("A");
                         stgItemMaster.setrStatus("A");
                         stgItemMaster.setBusinessUnit(businessUnit);
                         stgItemMaster.setHostLastImportDate(dateUtils.getDateTime());
