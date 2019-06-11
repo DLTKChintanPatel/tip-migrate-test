@@ -1,4 +1,4 @@
-// LINT_TAG D29B8866193BCF9AD944301A0B2F669ED6BD0A51B3BF0E645E2384D6E4BCD558
+// LINT_TAG 2F675BA5F220DC329CD8FE58963B811524B757C94C2B2AEAFBE3435537D6DC06
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -434,6 +434,11 @@ class ReassigneeFindFormController {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
                     break;
+                case "CA_APPROVALS":
+                    if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
+                        parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
+                    }
+                    break;
                 default:
                     this.reassign();
                     break;
@@ -510,7 +515,11 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(selectedRows);
                 } else if (parentScope.isCreateApprovalGroup) {
                     if (fromModuleScreen == "CA_APPROVALS") {
-                        parentScope.createCAApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createCAApprovalGroup(this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "NC_APPROVALS") {
                         parentScope.createNCApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "CH_APPROVALS") {
@@ -713,6 +722,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
             break;
         case "CH_APPROVALS":
             funcModule = "CH";
+            break;
+        case "CA_APPROVALS":
+            funcModule = "CA";
             break;
         default:
             funcModule = fromModule;

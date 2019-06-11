@@ -1,4 +1,4 @@
-// LINT_TAG 2AD88ABF3321027DD1BF7FE922A7203D9F3FF6E3BFBA5D9A9769511E58D3468A
+// LINT_TAG AAC24D71AD0DAF99195B460E1FC8CBCA5A0B321386036F735179556F4A950788
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1388,7 +1388,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } );
     }
 
-    createCAApprovalGroup ( newWhoResp ) {
+    createCAApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
                 "nextState":                  'WA',
@@ -1400,8 +1400,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
                 "isCreateApprovalGroup":      true,
-                "groupId":                    newWhoResp,
-                "isInternalUser":             true
+                "caWhoResp":                  newWhoResp,
+                "isInternalUser":             true,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
 
             };
             this.processCa( params ).then( data => {
