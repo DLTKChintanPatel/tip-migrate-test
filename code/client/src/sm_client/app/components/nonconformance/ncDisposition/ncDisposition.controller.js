@@ -1,4 +1,4 @@
-// LINT_TAG 78AF3A9F308E3E9FF4FA91FE9D2D14BA55E70F3089DE99D75E53714DDF0FC340
+// LINT_TAG 21C0D75054F8D9285CDF9511360CE8C44FF29FE2F4FAFAD04BBAEC959607B02D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1602,8 +1602,8 @@ class ncDispositionController extends NonconformanceController {
             } );
     }
 
-    createNCApprovalGroup ( newWhoResp, approvalGroup ) {
-        if ( newWhoResp ) {
+    createNCApprovalGroup(newWhoResp, approvalGroup) {
+        if (newWhoResp) {
             let self = this;
             let params = {
 
@@ -1619,10 +1619,10 @@ class ncDispositionController extends NonconformanceController {
                 "ncWhoResp":                  newWhoResp,
 
             };
-            this.createApproval( params ).then( data => {
+            this.createApproval(params).then(data => {
                 let message = data.message;
-                if ( message ) {
-                    if ( message.indexOf( "exception" ) >= 0 ) {
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
                         self.warningMessage = message;
                     } else {
                         self.warningMessage = self.vari[0][message];
@@ -1630,19 +1630,36 @@ class ncDispositionController extends NonconformanceController {
                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                     self.displayErrorMessage(self.warningMessage);
                 } else {
-                    angular.element( '#findAssigneeModel' ).modal( 'hide' );
-                    self.ncData.ncRecord = data.ncRecord;
-                    self.ncRecord = data.ncRecord;
-                    super.setHeaderInfo( self.ncRecord, self.parentScope );
-                    // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
-                    super.navigateToPage( 'ncapprovals', {}, true );
+                    angular.element('#findAssigneeModel').modal('hide');
+                    this.processToWAStatus(params).then(data => {
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                self.warningMessage = message;
+                            } else {
+                                self.warningMessage = self.vari[0][message];
+                            }
+                            //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                            self.displayErrorMessage(self.warningMessage);
+                        } else {
+                            self.ncData.ncRecord = data.ncRecord;
+                            self.ncRecord = data.ncRecord;
+                            super.setHeaderInfo(self.ncRecord, self.parentScope);
+                            // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                            super.navigateToPage('ncapprovals', {}, true);
+                        }
+                    });
                 }
-            } );
+            });
         }
     }
 
-    createApproval ( params ) {
+    processToWAStatus( params ) {
         return this.dataService.processToNextNcStatus( params ).then( result => result.data );
+    }
+
+    createApproval ( params ) {
+        return this.dataService.createOrUpdateNcApproval( params ).then( result => result.data );
     }
 
     changeState () {
