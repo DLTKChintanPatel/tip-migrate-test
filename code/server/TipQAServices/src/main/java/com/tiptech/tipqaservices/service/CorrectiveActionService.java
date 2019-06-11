@@ -1,4 +1,4 @@
-// LINT_TAG C3831AA8F7463AB1C2D2016C70E50AD15677E470BDD6BB816D56368C4D6AE7AE
+// LINT_TAG 26EFEAB3740630BA4C6C060347B9131BF85CC77EC51E937E331C7C0EF57A0252
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1684,9 +1684,14 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (!isNullorEmpty(caTypeObj.getWcaAssignmnt())) {
                     ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWcaAssignmnt(),"CA", req.getBusinessUnit()));
-                    if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                    //added in for incorrect setup
+                    if(!isNullorEmpty(apprGrpResponse.getMessage())){
+                        response.setMessage(apprGrpResponse.getMessage());
+                        return response;
+                    }
+                    if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true);
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1718,9 +1723,14 @@ public class CorrectiveActionService extends BaseDAO {
                         //Reassign to fist approval group in list
                         if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
                             ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()));
-                            if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                            //added in for incorrect setup
+                            if(!isNullorEmpty(apprGrpResponse.getMessage())){
+                                response.setMessage(apprGrpResponse.getMessage());
+                                return response;
+                            }
+                            if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
-                            } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                            } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
                             } else {
                                 response.setMessage("ASSIGN_LOGIN");
@@ -1799,9 +1809,14 @@ public class CorrectiveActionService extends BaseDAO {
                     assignedTo = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getFlwAssignmnt())) {
                     ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getFlwAssignmnt(),"CA", req.getBusinessUnit()));
-                    if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                    //added in for incorrect setup
+                    if(!isNullorEmpty(apprGrpResponse.getMessage())){
+                        response.setMessage(apprGrpResponse.getMessage());
+                        return response;
+                    }
+                    if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         assignedTo = caTypeObj.getFlwAssignmnt();
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         assignedTo = req.getReassignTo();
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1827,9 +1842,14 @@ public class CorrectiveActionService extends BaseDAO {
                     assignedToWcl = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())) {
                     ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWaitClsAssignmnt(),"CA", req.getBusinessUnit()));
-                    if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                    //added in for incorrect setup
+                    if(!isNullorEmpty(apprGrpResponse.getMessage())){
+                        response.setMessage(apprGrpResponse.getMessage());
+                        return response;
+                    }
+                    if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         assignedToWcl = caTypeObj.getWaitClsAssignmnt();
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         assignedToWcl = req.getReassignTo();
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1953,10 +1973,15 @@ public class CorrectiveActionService extends BaseDAO {
         for (CaAppr apprList : approvalGroups) {
             if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
                 ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()));
+                //added in for incorrect setup
+                if(!isNullorEmpty(apprGrpResponse.getMessage())){
+                    response.setMessage(apprGrpResponse.getMessage());
+                    return response;
+                }
                 if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
                     break;
-                } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(request.getReassignTo())){
+                } else if ((apprGrpResponse.getLoginIdList() != null || ("REJ").equals(request.getApprovalStatus())) && !isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, request.getReassignTo(), false);
                     break;
                 } else {
