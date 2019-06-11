@@ -1,4 +1,4 @@
-// LINT_TAG ED22BB4A3C36A9BEC34422D91E1C3596B54F810691ECD726F02C6E5B6D1615CB
+// LINT_TAG 453B4977DC8FA70BD07291969F927F8F04C4E183EBF16ED40FFC7C9CB38B4C39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -544,6 +544,8 @@ public class ApprovalGroupService {
                             rel.setLastName(acIds.getLastname());
                         }
                         response.setLoginIdList(recordList);
+                    } else {
+                        response.setMessage("LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP");
                     }
                 }
                 response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
