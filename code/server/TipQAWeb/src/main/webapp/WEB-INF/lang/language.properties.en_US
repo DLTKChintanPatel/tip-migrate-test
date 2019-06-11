@@ -8025,3 +8025,4 @@ HOST_ORGANIZATION_MAPPING = Host Organization Mapping
 HOST_MAPPING = Host Mapping
 ORACLE_EBS_ORGANIZATION_CODE = Oracle EBS Organization Code
 SEPARATE_WITH_SEMICOLON_IE_M1P1 = (Separate with semicolon. I.e., M1;P1)
+LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP = Invalid setup. The force login ID parameter for the approval group is turned ON but there are no login id's configured for this approval group.
