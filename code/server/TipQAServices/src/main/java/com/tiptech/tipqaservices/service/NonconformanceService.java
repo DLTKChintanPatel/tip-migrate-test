@@ -1,4 +1,4 @@
-// LINT_TAG F062D5C07829C9A9BC52290F809CCF614E28FD3FB2671385E3726324D4A472D8
+// LINT_TAG E1D7A90A4EEF8DB1821402C7BF24DED45B89BB8FB839FA5A173CD05D8C6D7FCA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4829,39 +4829,29 @@ public class NonconformanceService {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 this.updateNc(nonconform, "", true);
             } else if (!isNullorEmpty(req.getApprGroup())) {
-                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
-                assert (!isNull(gApprGroupsRecord)) : "Approval Groups Record cannot be null";
-                if(!isNull(gApprGroupsRecord)){
-                    if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
-                        response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                        return response;
-                    } else {
-                        nonconformanceDAO.saveNcAppr(ncAppr);
-                        nonconform.setNcWhoResp(req.getApprGroup());
-                        this.updateNc(nonconform, "", true);
-                    }
+                if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
+                    response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    // return response;
                 }
-                
-            } else {
-                response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                return response;
+                nonconformanceDAO.saveNcAppr(ncAppr);
+                nonconform.setNcWhoResp(req.getApprGroup());
+                this.updateNc(nonconform, "", true);
             }
-            
         }
-        
-        if(!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ") && isNullorEmpty(response.getMessage())){
+
+        if (!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ") && isNullorEmpty(response.getMessage())) {
             NcAppr ncApprNew = new NcAppr();
             ncApprNew.setNcsn(req.getNcsn());
             ncApprNew.setPresp(req.getGroupId());
-            ncApprNew.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
+            ncApprNew.setRevision(isNullorEmpty(req.getRevision()) ? nonconform.getNcRev() : req.getRevision());
             ncApprNew.setBusinessUnit(nonconform.getBusinessUnit());
             ncApprNew.setAsmntOrder(req.getAsmntOrder());
             nonconformanceDAO.saveOrUpdate(ncApprNew);
         }
-        
+
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;
