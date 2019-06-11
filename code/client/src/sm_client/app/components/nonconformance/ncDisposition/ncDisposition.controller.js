@@ -1,4 +1,4 @@
-// LINT_TAG 9C67CDC4326687E3BD784722EAAA0A0AAEBA2BB49FA183A5DF773E311E700D21
+// LINT_TAG 78AF3A9F308E3E9FF4FA91FE9D2D14BA55E70F3089DE99D75E53714DDF0FC340
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1602,7 +1602,7 @@ class ncDispositionController extends NonconformanceController {
             } );
     }
 
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let self = this;
             let params = {
@@ -1613,9 +1613,10 @@ class ncDispositionController extends NonconformanceController {
                 "locateCode":                 this.ncRecord.ncLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
+                "ncWhoResp":                  newWhoResp,
 
             };
             this.createApproval( params ).then( data => {

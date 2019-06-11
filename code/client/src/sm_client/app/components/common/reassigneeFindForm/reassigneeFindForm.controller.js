@@ -1,4 +1,4 @@
-// LINT_TAG 2F675BA5F220DC329CD8FE58963B811524B757C94C2B2AEAFBE3435537D6DC06
+// LINT_TAG B71236B6B4CD7448C4516868196A1238C6F77029E71AE438A282BF43DE4739DA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -426,7 +426,7 @@ class ReassigneeFindFormController {
             switch (fromModuleScreen) {
                 case "NC_APPROVALS":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
-                        parentScope.createNCApprovalGroup(this.newWhoResp);
+                        parentScope.createNCApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CH_APPROVALS":
@@ -521,7 +521,11 @@ class ReassigneeFindFormController {
                             parentScope.createCAApprovalGroup(this.newWhoResp);
                         }
                     } else if (fromModuleScreen == "NC_APPROVALS") {
-                        parentScope.createNCApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createNCApprovalGroup(this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }

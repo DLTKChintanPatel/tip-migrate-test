@@ -1,4 +1,4 @@
-// LINT_TAG AF6CC1326901669DD5DDA09576DE67355F88EBD33D1F591338726F4083935BE5
+// LINT_TAG B4520274029013A41C5C79DB4452049B53C6A2D28CDB4FAD29F320CC125B0FE7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2808,7 +2808,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
 
@@ -2818,9 +2818,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 "locateCode":                 this.ncRecord.ncLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
+                "ncWhoResp":                  newWhoResp,
 
             };
             this.createApproval( params ).then( data => {
