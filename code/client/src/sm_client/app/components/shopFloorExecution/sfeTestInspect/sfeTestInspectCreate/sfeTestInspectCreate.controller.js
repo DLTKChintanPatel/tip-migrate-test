@@ -1,4 +1,4 @@
-// LINT_TAG 108446C2F3A53E9E8D53494DF4598CFBCFE4AB866E5593F6101628F1D4057706
+// LINT_TAG 1C167BBB6A458F49C5B756F2B5F0A8877BB1DC4F00C77BCD308BAFD371BF7C2D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1525,7 +1525,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.setRetestReinspect(this.dataObject.selectedSerials);
         angular.element('#serialCompletionModal').modal('hide');
     }
-    clickSubmitSN() {
+    clickSubmitSN(allowOpenNc) {
         $log.info(this.assignedSerialNumbers);
         this.dataObject.serialNumberList = this.assignedSerialNumbers;
         this.openNcSnList = [];
@@ -1543,7 +1543,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
             } else {
                 //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") {
+                if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && !allowOpenNc) {
                     this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
                     angular.element("#openNCSNproceedModal").modal("show");
                 }   // eslint-disable-line
@@ -1558,7 +1558,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     angular.element("#openNCSNNotAllowedModal").modal("show");
                 }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
-                else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") {
+                else if ((this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") || allowOpenNc) {
                     if (this.dataObject.serialNumberList) {
                         this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
                     }
