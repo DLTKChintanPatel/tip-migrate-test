@@ -1,4 +1,4 @@
-// LINT_TAG 74B8D1F8AEF1E8D15F4AB3AD7D6988A4AF68021D79E53B6F98206C5E90E9C844
+// LINT_TAG A88289B00569185056E194DE3A8DC532409B4B7CBA0C1EBFDFB6CCD5344EDC9E
 'use strict';
 
 class Enums {
@@ -1094,6 +1094,8 @@ class Enums {
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
+        this.REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = 'repairOrderWorkOrdersListGridContainer';
+        this.REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = 'repairOrderWorkOrdersListGenericName';
     }
 }
 

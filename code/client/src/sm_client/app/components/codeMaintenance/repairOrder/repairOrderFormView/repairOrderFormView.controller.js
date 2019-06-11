@@ -1,10 +1,10 @@
-// LINT_TAG BA179EE99178C419CE1F46F9B479907E152A311A7F885EC85287F6DCCB14D0C6
+// LINT_TAG F7EAF898EF9C885655765D2B65C3506E7788BEB0C099C083EE6ACEF8B543BF0
 'use strict';
-import RepairOrderController from '../repairOrder.controller'
+import RepairOrderController from '../repairOrder.controller';
 
 class RepairOrderFormViewController extends RepairOrderController {
-    constructor(repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super(repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope)
+    constructor(repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
+        super('RepairOrderFormViewController', repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,19 +13,20 @@ class RepairOrderFormViewController extends RepairOrderController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.repairOrderService = repairorderservice;
         this.domain = repairorderdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-           this.setRecord();
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.setRecord();
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToFracas: "F",
-                useAutogenTraceInRi: "F",
-                useProgramMrbAppr: "F",
-            }
+                "businessUnit":        this.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+            };
         }
 
         let self = this;
@@ -34,22 +35,30 @@ class RepairOrderFormViewController extends RepairOrderController {
             self.setRecord();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.repairNumber && self.record.repairNumber != ""){
-                if(self.record.partNumber && self.record.partNumber != ""){
-                    if(self.record.quantity && self.record.quantity != ""){
-                        self.saveData(self.record);
+            if (self.record.repairNumber && self.record.repairNumber != "") {
+                if (self.record.partNumber && self.record.partNumber != "") {
+                    if (self.record.quantity !== null && self.record.quantity !== undefined && self.record.quantity !== "") {
+                        if (self.record.quantity > 0) {
+                            self.saveData(self.record);
+                        } else {
+                            self.messageDialogBoxService.show(self.vari[0].QUANTITY_CANNOT_BE_ZERO, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                $('#quantity').focus();
+                            });
+                        }
                     } else {
-                        self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_QUANTITY);
-                        angular.element('#warningMess').modal('show');
+                        self.messageDialogBoxService.show(self.vari[0].ENTER_QUANTITY, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            $('#quantity').focus();
+                        });
                     }
                 } else {
-                    self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_PART_NUMBER);
-                    angular.element('#warningMess').modal('show');
+                    self.messageDialogBoxService.show(self.vari[0].ENTER_PART_NUMBER, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $('#partNumber').focus();
+                    });
                 }
-                
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_PROGRAM_CODE);
-                angular.element('#warningMess').modal('show');
+            } else {
+                self.messageDialogBoxService.show(self.vari[0].ENTER_REPAIR_NUMBER, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    $('#repairNumber').focus();
+                });
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
@@ -58,25 +67,25 @@ class RepairOrderFormViewController extends RepairOrderController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-            }
+                "businessUnit": self.userData.businessUnit,
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }  
+    }
 
-    setRecord(){
+    setRecord() {
         let tempRecord = angular.copy(this.domain.currentSelectedRecord);
         tempRecord.dateClosed = this.frmtDateToDate(tempRecord.dateClosed);
         tempRecord.resolveByDate = this.frmtDateToDate(tempRecord.resolveByDate);
@@ -84,27 +93,27 @@ class RepairOrderFormViewController extends RepairOrderController {
         this.record = tempRecord;
     }
 
-    checkClose(){
+    checkClose() {
         let params = {
-            repairNumber: this.record.repairNumber,
-            businessUnit: this.record.businessUnit
-        }
+            "repairNumber": this.record.repairNumber,
+            "businessUnit": this.record.businessUnit
+        };
         this.dataService.checkRepairOrderClose( params )
-            .then( data => {            
+            .then( data => {
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     let newWarning = data.data.results;
                     let emitMess = "";
-                    for( var i = 0; i < newWarning.length; i++ ){
+                    for ( var i = 0; i < newWarning.length; i++ ) {
                         emitMess = emitMess + newWarning[i] + "\n";
                     }
-                    this.segmentScope.$emit("SET_WARNING_MESS",emitMess);
+                    this.segmentScope.$emit("SET_WARNING_MESS", emitMess);
                     angular.element('#warningMess').modal('show');
                 }
             } );
-    } 
+    }
 }
 
 export default RepairOrderFormViewController;

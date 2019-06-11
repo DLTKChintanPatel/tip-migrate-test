@@ -1,4 +1,4 @@
-// LINT_TAG A48FBB0B8D24AA3F0FCAF2FE0A8F2180DE2502B024B4DA8CD18AE5C1FFD0283E
+// LINT_TAG 1452F01D3B71D04DE692213BC3A31B1939F9D999B0EDE1A74483DEB8F01B4DD3
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 
 class RepairOrderListController extends RepairOrderController {
     constructor(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
+        super('RepairOrderListController', repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -68,6 +68,7 @@ class RepairOrderListController extends RepairOrderController {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.loadWorkOrders(self.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

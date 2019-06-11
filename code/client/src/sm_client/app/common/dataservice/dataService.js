@@ -1,4 +1,4 @@
-// LINT_TAG 809D67C51CA869EA65645D17C806466FD9A2A79533BFB4597789A94F575E18B6
+// LINT_TAG B333E1ACF9D4FA330277F4128CDDC0686FFF003C7AB8F511A8CDD78788F35512
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5208,6 +5208,10 @@ class DataService {
 
     getRepairOrderList(params) {
         return this.doPut("cm/getRepairOrderList", params);
+    }
+
+    getWorkOrderRepairNumList(params) {
+        return this.doPut("cm/getWorkOrderRepairNumList", params);
     }
 
     getRiCriteriaList(params) {

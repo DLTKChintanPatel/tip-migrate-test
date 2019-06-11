@@ -1,11 +1,12 @@
-// LINT_TAG 53EA18A8FA643FFC5E34FAB0E2A9C4127347BB637F9DBFE126A88CDFAEFA927F
+// LINT_TAG 7F5230D9B964D951D2B9D7B90F7ECBC7FD88D71C7A06C3851E24FEB3249C773
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class RepairOrderController extends CodeMaintenanceController {
-    constructor(repairorderservice, dataService, $state, repairorderdomain, $stateParams, $q, $scope) {
-        super('repairOrder', dataService, repairorderdomain, $state, $stateParams, $q, $scope);
+    constructor(name, repairorderservice, dataService, $state, repairorderdomain, $stateParams, $q, $scope) {
+        super(name, dataService, repairorderdomain, $state, $stateParams, $q, $scope);
+        this.name = name;
         this.domain = repairorderdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -18,12 +19,6 @@ class RepairOrderController extends CodeMaintenanceController {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
-            this.domain.viewOnly = false;
-        }else{
-            this.domain.viewOnly = true;
-        }
-        
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,34 +36,33 @@ class RepairOrderController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
+    saveData(record) {
         let saveRecord = angular.copy(record);
         saveRecord.dateClosed = this.dateToFrmtDate(saveRecord.dateClosed);
         saveRecord.resolveByDate = this.dateToFrmtDate(saveRecord.resolveByDate);
         saveRecord.promiseDate = this.dateToFrmtDate(saveRecord.promiseDate);
 
         let params = {
-            isNew: this.domain.newRecord,
-            repairOrderRecord: saveRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":             this.domain.newRecord,
+            "repairOrderRecord": saveRecord,
+            "businessUnit":      this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateRepairOrder( params )
             .then( data => {
                 $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_REPAIR_ORDER" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_REPAIR_ORDER);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_REPAIR_ORDER);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -83,63 +77,60 @@ class RepairOrderController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-        
+    deleteSegment() {
         let params = {
-            isNew: false,
-            repairOrderRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":             false,
+            "repairOrderRecord": this.domain.currentSelectedRecord,
+            "businessUnit":      this.userData.businessUnit
+        };
         params.repairOrderRecord.RStatus = "I";
 
         this.dataService.saveUpdateRepairOrder( params )
             .then( data => {
                 $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -148,33 +139,32 @@ class RepairOrderController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            repairOrderRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":             false,
+            "repairOrderRecord": this.domain.currentSelectedRecord,
+            "businessUnit":      this.userData.businessUnit
+        };
         params.repairOrderRecord.RStatus = "A";
 
         this.dataService.saveUpdateRepairOrder( params )
             .then( data => {
                 $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -211,9 +201,47 @@ class RepairOrderController extends CodeMaintenanceController {
         }
     }
 
+    loadWorkOrders(record) {
+        return this.$q((resolve, reject) => {
+            if (record.repairNumber) {
+                let params = {
+                    "repairNumber": record.repairNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.getWorkOrderRepairNumList(params).then(data => {
+                    if (data.data.message) {
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.getVariMessage(data.data.message));
+                        angular.element('#warningMess').modal('show');
+                        resolve([]);
+                    } else {
+                        if (data.data.workOrderList) {
+                            this.domain.originalWorkOrdersGridData = data.data.workOrderList;
+                        } else {
+                            this.domain.originalWorkOrdersGridData = [];
+                        }
+                        if (this.domain.originalWorkOrdersGridData.length > 0) {
+                            this.domain.currentSelectedWorkOrderRecord = data.data.workOrderList[0];
+                        } else {
+                            this.domain.currentSelectedWorkOrderRecord = {};
+                        }
+                        this.domain.currentWorkOrderRecordIndex = 0;
+                        resolve([]);
+                    }
+                });
+            } else {
+                this.domain.originalWorkOrdersGridData = [];
+                this.domain.currentSelectedWorkOrderRecord = {};
+                this.domain.currentWorkOrderRecordIndex = 0;
+                resolve([]);
+            }
+        });
+    }
+
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        this.segmentScope.$broadcast('RECORD_CHANGED');
+        this.loadWorkOrders(record).then(() => {
+            this.segmentScope.$broadcast('RECORD_CHANGED');
+        });
     }
 
     allowPrev () {
@@ -224,19 +252,17 @@ class RepairOrderController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.repairorder.repairorderlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.repairorder.repairorderquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.repairorder.repairorderformview');
     }
-
-
 }
 
 export default RepairOrderController;
