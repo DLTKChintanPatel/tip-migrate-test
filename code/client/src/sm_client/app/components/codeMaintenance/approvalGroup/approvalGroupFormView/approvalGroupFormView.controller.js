@@ -1,4 +1,4 @@
-// LINT_TAG 13C98EE17721B3D80E943EF4B61F2CCF8587CD06B625420BE32588717995BA20
+// LINT_TAG 411958F7C4D1E51B6AC18AD8117566B0374E3F34CDE4F806583D2C6743FB6EEE
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -17,7 +17,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         this.approvalGroupService = approvalgroupservice;
         this.domain = approvalgroupdomain;
         super.activate();
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -50,17 +50,16 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
-                
             } else {
                 this.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
@@ -69,9 +68,8 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
-        
     }
-    
+
     loadData () {
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
@@ -99,7 +97,10 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     }
 
     saveFormData() {
-        if (!this.segmentRecord.approvalGroup) {
+        if (!this.segmentRecord.approvalGroup && !isNaN(this.segmentRecord.approvalGroup)) {
+            $log.info( "Approval Group name cannot be null, blank or numeric" );
+            this.warningMessage = this.vari[0].INCORRECTLY_NAMED_APPR_GROUP;
+            angular.element( '#warningModal' ).modal( 'show' );
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
                 if (this.isNew) {
@@ -108,7 +109,6 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
                 this.loadData();
                 this.setUserAccess();
             });
-            
         }
     }
 
@@ -153,8 +153,6 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
         }
         return doLogout;
     }
-    
-  
 }
 
 export default ApprovalGroupFormViewController;
