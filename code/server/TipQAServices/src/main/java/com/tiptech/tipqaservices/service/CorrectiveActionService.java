@@ -1691,7 +1691,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true);
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1730,7 +1730,7 @@ public class CorrectiveActionService extends BaseDAO {
                             }
                             if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
-                            } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                            } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
                             } else {
                                 response.setMessage("ASSIGN_LOGIN");
@@ -1816,7 +1816,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         assignedTo = caTypeObj.getFlwAssignmnt();
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         assignedTo = req.getReassignTo();
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1849,7 +1849,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         assignedToWcl = caTypeObj.getWaitClsAssignmnt();
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         assignedToWcl = req.getReassignTo();
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1981,7 +1981,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
                     break;
-                } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(request.getReassignTo())){
+                } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, request.getReassignTo(), false);
                     break;
                 } else {
