@@ -1,4 +1,4 @@
-// LINT_TAG 6E6EF37BF94915679BD1CAF5E3E7424F2F75112293E0E8F7B2341FD88AA3ACDB
+// LINT_TAG C3BECDC18785403180FDD880D9CBF6E4CB8643DAF8F10DD0DF4AD1536E27E7D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
-import java.sql.Clob;
 import java.sql.SQLException;
-import java.util.Date;
 
 /**
  *
@@ -23,16 +21,6 @@ public class StgBase extends DomainBase {
  
     private EnumTypes.AGENT_STAT agentStat;
 
-    private String businessUnit;
-    private String rStatus;
-    private String transType;
-    private Date hostLastModifiedDate;
-    private Date hostLastImportDate;
-    private String hostMrpType;
-    private String hostOrganization;
-    private Boolean errorCode;
-    private Clob errorMsg;
-    
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
     }
@@ -70,77 +58,4 @@ public class StgBase extends DomainBase {
         return response;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
-    public String getTransType() {
-        return transType;
-    }
-
-    public void setTransType(String transType) {
-        this.transType = transType;
-    }
-
-    public Date getHostLastModifiedDate() {
-        return hostLastModifiedDate;
-    }
-
-    public void setHostLastModifiedDate(Date hostLastModifiedDate) {
-        this.hostLastModifiedDate = hostLastModifiedDate;
-    }
-
-    public Date getHostLastImportDate() {
-        return hostLastImportDate;
-    }
-
-    public void setHostLastImportDate(Date hostLastImportDate) {
-        this.hostLastImportDate = hostLastImportDate;
-    }
-
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
-
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
-
-    public Boolean getErrorCode() {
-        return errorCode;
-    }
-
-    public void setErrorCode(Boolean errorCode) {
-        this.errorCode = errorCode;
-    }
-
-    public Clob getErrorMsg() {
-        return errorMsg;
-    }
-
-    public void setErrorMsg(Clob errorMsg) {
-        this.errorMsg = errorMsg;
-    }
-    
-    
 }

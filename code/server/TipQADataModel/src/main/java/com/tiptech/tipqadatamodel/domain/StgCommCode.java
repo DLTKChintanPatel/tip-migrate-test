@@ -1,4 +1,4 @@
-// LINT_TAG 40DCD0AA1D2D796EC4DFF8FB7E3F1E4A3DFF047D2F84C8BA0B3AE475E53F8DD1
+// LINT_TAG AEBE2C5EFFB6C51C4FBC25C9526BFA25C443E879C369F61BA5B8C88A54C0C426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
  *
  * @author mob
  */
-public class StgCommCode extends StgBase {
+public class StgCommCode extends StgMasterBase {
     
     private long commCodeId;
     private String commRefNum;
