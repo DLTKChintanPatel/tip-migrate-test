@@ -1,4 +1,4 @@
-// LINT_TAG E1D7A90A4EEF8DB1821402C7BF24DED45B89BB8FB839FA5A173CD05D8C6D7FCA
+// LINT_TAG FFF75CCBCFE9A81CE8EF7EBC342C1E6BF3997E919CDFFCB9C351A7518C884956
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3730,7 +3730,7 @@ public class NonconformanceService {
                     } else {
                         //If no auto assign is enabled then reassign NC to first row of approval list
                         if (req.isIsCreateApprovalGroup()) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getGroupId(), null);
+                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp(), null);
                         } else {
                             reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, aNonconformance.getNcInspector(), null);
                         }
