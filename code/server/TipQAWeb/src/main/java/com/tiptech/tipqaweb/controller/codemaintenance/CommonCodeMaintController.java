@@ -1,4 +1,4 @@
-// LINT_TAG A496163E851B3AB9D1370780743D96A6A5ABC2328336FCCCA1D73A5CBA4CDCD9
+// LINT_TAG B09923C51937C1D3F750E6C7CD5651E076662E53E0E2B84A0BD24A824F3BD61C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -339,6 +339,8 @@ import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -3571,6 +3573,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RepairOrderCloseCheckResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWorkOrderRepairNumList", method = RequestMethod.PUT)
+    public WorkOrderRepairNumListResponseDTO getWorkOrderRepairNumList(@RequestBody WorkOrderRepairNumListRequestDTO request) {
+        WorkOrderRepairNumListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getWorkOrderRepairNumList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderRepairNumListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
