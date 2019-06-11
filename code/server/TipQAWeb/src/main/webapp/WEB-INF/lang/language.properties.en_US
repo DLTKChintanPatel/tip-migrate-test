@@ -8017,3 +8017,4 @@ AT_LEAST_ONE_UNSELECTED=At Least 1 Element needs to remain unselected on list.
 SERIAL_SELECTED_CANNOT_BE_SPLIT=The Traceable Element(s) selected to split (%1%) will remove all quantity from  NC letter (%2%) that is not the highest letter and cannot be split.
 SERIAL_TO_SINGLE_QUESTION=This will generate a single NC for each Serial Number Selected. Do you wish to split off all selected Serial Numbers to a single Split NC instead?
 TRACEABLE_TO_SINGLE_QUESTION=This will generate a single NC for each Traceable Element Combination Selected. Do you wish to split off all selected Traceable Elements to a single Split NC instead?
+ASSIGN = Assign
