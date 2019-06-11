@@ -1,4 +1,4 @@
-// LINT_TAG 72F136635D612F959B9503C3EDE77E837F869D26FD3803C158BFB3150D3818A3
+// LINT_TAG 473C6ADD0220C4ADFB98FC8D410B0F513D841C85A0CA6D81B17B7DA5D25D6998
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
@@ -22,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import java.io.IOException;
@@ -54,6 +57,12 @@ public class InterfaceService {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private GBusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -155,8 +164,37 @@ public class InterfaceService {
         return response;
     }
     
-    public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException {
+    public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
+        if(request.isUpdateVendorOptions() == true) {
+            GBusinessUnit bu = businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit());
+            
+            if(request.getOraPurchaseSupplierOnly() == null) {
+                request.setOraPurchaseSupplierOnly("F");
+            }
+            if(request.getOraDeleteSupplier() == null) {
+                request.setOraDeleteSupplier("F");
+            }
+            if(request.getOraVendorSupplierOnly() == null) {
+                request.setOraVendorSupplierOnly("F");
+            }
+            
+            bu.setOraPurchaseSupplierOnly(request.getOraPurchaseSupplierOnly());
+            bu.setOraDeleteSupplier(request.getOraDeleteSupplier());
+            bu.setOraVendorSupplierOnly(request.getOraVendorSupplierOnly());
+            
+            SaveOrUpdateBusinessUnitRequestDTO saveBuRequestDto = new SaveOrUpdateBusinessUnitRequestDTO();
+            bu.setIsCommentRevised("F");
+            saveBuRequestDto.setBusinessUnitObj(bu);
+            saveBuRequestDto.setIsUpdating(true);
+            saveBuRequestDto.setIsDeleting(false);
+            saveBuRequestDto.setIsCreating(false);
+            businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
+            
+            UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
+            response.setCurrentBusinsessUnit(businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit()));
+            return response;
+        }
         if(agentStatus == null) {
             return new UpdateAgentStatusViewResponseDTO();
         }

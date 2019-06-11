@@ -1,4 +1,4 @@
-// LINT_TAG 3004EAED943F7480A0186C0E0B807DCA858C2E81E4C8F7BA0973D6EEC2FB73FA
+// LINT_TAG ED22BB4A3C36A9BEC34422D91E1C3596B54F810691ECD726F02C6E5B6D1615CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -532,7 +532,7 @@ public class ApprovalGroupService {
     public ApprovalGroupResponseDTO checkApprForceLoginId(ApprovalGroupRequestDTO req) {
         ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        if(!isNullorEmpty(req.getApprovalGroup())){
+        if(!isNullorEmpty(req.getApprovalGroup()) && (req.getApprovalGroup().equals(req.getApprovalGroup().toUpperCase()))){
             GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
             if(!isNull(gApprGroupsRecord)){
                 if(gApprGroupsRecord.getForceLoginidUse().equals("T")){

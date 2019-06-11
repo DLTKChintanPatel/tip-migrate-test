@@ -1,4 +1,4 @@
-// LINT_TAG B4F3EB577C1C10E25482BEF8760004E7386E7703696530704520D049F5A9613E
+// LINT_TAG 61770C5C4BA9C7DEA5EC0B7FA9C50430C96CBE05F843949A857427910EE02BD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,15 +11,15 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import java.io.BufferedReader;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
-import static java.util.Objects.isNull;
 
 /**
  *
@@ -67,40 +67,38 @@ public class AgentInfoDTO {
         this.nextStartTime = (Date)queryResult[9];
         this.lastRunTime = (Date)queryResult[10];
         this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
-        this.interfaceOptionsString = clobToString(queryResult[12]);
-        this.interfaceOptions = jsonToTypeOptions(InterfaceOptions.class, queryResult[12]);
+        
+        //temporary fix to check for dbtype until we figure out the common solution for both oracle and mssql
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            this.interfaceOptionsString = TipUtils.clobToString(queryResult[12]);
+        }
+        else {
+            this.interfaceOptionsString = (String)queryResult[12];
+        }
+        
+        this.interfaceOptions = jsonToTypeOptions(InterfaceOptions.class, this.interfaceOptionsString);
         this.agentOprionsPk = ((BigDecimal)queryResult[13]).longValue();
-        this.agentOptions = jsonToTypeOptions(AgentOptions.class, queryResult[14]);
-        this.agentOptionsString = clobToString(queryResult[14]);
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            this.agentOptionsString = TipUtils.clobToString(queryResult[14]);
+        }
+        else {
+            this.agentOptionsString = (String)queryResult[14];
+        }
+        
+        this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[15];
         this.dateRevised = (Date)queryResult[16];
     }
 
-    private <T> T jsonToTypeOptions(Class<T> classType, Object obj) throws IOException, SQLException {
+    private <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
         T response = null;
-        if (!isNull(obj)) {
+        if (!StringHelper.isNullorEmpty(options)) {
             //System.out.println(clobToString(obj));
             ObjectMapper mapper = new ObjectMapper();
-            response = mapper.readValue(clobToString(obj), classType);
+            response = mapper.readValue(options, classType);
         }
         return response;
-    }
-
-    private String clobToString(Object obj) throws SQLException, IOException {
-        String result = null;
-
-        if (!isNull(obj)) {
-            StringBuilder sb = new StringBuilder();
-            try (BufferedReader br = new BufferedReader(((Clob)obj).getCharacterStream())) {
-                String line;
-                while (null != (line = br.readLine())) {
-                    sb.append(line);
-                }
-                br.close();
-            }
-            result = sb.toString();
-        }
-        return result;
     }
 
     public long getAgentStatusPk() {

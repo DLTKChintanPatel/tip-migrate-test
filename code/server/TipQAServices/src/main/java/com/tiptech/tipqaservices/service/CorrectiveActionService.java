@@ -1,4 +1,4 @@
-// LINT_TAG 927B311658CD94C627D09F57DDF39483B220E052B8CD30AB0F132A2EF25DEBE6
+// LINT_TAG C3831AA8F7463AB1C2D2016C70E50AD15677E470BDD6BB816D56368C4D6AE7AE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -153,6 +153,8 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
@@ -338,7 +340,7 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private CustomElementDAO customElementDao;
-
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -1649,6 +1651,11 @@ public class CorrectiveActionService extends BaseDAO {
         }
         switch (req.getNextState()) {
             case "WCA":
+                //server check to make sure processing from right state
+                if(!("NEW").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
                 if (calineDList == null || calineDList.isEmpty()) {
                     response.setMessage("WARN_DISCREPANCY_LETTER");
@@ -1676,10 +1683,24 @@ public class CorrectiveActionService extends BaseDAO {
                 correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (!isNullorEmpty(caTypeObj.getWcaAssignmnt())) {
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true);
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWcaAssignmnt(),"CA", req.getBusinessUnit()));
+                    if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true);
+                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
+                    } else {
+                        response.setMessage("ASSIGN_LOGIN");
+                        response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                        return response;
+                    }
                 }
                 break;
             case "WA":
+                //server check to make sure processing from right state
+                if(!("WCA").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 BaseDTO baseObj = new BaseDTO();
                 baseObj = hasTaskPlans(correctObj, caTypeObj);
                 if (isNullorEmpty(baseObj.getMessage())) {
@@ -1696,7 +1717,16 @@ public class CorrectiveActionService extends BaseDAO {
                     for (int i = 0; i < approvalGroups.size(); i++) {
                         //Reassign to fist approval group in list
                         if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()));
+                            if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
+                            } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
+                            } else {
+                                response.setMessage("ASSIGN_LOGIN");
+                                response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                                return response;
+                            } 
                         } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
                         } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
@@ -1751,6 +1781,11 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 break;
             case "WFL":
+                //server check to make sure processing from right state
+                if(!("WA").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if (calineCaCoByA.getActionDueDate() != null) {
@@ -1759,11 +1794,20 @@ public class CorrectiveActionService extends BaseDAO {
                     Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
                     correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
                 }
-                String assignedTo = null;
+                String assignedTo = null;                
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWfl())) {
                     assignedTo = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getFlwAssignmnt())) {
-                    assignedTo = caTypeObj.getFlwAssignmnt();
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getFlwAssignmnt(),"CA", req.getBusinessUnit()));
+                    if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                        assignedTo = caTypeObj.getFlwAssignmnt();
+                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                        assignedTo = req.getReassignTo();
+                    } else {
+                        response.setMessage("ASSIGN_LOGIN");
+                        response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                        return response;
+                    } 
                 } else {
                     //keep assigned to same user, just updateRelation the escalation dates
                     assignedTo = correctObj.getCaWhoResp();
@@ -1772,6 +1816,32 @@ public class CorrectiveActionService extends BaseDAO {
 
                 break;
             case "WCL":
+                //server check to make sure processing from right state
+                if(!("WFL").equals(correctObj.getCaStatus())) {
+                    response.setMessage("INVALID_CA_STATUS");
+                    return response;
+                }
+                correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
+                String assignedToWcl = null;
+                if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
+                    assignedToWcl = correctObj.getCaInspector();
+                } else if (!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())) {
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWaitClsAssignmnt(),"CA", req.getBusinessUnit()));
+                    if(apprGrpResponse.getLoginIdList().isEmpty() && isNullorEmpty(req.getReassignTo())){
+                        assignedToWcl = caTypeObj.getWaitClsAssignmnt();
+                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                        assignedToWcl = req.getReassignTo();
+                    } else {
+                        response.setMessage("ASSIGN_LOGIN");
+                        response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                        return response;
+                    } 
+                } else {
+                    //keep assigned to same user, just updateRelation the escalation dates
+                    assignedToWcl = correctObj.getCaWhoResp();
+                }
+                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedToWcl, true);
+
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
                 if (!isTaskPlansCompleted(correctObj)) {
                     response.setMessage("COMPLETE_TASK_PLAN_WARN");
@@ -1793,12 +1863,6 @@ public class CorrectiveActionService extends BaseDAO {
                         }
                     }
                     response.setCalineCls(calineCls);
-                }
-                correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
-                if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
-                } else if (!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())) {
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true);
                 }
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
@@ -1847,6 +1911,18 @@ public class CorrectiveActionService extends BaseDAO {
             caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
             isUpdate = true;
         }
+        
+        if (isUpdate) {
+            CaProcessResponseDTO assignResponse = assignToNextApproval(req, correctObj, businessUnitList);
+            // reasign to login id needed
+            if(!isNullorEmpty(assignResponse.getMessage())){
+                response.setLoginIdList(assignResponse.getLoginIdList());
+                response.setMessage(assignResponse.getMessage());
+                return response;
+            }  
+        }
+        
+        
         caAppr.setApprovedby(req.getCaWhoResp());
         caAppr.setApprovalStatus(req.getApprovalStatus());
         caAppr.setCaApprPk(req.getCaApprPk());
@@ -1860,24 +1936,37 @@ public class CorrectiveActionService extends BaseDAO {
             caApprNew.setRevision(isNullorEmpty(req.getRevision()) ? correctObj.getCaRev() : req.getRevision());
             correctiveActionDAO.saveOrUpdate(caApprNew);
         }
+
         if (isUpdate) {
-            assignToNextApproval(req, correctObj, businessUnitList);
             this.updateCa(correctObj, "");
         }
+        
         response.setCaRecord(correctObj);
         return response;
     }
 
-    private void assignToNextApproval(CaProcessRequestDTO request, Correct correctObj, List<String> businessUnitList) throws Exception {
-
+    private CaProcessResponseDTO assignToNextApproval(CaProcessRequestDTO request, Correct correctObj, List<String> businessUnitList) throws Exception {
+        CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
         CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        //get first record that you are not completing to assign to || get same record if rejecting
         for (CaAppr apprList : approvalGroups) {
-            if (apprList.getDatetimeAppr() == null) {
-                reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
-                break;
+            if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
+                ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()));
+                if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(request.getReassignTo())){
+                    reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
+                    break;
+                } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(request.getReassignTo())){
+                    reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, request.getReassignTo(), false);
+                    break;
+                } else {
+                    response.setMessage("ASSIGN_LOGIN");
+                    response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                    return response;
+                } 
             }
         }
+        return response;
     }
 
     public ReassignCaResponseDTO reassignCaRecord(ReassignCaRequestDTO req) throws Exception {
