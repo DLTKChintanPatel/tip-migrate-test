@@ -1,4 +1,4 @@
-// LINT_TAG 411958F7C4D1E51B6AC18AD8117566B0374E3F34CDE4F806583D2C6743FB6EEE
+// LINT_TAG 1EEDF062B0D9C9429F2C931FF690CACF1F3D76AB23D9F5B28D9E4FE9AB0988C2
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -97,7 +97,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     }
 
     saveFormData() {
-        if (!this.segmentRecord.approvalGroup && !isNaN(this.segmentRecord.approvalGroup)) {
+        if (!this.segmentRecord.approvalGroup || !isNaN(this.segmentRecord.approvalGroup)) {
             $log.info( "Approval Group name cannot be null, blank or numeric" );
             this.warningMessage = this.vari[0].INCORRECTLY_NAMED_APPR_GROUP;
             angular.element( '#warningModal' ).modal( 'show' );
