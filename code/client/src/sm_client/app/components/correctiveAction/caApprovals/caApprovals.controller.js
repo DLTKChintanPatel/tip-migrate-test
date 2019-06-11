@@ -169,7 +169,7 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            if (this.caApprovalsGridData.length > 0) {
+            if (this.caApprovalsGridData && this.caApprovalsGridData.length > 0) {
                 $log.info( 'onContentReady' );
                 superOnContentReady( e );
                 var dataGrid = getGridInstance( this.caApprovalsGridContainer );
