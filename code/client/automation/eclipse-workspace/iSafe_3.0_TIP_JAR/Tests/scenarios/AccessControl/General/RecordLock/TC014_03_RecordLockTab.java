@@ -161,6 +161,39 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 				administration.verifyButtonIsEnabled("pageContent", "Save");
 				administration.verifyCurrentTab("Record Lock");
 
+				//WR-AC/NC-JMW0003.21
+				testStepInfo("WR-AC/NC-JMW0003.21");
+				administration.getACRecordLockCheckboxstatus("Locked For Offline");
+				accessControl.clickOnACCheckbox("Locked For Offline");
+				administration.getACRecordLockCheckboxstatus("Locked For Offline");
+				clickOnConfigurationButton("Cancel", "pageContent");
+				administration.getACRecordLockCheckboxstatus("Locked For Offline");
+				
+				//WR-AC/NC-JMW0003.20
+				administration.getACRecordLockCheckboxstatus("Locked For Offline");
+				accessControl.clickOnACCheckbox("Locked For Offline");
+				administration.getACRecordLockCheckboxstatus("Locked For Offline");
+				clickOnConfigurationButton("Save", "pageContent");
+				administration.getACRecordLockCheckboxstatus("Locked For Offline");
+				testStepInfo("To revert the changes");
+				administration.checkedACRecordLockCheckbox("Locked For Offline");
+				clickOnConfigurationButton("Save", "pageContent");
+				
+				//WR-AC/NC-JMW0003.16 
+				testStepInfo("WR-AC/NC-JMW0003.16");
+				clickOnTab("List");
+				List<String> beforeClickingUnlockAllButton = administration.getTableColumnData("Sequence Number");
+				administration.verifyButtonisDisplayed("Unlock All");
+				clickOnButton("Unlock All");
+				administration.verifyPopupMessage("All records in the list will be unlocked. Do you wish to continue?");
+
+				//WR-AC/NC-JMW0003.17
+				testStepInfo("WR-AC/NC-JMW0003.17");
+				administration.verifyPopupMessage("All records in the list will be unlocked. Do you wish to continue?");
+				administration.clickonPopupButton("All records in the list will be unlocked. Do you wish to continue?", "No");
+				int rowsize = beforeClickingUnlockAllButton.size();
+				administration.verifyGridContainsSameBeforeClickingUnlockAll(rowsize,"Sequence Number");
+
 				
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

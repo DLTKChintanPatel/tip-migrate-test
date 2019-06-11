@@ -8105,4 +8105,26 @@ public void deleteExistingRowFromGrid(String headerName,String gridID, String de
 	}
 }
 
+public String ClickOnFindFormFirstRow(String headerName) {
+	String tableID = formTableIDGetter(headerName);
+	String table = "Table#xpath=//div[@id='"+tableID+"']";
+	String columnValue = null;
+	List < WebElement > tableRows = null;
+	try {
+		tableRows = getTableRows(table,tableRow);
+		if (!tableRows.isEmpty()) {
+			String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')][1]/td[1]";
+			columnValue = findWebElement(firstRow).getAttribute("innerHTML");
+			clickOnSpecialElement(firstRow);
+			}
+		else {
+			testStepFailed("No row is Present in grid");
+		}
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+	}
+	return columnValue;
+}
+
+
 }

@@ -5004,20 +5004,22 @@ public class AccessControl extends ApplicationKeywords {
 		}
 	}
 	
-		public String clickOnFindFormFirstThreeRow(String formHeaderName) {
+		public List<String> clickOnFindFormFirstThreeRow(String formHeaderName) {
 			String tableID = formTableIDGetter(formHeaderName);
 			String table = "Table#xpath=//div[@id='"+tableID+"']";
 			String columnValue = null;
+			List <String> rowValues = new ArrayList<String>();
 			List < WebElement > tableRows = null;
+			int tableColumnHeader = getTableColumnIndexs(tableID, table, tableHeader2, "Part Number");
 			try {
 				doubleClickFindFromCheckBox(formHeaderName);
 				tableRows = getTableRows(table,tableRow);
 				if (!tableRows.isEmpty()) {
 					for (int index = 1; index<=3; index++) {
-
-					String firstRow = "First Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
-					columnValue = findWebElement(firstRow).getAttribute("innerHTML");
-					clickOnSpecialElement(firstRow);
+						columnValue = driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+tableColumnHeader+"]")).getAttribute("innerHTML");
+					String firstRow = columnValue+" Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
+					rowValues.add(columnValue);
+					driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td[1]")).click();
 					}
 				}
 		else {
@@ -5028,7 +5030,7 @@ public class AccessControl extends ApplicationKeywords {
 			} catch (Exception e) {
 				testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			}
-			return columnValue;
+			return rowValues;
 		}
 		
 		public String clickOnFindFormFirstRow(String formHeaderName) {
@@ -5058,9 +5060,11 @@ public class AccessControl extends ApplicationKeywords {
 			String checkBox="Table checkbox#xpath=//div[@id='"+tableId+"']//tr[contains(@class,'dx-header-row')]/td/div[@role='checkbox']";
 			try {
 				if(isElementDisplayed(checkBox)) {
-					WebElement element = findWebElement(checkBox);
-					((JavascriptExecutor)driver).executeScript("arguments[0].doubleClick();", element);
-					
+					//WebElement element = findWebElement(checkBox);
+					//((JavascriptExecutor)driver).executeScript("arguments[0].doubleClick();", element);
+					clickOnSpecialElement(checkBox);
+					clickOnSpecialElement(checkBox);
+
 				}else {
 					testStepFailed("Checkbox is Not double clicked");
 				}
@@ -5069,6 +5073,30 @@ public class AccessControl extends ApplicationKeywords {
 				testStepFailed("Checkbox is not present");
 
 			}
+		}
+		
+		public void verifyTableIsEmpty(String tabName) {
+			String tableID = tableIDGetter();
+			String tableXpath = "Table#xpath=//div[@id='" + tableID + "']";
+			try {
+				WebElement table = findWebElement(tableXpath);
+				List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+				if (tableRows.isEmpty()) {
+					testStepPassed("As expected, the table is empty. Application shall populate the '"+tabName+"' Listing tab with the results of the query");
+				} else {
+					testStepFailed("Table is not empty");
+				}	
+			} catch (Exception e) {
+				testStepFailed("Table is Not Present "+e.getMessage());
+
+			}
+		}
+		
+		public int getAuditTrailrevisiondValue(String fieldName) {
+			String inputField = "Input field#xpath=//div[@id='"+fieldName+"']//label[text()='Revision']/following-sibling::input";
+			String value = findWebElement(inputField).getAttribute("value");
+			int result = Integer.parseInt(value);
+			return result;
 		}
 }
 
