@@ -1,4 +1,4 @@
-// LINT_TAG D9018AB9B35D71B36790390B40A31A76271E0E7E63EC57539A124FBB0A6785D9
+// LINT_TAG 74B8D1F8AEF1E8D15F4AB3AD7D6988A4AF68021D79E53B6F98206C5E90E9C844
 'use strict';
 
 class Enums {
@@ -1090,6 +1090,10 @@ class Enums {
         this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
         this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
+
+        // Repair Order constants
+        this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
+        this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
     }
 }
 
