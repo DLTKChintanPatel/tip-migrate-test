@@ -770,7 +770,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         self.ncCaCoService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    self.warningMessage = result.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                                 } else {
                                     self.loginIdGridData = result.loginIdList;

@@ -1,4 +1,4 @@
-// LINT_TAG 16782911985302EB8FB1DA872D422284125D752B726C9E6579720A3632A08B50
+// LINT_TAG BFEB0FCA14ED1BB9A2FD7384CDC3913D9F695E5AABD6206326B42E3C1A7BF14A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -169,7 +169,7 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            if (this.caApprovalsGridData.length > 0) {
+            if (this.caApprovalsGridData && this.caApprovalsGridData.length > 0) {
                 $log.info( 'onContentReady' );
                 superOnContentReady( e );
                 var dataGrid = getGridInstance( this.caApprovalsGridContainer );
@@ -389,8 +389,13 @@ class CaApprovalsController extends CorrectiveActionController {
                         };
                         this.forceLoginIdAppr(data.loginIdList);
                     } else {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        if (this.vari[0][data.message]) {
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        }
                     }
                 } else {
                     this.caData.caResults = data.caRecord;
@@ -641,8 +646,13 @@ class CaApprovalsController extends CorrectiveActionController {
                         };
                         this.forceLoginIdAppr(data.loginIdList);
                     } else {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        if (this.vari[0][data.message]) {
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        }
                     }
                 } else {
                     this.caData.caResults = data.caRecord;
@@ -653,7 +663,9 @@ class CaApprovalsController extends CorrectiveActionController {
             } );
     }
 
-    yesMarkAsReject (reassignTo) {
+    //updated to not change reassign to
+    //yesMarkAsReject (reassignTo) {
+    yesMarkAsReject () {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
@@ -667,12 +679,14 @@ class CaApprovalsController extends CorrectiveActionController {
             "asmntOrder":     selectedRowData.asmntOrder,
             "revision":       selectedRowData.revision,
             "isInsert":       false,
-            "reassignTo":     reassignTo,
+            "reassignTo":     this.caRecord.caWhoResp,
+            //"reassignTo":     reassignTo,
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
+                    //should never go into this logic based on badri but im keeping it here incase we want to add it back in
                     if (data.message === "ASSIGN_LOGIN") {
                         this.forceLoginIdApprAction = () => {
                             this.yesMarkAsReject(this.assignToNext);

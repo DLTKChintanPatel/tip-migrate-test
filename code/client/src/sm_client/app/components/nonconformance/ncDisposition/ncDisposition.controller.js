@@ -1471,7 +1471,11 @@ class ncDispositionController extends NonconformanceController {
                         self.ncDispositionService.getApprovalData( params )
                             .then( appData =>  {
                                 if ( appData.message ) {
-                                    self.warningMessage = appData.message;
+                                    if (self.vari[0][appData.message]) {
+                                        self.warningMessage = self.vari[0][appData.message];
+                                    } else {
+                                        self.warningMessage = appData.message;
+                                    }
                                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                                     self.displayErrorMessage(self.warningMessage);
                                 } else {
