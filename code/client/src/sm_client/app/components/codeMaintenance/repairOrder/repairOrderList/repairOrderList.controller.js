@@ -1,13 +1,13 @@
-// LINT_TAG 4779D0B29CA060B5428C6AF332898DCD9F51BE4D17A164BA42BB2EBAC5FA2C81
+// LINT_TAG A48FBB0B8D24AA3F0FCAF2FE0A8F2180DE2502B024B4DA8CD18AE5C1FFD0283E
 'use strict';
 import $log from 'hlog';
-import RepairOrderController from '../repairOrder.controller'
+import RepairOrderController from '../repairOrder.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class RepairOrderListController extends RepairOrderController {
     constructor(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope)
+        super(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,13 +17,14 @@ class RepairOrderListController extends RepairOrderController {
         this.repairOrderService = repairorderservice;
         this.domain = repairorderdomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.REPAIR_ORDER_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.REPAIR_ORDER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +34,9 @@ class RepairOrderListController extends RepairOrderController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +50,14 @@ class RepairOrderListController extends RepairOrderController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,126 +65,134 @@ class RepairOrderListController extends RepairOrderController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'repairNumber',
-               caption: lang.REPAIR_NUMBER
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'repairNumber',
+                "caption":   lang.REPAIR_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'problemDescription',
-                caption: lang.PROBLEM_DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.CUSTOMER_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'problemDescription',
+                "caption":   lang.PROBLEM_DESCRIPTION
             },
-            {            
-                alignment: 'center',
-                dataField: 'serviceRequestNumber',
-                caption: lang.SERVICE_REQUEST_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'requestType',
-                caption: lang.REQUEST_TYPE
+            {
+                "alignment": 'center',
+                "dataField": 'serviceRequestNumber',
+                "caption":   lang.SERVICE_REQUEST_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateCreated',
-                dataType: 'date',
-                caption: lang.DATE_CREATED
+            {
+                "alignment": 'center',
+                "dataField": 'requestType',
+                "caption":   lang.REQUEST_TYPE
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateClosed',
-                dataType: 'date',
-                caption: lang.DATE_CLOSED
+            {
+                "alignment": 'center',
+                "dataField": 'dateCreated',
+                "dataType":  'date',
+                "caption":   lang.DATE_CREATED
             },
-            {            
-                alignment: 'center',
-                dataField: 'resolveByDate',
-                caption: lang.RESOLVED_BY_DATE
+            {
+                "alignment": 'center',
+                "dataField": 'dateClosed',
+                "dataType":  'date',
+                "caption":   lang.DATE_CLOSED
             },
-            {            
-                alignment: 'center',
-                dataField: 'promiseDate',
-                caption: lang.PROMISE_DATE
+            {
+                "alignment": 'center',
+                "dataField": 'resolveByDate',
+                "caption":   lang.RESOLVED_BY_DATE
             },
-            {            
-                alignment: 'center',
-                dataField: 'unitOfMeasure',
-                caption: lang.UNIT_OF_MEASURE
+            {
+                "alignment": 'center',
+                "dataField": 'promiseDate',
+                "caption":   lang.PROMISE_DATE
             },
-            {            
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANITY
+            {
+                "alignment": 'center',
+                "dataField": 'unitOfMeasure',
+                "caption":   lang.UNIT_OF_MEASURE
             },
-            {            
-                alignment: 'center',
-                dataField: 'qtyReceived',
-                caption: lang.QUANTITY_RECEIVED
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANITY
             },
-            {            
-                alignment: 'center',
-                dataField: 'qtyShipped',
-                caption: lang.QUANITY_SHIPPED
+            {
+                "alignment": 'center',
+                "dataField": 'qtyReceived',
+                "caption":   lang.QUANTITY_RECEIVED
             },
-            {            
-                alignment: 'center',
-                dataField: 'qtyInWip',
-                caption: lang.QUANITY_IN_WIP
+            {
+                "alignment": 'center',
+                "dataField": 'qtyShipped',
+                "caption":   lang.QUANTITY_SHIPPED
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_MODIFIED
+            {
+                "alignment": 'center',
+                "dataField": 'qtyInWip',
+                "caption":   lang.QUANTITY_IN_WIP
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
             },
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+        ];
         return columns;
     }
-  
 }
 
 export default RepairOrderListController;
