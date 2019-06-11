@@ -1,4 +1,4 @@
-// LINT_TAG BAD1DFF9C610B865F2DD4116AD6174D0ED5035D4753D1F36F4853EB871E95B95
+// LINT_TAG 11B6D771769EE1A04C0AF62FA21E53F0450A73E405C5EE096DFB0745A644A345
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -532,6 +532,7 @@ class InventoryMasterController extends ComponentController {
                                 self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
                                 self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
                                 self.updateCurrentImAfterRequalification('dateRevised', new Date());
+                                self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
                                 self.domain.clearRequalificationData();
                                 self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
                             }
