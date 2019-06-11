@@ -1,4 +1,4 @@
-// LINT_TAG 20A61C04A3902D7E782130F43CB2981010A2F4CF4C2CE032D916D2527850625F
+// LINT_TAG 6EAD72060D5E60685900E69C7F0EEF7182F7CDDD391794C9991745B852E860B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1185,10 +1185,6 @@ public class NonconformanceController {
         try {
             if (request != null && request.validate()) {
                 response = nonconformanceService.getApprovalGroupData(request);
-                if(response.getLoginIdList() == null || response.getLoginIdList().isEmpty()) {
-                    response.setMessage("LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
