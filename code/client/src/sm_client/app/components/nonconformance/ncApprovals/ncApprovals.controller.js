@@ -1,4 +1,4 @@
-// LINT_TAG DDAF578764590632808EAE44ED91D4036AAE75CDDDE7DD06A96CBFA7C975888C
+// LINT_TAG 5051E7B43FD4EC305F42B550A985144EFDDE1A5D733D20D90DF7BBD9DA2F62EA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -601,7 +601,7 @@ class NcApprovalsController extends NonconformanceController {
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -665,7 +665,7 @@ class NcApprovalsController extends NonconformanceController {
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
