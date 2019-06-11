@@ -1,4 +1,4 @@
-// LINT_TAG 590EBD910F763716E03CAFD92764B3FD158233966F59029FDF7175047ABC1114
+// LINT_TAG 87658C1AEBBCB4CB25881A26217F72C08F855F709FAF4AA6F482E458B99681DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,8 +23,10 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
@@ -214,6 +216,38 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new UpdateAgentStatusViewResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/updateHostOrganizationForAgents", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentInfoListResponseDTO updateHostOrganizationForAgents(@RequestBody UpdateHostOrganizationRequestDTO request) {
+        AgentInfoListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.updateHostOrganizationForAgents(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentInfoListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/changeAgentStatus", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO changeAgentStatus(@RequestBody ChangeAgentStatusRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.changeAgentStatus(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

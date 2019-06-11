@@ -1,4 +1,4 @@
-// LINT_TAG EFD134A50358D5E71228FBCB7167800B7AC079B3B5BD4EA595B1213994131500
+// LINT_TAG 2C836EFA839DEFBDAC5AE195983276A59FB609FDB8FFACF94705C7D578B11A35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,6 +362,19 @@ public class InterfaceDAO {
         query.setParameter("optionString", optionString);
         query.setParameter("dateRevised", dateRevised);
         query.setParameter("revisedBy", revisedBy);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" UPDATE G_AGENT_STATUS "
+                + " SET AGENT_STATUS = :agentStatus ");
+        sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("agentStatusPk", agentStatusPk);
+        query.setParameter("agentStatus", agentStatus);
         query.executeUpdate();
         return true;
     }
