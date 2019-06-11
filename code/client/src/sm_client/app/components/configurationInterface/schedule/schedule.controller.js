@@ -1,4 +1,4 @@
-// LINT_TAG C9D393BE3AC705C8A45F9BB8F4E16FD120F9053D723636F9E5844BBAF3CF4085
+// LINT_TAG 9F0C197673AEDAEA27E87243C57F496830FDB82BF41F42E333691126CF9296AE
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -26,6 +26,9 @@ class scheduleController extends configurationInterface {
             // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                if (this.interfaceAgentOptionsData && !this.interfaceAgentOptionsData.NoOfDaysToPurgeLog) {
+                    this.interfaceAgentOptionsData.NoOfDaysToPurgeLog = 90;
+                }
                 this.setScheduleTime();
             }
         }

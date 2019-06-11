@@ -1,4 +1,4 @@
-// LINT_TAG BB7B43E4BFA3342B53C645D004E8528E5BC5F39426137343D7C337BCCB606B53
+// LINT_TAG 41DD27ECE65AA13A70BB68D1365D4A78E3C6DB92D1DA9D07FD4F3F9B33794AFE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import agentlog from './agentLog/agentLog';
 import options from './options/options';
 import schedule from './schedule/schedule';
 import maintainence from './maintainence/maintainence';
+import hostMapping from './hostMapping/hostMapping';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let configurationInterface = angular.module( 'app.configurationInterface', [
@@ -21,6 +22,7 @@ let configurationInterface = angular.module( 'app.configurationInterface', [
     options.name,
     schedule.name,
     maintainence.name,
+    hostMapping.name,
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

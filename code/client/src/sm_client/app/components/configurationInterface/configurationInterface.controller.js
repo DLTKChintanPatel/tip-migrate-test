@@ -1,4 +1,4 @@
-// LINT_TAG 3AADC8F42B666DF849FDADF99B78D001C6BE8BD2488B43F346E5F45D4B2126D9
+// LINT_TAG E1BDFB1BAC3251F6624E58FDE598897C208761961BDB201858157AEAF8D805EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,14 +54,6 @@ class configurationInterfaceController extends ComponentController {
         this.dataService.getAgentsInfo(params).then(data => {
             if (data.data.agentInfoList) {
                 this.domain.originalGridData = data.data.agentInfoList;
-                this.domain.originalGridData = this.domain.originalGridData.map(agent => {
-                    if (agent.agentType.toLowerCase().split('out').pop() == '') {
-                        agent.isInbound = 'F';
-                    } else {
-                        agent.isInbound = 'T';
-                    }
-                    return agent;
-                });
             } else {
                 this.domain.originalGridData = [];
             }
@@ -99,6 +91,28 @@ class configurationInterfaceController extends ComponentController {
         if (!this.domain.recordEdited) {
             this.$state.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
         }
+    }
+
+    openHostOrganizationMapping() {
+        if (!this.domain.recordEdited) {
+            this.domain.hostOrganizationMapOpen = true;
+            this.$state.go('app.configurationinterface.hostmapping');
+        }
+    }
+
+    changeAgentStatus(agent) {
+        let params = {
+            "agentStatusPk": agent.agentStatusPk,
+            "status":        agent.agentStatus,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.dataService.changeAgentStatus(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                }
+            });
     }
 
     cleanup(eventType, event) {

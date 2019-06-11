@@ -320,6 +320,49 @@
                     </div>
                 </div>
             </div>
+            <div ng-if="vm.queryData.agentType == 'ReceiverOut'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION_OPTION}}">
+                                {{vm.vari[0].TRANSACTION_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONE}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].NONE}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="0"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].NONE}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="1"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="2"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 2C3DC52FC63173C79F01F38F9D9EE4423E61B2AD9E8FFD10A8445B14752FA3F
+// LINT_TAG 39F89FDA0EAEA1AC0E8B1DC0C63DDF72086AA4216F659C04515B0203C1540823
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -15,6 +15,7 @@ class optionsController extends configurationInterface {
         this.userData = this.dataService.getUser().getUserData();
         this.queryData = {};
         this.interfaceAgentOptionsData = {};
+        this.outboundAgentOptionsData = {};
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
         //this.getActiveRecords();
         if ($stateParams) {
@@ -25,12 +26,16 @@ class optionsController extends configurationInterface {
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions.oracleToQAOptionsData)) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
             }
+            if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions['TQAToOracleOptions.Data'])) {
+                this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions['TQAToOracleOptions.Data']);
+            }
         }
         $scope.$on('OPTIONS', function (event, data) {
             this.queryData = data;
         });
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
+            this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions['TQAToOracleOptions.Data']);
             this.currentBuRecord = angular.copy(this.mutateCurrentBuRecord);
         });
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
@@ -74,14 +79,19 @@ class optionsController extends configurationInterface {
             'SNAssignOperation',
             'RSTATUS',
         ];
-        this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
-            let newObj = {};
-            allowedSnColumns.forEach(col => {
-                newObj[col] = row[col];
+        if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
+            this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
+                let newObj = {};
+                allowedSnColumns.forEach(col => {
+                    newObj[col] = row[col];
+                });
+                return newObj;
             });
-            return newObj;
-        });
-        agentOptionsJson["TOracleToQAOptions.Data"] = this.interfaceAgentOptionsData;
+            agentOptionsJson["TOracleToQAOptions.Data"] = this.interfaceAgentOptionsData;
+        }
+        if (!this.objectIsEmpty(this.outboundAgentOptionsData)) {
+            agentOptionsJson["TQAToOracleOptions.Data"] = this.outboundAgentOptionsData;
+        }
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":    this.queryData.agentStatusPk,
@@ -98,8 +108,11 @@ class optionsController extends configurationInterface {
                 } else {
                     this.domain.recordEdited = false;
                     lodash.merge(this.queryData, data.agentInfo);
-                    this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
+                    if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData)) {
+                        this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
+                    }
                     this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
+                    this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions['TQAToOracleOptions.Data']);
                 }
             });
     }

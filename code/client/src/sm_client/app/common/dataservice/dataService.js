@@ -1,4 +1,4 @@
-// LINT_TAG 2EE3696AF7494C5F64A78CFAE16B4C84EA862CF68EDB2F4350FB0BF54C0FDEC0
+// LINT_TAG 809D67C51CA869EA65645D17C806466FD9A2A79533BFB4597789A94F575E18B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7458,6 +7458,14 @@ class DataService {
 
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
+    }
+
+    changeAgentStatus(params) {
+        return this.doPut("interface/changeAgentStatus", params);
+    }
+
+    updateHostOrganizationForAgents(params) {
+        return this.doPut("interface/updateHostOrganizationForAgents", params);
     }
 
     static factory($q, $http, restService) {
