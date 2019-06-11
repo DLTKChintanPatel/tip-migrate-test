@@ -34,7 +34,7 @@ public class StgWorkOrderDAO extends BaseDAO{
     
     @Autowired
     private AgentLog agentLog;
-    
+
     public GWorkOrders getWorkOrder(String businessUnit, String workOrder){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWorkOrders.class);

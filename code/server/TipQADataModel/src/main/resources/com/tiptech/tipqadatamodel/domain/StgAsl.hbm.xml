@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgAsl" optimistic-lock="version" table="STG_ASL">
+        <id name="id" type="long">
+            <column name="STG_ASL_ID" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">STG_ASL_SEQ</param>
+            </generator>
+        </id>
+        <!--vendorNumber-->
+        <property name="supplierNumber" type="string">
+            <column length="30" name="SUPPLIER_NUMBER" not-null="true">
+                <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
+            </column>
+        </property>
+        <!--siteCode-->
+        <property name="siteCode" type="string">
+            <column length="15" name="SITE_CODE"/>
+        </property>
+        <!--partNumber-->
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <!--status-->
+        <property name="supplierStatus" type="string">
+            <column length="20" name="SUPPLIER_STATUS" not-null="true"/>
+        </property>
+
+        <!--common-->
+        <!--transactionType-->
+        <property name="transactionType" type="string">
+            <column length="1" name="TRANS_TYPE" not-null="true">
+                <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
+            </column>
+        </property>
+        <!--rStatus-->
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <!--businessUnit-->
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+
+        <!--errorCode-->
+        <property name="errorCode" type="java.lang.Boolean">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <!--errorMsg-->
+        <property name="errorMsg" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+
+        <!--hostImportedAt-->
+        <property name="hostImportedAt" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE"/>
+        </property>
+        <!--hostModifiedAt-->
+        <property name="hostModifiedAt" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
+        </property>
+        <!--hostMrpType-->
+        <property name="hostMrpType" type="string">
+            <column length="20" name="HOST_MRP_TYPE"/>
+        </property>
+        <!--hostOrganization-->
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+    </class>
+</hibernate-mapping>
