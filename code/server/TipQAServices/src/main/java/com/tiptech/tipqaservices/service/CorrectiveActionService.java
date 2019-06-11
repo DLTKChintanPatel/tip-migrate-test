@@ -1978,7 +1978,7 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setMessage(apprGrpResponse.getMessage());
                     return response;
                 }
-                if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(request.getReassignTo())){
+                if(apprGrpResponse.getLoginIdList() == null && (isNullorEmpty(request.getReassignTo()) || ("REJ").equals(req.getApprovalStatus()))){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
                     break;
                 } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(request.getReassignTo())){
