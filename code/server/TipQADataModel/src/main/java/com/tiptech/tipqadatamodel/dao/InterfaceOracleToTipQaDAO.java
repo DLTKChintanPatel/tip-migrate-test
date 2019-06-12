@@ -188,10 +188,6 @@ public class InterfaceOracleToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
-            if (agentOptions.itemMaster.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ItemMaster filter 'ItemMaster Category Set' is empty");
-                return false;
-            }
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ITEM_MASTER");
@@ -291,10 +287,7 @@ public class InterfaceOracleToTipQaDAO {
         
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
         
-        if (agentOptions.workOrder.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order is empty");
-            return false;
-        }
+
 
         Date lastRan = null;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "WORK_ORDER");
@@ -318,7 +311,6 @@ public class InterfaceOracleToTipQaDAO {
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-                query.setParameter("workOrder", agentOptions.workOrder);
                 if (!Objects.isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
                 }
@@ -370,18 +362,6 @@ public class InterfaceOracleToTipQaDAO {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            if (agentOptions.vendor.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'Vendor Set' is empty");
-                return false;
-            }
-
-            if(agentOptions.vendorSites.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'Vendor Sites set' is empty");
-                return false;
-
-            }
-
-
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "VENDOR");
@@ -389,7 +369,6 @@ public class InterfaceOracleToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_VENDOR_V ");
-            // @TODO: SET FILTER
             if (!Objects.isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -403,7 +382,6 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    // @TODO: SET FILTER
                     if (!Objects.isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     }
@@ -458,7 +436,6 @@ public class InterfaceOracleToTipQaDAO {
 
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_VENDOR_SITES_V ");
-            // @TODO: SET FILTER
             if (!Objects.isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -470,7 +447,6 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    // @TODO: SET FILTER
                     if (!Objects.isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     }
