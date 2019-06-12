@@ -1,4 +1,4 @@
-// LINT_TAG AF6CC1326901669DD5DDA09576DE67355F88EBD33D1F591338726F4083935BE5
+// LINT_TAG F343D44B9BFF539A638D2A346909739C4E093D3876FE300E1127E0E07D2AE507
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1595,7 +1595,11 @@ class ncDiscrepancyController extends NonconformanceController {
                         self.ncDiscrepancyService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    self.warningMessage = result.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
@@ -2808,7 +2812,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
 
@@ -2818,9 +2822,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 "locateCode":                 this.ncRecord.ncLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
+                "ncWhoResp":                  newWhoResp,
 
             };
             this.createApproval( params ).then( data => {

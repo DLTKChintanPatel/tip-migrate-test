@@ -1,4 +1,4 @@
-// LINT_TAG 92826140296F204A1A522D2E896B99E4F70DF021686849610B91C59D60552E0B
+// LINT_TAG 439233558367D8FA4A6DB050727C29B7633030A3CD872E0C3544A9CE4518EC1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1141,6 +1141,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin().allowProcWca !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -1385,7 +1388,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } );
     }
 
-    createCAApprovalGroup ( newWhoResp ) {
+    createCAApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let params = {
                 "nextState":                  'WA',
@@ -1397,8 +1400,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
                 "isCreateApprovalGroup":      true,
-                "groupId":                    newWhoResp,
-                "isInternalUser":             true
+                "caWhoResp":                  newWhoResp,
+                "isInternalUser":             true,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
 
             };
             this.processCa( params ).then( data => {

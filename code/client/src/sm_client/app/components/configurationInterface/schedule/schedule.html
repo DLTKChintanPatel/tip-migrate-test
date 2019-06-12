@@ -85,7 +85,7 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57"> <!-- dataSource unknown -->
+                    <div dx-number-box="{min:1, max:9999999999 }" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeLog"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
@@ -96,7 +96,7 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57"> <!-- dataSource unknown -->
+                    <div dx-number-box="{min:0, max:9999999999 }" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>

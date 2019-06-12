@@ -63,7 +63,7 @@
         <div class="row margin-btn-rows">
         <div class="col-sm-6 form-group has-feedback">
             <label>{{vm.vari[0].COMPONENT_PART_NUMBER}}</label>
-            <input type="text" class="form-control  has-feedback" ng-model="vm.critRecord.componentPartNumber" ng-disabled=""><span
+            <input type="text" class="form-control  has-feedback" ng-model="vm.critRecord.componentPartNumber" ng-disabled="" ng-change="vm.dataChanged()"><span
                 ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -185,9 +185,7 @@
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <select class="form-control" ng-model="vm.critRecord.critDate" id="critDate" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
-                            <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
-                        </select>
+                        <input type="text" class="form-control" ng-model="vm.critRecord.critDate" id="critDate" ng-disabled="true">
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
@@ -416,13 +414,13 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'">
+                                    <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'">
                                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                    <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'" class="form-control" 
+                                    <input type="text" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T'" class="form-control" 
                                     ng-class="{'required-field': vm.drawRedBorder}" />
                                     <!-- ng-class="{'required-field': vm.drawRedBorder}" readonly /> -->
                                 </div>
@@ -513,7 +511,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].COMMON_CRITERIA_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">

@@ -243,7 +243,7 @@
             </div>
             <div ng-if="vm.queryData.agentType == 'POLine'">
                 <div class="row margin-btn-rows">
-                    <div class="col-md-8">
+                    <div class="col-md-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORACLE_APP_ATTACHMENT}}">
                                 {{vm.vari[0].ORACLE_APP_ATTACHMENT}}</legend>
@@ -257,7 +257,7 @@
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
-                                <div class="col-md-6" style="text-align:right; padding-top:8px">
+                                <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].CATEGORIES}}">{{vm.vari[0].CATEGORIES}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
                                         ng-model="vm.interfaceAgentOptionsData.AttachmentCategories" ng-disabled="vm.screenIsViewOnly">
@@ -269,16 +269,16 @@
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
-                                <div class="col-md-6" style="text-align:right; padding-top:8px">
+                                <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].TITLE_FILTER}}">{{vm.vari[0].TITLE_FILTER}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
                                         ng-model="vm.interfaceAgentOptionsData.AttachmentTitleFilter" ng-disabled="vm.screenIsViewOnly">
+                                    <span class="help-block">{{vm.vari[0].EG_QUALITY}}</span>
                                 </div>
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}">{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
                                         ng-model="vm.interfaceAgentOptionsData.AttachmentOrganization" ng-disabled="vm.screenIsViewOnly">
-                                    <span class="help-block">{{vm.vari[0].EG_QUALITY}}</span>
                                 </div>
                             </div>
                         </fieldset>
@@ -317,6 +317,49 @@
                                 ng-change="vm.valueChanged()"
                                 ng-disabled="vm.screenIsViewOnly" />
                         </label>
+                    </div>
+                </div>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'ReceiverOut'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION_OPTION}}">
+                                {{vm.vari[0].TRANSACTION_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONE}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].NONE}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="0"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].NONE}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="1"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="2"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
             </div>

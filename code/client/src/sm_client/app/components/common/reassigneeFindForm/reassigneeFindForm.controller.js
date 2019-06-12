@@ -1,4 +1,4 @@
-// LINT_TAG D29B8866193BCF9AD944301A0B2F669ED6BD0A51B3BF0E645E2384D6E4BCD558
+// LINT_TAG B7828D3EC7B226E0FE00D8A7DFD1AD99565DA9908C2F1D2108AA61B14829575
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -426,7 +426,7 @@ class ReassigneeFindFormController {
             switch (fromModuleScreen) {
                 case "NC_APPROVALS":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
-                        parentScope.createNCApprovalGroup(this.newWhoResp);
+                        parentScope.createNCApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CH_APPROVALS":
@@ -434,11 +434,23 @@ class ReassigneeFindFormController {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
                     break;
+                case "CA_APPROVALS":
+                    if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
+                        parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
+                    }
+                    break;
                 default:
                     this.reassign();
                     break;
             }
         }
+    }
+
+    approvalIdsCancelClick() {
+        //added in cancel incase user does not see login id they want to assign to
+        angular.element('#approvalIds').modal('hide');
+        angular.element('#findAssigneeModel').modal('show');
+        angular.element('#approvalGroupQueryTab').trigger('click');
     }
 
     commentTextChanged() {
@@ -510,9 +522,17 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(selectedRows);
                 } else if (parentScope.isCreateApprovalGroup) {
                     if (fromModuleScreen == "CA_APPROVALS") {
-                        parentScope.createCAApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createCAApprovalGroup(this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "NC_APPROVALS") {
-                        parentScope.createNCApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createNCApprovalGroup(this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
@@ -713,6 +733,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
             break;
         case "CH_APPROVALS":
             funcModule = "CH";
+            break;
+        case "CA_APPROVALS":
+            funcModule = "CA";
             break;
         default:
             funcModule = fromModule;

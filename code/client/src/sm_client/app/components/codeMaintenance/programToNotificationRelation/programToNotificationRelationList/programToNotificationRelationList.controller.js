@@ -1,4 +1,4 @@
-// LINT_TAG 3FDDC5E865A7B2F4E2A326F4950E3998773738A19BDE2F5069B02D9F85B76228
+// LINT_TAG 31902AD56EA904C45CACEB362555C8E1D159F1CFA2EC94E166F0DE4FE6D0B82F
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -41,7 +41,6 @@ class programToNotificationRelationListController extends programToNotificationR
         this.activate();
     }
 
-
     activate() {
         if (this.domain.programCodeList) {
             this.programCodeListGridData = this.domain.programCodeList;
@@ -70,12 +69,11 @@ class programToNotificationRelationListController extends programToNotificationR
                 self.domain.selectedProgram = (self.domain.programCodeList && self.domain.programCodeList.length > 0) ? self.domain.programCodeList[0] : {};
                 self.getProgramData(self.domain.selectedProgram, false);
             } else {
-               // if (self.domain.programCodeList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
-                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
-                    self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
+                // if (self.domain.programCodeList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
+                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
+                self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -98,24 +96,24 @@ class programToNotificationRelationListController extends programToNotificationR
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAMME_CODE
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAMME_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'programDesc',
-                caption: lang.DESCRIPTION
-            },
-			{
-                alignment: 'center',
-                dataField: 'useProgramMrbAppr',
-                caption: lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAMME,
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'useProgramMrbAppr',
+                "caption":   lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

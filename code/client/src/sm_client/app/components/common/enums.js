@@ -1,4 +1,4 @@
-// LINT_TAG D9018AB9B35D71B36790390B40A31A76271E0E7E63EC57539A124FBB0A6785D9
+// LINT_TAG EA1E6DED5AE846A67045D824539E7E93D3170D368D2A8EA70822B5AE1E0AB4F0
 'use strict';
 
 class Enums {
@@ -142,6 +142,8 @@ class Enums {
 
         this.GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer';
         this.GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList';
+        this.TEST_STATION_AUDIT_TRAIL_CONTAINER = 'testStationAuditTrailGridContainer';
+        this.TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName';
 
         this.GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer';
         this.GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList';
@@ -1090,6 +1092,12 @@ class Enums {
         this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
         this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
+
+        // Repair Order constants
+        this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
+        this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
+        this.REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = 'repairOrderWorkOrdersListGridContainer';
+        this.REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = 'repairOrderWorkOrdersListGenericName';
     }
 }
 

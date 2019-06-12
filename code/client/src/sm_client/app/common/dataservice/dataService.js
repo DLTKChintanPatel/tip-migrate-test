@@ -1,4 +1,4 @@
-// LINT_TAG 2EE3696AF7494C5F64A78CFAE16B4C84EA862CF68EDB2F4350FB0BF54C0FDEC0
+// LINT_TAG 4F6FBEEEEF2D073BA3D0287AAED748E4B19E38E467B8C2719991DDE98F74E6B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4835,6 +4835,18 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    getProgramToLoginRelList(params) {
+        return this.doPut('cm/getProgramToLogin', params);
+    }
+
+    saveUpdateProgramToLoginRelList(params) {
+        return this.doPut('cm/saveorUpdateProgramToLoginRelation', params);
+    }
+
+    deleteGtProgramToLoginRel(params) {
+        return this.doPut('cm/deleteGtProgramToLoginRel', params);
+    }
+
     saveUpdateProcessCode(params) {
         return this.doPut('cm/updateSaveProcessCode', params);
     }
@@ -5208,6 +5220,10 @@ class DataService {
 
     getRepairOrderList(params) {
         return this.doPut("cm/getRepairOrderList", params);
+    }
+
+    getWorkOrderRepairNumList(params) {
+        return this.doPut("cm/getWorkOrderRepairNumList", params);
     }
 
     getRiCriteriaList(params) {
@@ -6025,6 +6041,10 @@ class DataService {
 
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    getTestStationAuditTrail(params) {
+        return this.doPut('gt/getTestStationAuditTrail', params);
     }
 
     saveAndUpdareGtStdUsed(params) {
@@ -7458,6 +7478,14 @@ class DataService {
 
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
+    }
+
+    changeAgentStatus(params) {
+        return this.doPut("interface/changeAgentStatus", params);
+    }
+
+    updateHostOrganizationForAgents(params) {
+        return this.doPut("interface/updateHostOrganizationForAgents", params);
     }
 
     static factory($q, $http, restService) {

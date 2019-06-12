@@ -1,4 +1,4 @@
-// LINT_TAG 80FA0336A658B5E4B37BE42FB326EFB8909EF826EAC7B27298D307CDF06CAD29
+// LINT_TAG 360855EA202B3BF252C1FEACB8ADA3B72550D7000A2CFD6C8966E11C9D80074F
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -34,19 +34,19 @@ class programToNotificationRelationQueryController extends programToNotification
     queryProgram() {
         let params = {
             //deptNumber: this.queryData.programCode,
-            programCode: this.queryData.programCode,
-            programDesc: this.queryData.description,
-            businessUnit: this.userData.businessUnit
+            "programCode":       this.queryData.programCode,
+            "programDesc":       this.queryData.description,
+            "businessUnit":      this.userData.businessUnit,
+            "useProgramMrbAppr": 'F'
         };
             //this.dataService.getGDepartmentsQueryList(params)
-            this.dataService.getProgramCodeList(params)
+        this.dataService.getProgramCodeList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProgramWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.programCodeList = data.data.programCodes;
                     this.domain.selectedProgram = null;
                     this.navigateToListTab();
@@ -54,8 +54,8 @@ class programToNotificationRelationQueryController extends programToNotification
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.programtonotificationrelation.programtonotificationrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.programtonotificationrelation.programtonotificationrelationlist');
     }
 
     //Find Form Start
@@ -72,7 +72,7 @@ class programToNotificationRelationQueryController extends programToNotification
 
     //Find Form End
 
-    clearProgram(){
+    clearProgram() {
         this.queryData = [];
     }
 }

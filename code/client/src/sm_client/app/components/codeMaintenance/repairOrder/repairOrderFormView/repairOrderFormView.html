@@ -4,8 +4,8 @@
             <div class="row">
                 <div class="col-lg-8 col-md-12 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
-                        <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.repairNumber" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label><span ng-show="vm.domain.newRecord" class="required">*</span>
+                        <input type="text" maxlength="30" id="repairNumber" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.repairNumber" ng-change="vm.domain.recordIsEdited()" capitalize="true">
                     </div>
                 </div>
             </div>
@@ -13,8 +13,8 @@
                 <div class="row">
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
+                            <input type="text" maxlength="50" id="partNumber" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true">
                         </div>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].DATE_CREATED}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</label>
                             <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.dateCreated" readonly>
                         </div>
                     </div>
@@ -97,8 +97,8 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label>
-                            <input type="number" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label><span class="required">*</span>
+                            <input type="number" class="form-control" id="quantity" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.quantity">
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
@@ -139,7 +139,9 @@
             </fieldset>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-primary" title="CHECK_REPAIR_ORDER_CLOSE" ng-disabled="vm.domain.currentSelectedRecord && vm.domain.recordEdited == true" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
+            <div class="row">
+                <button class="btn btn-primary" title="{{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} " ng-disabled="vm.domain.currentSelectedRecord && vm.domain.recordEdited == true" ng-click="vm.checkClose()"> {{ vm.vari[0].CHECK_REPAIR_ORDER_CLOSE }} </i></button>
+            </div>
         </div>
     </div>
 </div>

@@ -112,7 +112,7 @@
                                     <label>{{vm.vari[0].INSPQTY}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="number" class="form-control" min="0" ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
+                                    <input type="number" id="inspQty" class="form-control" min="0" ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
                                     <div ng-show="vm.InspQtyError" class="alert alert-danger">
                                         <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>
                                     </div>
@@ -242,9 +242,8 @@
 </div>
 
 <!-- Lot Quantity soft warning  -->
-<div class="modal fade" id="modalQtyWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="z-index: 2010;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal fade" id="modalQtyWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; z-index: 2010;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -252,7 +251,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.siDbCreate()" ng-attr-title="{{vm.vari[0].YES }}"><div
                         class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.focusInspQty()" ng-attr-title="{{vm.vari[0].NO }}"><div
                         class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
             </div>
         </div>
@@ -260,9 +259,8 @@
 </div>
 
 <!-- PO Validation soft warning  -->
-<div class="modal fade" id="poValidationWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="z-index: 2010;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal fade" id="poValidationWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; z-index: 2010;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -279,7 +277,7 @@
 
 <!-- General warning model -->
 <div class="modal" id="warnMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; z-index: 2010;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}

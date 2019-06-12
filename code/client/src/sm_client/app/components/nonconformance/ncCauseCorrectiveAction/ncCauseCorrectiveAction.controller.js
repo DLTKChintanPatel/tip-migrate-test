@@ -1,4 +1,4 @@
-// LINT_TAG CCDBDBDF22306D9416B4073FB243B71EFCE7D66E9F98ADBDA4CE5C2C47EC6DBB
+// LINT_TAG 3BEFFE283436ED2DD0D2D9F5A93C931A2D8C15A39DFEE477D6BDE4BD1EA19C59
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
+        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         this.ncScope = $scope;
         this.siState = this.domain.getSiStateData();
@@ -770,7 +770,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         self.ncCaCoService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    self.warningMessage = result.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
@@ -1154,7 +1158,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     /**Used when WD status is disabled and while processing from WCA to WA */
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let self = this;
             let params = {
@@ -1165,9 +1169,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "locateCode":                 this.ncRecord.ncLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
+                "ncWhoResp":                  newWhoResp,
 
             };
             self.createApproval( params ).then( data => {

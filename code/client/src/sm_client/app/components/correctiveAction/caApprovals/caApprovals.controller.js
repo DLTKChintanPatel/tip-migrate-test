@@ -1,4 +1,4 @@
-// LINT_TAG 171ED55C7491B91F1EFCB8CAD89249329D75E598A50B4556E7593DC3D89E7E4F
+// LINT_TAG F8212EDA354A2BD2B3FA6E5C07D733A524BFC458F69E5D0DCCC13283117B1643
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -18,7 +18,6 @@ class CaApprovalsController extends CorrectiveActionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.caApprovalsGridContainer = 'caApprovalsGridContainer';
-        this.domain.setProcessEnabled( false );
         this.setIsStatusViewOnly( true );
         this.forceLoginIdApprAction = null;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -27,6 +26,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.forceLoginIdApprContainer = 'forceLoginIdApprContainer';
         this.forceLoginIdApprGridConfig = this.forceLoginIdApprGridConfig();
         this.forceLoginIdApprGridData = [];
+        this.messageDialogBoxService = messageDialogBoxService;
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -119,6 +119,12 @@ class CaApprovalsController extends CorrectiveActionController {
             this.loadCommentMemoText();
             super.lockCa( this.caRecord.casn );
         }
+
+        if (this.caRecord && this.caRecord.caStatus != "WA") {
+            this.domain.setProcessEnabled( false );
+        } else {
+            this.domain.setProcessEnabled( true );
+        }
     }
 
     setIsStatusViewOnly ( disabled ) {
@@ -163,7 +169,7 @@ class CaApprovalsController extends CorrectiveActionController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            if (this.caApprovalsGridData.length > 0) {
+            if (this.caApprovalsGridData && this.caApprovalsGridData.length > 0) {
                 $log.info( 'onContentReady' );
                 superOnContentReady( e );
                 var dataGrid = getGridInstance( this.caApprovalsGridContainer );
@@ -383,8 +389,13 @@ class CaApprovalsController extends CorrectiveActionController {
                         };
                         this.forceLoginIdAppr(data.loginIdList);
                     } else {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        if (this.vari[0][data.message]) {
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        }
                     }
                 } else {
                     this.caData.caResults = data.caRecord;
@@ -598,6 +609,9 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     forceLoginIdApprOk() {
+        let dataGrid = getGridInstance( this.forceLoginIdApprContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToNext = selectedRows[0].loginid;
         angular.element( '#forceLoginIdApprModal' ).modal( 'hide' );
         let action = this.forceLoginIdApprAction;
         this.forceLoginIdApprAction = null;
@@ -632,8 +646,13 @@ class CaApprovalsController extends CorrectiveActionController {
                         };
                         this.forceLoginIdAppr(data.loginIdList);
                     } else {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        if (this.vari[0][data.message]) {
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessCaAppr' ).modal( 'show' );
+                        }
                     }
                 } else {
                     this.caData.caResults = data.caRecord;
@@ -644,7 +663,9 @@ class CaApprovalsController extends CorrectiveActionController {
             } );
     }
 
-    yesMarkAsReject (reassignTo) {
+    //updated to not change reassign to
+    //yesMarkAsReject (reassignTo) {
+    yesMarkAsReject () {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
@@ -658,12 +679,14 @@ class CaApprovalsController extends CorrectiveActionController {
             "asmntOrder":     selectedRowData.asmntOrder,
             "revision":       selectedRowData.revision,
             "isInsert":       false,
-            "reassignTo":     reassignTo,
+            "reassignTo":     this.caRecord.caWhoResp,
+            //"reassignTo":     reassignTo,
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
+                    //should never go into this logic based on badri but im keeping it here incase we want to add it back in
                     if (data.message === "ASSIGN_LOGIN") {
                         this.forceLoginIdApprAction = () => {
                             this.yesMarkAsReject(this.assignToNext);
@@ -733,7 +756,10 @@ class CaApprovalsController extends CorrectiveActionController {
         }
         if ( count == 0 ) {
             this.processToWFL(reassignTo);
-        }
+        } //else {
+        //     let warningMessage = this.vari[0].PLEASE_COMPLETE_ALL_APPROVALS;
+        //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // }
     }
 
     processToWFL (reassignTo) {

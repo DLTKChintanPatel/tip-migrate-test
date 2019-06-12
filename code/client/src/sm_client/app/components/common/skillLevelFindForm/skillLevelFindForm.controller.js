@@ -1,4 +1,4 @@
-// LINT_TAG B94322EC8C2C1E1D00AC7B43E5DB31A4FA07CA17F44F016EECDD43247F42D1B7
+// LINT_TAG 99774DEFD453FEA8AA1244C699D5E800EA0E10E7B1DB975AA92BFC44D1F30E0D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,200 +8,195 @@ var moduleType = "";
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 var multipleSelect = false;
 
-class SkillLevelFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class SkillLevelFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'skillLevelFindForm';
-        this.dataService = dataService
-        this.skillLevelListGridContainer = 'skillLevelListGridContainer'
+        this.dataService = dataService;
+        this.skillLevelListGridContainer = 'skillLevelListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.skillLevelListGridConfig = this.getSkillLevelListGridConfig();
         this.skillLevelListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findSkillLevel(){
+    findSkillLevel() {
         angular.element('#skillLevelListTab').trigger('click');
 
         this.skillLevelListGridData = [];
-        let params ={
-            skillLevel: this.findForm.skillLevel,
-            skillDesc: this.findForm.skillDesc,
-            trainingTypeCode: this.findForm.trainingTypeCode,
-            trainingType: this.findForm.trainingType,
-            skillClass: this.findForm.skillClass,
-            moduleType: moduleType,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "skillLevel":       this.findForm.skillLevel,
+            "skillDesc":        this.findForm.skillDesc,
+            "trainingTypeCode": this.findForm.trainingTypeCode,
+            "trainingType":     this.findForm.trainingType,
+            "skillClass":       this.findForm.skillClass,
+            "moduleType":       moduleType,
+            "businessUnit":     this.userData.businessUnit
+        };
 
         this.dataService.findSkillLevelList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.skillLevelListGridData = data.data.skillLevelList;
             }
         });
     }
 
-    getSkillLevelListGridConfig(){
+    getSkillLevelListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSkillLevelListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-           if (multipleSelect) {
-               getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'multiple');
-           } else {
-               getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'single');
-           }
+            if (multipleSelect) {
+                getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.skillLevelListGridContainer).option('selection.mode', 'single');
+            }
 
             var dataGrid = getGridInstance(this.skillLevelListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                if(!multipleSelect){
+                if (!multipleSelect) {
                     this.skillLevelRowData = e.component.getSelectedRowsData(0)[0];
                 }
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if(!multipleSelect){
+            if (!multipleSelect) {
                 this.skillLevelRowData = e.data;
             }
-            
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getSkillLevelListGridColumns(lang){
+    getSkillLevelListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL,
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL,
             },
             {
-                alignment: 'center',
-                dataField: 'skillDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM,
+                "alignment": 'center',
+                "dataField": 'appliesToAm',
+                "caption":   lang.APPLIES_TO_AM,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA,
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption":   lang.APPLIES_TO_CA,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToGt',
-                caption: lang.APPLIES_TO_GT,
+                "alignment": 'center',
+                "dataField": 'appliesToGt',
+                "caption":   lang.APPLIES_TO_GT,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP,
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption":   lang.APPLIES_TO_IP,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC,
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption":   lang.APPLIES_TO_NC,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI,
+                "alignment": 'center',
+                "dataField": 'appliesToRi',
+                "caption":   lang.APPLIES_TO_RI,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSn',
-                caption: lang.APPLIES_TO_SN,
+                "alignment": 'center',
+                "dataField": 'appliesToSn',
+                "caption":   lang.APPLIES_TO_SN,
             },
             {
-                alignment: 'center',
-                dataField: 'trainingTypeCode',
-                caption: lang.TRAINING_TYPE_CODE,
+                "alignment": 'center',
+                "dataField": 'trainingTypeCode',
+                "caption":   lang.TRAINING_TYPE_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'trainingType',
-                caption: lang.TRAINING_TYPE,
+                "alignment": 'center',
+                "dataField": 'trainingType',
+                "caption":   lang.TRAINING_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'skillClass',
-                caption: lang.SKILL_CLASSIFICATION,
+                "alignment": 'center',
+                "dataField": 'skillClass',
+                "caption":   lang.SKILL_CLASSIFICATION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    skillLevelGridClickOK(){
-        if(!multipleSelect){
+    skillLevelGridClickOK() {
+        if (!multipleSelect) {
             parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);
-        }
-        else{
+        } else {
             let dataGrid = getGridInstance( this.skillLevelListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
             parentScope.skillLevelFindFormGridMutipleClickOK(selectedRows);
         }
 
-        angular.element("#skillLevelQuery").modal("hide")
+        angular.element("#skillLevelQuery").modal("hide");
     }
 
-    skillLevelGridClickCancel(){
+    skillLevelGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.skillLevelRowData = {}
+        this.skillLevelRowData = {};
     }
 }
 
-export function openSkillLevelFindForm(pageScope, type, selectionModeMultiple){
+export function openSkillLevelFindForm(pageScope, type, selectionModeMultiple) {
     angular.element('#skillLevelQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
             multipleSelect = true;
-        }
-        else {
+        } else {
             multipleSelect = false;
         }
     } else {

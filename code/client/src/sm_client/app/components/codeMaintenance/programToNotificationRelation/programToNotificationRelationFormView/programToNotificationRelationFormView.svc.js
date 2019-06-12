@@ -1,4 +1,4 @@
-// LINT_TAG 88E7ABEBFC81885E665330A2024E81F60C1DE5B51E7EC633DB96BC4AEA665B04
+// LINT_TAG F0ADAB49749B64B6C64E88816FB54E689E7E0CA050C15AE126E31D42B794BA1E
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +7,7 @@ class programToNotificationRelationFormViewService {
         this.dataService = dataService;
     }
 
-    getListGridColumns ( lang, userData) {
+    getListGridColumns ( lang) {
         let columns = [
             {
                 "alignment":    'center',
@@ -19,11 +19,15 @@ class programToNotificationRelationFormViewService {
                 "alignment":    'center',
                 "dataField":    'firstname',
                 "caption":      lang.FIRST_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-			{
+            {
                 "alignment":    'center',
                 "dataField":    'lastname',
                 "caption":      lang.LAST_NAME,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -41,6 +45,5 @@ class programToNotificationRelationFormViewService {
     }
 }
 
-
-programToNotificationRelationFormViewService.factory.$inject = ['dataService'];
+programToNotificationRelationFormViewService.factory.$inject = [ 'dataService' ];
 export default programToNotificationRelationFormViewService;

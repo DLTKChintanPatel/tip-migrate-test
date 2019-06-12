@@ -1,4 +1,4 @@
-// LINT_TAG EBEF9A274CCBAF95F65690CDE855E9A1B729F1F7229E5D732AD595C4C6760A0B
+// LINT_TAG 26E2E75FAA3DD1B598AB0752552687FC85B3A8770874D433FB7B294939BC8498
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -351,8 +351,12 @@ class dmReleaseController extends dmProcessController {
                         };
                         self.dmReleaseService.getApprovalData(params)
                             .then(result => {
-                                if (result.message) {
-                                    self.warningMessage = result.message;
+                                if ( result.message ) {
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element('#warningMessNcDiscrep').modal('show');
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
