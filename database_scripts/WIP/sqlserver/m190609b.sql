@@ -1,19 +1,20 @@
-CREATE TABLE STG_CONTRACT (
-	STG_CONTRACT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
-	PROJECT nvarchar(50) NOT NULL,
-	PROJECT_DESC nvarchar(60),
-	CONTRACT nvarchar(130),
-	PRIORITY_RATING nvarchar(30),
-	BUSINESS_UNIT nvarchar(3) NOT NULL,
-	TRANS_TYPE nvarchar(1) NOT NULL,
-	R_STATUS nvarchar(1) DEFAULT ('A') NOT NULL,
-	ERROR_CODE numeric(1,0),
-	ERROR_MSG nvarchar(MAX),
-	HOST_LAST_IMPORT_DATE datetime,
-	HOST_MRP_TYPE nvarchar(12),
-	HOST_ORGANIZATION nvarchar(10),
-	INT_CONTRACT_SN numeric(10,0) NOT NULL,
-	CONSTRAINT STG_CONTRACT_PK PRIMARY KEY (STG_CONTRACT_PK)
-) go
-ALTER TABLE INT_CONTRACT ADD HOST_MRP_TYPE nvarchar(12);
-ALTER TABLE INT_CONTRACT ADD HOST_ORGANIZATION nvarchar(10);
+CREATE TABLE STG_ASL
+(
+  ASL_ID                  NUMERIC(10) IDENTITY (1,1)
+    CONSTRAINT ASL_ID
+      PRIMARY KEY,
+  SUPPLIER_NUMBER         NVARCHAR(30),
+  SITE_CODE               NVARCHAR(15)                                                     NOT NULL,
+  PART_NUMBER             NVARCHAR(50)                                                     NOT NULL,
+  SUPPLIER_STATUS                   NVARCHAR(20)                                                     NOT NULL,
+  BUSINESS_UNIT           NVARCHAR(3)                                                      NOT NULL,
+
+  TRANS_TYPE              NVARCHAR(1) COLLATE SQL_LATIN1_GENERAL_CP1_CI_AS                 NOT NULL,
+  R_STATUS                NVARCHAR(1) COLLATE SQL_LATIN1_GENERAL_CP1_CI_AS DEFAULT 'A'     NOT NULL,
+  ERROR_CODE              NUMERIC(1, 0)                                                    NULL,
+  ERROR_MSG               NVARCHAR(MAX) COLLATE SQL_LATIN1_GENERAL_CP1_CI_AS               NULL,
+  HOST_LAST_IMPORT_DATE   DATETIME                                                         NULL,
+  HOST_LAST_MODIFIED_DATE DATETIME,
+  HOST_MRP_TYPE           NVARCHAR(20)                                     DEFAULT 'TIPQA' NOT NULL,
+  HOST_ORGANIZATION       NVARCHAR(10)
+)

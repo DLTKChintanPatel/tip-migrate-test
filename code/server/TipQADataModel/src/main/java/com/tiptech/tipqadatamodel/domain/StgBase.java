@@ -1,4 +1,4 @@
-// LINT_TAG 946B9CFD6221246422C53295F51F71FE89F788917033768B8CDBAC310AAE5AA7
+// LINT_TAG 414FFAE142A378EA612A28E9D3A47B288BAA49FDA828F200E118CF86E83988F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
+import java.sql.Clob;
 import java.sql.SQLException;
 
 /**
@@ -21,19 +22,16 @@ public class StgBase extends DomainBase {
  
     private EnumTypes.AGENT_STAT agentStat;
 
+    private String businessUnit;
+    private String rStatus;
+    private String transType;
+    private Boolean errorCode;
+    private Clob errorMsg;
+    
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
     }
 
-    
-    public EnumTypes.AGENT_STAT getAgentStat() {
-        return agentStat;
-    }
-
-    public void setAgentStat(EnumTypes.AGENT_STAT agentStat) {
-        this.agentStat = agentStat;
-    }
-    
     public String validate(String propName, String value, int length, boolean required, long logId, AgentInfoDTO agentInfo, AgentLog agentLog) throws SQLException, IOException {
         String response = value;
         
@@ -57,6 +55,54 @@ public class StgBase extends DomainBase {
 
         return response;
     }
+
+    public EnumTypes.AGENT_STAT getAgentStat() {
+        return agentStat;
+    }
+
+    public void setAgentStat(EnumTypes.AGENT_STAT agentStat) {
+        this.agentStat = agentStat;
+    }
     
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getTransType() {
+        return transType;
+    }
+
+    public void setTransType(String transType) {
+        this.transType = transType;
+    }
+
+    public Boolean getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(Boolean errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public Clob getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(Clob errorMsg) {
+        this.errorMsg = errorMsg;
+    }
+
     
 }

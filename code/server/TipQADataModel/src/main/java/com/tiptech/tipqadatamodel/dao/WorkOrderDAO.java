@@ -1,4 +1,4 @@
-// LINT_TAG 57F03B2B7937E65904E559F02C03F2403729BFECEC8B9282896F5BA4793FA15A
+// LINT_TAG FE080AA3CD735D2FA4C2A86CD92955F869B0782A16A26A2BCB04D861D053ECED
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1702,6 +1702,7 @@ public class WorkOrderDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("repairNumber", repairNumber));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GWorkOrders> gWorkOrders = cr.list();
         return gWorkOrders;
     }

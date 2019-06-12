@@ -1,4 +1,4 @@
-// LINT_TAG DEFBF0A2CA92BB822409585F4B42A2C137726D499D46E98F4D41649715469F56
+// LINT_TAG 58D0CD0CBC6598BF88C7DED0DAA490CAD12A122CB4B46BD87A1E2645768466D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
+import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailObj;
+import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTstStationRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -101,6 +104,25 @@ public class GtTstStationDAO extends BaseDAO{
         query.setParameter("subToolNum", subToolNum);
         query.executeUpdate();
         return true;
+    }
+    
+    public GtTestStaionAuditTrailResponseDTO getGtTstStationAuditTrail(String businessUnit, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("SELECT GT_TST_STATION_HST.*, GT_MASTER.TOOL_NUM_DESC FROM GT_TST_STATION_HST LEFT JOIN GT_MASTER on GT_TST_STATION_HST.TOOL_NUM = GT_MASTER.TOOL_NUM and GT_TST_STATION_HST.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT WHERE GT_TST_STATION_HST.BUSINESS_UNIT = :businessUnit AND GT_TST_STATION_HST.TOOL_NUM = :toolNum ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+        List<Object[]> listResult =  query.list();
+        List<GtTestStaionAuditTrailObj> result =  new ArrayList();
+        GtTestStaionAuditTrailResponseDTO auditTrail = new GtTestStaionAuditTrailResponseDTO();
+        for(Object[] item : listResult){
+            GtTestStaionAuditTrailObj element = new GtTestStaionAuditTrailObj(item);
+            result.add(element);
+        }
+        auditTrail.setTestStationAuditTrailList(result);
+        return auditTrail;
     }
     
 }

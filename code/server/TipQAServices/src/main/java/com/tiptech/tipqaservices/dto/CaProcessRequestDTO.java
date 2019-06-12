@@ -1,4 +1,4 @@
-// LINT_TAG 90D8D2F2F079A42C48149B4199FC812D7C1DEF8E00784C908A7EA265DA9441DF
+// LINT_TAG E64AEFAB5B9D9BAD155C6883AC2213501E4768AC23B6B4C178BAA0C546280AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,15 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     private Long asmntOrder;
     private String revision;
     private boolean isInsert;
+    private String reassignTo;
+
+    public String getReassignTo() {
+        return reassignTo;
+    }
+
+    public void setReassignTo(String reassignTo) {
+        this.reassignTo = reassignTo;
+    }
     
     public String getNextState() {
         return nextState;
