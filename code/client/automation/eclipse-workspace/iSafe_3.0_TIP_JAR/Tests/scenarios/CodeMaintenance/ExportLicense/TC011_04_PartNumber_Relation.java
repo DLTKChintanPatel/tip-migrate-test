@@ -53,7 +53,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		// WR-V-35484-0430.01
 		testStepInfo("WR-V-35484-0430.01");
 		administration.verifyTabMayPresent("Part Number Relation");
-
+		//accessControl.deleteExistingGridRowInPartNumberRelation("Upper Part Number", "Do you want to Delete the Record?", "Yes");
 		// WR-V-35484-0430.02
 		testStepInfo("WR-V-35484-0430.02");
 		administration.verifyGridMayPresent(upperPartNumberRelationGridId);
@@ -122,7 +122,8 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
 		administration.verifyTableContains("Upper Part Number", findFormFirstRow, upperPartNumberRelationGridId);
 		clickOnConfigurationButton("Cancel", "pageContent");
-		accessControl.verifyTableIsEmpty("Part Number Relation");
+		administration.verifyTableDoesNotContain("Upper Part Number", findFormFirstRow, upperPartNumberRelationGridId);
+		
 		
 		// WR-V-35484-0430.28
 		testStepInfo("WR-V-35484-0430.28");
@@ -133,44 +134,53 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "pageContent");
 		clickOnTab("Export License");
 		clickOnButton("Audit Trail");
-		int oldRevisionNumber=accessControl.getAuditTrailrevisiondValue("auditTrailExportLicense");
+		waitTime(2);
+		int oldRevisionNumber=accessControl.getAuditTrailrevisionValue("auditTrailExportLicense");
 		clickOnConfigurationButton("Ok","auditTrailExportLicense");
 		clickOnTab("Part Number Relation");
 		administration.ClickOnFirstRow();
+		waitTime(2);
 		clickOnConfigurationButton("Delete", "elPn");
+		waitTime(2);
 		clickOnConfigurationButton("Yes","partNumberRelWarningYesNoMess");
 		clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Export License");
+		clickOnButton("Audit Trail");
+		waitTime(2);
+		int newRevisionNumber=accessControl.getAuditTrailrevisionValue("auditTrailExportLicense");
+		administration.verifyRevisionIncrement(oldRevisionNumber, newRevisionNumber);
+		waitTime(2);
+		clickOnConfigurationButton("Ok","auditTrailExportLicense");
 		
 		
-		/*administration.clickOnExistingRow("Part Number", partNumber1, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		administration.clickOnExistingRow("Part Number", partNumber2, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		administration.clickOnExistingRow("Part Number", partNumber3, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		administration.clickOnTabs("Export License");
-		String oldRevision = administration.getFieldValue("Revision");
-		clickOnButton("Save");
-		String newRevision = administration.getFieldValue("Revision");
-		if (oldRevision != newRevision) {
-			testStepPassed("The Revision was updated successfully when the user saved a change.");
-		} else {
-			testStepFailed(
-					"The Revision value remained the same, even though the user saved a new change to the record.");
-		}*/
+	
+		
+		// WR-V-35484-0430.27
+		testStepInfo("WR-V-35484-0430.27");
+		clickOnTab("Part Number Relation");
+		clickOnConfigurationButton("New", "elPn");
+		clickOnButton("Query");
+		String findFormFirstRow1 = administration.ClickOnFindFormFirstRow("Find Part Number");
+		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+		administration.verifyTableContains("Upper Part Number", findFormFirstRow1, upperPartNumberRelationGridId);
+		clickOnConfigurationButton("Save", "pageContent");
+		administration.verifyTableContains("Upper Part Number", findFormFirstRow1, upperPartNumberRelationGridId);
+		
+		
+		
+		
 		
 
 
 		
-		/*// WR-V-35484-0430.11
+		// WR-V-35484-0430.11
 		testStepInfo("WR-V-35484-0430.11");
 		clickOnButton("Insert Multiple");
 		clickOnButton("Query");
-		List <String>rowvalues = accessControl.clickOnFindFormFirstThreeRow("Find Part Number");
-		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");*/
+		accessControl.doubleClickFindFromCheckBox("findPartNumberQueryResult");
+		List <String> rowvalues = accessControl.clickOnFindFormFirstThreeRow("Find Part Number");
+		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+		
 		
 		
 		

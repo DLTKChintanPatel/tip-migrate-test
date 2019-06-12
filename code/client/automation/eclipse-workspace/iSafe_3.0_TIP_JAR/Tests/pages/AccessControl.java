@@ -5092,12 +5092,69 @@ public class AccessControl extends ApplicationKeywords {
 			}
 		}
 		
-		public int getAuditTrailrevisiondValue(String fieldName) {
+		public int getAuditTrailrevisionValue(String fieldName) {
 			String inputField = "Input field#xpath=//div[@id='"+fieldName+"']//label[text()='Revision']/following-sibling::input";
 			String value = findWebElement(inputField).getAttribute("value");
 			int result = Integer.parseInt(value);
 			return result;
 		}
+		
+		
+		
+		
+		public void deleteExistingGridRowInPartNumberRelation(String headerName, String popup, String popupButton) {
+			List<String> countryCodeList = new ArrayList<String>();
+			List<WebElement> tableRows;
+			try {
+				String dynamicId=tableIDGetter();
+				String tableID = "Grid Table#xpath=//div[@id='" + dynamicId + "']";
+				int columnindex = getTableColumnIndexs(dynamicId, tableID, tableHeader, headerName);
+				WebElement table = findWebElement(tableID);
+				tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
+				if (!tableRows.isEmpty()) {
+					System.out.println(tableRows.size());
+					for (int index=1;index<=tableRows.size();index++) {
+						String gridRows ="Row#xpath=//div[@id='" + dynamicId + "']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+columnindex+"]";
+						String countryCodeText = findWebElement(gridRows).getText().trim();
+						countryCodeList.add(countryCodeText);
+						scrolltoGivenData(gridRows);
+						tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+
+					}
+
+					for (String countryCode :countryCodeList) {
+						String firstRow ="firstRow#xpath=//div[@id='" + dynamicId + "']//tr[contains(@class,'dx-data-row')][1]//td["+columnindex+"]";
+						scrolltoGivenData(firstRow);
+						table.findElement(By.xpath("//tr//td[contains(text(),'" + countryCode + "')]")).click();
+						insertOrDeleteButton("minus");
+						String popUpOkBtn = "#xpath=//div[@id='partNumberRelWarningYesNoMess']//button[@title='Yes']";
+						clickOn(popUpOkBtn);
+					}
+					clickOnConfigurationButton("Save", "pageContent");
+				} else {
+					testStepPassed("No any table row is have in grid");
+				}
+
+			} catch (Exception e) {
+				testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+				e.printStackTrace();
+			}
+		}
+		
+		public void insertOrDeleteButton(String action) {
+			try {
+				String addDeleteButton = "Add/Minus Button#xpath=//div[@id='partNumberRelWarningYesNoMess']//div[text()="+action+"]";
+				waitTime(5);
+				clickOn(addDeleteButton);
+			}
+			catch(Exception e)
+			{
+				testStepFailed("Delete operation failed");
+				System.out.println(e);
+			}
+		}
+
 }
 
 

@@ -557,7 +557,7 @@ public class ApplicationKeywords extends GenericKeywords {
 
 		try {
 			String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"']";
-			if(isElementDisplayed(buttonXpath))
+ 			if(isElementDisplayed(buttonXpath))
 			{
 				clickOnSpecialElement(buttonXpath);
 				testStepPassed(""+titleName+" button is clicked");

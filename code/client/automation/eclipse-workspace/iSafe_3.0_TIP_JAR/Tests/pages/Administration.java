@@ -2727,12 +2727,12 @@ return actualResult;
 	public void verifyRevisionIncrement(int beforeApply, int afterApply) {
 		try {
 			if (afterApply == beforeApply + 1) {
-				testStepPassed("Revision incremented after save the record");
+				testStepPassed("Revision is incremented the Audit Trail when the user selects the 'Apply' button");
 			} else {
-				testStepFailed("Revision not modified");
+				testStepFailed("Revision is not incremented the Audit Trail when the user selects the 'Apply' button");
 			}
 		} catch (Exception e) {
-			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+			testStepFailed("Revison field is not present :" + e.getMessage());
 			e.printStackTrace();
 
 		}
@@ -3894,7 +3894,7 @@ return actualResult;
 		String table = "Table#xpath=//div[@id='" + id + "']";
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
-			tableRows = getTableRows(table, tableRow);
+ 			tableRows = getTableRows(table, tableRow);
 			if (!tableRows.isEmpty()) {
 				for (int index =1; index<=tableRows.size();index++) {
 					String gridRow = "TableRow#xpath=//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["+ index + "]//td[" + coloumnheaderIndex + "]";
