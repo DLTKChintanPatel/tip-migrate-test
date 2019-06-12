@@ -1,9 +1,9 @@
 CREATE TABLE STG_ASL
 (
-  VENDOR_NUMBER           NVARCHAR(30),
+  SUPPLIER_NUMBER         NVARCHAR(30),
   SITE_CODE               NVARCHAR(15)                                                     NOT NULL,
   PART_NUMBER             NVARCHAR(50)                                                     NOT NULL,
-  STATUS                  NVARCHAR(20)                                                     NOT NULL,
+  SUPPLIER_STATUS                   NVARCHAR(20)                                                     NOT NULL,
   BUSINESS_UNIT           NVARCHAR(3)                                                      NOT NULL,
 
   TRANS_TYPE              NVARCHAR(1) COLLATE SQL_LATIN1_GENERAL_CP1_CI_AS                 NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE STG_ASL
   HOST_ORGANIZATION       NVARCHAR(10),
 
 
-  STG_ASL_PK              NUMERIC(10) IDENTITY (1,1)
-    CONSTRAINT STG_ASL_PK
+  ASL_ID                  NUMERIC(10) IDENTITY (1,1)
+    CONSTRAINT ASL_ID
       PRIMARY KEY
 )
