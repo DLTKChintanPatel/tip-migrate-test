@@ -1,4 +1,4 @@
-// LINT_TAG B4520274029013A41C5C79DB4452049B53C6A2D28CDB4FAD29F320CC125B0FE7
+// LINT_TAG F7F1B66A120CBE3EF7D6F3948E5A4583A4F40823BD44E28044043A2F5456DCD1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1595,7 +1595,11 @@ class ncDiscrepancyController extends NonconformanceController {
                         self.ncDiscrepancyService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    self.warningMessage = result.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                                 } else {
                                     self.loginIdGridData = result.loginIdList;

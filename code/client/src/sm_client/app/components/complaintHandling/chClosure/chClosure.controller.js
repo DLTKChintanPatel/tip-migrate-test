@@ -1,4 +1,4 @@
-// LINT_TAG ED96CC8BA38119E926DC8E17222D64501415CD8197EC4B9CE213C79D48EA0695
+// LINT_TAG E08ACE3F9ACCBD7CD3779797F94DDB5A36DFAA37094331CD0938FD1E818D0D24
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -71,13 +71,13 @@ class chClosureController extends ComplaintHandlingController {
             //Called from UI config tab of CH Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
-        
+
         $scope.$on( 'CH_RECORD_SAVE', function () {
             self.saveData();
         } );
-//        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
-//            self.reverseRecord( args.newChStatus );
-//        } );
+        //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
+        //            self.reverseRecord( args.newChStatus );
+        //        } );
         $scope.$on( 'CH_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -90,13 +90,11 @@ class chClosureController extends ComplaintHandlingController {
         };
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("CHClosureId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CHClosureId", displayAdminPane);
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
-        if( self.vari ) {
-        }
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.domain.isChUpdating) {
@@ -147,17 +145,17 @@ class chClosureController extends ComplaintHandlingController {
         this.sortableOptionsCHDrawer = {
             "connectWith": '#CHClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
+            "helper":      'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper":      'clone'
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#CHClosureId .tipitem',
             'ui-floating': true,
-            "helper": 'clone'
+            "helper":      'clone'
         };
 
         if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
@@ -255,15 +253,15 @@ class chClosureController extends ComplaintHandlingController {
                 "drawRedBorder":  false
             },
             {
-                "id":             "whoModified",
-                "elementType":    "mixedcaseinput",
-                "displayLabelID": "REVISED_BY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSourceName": "chLineItem",
-                "bindValue":      "whoModified",
-                "isDrilldown":    true,
+                "id":                      "whoModified",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "width":                   'col-xs-6 col-sm-3 col-md-3',
+                "dataSourceName":          "chLineItem",
+                "bindValue":               "whoModified",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownRevisedBy"
             },
             {
@@ -422,10 +420,10 @@ class chClosureController extends ComplaintHandlingController {
             chLineList[i].shipDate = this.dateToFrmtDate( chLineList[i].shipDate );
         }
         let params = {
-            "chClosures": chLineList,
-            "chsn":          this.chRecord.chsn,
-            "businessUnit":  this.userData.businessUnit,
-            "loginId":       this.userData.loginId
+            "chClosures":   chLineList,
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
         };
 
         //this.domain.clearMemoText();
@@ -472,13 +470,13 @@ class chClosureController extends ComplaintHandlingController {
             this.$state.go( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-        }
-        else if(this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
 
     processToNextChStatus () {
+        let self = this;
         if ( this.chType.dfltApprGrpWcl && this.chType.dfltApprGrpWcl === this.chType.dfltApprGrpWcl.toLowerCase() ) {
             this.chRecord.chWhoResp = this.chType.dfltApprGrpWcl;
             this.processToNextStatus();
@@ -490,7 +488,11 @@ class chClosureController extends ComplaintHandlingController {
             this.chClosureService.getApprovalData( params )
                 .then( data => {
                     if ( data.message ) {
-                        this.warningMessage = data.message;
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
                         angular.element( '#warningMessChClose' ).modal( 'show' );
                     } else {
                         this.loginIdGridData = data.loginIdList;
@@ -529,9 +531,9 @@ class chClosureController extends ComplaintHandlingController {
 
     loadLetterList() {
         let params = {
-            chsn: this.chRecord.chsn,
-            businessUnit: this.userData.businessUnit,
-            status: 'WE'
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "status":       'WE'
         };
         this.chClosureService.getChLetterList(params).then(data => {
             if (data.message) {
@@ -562,6 +564,7 @@ class chClosureController extends ComplaintHandlingController {
 
     processToNextStatus () {
         $log.info( 'processToNextStatus' );
+        let self = this;
         let params = {
             "chsn":                    this.chRecord.chsn,
             "businessUnit":            this.userData.businessUnit,
@@ -581,9 +584,9 @@ class chClosureController extends ComplaintHandlingController {
                     this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
                     angular.element( '#warningMessChClose' ).modal( 'show' );
                 } else {
-                    if(data.message){
+                    if (data.message) {
                         this.chScope.$emit("SET_WARNING_MESS", this.getVariMessage(data.message));
-                        angular.element('#warningMess').modal('show'); 
+                        angular.element('#warningMess').modal('show');
                     } else {
                         let reqParams = {
                             "chnumber":       data.chRecord.chnumber,
@@ -597,7 +600,12 @@ class chClosureController extends ComplaintHandlingController {
                         this.chClosureService.getChRecord( reqParams )
                             .then( chData => {
                                 if ( chData.message ) {
-    
+                                    if (self.vari[0][chData.message]) {
+                                        self.warningMessage = self.vari[0][chData.message];
+                                    } else {
+                                        self.warningMessage = chData.message;
+                                    }
+                                    angular.element( '#warningMessChClose' ).modal( 'show' );
                                 } else {
                                     this.domain.setChData( chData );
                                     this.chRecord = chData.chRecord;
@@ -700,7 +708,7 @@ class chClosureController extends ComplaintHandlingController {
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        if(this.chLineItem) {
+        if (this.chLineItem) {
             this.chLineItem.shipDate = this.chLineItem.shipDate ? this.frmtDateToDate(this.chLineItem.shipDate) : null;
         }
     }
@@ -719,7 +727,7 @@ class chClosureController extends ComplaintHandlingController {
             "mtsn":         self.chLineItem.closeMtsn,
             "businessUnit": self.chLineItem.businessUnit
         };
-        
+
         let deferred = this.$q.defer();
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             let clMemoText = self.domain.getMemoText( descriptionMemoReqDto.mtsn );
@@ -776,8 +784,8 @@ class chClosureController extends ComplaintHandlingController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
-        if(this.isStatusViewOnly) {
-            if(this.chRecord && this.chRecord.chsn > 0) {
+        if (this.isStatusViewOnly) {
+            if (this.chRecord && this.chRecord.chsn > 0) {
                 super.unlockCh(this.chRecord.chsn);
             }
         }
@@ -790,7 +798,7 @@ class chClosureController extends ComplaintHandlingController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements(); 
+        let loadCustomElementPromise = this.loadCustomElements();
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let chType = this.chType.chType;
             let typeRev = this.chType.typeRev;
@@ -864,7 +872,7 @@ class chClosureController extends ComplaintHandlingController {
                 } else {
                     this.setScreenViewOnly();
                 }
-    
+
                 // this.updateViews();
                 this.drawAsterisks();
             } );
@@ -897,7 +905,7 @@ class chClosureController extends ComplaintHandlingController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         this.saveChType().then( success => {
-            if(success) {
+            if (success) {
                 this.updateRecordsToElementsRelation();
                 let chType = this.chType.chType;
                 let typeRev = this.chType.typeRev;
@@ -929,11 +937,11 @@ class chClosureController extends ComplaintHandlingController {
 
     openStandardTextFind() {
         let copyToAttachmentDTO = {
-            moduleType : this.clsAttachSettings.moduleType,
-            rStatus : "A",
-            businessUnit : this.clsAttachSettings.businessUnit,
-            attachmentGrp : this.clsAttachSettings.attachmentGrp
-        }
+            "moduleType":    this.clsAttachSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.clsAttachSettings.businessUnit,
+            "attachmentGrp": this.clsAttachSettings.attachmentGrp
+        };
         angular.element( '#standardTextQuery' ).modal( 'show' );
         openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChClose", copyToAttachmentDTO );
     }
@@ -945,7 +953,7 @@ class chClosureController extends ComplaintHandlingController {
         } else {
             this.chLineItem.clsCommentsText = memo;
         }
-        if(attachmentGrpUpdated) {
+        if (attachmentGrpUpdated) {
             this.clsAttachSettings.attachmentGrp = attachmentGrp;
             this.chLineItem.attachmentGrp = attachmentGrp;
             this.chLineItem.isAttachmentRevised = 'T';
@@ -962,7 +970,7 @@ class chClosureController extends ComplaintHandlingController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

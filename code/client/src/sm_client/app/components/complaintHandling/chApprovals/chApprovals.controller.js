@@ -1,4 +1,4 @@
-// LINT_TAG 7A53C81A5C97DBE75E4666DAA2D34BC15A90165A950C9FF7A5FAB8F90F5ABF74
+// LINT_TAG 32BB5295D0FD635E1B426C56089C4161DFF12B8D59B50A83627F2E78A238A29
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -60,9 +60,9 @@ class ChApprovalsController extends ComplaintHandlingController {
         $scope.$on( 'CH_RECORD_SAVE', function () {
             self.saveData();
         } );
-//        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
-//            self.reverseRecord( args.newChStatus );
-//        } );
+        //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
+        //            self.reverseRecord( args.newChStatus );
+        //        } );
         $scope.$on( 'CH_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -103,7 +103,7 @@ class ChApprovalsController extends ComplaintHandlingController {
             if ( this.chRecord.approvalMtsn ) {
                 this.loadCommentMemoText();
             }
-            if(!this.getIsStatusViewOnly()) {
+            if (!this.getIsStatusViewOnly()) {
                 super.lockCh( this.chRecord.chsn );
             }
         }
@@ -157,8 +157,8 @@ class ChApprovalsController extends ComplaintHandlingController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
-        if(this.isStatusViewOnly) {
-            if(this.chRecord && this.chRecord.chsn > 0) {
+        if (this.isStatusViewOnly) {
+            if (this.chRecord && this.chRecord.chsn > 0) {
                 super.unlockCh(this.chRecord.chsn);
             }
         }
@@ -191,7 +191,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( this.chApprovalsGridContainer );
             if ( dataGrid ) {
                 var keys = dataGrid.getSelectedRowKeys();
@@ -342,7 +342,11 @@ class ChApprovalsController extends ComplaintHandlingController {
                         this.chApprovalsService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    this.warningMessage = data.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessChAppr' ).modal( 'show' );
                                 } else {
                                     this.loginIdGridData = result.loginIdList;
@@ -364,6 +368,7 @@ class ChApprovalsController extends ComplaintHandlingController {
     }
 
     processToNextStatus () {
+        let self = this;
         let params = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
@@ -376,9 +381,9 @@ class ChApprovalsController extends ComplaintHandlingController {
                     this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_CH_STATUS;
                     angular.element( '#warningMessChAppr' ).modal( 'show' );
                 } else {
-                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
-                        angular.element('#warningMessChAppr').modal('show'); 
+                        angular.element('#warningMessChAppr').modal('show');
                     }
                     let reqParams = {
                         "chnumber":       this.chRecord.chnumber,
@@ -392,7 +397,12 @@ class ChApprovalsController extends ComplaintHandlingController {
                     this.chApprovalsService.getChRecord( reqParams )
                         .then( chData => {
                             if ( chData.message ) {
-
+                                if (self.vari[0][chData.message]) {
+                                    self.warningMessage = self.vari[0][chData.message];
+                                } else {
+                                    self.warningMessage = chData.message;
+                                }
+                                angular.element('#warningMessChAppr').modal('show');
                             } else {
                                 this.domain.setChData( chData );
                                 this.chRecord = chData.chRecord;
@@ -535,16 +545,16 @@ class ChApprovalsController extends ComplaintHandlingController {
             }
         } else {
             let params = {
-                "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.chType,
-                "businessUnit":     this.userData.businessUnit,
-                "groupId":          this.selectedRowData.presp,
-                "chWhoResp":        this.userData.loginId,
-                "approvalStatus":   "N/A",
-                "chApprPk":         this.selectedRowData.chApprPk,
-                "asmntOrder":       this.selectedRowData.asmntOrder,
-                "revision":         this.selectedRowData.revision,
-                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
+                "chsn":           this.chRecord.chsn,
+                "chType":         this.chType.chType,
+                "businessUnit":   this.userData.businessUnit,
+                "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.userData.loginId,
+                "approvalStatus": "N/A",
+                "chApprPk":       this.selectedRowData.chApprPk,
+                "asmntOrder":     this.selectedRowData.asmntOrder,
+                "revision":       this.selectedRowData.revision,
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
                 .then( data => {
@@ -594,16 +604,16 @@ class ChApprovalsController extends ComplaintHandlingController {
             }
         } else {
             let params = {
-                "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.chType,
-                "businessUnit":     this.userData.businessUnit,
-                "groupId":          this.selectedRowData.presp,
-                "chWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-                "approvalStatus":   "ACC",
-                "chApprPk":         this.selectedRowData.chApprPk,
-                "asmntOrder":       this.selectedRowData.asmntOrder,
-                "revision":         this.selectedRowData.revision,
-                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
+                "chsn":           this.chRecord.chsn,
+                "chType":         this.chType.chType,
+                "businessUnit":   this.userData.businessUnit,
+                "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus": "ACC",
+                "chApprPk":       this.selectedRowData.chApprPk,
+                "asmntOrder":     this.selectedRowData.asmntOrder,
+                "revision":       this.selectedRowData.revision,
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
                 .then( data => {
@@ -653,16 +663,16 @@ class ChApprovalsController extends ComplaintHandlingController {
             }
         } else {
             let params = {
-                "chsn":             this.chRecord.chsn,
-                "chType":           this.chType.chType,
-                "businessUnit":     this.userData.businessUnit,
-                "groupId":          this.selectedRowData.presp,
-                "chWhoResp":        this.ApprUserName ? this.ApprUserName : this.userData.loginId,
-                "approvalStatus":   "REJ",
-                "chApprPk":         this.selectedRowData.chApprPk,
-                "asmntOrder":       this.selectedRowData.asmntOrder,
-                "revision":         this.selectedRowData.revision,
-                "markNoNaAppr":     this.selectedRowData.markNoNaAppr
+                "chsn":           this.chRecord.chsn,
+                "chType":         this.chType.chType,
+                "businessUnit":   this.userData.businessUnit,
+                "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "approvalStatus": "REJ",
+                "chApprPk":       this.selectedRowData.chApprPk,
+                "asmntOrder":     this.selectedRowData.asmntOrder,
+                "revision":       this.selectedRowData.revision,
+                "markNoNaAppr":   this.selectedRowData.markNoNaAppr
             };
             this.createOrUpdateChApproval = this.chApprovalsService.createOrUpdateChApproval( params )
                 .then( data => {
@@ -819,9 +829,8 @@ class ChApprovalsController extends ComplaintHandlingController {
             this.$state.go( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-        }
-        else if(this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
+        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
 
