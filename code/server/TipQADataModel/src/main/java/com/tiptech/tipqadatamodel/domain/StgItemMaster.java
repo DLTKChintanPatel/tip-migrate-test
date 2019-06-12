@@ -4,7 +4,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
-public class StgItemMaster extends StgBase {
+public class StgItemMaster extends StgMasterBase {
     private String itemMasterId;
     private String partNumber;
     private String partDesc;
@@ -21,7 +21,6 @@ public class StgItemMaster extends StgBase {
     private String partGroup;
     private String factoryCode;
     private String partRevision;
-    private String businessUnit;
     private String traceBySerialNumber;
     private String traceByLotCode;
     private String traceByDateCode;
@@ -68,14 +67,6 @@ public class StgItemMaster extends StgBase {
     private String productSubgroup;
     private String cotsItem;
     private String externallyManaged;
-    private String transType;
-    private String rStatus;
-    private long errorCode;
-    private String errorMsg;
-    private Date hostLastImportDate;
-    private Date hostLastModifiedDate;
-    private String hostMrpType;
-    private String hostOrganization;
 
     public String getItemMasterId() {
         return itemMasterId;
@@ -203,14 +194,6 @@ public class StgItemMaster extends StgBase {
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public String getTraceBySerialNumber() {
@@ -581,67 +564,4 @@ public class StgItemMaster extends StgBase {
         this.externallyManaged = externallyManaged;
     }
 
-    public String getTransType() {
-        return transType;
-    }
-
-    public void setTransType(String transType) {
-        this.transType = transType;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
-    public long getErrorCode() {
-        return errorCode;
-    }
-
-    public void setErrorCode(long errorCode) {
-        this.errorCode = errorCode;
-    }
-
-    public String getErrorMsg() {
-        return errorMsg;
-    }
-
-    public void setErrorMsg(String errorMsg) {
-        this.errorMsg = errorMsg;
-    }
-
-    public Date getHostLastImportDate() {
-        return hostLastImportDate;
-    }
-
-    public void setHostLastImportDate(Date hostLastImportDate) {
-        this.hostLastImportDate = hostLastImportDate;
-    }
-
-    public Date getHostLastModifiedDate() {
-        return hostLastModifiedDate;
-    }
-
-    public void setHostLastModifiedDate(Date hostLastModifiedDate) {
-        this.hostLastModifiedDate = hostLastModifiedDate;
-    }
-
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
-
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
 }
