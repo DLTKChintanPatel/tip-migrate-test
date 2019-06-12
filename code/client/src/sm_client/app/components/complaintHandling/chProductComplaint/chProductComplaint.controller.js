@@ -1,4 +1,4 @@
-// LINT_TAG A665F93714667B22BA35815D97E6C00DEFF0FBFA37708C5196FBB04E129BFA4A
+// LINT_TAG 517CEB8B11EF8D97515A3F0CE20696B237574A38D8FE13F7F82FF4B906271474
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2786,6 +2786,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         } else {
                             self.warningMessage = data.message;
                         }
+                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                     } else {
                         if ( data.chSerialMasterList || data.chSerialMasterForUnassigned ) {
                             self.chSerialMasterListBasedOnLetterForAssign = data.chSerialMasterList;
@@ -2845,6 +2846,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     } else {
                         self.warningMessage = data.message;
                     }
+                    angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 } else {
                     this.getAllocatedBasedOnLetterForProduct( true );
                     this.moveData = [];
@@ -2879,6 +2881,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         } else {
                             self.warningMessage = data.message;
                         }
+                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                     } else {
                         this.getAllocatedBasedOnLetterForProduct( true );
                         this.moveData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG 31CD5468F1DC9DEBD7F7A21321FD83885B04CBB0DDAC5481A19FA38131E34C39
+// LINT_TAG 32BB5295D0FD635E1B426C56089C4161DFF12B8D59B50A83627F2E78A238A29
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -402,6 +402,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                                 } else {
                                     self.warningMessage = chData.message;
                                 }
+                                angular.element('#warningMessChAppr').modal('show');
                             } else {
                                 this.domain.setChData( chData );
                                 this.chRecord = chData.chRecord;

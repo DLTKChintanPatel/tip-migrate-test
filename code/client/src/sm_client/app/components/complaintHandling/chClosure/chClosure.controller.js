@@ -1,4 +1,4 @@
-// LINT_TAG FC61BF87814856F2073E6BB2A670CDC5264A9CD3C01226CCB5B1280ED71EB500
+// LINT_TAG E08ACE3F9ACCBD7CD3779797F94DDB5A36DFAA37094331CD0938FD1E818D0D24
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -605,6 +605,7 @@ class chClosureController extends ComplaintHandlingController {
                                     } else {
                                         self.warningMessage = chData.message;
                                     }
+                                    angular.element( '#warningMessChClose' ).modal( 'show' );
                                 } else {
                                     this.domain.setChData( chData );
                                     this.chRecord = chData.chRecord;

@@ -1,4 +1,4 @@
-// LINT_TAG 76B3A0A598946C282B9AA2C6A389174741E2CDC5504C3437637F99FD41666591
+// LINT_TAG B5D00F5A2FADD75D6553F3D6AF0F7F6A9A04D08C7184BA603F708729B28CACCE
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1682,6 +1682,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                         } else {
                             self.warningMessage = data.message;
                         }
+                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                     } else {
                         if ( data.chSerialEvaluationList ) {
                             self.serialAssignGridData = data.chSerialEvaluationList;

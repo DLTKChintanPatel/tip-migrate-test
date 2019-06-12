@@ -1,4 +1,4 @@
-// LINT_TAG 7B27A2FDE0D8CDC909F1747C8108B84E794133C6E5B584DB6C7EC24A87437CE0
+// LINT_TAG 3DDCE84AE937BB0F9E10CD72ED271EF6C280B08CE66E52C3AD99764955397ED6
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -838,6 +838,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                                     } else {
                                         self.warningMessage = chData.message;
                                     }
+                                    angular.element( '#warningMessChCause' ).modal( 'show' );
                                 } else {
                                     self.domain.setChData( chData );
                                     self.chRecord = chData.chRecord;
