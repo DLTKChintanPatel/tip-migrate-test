@@ -404,13 +404,16 @@ public class InterfaceOracleToTipQaDAO {
                         stgVendor.setrStatus("A");
                         stgVendor.setvNumber(vNumber);
                         stgVendor.setBusinessUnit(businessUnit);
-                        stgVendor.setHostLastImportDate(hostRecordDate);
+                      //  stgVendor.setHostLastImportDate(hostRecordDate);
                         stgVendor.setvName(vName);
                         stgVendor.setvType(vType);
 
 
-                        //long intSn = intCommCodeDAO.getNextId(businessUnit);
-                        //stgCommodity.setIntCommodityCodeSn(intSn);
+                        stgVendor.setHostLastModifiedDate(hostRecordDate);
+                        stgVendor.setHostLastImportDate(dateUtils.getDateTime());
+                        stgVendor.setHostMrpType(agentInfo.getMrpType());
+                        stgVendor.setHostOrganization((String)queryResult[0] );
+
 
                         response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
