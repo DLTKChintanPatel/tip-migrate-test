@@ -1,18 +1,16 @@
 CREATE TABLE STG_ASL_STATUS
 (
+  ASL_STATUS_ID       NUMBER(10, 0)                     NOT NULL,
   STATUS_CODE             VARCHAR2(3 CHAR)                  NOT NULL,
   STATUS                  VARCHAR2(20 CHAR)                 NOT NULL,
   STATUS_DESC             VARCHAR2(30 CHAR),
-
   TRANS_TYPE              VARCHAR2(1 CHAR)                  NOT NULL,
   ERROR_CODE              NUMBER(1, 0)                      NULL,
   ERROR_MSG               CLOB,
   HOST_LAST_IMPORT_DATE   TIMESTAMP(0)                      NULL,
   HOST_LAST_MODIFIED_DATE TIMESTAMP(0),
   HOST_MRP_TYPE           VARCHAR2(20 CHAR) DEFAULT 'TIPQA' NOT NULL,
-  HOST_ORGANIZATION       VARCHAR2(10 CHAR),
-
-  ASL_STATUS_ID       NUMBER(10, 0)                     NOT NULL
+  HOST_ORGANIZATION       VARCHAR2(10 CHAR)
 );
 
 BEGIN

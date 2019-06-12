@@ -1,11 +1,11 @@
 CREATE TABLE STG_ASL
 (
+  ASL_ID              NUMBER(10, 0)                     NOT NULL,
   SUPPLIER_NUMBER         VARCHAR2(30 CHAR),
   SITE_CODE               VARCHAR2(15 CHAR)                 NOT NULL,
   PART_NUMBER             VARCHAR2(50 CHAR)                 NOT NULL,
   SUPPLIER_STATUS         VARCHAR2(20 CHAR)                 NOT NULL,
   BUSINESS_UNIT           VARCHAR2(3 CHAR)                  NOT NULL,
-
   TRANS_TYPE              VARCHAR2(1 CHAR)                  NOT NULL,
   R_STATUS                VARCHAR2(1 CHAR)  DEFAULT 'A'     NOT NULL,
   ERROR_CODE              NUMBER(1, 0)                      NULL,
@@ -13,9 +13,7 @@ CREATE TABLE STG_ASL
   HOST_LAST_IMPORT_DATE   TIMESTAMP(0)                      NULL,
   HOST_LAST_MODIFIED_DATE TIMESTAMP(0),
   HOST_MRP_TYPE           VARCHAR2(20 CHAR) DEFAULT 'TIPQA' NOT NULL,
-  HOST_ORGANIZATION       VARCHAR2(10 CHAR),
-
-  ASL_ID              NUMBER(10, 0)                     NOT NULL
+  HOST_ORGANIZATION       VARCHAR2(10 CHAR)
 );
 
 BEGIN

@@ -1,5 +1,8 @@
 CREATE TABLE STG_ASL
 (
+  ASL_ID                  NUMERIC(10) IDENTITY (1,1)
+    CONSTRAINT ASL_ID
+      PRIMARY KEY,
   SUPPLIER_NUMBER         NVARCHAR(30),
   SITE_CODE               NVARCHAR(15)                                                     NOT NULL,
   PART_NUMBER             NVARCHAR(50)                                                     NOT NULL,
@@ -13,10 +16,5 @@ CREATE TABLE STG_ASL
   HOST_LAST_IMPORT_DATE   DATETIME                                                         NULL,
   HOST_LAST_MODIFIED_DATE DATETIME,
   HOST_MRP_TYPE           NVARCHAR(20)                                     DEFAULT 'TIPQA' NOT NULL,
-  HOST_ORGANIZATION       NVARCHAR(10),
-
-
-  ASL_ID                  NUMERIC(10) IDENTITY (1,1)
-    CONSTRAINT ASL_ID
-      PRIMARY KEY
+  HOST_ORGANIZATION       NVARCHAR(10)
 )
