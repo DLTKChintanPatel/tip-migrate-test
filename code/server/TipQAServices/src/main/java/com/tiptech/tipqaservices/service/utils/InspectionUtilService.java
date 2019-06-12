@@ -1,4 +1,4 @@
-// LINT_TAG D1648ACAAC3C35839C343C7827C555909991C3B707C786FC925811666926C858
+// LINT_TAG 29F474595C97CCAF89699BA17E5C104BAB0CEE8F84DC57982C328A69A43B94D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +61,7 @@ public class InspectionUtilService {
             int stepOrder,
             int subStepOrder,
             boolean updateQty,
-            BigDecimal inspectionQty, String whoModified, Date modifiedDate) throws Exception {
+            BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
 
         if (StringHelper.isNullorEmpty(workOrder)
                 || StringHelper.isNullorEmpty(businessUnit)
@@ -82,7 +82,7 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
+                updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
             }
         }
     }
@@ -90,6 +90,7 @@ public class InspectionUtilService {
     private void updateQtyAndStatusInWOOperationSteps(
             boolean updateQty, 
             BigDecimal inspQty,
+            BigDecimal scrapQty,
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps) throws Exception {
 
@@ -99,6 +100,12 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
             } else {
                 gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+            }
+            BigDecimal qtyScrapped = ((scrapQty != null) ? scrapQty : BigDecimal.ZERO);
+            if (gWorkOrderOperationSteps.getQtyScrap()!= null) {
+                gWorkOrderOperationSteps.setQtyScrap(gWorkOrderOperationSteps.getQtyScrap().add(qtyScrapped));
+            } else {
+                gWorkOrderOperationSteps.setQtyScrap(qtyScrapped);
             }
         }
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
@@ -203,9 +210,15 @@ public class InspectionUtilService {
         }
 
         if (gWorkOrderOperationSteps.getQtyNcr() != null) {
-            gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform));
+            boolean updateNcrQty = gWorkOrderOperationSteps.getQtyNcr().compareTo(qtyNonconform) >= 0;
+            if(updateNcrQty) {
+                gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform));
+            }
         } else {
-            gWorkOrderOperationSteps.setQtyNcr(qtyNonconform);
+            boolean updateNcrQty = qtyNonconform.compareTo(BigDecimal.ZERO) >= 0;
+            if(updateNcrQty) {
+                gWorkOrderOperationSteps.setQtyNcr(qtyNonconform); 
+            }
         }
 
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);

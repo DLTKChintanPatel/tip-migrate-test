@@ -1,4 +1,4 @@
-// LINT_TAG CAF0F589ABF9964618C5F10E9A9A6E83FDDA82A1829D97B5E587559B5E94CBB0
+// LINT_TAG 15D2005DFA920D5551C1B345454C68ABE44C441AECEA96E3A24B5495FC98655D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -211,6 +211,7 @@ public class TestInspectSaveService {
                 ((requestDTO.getStepOrderSub() != null) ? Math.toIntExact(requestDTO.getStepOrderSub()): 0),
                 updateQty, 
                 inspectionQtyToAddOrRemove,
+                BigDecimal.ZERO,    //No need to update scrap qty from T/I. Linked NC is responsible to update the scrap serial
                 requestDTO.getLoginId(),
                 currentDBDate);
         return responseDTO;
