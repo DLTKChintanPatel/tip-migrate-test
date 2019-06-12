@@ -1,4 +1,4 @@
-// LINT_TAG 867CB71A7FE4354A730566E113E1459361BF1488EF4038EA754C01FC647FF6CA
+// LINT_TAG 1D08FB9B29B9F10D172550CC522576510C0D8F91D15CF529A2A546BDA8DD4EA2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -271,6 +271,7 @@ class ShopFloorExecutionController extends ComponentController {
                 message = message.replace('%lname%', data.lastName);
 
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.domain.selectedWorkOrderData.routeRev = data.routingRev;
                     this.refreshCurrentData();
                 });
             }
