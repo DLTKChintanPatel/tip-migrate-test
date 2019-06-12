@@ -1,4 +1,4 @@
-// LINT_TAG C4E65016F308EE8CE55F1A8EB35865CDE67D67C18E31A792940B29EAE4B9CDE4
+// LINT_TAG E515197C542B3C1C581A080FC1E015AD5B3ED060A1E5BCD337EFFF0DEF61FEFD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -931,7 +931,7 @@ class IpInspectResultController extends IpInspectController {
                                 //TODO message indicates serial numbers, but we don't have them in this result set
                             }
                         }
-                        if (this.domain.locus == "SFE" && this.domain.currentOperationInfo.operation.allowProWOpennc == 'F' && ncsnList.length > 0) {
+                        if (this.domain.locus == "SFE" && this.domain.externalDomain.currentOperationInfo.operation.allowProWOpennc == 'F' && ncsnList.length > 0) {
                             this.warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
                             angular.element( '#warningMess' ).modal( 'show' );
                         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 1C167BBB6A458F49C5B756F2B5F0A8877BB1DC4F00C77BCD308BAFD371BF7C2D
+// LINT_TAG CB14A367801808558C0AF895DC9634B961806E4DF200C477634289F0F19E2C05
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -331,9 +331,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     'ui-floating': true,
         //     'disabled': true
         // };
-        if (this.previousState == "/sfetestinspectnccreate") {
+        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance")) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            this.ncCreationDone = true;
         }
     }
 
@@ -976,7 +977,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
     }
     pre2DoTestInspectComplete() {
-        if (this.validRtn.data.createNc || this.getDefectsForceNC()) {
+        if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
             if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
                 this.warningMessage = this.validRtn.data.message;
                 this.warningMessOkEvent = this.doCreateNC;
@@ -1430,7 +1431,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         } else {
                             this.dataObject.inspQty = 0;
                         }
-                        if (this.assignedSerialNumbers.length == 0) {
+                        if (this.assignedSerialNumbers.length == 0 && (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length == 0)) {
                             this.disOkButton = true;
                         }
                     }

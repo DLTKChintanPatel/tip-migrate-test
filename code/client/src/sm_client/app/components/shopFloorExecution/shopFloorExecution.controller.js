@@ -1,4 +1,4 @@
-// LINT_TAG 3DA4D2AE3F03F44EFB5907F7A26BFE05142960E334CCECE90590BA8C123A68
+// LINT_TAG 139A0A30C4AE49B987E914EA9BBA0DDD1BBA3AFB32FDDFEEACC96276C491379E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -863,26 +863,36 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SFE PwAdmin Data
     getPwadmin() {
-        if (!this.sfePwadmin) {
+        var deferred = this.$q.defer();
+        if (this.objectIsEmpty(this.domain.sfePwAdmin)) {
             let params = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.getSFEPwAdmin(params)
+            this.dataService.getSFEPwAdmin(params)
                 .then(data => {
                     $log.info('get sfepwadmin: ', data.data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element("#warningModalParent").modal("show");
+                        deferred.resolve();
                     } else {
                         this.domain.setSfePwadmin(data.data.sfePwAdmin);
                         this.sfePwadmin = data.data.sfePwAdmin;
                         if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
                             this.completionsVisible = true;
                         }
+                        deferred.resolve();
                     }
                 });
+        } else {
+            this.sfePwadmin = this.domain.sfePwAdmin;
+            if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
+                this.completionsVisible = true;
+            }
+            deferred.resolve();
         }
+        return deferred.promise;
     }
 
     refreshCurrentData() {
