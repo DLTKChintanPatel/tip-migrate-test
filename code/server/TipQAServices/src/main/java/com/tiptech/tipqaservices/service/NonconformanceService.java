@@ -1,4 +1,4 @@
-// LINT_TAG 408C1C271C9FCCABCAC44F5DA4D941F361C65B813B21732BCF1B5C5159682536
+// LINT_TAG 197B1C4C19FBF54CD45E641F883FEF22A154C09C73DE0BDD83C7F93D508C4278
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3659,6 +3659,15 @@ public class NonconformanceService {
 //                            nonconformanceDAO.saveNcAppr(ncAppr);
 //                        }
                     }
+                    if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getGroupId()) && (req.getGroupId()).equals(req.getNcWhoResp())){
+                        NcAppr ncAppr = new NcAppr();
+                        ncAppr.setNcsn(aNonconformance.getNcsn());
+                        ncAppr.setPresp(req.getGroupId());
+                        ncAppr.setRevision(aNonconformance.getNcRev());
+                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                        ncAppr.setAsmntOrder(++lastAsmntOrder);
+                        nonconformanceDAO.saveNcAppr(ncAppr);
+                    }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
                             //Reassign to fist approval group in list
@@ -4800,7 +4809,7 @@ public class NonconformanceService {
         }
         if (req.isIsCreateApprovalGroup()) {
             for (NcAppr ncApproval : approvalList) {
-                if (ncApproval.getPresp().equals(req.getGroupId())) {
+                if (ncApproval.getPresp().equals(req.getGroupId()) && ncApproval.getRevision().equals(nonconform.getNcRev())) {
                     response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                     return response;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4E259BFE5A0B5F6082FD8B8DB1B619E9A45750FFE08FC1A169898B4930AF0B9C
+// LINT_TAG 7ECEA5604F96F3849DD26F33ADFDCDB98176994A774A3FD00C6E1F75A36BC795
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1691,7 +1691,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true);
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1730,7 +1730,7 @@ public class CorrectiveActionService extends BaseDAO {
                             }
                             if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
-                            } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                            } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getReassignTo(), true);
                             } else {
                                 response.setMessage("ASSIGN_LOGIN");
@@ -1816,7 +1816,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         assignedTo = caTypeObj.getFlwAssignmnt();
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         assignedTo = req.getReassignTo();
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1849,7 +1849,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(req.getReassignTo())){
                         assignedToWcl = caTypeObj.getWaitClsAssignmnt();
-                    } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(req.getReassignTo())) {
+                    } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(req.getReassignTo())) {
                         assignedToWcl = req.getReassignTo();
                     } else {
                         response.setMessage("ASSIGN_LOGIN");
@@ -1917,7 +1917,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         if (req.isIsInsert()) {
             for (CaAppr caApproval : approvalList) {
-                if (caApproval.getPresp().equals(req.getGroupId())) {
+                if (caApproval.getPresp().equals(req.getGroupId()) && caApproval.getRevision().equals(correctObj.getCaRev())) {
                     response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                     return response;
                 }
@@ -1981,7 +1981,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
                     break;
-                } else if (!apprGrpResponse.getLoginIdList().isEmpty() && !isNullorEmpty(request.getReassignTo())){
+                } else if ((apprGrpResponse.getLoginIdList() != null || ("REJ").equals(request.getApprovalStatus())) && !isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, request.getReassignTo(), false);
                     break;
                 } else {

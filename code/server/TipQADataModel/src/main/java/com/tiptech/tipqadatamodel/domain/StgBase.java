@@ -1,4 +1,4 @@
-// LINT_TAG 946B9CFD6221246422C53295F51F71FE89F788917033768B8CDBAC310AAE5AA7
+// LINT_TAG C3BECDC18785403180FDD880D9CBF6E4CB8643DAF8F10DD0DF4AD1536E27E7D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,5 @@ public class StgBase extends DomainBase {
 
         return response;
     }
-    
-    
+
 }
