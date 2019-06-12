@@ -1,4 +1,4 @@
-// LINT_TAG 9A950D6B43223FB3ECB760592E6B5E433FFB34A2E5548587110912D0E6E0225E
+// LINT_TAG 6EBC45FCE7E0B5396170D739FE1743EB8AC6803CDC235E324F3842C06BA67E5B
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
@@ -232,7 +232,7 @@ class MassUpdateWorkOrderController {
 
     stepOrderNotes() {
         if (this.currentStepSn) {
-            this.setStepOrderAttachment(this.currentStep.stepOrderAttachmentGrp);
+            this.setStepOrderAttachment(this.currentStep.stepOrderAttachmentGrp, this.currentStep.businessUnit);
             let stepSn = this.currentStep.stepSn;
             let mtsn = this.currentStep.stepOrderMtsn;
             let businessUnit = this.currentStep.businessUnit;
