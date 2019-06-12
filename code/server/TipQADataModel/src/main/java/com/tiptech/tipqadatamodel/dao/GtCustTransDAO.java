@@ -1,4 +1,4 @@
-// LINT_TAG 31A42E3393AA07BCE056422E9CF2B55F32D5E46D8D85D72AF032E5BB19FF5C4C
+// LINT_TAG 3642A93E58DD8A43430B6E015B904FA614E6E98857ADCFC62F81E5F48BF97738
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.Query;
-import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -296,27 +295,28 @@ public class GtCustTransDAO extends BaseDAO{
         Session session = sessionFactory.openSession();
         List<GtCustTransResDTO> responseList=new ArrayList<GtCustTransResDTO>();
         StringBuilder custTransQuery = new StringBuilder(); 
-         custTransQuery.append("master,trans from GtMaster master,GtCustTrans trans where master.toolNum=trans.toolNum ");
-        if(!StringUtils.isEmpty(req.getToolNum())){
+         custTransQuery.append("Select master,trans from GtMaster master,GtCustTrans trans where master.toolNum=trans.toolNum ");
+        if(!StringHelper.isNullorEmpty(req.getToolNum())){
             custTransQuery .append(" and master.toolNum=:toolNum");
         }
             Query query=session.createQuery(custTransQuery.toString());
             //NativeQuery query = session.createNativeQuery(custTransQuery.toString());
-        if(!StringUtils.isEmpty(req.getToolNum())){
+        if(!StringHelper.isNullorEmpty(req.getToolNum())){
             query.setParameter("toolNum", req.getToolNum());
         }
         
         List<Object[]> custTransList=query.getResultList();
         
-                if(custTransList!=null  && custTransList.size() > 0){
-                for(Object[] ob:custTransList){
-                   GtCustTransResDTO resDto=new GtCustTransResDTO(); 
- GtMaster master=(GtMaster)ob[0];                   GtCustTrans trans=(GtCustTrans)ob[1];
-                    PropertyHelper.copyProperties(master, resDto);
-                   PropertyHelper.copyProperties(trans, resDto);
-                 responseList.add(resDto);
-                }
-                }
+        if(custTransList!=null  && custTransList.size() > 0){
+            for(Object[] ob:custTransList){
+                GtCustTransResDTO resDto=new GtCustTransResDTO(); 
+                GtMaster master=(GtMaster)ob[0];                   
+                GtCustTrans trans=(GtCustTrans)ob[1];
+                PropertyHelper.copyProperties(master, resDto);
+                PropertyHelper.copyProperties(trans, resDto);
+                responseList.add(resDto);
+            }
+        }
       return responseList;
   }  
         

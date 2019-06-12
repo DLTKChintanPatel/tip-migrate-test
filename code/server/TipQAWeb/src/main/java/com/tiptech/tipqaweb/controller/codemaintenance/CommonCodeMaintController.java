@@ -1,4 +1,4 @@
-// LINT_TAG A496163E851B3AB9D1370780743D96A6A5ABC2328336FCCCA1D73A5CBA4CDCD9
+// LINT_TAG FCAC327312F26ECB440FDDDB5EF1C6F177959A364F0E0E86321B7B965ED9572D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -339,6 +339,9 @@ import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -2291,6 +2294,7 @@ public class CommonCodeMaintController {
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
+            responseDTO = new GtProgramToLoginResponseListDTO();
             responseDTO.setMessage(e.getMessage());
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
 
@@ -2307,11 +2311,32 @@ public class CommonCodeMaintController {
             response = commonCodeMaintService.saveOrUpdateProgramToLogin(req);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            //response = new GProjectProgramRelResponseDTO();
+            response = new GtProgramToLoginResponseListDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/deleteGtProgramToLoginRel", method = RequestMethod.PUT)
+    public ResultDTO deleteGtProgramToLoginRel(@RequestBody GtProgramToLoginRequestDTO request) {
+        ResultDTO response = new ResultDTO();
+        boolean deleteResponse = false;
+        try {
+            deleteResponse = commonCodeMaintService.deleteGtProgramToLoginRel(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        if(deleteResponse){
+            response.setSuccess(deleteResponse);
+            response.setMessage("RECORD_DELETED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
         return response;
     }
 
@@ -2867,6 +2892,20 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtTstStationResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getTestStationAuditTrail", method = RequestMethod.PUT)
+    public GtTestStaionAuditTrailResponseDTO saveandupdateGtTstStation(@RequestBody GtTestStationAuditRequestDTO request) {
+        GtTestStaionAuditTrailResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getGtTstStationAuditTrail(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtTestStaionAuditTrailResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

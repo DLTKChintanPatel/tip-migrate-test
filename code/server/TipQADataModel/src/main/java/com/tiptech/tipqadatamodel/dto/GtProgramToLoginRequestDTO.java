@@ -1,3 +1,4 @@
+// LINT_TAG 7FF23EE90E690917109B867FFDCEB8AC2C9D05FE32889E583984A8275D6570E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +15,7 @@ public class GtProgramToLoginRequestDTO extends BaseRequestDTO  {
      private String loginid;
      private String businessUnit;
      private String origBusinessUnit;
+     private long gtProgramToLoginPk;
      private boolean isNew;
 
     
@@ -49,6 +51,15 @@ public class GtProgramToLoginRequestDTO extends BaseRequestDTO  {
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
     }
+
+    public long getGtProgramToLoginPk() {
+        return gtProgramToLoginPk;
+    }
+
+    public void setGtProgramToLoginPk(long gtProgramToLoginPk) {
+        this.gtProgramToLoginPk = gtProgramToLoginPk;
+    }
+    
     public boolean isIsNew() {
         return isNew;
     }

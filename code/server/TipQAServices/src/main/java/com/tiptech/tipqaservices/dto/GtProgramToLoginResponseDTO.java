@@ -1,3 +1,4 @@
+// LINT_TAG FB7D6E34A2F7C21B030BCF8E1D8697C9C47E30A9F260B53934A524DCE29F3503
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class GtProgramToLoginResponseDTO extends BaseDTO {
      private boolean isNew;
      private String firstname;
      private String lastname;
+     private long gtProgramToLoginPk;
 
     public String getFirstname() {
         return firstname;
@@ -76,5 +78,15 @@ public class GtProgramToLoginResponseDTO extends BaseDTO {
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
     }
+
+    public long getGtProgramToLoginPk() {
+        return gtProgramToLoginPk;
+    }
+
+    public void setGtProgramToLoginPk(long gtProgramToLoginPk) {
+        this.gtProgramToLoginPk = gtProgramToLoginPk;
+    }
+    
+    
      
 }
