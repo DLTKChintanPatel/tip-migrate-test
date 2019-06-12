@@ -21,8 +21,11 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
-
+@Repository(value = "StgWorkOrderDAO")
+@Transactional
 public class StgWorkOrderDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
     

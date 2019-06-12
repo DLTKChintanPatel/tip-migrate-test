@@ -73,9 +73,7 @@ public class GVendorSites  extends DomainBase {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
-    private String hostMrpType;
-    private String hostOrganization;
-    private Date hostLastImportDate;
+
      
     public GVendorSites() {
     }
@@ -607,29 +605,6 @@ public class GVendorSites  extends DomainBase {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
 
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
-
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
-
-    public Date getHostLastImportDate() {
-        return hostLastImportDate;
-    }
-
-    public void setHostLastImportDate(Date hostLastImportDate) {
-        this.hostLastImportDate = hostLastImportDate;
-    }
 
     @Override
     public String toString() {

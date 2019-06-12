@@ -43,8 +43,7 @@ public class IntVendorSites  extends DomainBase {
      private String VName2;
      private Boolean errorCode;
      private Clob errorMsg;
-    private String hostMrpType;
-    private String hostOrganization;
+
 
     public IntVendorSites() {
     }
@@ -320,21 +319,7 @@ public class IntVendorSites  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
 
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
 }
 
 

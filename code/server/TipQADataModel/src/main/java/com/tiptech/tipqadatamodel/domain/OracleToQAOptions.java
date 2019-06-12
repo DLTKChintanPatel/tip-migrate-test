@@ -140,7 +140,7 @@ public class OracleToQAOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
-    
+
     @JsonProperty("WorkOrder")
     public String workOrder;
 

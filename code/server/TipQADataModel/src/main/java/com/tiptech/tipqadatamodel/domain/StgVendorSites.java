@@ -2,9 +2,11 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
-import java.util.Date;
+import java.sql.Clob;
+
 
 public class StgVendorSites extends StgBase {
+    private long stgVendorSitesId;
     private String vNumber;
     private String siteCode;
     private String add1;
@@ -19,9 +21,6 @@ public class StgVendorSites extends StgBase {
     private String county;
     private String country;
     private String phone;
-    private String hostMrpType;
-    private String hostOrganization;
-    private Date hostLastImportDate;
     private String contact1;
     private String contact1Phone;
     private String contact1Email;
@@ -35,10 +34,17 @@ public class StgVendorSites extends StgBase {
     private String add6;
     private String vName2;
     private String transType;
-    private long errorCode;
-    private String errorMsg;
+    private Boolean errorCode;
+    private Clob errorMsg;
     private String businessUnit;
-    private long stgVendorSitesSn;
+
+    public long getStgVendorSitesId() {
+        return stgVendorSitesId;
+    }
+
+    public void setStgVendorSitesId(long stgVendorSitesId) {
+        this.stgVendorSitesId = stgVendorSitesId;
+    }
 
     public String getvNumber() {
         return vNumber;
@@ -152,30 +158,6 @@ public class StgVendorSites extends StgBase {
         this.phone = phone;
     }
 
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
-
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
-
-    public Date getHostLastImportDate() {
-        return hostLastImportDate;
-    }
-
-    public void setHostLastImportDate(Date hostLastImportDate) {
-        this.hostLastImportDate = hostLastImportDate;
-    }
-
     public String getContact1() {
         return contact1;
     }
@@ -280,19 +262,19 @@ public class StgVendorSites extends StgBase {
         this.transType = transType;
     }
 
-    public long getErrorCode() {
-        return errorCode;
+    public Boolean getErrorCode() {
+        return this.errorCode;
     }
 
-    public void setErrorCode(long errorCode) {
+    public void setErrorCode(Boolean errorCode) {
         this.errorCode = errorCode;
     }
 
-    public String getErrorMsg() {
+    public Clob getErrorMsg() {
         return errorMsg;
     }
 
-    public void setErrorMsg(String errorMsg) {
+    public void setErrorMsg(Clob errorMsg) {
         this.errorMsg = errorMsg;
     }
 
@@ -302,13 +284,5 @@ public class StgVendorSites extends StgBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    public long getStgVendorSitesSn() {
-        return stgVendorSitesSn;
-    }
-
-    public void setStgVendorSitesSn(long stgVendorSitesSn) {
-        this.stgVendorSitesSn = stgVendorSitesSn;
     }
 }

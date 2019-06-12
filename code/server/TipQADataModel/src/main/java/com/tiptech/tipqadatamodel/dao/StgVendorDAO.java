@@ -50,6 +50,7 @@ public class StgVendorDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
+            validateVendor(stgVendor, logId, agentInfo);
             if (stgVendor.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -64,7 +65,7 @@ public class StgVendorDAO {
                 tx.commit();
                 session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Vendor: " + stgVendor.getStgVendorSn());
+                        "Saved Vendor: " + stgVendor.getvNumber());
             }
             response = true;
         }
@@ -116,6 +117,7 @@ public class StgVendorDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
+            validateVendorSites(stgVendorSites, logId, agentInfo);
             if (stgVendorSites.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -163,5 +165,49 @@ public class StgVendorDAO {
             vendorSites.setRStatus("A");
         }
         return vendorSites;
+    }
+
+    private void validateVendor(StgVendor stgVendor, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        stgVendor.setvNumber(stgVendor.validate("V_NUMBER", stgVendor.getvNumber(),30, true, logId, agentInfo, agentLog));
+        stgVendor.setvName(stgVendor.validate("V_NAME",stgVendor.getvName(),80,false, logId, agentInfo, agentLog));
+        stgVendor.setParentVNumber(stgVendor.validate("PARENT_V_NUMBER",stgVendor.getParentVNumber(),30,false,logId,agentInfo,agentLog));
+        stgVendor.setSubtierType(stgVendor.validate("SUBTIER_TYPE", stgVendor.getSubtierType(),1,true, logId, agentInfo, agentLog));
+        stgVendor.setvType(stgVendor.validate("V_TYPE", stgVendor.getvType(), 25, false, logId, agentInfo, agentLog));
+        stgVendor.setrStatus(stgVendor.validate("R_STATUS", stgVendor.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgVendor.setBusinessUnit(stgVendor.validate("BUSINESS_UNIT", stgVendor.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        stgVendor.setTransType(stgVendor.validate("TRANS_TYPE", stgVendor.getTransType(), 1, true, logId, agentInfo, agentLog));
+        stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+        stgVendor.setHostOrganization(stgVendor.validate("HOST_ORGANIZATION", stgVendor.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
+    }
+    private void validateVendorSites(StgVendorSites stgVendorSites, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        stgVendorSites.setvNumber(stgVendorSites.validate("V_NUMBER", stgVendorSites.getvNumber(), 30, true, logId, agentInfo, agentLog));
+        stgVendorSites.setSiteCode(stgVendorSites.validate("SITE_CODE", stgVendorSites.getSiteCode(), 15, true, logId, agentInfo, agentLog));
+        stgVendorSites.setAdd1(stgVendorSites.validate("ADD1", stgVendorSites.getAdd1(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setAdd2(stgVendorSites.validate("ADD2", stgVendorSites.getAdd2(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setAdd3(stgVendorSites.validate("ADD3", stgVendorSites.getAdd3(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setCity(stgVendorSites.validate("CITY", stgVendorSites.getCity(), 30, false, logId, agentInfo, agentLog));
+        stgVendorSites.setState(stgVendorSites.validate("STATE", stgVendorSites.getState(), 2, false, logId, agentInfo, agentLog));
+        stgVendorSites.setZip(stgVendorSites.validate("ZIP", stgVendorSites.getZip(), 20, false, logId, agentInfo, agentLog));
+        stgVendorSites.setFax(stgVendorSites.validate("FAX", stgVendorSites.getFax(), 32, false, logId, agentInfo, agentLog));
+        stgVendorSites.setWww(stgVendorSites.validate("WWW", stgVendorSites.getWww(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setProvince(stgVendorSites.validate("PROVINCE", stgVendorSites.getProvince(), 25, false, logId, agentInfo, agentLog));
+        stgVendorSites.setCounty(stgVendorSites.validate("COUNTY", stgVendorSites.getCounty(), 25, false, logId, agentInfo, agentLog));
+        stgVendorSites.setCountry(stgVendorSites.validate("COUNTRY", stgVendorSites.getCountry(), 30, false, logId, agentInfo, agentLog));
+        stgVendorSites.setPhone(stgVendorSites.validate("PHONE", stgVendorSites.getPhone(), 32, false, logId, agentInfo, agentLog));
+        stgVendorSites.setContact1(stgVendorSites.validate("CONTACT1", stgVendorSites.getContact1(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setContact1Phone(stgVendorSites.validate("CONTACT1_PHONE", stgVendorSites.getContact1Phone(), 32, false, logId, agentInfo, agentLog));
+        stgVendorSites.setContact1Email(stgVendorSites.validate("CONTACT1_EMAIL", stgVendorSites.getContact1Email(), 100, false, logId, agentInfo, agentLog));
+        stgVendorSites.setContact2(stgVendorSites.validate("CONTACT2", stgVendorSites.getContact2(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setContact2Phone(stgVendorSites.validate("CONTACT2_PHONE", stgVendorSites.getContact2Phone(), 32, false, logId, agentInfo, agentLog));
+        stgVendorSites.setContact2Email(stgVendorSites.validate("CONTACT2_EMAIL", stgVendorSites.getContact2Email(), 100, false, logId, agentInfo, agentLog));
+        stgVendorSites.setUseForReports(stgVendorSites.validate("USE_FOR_REPORTS", stgVendorSites.getUseForReports(), 1, true, logId, agentInfo, agentLog));
+        stgVendorSites.setrStatus(stgVendorSites.validate("R_STATUS", stgVendorSites.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgVendorSites.setAdd4(stgVendorSites.validate("ADD4", stgVendorSites.getAdd4(), 35, false, logId, agentInfo, agentLog));
+        stgVendorSites.setAdd5(stgVendorSites.validate("ADD5", stgVendorSites.getAdd5(), 35, false, logId, agentInfo, agentLog));
+        stgVendorSites.setAdd6(stgVendorSites.validate("ADD6", stgVendorSites.getAdd6(), 35, false, logId, agentInfo, agentLog));
+        stgVendorSites.setvName2(stgVendorSites.validate("V_NAME_2", stgVendorSites.getvName2(), 80, false, logId, agentInfo, agentLog));
+        stgVendorSites.setTransType(stgVendorSites.validate("TRANS_TYPE", stgVendorSites.getTransType(), 1, true, logId, agentInfo, agentLog));
+        stgVendorSites.setBusinessUnit(stgVendorSites.validate("BUSINESS_UNIT", stgVendorSites.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+
     }
 }

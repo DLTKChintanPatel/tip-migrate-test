@@ -327,10 +327,6 @@ public class InterfaceToTipQaDAO {
                         vendorSites.setRStatus("I");  //Inactivate the commodity in main table
                     }
 
-                    vendorSites.setHostLastImportDate(sites.getHostLastImportDate());
-                    vendorSites.setHostMrpType(sites.getHostMrpType());
-                    vendorSites.setHostOrganization(sites.getHostOrganization());
-
                     copyProperties(sites, vendorSites , getNullPropertyNames(sites));
 
                     Boolean saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);

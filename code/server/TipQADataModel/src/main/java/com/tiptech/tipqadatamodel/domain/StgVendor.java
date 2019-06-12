@@ -2,10 +2,7 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
-
-import java.util.Date;
-
-public class StgVendor extends StgBase {
+public class StgVendor extends StgMasterBase {
     private String vNumber;
     private String vName;
     private long poYrToDateAmt;
@@ -14,15 +11,7 @@ public class StgVendor extends StgBase {
     private String parentVNumber;
     private String subtierType;
     private String vType;
-    private String rStatus;
-    private String businessUnit;
-    private String transType;
-    private long errorCode;
-    private String errorMsg;
-    private String hostMrpType;
-    private String hostOrganization;
-    private Date hostLastImportDate;
-    private long stgVendorSn;
+    private long stgVendorId;
 
     public String getvNumber() {
         return vNumber;
@@ -88,75 +77,12 @@ public class StgVendor extends StgBase {
         this.vType = vType;
     }
 
-    public String getrStatus() {
-        return rStatus;
+
+    public long getStgVendorId() {
+        return stgVendorId;
     }
 
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getTransType() {
-        return transType;
-    }
-
-    public void setTransType(String transType) {
-        this.transType = transType;
-    }
-
-    public long getErrorCode() {
-        return errorCode;
-    }
-
-    public void setErrorCode(long errorCode) {
-        this.errorCode = errorCode;
-    }
-
-    public String getErrorMsg() {
-        return errorMsg;
-    }
-
-    public void setErrorMsg(String errorMsg) {
-        this.errorMsg = errorMsg;
-    }
-
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
-
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
-
-    public long getStgVendorSn() {
-        return stgVendorSn;
-    }
-
-    public void setStgVendorSn(long stgVendorSn) {
-        this.stgVendorSn = stgVendorSn;
-    }
-
-    public Date getHostLastImportDate() {
-        return hostLastImportDate;
-    }
-
-    public void setHostLastImportDate(Date hostLastImportDate) {
-        this.hostLastImportDate = hostLastImportDate;
+    public void setStgVendorId(long stgVendorId) {
+        this.stgVendorId = stgVendorId;
     }
 }
