@@ -1,4 +1,4 @@
-// LINT_TAG C35E30603BB5F484844FD06AF39A75F4329D08CE6E998AA44876A8AF25CEF215
+// LINT_TAG 1E707F83070B47E0F331E4E7284186550F5411572F31CA42D8D092E64DA7632F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -522,6 +522,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        let self = this;
         if ( this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase() ) {
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
             this.processToNextStatus();
@@ -533,7 +534,11 @@ class ncClosureController extends NonconformanceController {
             this.ncClosureService.getApprovalData( params )
                 .then( data => {
                     if ( data.message ) {
-                        this.warningMessage = data.message;
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.loginIdGridData = data.loginIdList;
