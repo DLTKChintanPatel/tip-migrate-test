@@ -1,4 +1,4 @@
-// LINT_TAG 27F3A5045BC07ED1A2138ED1A19F835311B53D22110401CAE6CAF5D026527B33
+// LINT_TAG FA8C6232619C04608D94C1FFCA970C02551B186CE9D5624C6E1256A9C864159
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -413,6 +413,7 @@ try {
                     e.setHostImportedAt(e.getHostImportedAt());
                     e.setHostMrpType(e.getHostMrpType());
                     e.setHostOrganization(e.getHostOrganization());
+                    copyProperties(e, b, getNullPropertyNames(e));
 
                     try {
                         dao.save(b);
@@ -439,7 +440,6 @@ try {
     public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
         this.processAgent(businessUnit, agentInfo, logId, "ASL", stgAslDAO);
         this.processAgent(businessUnit, agentInfo, logId, "ASL_STATUS", stgAslStatusDAO);
-
     }
 
     public Boolean processAgentWorkOrderPickList(String businessUnit, AgentInfoDTO agentInfo) {

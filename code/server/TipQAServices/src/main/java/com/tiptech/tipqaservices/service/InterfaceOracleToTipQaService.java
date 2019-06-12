@@ -1,4 +1,4 @@
-// LINT_TAG CF78019DA21F7092796ADAC8DDF2378DE5AB593E96BB5206D7032F81194BC669
+// LINT_TAG E2F783114D85D5DCBF639312FC0AB2C05C40F1F994F465D9FEF5AEA587C53CAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             case WORK_ORDER:
                 response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
+            case ASL:
+                response = processAgentASL(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             default:
                 logger.error("Invalid Agent Type!");
                 break;
@@ -144,6 +147,25 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             logger.error(e.getMessage());
         }
         
+        return response;
+    }
+
+    private Boolean processAgentASL(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " +
+                    "ASL interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentASL(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
         return response;
     }
 

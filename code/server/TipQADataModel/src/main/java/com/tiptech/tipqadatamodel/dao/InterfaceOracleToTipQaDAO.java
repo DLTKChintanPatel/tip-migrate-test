@@ -1,4 +1,4 @@
-// LINT_TAG 273AF76DA77141272949B086A1D9A0B5A129EE2320DCABA8E9777C7EF0386308
+// LINT_TAG 6CA58BE4DD9D3FC92CE37C2A139690441E05CB73AE96C03EB323ED57BBB16644
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -194,7 +195,7 @@ public class InterfaceOracleToTipQaDAO {
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
-            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+//            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
             Date lastRan = null;
@@ -293,7 +294,7 @@ public class InterfaceOracleToTipQaDAO {
             throws SQLException, IOException, Exception {
         Boolean response = false;
         
-        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+//        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
         Date lastRan = null;
@@ -367,50 +368,14 @@ public class InterfaceOracleToTipQaDAO {
             throws SQLException, IOException, Exception {
         Boolean response = false;
 
-        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-
-        if (agentOptions.workOrder.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL is empty");
-            return false;
-        }
+//        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ASL");
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "SR_PART_NUMBER_STATUS");
         lastRan = hostDateObj.getDateModified();
 
         StringBuilder sql = new StringBuilder(1024);
 
-        /*
-        * SELECT ASL.ASL_ID, - 0
-    (SELECT OU.OPERATING_UNIT
-    FROM APPS.ORG_ORGANIZATION_DEFINITIONS OU
-    WHERE ASL.OWNING_ORGANIZATION_ID = OU.ORGANIZATION_ID
-    ) AS OPERATING_UNIT, 1
-    ASL.OWNING_ORGANIZATION_ID, 2
-    ASL.USING_ORGANIZATION_ID, 3
-    ASL.LAST_UPDATE_DATE, 4
-    ASL.VENDOR_ID, 5
-    ASL.VENDOR_SITE_ID, 6
-    ASL.CATEGORY_ID, 7
-    ASL.ITEM_ID, 8
-    ASL.ASL_STATUS_ID, 9
-    (SELECT STAT.STATUS
-    FROM PO.PO_ASL_STATUSES STAT
-    WHERE ASL.ASL_STATUS_ID = STAT.STATUS_ID 15
-    ) AS STATUS, 10
-    (SELECT DISTINCT VEND.V_NUMBER
-    FROM .TIPQA_VENDOR_V VEND
-    WHERE ASL.VENDOR_ID = VEND.VENDOR_ID
-    ) AS VENDOR_NUMBER, 11
-    (SELECT DISTINCT SITES.SITE_CODE
-    FROM .TIPQA_VENDOR_SITES_V SITES
-    WHERE ASL.VENDOR_ID    = SITES.VENDOR_ID
-    AND ASL.VENDOR_SITE_ID = SITES.VENDOR_SITE_ID
-    )                    AS SITE_CODE, 12
-    UPPER(ITEM.SEGMENT1)        AS PART_NUMBER, 13
-    ITEM.ORGANIZATION_ID AS ITEM_ORGANIZATION_ID, 14
-    NULL                 AS COMMODITY_CODE 15
-    */
         sql.append("select * from TIPQA_APROVED_SUPPLIER_LIST_V ");
 
         //@TODO SET FILTER
@@ -467,6 +432,86 @@ public class InterfaceOracleToTipQaDAO {
                 session.close();
             }
         }
+
+
+        lastRan = null;
+        hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "SR_VALID_STATUS");
+        lastRan = hostDateObj.getDateModified();
+
+        sql.append("select * from TIPQA_ASL_STATUSES_V ");
+
+        //@TODO SET FILTER
+        //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
+        sql.append("where ");
+        if (!Objects.isNull(lastRan)) {
+            sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
+        }
+
+         hostRecordDate = null;
+         currentDate = null;
+
+        if (!Objects.isNull(sessionFactoryORA)) {
+            Session session = sessionFactoryORA.openSession();
+            try {
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
+//                query.setParameter("workOrder", agentOptions.workOrder);
+                if (!Objects.isNull(lastRan)) {
+                    query.setParameter("lastRan", lastRan);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                }
+
+                currentDate = lastRan;
+
+                List<Object[]> host = query.list();
+                for (Object[] queryResult : host) {
+                    hostRecordDate = (Date) queryResult[0];
+                    /**
+                     * SELECT STATUS_ID, 0
+                     *     (
+                     *     CASE STATUS
+                     *       WHEN 'Approved'
+                     *       THEN 'A'
+                     *       WHEN 'Debarred'
+                     *       THEN 'D'
+                     *       ELSE 'U'
+                     *     END) AS STATUS_CODE, 1
+                     *     STATUS, 2
+                     *     STATUS_DESCRIPTION, 3
+                     *     LAST_UPDATE_DATE, 4
+                     *     (
+                     *     CASE
+                     *       WHEN INACTIVE_DATE > SYSDATE
+                     *       THEN 'A'
+                     *       WHEN INACTIVE_DATE IS NULL
+                     *       THEN 'A'
+                     *       ELSE 'I'
+                     *     END) AS R_STATUS 5
+                     */
+                    StgAslStatus aslStatus = new StgAslStatus();
+                    aslStatus.setId(Long.parseLong((String) queryResult[0]));
+//                    aslStatus.setHostOrganization((String) queryResult[2]);
+//                    aslStatus.setBusinessUnit(businessUnit);
+//                    aslStatus.setHostImportedAt(dateUtils.getDateTime());
+//                    aslStatus.setHostMrpType(agentInfo.getMrpType());
+//                    aslStatus.setHostOrganization((String) queryResult[1]);
+
+                    aslStatus.setStatusCode((String) queryResult[1]);
+                    aslStatus.setSupplierStatus((String) queryResult[2]);
+                    aslStatus.setStatusDescription((String) queryResult[3]);
+
+                    response = stgAslDAO.saveASLStatus(aslStatus, true, logId, agentInfo);
+
+                    if (hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+            }
+        }
         return response;
     }
 
@@ -475,7 +520,6 @@ public class InterfaceOracleToTipQaDAO {
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "VENDOR");
