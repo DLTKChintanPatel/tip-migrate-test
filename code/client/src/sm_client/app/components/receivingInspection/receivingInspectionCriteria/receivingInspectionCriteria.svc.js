@@ -1,4 +1,4 @@
-// LINT_TAG B8F2EF9E216EF0B086DF1B64FEE1E7EB17E2F67BD852450D24C79D9D97C02B96
+// LINT_TAG 580AE0E1A8F5FB5D4F62C4B3B8240F2C3244A48942B55C11C330FCD6A8614E26
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -54,7 +54,9 @@ class ReceivingInspectionCriteriaService {
             riToolUsageData.splice(index, 1); //Delete tool from tool storage array.
             return currentPromise;
         }
-        return new Promise((resolve, reject) => {resolve();});
+        return new Promise((resolve, reject) => {
+            resolve();
+        });
     }
 
     riInspectionSave(params) {
@@ -85,10 +87,10 @@ class ReceivingInspectionCriteriaService {
         return this.dataService.riDeleteCriteriaRow(params).then(result => result.data);
     }
 
-    getIpFaiDetailList(params){ // TODO:
+    getIpFaiDetailList(params) { // TODO:
         return new Promise((resolve, reject) => {
             resolve({
-                faiDetailList: []
+                "faiDetailList": []
             });
         });
     }
@@ -120,510 +122,518 @@ class ReceivingInspectionCriteriaService {
         //call server to validate tool and skill.
         return this.dataService.validateToolNumber(toolNum, gageValidate).then(result => {
             return {
-                "validated": result.data.validated,
-                "message": result.data.message,
+                "validated":     result.data.validated,
+                "message":       result.data.message,
                 "askToContinue": result.data.askToContinue,
-                "toolNumDesc": result.data.toolNumDesc
+                "toolNumDesc":   result.data.toolNumDesc
             };
         });
     }
 
     getListGridColumns(lang, riSetup, riRecord) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.CRITERIA_CODE,
-                allowEditing: false,
-                cssClass: 'readonly',
+        let columns = [ {
+            "alignment":    'center',
+            "dataField":    'critCode',
+            "caption":      lang.CRITERIA_CODE,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'critDesc',
+            "caption":      lang.DESCRIPTION,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'planCode',
+            "caption":      lang.METHOD,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'faiComplete',
+            "caption":            lang.FAI_COMPLETE,
+            "visible":            (riSetup.activateFirstArticle == 'T') ? true : false,
+            "calculateCellValue": (data) => {
+                let cellValue = (data.faiComplete == 'T') ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'planCode',
-                caption: lang.METHOD,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'faiComplete',
-                caption: lang.FAI_COMPLETE,
-                visible: (riSetup.activateFirstArticle == 'T') ? true : false,
-                calculateCellValue: (data) => {
-                    let cellValue = (data.faiComplete == 'T') ? true : false;
-                    return cellValue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'currentLevel',
-                caption: lang.CURRENT_LEVEL,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'inspectionLevel',
-                caption: lang.INSPECTION_LEVEL,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'aql',
-                caption: lang.AQL,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'sampleSize',
-                caption: lang.SAMPLE_SIZE,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'rejectQty',
-                caption: lang.C,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'passQty',
-                caption: lang.PASS_QUANTITY,
-                cellTemplate: function ( container, options ) {
-                    container[0].innerText = options.data.passQty;
-                    if ( options.data.passQty > 0 ) {
-                        container.css( 'background-color', '#01FF33' );
-                    }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'currentLevel',
+            "caption":      lang.CURRENT_LEVEL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'inspectionLevel',
+            "caption":      lang.INSPECTION_LEVEL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'aql',
+            "caption":      lang.AQL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'sampleSize',
+            "caption":      lang.SAMPLE_SIZE,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'rejectQty',
+            "caption":      lang.C,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'passQty',
+            "caption":      lang.PASS_QUANTITY,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.passQty;
+                if ( options.data.passQty > 0 ) {
+                    container.css( 'background-color', '#01FF33' );
                 }
-            },
-            {
-                alignment: 'center',
-                dataField: 'failQty',
-                caption: lang.FAIL_QUANTITY,
-                cellTemplate: function ( container, options ) {
-                    container[0].innerText = options.data.failQty;
-                    if ( options.data.failQty > 0 ) {
-                        container.css( 'background-color', 'red' );
-                    }
+            }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'failQty',
+            "caption":      lang.FAIL_QUANTITY,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.failQty;
+                if ( options.data.failQty > 0 ) {
+                    container.css( 'background-color', 'red' );
                 }
-            },
-            {
-                alignment: 'center',
-                dataField: 'operationStatus',
-                caption: lang.CRITERIA_STATUS
-            },
-            {
-                alignment: 'center',
-                dataField: 'defectCode',
-                caption: lang.DEFECT_CODE,
-                "visible": (riSetup.allowDefectCode == 'T') ? true : false,
-            },
-            {
-                alignment: 'center',
-                dataField: 'defectLocation',
-                caption: lang.DEFECT_LOCATION,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'classification',
-                caption: lang.CLASSIFICATION_CODE,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'childNcsn',
-                caption: lang.NC_NUMBER,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncStatus',
-                caption: lang.NC_STATUS,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'measurementReq',
-                caption: lang.MEASUREMENT_REQUIRED,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'componentPartNumber',
-                caption: lang.COMPONENT_PART_NUMBER,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'componentPartDesc',
-                caption: lang.COMPONENT_PART_NUMBER_DESCRIPTION,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'referenceLocation',
-                caption: lang.REFERENCE_LOCATION
-            },
-            {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.REVISED_BY,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'revisionDate',
-                caption: lang.DATE_REVISED,
-                dataType : 'date',
-                allowEditing: false,
-                cssClass: 'readonly'
-            },
-            {
-                alignment: 'center',
-                dataField: 'critRev',
-                caption: lang.REVISION,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'critType',
-                caption: lang.CRITERIA_TYPE,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'originatingBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNum',
-                "visible": riRecord.isSerialized == 'T' ? true : false,
-                caption: lang.SERIAL_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'piece',
-                caption: lang.PIECE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'measure',
-                caption: lang.VARIABLE_ACTUAL,
-                cellTemplate: function ( container, options ) {
-                    container[0].innerText = options.data.measure;
-                    if ( options.data.measurementType == 'A' ) {
-                        container.addClass( 'readonly' );
-                    } else if(options.data.measurementType == 'V') {
+            }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationStatus',
+            "caption":   lang.CRITERIA_STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'defectCode',
+            "caption":   lang.DEFECT_CODE,
+            "visible":   (riSetup.allowDefectCode == 'T') ? true : false,
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'defectLocation',
+            "caption":      lang.DEFECT_LOCATION,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'classification',
+            "caption":      lang.CLASSIFICATION_CODE,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'childNcsn',
+            "caption":      lang.NC_NUMBER,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'ncStatus',
+            "caption":      lang.NC_STATUS,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'measurementReq',
+            "caption":      lang.MEASUREMENT_REQUIRED,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'skillLevel',
+            "caption":      lang.SKILL_LEVEL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'componentPartNumber',
+            "caption":      lang.COMPONENT_PART_NUMBER,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'componentPartDesc',
+            "caption":      lang.COMPONENT_PART_NUMBER_DESCRIPTION,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'referenceLocation',
+            "caption":   lang.REFERENCE_LOCATION
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'loginId',
+            "caption":      lang.REVISED_BY,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'revisionDate',
+            "caption":      lang.DATE_REVISED,
+            "dataType":     'date',
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'critRev',
+            "caption":      lang.REVISION,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'critType',
+            "caption":      lang.CRITERIA_TYPE,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'originatingBusinessUnit',
+            "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'serialNum',
+            "visible":   riRecord.isSerialized == 'T' ? true : false,
+            "caption":   lang.SERIAL_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'piece',
+            "caption":   lang.PIECE,
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'measure',
+            "caption":      lang.VARIABLE_ACTUAL,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.measure;
+                if ( options.data.measurementType == 'A' ) {
+                    container.addClass('readonly');
+                } else if (options.data.measurementType == 'V') {
+                    if (options.data.measure !== null && options.data.measure !== undefined) {
+                        if (!options.data.isMeasurementFailed) {
+                            container.css('background-color', '#01FF33' );
+                        } else {
+                            container.css('background-color', 'red');
+                        }
+                    } else {
                         container.css('background-color', 'yellow');
                     }
                 }
-            },
-            {
-                alignment: 'center',
-                dataField: 'specMin',
-                caption: lang.MIN_FOR_CRITERIA_COLUMN,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'target',
-                caption: lang.TARGET,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'specMax',
-                caption: lang.MAX_FOR_CRITERIA_COLUMN,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'units2',
-                caption: lang.UOM,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'minDecimalPrecision',
-                caption: lang.MINIMUM_DECIMAL_PRECISION,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'measurementType',
-                caption: lang.AV_TYPE,
-                allowEditing: false,
-                cssClass: 'readonly',
-            },
-            {
-                alignment: 'center',
-                dataField: 'attribute',
-                caption: lang.ATTRIBUTE,
-                cellTemplate: function ( container, options ) {
-                    container[0].innerText = options.data.attribute;
-                    if ( options.data.measurementType == 'V' ) {
-                        container.addClass('readonly');
-                    } else if (options.data.measurementType == 'A') {
-                        container.css('background-color', 'yellow');
-                    }
+            }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'specMin',
+            "caption":      lang.MIN_FOR_CRITERIA_COLUMN,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'target',
+            "caption":      lang.TARGET,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'specMax',
+            "caption":      lang.MAX_FOR_CRITERIA_COLUMN,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'units2',
+            "caption":      lang.UOM,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'minDecimalPrecision',
+            "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'measurementType',
+            "caption":      lang.AV_TYPE,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'attribute',
+            "caption":      lang.ATTRIBUTE,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.attribute;
+                if ( options.data.measurementType == 'V' ) {
+                    container.addClass('readonly');
+                } else if (options.data.measurementType == 'A') {
+                    container.css('background-color', 'yellow');
                 }
-            },
-            {
-                alignment: 'center',
-                dataField: 'actionCode',
-                caption: lang.ACTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'findingCode',
-                caption: lang.FINDING
-            },
+            }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'actionCode',
+            "caption":   lang.ACTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'findingCode',
+            "caption":   lang.FINDING
+        },
         ];
         return columns;
     }
 
     getRIToolUsageColumns(lang) {
-        return [{
-            "alignment": "center",
+        return [ {
+            "alignment":    "center",
             "allowEditing": false,
-            "caption": lang.TOOL_NUMBER,
-            "dataField": 'toolNum'
+            "caption":      lang.TOOL_NUMBER,
+            "dataField":    'toolNum'
         }, {
-            "alignment": "center",
+            "alignment":    "center",
             "allowEditing": false,
-            "caption": lang.DESCRIPTION,
-            "dataField": 'toolNumDesc'
-        }];
+            "caption":      lang.DESCRIPTION,
+            "dataField":    'toolNumDesc'
+        } ];
     }
 
     getRiFaiColumns(lang, $scope, $compile) {
-        return [{
-                "alignment": "center",
-                "dataField": 'partNumber',
-                "caption": lang.PART_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'partRevision',
-                "caption": lang.PART_REVISION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'supersededPartNumber',
-                "caption": lang.SUPERSEDED_BY_PART_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'supersededPartRevision',
-                "caption": lang.SUPERSEDED_BY_PART_REVISION
-            },
-            {
-                "alignment": "center", //Reactivate first article
-                "dataField": 'operationCode',
-                "caption": lang.OPERATION_CODE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'firstDate',
-                "dataType" : 'date',
-                "caption": lang.DATE_OF_FIRST_ARTICLE_INSPECTION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reasonForReactivation',
-                "caption": lang.REASON_FOR_REACTIVATE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'revision',
-                "caption": lang.REVISION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'whoModified',
-                "caption": lang.REVISED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
+        return [ {
+            "alignment": "center",
+            "dataField": 'partNumber',
+            "caption":   lang.PART_NUMBER
+        },
+        {
+            "alignment": "center",
+            "dataField": 'partRevision',
+            "caption":   lang.PART_REVISION
+        },
+        {
+            "alignment": "center",
+            "dataField": 'supersededPartNumber',
+            "caption":   lang.SUPERSEDED_BY_PART_NUMBER
+        },
+        {
+            "alignment": "center",
+            "dataField": 'supersededPartRevision',
+            "caption":   lang.SUPERSEDED_BY_PART_REVISION
+        },
+        {
+            "alignment": "center", //Reactivate first article
+            "dataField": 'operationCode',
+            "caption":   lang.OPERATION_CODE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'firstDate',
+            "dataType":  'date',
+            "caption":   lang.DATE_OF_FIRST_ARTICLE_INSPECTION
+        },
+        {
+            "alignment": "center",
+            "dataField": 'reasonForReactivation',
+            "caption":   lang.REASON_FOR_REACTIVATE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'revision',
+            "caption":   lang.REVISION
+        },
+        {
+            "alignment":    "center",
+            "dataField":    'whoModified',
+            "caption":      lang.REVISED_BY,
+            "cellTemplate": (container, options) => {
+                if (options.data.whoModified) {
+                    container.append(`${options.data.whoModified} `);
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
                 }
-            },
-            {
-                "alignment": "center",
-                "dataField": 'partType',
-                "caption": lang.PART_TYPE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'faiType',
-                "caption": lang.FAI_TYPE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reason',
-                "caption": lang.REASON_FOR_PARTIAL
-            },
-            {
-                "alignment": "center",
-                "dataField": 'serialNum',
-                "caption": lang.SERIAL_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reviewedBy',
-                "caption": lang.REVIEWED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.reviewedBy) {
-                        container.append(`${options.data.reviewedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
+            }
+        },
+        {
+            "alignment": "center",
+            "dataField": 'partType',
+            "caption":   lang.PART_TYPE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'faiType',
+            "caption":   lang.FAI_TYPE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'reason',
+            "caption":   lang.REASON_FOR_PARTIAL
+        },
+        {
+            "alignment": "center",
+            "dataField": 'serialNum',
+            "caption":   lang.SERIAL_NUMBER
+        },
+        {
+            "alignment":    "center",
+            "dataField":    'reviewedBy',
+            "caption":      lang.REVIEWED_BY,
+            "cellTemplate": (container, options) => {
+                if (options.data.reviewedBy) {
+                    container.append(`${options.data.reviewedBy} `);
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)(this.$scope));
                 }
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reviewDate',
-                "caption": lang.REVIEWED_DATE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'poNumber',
-                "caption": lang.PO_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'ipsn',
-                "caption": lang.SEQUENCE_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'faiComplete',
-                "caption": lang.FIRST_ARTICLE_INSPECTION_COMPLETE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'completedBy',
-                "caption": lang.COMPLETED_BY,
-                "cellTemplate": (container, options) => {
-                    if (options.data.completedBy) {
-                        container.append(`${options.data.completedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
+            }
+        },
+        {
+            "alignment": "center",
+            "dataField": 'reviewDate',
+            "caption":   lang.REVIEWED_DATE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'poNumber',
+            "caption":   lang.PO_NUMBER
+        },
+        {
+            "alignment": "center",
+            "dataField": 'ipsn',
+            "caption":   lang.SEQUENCE_NUMBER
+        },
+        {
+            "alignment": "center",
+            "dataField": 'faiComplete',
+            "caption":   lang.FIRST_ARTICLE_INSPECTION_COMPLETE
+        },
+        {
+            "alignment":    "center",
+            "dataField":    'completedBy',
+            "caption":      lang.COMPLETED_BY,
+            "cellTemplate": (container, options) => {
+                if (options.data.completedBy) {
+                    container.append(`${options.data.completedBy} `);
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
                 }
-            },
-            {
-                "alignment": "center",
-                "dataField": 'dateCompleted',
-                "dataType" : 'date',
-                "caption": lang.DATE_COMPLETED
-            },
-            {
-                "alignment": "center",
-                "dataField": 'hardCopy',
-                "caption": lang.HARD_COPY_PRINTOUT_ON_FILE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'designChange',
-                "caption": lang.DESIGN_CHANGE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'configEffectiveDate',
-                "dataType" : 'date',
-                "caption": lang.CONFIGURATION_EFFECTIVE_DATE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgSources',
-                "caption": lang.MANUFACTURING_SOURCES
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgProcesses',
-                "caption": lang.MANUFACTURING_PROCESSES
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgInspMethods',
-                "caption": lang.MANUFACTURING_INSPECTION_METHODS
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgLocation',
-                "caption": lang.MANUFACTURING_LOCATION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'toolingMaterials',
-                "caption": lang.TOOLING_MATERIALS
-            },
-            {
-                "alignment": "center",
-                "dataField": 'naturalManMadeEvent',
-                "caption": lang.NATURAL_MAN_MADE_EVENT
-            },
-            {
-                "alignment": "center",
-                "dataField": 'productionLapse',
-                "caption": lang.PRODUCTION_LAPSE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'faiOther',
-                "caption": lang.OTHER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'customerApprovalReq',
-                "caption": lang.CUSTOMER_APPROVAL_REQUIRED
-            },
-            {
-                "alignment": "center",
-                "dataField": 'customerEngEval',
-                "caption": lang.CUSTOMER_ENGINEERING_EVALUATION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'customerOversightReq',
-                "caption": lang.CUSTOMER_OVERSIGHT_REQUIRED
-            },
+            }
+        },
+        {
+            "alignment": "center",
+            "dataField": 'dateCompleted',
+            "dataType":  'date',
+            "caption":   lang.DATE_COMPLETED
+        },
+        {
+            "alignment": "center",
+            "dataField": 'hardCopy',
+            "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'designChange',
+            "caption":   lang.DESIGN_CHANGE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'configEffectiveDate',
+            "dataType":  'date',
+            "caption":   lang.CONFIGURATION_EFFECTIVE_DATE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'mfgSources',
+            "caption":   lang.MANUFACTURING_SOURCES
+        },
+        {
+            "alignment": "center",
+            "dataField": 'mfgProcesses',
+            "caption":   lang.MANUFACTURING_PROCESSES
+        },
+        {
+            "alignment": "center",
+            "dataField": 'mfgInspMethods',
+            "caption":   lang.MANUFACTURING_INSPECTION_METHODS
+        },
+        {
+            "alignment": "center",
+            "dataField": 'mfgLocation',
+            "caption":   lang.MANUFACTURING_LOCATION
+        },
+        {
+            "alignment": "center",
+            "dataField": 'toolingMaterials',
+            "caption":   lang.TOOLING_MATERIALS
+        },
+        {
+            "alignment": "center",
+            "dataField": 'naturalManMadeEvent',
+            "caption":   lang.NATURAL_MAN_MADE_EVENT
+        },
+        {
+            "alignment": "center",
+            "dataField": 'productionLapse',
+            "caption":   lang.PRODUCTION_LAPSE
+        },
+        {
+            "alignment": "center",
+            "dataField": 'faiOther',
+            "caption":   lang.OTHER
+        },
+        {
+            "alignment": "center",
+            "dataField": 'customerApprovalReq',
+            "caption":   lang.CUSTOMER_APPROVAL_REQUIRED
+        },
+        {
+            "alignment": "center",
+            "dataField": 'customerEngEval',
+            "caption":   lang.CUSTOMER_ENGINEERING_EVALUATION
+        },
+        {
+            "alignment": "center",
+            "dataField": 'customerOversightReq',
+            "caption":   lang.CUSTOMER_OVERSIGHT_REQUIRED
+        },
         ];
     }
 
@@ -659,5 +669,5 @@ class ReceivingInspectionCriteriaService {
     }
 }
 
-ReceivingInspectionCriteriaService.factory.$inject = ['dataService','$q'];
+ReceivingInspectionCriteriaService.factory.$inject = [ 'dataService', '$q' ];
 export default ReceivingInspectionCriteriaService;

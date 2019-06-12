@@ -1,4 +1,4 @@
-// LINT_TAG 454C12E59C64ADE5DAEDD48BFC8160C112F1AFFFA5A3D3C95385E4BFA2D6E325
+// LINT_TAG 3D276D3CC57E346E1C46A56B0A85EB7C2AB3D6DBD11EB03753B6D77F62E1B461
 'use strict';
 import $log from 'hlog';
 
@@ -385,13 +385,17 @@ class ipInspectInspectService {
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.measure;
-                    if ( options.data.measurementType == "A" ) {
-                        container.addClass( 'readonly' );
-                    } else {
-                        if (options.data.isMesurementFailed) {
-                            container.css('background-color', 'red');
+                    if ( options.data.measurementType == 'A' ) {
+                        container.addClass('readonly');
+                    } else if (options.data.measurementType == 'V') {
+                        if (options.data.measure !== null && options.data.measure !== undefined) {
+                            if (!options.data.isMeasurementFailed) {
+                                container.css('background-color', '#01FF33' );
+                            } else {
+                                container.css('background-color', 'red');
+                            }
                         } else {
-                            container.css('background-color', '');
+                            container.css('background-color', 'yellow');
                         }
                     }
                 }
