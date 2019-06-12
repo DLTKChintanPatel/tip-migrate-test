@@ -1,4 +1,4 @@
-// LINT_TAG 5D6EC00127BC3E1BD90B4457B9F7292317F543CD144B70B914F8456F24A408FB
+// LINT_TAG 273AF76DA77141272949B086A1D9A0B5A129EE2320DCABA8E9777C7EF0386308
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
+import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgContract;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -68,6 +69,9 @@ public class InterfaceOracleToTipQaDAO {
 
     @Autowired
     private StgWorkOrderDAO stgWorkOrderDAO;
+
+    @Autowired
+    private StgAslDAO stgAslDAO;
 
     @Autowired
     private StgVendorDAO stgVendorDAO;
@@ -366,20 +370,52 @@ public class InterfaceOracleToTipQaDAO {
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
         if (agentOptions.workOrder.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order is empty");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL is empty");
             return false;
         }
 
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "WORK_ORDER");
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ASL");
         lastRan = hostDateObj.getDateModified();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from TIPQA_WORK_ORDER_V ");
+
+        /*
+        * SELECT ASL.ASL_ID, - 0
+    (SELECT OU.OPERATING_UNIT
+    FROM APPS.ORG_ORGANIZATION_DEFINITIONS OU
+    WHERE ASL.OWNING_ORGANIZATION_ID = OU.ORGANIZATION_ID
+    ) AS OPERATING_UNIT, 1
+    ASL.OWNING_ORGANIZATION_ID, 2
+    ASL.USING_ORGANIZATION_ID, 3
+    ASL.LAST_UPDATE_DATE, 4
+    ASL.VENDOR_ID, 5
+    ASL.VENDOR_SITE_ID, 6
+    ASL.CATEGORY_ID, 7
+    ASL.ITEM_ID, 8
+    ASL.ASL_STATUS_ID, 9
+    (SELECT STAT.STATUS
+    FROM PO.PO_ASL_STATUSES STAT
+    WHERE ASL.ASL_STATUS_ID = STAT.STATUS_ID 15
+    ) AS STATUS, 10
+    (SELECT DISTINCT VEND.V_NUMBER
+    FROM .TIPQA_VENDOR_V VEND
+    WHERE ASL.VENDOR_ID = VEND.VENDOR_ID
+    ) AS VENDOR_NUMBER, 11
+    (SELECT DISTINCT SITES.SITE_CODE
+    FROM .TIPQA_VENDOR_SITES_V SITES
+    WHERE ASL.VENDOR_ID    = SITES.VENDOR_ID
+    AND ASL.VENDOR_SITE_ID = SITES.VENDOR_SITE_ID
+    )                    AS SITE_CODE, 12
+    UPPER(ITEM.SEGMENT1)        AS PART_NUMBER, 13
+    ITEM.ORGANIZATION_ID AS ITEM_ORGANIZATION_ID, 14
+    NULL                 AS COMMODITY_CODE 15
+    */
+        sql.append("select * from TIPQA_APROVED_SUPPLIER_LIST_V ");
 
         //@TODO SET FILTER
         //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-        sql.append("where upper(WORK_ORDER) = :workOrder ");
+        sql.append("where ");
         if (!Objects.isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
         }
@@ -392,7 +428,7 @@ public class InterfaceOracleToTipQaDAO {
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-                query.setParameter("workOrder", agentOptions.workOrder);
+//                query.setParameter("workOrder", agentOptions.workOrder);
                 if (!Objects.isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
                 }
@@ -402,28 +438,24 @@ public class InterfaceOracleToTipQaDAO {
 
                 currentDate = lastRan;
 
-                List<Object[]> hostWorkOrders = query.list();
-                for (Object[] queryResult : hostWorkOrders) {
+                List<Object[]> host = query.list();
+                for (Object[] queryResult : host) {
                     hostRecordDate = (Date)queryResult[0];
-                    StgWorkOrder stgWorkOrder = new StgWorkOrder();
-                    stgWorkOrder.setBusinessUnit(businessUnit);
-                    stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWorkOrder.setHostMrpType(agentInfo.getMrpType());
-                    stgWorkOrder.setHostOrganization((String)queryResult[1]);
-                    stgWorkOrder.setWorkOrder((String) queryResult[3]);
-                    stgWorkOrder.setOrderQty((Long) queryResult[5]);
-                    stgWorkOrder.setJobDate((Date) queryResult[6]);
-                    stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
-                    stgWorkOrder.setProject((String) queryResult[9]);
-                    stgWorkOrder.setPartNumber((String) queryResult[10]);
-                    stgWorkOrder.setPlanner((String) queryResult[11]);
-                    stgWorkOrder.setPartRevision((String) queryResult[12]);
-                    stgWorkOrder.setWorkOrderType((String) queryResult[13]);
-                    stgWorkOrder.setWorkOrderStatus((String) queryResult[14]);
-                    stgWorkOrder.setAcctClassCode((String) queryResult[15]);
-                    stgWorkOrder.setWarehouse((String) queryResult[16]);
+                    StgAsl asl = new StgAsl();
+                    asl.setId(Long.parseLong((String)queryResult[0]));
+                    asl.setHostOrganization((String)queryResult[2]);
+                    asl.setBusinessUnit(businessUnit);
+                    asl.setHostImportedAt(dateUtils.getDateTime());
+                    asl.setHostMrpType(agentInfo.getMrpType());
+                    asl.setHostOrganization((String)queryResult[1]);
 
-                    response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo);
+                    asl.setSupplierNumber((String)queryResult[11]);
+                    asl.setSiteCode((String)queryResult[12]);
+                    asl.setPartNumber((String)queryResult[13]);
+                    asl.setPartNumber((String)queryResult[15]);
+                    asl.setCommodityCode((String)queryResult[15]);
+
+                    response = stgAslDAO.saveASL(asl, true, logId, agentInfo);
 
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;

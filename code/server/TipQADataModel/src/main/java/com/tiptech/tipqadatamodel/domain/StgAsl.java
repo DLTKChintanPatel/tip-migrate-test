@@ -1,4 +1,4 @@
-// LINT_TAG 556453A4741A380C4B6D78AC4DE1A0415312AA8A573F2DFC86AC5241950D9631
+// LINT_TAG 8D698B2C49436D085C036A12D7912A3CAAD285BA562AB2620C2E47E05C58A9E6
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
@@ -14,5 +14,6 @@ public class StgAsl extends StgCommon {
     private String siteCode;
     private String partNumber;
     private String supplierStatus;
+    private String commodityCode;
 }
 
