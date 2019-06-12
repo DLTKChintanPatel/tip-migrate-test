@@ -8026,7 +8026,6 @@ HOST_MAPPING = Host Mapping
 ORACLE_EBS_ORGANIZATION_CODE = Oracle EBS Organization Code
 SEPARATE_WITH_SEMICOLON_IE_M1P1 = (Separate with semicolon. I.e., M1;P1)
 LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP = Invalid setup. The force login ID parameter for the approval group is turned ON but there are no login id's configured for this approval group.
-<<<<<<< HEAD
 QUANTITY_CANNOT_BE_ZERO=The Quantity cannot be zero '0'
 ENTER_REPAIR_NUMBER = Please enter a Repair Number
 ROUTE_TEMPLATE_USED=Routing Template Used
@@ -8034,4 +8033,6 @@ WO_TEMPLATE_USED=Work Order Template Used
 ROUTING_FROM_HOST=Routing From Host
 WORK_ORDERS=Work Orders
 INCORRECTLY_NAMED_APPR_GROUP = An approval group cannot be blank or comprised only of numbers.
-
+DOWNLOADING_DM_DOCUMENT = Downloading DM Document
+THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE = The Document you are about to view has been marked as Obsolete, would you like to still view this document?
+THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED = The Document you are about to view has been Superseded, would you like to still view this document?
