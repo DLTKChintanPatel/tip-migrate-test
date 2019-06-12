@@ -1,4 +1,4 @@
-// LINT_TAG FA8C6232619C04608D94C1FFCA970C02551B186CE9D5624C6E1256A9C864159
+// LINT_TAG 3729FD0285FC2D629D1204CBD08ED9BBEAD2A0416AF4AD2B6335D0C93174206
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -16,9 +17,9 @@ import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
+import com.tiptech.tipqadatamodel.domain.StgContract;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -93,7 +94,7 @@ public class InterfaceToTipQaDAO {
     private GVendorSitesDAO gVendorSitesDAO;
 
 @Autowired
-//    private StgContractDAO stgContractDAO;
+    private StgContractDAO stgContractDAO;
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
