@@ -165,7 +165,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         try {
             /** @TODO put the messages in language file */
             long logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Contract interface staging to TipQa");
-            response = interfaceToTipQaDAO.processAgentContract(businessUnit, agentInfo);
+            response = interfaceToTipQaDAO.processAgentContract(businessUnit, agentInfo, logId);
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Contract interface staging to TipQa");
         }    
         catch (Exception e) {

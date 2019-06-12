@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
@@ -47,13 +48,16 @@ public class InterfaceToTipQaDAO {
     private GCommCodeDAO gCommCodeDAO;
     
     @Autowired
+    private StgCommCodeDAO stgCommCodeDAO;
+
+    @Autowired
     private ItemDAO itemDAO;
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
-
+    
     @Autowired
-    private StgCommCodeDAO stgCommCodeDAO;
+    private ContractDAO contractDAO;
 
     @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
@@ -72,9 +76,8 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
-
-
-
+    
+    @Autowired
     private StgContractDAO stgContractDAO;
     
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
@@ -128,30 +131,54 @@ public class InterfaceToTipQaDAO {
         }
         return response;
     }
+    
 
-    public Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo)
+    public Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
         Boolean response = false;
         
-//        List<StgContract> stgContract = stgContractDAO.getCommodities(businessUnit);
-//        for (StgContract stgContract : StgContract) {
-//            GCommCode commodity = gCommCodeDAO.getCommodityCode(businessUnit, stgContract.getCommRefNum());
-//            Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
-//            if ("A".equals(commodity.getRStatus())) {
-//                if ((newRecord) || (!StringHelper.isNullorEmpty(stgContract.getCommDesc()) && !(stgContract.getCommDesc().equals(commodity.getCommDesc())))) {
-//                    commodity.setCommDesc(stgContract.getCommDesc());
-//                }
-//                commodity.setHostLastImportDate(stgContract.getHostLastImportDate());
-//                commodity.setHostMrpType(stgContract.getHostMrpType());
-//                commodity.setHostOrganization(stgContract.getHostOrganization());
-//
-//                response = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
-//                stgContract.setTransType(response ? "C" : "E");
-//                response = stgContractDAO.saveCommodityCode(stgContract, false);
-//            }
-//        }
-        logger.debug("Completed InterfaceToTipQaDAO");
-        
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+            //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+            List<StgContract> stgContracts = stgContractDAO.getContracts(businessUnit);
+            for (StgContract stgContract : stgContracts) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Contract record: " + stgContract.getContract());
+                GContract contract = stgContractDAO.getContract(businessUnit,stgContract.getContract());
+                Boolean newRecord = !(contract.getGContractPk() > 0L);
+                if ("A".equals(contract.getRStatus())) {
+                    /** transType - 
+                            A=Add 
+                            U=Update - If the record does not exist, then it will act as an "A" (add). 
+                            D=Delete
+                    */
+                    if ("D".equals(stgContract.getTransType()) && !newRecord) {
+                        contract.setRStatus("I");  //Inactivate the commodity in main table
+                    } 
+
+//                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgContract.getCommDesc()) && !(stgContract.getCommDesc().equals(contract.getCommDesc())))) {
+//                        contract.setCommDesc(stgContract.getCommDesc());
+//                    }
+                    
+                    contract.setHostLastImportDate(stgContract.getHostLastImportDate());
+                    contract.setHostMrpType(stgContract.getHostMrpType());
+                    contract.setHostOrganization(stgContract.getHostOrganization());
+                    
+                    copyProperties(stgContract, contract, getNullPropertyNames(stgContract));
+
+                    Boolean saveResult = contractDAO.updateSaveContract(contract, newRecord); 
+                    
+                    stgContract.setrStatus(saveResult ? "C" : "E");
+                    stgContractDAO.saveContract(stgContract, false, logId, agentInfo);
+                }
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Contract");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceToTipQaDAO.processAgentContract Exception: " + e.getMessage());
+        }
         return response;
     }
 
@@ -345,5 +372,22 @@ public class InterfaceToTipQaDAO {
 
         return response;
     }
+
+
+    public Boolean processAgentWorkOrderPickList(String businessUnit, AgentInfoDTO agentInfo) {
+        Boolean response = false;
+        
+//        List<StgWoPicklist> stgWoPicklist = stgWorkOrderPicklistDAO.getWorkOrderPickList(businessUnit);
+//        for (StgWoPicklist item : stgWoPicklist) {
+//            
+//           //@TODO Need to identify the base table
+//            
+//        }
+        logger.debug("Completed InterfaceToTipQaDAO");
+        
+        
+        return response;
+    }
+
 
 }

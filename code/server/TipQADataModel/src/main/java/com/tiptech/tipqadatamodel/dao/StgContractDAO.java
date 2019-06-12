@@ -6,7 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgContract;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -37,25 +44,27 @@ public class StgContractDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public StgContract getContract(String businessUnit){
+    @Autowired
+    private AgentLog agentLog;
+    
+    public GContract getContract(String businessUnit, String contractName){
         Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(StgContract.class);
-        Projection proj = Projections.max("intContractSn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
-        maxRevisionQuery.setProjection(proj); 
- 
-        Criteria cr = session.createCriteria(StgContract.class);
+        Criteria cr = session.createCriteria(GContract.class);
+        cr.add(Restrictions.eq("contract", contractName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("intContractSn", maxRevisionQuery));
-        StgContract contract = (StgContract) cr.uniqueResult();   
+        GContract contract = (GContract) cr.uniqueResult();   
         if (Objects.isNull(contract)) {
-            contract = new StgContract();
+            contract = new GContract();
+            contract.setContract(contractName);
+            contract.setBusinessUnit(businessUnit);
+            
+            //defaults for new record
+            contract.setRStatus("A");
         }
         return contract;
     }
     
-    public List<StgContract> getCommodities(String businessUnit){
+    public List<StgContract> getContracts(String businessUnit){
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgContract.class);
@@ -76,27 +85,50 @@ public class StgContractDAO {
 //        long response = (isNull(maxId)) ? 1 : maxId + 1;
 //        return response;
 //    }
+    
+    private void validateContract(StgContract contract, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        
+        contract.setrStatus(contract.validate("R_STATUS", contract.getProjectDesc(), 60, false, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("CONTRACT", contract.getContract(), 130, false, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("PRIORITY_RATING", contract.getPriorityRating(), 30, false, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("BUSINESS_UNIT", contract.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("TRANS_TYPE", contract.getTransType(), 1, true, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("HOST_MRP_TYPE", contract.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("HOST_ORGANIZATION", contract.getHostOrganization(), 10, true, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("PROJECT", contract.getProject(), 50, true, logId, agentInfo, agentLog));
+        contract.setrStatus(contract.validate("PROJECT_DESC", contract.getProjectDesc(), 60, false, logId, agentInfo, agentLog));
+    }
 
-    public Boolean saveCommodityCode(StgContract commCode, Boolean isNewRecord) throws Exception{
+    public Boolean saveContract(StgContract contract, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
         Boolean response = false;
         Transaction tx = null;
+        
+        
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            
-            if (isNewRecord) {
-                session.save(commCode);
-            }
-            else{
-                session.update(commCode);
-            }
+            validateContract(contract, logId, agentInfo);
+            if (contract.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
-            tx.commit();
-            session.close();
+                if (isNewRecord) {
+                    session.save(contract);
+                }
+                else{
+                    session.update(contract);
+                }
+
+                tx.commit();
+                session.close();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                        "Saved contract: ");
+            }
             response = true;
         } 
         catch (Exception e) {
+            contract.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "Saved contract: " + "; Exception: " + e.getMessage());
             if (tx != null) {
                 tx.rollback();
             }

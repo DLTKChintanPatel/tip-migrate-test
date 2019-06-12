@@ -74,7 +74,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
             case 
                 CONTRACT:
-                //response = processAgentContract(businessUnit, agentInfo);
+                response = processAgentContract(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
@@ -161,6 +161,24 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             logger.error(e.getMessage());
         }
 
+        return response;
+    }
+    
+    private Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Contract interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentContract(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Contract interface to staging");
+        }    
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentContract Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        
         return response;
     }
     

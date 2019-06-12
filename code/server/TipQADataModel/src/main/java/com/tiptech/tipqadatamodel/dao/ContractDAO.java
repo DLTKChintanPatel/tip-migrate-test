@@ -17,6 +17,7 @@ import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -240,6 +241,35 @@ public class ContractDAO extends BaseDAO {
         List<GContract> contractCodes = cr.list();
         
         return contractCodes;
+    }
+    
+    public Boolean updateSaveContract(GContract contract, Boolean isNewRecord) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                contract.setRStatus("A");
+                session.save(contract);
+            }
+            else{
+                session.update(contract);
+            }
+
+            tx.commit();
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return response;
     }
     
 }

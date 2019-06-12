@@ -3,44 +3,47 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.sql.Clob;
 
-public class StgContract extends DomainBase {
-    private long   StgContractPk;
+public class StgContract extends StgMasterBase {
+    
+    private long contractId;
     private String project;
     private String projectDesc;
     private String contract;
     private String priorityRating;
-    private String businessUnit;
-    private String transType;
-    private String rStatus;
-    private Long errorCode;
-    private String errorMsg;
 
-    public StgContract(String project, String projectDesc, String contract, String priorityRating, String businessUnit, String transType, String rStatus, Long errorCode, String errorMsg) {
+ 
+    public StgContract(long contractId, String project, String projectDesc, String contract, String priorityRating, String businessUnit, String transType, String rStatus, Boolean errorCode, Clob errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
+        this.contractId = contractId;
         this.project = project;
         this.projectDesc = projectDesc;
         this.contract = contract;
         this.priorityRating = priorityRating;
-        this.businessUnit = businessUnit;
-        this.transType = transType;
-        this.rStatus = rStatus;
-        this.errorCode = errorCode;
-        this.errorMsg = errorMsg;
-    }
-    
-    
-
-    public StgContract() {
+        
+        super.setBusinessUnit(businessUnit);
+        super.setTransType(transType);
+        super.setrStatus(rStatus);
+        super.setErrorCode(errorCode);
+        super.setErrorMsg(errorMsg);
+        super.setHostLastImportDate(hostLastImportDate);
+        super.setHostOrganization(hostOrganization);
+        super.setHostMrpType(hostMrpType);
+        super.setHostLastModifiedDate(hostLastModifiedDate);
         
     }
+
+    public StgContract() {
+        super();
+    }
     
     
-    public long getStgContractPk() {
-        return StgContractPk;
+    public long getContractId() {
+        return contractId;
     }
 
-    public void setStgContractPk(long StgContractPk) {
-        this.StgContractPk = StgContractPk;
+    public void setContractId(long contractId) {
+        this.contractId = contractId;
     }
 
     public String getProject() {
@@ -74,45 +77,4 @@ public class StgContract extends DomainBase {
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
     }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getTransType() {
-        return transType;
-    }
-
-    public void setTransType(String transType) {
-        this.transType = transType;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
-    public Long getErrorCode() {
-        return errorCode;
-    }
-
-    public void setErrorCode(Long errorCode) {
-        this.errorCode = errorCode;
-    }
-
-    public String getErrorMsg() {
-        return errorMsg;
-    }
-
-    public void setErrorMsg(String errorMsg) {
-        this.errorMsg = errorMsg;
-    }
-
 }
