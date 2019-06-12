@@ -1,4 +1,4 @@
-// LINT_TAG 938C54465B3A96F783D147AE78599CC46E6CF7C68A6FEA8787052C03339FFD0A
+// LINT_TAG 2B0B3FEABE8744C8C0AD75B86C01DA87E87145AA81F9392A8EC60D3B036396FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -20,6 +21,15 @@ public class CaProcessResponseDTO extends BaseDTO{
     private List<CalineCaCo> calineCaCo;
     private List<CalineCls> calineCls;
     private Boolean isCreateApprovalGroup;
+    private List<GApprGroupsToLoginRel> loginIdList;
+
+    public List<GApprGroupsToLoginRel> getLoginIdList() {
+        return loginIdList;
+    }
+
+    public void setLoginIdList(List<GApprGroupsToLoginRel> loginIdList) {
+        this.loginIdList = loginIdList;
+    }
 
     public Correct getCaRecord() {
         return caRecord;

@@ -1,4 +1,4 @@
-// LINT_TAG 473C6ADD0220C4ADFB98FC8D410B0F513D841C85A0CA6D81B17B7DA5D25D6998
+// LINT_TAG 8D4C8ACEE13A8753DFFBC314B086CBFB950E96F1071D3C32EB9EB97C897C7BD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,9 +24,12 @@ import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -159,6 +162,28 @@ public class InterfaceService {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(businessUnit, serviceType);
+        response.setAgentInfoList(agentsInfo);
+        
+        return response;
+    }
+    
+    public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
+        return response;
+    }
+    
+    public AgentInfoListResponseDTO updateHostOrganizationForAgents(UpdateHostOrganizationRequestDTO request) throws SQLException, IOException {
+        AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
+        for(HostOrganizationMappingDTO agent: request.getAgentList()) {
+            interfaceDAO.updateAgentOptions(
+                    agent.getInterfaceOptionsPk(),
+                    agent.getInterfaceOptionsString(),
+                    dateUtils.getCurrentDBDate(),
+                    userInfo.getLoginId()
+            );
+        }
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(request.getBusinessUnit(), request.getServiceType());
         response.setAgentInfoList(agentsInfo);
         
         return response;

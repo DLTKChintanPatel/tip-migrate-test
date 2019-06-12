@@ -342,6 +342,8 @@ import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -3610,6 +3612,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RepairOrderCloseCheckResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWorkOrderRepairNumList", method = RequestMethod.PUT)
+    public WorkOrderRepairNumListResponseDTO getWorkOrderRepairNumList(@RequestBody WorkOrderRepairNumListRequestDTO request) {
+        WorkOrderRepairNumListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getWorkOrderRepairNumList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderRepairNumListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

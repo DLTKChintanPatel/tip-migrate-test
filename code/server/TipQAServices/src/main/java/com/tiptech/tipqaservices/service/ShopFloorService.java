@@ -1,4 +1,4 @@
-// LINT_TAG F565A662F1FCC19837B205A57DE81AE037105452A73145F198098BEAABA59B4E
+// LINT_TAG 5EE320BB3B73A66C2B51DDA84C556F735A188639CC574454E6901B19D276EAD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -766,6 +766,26 @@ public class ShopFloorService {
             }
         }
         }
+        
+        List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
+        
+        for (SnSpecInstructions temp : instructions) {
+            if (!StringHelper.isNullorEmpty(req.getWorkOrder())
+                    && (!StringHelper.isNullorEmpty(temp.getWorkOrder()))
+                    && (!req.getWorkOrder().equals(temp.getWorkOrder()))
+                    && (!"N/A".equals(temp.getWorkOrder()))) {
+                continue;
+            } else if (!StringHelper.isNullorEmpty(req.getRouteCode())
+                    && (!StringHelper.isNullorEmpty(temp.getRouteCode()))
+                    && !"N/A".equals(temp.getRouteCode())
+                    && (!req.getRouteCode().equals(temp.getRouteCode()))
+                    && !temp.getRouteCode().isEmpty()) {
+                continue;
+            }
+            filteredInstructions.add(temp);
+        }
+        
+        instructions = filteredInstructions;
 
         for ( SnSpecInstructions temp : instructions ) {
 
@@ -2719,6 +2739,7 @@ public class ShopFloorService {
                     respStep.setWorkOrder(operationStepDb.getWorkOrder());
                     respStep.setStepOrder(operationStepDb.getStepOrder());
                     respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    respStep.setRouteRev(operationStepDb.getRouteRev());
                     responseWoStep.add(respStep);
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
@@ -2736,6 +2757,7 @@ public class ShopFloorService {
                     respStep.setWorkOrder(operationStepDb.getWorkOrder());
                     respStep.setStepOrder(operationStepDb.getStepOrder());
                     respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    respStep.setRouteRev(operationStepDb.getRouteRev());
                     responseWoStep.add(respStep);
                 }
             }

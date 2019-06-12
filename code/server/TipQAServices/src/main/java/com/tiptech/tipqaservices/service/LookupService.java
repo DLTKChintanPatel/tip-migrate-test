@@ -1,4 +1,4 @@
-// LINT_TAG FC34B679F91610A3F0AFDA6027E295209D7A859E83D22EA221D1E9DD7993065
+// LINT_TAG 2E276407DB816E614B8E8484A30F6FEF9F366BE4DD4C9B2A3DFAD55F2A30ECF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -798,7 +798,13 @@ public class LookupService {
         FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GAltItem> altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
-        response.setAltItemList(altItemList);
+        List<GAltItem> newAltItemList = new ArrayList<>();
+        for(GAltItem altItem : altItemList) {
+            if(!exportLicenseSvc.exportRestricted(altItem.getPartNumber(), null, true)) {
+                newAltItemList.add(altItem);
+            }
+        }
+        response.setAltItemList(newAltItemList);
         return response;
     }
 

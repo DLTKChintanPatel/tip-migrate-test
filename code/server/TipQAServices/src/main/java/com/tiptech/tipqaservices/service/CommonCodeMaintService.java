@@ -426,6 +426,8 @@ import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
@@ -5347,7 +5349,10 @@ public class CommonCodeMaintService {
         } else {
             if(request.isIsNew()) {
                 request.getRepairOrderRecord().setRStatus("A");
+                request.getRepairOrderRecord().setDateCreated(dateUtils.getCurrentDBDate());
             }
+            request.getRepairOrderRecord().setDateModified(dateUtils.getCurrentDBDate());
+            request.getRepairOrderRecord().setWhoModified(userInfo.getLoginId());
             gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
             response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
@@ -5430,6 +5435,14 @@ public class CommonCodeMaintService {
     
     public GtTestStaionAuditTrailResponseDTO getGtTstStationAuditTrail(GtTestStationAuditRequestDTO request){
         GtTestStaionAuditTrailResponseDTO response = gtTstStationDAO.getGtTstStationAuditTrail(request.getBusinessUnit(), request.getToolNum());
+        return response;
+    }
+    
+    public WorkOrderRepairNumListResponseDTO getWorkOrderRepairNumList(WorkOrderRepairNumListRequestDTO req){
+        WorkOrderRepairNumListResponseDTO response = new WorkOrderRepairNumListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<GWorkOrders> woList = workOrderDAO.getGWorkOrderRepairNumList(req.getRepairNumber(), businessUnits);
+        response.setWorkOrderList(woList);
         return response;
     }
 }

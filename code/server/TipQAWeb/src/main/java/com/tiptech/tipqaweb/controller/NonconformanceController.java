@@ -1,4 +1,4 @@
-// LINT_TAG 66FDDBB18BA52278B10378C9E4480BFC810758325D11FB249E327AAB0CA185E4
+// LINT_TAG C678B20C113AE2864C8DE05DD1622BD6A50E5069486F8793E9CC410682FCE81E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,8 @@ import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import java.util.ArrayList;
 import java.util.List;
@@ -725,6 +727,7 @@ public class NonconformanceController {
         }
         return response;
     }
+    
     @Loggable
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
@@ -1778,4 +1781,37 @@ public class NonconformanceController {
         return response;        
     }
     
+    @RequestMapping(value = "nc/splitTraceable", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO splitTraceable(@RequestBody NonconformSplitTraceRequestDTO req) {
+        NonconformanceDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response =  nonconformanceService.splitTraceable(req);
+            }
+            
+        } catch (Exception e) {
+            response = new NonconformanceDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/splitLetter", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO splitLetter(@RequestBody NonconformSplitLetterRequestDTO req) {
+        NonconformanceDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response =  nonconformanceService.splitLetter(req);
+            }
+            
+        } catch (Exception e) {
+            response = new NonconformanceDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
 }

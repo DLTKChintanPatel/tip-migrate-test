@@ -1,0 +1,39 @@
+// LINT_TAG F2580F752E6354A747B19F68A9442E42A533C031E1726F3E9B0C1E81A9082D5
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
+public class ChangeAgentStatusRequestDTO extends BaseRequestDTO{
+    private long agentStatusPk;
+    private String status;
+
+    public ChangeAgentStatusRequestDTO() {
+    }
+
+    public long getAgentStatusPk() {
+        return agentStatusPk;
+    }
+
+    public void setAgentStatusPk(long agentStatusPk) {
+        this.agentStatusPk = agentStatusPk;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate();
+        if (this.getAgentStatusPk() == 0) {
+            String message = "Request expects a value for the following : \nReceived the values :\nAgent Status PK : " + getAgentStatusPk();
+            throw new IllegalArgumentException(message);
+        }
+
+        return result;
+    }
+}
