@@ -4809,7 +4809,7 @@ public class NonconformanceService {
         }
         if (req.isIsCreateApprovalGroup()) {
             for (NcAppr ncApproval : approvalList) {
-                if (ncApproval.getPresp().equals(req.getGroupId())) {
+                if (ncApproval.getPresp().equals(req.getGroupId()) && ncApproval.getRevision().equals(nonconform.getNcRev())) {
                     response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                     return response;
                 }
