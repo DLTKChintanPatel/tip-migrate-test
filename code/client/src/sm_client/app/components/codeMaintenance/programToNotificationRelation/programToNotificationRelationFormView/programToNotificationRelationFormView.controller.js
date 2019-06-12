@@ -1,4 +1,4 @@
-// LINT_TAG 10AAF02898A888CE5F7EB24D6ADA06D9B8F380C039F72CE4EB24B3532B1EF4FB
+// LINT_TAG 63BE4D3FC901603F8ED62B8839AFA979336673B5C3B797A1DE85DAD025AAC8BD
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -26,7 +26,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.programToNotificationRelationGridData = this.domain.programCodeNcrApprovalData;
         } else if (this.domain.selectedProgram) {
-           // this.loadProgramToNcrApprovalData();
+            // this.loadProgramToNcrApprovalData();
         }
 
         this.relationDataEdited = false;
@@ -39,7 +39,6 @@ class programToNotificationRelationFormViewController extends programToNotificat
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
 
         var self = this;
         $scope.$on('PROGRAM_CODE_CHANGED', function (event, arg) {
@@ -57,7 +56,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
             if (self.relationDataEdited) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                angular.element('#programToNotificationRelWarningModal').modal('show');
             }
         });
 
@@ -77,9 +76,9 @@ class programToNotificationRelationFormViewController extends programToNotificat
     }
 
     loadProgramToNcrApprovalData() {
-        let params={
-            programCode:this.domain.selectedProgram.programCode,
-            businessUnit: this.domain.selectedProgram.businessUnit
+        let params = {
+            "programCode":  this.domain.selectedProgram.programCode,
+            "businessUnit": this.domain.selectedProgram.businessUnit
         };
         return this.dataService.getProgramToNotificationList(params).then(data =>{
         //return this.dataService.getCommonRelationList(param).then(data => {
@@ -93,27 +92,24 @@ class programToNotificationRelationFormViewController extends programToNotificat
                 this.domain.selectedProgram.programCode = this.domain.selectedProgram.programCode;
                 this.domain.selectedProgram.programDesc = this.domain.selectedProgram.programDesc;
                 this.domain.selectedProgram.businessUnit = this.domain.selectedProgram.businessUnit;
-                let param={
-                    businessUnit:this.domain.selectedProgram.businessUnit
+                let param = {
+                    "businessUnit": this.domain.selectedProgram.businessUnit
                 };
                 return this.dataService.getLoginIdList(param).then(res=>{
-                    if(!data.data.message){
-                        for(var i=0;i<data.data.gtProgramToLoginList.length;i++)
-                        {
-                            for (var j=0;j<res.data.loginIdList.length;j++)
-                            {
-                                if(data.data.gtProgramToLoginList[i].loginid==res.data.loginIdList[j].loginId)
-                                {
+                    if (!data.data.message) {
+                        for (var i = 0;i < data.data.gtProgramToLoginList.length;i++) {
+                            for (var j = 0;j < res.data.loginIdList.length;j++) {
+                                if (data.data.gtProgramToLoginList[i].loginid == res.data.loginIdList[j].loginId) {
                                     //this.programToNotificationRelationGridData.push(res.data.loginIdList);
-                                    var alist=angular.merge(data.data.gtProgramToLoginList[i],res.data.loginIdList[j]);
+                                    var alist = angular.merge(data.data.gtProgramToLoginList[i], res.data.loginIdList[j]);
                                     this.programToNotificationRelationGridData.push(alist);
                                     //data.data.gtProgramToLoginList[i]=data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
                                     //this.programToNotificationRelationGridData = data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
-                                }        
+                                }
                             }
                         }
                     }
-                })
+                });
             }
         });
         //this.programToNotificationRelationGridData = angular.copy(this.domain.selectedProgram.gDepartmentToAprovalsList);
@@ -127,9 +123,12 @@ class programToNotificationRelationFormViewController extends programToNotificat
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            deptNumber: this.domain.selectedProgram.programCode
-        }
+            "origBusinessUnit": this.domain.selectedProgram.businessUnit,
+            "businessUnit":     this.domain.selectedProgram.businessUnit,
+            "programCode":      this.domain.selectedProgram.programCode,
+            "isNew":            true,
+            "loginid":          ""
+        };
         this.programToNotificationRelationGridData.push(params);
         this.selectedRelationIndex = this.programToNotificationRelationGridData.length - 1;
         this.selectedRelation = this.programToNotificationRelationGridData[this.selectedRelationIndex];
@@ -149,10 +148,10 @@ class programToNotificationRelationFormViewController extends programToNotificat
 
     deleteRelation() {
         let params = angular.copy(this.selectedRelation);
-        this.dataService.deleteGDeptToApprovalRecord(params).then(data => {
-            if (!data.data.success) {
+        this.dataService.deleteGtProgramToLoginRel(params).then(data => {
+            if (!data.data.success && data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                angular.element('#programToNotificationRelWarningModal').modal('show');
             } else {
                 this.programToNotificationRelationGridData.splice(this.selectedRelationIndex, 1);
                 if (this.programToNotificationRelationGridData.length > 0) {
@@ -173,8 +172,8 @@ class programToNotificationRelationFormViewController extends programToNotificat
     }
 
     saveLoginIdRelation() {
-        
-        this.saveProgramToNcrApprovalRel();
+        getGridInstance(this.gridListContainer).saveEditData();
+        this.saveProgramToNcrApprovalRel(this.programToNotificationRelationGridData);
     }
 
     saveProgramToNcrApprovalRel(resp) {
@@ -184,54 +183,52 @@ class programToNotificationRelationFormViewController extends programToNotificat
         //let param = angular.copy(this.domain.selectedProgram);
         // param.deptNumber = this.programToNotificationRelationGridData;
         //param.gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
-        let param={
-            programCode:this.domain.selectedProgram.programCode,
-            gtProgramToLoginRequest:angular.copy(resp)
+        let param = {
+            "programCode":             this.domain.selectedProgram.programCode,
+            "gtProgramToLoginRequest": angular.copy(resp),
+            "businessUnit":            this.domain.selectedProgram.businessUnit
         };
-        
-        return this.dataService.saveupdateProgramToNotification(param).then(data => {
+
+        return this.dataService.saveUpdateProgramToLoginRelList(param).then(data => {
             $log.info("saveDmCategoryData:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let params={
-                    programCode:this.domain.selectedProgram.programCode,
-                    businessUnit: this.domain.selectedProgram.businessUnit
-                };
-                return this.dataService.getProgramToNotificationList(params).then(data1=>{
-                    if (data1.data.message) {
-                        this.warningMessage = this.getVariMessage(data1.data.message);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let param1={
-                            businessUnit:this.domain.selectedProgram.businessUnit
-                        };
-                        return this.dataService.getLoginIdList(param1).then(res=>{
-                            if(!res.data.message){
-                                for(var i=0;i<data1.data.gtProgramToLoginList.length;i++)
-                                {
-                                    for (var j=0;j<res.data.loginIdList.length;j++)
-                                    {
-                                        if(data1.data.gtProgramToLoginList[i].loginid==res.data.loginIdList[j].loginId)
-                                        {
-                                            //this.programToNotificationRelationGridData.push(res.data.loginIdList);
-                                            var alist=angular.merge(data1.data.gtProgramToLoginList[i],res.data.loginIdList[j]);
-                                            this.programToNotificationRelationGridData.push(alist);
-                                            //data.data.gtProgramToLoginList[i]=data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
-                                            //this.programToNotificationRelationGridData = data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
-                                        }        
-                                    }
-                                }
-                            }
-                        })
-                    }
-                })
+                this.programToNotificationRelationGridData = data.data.gtProgramToLoginList;
+                // let params = {
+                //     "programCode":  this.domain.selectedProgram.programCode,
+                //     "businessUnit": this.domain.selectedProgram.businessUnit
+                // };
+                // return this.dataService.getProgramToNotificationList(params).then(data1=>{
+                //     if (data1.data.message) {
+                //         this.warningMessage = this.getVariMessage(data1.data.message);
+                //         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                //     } else {
+                //         let param1 = {
+                //             "businessUnit": this.domain.selectedProgram.businessUnit
+                //         };
+                //         return this.dataService.getLoginIdList(param1).then(res=>{
+                //             if (!res.data.message) {
+                //                 for (var i = 0;i < data1.data.gtProgramToLoginList.length;i++) {
+                //                     for (var j = 0;j < res.data.loginIdList.length;j++) {
+                //                         if (data1.data.gtProgramToLoginList[i].loginid == res.data.loginIdList[j].loginId) {
+                //                             //this.programToNotificationRelationGridData.push(res.data.loginIdList);
+                //                             var alist = angular.merge(data1.data.gtProgramToLoginList[i], res.data.loginIdList[j]);
+                //                             this.programToNotificationRelationGridData.push(alist);
+                //                             //data.data.gtProgramToLoginList[i]=data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
+                //                             //this.programToNotificationRelationGridData = data.data.gtProgramToLoginList[i].concat(res.data.loginIdList[j]);
+                //                         }
+                //                     }
+                //                 }
+                //             }
+                //         });
+                //     }
+                // });
                 // DDD 1/25/19: Lint says unreachble code hence commented
                 // this.domain.programCodeList[this.selectedProgramIndex].gDepartmentToAprovalsList = this.programToNotificationRelationGridData;
             }
         });
-       
     }
 
     rowCancelChanges() {
@@ -264,7 +261,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -291,7 +288,6 @@ class programToNotificationRelationFormViewController extends programToNotificat
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -300,10 +296,10 @@ class programToNotificationRelationFormViewController extends programToNotificat
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != self.userData.businessUnit) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("approvalGroup", "allowEditing", false);
+                e.component.columnOption("loginid", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("approvalGroup", "allowEditing", true);
+                e.component.columnOption("loginid", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
                 self.newRec = self.programToNotificationRelationGridData.indexOf(e.data);
@@ -312,8 +308,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -332,21 +327,21 @@ class programToNotificationRelationFormViewController extends programToNotificat
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'approvalGroup') {
+                if (col.dataField === 'loginid') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.approvalGroup) {
-                            container.append(`${options.data.approvalGroup} `);
+                        if (options.data.loginid) {
+                            container.append(`${options.data.loginid} `);
                         } else {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" style="padding:5px 5px; cursor: pointer " ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
                         },
                     ];
                 }
@@ -356,27 +351,25 @@ class programToNotificationRelationFormViewController extends programToNotificat
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "approvalGroup") {
+            if (e.dataField == "loginid") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.approvalGroup = args.value;
+                    e.row.data.loginid = args.value;
                     self.relationDataEdited = true;
                 };
             }
         };
-
 
         return gridConfig;
     }
 
     //Find Form Start
     openGridloginIdFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        this.selectedRelationIndex = index;
         this.gridDataCopyBeforeInserting = angular.copy(this.programToNotificationRelationGridData);
         this.oldRecord = this.LocationGridkey;
-
 
         this.multiSelectLoginIdFindForm = false;
         angular.element('#loginIdQuery').modal('show');
@@ -387,7 +380,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         angular.element('#loginIdQuery').modal('show');
 
         this.multiSelectLoginIdFindForm = true;
-        openLoginIdFindForm(this, true,true);
+        openLoginIdFindForm(this, true, true);
     }
 
     loginIdFindFormGridClickOK(data) {
@@ -397,7 +390,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         } else {
             let exist = false;
             for (let j = 0; j < this.programToNotificationRelationGridData.length; j++) {
-                if (data[0].loginId === this.programToNotificationRelationGridData[j].approvalGroup) {
+                if (data[0].loginId === this.programToNotificationRelationGridData[j].loginid) {
                     exist = true;
                     break;
                 } else {
@@ -405,17 +398,17 @@ class programToNotificationRelationFormViewController extends programToNotificat
                 }
             }
             if (!exist) {
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].approvalGroup = data[0].loginId;
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].deptNumber = this.domain.selectedProgram.deptNumber;
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].notification = "T";
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].approvals = "T";
-                this.programToNotificationRelationGridData[this.selectedRelationIndex].asmntOrder = 0;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].loginid = data[0].loginId;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].businessUnit = this.domain.selectedProgram.businessUnit;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].programCode = this.domain.selectedProgram.programCode;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].origBusinessUnit =  data[0].businessUnit;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].firstname =  data[0].firstName;
+                this.programToNotificationRelationGridData[this.selectedRelationIndex].lastname =  data[0].lastName;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;
             } else {
-                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST;
+                angular.element('#programToNotificationRelWarningModal').modal('show');
             }
         }
     }
@@ -425,7 +418,7 @@ class programToNotificationRelationFormViewController extends programToNotificat
         let exist = false;
         for (let i = 0; i < data.length; i++) {
             for (let j = 0; j < this.programToNotificationRelationGridData.length; j++) {
-                if (data[i].loginId === this.programToNotificationRelationGridData[j].approvalGroup) {
+                if (data[i].loginId === this.programToNotificationRelationGridData[j].loginid) {
                     exist = true;
                     break;
                 } else {
@@ -434,8 +427,8 @@ class programToNotificationRelationFormViewController extends programToNotificat
                 }
             }
             if (exist) {
-                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST
-                angular.element('#programToNcrApprovalRelWarningModal').modal('show');
+                this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST;
+                angular.element('#programToNotificationRelWarningModal').modal('show');
             }
 
             if (!exist) {
@@ -444,17 +437,14 @@ class programToNotificationRelationFormViewController extends programToNotificat
                 this.newRec = this.selectedRelationIndex;
                 // let param  = angular.copy(this.domain.selectedProgram);
                 let param = {
-                    //approvalGroup: data[i].loginId,
-                    //approvals: "T",
-                   // asmntOrder: 0,
-                   loginid:data[i].loginId,
-                   //businessUnit: this.userData.businessUnit,
-                   businessUnit: this.userData.businessUnit,
-                   origBusinessUnit: data[i].businessUnit,
-                   isNew:true
-                    //deptNumber: this.domain.selectedProgram.deptNumber,
-                    //notification: "T",
-                }
+                    "loginid":          data[i].loginId,
+                    "lastname":         data[i].lastName,
+                    "firstname":        data[i].firstName,
+                    "programCode":      this.domain.selectedProgram.programCode,
+                    "businessUnit":     this.domain.selectedProgram.businessUnit,
+                    "origBusinessUnit": data[i].businessUnit,
+                    "isNew":            true
+                };
                 dataToSave.push(param);
                 this.programToNotificationRelationGridData.push(param);
             }
@@ -472,7 +462,6 @@ class programToNotificationRelationFormViewController extends programToNotificat
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
 }
 
 export default programToNotificationRelationFormViewController;

@@ -1,4 +1,4 @@
-// LINT_TAG 9A45172670E89C30596EC4C17BA8996C16DAFAEB7CA85DC4F627FB8E21BFA443
+// LINT_TAG 4C923FBFDA9F16F4754F272133C5E2DDF4E9B2606A4E88D59889D4AF81ECE459
 'use strict';
 import $log from 'hlog';
 import StockRoomLocationController from '../stockRoomLocation.controller';
@@ -107,7 +107,7 @@ class StockRoomLocationListController extends StockRoomLocationController {
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang.TOOL_TYPE
+                "caption":   lang.ASSET_TYPE
 
             },
             {

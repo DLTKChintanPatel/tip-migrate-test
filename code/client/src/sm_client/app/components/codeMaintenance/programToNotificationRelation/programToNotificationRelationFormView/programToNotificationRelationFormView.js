@@ -1,4 +1,4 @@
-// LINT_TAG 2429C84CE523A8DB0552EA80C58EF9B0F6DBDBACC5DFDE1F45E88D62F909B9A4
+// LINT_TAG 16D7DBB35F9EC47AF7BE1AA4DCA2645FCE824035D6D42D38E05D437F2E016F2E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,11 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import programToNotificationRelationFormViewComponent from './programToNotificationRelationFormView.component';
 import programToNotificationRelationFormViewService from './programToNotificationRelationFormView.svc';
-import Loginidfindform from '../../../common/loginIdFindForm/loginIdFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 
 let programtonotificationrelationformview = angular.module( 'programtonotificationrelationformview', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    loginIdFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

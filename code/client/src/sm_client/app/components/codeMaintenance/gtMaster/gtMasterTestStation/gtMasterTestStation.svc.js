@@ -1,9 +1,14 @@
-// LINT_TAG 7F086424A743B53FF4D783A8CB05AFA12D7F665EB4E6C66FA50C49D34097484B
+// LINT_TAG C1D26F2B64AD21DDBFC3C707E0B450D95114B2B7D20C8117EE93C20E0A02B96C
 'use strict';
 class gtMasterTestStationService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
+
+    getTestStationAuditTrail(params) {
+        return this.dataService.getTestStationAuditTrail(params).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new gtMasterTestStationService( dataService );
     }

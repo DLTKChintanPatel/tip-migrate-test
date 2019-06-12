@@ -1,4 +1,4 @@
-// LINT_TAG 2EE3696AF7494C5F64A78CFAE16B4C84EA862CF68EDB2F4350FB0BF54C0FDEC0
+// LINT_TAG 15B2DCAF3DEFC655D6A482EC439697965DA4664CBBBC590A0162EB394270B11D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4835,6 +4835,18 @@ class DataService {
         return this.doPut('cm/getProgramCodeList', params);
     }
 
+    getProgramToLoginRelList(params) {
+        return this.doPut('cm/getProgramToLogin', params);
+    }
+
+    saveUpdateProgramToLoginRelList(params) {
+        return this.doPut('cm/saveorUpdateProgramToLoginRelation', params);
+    }
+
+    deleteGtProgramToLoginRel(params) {
+        return this.doPut('cm/deleteGtProgramToLoginRel', params);
+    }
+
     saveUpdateProcessCode(params) {
         return this.doPut('cm/updateSaveProcessCode', params);
     }
@@ -6025,6 +6037,10 @@ class DataService {
 
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    getTestStationAuditTrail(params) {
+        return this.doPut('gt/getTestStationAuditTrail', params);
     }
 
     saveAndUpdareGtStdUsed(params) {
