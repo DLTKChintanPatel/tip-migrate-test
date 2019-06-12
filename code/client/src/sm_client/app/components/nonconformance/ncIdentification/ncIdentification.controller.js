@@ -1,4 +1,4 @@
-// LINT_TAG 8446626AD5B9D3EA4DCF9BC77C85FA07CC358D7F2B9EBF2BB0F59F96644D45F6
+// LINT_TAG 7D343B23E2AA1D3915CC8330198A4ACA61E18A0628E9D548340B445DE7E491F5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -25,8 +25,8 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain) {
-        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService) {
+        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;

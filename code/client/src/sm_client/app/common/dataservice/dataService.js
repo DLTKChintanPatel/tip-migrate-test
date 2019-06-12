@@ -1,4 +1,4 @@
-// LINT_TAG 15B2DCAF3DEFC655D6A482EC439697965DA4664CBBBC590A0162EB394270B11D
+// LINT_TAG 4F6FBEEEEF2D073BA3D0287AAED748E4B19E38E467B8C2719991DDE98F74E6B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5222,6 +5222,10 @@ class DataService {
         return this.doPut("cm/getRepairOrderList", params);
     }
 
+    getWorkOrderRepairNumList(params) {
+        return this.doPut("cm/getWorkOrderRepairNumList", params);
+    }
+
     getRiCriteriaList(params) {
         return this.doPut("ri/getRiCriteriaList", params);
     }
@@ -7474,6 +7478,14 @@ class DataService {
 
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
+    }
+
+    changeAgentStatus(params) {
+        return this.doPut("interface/changeAgentStatus", params);
+    }
+
+    updateHostOrganizationForAgents(params) {
+        return this.doPut("interface/updateHostOrganizationForAgents", params);
     }
 
     static factory($q, $http, restService) {

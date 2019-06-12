@@ -1,4 +1,4 @@
-// LINT_TAG BD3C70333BD3C6B4BD6A8C2EC256C3CB424331804B7EA7945E7DA5E83D859ECB
+// LINT_TAG 949BA4DC17C655DB8B2BFADE5CDA3BB4FC6EFA614ABB82B1905524BD95FFF83
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -110,6 +110,7 @@ class IpInspectInspectController extends IpInspectController {
         this.ipFaiDetailGridData = [];
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
+        this.setMeasurementFailed();
         this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
     }
 
@@ -1678,6 +1679,18 @@ class IpInspectInspectController extends IpInspectController {
         }
     }
 
+    setMeasurementFailed() {
+        for (let row of this.ipInspectInspectionGridData) {
+            if (row.measurementType == "V") {
+                if (row.measure != null && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType)) {
+                    row.isMeasurementFailed = false;
+                } else if (row.measure != null) {
+                    row.isMeasurementFailed = true;
+                }
+            }
+        }
+    }
+
     calculatePassFailQty(data) {
         //Variable Actual
         if (data.measurementType == "V") {
@@ -1692,13 +1705,16 @@ class IpInspectInspectController extends IpInspectController {
                 if (dupRows.length == data.sampleSize) {
                     let multiComplete = 0;
                     let multiFailed = 0;
+                    if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                        data.isMeasurementFailed = false;
+                    } else if (data.measure != null) {
+                        data.isMeasurementFailed = true;
+                    }
                     for (let j = 0; j < dupRows.length; j++) {
                         if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             multiComplete++;
-                            data.isMeasurementFailed = false;
                         } else if (dupRows[j].measure != null) {
                             multiFailed++;
-                            data.isMeasurementFailed = true;
                         }
                     }
                     data.passQty = multiComplete;
@@ -1710,13 +1726,16 @@ class IpInspectInspectController extends IpInspectController {
                             totalDone++;
                         }
                     }
+                    if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                        data.isMeasurementFailed = false;
+                    } else if (data.measure != null) {
+                        data.isMeasurementFailed = true;
+                    }
                     if (totalDone < 2) {
                         if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
                             data.passQty++;
-                            data.isMeasurementFailed = false;
                         } else if (data.measure != null) {
                             data.failQty++;
-                            data.isMeasurementFailed = true;
                         }
                     }
                 }
@@ -1924,13 +1943,13 @@ class IpInspectInspectController extends IpInspectController {
             case "B":
             case "U":
             case "M": // Strict
-                measurementPass = ((specMin <= measure) && (measure <= specMax)) || (measure == target);
+                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
                 break;
             case "N": //Min only
-                measurementPass = (measure >= specMin) || (measure == target);
+                measurementPass = (measure >= specMin); // || (measure == target);
                 break;
             case "X": //Max only
-                measurementPass = (measure <= specMax) || (measure == target);
+                measurementPass = (measure <= specMax); // || (measure == target);
                 break;
             case "T":
             case "D":

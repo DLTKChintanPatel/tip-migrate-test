@@ -1,4 +1,4 @@
-// LINT_TAG CF4258229EB42AA2E4A773427FC98CCC6E539061F35EE9238BAEF40C69C41C73
+// LINT_TAG 8B3680174D394D392144D50AF1D40DD0F1067EC244F990610EBF07502A93F390
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -165,6 +165,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.setEditingStatus();
         }
         this.domain.RICriteriaListData = this.domain.RICriteriaListData ? this.domain.RICriteriaListData : [];
+        this.setMeasurementFailed();
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.RICriteriaListData.slice(),
             "paginate": false
@@ -215,6 +216,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
                 this.domain.RICriteriaListData = angular.copy(this.domain.actualCriteriaGridData);
                 this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
+                this.setMeasurementFailed();
                 this.mapSource = new DevExpress.data.DataSource({
                     "store":    this.domain.RICriteriaListData.slice(),
                     "paginate": false
@@ -2117,6 +2119,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
+    setMeasurementFailed() {
+        for (let row of this.domain.RICriteriaListData) {
+            if (row.measurementType == "V") {
+                if (row.measure !== null && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType)) {
+                    row.isMeasurementFailed = false;
+                } else if (row.measure !== null) {
+                    row.isMeasurementFailed = true;
+                }
+            }
+        }
+    }
+
     calculatePassFailQty(data) {
         //Variable Actual
         if (data.measurementType == "V") {
@@ -2131,13 +2145,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (dupRows.length == data.sampleSize) {
                     let multiComplete = 0;
                     let multiFailed = 0;
+                    if (row.measure !== null && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType)) {
+                        data.isMeasurementFailed = false;
+                    } else if (row.measure !== null) {
+                        data.isMeasurementFailed = true;
+                    }
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
+                        if (dupRows[j].measure !== null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             multiComplete++;
-                            data.isMeasurementFailed = false;
-                        } else if (dupRows[j].measure != null) {
+                        } else if (dupRows[j].measure !== null) {
                             multiFailed++;
-                            data.isMeasurementFailed = true;
                         }
                     }
                     data.passQty = multiComplete;
@@ -2145,26 +2162,29 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else { //multiple rows per piece
                     let totalDone = 0;
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[j].serialNumber == data.serialNumber && dupRows[j].piece == data.piece && dupRows[j].measure != null) {
+                        if (dupRows[j].serialNumber == data.serialNumber && dupRows[j].piece == data.piece && dupRows[j].measure !== null) {
                             totalDone++;
                         }
                     }
+                    if (data.measure !== null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                        data.isMeasurementFailed = false;
+                    } else if (data.measure !== null) {
+                        data.isMeasurementFailed = true;
+                    }
                     if (totalDone < 2) {
-                        if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                        if (data.measure !== null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
                             data.passQty++;
-                            data.isMeasurementFailed = false;
-                        } else if (data.measure != null) {
+                        } else if (data.measure !== null) {
                             data.failQty++;
-                            data.isMeasurementFailed = true;
                         }
                     }
                 }
             } else { //one row per criteria
-                if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
+                if (data.measure !== null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
                     data.passQty = data.sampleSize;
                     data.failQty = 0;
                     data.isMeasurementFailed = false;
-                } else if (data.measure != null) {
+                } else if (data.measure !== null) {
                     data.passQty = 0;
                     data.failQty = data.sampleSize;
                     data.isMeasurementFailed = true;
@@ -2197,7 +2217,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else { //multiple rows per piece
                     let totalDone = 0;
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[j].serialNumber == data.serialNumber && dupRows[j].piece == data.piece && dupRows[j].attribute != null) {
+                        if (dupRows[j].serialNumber == data.serialNumber && dupRows[j].piece == data.piece && dupRows[j].attribute !== null) {
                             totalDone++;
                         }
                     }
@@ -2238,13 +2258,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             case "B":
             case "U":
             case "M": // Strict
-                measurementPass = ((specMin <= measure) && (measure <= specMax)) || (measure == target);
+                measurementPass = ((specMin <= measure) && (measure <= specMax)); // || (measure == target);
                 break;
             case "N": //Min only
-                measurementPass = (measure >= specMin) || (measure == target);
+                measurementPass = (measure >= specMin); // || (measure == target);
                 break;
             case "X": //Max only
-                measurementPass = (measure <= specMax) || (measure == target);
+                measurementPass = (measure <= specMax); // || (measure == target);
                 break;
             case "T":
             case "D":

@@ -1,4 +1,4 @@
-// LINT_TAG EABA53F7041315CFDE1DB7CB75D03B3381C84C84BEFC1DB0D3721CF0B841CC7E
+// LINT_TAG 7D67438959F9DE22E4EB090DF08EA6AB9D8BC5B9E6CF55559F81858A3F69F120
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -8,7 +8,6 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
-
 
 class ChEvaluationController extends ComplaintHandlingController {
     constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
@@ -108,7 +107,6 @@ class ChEvaluationController extends ComplaintHandlingController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
-        
         $scope.$on( 'CH_MODIFY_KEY_DATA_UPDATED', () => {
             this.getAllocatedBasedOnLetterForEvaluation();
         } );
@@ -116,7 +114,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         $scope.$on( 'CH_RECORD_SAVE', () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
             // this.validateChEvaluationData().then( () => {   //Uncommented in current commit
-                this.saveData();
+            this.saveData();
             // }, () => {
             // } );
         } );
@@ -133,13 +131,13 @@ class ChEvaluationController extends ComplaintHandlingController {
         };
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("CHEvaluationParentId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CHEvaluationParentId", displayAdminPane);
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         });
-        if( self.vari ) {
+        if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
 
@@ -170,14 +168,14 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.chType = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChType();
         this.chPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
-        if(this.chData && this.chData.chEvaluation){
+        if (this.chData && this.chData.chEvaluation) {
             for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
                 // this.oldCaValues.set( i, this.chData.chEvaluation[i].canumber );
                 this.chData.chEvaluation[i].isTextRevised = 'F';
                 this.chData.chEvaluation[i].isAttachmentRevised = 'F';
             }
         }
-        
+
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -215,24 +213,24 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.sortableOptionsCHDrawer = {
             "connectWith": '#CHEvaluationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
+            "helper":      'clone',
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHEvaluationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive":        () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
-                if( this.receiving ) {
+                if ( this.receiving ) {
                     this.generalView.map( function ( i ) {
-                        if( i.validationType == 'D' ) {
+                        if ( i.validationType == 'D' ) {
                             i.validationType = 'O';
                             self.updateChType( self );
                         }
                         return i.id;
-                    } )
+                    } );
                     this.receiving = false;
                 }
             }
@@ -240,19 +238,19 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.sortableOptionsStandardView = {
             "connectWith": '#CHEvaluationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive":        () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
-                if( this.receiving ) {
+                if ( this.receiving ) {
                     this.standardView.map( function ( i ) {
-                        if( i.validationType == 'D' ) {
+                        if ( i.validationType == 'D' ) {
                             i.validationType = 'O';
                             self.updateChType( self );
                         }
                         return i.id;
-                    } )
+                    } );
                     this.receiving = false;
                 }
             }
@@ -260,19 +258,19 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.sortableOptionsCommentView = {
             "connectWith": '#CHEvaluationParentId .tipitem',
             'ui-floating': true,
-            "helper": 'clone',
-            "receive":        () => {
+            "helper":      'clone',
+            "receive":     () => {
                 this.receiving = true;
             },
             "update": () => {
-                if( this.receiving ) {
+                if ( this.receiving ) {
                     this.commentView.map( function ( i ) {
-                        if( i.validationType == 'D' ) {
+                        if ( i.validationType == 'D' ) {
                             i.validationType = 'O';
                             self.updateChType( self );
                         }
                         return i.id;
-                    } )
+                    } );
                     this.receiving = false;
                 }
             }
@@ -360,180 +358,180 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "bindValue":      "letterHighest",
             },
             {
-                "id":             "lineQty",
-                "elementType":    "number",
-                "displayLabelID": "QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "chEvaluation",
-                "bindValue":      "lineQty",
-                "drawRedBorder":  false,
-                "numMinValue": 0,
-                "ngBlurEventName": "limitByCHQty",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": true,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "lineQty",
+                "elementType":             "number",
+                "displayLabelID":          "QUANTITY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "chEvaluation",
+                "bindValue":               "lineQty",
+                "drawRedBorder":           false,
+                "numMinValue":             0,
+                "ngBlurEventName":         "limitByCHQty",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
-        ]
+        ];
 
         this.standardView = [
             {
-                "id": "complaintValid",
-                "elementType": "checkbox",
-                "displayLabelID": "COMPLAINT_VERIFIED",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "chEvaluation",
-                "bindValue": "complaintValid",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "complaintValid",
+                "elementType":             "checkbox",
+                "displayLabelID":          "COMPLAINT_VERIFIED",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "bindValue":               "complaintValid",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id": "dateActualReturn",
-                "elementType": "date",
-                "displayLabelID": "DATE_OF_ACTUAL_RETURN",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
-                "dataSourceName": "chEvaluation",
-                "bindValue": "dateActualReturn",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "dateActualReturn",
+                "elementType":             "date",
+                "displayLabelID":          "DATE_OF_ACTUAL_RETURN",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "bindValue":               "dateActualReturn",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
             {
-                "id":                "complaintCode",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "COMPLAINT_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "chEvaluation",
-                "dropdownselection": "complaintCodeList",
-                "bindValue":         "complaintCode",
-                "codePropertyName":  "complaintCode",
-                "descriptionPropertyName":  "complaintDesc",
-                "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false,
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": true,
-                "isNullIconVisible": true,
+                "id":                      "complaintCode",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "COMPLAINT_CODE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "dropdownselection":       "complaintCodeList",
+                "bindValue":               "complaintCode",
+                "codePropertyName":        "complaintCode",
+                "descriptionPropertyName": "complaintDesc",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
                 "isValidationIconVisible": true
-            },  
+            },
             {
-                "id":                "costWorkType",
-                "elementType":       "codeWithDescription",
-                "displayLabelID":    "COST_WORK_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSourceName":    "chEvaluation",
-                "dropdownselection": "costWorkTypeList",
-                "bindValue":         "costWorkType",
-                "codePropertyName":  "costWorkType",
-                "descriptionPropertyName":  "costWorkTypeDesc",
-                "ngChangeEventName": "dataModified",
-                "drawRedBorder":     false,
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": true,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
+                "id":                      "costWorkType",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "COST_WORK_TYPE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "dropdownselection":       "costWorkTypeList",
+                "bindValue":               "costWorkType",
+                "codePropertyName":        "costWorkType",
+                "descriptionPropertyName": "costWorkTypeDesc",
+                "ngChangeEventName":       "dataModified",
+                "drawRedBorder":           false,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
                 "isValidationIconVisible": false
-            },  
+            },
             {
-                "id": "returnAuthNumber",
-                "elementType": "input",
-                "displayLabelID": "RMA_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
+                "id":                      "returnAuthNumber",
+                "elementType":             "input",
+                "displayLabelID":          "RMA_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "bindValue":               "returnAuthNumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "rplSalesOrderNumber",
+                "elementType":             "input",
+                "displayLabelID":          "REPLACEMENT_SALES_ORDER_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "bindValue":               "rplSalesOrderNumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "defectCode",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "DEFECT_CODE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "chEvaluation",
+                "bindValue":               "defectCode",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openDefectFindFindForm",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":             "casn",
+                "elementType":    "input",
+                "displayLabelID": "CANUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
-                "bindValue": "returnAuthNumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": true,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "bindValue":      "casn"
             },
             {
-                "id": "rplSalesOrderNumber",
-                "elementType": "input",
-                "displayLabelID": "REPLACEMENT_SALES_ORDER_NUMBER",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
+                "id":             "caStatus",
+                "elementType":    "input",
+                "displayLabelID": "CA_STATUS",
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
-                "bindValue": "rplSalesOrderNumber",
-                "ngChangeEventName": "dataModified",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": false,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "bindValue":      "caStatus"
             },
             {
-                "id": "defectCode",
-                "elementType": "searchableinput",
-                "displayLabelID": "DEFECT_CODE",
-                "isVisible": true,
-                "drawRedBorder": false,
-                "isReadOnly": false,
+                "id":             "ncsn",
+                "elementType":    "input",
+                "displayLabelID": "NCNUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "chEvaluation",
-                "bindValue": "defectCode",
-                "ngChangeEventName": "dataModified",
-                "ngClickEventName": "openDefectFindFindForm",
-                "isLockIconVisible": false,
-                "isRequiredIconVisible": true,
-                "isLookupIconVisible": false,
-                "isNullIconVisible": false,
-                "isValidationIconVisible": false
+                "bindValue":      "ncsn"
             },
             {
-                "id":                "casn",
-                "elementType":       "input",
-                "displayLabelID":    "CANUMBER",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "chEvaluation",
-                "bindValue":         "casn"
-            },
-            {
-                "id":                "caStatus",
-                "elementType":       "input",
-                "displayLabelID":    "CA_STATUS",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "chEvaluation",
-                "bindValue":         "caStatus"
-            },
-            {
-                "id":                "ncsn",
-                "elementType":       "input",
-                "displayLabelID":    "NCNUMBER",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "chEvaluation",
-                "bindValue":         "ncsn"
-            },
-            {
-                "id":                "ncStatus",
-                "elementType":       "input",
-                "displayLabelID":    "NC_STATUS",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "chEvaluation",
-                "bindValue":         "ncStatus"
+                "id":             "ncStatus",
+                "elementType":    "input",
+                "displayLabelID": "NC_STATUS",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "chEvaluation",
+                "bindValue":      "ncStatus"
             }
         ];
 
@@ -551,12 +549,11 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "attachmentSettingsName":  "commentAttachSettings",
                 "attachmentSaveEventName": "saveCommentAttachments",
                 "ngChangeEventName":       "updateCommentsText",
-                "zoomMemoEventName":        "openZoomMemoForm",
+                "zoomMemoEventName":       "openZoomMemoForm",
                 "drawRedBorder":           false
             },
         ];
     }
-
 
     loadCHEvaluationData () {
         this.bindDataToScreen();
@@ -602,14 +599,14 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].validationType = validateValue;
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for(let i = 0; i < this.CHDrawerView.length; i++) {
+            for (let i = 0; i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -617,14 +614,20 @@ class ChEvaluationController extends ComplaintHandlingController {
                     this.lookUpUIElementById[element].isVisible = true;
                 }
             }
-            if( !alreadyHidden ) {
+            if ( !alreadyHidden ) {
                 //Field is on screen, then move field to side drawer
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter(function(el) { return el.id != element; });
-                this.standardView = this.standardView.filter(function(el) { return el.id != element; });
-                this.commentView = this.commentView.filter(function(el) { return el.id != element; });
+                this.generalView = this.generalView.filter(function(el) {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter(function(el) {
+                    return el.id != element;
+                });
+                this.commentView = this.commentView.filter(function(el) {
+                    return el.id != element;
+                });
                 this.CHDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -637,12 +640,12 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.setElementState("costWorkType", "F", "O", this.chType.forceCostWorkType);
             this.setElementState("defectCode", "F", "O", this.chType.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
-            if( this.chRecord ) {
+            if ( this.chRecord ) {
                 this.isChNonTraceable = this.chRecord.chSerials == 'F';
-                let ncFieldsVisible = this.isChNonTraceable? "O" : "D";
+                let ncFieldsVisible = this.isChNonTraceable ? "O" : "D";
                 this.setElementState("ncsn", "T", ncFieldsVisible, "F");
                 this.setElementState("ncStatus", "T", ncFieldsVisible, "F");
-           }
+            }
         } else {
             setTimeout(() => this.enableDisableFields());
         }
@@ -899,13 +902,12 @@ class ChEvaluationController extends ComplaintHandlingController {
             }
 
             this.validateChEvaluationRequired( index + 1, deferred );
-
         } else {
             // let previousLetter = angular.copy(this.chEvaluation.chLetter);
             this.scope.currentNumber = this.origIdx;
             this.chEvaluation = this.getChEvaluation( this.scope.currentNumber );
             // if( previousLetter != this.chEvaluation.chLetter ) {
-                this.loadCustomElementsData(this.chEvaluation.chLetter);
+            this.loadCustomElementsData(this.chEvaluation.chLetter);
             // }
             // this.checkModifyChEvaluation();   ////TODO
             this.updateViews();
@@ -961,7 +963,7 @@ class ChEvaluationController extends ComplaintHandlingController {
             }
 
             let params = {
-                "chEvaluation":   chEvaluationList,
+                "chEvaluation": chEvaluationList,
                 "chsn":         this.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
@@ -1042,7 +1044,11 @@ class ChEvaluationController extends ComplaintHandlingController {
                         self.chEvaluationService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    self.warningMessage = result.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
@@ -1091,9 +1097,9 @@ class ChEvaluationController extends ComplaintHandlingController {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.handleValidationErrors(data.message);
                 } else {
-                    if(data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"){
-                        this.chScope.$emit("SET_WARNING_MESS",this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
-                        angular.element('#warningMess').modal('show'); 
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        this.chScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
@@ -1151,10 +1157,10 @@ class ChEvaluationController extends ComplaintHandlingController {
             let str = "";
             let errorMsg = "";
             let letterHavingError = null;
-            for(let i=0; i<errors.length; i++){
+            for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     this.validData = false;
-                    
+
                     this.lookUpUIElementById[errors[i].fieldName].drawRedBorder = true;
                     str = this.vari[0].ENTER_VALID_VARIABLE;
                     errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById[errors[i].fieldName].displayLabelID]) + '\n';
@@ -1163,7 +1169,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                         letterHavingError = errors[i].letter;
                     }
                 } else {
-                    this.savedDataWarningMsgs.push({"fieldName" : errors[i].fieldName, "letter": errors[i].letter});
+                    this.savedDataWarningMsgs.push({ "fieldName": errors[i].fieldName, "letter": errors[i].letter });
                 }
             }
 
@@ -1237,12 +1243,12 @@ class ChEvaluationController extends ComplaintHandlingController {
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             //this.validateChEvaluationData( () => {
-                this.saveData().then( () => {
-                    this.chEvaluation = this.getChEvaluation( index );
-                    this.loadCustomElementsData(this.chEvaluation.chLetter);
-                    // this.checkModifyChEvaluation();    //TODO - Need to implement
-                    this.getAllocatedBasedOnLetterForEvaluation();
-                } );
+            this.saveData().then( () => {
+                this.chEvaluation = this.getChEvaluation( index );
+                this.loadCustomElementsData(this.chEvaluation.chLetter);
+                // this.checkModifyChEvaluation();    //TODO - Need to implement
+                this.getAllocatedBasedOnLetterForEvaluation();
+            } );
             // }, () => {
             // } );
         }
@@ -1293,17 +1299,17 @@ class ChEvaluationController extends ComplaintHandlingController {
         // this.checkModifyChEvaluation();    //TODO - Need to implement
         this.updateViews();
     }
-    
+
     checkModifyChEvaluation() {
         if (this.chEvaluation) {
             this.hasDependency = true;
             this.enableDisableFields();
             let params = {
-                chsn: this.chRecord.chsn,
-                businessUnit: this.chRecord.businessUnit,
-                chLetter: this.chEvaluation.chLetter
+                "chsn":         this.chRecord.chsn,
+                "businessUnit": this.chRecord.businessUnit,
+                "chLetter":     this.chEvaluation.chLetter
             };
-        this.chEvaluationService.checkModifyChEvaluation(params).then(data => {
+            this.chEvaluationService.checkModifyChEvaluation(params).then(data => {
                 this.hasDependency = !data.modifiable;
                 this.enableDisableFields();
             });
@@ -1358,7 +1364,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.formatDate();
         this.populateCodes();
         this.commentAttachSettings.attachmentGrp = this.chEvaluation.attachmentGrp;
-        if(!this.isNullOrEmpty(this.chEvaluation)) {
+        if (!this.isNullOrEmpty(this.chEvaluation)) {
             this.getCaDetails();
         }
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
@@ -1369,7 +1375,7 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        if(this.chEvaluation && this.chEvaluation) {
+        if (this.chEvaluation && this.chEvaluation) {
             this.chEvaluation.dateActualReturn = this.chEvaluation.dateActualReturn ? this.frmtDateToDate(this.chEvaluation.dateActualReturn) : null;
         }
     }
@@ -1428,7 +1434,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                         this.chData.chEvaluation[lineIndex].commentsText = this.chRecord.chSummary;
                         this.chData.chEvaluation[lineIndex].isTextRevised = 'T';
                     }
-                }else{
+                } else {
                     this.chData.chEvaluation[lineIndex].commentsText = '';
                 }
                 deferred.resolve( [] );
@@ -1453,7 +1459,6 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.dataModified();
     }
 
-
     resetMemoTextFlags () {
         if ( this.chData.chEvaluation ) {
             for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
@@ -1474,8 +1479,8 @@ class ChEvaluationController extends ComplaintHandlingController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
-        if(this.isStatusViewOnly) {
-            if(this.chRecord && this.chRecord.chsn > 0) {
+        if (this.isStatusViewOnly) {
+            if (this.chRecord && this.chRecord.chsn > 0) {
                 super.unlockCh(this.chRecord.chsn);
             }
         }
@@ -1557,7 +1562,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                         super.lockCh(this.chRecord.chsn);
                     }
                 }
-                if( this.isFromChUIConfig ) {
+                if ( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
                 } else {
                     this.loadCustomElementsData(this.chEvaluation.chLetter);
@@ -1569,7 +1574,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         this.saveChType().then( success => {
-            if(success) {
+            if (success) {
                 this.updateRecordsToElementsRelation();
                 let chType = this.chType.chType;
                 let typeRev = this.chType.typeRev;
@@ -1577,10 +1582,10 @@ class ChEvaluationController extends ComplaintHandlingController {
                 let standardView = this.getViewWithoutDataSources( this.standardView );
                 let commentView = this.getViewWithoutDataSources( this.commentView );
                 let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
-        
-                let uiLayout = { "generalView": generalView, "standardView" : standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
+
+                let uiLayout = { "generalView": generalView, "standardView": standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
                 let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
-        
+
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
@@ -1599,7 +1604,6 @@ class ChEvaluationController extends ComplaintHandlingController {
             }
         });
     }
-
 
     getSerialAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -1673,7 +1677,12 @@ class ChEvaluationController extends ComplaintHandlingController {
             this.chEvaluationService.getAllocatedBasedOnLetterForEvaluation( params )
                 .then( data => {
                     if ( data.message ) {
-
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
+                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                     } else {
                         if ( data.chSerialEvaluationList ) {
                             self.serialAssignGridData = data.chSerialEvaluationList;
@@ -1681,9 +1690,7 @@ class ChEvaluationController extends ComplaintHandlingController {
                     }
                     self.dataLoading = true;
                     self.updateQuantityBasedOnGrid();
-                    if ( notUpdateViews ) {
-
-                    } else {
+                    if ( !notUpdateViews ) {
                         self.updateViews();
                     }
                     setTimeout( function () {
@@ -1695,14 +1702,13 @@ class ChEvaluationController extends ComplaintHandlingController {
         }
     }
 
-    
     updateQuantityBasedOnGrid () {
         if ( this.serialAssignGridData && (this.chRecord.chSerials === 'T' || this.chRecord.chLotControlled === 'T') ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
-            if(this.serialAssignGridData.length > 0) {
+            if (this.serialAssignGridData.length > 0) {
                 this.chEvaluation.lineQty = this.serialAssignGridData.length;
             } else {
                 this.chEvaluation.lineQty = 0;
@@ -1776,12 +1782,12 @@ class ChEvaluationController extends ComplaintHandlingController {
                 case "unloadHandler":
                 case "tip:logout":
                     //this.validateChEvaluationData( () => {
-                        super.cleanup();
-                        if ( this.chRecord && this.chRecord.chsn > 0 ) {
-                            this.saveData( true );
-                            super.unlockCh( this.chRecord.chsn );
-                        }
-                        doLogout = false;
+                    super.cleanup();
+                    if ( this.chRecord && this.chRecord.chsn > 0 ) {
+                        this.saveData( true );
+                        super.unlockCh( this.chRecord.chsn );
+                    }
+                    doLogout = false;
                     //}, () => {
                     //} );
                     break;
@@ -1868,9 +1874,9 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     loadLetterList() {
         let params = {
-            chsn: this.chRecord.chsn,
-            businessUnit: this.userData.businessUnit,
-            status: 'WE'
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "status":       'WE'
         };
         this.chEvaluationService.getChLetterList(params).then(data => {
             if (data.message) {
@@ -1884,11 +1890,11 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     openStandardTextFind() {
         let copyToAttachmentDTO = {
-            moduleType : this.commentAttachSettings.moduleType,
-            rStatus : "A",
-            businessUnit : this.commentAttachSettings.businessUnit,
-            attachmentGrp : this.commentAttachSettings.attachmentGrp
-        }
+            "moduleType":    this.commentAttachSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.commentAttachSettings.businessUnit,
+            "attachmentGrp": this.commentAttachSettings.attachmentGrp
+        };
         angular.element( '#standardTextQuery' ).modal( 'show' );
         openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChEvaluation", copyToAttachmentDTO );
     }
@@ -1900,7 +1906,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         } else {
             this.chEvaluation.commentsText = memo;
         }
-        if(attachmentGrpUpdated) {
+        if (attachmentGrpUpdated) {
             this.commentAttachSettings.attachmentGrp = attachmentGrp;
             this.saveCommentAttachments(attachmentGrp);
         }
@@ -1920,22 +1926,20 @@ class ChEvaluationController extends ComplaintHandlingController {
     }
 
     getCaDetails() {
-        let chProductComplaint = this.getChProductComplaint(this.scope.currentNumber); 
+        let chProductComplaint = this.getChProductComplaint(this.scope.currentNumber);
         this.chEvaluation.casn = chProductComplaint.product.casn;
-        if(this.chEvaluation.casn) {
+        if (this.chEvaluation.casn) {
             let params = {
-                casn: this.chEvaluation.casn,
-                businessUnit: this.userData.businessUnit
+                "casn":         this.chEvaluation.casn,
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getCorrectRecord(params, true).then(data =>{
-                if(data.data.casn) {
+                if (data.data.casn) {
                     this.chEvaluation.caStatus = data.data.caStatus;
                 }
             });
         }
-
     }
-
 }
 
 export default ChEvaluationController;

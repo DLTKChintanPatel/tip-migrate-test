@@ -1,4 +1,4 @@
-// LINT_TAG 44D7504BBD66E21AA007D03B926A68FABBFD29472403815641C85A7B6C7886B0
+// LINT_TAG 9FA10A138FACA0DEDB9C0C97721C0274E056D2D239FA8108FA9405C54726F34F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncClosureController extends NonconformanceController {
-    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
+        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -522,6 +522,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        let self = this;
         if ( this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase() ) {
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
             this.processToNextStatus();
@@ -533,7 +534,11 @@ class ncClosureController extends NonconformanceController {
             this.ncClosureService.getApprovalData( params )
                 .then( data => {
                     if ( data.message ) {
-                        this.warningMessage = data.message;
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.loginIdGridData = data.loginIdList;

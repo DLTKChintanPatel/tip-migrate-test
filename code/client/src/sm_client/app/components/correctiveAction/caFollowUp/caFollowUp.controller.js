@@ -1,4 +1,4 @@
-// LINT_TAG 933B5D3F5581BB4D540EB5DD29EA5DCF87E0B7D682BCF8B83A690845BD5B6A55
+// LINT_TAG AD139A57936CE817C9412BCD6A5058D4F1CF0CDA1B55D5C5B2A0B5CE642EB026
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -72,8 +72,13 @@ class CaFollowUpController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'CA_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
+            if (opt && opt.assignTo) {
+                console.log("child", opt.assignTo);
+                self.process(opt.assignTo);
+            } else {
+                self.process();
+            }
         } );
 
         var displayAdminPane = false;
@@ -790,6 +795,9 @@ class CaFollowUpController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin().allowProcWfl !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -960,17 +968,20 @@ class CaFollowUpController extends CorrectiveActionController {
         });
     }
 
-    processToWCL () {
+    processToWCL (reassignTo) {
         let params = {
             "nextState":    'WCL',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId":      this.userData.loginId,
+            "reassignTo":   reassignTo,
         };
         this.processCa( params ).then( data => {
             let message = data.message;
-            if ( message && data.messageType === 'ERROR' ) {
+            if (message === "ASSIGN_LOGIN") {
+                this.parentScope.forceLoginIdOpen(data.loginIdList);
+            } else if ( message && data.messageType === 'ERROR' ) {
                 this.warningMessage = this.getMessageOrException( message );
                 angular.element( '#warningMessCaFlw' ).modal( 'show' );
             } else {
@@ -1092,10 +1103,10 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caRecord.isEffectAttachmentRevised = 'F';
     }
 
-    process () {
+    process (reassignTo) {
         if ( this.validateCaFlw() ) {
             this.saveData().then( () => {
-                this.processToWCL();
+                this.processToWCL(reassignTo);
             } );
         }
     }

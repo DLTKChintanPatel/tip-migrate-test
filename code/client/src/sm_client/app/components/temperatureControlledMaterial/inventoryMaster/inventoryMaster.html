@@ -28,7 +28,7 @@
                 <button class="btn" title="New" ng-disabled="!vm.canCreate() || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" ng-click="vm.createIm()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" ng-if="vm.domain.currentSelectedIM.rStatus === 'A'" title="End"
-                        ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()"><i
+                        ng-disabled="!vm.canDelete() || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" ng-click="vm.deleteWarning()"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.disableSaveOrCancel()" ng-click="vm.saveChanges()"><i
                     class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -186,7 +186,7 @@
                     <div class="pull-right">
                         <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}
                         </button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.changeStatusClickOk()" ng-disabled="!vm.canEdit()" >
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.changeStatusClickOk()" >
                             {{vm.vari[0].OK}}
                         </button>
                     </div>
@@ -213,7 +213,7 @@
                             <label class="formText">{{vm.vari[0].INVENTORY_STATUS}}</label>
                             <select class="form-control" style="width:80%"
                                 ng-model="vm.domain.inventoryStatus" ng-options="x for x in vm.domain.statusListForChangeStatus"
-                                ng-disabled="!vm.canEdit()">
+                                >
                             </select>
                         </div>
                     </div>
@@ -224,7 +224,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                                         <div id="changeStatusMemo"
-                                            contenteditable="true"
+                                        contenteditable="(vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T')? 'false' : 'true' "
                                             ng-model="vm.domain.changeStatusComment"
                                             class="form-control input-md"
                                             style="overflow:auto;resize:both;height:300px;"></div>

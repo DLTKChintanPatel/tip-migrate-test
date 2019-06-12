@@ -1,4 +1,4 @@
-// LINT_TAG BAD1DFF9C610B865F2DD4116AD6174D0ED5035D4753D1F36F4853EB871E95B95
+// LINT_TAG AFA9AE83FC58CEEF06B016E8111870B8D484429BD93F5E5B0898D943F7202D76
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -101,13 +101,13 @@ class InventoryMasterController extends ComponentController {
     prepParamsForReport() {
         let params = {};
         params.inventoryItemNumber = this.domain.currentSelectedIM.inventoryItemNumber;
-        params.description = this.domain.currentSelectedIM.partDesc;
-        params.supplier = this.domain.currentSelectedIM.supplier;
-        params.siteCode = this.domain.currentSelectedIM.siteCode;
-        params.partNumber = this.domain.currentSelectedIM.partNumber;
-        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory;
-        params.supplierLotCode = this.domain.currentSelectedIM.lotCode;
-        params.container = this.domain.currentSelectedIM.container;
+        params.description = this.domain.currentSelectedIM.partDesc ? this.domain.currentSelectedIM.partDesc : '';
+        params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
+        params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
+        params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
+        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? this.domain.currentSelectedIM.dateOfInventory : '';
+        params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
+        params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
         params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate;
         params.businessUnit = this.userData.businessUnit;
 
@@ -532,6 +532,7 @@ class InventoryMasterController extends ComponentController {
                                 self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
                                 self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
                                 self.updateCurrentImAfterRequalification('dateRevised', new Date());
+                                self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
                                 self.domain.clearRequalificationData();
                                 self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
                             }

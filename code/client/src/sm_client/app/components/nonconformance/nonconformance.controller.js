@@ -1,4 +1,4 @@
-// LINT_TAG A8820F295B9CE93D93E3E5564E5EC1635573449F5A490CE03BBBB63E51B5F4F3
+// LINT_TAG F2335009AB769B69B893917103C86600E339AD7F874D7EE1312B79F1893E6BFE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -76,6 +76,8 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
         this.setReassignButton();
+        this.splitGridContainer = 'splitGridContainer';
+        this.splitLetterContainer = 'splitLetterContainer';
         let self = this;
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
@@ -571,6 +573,8 @@ class NonconformanceController extends ComponentController {
                         this.domain.setNcData(data.data);
                         this.setHeaderInfo(data.data.ncRecord, scope);
                         this.ncscope.$broadcast('NC_RECORD_CHANGED');
+                        this.splitByChoices();
+                        this.letterLists = null;
                     }
                 });
         }
@@ -959,6 +963,219 @@ class NonconformanceController extends ComponentController {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
             angular.element('#warningMessNc').modal('show');
         }
+    }
+
+    isSplitEnabled() {
+        let result = false;
+        let pwa = this.domain.getPwadmin();
+
+        if ( pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') && this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.selectedListRow.ncQtyNc > 1 ) {
+            switch (this.domain.selectedListRow.ncStatus) {
+                case 'WD':
+                    result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
+                    break;
+                case 'NEW':
+                case 'SPR':
+                case 'WPD':
+                    result = (pwa.allowSplitNcFromCreate == 'T' ? true : false);
+                    break;
+                default:
+                    result = false;
+                    break;
+            }
+            if (result) {
+                //
+                let nc = this.domain.getNcData();
+                if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
+                    //multiple work orders?
+                    if (nc.workOrderList && nc.workOrderList.length > 0) {
+                        result = false;
+                    }
+                    //multiple receivers?
+                    if (result && nc.receiverList && nc.receiverList.length > 0) {
+                        result = false;
+                    }
+                    if (result) {
+                        this.splitByChoices();
+                        if ( !this.canSplitBySerial && !this.canSplitByLot && !this.canSplitByLetter) {
+                            result = false;
+                        }
+                    }
+                } else {
+                    result = false;
+                }
+            }
+        }
+        return result;
+    }
+
+    splitByChoices() {
+        // what should be enabled?
+        this.canSplitBySerial = false;
+        this.canSplitByLot = false;
+        this.canSplitByLetter = false;
+        let nc = this.domain.getNcData();
+        if (nc && nc.nclines && nc.nclines.length > 1 && (!nc.serialMaster || nc.serialMaster.length == 0) && (!nc.nclinesCls || nc.nclinesCls.length == 0)) {
+            this.canSplitByLetter = true;
+        }
+        if (nc && nc.serialMaster && nc.serialMaster.length > 1) {
+            if (nc.serialMaster[0].serialNumber) {
+                this.canSplitBySerial = true;
+            } else {
+                this.canSplitByLot = true;
+            }
+        }
+    }
+
+    splitNcPrompt() {
+        // starting values
+        this.splitBySerial = false;
+        this.splitByLot = false;
+        this.splitByLetter = false;
+        angular.element("#splitTypeChoice").modal('show');
+    }
+
+    splitChange(type) {
+        switch (type) {
+            case "serial":
+                if (this.splitBySerial) {
+                    this.splitByLot = false;
+                    this.splitByLetter = false;
+                }
+                break;
+            case "lot":
+                if (this.splitByLot) {
+                    this.splitBySerial = false;
+                    this.splitByLetter = false;
+                }
+                break;
+            case "letter":
+                if (this.splitByLetter) {
+                    this.splitBySerial = false;
+                    this.splitByLot = false;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    ncSplitTypeClickOK() {
+        angular.element("#splitTypeChoice").modal('hide');
+        // 
+        if (this.splitBySerial) {
+            // prep and open serial/lot split
+            this.splitSelectCount = 0;
+            this.splitLabel = this.vari[0].SELECT_SERIAL_TO_SPLIT;
+            this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
+            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            angular.element("#splitTraceChoose").modal('show');
+        } else if (this.splitByLot) {
+            // prep and open serial/lot split
+            this.splitSelectCount = 0;
+            this.splitLabel = this.vari[0].SELECT_TRACEABLE_TO_SPLIT;
+            this.splitGridData = angular.copy(this.domain.getNcData().serialMaster);
+            this.splitGridConfig = this.getTraceableSplitGridConfig();
+            angular.element("#splitTraceChoose").modal('show');
+        } else if (this.splitByLetter) {
+            // prep and open serial/lot split
+            this.splitSelectCount = 0;
+            this.splitLabel = this.vari[0].SELECT_LETTERS_TO_SPLIT;
+            this.splitLetterData = this.domain.getNcData().nclines;
+            this.splitLetterConfig = this.getLetterSplitGridConfig();
+            this.letterValues = [];
+            for (let i = 0; i < this.splitLetterData.length; i++) {
+                let line = this.splitLetterData[i];
+                this.letterValues.push(line.ncLetter);
+            }
+            this.disabledValues = this.letterValues.slice(0, this.letterValues.length - 1);
+            angular.element("#splitLetterChoose").modal('show');
+        }
+    }
+
+    updateDisabled(letter, selecting) {
+        let idx = this.letterValues.indexOf(letter);
+        if (selecting) {
+            idx--;
+        }
+        if (idx < 1) {
+            idx = 1;
+        }
+        if (idx > this.letterValues.length - 1) {
+            idx = this.letterValues.length - 1;
+        }
+        this.disabledValues = this.letterValues.slice(0, idx);
+    }
+
+    ncTraceSplitClickOK() {
+        let grid = getGridInstance(this.splitGridContainer);
+        let selected = grid.getSelectedRowsData();
+        // validate
+        if (this.splitGridData.length == this.splitSelectCount) {
+            let message = this.vari[0].AT_LEAST_ONE_UNSELECTED;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        let message = this.emptyLetterCheck(selected);
+        if (message) {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        // validations passed, moving on
+        angular.element("#splitTraceChoose").modal('hide');
+        //
+        this.splitToSingle = 'F';
+        if (selected.length > 1) {
+            let message;
+            if (this.splitBySerial) {
+                message = this.vari[0].SERIAL_TO_SINGLE_QUESTION;
+            } else {
+                message = this.vari[0].TRACEABLE_TO_SINGLE_QUESTION;
+            }
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.splitToSingle = 'T';
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.splitToSingle = 'F';
+                } else {
+                    // they cancelled, so do nothing.
+                    return;
+                }
+                if (this.splitBySerial) {
+                    this.ncSplitBySerial(selected);
+                } else {
+                    this.ncSplitByLot(selected);
+                }
+            });
+        } else {
+            if (this.splitBySerial) {
+                this.ncSplitBySerial(selected);
+            } else {
+                this.ncSplitByLot(selected);
+            }
+        }
+    }
+
+    ncSplitBySerial(selected) {
+        $log.info("ncSplitBySerial ", this.splitToSingle);
+        $log.info("selected: ", selected);
+    }
+
+    ncSplitByLot(selected) {
+        $log.info("ncSplitByLot ", this.splitToSingle);
+        $log.info("selected: ", selected);
+    }
+
+    ncLetterSplitClickOK() {
+        let grid = getGridInstance(this.splitLetterContainer);
+        let selected = grid.getSelectedRowsData();
+        $log.info("ncLetterSplitClickOK: ", selected);
+        // validate
+
+        // validations passed
+        angular.element("#splitLetterChoose").modal('hide');
     }
 
     ncDataWasSaved() {
@@ -2129,7 +2346,7 @@ class NonconformanceController extends ComponentController {
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
                                         this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
-                                    } 
+                                    }
                                 }
                                 break;
                             case 'number':
@@ -2517,6 +2734,248 @@ class NonconformanceController extends ComponentController {
                 }
             }
         }
+    }
+
+    getLetterSplitGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.letterSplitColumns(this.vari[0]);
+        gridConfig.allowColumnReordering = false;
+        gridConfig.allowEditing = false;
+        gridConfig.allowExporting = false;
+        gridConfig.allowFiltering = false;
+        gridConfig.allowGrouping = false;
+        gridConfig.allowSelectAll = false;
+        gridConfig.columnChooser = {
+            "enabled": false
+        };
+        gridConfig.stateStoring = {
+            "enabled": false
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.editing = {
+            "allowAdding":   false,
+            "allowDeleting": false,
+            "allowUpdating": false
+        };
+        gridConfig.height = 350;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onCellPrepared = (e) => {
+            $log.info('onCellPrepared', e);
+            if (e.rowType === "data" && e.column.command === 'select' && self.disabledValues.indexOf(e.data.ncLetter) > -1) {
+                var instance = e.cellElement.find('.dx-select-checkbox').dxCheckBox("instance");
+                instance.option("disabled", true);
+                e.cellElement.off();
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.splitSelectCount = e.selectedRowsData.length;
+            if (e.currentSelectedRowKeys && e.currentSelectedRowKeys.length > 0) {
+                self.updateDisabled(e.currentSelectedRowKeys[0].ncLetter, true);
+            } else {
+                self.updateDisabled(e.currentDeselectedRowKeys[0].ncLetter, false);
+            }
+            let disabledKeys = e.selectedRowKeys.filter(i => self.disabledValues.indexOf(i.ncLetter) > -1);
+            if (disabledKeys.length > 0) {
+                e.component.deselectRows(disabledKeys);
+            }
+            e.component.repaint();
+        };
+
+        return gridConfig;
+    }
+
+    letterSplitColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'lineQty',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DEFECT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DEFECT_LOCATION
+            }
+        ];
+        return columns;
+    }
+
+    getTraceableSplitGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.traceableSplitColumns(this.vari[0]);
+        gridConfig.allowColumnReordering = false;
+        gridConfig.allowEditing = false;
+        gridConfig.allowExporting = false;
+        gridConfig.allowFiltering = false;
+        gridConfig.allowGrouping = false;
+        gridConfig.columnChooser = {
+            "enabled": false
+        };
+        gridConfig.stateStoring = {
+            "enabled": false
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.editing = {
+            "allowAdding":   false,
+            "allowDeleting": false,
+            "allowUpdating": false
+        };
+        gridConfig.height = 350;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.splitSelectCount = e.selectedRowsData.length;
+            $log.info('onSelectionChanged', e, this.splitSelectCount);
+        };
+
+        return gridConfig;
+    }
+
+    traceableSplitColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'traceCode',
+                "caption":   lang.TRACE_CODE
+            }
+        ];
+        return columns;
+    }
+
+    getLetterLists() {
+        this.letterLists = {};
+        let nc = this.domain.getNcData();
+        if ( nc && nc.serialCreate && nc.serialCreate.length) {
+            for (let i = 0; i < nc.serialCreate.length; i++) {
+                let item = nc.serialCreate[i];
+                if (this.letterLists[item.ncLetter]) {
+                    this.letterLists[item.ncLetter].push(item.ncTransactSn);
+                } else {
+                    this.letterLists[item.ncLetter] = [ item.ncTransactSn ];
+                }
+            }
+        }
+    }
+
+    emptyLetterCheck(selected) {
+        let message = null;
+        //
+        if (!this.letterLists) {
+            this.getLetterLists();
+        }
+        let tsn = null;
+        let letter = null;
+        let reduceLists = angular.copy(this.letterLists);
+        let keys = Object.keys(reduceLists).sort();
+        for (let i = 0; i < selected.length; i++) {
+            let item = selected[i].transactSn;
+            for (let j = 0; j < keys.length; j++) {
+                let key = keys[j];
+                let arr = reduceLists[key];
+                let ai = arr.findIndex( (val) => {
+                    return val == item;
+                });
+                if (ai > -1) {
+                    arr.splice(ai, 1);
+                }
+            }
+        }
+        for (let i = 0; i < keys.length - 1; i++) {
+            let key = keys[i];
+            if (reduceLists[key].length < 1) {
+                tsn = this.letterLists[key][this.letterLists[key].length - 1];
+                letter = key;
+                break;
+            }
+        }
+        if ( tsn ) {
+            let nc = this.domain.getNcData();
+            let sm = nc.serialMaster.find( (item) => {
+                return item.transactSn == tsn;
+            });
+            message = this.vari[0].SERIAL_SELECTED_CANNOT_BE_SPLIT;
+            let tname;
+            if (sm.serialNumber) {
+                tname = sm.serialNumber;
+            } else {
+                let arr = [];
+                arr.push(sm.lotCode ? sm.lotCode : "");
+                arr.push(sm.dateCode ? sm.dateCode : "");
+                arr.push(sm.heatCode ? sm.heatCode : "");
+                arr.push(sm.traceCode ? sm.traceCode : "");
+                tname = arr.join(":");
+            }
+            message = message.replace("%1%", tname);
+            message = message.replace("%2%", letter);
+        }
+        return message;
     }
 }
 
