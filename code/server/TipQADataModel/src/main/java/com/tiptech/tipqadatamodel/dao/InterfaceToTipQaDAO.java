@@ -1,4 +1,4 @@
-// LINT_TAG B3858919BBD2BEA5DF2A1EDFE67A63611C9AD2F10F48CF82CC00962E4FC8726B
+// LINT_TAG 27F3A5045BC07ED1A2138ED1A19F835311B53D22110401CAE6CAF5D026527B33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,65 +8,80 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.Identifiable;
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCommon;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgContract;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 
 /**
- *
  * @author mob
  */
 @Repository(value = "InterfaceToTipQaDAO")
 @Transactional
 public class InterfaceToTipQaDAO {
-    
+
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDAO.class);
 
     @Autowired
     private GCommCodeDAO gCommCodeDAO;
-    
+
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
 
     @Autowired
     private ItemDAO itemDAO;
-
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
-    @Autowired
-    private ContractDAO contractDAO;
 
     @Autowired
+    private ContractDAO contractDAO;
+    @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
-    
+
     @Autowired
     private StgWorkOrderDAO stgWorkOrderDAO;
-    
+
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    @Qualifier(value = "StgAslDAO")
+    private StgDao<StgAsl, SrPartNumberStatus> stgAslDAO;
+
+
+    @Autowired
+    @Qualifier(value = "StgAslStatusDAO")
+    private StgDao<StgAslStatus, SrValidStatus> stgAslStatusDAO;
+
 
     @Autowired
     private GVendorDAO gVendorDAO;
@@ -76,14 +91,13 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
-    
-    @Autowired
-    private StgContractDAO stgContractDAO;
-    
+
+@Autowired
+//    private StgContractDAO stgContractDAO;
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
-        
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -95,49 +109,47 @@ public class InterfaceToTipQaDAO {
                 Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
                 if ("A".equals(commodity.getRStatus())) {
                     /** transType - 
-                            A=Add 
-                            U=Update - If the record does not exist, then it will act as an "A" (add). 
-                            D=Delete
-                    */
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
                     if ("D".equals(stgCommodity.getTransType()) && !newRecord) {
                         commodity.setRStatus("I");  //Inactivate the commodity in main table
-                    } 
+                    }
 
                     if ((newRecord) || (!StringHelper.isNullorEmpty(stgCommodity.getCommDesc()) && !(stgCommodity.getCommDesc().equals(commodity.getCommDesc())))) {
                         commodity.setCommDesc(stgCommodity.getCommDesc());
                     }
-                    
+
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
 
-                    Boolean saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord); 
-                    
+                    Boolean saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
+
                     //For new commodity, need to update Opportunity Count in ItemMaster
                     if ((saveResult) && (newRecord)) {
                         stgCommCodeDAO.updateOpportunityCount(stgCommodity);
                     }
-                    
+
                     stgCommodity.setrStatus(saveResult ? "C" : "E");
                     stgCommCodeDAO.saveCommodityCode(stgCommodity, false, logId, agentInfo);
                 }
             }
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
-        }
-        catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage());
         }
         return response;
     }
-    
+
 
     public Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
-        
-        try {
+try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
@@ -147,27 +159,27 @@ public class InterfaceToTipQaDAO {
                 GContract contract = stgContractDAO.getContract(businessUnit,stgContract.getContract());
                 Boolean newRecord = !(contract.getGContractPk() > 0L);
                 if ("A".equals(contract.getRStatus())) {
-                    /** transType - 
-                            A=Add 
-                            U=Update - If the record does not exist, then it will act as an "A" (add). 
+                    /** transType -
+                            A=Add
+                            U=Update - If the record does not exist, then it will act as an "A" (add).
                             D=Delete
                     */
                     if ("D".equals(stgContract.getTransType()) && !newRecord) {
                         contract.setRStatus("I");  //Inactivate the commodity in main table
-                    } 
+                    }
 
 //                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgContract.getCommDesc()) && !(stgContract.getCommDesc().equals(contract.getCommDesc())))) {
 //                        contract.setCommDesc(stgContract.getCommDesc());
 //                    }
-                    
+
                     contract.setHostLastImportDate(stgContract.getHostLastImportDate());
                     contract.setHostMrpType(stgContract.getHostMrpType());
                     contract.setHostOrganization(stgContract.getHostOrganization());
-                    
+
                     copyProperties(stgContract, contract, getNullPropertyNames(stgContract));
 
-                    Boolean saveResult = contractDAO.updateSaveContract(contract, newRecord); 
-                    
+                    Boolean saveResult = contractDAO.updateSaveContract(contract, newRecord);
+
                     stgContract.setrStatus(saveResult ? "C" : "E");
                     stgContractDAO.saveContract(stgContract, false, logId, agentInfo);
                 }
@@ -176,14 +188,14 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Contract");
         }
         catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentContract Exception: " + e.getMessage());
-        }
+}
         return response;
     }
 
     public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
 
         try {
@@ -227,8 +239,7 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage());
         }
@@ -236,9 +247,9 @@ public class InterfaceToTipQaDAO {
     }
 
     public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
-        
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -249,23 +260,23 @@ public class InterfaceToTipQaDAO {
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if ("A".equals(workOrder.getRStatus())) {
-                    /** transType - 
-                            A=Add 
-                            U=Update - If the record does not exist, then it will act as an "A" (add). 
-                            D=Delete
-                    */
+                    /** transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
                     if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
                         workOrder.setRStatus("I");  //Inactivate the Work Order in main table
-                    } 
+                    }
 
 //                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgWorkOrder.get()) && !(stgWorkOrder.getCommDesc().equals(workOrder.getCommDesc())))) {
 //                        workOrder.setCommDesc(stgWorkOrder.getCommDesc());
 //                    }
-                    
+
                     workOrder.setHostLastImportDate(stgWorkOrder.getHostLastImportDate());
                     workOrder.setHostMrpType(stgWorkOrder.getHostMrpType());
                     workOrder.setHostOrganization(stgWorkOrder.getHostOrganization());
-                    
+
                     workOrder.setPartNumber(stgWorkOrder.getPartNumber());
                     workOrder.setPartRevision(stgWorkOrder.getPartRevision());
                     workOrder.setOrderQty(BigDecimal.valueOf(stgWorkOrder.getOrderQty()));
@@ -285,8 +296,6 @@ public class InterfaceToTipQaDAO {
                     workOrder.setWorkSupervisor(stgWorkOrder.getWorkSupervisor());
                     workOrder.setProductGroup(stgWorkOrder.getProductGroup());
                     workOrder.setProductSubgroup(stgWorkOrder.getProductSubgroup());
-                     
-                    
                     //For new work order, need to update Opportunity Count in ItemMaster
 //                    if ((saveResult) && (newRecord)) {
 //                        stgWorkOrderDAO.updateOpportunityCount(stgWorkOrder);
@@ -297,46 +306,45 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         stgWorkOrder.setrStatus("E");
                     }
-                    
+
                     stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo);
 //                    stgWorkOrderDAO.saveObject(stgWorkOrder);
                 }
             }
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders");
-        }
-        catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
         }
         return response;
     }
 
     public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
-        try{
+        try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
-            for(StgVendor stgVendor : stgVendors) {
+            for (StgVendor stgVendor : stgVendors) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Vendor record: " + stgVendor.getvNumber());
                 GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
                 Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
 
-                if("A".equals(gVendor.getRStatus())) {
+                if ("A".equals(gVendor.getRStatus())) {
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
-                    if("D".equals(stgVendor.getTransType()) && !newRecord) {
+                    if ("D".equals(stgVendor.getTransType()) && !newRecord) {
                         gVendor.setRStatus("I");
                     }
 
                     gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
                     gVendor.setHostMrpType(stgVendor.getHostMrpType());
                     gVendor.setHostOrganization(stgVendor.getHostOrganization());
-                    copyProperties(stgVendor, gVendor , getNullPropertyNames(stgVendor));
+                    copyProperties(stgVendor, gVendor, getNullPropertyNames(stgVendor));
 
                     Boolean saveResult = gVendorDAO.updateSmRecord(gVendor);
 
@@ -345,21 +353,21 @@ public class InterfaceToTipQaDAO {
                 }
             }
             List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
-            for(StgVendorSites sites : stgVendorSites) {
+            for (StgVendorSites sites : stgVendorSites) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "VendorSites record: " + sites.getvNumber());
                 GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, sites.getvNumber(), sites.getSiteCode());
                 Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
-                if("A".equals(vendorSites.getRStatus())) {
+                if ("A".equals(vendorSites.getRStatus())) {
                     if ("D".equals(sites.getTransType()) && !newRecord) {
                         vendorSites.setRStatus("I");  //Inactivate the commodity in main table
                     }
 
-                    copyProperties(sites, vendorSites , getNullPropertyNames(sites));
+                    copyProperties(sites, vendorSites, getNullPropertyNames(sites));
 
                     Boolean saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
 
                     sites.setrStatus(saveResult ? "C" : "E");
-                    stgVendorDAO.saveVendorSites(sites, false,logId, agentInfo);
+                    stgVendorDAO.saveVendorSites(sites, false, logId, agentInfo);
                 }
             }
             response = true;
@@ -373,19 +381,79 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
+    public <S extends StgCommon, G extends Identifiable> void processAgent(
+            String businessUnit,
+            AgentInfoDTO agentInfo,
+            long logId,
+            String agent,
+            StgDao<S, G> dao) throws IOException, SQLException {
+        try {
+            agentLog.pushAgentLogDetail(
+                    logId,
+                    agentInfo,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    String.format("Started %s", agent)
+            );
+
+            for (S e : dao.getList(businessUnit)) {
+                G b = dao.getById(e.getId(), businessUnit);
+                agentLog.pushAgentLogDetail(
+                        logId, agentInfo,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        String.format("%s record %d", agent, e.getId())
+                );
+
+                boolean newRecord = !(b.getIdentifier() > 0L);
+
+                if ("A".equals(e.getRStatus())) {
+                    if ("D".equals(e.getTransactionType()) && !newRecord) {
+                        e.setRStatus("I");
+                    }
+
+                    e.setHostImportedAt(e.getHostImportedAt());
+                    e.setHostMrpType(e.getHostMrpType());
+                    e.setHostOrganization(e.getHostOrganization());
+
+                    try {
+                        dao.save(b);
+                        e.setRStatus("C");
+                    } catch (Exception x) {
+                        e.setRStatus("E");
+                    }
+                    dao.update(e);
+                }
+            }
+            agentLog.pushAgentLogDetail(logId,
+                    agentInfo,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    String.format("Completed %s", agent)
+            );
+        } catch (Exception x) {
+            agentLog.pushAgentLogDetail(logId,
+                    agentInfo,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    String.format("InterfaceToTipQaDAO.processAgentWorkOrder Exception: %s", x.getMessage()));
+        }
+    }
+
+    public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+        this.processAgent(businessUnit, agentInfo, logId, "ASL", stgAslDAO);
+        this.processAgent(businessUnit, agentInfo, logId, "ASL_STATUS", stgAslStatusDAO);
+
+    }
 
     public Boolean processAgentWorkOrderPickList(String businessUnit, AgentInfoDTO agentInfo) {
         Boolean response = false;
-        
+
 //        List<StgWoPicklist> stgWoPicklist = stgWorkOrderPicklistDAO.getWorkOrderPickList(businessUnit);
 //        for (StgWoPicklist item : stgWoPicklist) {
-//            
+//
 //           //@TODO Need to identify the base table
-//            
+//
 //        }
         logger.debug("Completed InterfaceToTipQaDAO");
-        
-        
+
+
         return response;
     }
 

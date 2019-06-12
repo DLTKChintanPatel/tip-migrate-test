@@ -290,23 +290,22 @@ public class InterfaceOracleToTipQaDAO {
         Boolean response = false;
         
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-        
 
 
         Date lastRan = null;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "WORK_ORDER");
         lastRan = hostDateObj.getDateModified();
-        
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select * from TIPQA_WORK_ORDER_V ");
-        
+
         //@TODO SET FILTER
         //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
         sql.append("where upper(WORK_ORDER) = :workOrder ");
         if (!Objects.isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
         }
-        
+
         Date hostRecordDate = null;
         Date currentDate = null;
 
@@ -344,14 +343,93 @@ public class InterfaceOracleToTipQaDAO {
                     stgWorkOrder.setWorkOrderStatus((String) queryResult[14]);
                     stgWorkOrder.setAcctClassCode((String) queryResult[15]);
                     stgWorkOrder.setWarehouse((String) queryResult[16]);
-                    
+
                     response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo);
-                    
+
                     if (hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
-            }    
+            }
+            finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+            }
+        }
+        return response;
+    }
+
+    public Boolean processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+
+        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+        if (agentOptions.workOrder.isEmpty()) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order is empty");
+            return false;
+        }
+
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "WORK_ORDER");
+        lastRan = hostDateObj.getDateModified();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select * from TIPQA_WORK_ORDER_V ");
+
+        //@TODO SET FILTER
+        //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
+        sql.append("where upper(WORK_ORDER) = :workOrder ");
+        if (!Objects.isNull(lastRan)) {
+            sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
+        }
+
+        Date hostRecordDate = null;
+        Date currentDate = null;
+
+        if (!Objects.isNull(sessionFactoryORA)) {
+            Session session = sessionFactoryORA.openSession();
+            try {
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
+                query.setParameter("workOrder", agentOptions.workOrder);
+                if (!Objects.isNull(lastRan)) {
+                    query.setParameter("lastRan", lastRan);
+                }
+                else {
+                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                }
+
+                currentDate = lastRan;
+
+                List<Object[]> hostWorkOrders = query.list();
+                for (Object[] queryResult : hostWorkOrders) {
+                    hostRecordDate = (Date)queryResult[0];
+                    StgWorkOrder stgWorkOrder = new StgWorkOrder();
+                    stgWorkOrder.setBusinessUnit(businessUnit);
+                    stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
+                    stgWorkOrder.setHostMrpType(agentInfo.getMrpType());
+                    stgWorkOrder.setHostOrganization((String)queryResult[1]);
+                    stgWorkOrder.setWorkOrder((String) queryResult[3]);
+                    stgWorkOrder.setOrderQty((Long) queryResult[5]);
+                    stgWorkOrder.setJobDate((Date) queryResult[6]);
+                    stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
+                    stgWorkOrder.setProject((String) queryResult[9]);
+                    stgWorkOrder.setPartNumber((String) queryResult[10]);
+                    stgWorkOrder.setPlanner((String) queryResult[11]);
+                    stgWorkOrder.setPartRevision((String) queryResult[12]);
+                    stgWorkOrder.setWorkOrderType((String) queryResult[13]);
+                    stgWorkOrder.setWorkOrderStatus((String) queryResult[14]);
+                    stgWorkOrder.setAcctClassCode((String) queryResult[15]);
+                    stgWorkOrder.setWarehouse((String) queryResult[16]);
+
+                    response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo);
+
+                    if (hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            }
             finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 session.close();
