@@ -1,4 +1,4 @@
-// LINT_TAG 4AF4F3FE8D9E15075FF3DCDC212CB8FF620CA3DA3FEE63AFD6F38ACED2F72EE6
+// LINT_TAG 38A144E439167FEB348B9C86BE5586AB23E1DCB4A557DE3952A6F757592F3116
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,6 +423,8 @@ import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
@@ -5405,6 +5407,14 @@ public class CommonCodeMaintService {
             response.getResults().add(0, "This Repair Order and associated Work Orders can be closed. ");
         } 
         response.getResults().add(0, "Repair Order Close Verification results: ");
+        return response;
+    }
+    
+    public WorkOrderRepairNumListResponseDTO getWorkOrderRepairNumList(WorkOrderRepairNumListRequestDTO req){
+        WorkOrderRepairNumListResponseDTO response = new WorkOrderRepairNumListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<GWorkOrders> woList = workOrderDAO.getGWorkOrderRepairNumList(req.getRepairNumber(), businessUnits);
+        response.setWorkOrderList(woList);
         return response;
     }
 }

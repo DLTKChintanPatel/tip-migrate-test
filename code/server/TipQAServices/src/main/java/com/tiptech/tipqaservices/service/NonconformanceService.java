@@ -1,4 +1,4 @@
-// LINT_TAG E1D7A90A4EEF8DB1821402C7BF24DED45B89BB8FB839FA5A173CD05D8C6D7FCA
+// LINT_TAG 738E5F7030DDD113DBF7A78177A439A4E339F7D34A835300C496B9DF5E77192B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3730,7 +3730,7 @@ public class NonconformanceService {
                     } else {
                         //If no auto assign is enabled then reassign NC to first row of approval list
                         if (req.isIsCreateApprovalGroup()) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getGroupId(), null);
+                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, req.getNcWhoResp(), null);
                         } else {
                             reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, aNonconformance.getNcInspector(), null);
                         }
@@ -4577,13 +4577,16 @@ public class NonconformanceService {
             if(!isNull(gApprGroupsRecord)){
                 if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
                     List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList, "NC");
-                    if (recordList != null) {
+                    if (recordList != null && !recordList.isEmpty()) {
                         for (GApprGroupsToLoginRel rel : recordList) {
                             AcIds acIds = userDAO.getAcIds(rel.getLoginid());
                             rel.setFirstName(acIds.getFirstname());
                             rel.setLastName(acIds.getLastname());
                         }
                         response.setLoginIdList(recordList);
+                    } else {
+                        response.setMessage("LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     }
                 }
                 response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
