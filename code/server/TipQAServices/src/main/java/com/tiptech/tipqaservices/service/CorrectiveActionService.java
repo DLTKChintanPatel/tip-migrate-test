@@ -1,4 +1,4 @@
-// LINT_TAG 26EFEAB3740630BA4C6C060347B9131BF85CC77EC51E937E331C7C0EF57A0252
+// LINT_TAG 7ECEA5604F96F3849DD26F33ADFDCDB98176994A774A3FD00C6E1F75A36BC795
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1917,7 +1917,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         if (req.isIsInsert()) {
             for (CaAppr caApproval : approvalList) {
-                if (caApproval.getPresp().equals(req.getGroupId())) {
+                if (caApproval.getPresp().equals(req.getGroupId()) && caApproval.getRevision().equals(correctObj.getCaRev())) {
                     response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                     return response;
                 }
