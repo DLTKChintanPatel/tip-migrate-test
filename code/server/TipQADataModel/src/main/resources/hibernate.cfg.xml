@@ -665,5 +665,8 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgAsl.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgAslStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgContract.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSiteContacts.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSites.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomer.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

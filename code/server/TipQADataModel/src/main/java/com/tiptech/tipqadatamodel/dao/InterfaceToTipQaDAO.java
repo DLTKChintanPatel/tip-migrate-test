@@ -1,4 +1,4 @@
-// LINT_TAG 3729FD0285FC2D629D1204CBD08ED9BBEAD2A0416AF4AD2B6335D0C93174206
+// LINT_TAG 2DF7380B5E0D58CCD8E0447EFB9E49CE5DC9A94BEF219A723C1FB319AD16E65E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -20,6 +23,9 @@ import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
 import com.tiptech.tipqadatamodel.domain.StgContract;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -92,9 +98,16 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
-
-@Autowired
+    
+    @Autowired
     private StgContractDAO stgContractDAO;
+
+    @Autowired
+    private StgCustomerDAO stgCustomerDAO;
+    
+    @Autowired
+    private CustomerDAO gCustomerDAO;
+
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -455,6 +468,109 @@ try {
         logger.debug("Completed InterfaceToTipQaDAO");
 
 
+        return response;
+    }
+
+    
+    public Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+        try{
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
+            List<StgCustomer> stgCustomers = stgCustomerDAO.getCustomers(businessUnit);
+            for(StgCustomer stgCustomer : stgCustomers) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer record: " + stgCustomer.getCustomerId());
+                GCustomer gCustomer = stgCustomerDAO.getGCustomer(businessUnit, stgCustomer.getCustomerNumber());
+                Boolean newRecord = !(gCustomer.getGCustomerPk() > 0L);
+
+                if("A".equals(gCustomer.getRStatus())) {
+                    /** transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
+                    if("D".equals(stgCustomer.getTransType()) && !newRecord) {
+                        gCustomer.setRStatus("I");
+                    }
+
+                    gCustomer.setHostLastImportDate(stgCustomer.getHostLastImportDate());
+                    gCustomer.setHostMrpType(stgCustomer.getHostMrpType());
+                    gCustomer.setHostOrganization(stgCustomer.getHostOrganization());
+                    copyProperties(stgCustomer, gCustomer , getNullPropertyNames(stgCustomer));
+
+                    Boolean saveResult = true;
+                    try {
+                        gCustomerDAO.saveUpdateCustomerData(gCustomer);
+                    } catch (Exception e) {
+                        saveResult = false;
+                    }
+
+                    stgCustomer.setrStatus(saveResult ? "C" : "E");
+                    stgCustomerDAO.saveCustomer(stgCustomer, false, logId, agentInfo);
+                }
+            }
+            // SITES
+            List<StgCustomerSites> stgCustomerSites = stgCustomerDAO.getCustomerSites(businessUnit);
+            for(StgCustomerSites stgSites : stgCustomerSites) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSites record: " + stgSites.getCustomerSitesId());
+                GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit, stgSites.getCustomerNumber(), stgSites.getHostAddressId());
+                Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
+                if("A".equals(gCustomerSites.getRStatus())) {
+                    if ("D".equals(stgSites.getTransType()) && !newRecord) {
+                        gCustomerSites.setRStatus("I");
+                    }
+
+//                    gCustomerSites.setHostLastImportDate(stgSites.getHostLastImportDate());
+//                    gCustomerSites.setHostMrpType(stgSites.getHostMrpType());
+//                    gCustomerSites.setHostOrganization(stgSites.getHostOrganization());
+
+                    copyProperties(stgSites, gCustomerSites , getNullPropertyNames(stgSites));
+
+                    Boolean saveResult = true;
+                    try{
+                        gCustomerDAO.saveAddressCustomerData(gCustomerSites);
+                    } catch (Exception e) {
+                        saveResult = false;
+                    }
+                    stgSites.setRStatus(saveResult ? "C" : "E");
+                    stgCustomerDAO.saveCustomerSites(stgSites, false,logId, agentInfo);
+                }
+            }
+            // SITE CONTACTS
+            List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(businessUnit);
+            for(StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId());
+                GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(businessUnit, stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(), stgSiteContacts.getHostContactId());
+                Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
+                if("A".equals(gCustomerSiteContacts.getRStatus())) {
+                    if ("D".equals(stgSiteContacts.getTransType()) && !newRecord) {
+                        gCustomerSiteContacts.setRStatus("I");
+                    }
+
+//                    gCustomerSiteContacts.setHostLastImportDate(stgSiteContacts.getHostLastImportDate());
+//                    gCustomerSiteContacts.setHostMrpType(stgSiteContacts.getHostMrpType());
+//                    gCustomerSiteContacts.setHostOrganization(stgSiteContacts.getHostOrganization());
+
+                    copyProperties(stgSiteContacts, gCustomerSiteContacts , getNullPropertyNames(stgSiteContacts));
+
+                    Boolean saveResult = true;
+                    try{
+                        gCustomerDAO.saveUpdateCustomerContact(gCustomerSiteContacts);
+                    } catch (Exception e) {
+                        saveResult = false;
+                    }
+                    stgSiteContacts.setRStatus(saveResult ? "C" : "E");
+                    stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false,logId, agentInfo);
+                }
+            }
+            
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+        }
         return response;
     }
 

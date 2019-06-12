@@ -1,4 +1,4 @@
-// LINT_TAG E2F783114D85D5DCBF639312FC0AB2C05C40F1F994F465D9FEF5AEA587C53CAD
+// LINT_TAG 2263230915E3144967318D1E961F1274DE1D1FF84EFE50229E1146AEB9CCBC8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 CONTRACT:
                 response = processAgentContract(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
+            case CUSTOMER:
+                response = processAgentCustomer(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
             	break;
@@ -89,6 +92,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             case ASL:
                 response = processAgentASL(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
+
             default:
                 logger.error("Invalid Agent Type!");
                 break;
@@ -203,6 +207,23 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         
         return response;
     }
-    
+
+
+    private Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Customer interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentCustomer(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentCustomer Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ED8F5B1FA038A67EBE02614CC46D430C429AEB7580333A765EBA4EFD04FE7786
+// LINT_TAG 5A4AFB3FCA25F8C5EFC528ACE44A0E57036F20EBCC89B465568E39F3C2CBC14F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,10 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case CONTRACT:
-                response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentContract(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case CUSTOMER:
+                response = processAgentCustomer(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
@@ -193,6 +196,23 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
 
         return response;
     }
-
+    
+    private Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Customer staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentCustomer(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentCustomer Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+    
 
 }
