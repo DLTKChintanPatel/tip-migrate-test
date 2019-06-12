@@ -1,4 +1,4 @@
-// LINT_TAG 8642418955BD40768F9952B6DDEF01503ABAEF46F291C8B04AD5567A6EABDEA3
+// LINT_TAG C2639D318B2B0FCFADADD7B6DA498754F4E07852FBD37E3F71608EB1BD769DAB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -31,7 +31,6 @@ import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
@@ -77,6 +76,7 @@ import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -198,8 +198,8 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
-    public SerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
-        SerialListResponseDTO response = null;
+    public SerialMapDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
+        SerialMapDTO response = null;
         
         try {
             if (req != null && req.validate()) {
@@ -208,7 +208,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
-            response = new SerialListResponseDTO();
+            response = new SerialMapDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 

@@ -1,4 +1,4 @@
-// LINT_TAG 9C693C965E6EA5BF84EBE08D1CF9685EC11961F499471EAC126F19A77CC67742
+// LINT_TAG B5FA70F4D3D91B8EA6051F9C70A7EFC97D2FC3D46335C941E29465963EF23F02
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -295,7 +295,9 @@ public class SecurityDAO extends BaseDAO {
         sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
         sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
         sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sb.append("AND MA.SECURITY_GROUP IN (:SECURITYGROUP ) ");
+        if (securityGroupList != null && !securityGroupList.isEmpty()) {
+            sb.append("AND MA.SECURITY_GROUP IN (:SECURITYGROUP ) ");
+        }
         sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
@@ -310,7 +312,9 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameterList("SECURITYGROUP", securityGroupList);
+        if (securityGroupList != null && !securityGroupList.isEmpty()) {
+            query.setParameterList("SECURITYGROUP", securityGroupList);
+        }
         query.setParameterList("MODULES", modules);
         if (gtsnGroup != null && !gtsnGroup.isEmpty()) {
             query.setParameterList("GTSN", gtsnGroup);

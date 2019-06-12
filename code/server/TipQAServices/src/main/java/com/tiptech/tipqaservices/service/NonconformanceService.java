@@ -1,4 +1,4 @@
-// LINT_TAG 197B1C4C19FBF54CD45E641F883FEF22A154C09C73DE0BDD83C7F93D508C4278
+// LINT_TAG BBE3199F8D195DF511E50006B704C05DFC3294AF337E2A78890981411C1A6A02
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3909,7 +3909,7 @@ public class NonconformanceService {
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
         int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-        if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+        if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString()) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
             Date currentDBDate = dateUtils.getCurrentDBDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                 ncRecord.getWorkOrder(),
@@ -4098,16 +4098,16 @@ public class NonconformanceService {
             //If NC is non serialized 
             //Has multiple letter 
             //WCL is not skipped
-            if (isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
+            if(isNonSerializedNc && nclineDList.size() > 1 && !insertNcSerialCls) {
                 physicalQty = BigDecimal.ZERO;  //Then set physical qty to ZERO, then let user to enter the value
             } else {
-                if (nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
-                    physicalQty = nclineD.getLineQty();
-                    physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
-                } else {
-                    physicalQty = physicalQtyLeft;
-                    physicalQtyLeft = BigDecimal.ZERO;
-                }
+            if(nclineD.getLineQty().compareTo(physicalQtyLeft) < 0) {
+                physicalQty = nclineD.getLineQty();
+                physicalQtyLeft = physicalQtyLeft.subtract(nclineD.getLineQty());
+            } else {
+                physicalQty = physicalQtyLeft;
+                physicalQtyLeft = BigDecimal.ZERO;
+            }
             }
             
             if(checkModifyNclineD(req).isModifiable()) {
@@ -4803,17 +4803,17 @@ public class NonconformanceService {
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
         List<NcAppr> approvalList = nonconformanceDAO.getNcApprovals(req.getNcsn(), req.getBusinessUnit());
         boolean isUpdate = false;
-        if (isNullorEmpty(req.getGroupId())) {
+        if(isNullorEmpty(req.getGroupId())){
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
         }
-        if (req.isIsCreateApprovalGroup()) {
-            for (NcAppr ncApproval : approvalList) {
+        if(req.isIsCreateApprovalGroup()) {
+        for(NcAppr ncApproval : approvalList){
                 if (ncApproval.getPresp().equals(req.getGroupId()) && ncApproval.getRevision().equals(nonconform.getNcRev())) {
-                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                    return response;
-                }
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
             }
+        }
         }
         
         NcAppr ncAppr = new NcAppr();
@@ -4853,17 +4853,17 @@ public class NonconformanceService {
                 this.updateNc(nonconform, "", true);
             }
         }
-
-        if (!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ") && isNullorEmpty(response.getMessage())) {
+        
+        if(!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ") && isNullorEmpty(response.getMessage())){
             NcAppr ncApprNew = new NcAppr();
             ncApprNew.setNcsn(req.getNcsn());
             ncApprNew.setPresp(req.getGroupId());
-            ncApprNew.setRevision(isNullorEmpty(req.getRevision()) ? nonconform.getNcRev() : req.getRevision());
+            ncApprNew.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
             ncApprNew.setBusinessUnit(nonconform.getBusinessUnit());
             ncApprNew.setAsmntOrder(req.getAsmntOrder());
             nonconformanceDAO.saveOrUpdate(ncApprNew);
         }
-
+        
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;
@@ -5622,7 +5622,7 @@ public class NonconformanceService {
         BigDecimal total = BigDecimal.ZERO;
         for (TraceableElementDTO elem : splitList) {
             total = total.add(elem.getQuantity());
-        }
+}
         return total;
     }
     

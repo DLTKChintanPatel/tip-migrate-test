@@ -8003,6 +8003,8 @@ SN_ASSIGN_OPERATIONS = SN Assign Operations
 LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY = Limit Suppliers to "Vendor" Type Suppliers Only
 LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY = Limit Supplier Sites to "Purchase Sites" Only
 DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED = Delete a Supplier in TIPQA when the date to inactivate a Supplier in Oracle is reached
+ASSET_TYPE=Asset Type
+USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR Relation for Approving This Program
 PLEASE_COMPLETE_ALL_APPROVALS = Please Complete All Approvals
 DUPLICATE_PROCEDURE_CODE = A duplicate active or inactive Procedure Code already exists in the database. Please re-enter.
 SPLIT_NC=Split NC
@@ -8036,3 +8038,4 @@ INCORRECTLY_NAMED_APPR_GROUP = An approval group cannot be blank or comprised on
 DOWNLOADING_DM_DOCUMENT = Downloading DM Document
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE = The Document you are about to view has been marked as Obsolete, would you like to still view this document?
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED = The Document you are about to view has been Superseded, would you like to still view this document?
+

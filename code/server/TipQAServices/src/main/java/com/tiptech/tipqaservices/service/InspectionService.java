@@ -1,4 +1,4 @@
-// LINT_TAG FF1C171133C8A6A82D9FA990AF81D22D3A22303DEF89EA7415AAE4D5FED5B442
+// LINT_TAG FFC55E0C7EC77F0263A82E0B9B2CBB4508839B01B6832D2F92DCC8340DE6FF32
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,6 +167,7 @@ import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -311,6 +312,9 @@ public class InspectionService {
     
     @Autowired
     private ShopFloorService shopFloorService;
+    
+    @Autowired
+    private SerialService serialService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -499,8 +503,8 @@ public class InspectionService {
         return response;
     }
     
-    public SerialListResponseDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) {
-        SerialListResponseDTO response = new SerialListResponseDTO();
+    public SerialMapDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) throws Exception {
+        SerialMapDTO response = new SerialMapDTO();
         String busUnit = req.getBusinessUnit();
         if ( StringUtils.isEmpty( busUnit ) ) {
             busUnit = userInfo.getBusinessUnit();
@@ -534,7 +538,24 @@ public class InspectionService {
 //            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
 
         }
-        response.setSerialList( serialList );
+        Map<String, Boolean> serialByScrapStatus = new HashMap<>();
+        if(!serialList.isEmpty()) {
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList );
+            //Set scrap status for all serials to False
+            for(String serialNumberTemp : serialList) {
+                serialByScrapStatus.put(serialNumberTemp, Boolean.FALSE);
+            }
+            //Set the correct scrap status
+            for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
+                for(String serialNumberTemp : serialList) {
+                    if(serialNumberTemp.equals(serialNuber) ) {
+                        serialByScrapStatus.put(serialNuber, Boolean.TRUE);
+                    }
+                }
+            }
+        }
+        response.setSerialList( serialByScrapStatus );
         return response;
     }
     
@@ -876,6 +897,7 @@ public class InspectionService {
         
         if ( !isNull( req.isIsFromSfe() ) && req.isIsFromSfe() == true && !isNull( req.getSerialList() ) && req.getSerialList().size() > 0 ) {
             BigDecimal inspectQty = BigDecimal.ZERO;
+            BigDecimal scrapQty = BigDecimal.ZERO;
 //            for(SerialDTO traceableElement : req.getSerialList()){
 //                SnTransHist snTransHist = snProcDAO.getSnTransHist(ipRec.getPartNumber(), traceableElement.getSerialNum(), ipRec.getBusinessUnit(), ipRec.getWorkOrder(), ipRec.getStepOrder(), ipRec.getStepOrderSub());
 //                inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
@@ -884,7 +906,7 @@ public class InspectionService {
 //            }
 //            inspectQty = inspectQty.negate();
 
-            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact( ipRec.getStepOrder() ), Math.toIntExact( ipRec.getStepOrderSub() ), true, inspectQty, userInfo.getLoginId(), now );
+            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact( ipRec.getStepOrder() ), Math.toIntExact( ipRec.getStepOrderSub() ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
             
         }
         
@@ -2626,6 +2648,7 @@ public class InspectionService {
             inspectionDAO.saveIpRecord( ipRecord );
             logger.debug( "IPRecord saved successfully :" + ipRecord );
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+            BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
@@ -2646,6 +2669,15 @@ public class InspectionService {
                                 ipRecord.getBusinessUnit(),
                                 isPassed );
                         inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add( qty );
+                        
+                        BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(), 
+                                                                            ipRecord.getOperationCode(), 
+                                                                            ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
+                                                                            ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
+                                                                            serialNumberSaveDTO.getSerialNum(), 
+                                                                            ipRecord.getBusinessUnit(), 
+                                                                            isPassed);
+                        inspectionQtyToScrap = inspectionQtyToScrap.add(qtyToScrap);
                     }
                 }
             } else {
@@ -2658,6 +2690,7 @@ public class InspectionService {
                         null,
                         ipRecord.getBusinessUnit(),
                         isPassed );
+                //TODO: Handle scrap qty for non serialized work order
                 if ( req.getQtyAccepted() == null || !req.getQtyAccepted().equals( BigDecimal.ZERO ) ) {
                     if ( inspectionQtyToAddOrRemove.equals( BigDecimal.ONE ) ) {
                         inspectionQtyToAddOrRemove = req.getQtyAccepted();
@@ -2711,7 +2744,7 @@ public class InspectionService {
                 }
             }
             
-            if ( writeWoUpdates && !inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) ) {
+            if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO ))) {
                 inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
                         ipRecord.getBusinessUnit(),
                         ( ( req.getMasterBusinessUnit() != null ) ? req.getMasterBusinessUnit() : "" ),
@@ -2720,6 +2753,7 @@ public class InspectionService {
                         ( ( ipRecord.getStepOrderSub() != null ) ? Math.toIntExact( ipRecord.getStepOrderSub() ) : 0 ),
                         ( ( !( "T".equals( ipRecord.getReinspect() ) ) ) && ( ipRecord.getQtyAccepted() != null ) ),
                         inspectionQtyToAddOrRemove,
+                        inspectionQtyToScrap,
                         req.getWhoModified(),
                         currentDBDate ); //In Proficy's case, we are sending accepted quantity alone
             }

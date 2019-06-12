@@ -1,3 +1,4 @@
+// LINT_TAG 4171A26CF968EC8E96E6C828A441310BC5CBD1043B930E09EE0AAB3A4A590C68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,9 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GtInterval;
 import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
-import com.tiptech.tipqadatamodel.dto.GtIntervalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -16,7 +15,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,15 +52,16 @@ public class GtProgramToLoginDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(req.getOrigBusinessUnit())) {
-            if (req.getLoginid().contains("%") || req.getLoginid().contains("_")) {
-                cr.add(Restrictions.like("origBusinessUnit", req.getOrigBusinessUnit()));
-            } else {
-                cr.add(Restrictions.eq("origBusinessUnit", req.getOrigBusinessUnit()));
-            }
-        }
+//        if (!StringHelper.isNullorEmpty(req.getOrigBusinessUnit())) {
+//            if (req.getLoginid().contains("%") || req.getLoginid().contains("_")) {
+//                cr.add(Restrictions.like("origBusinessUnit", req.getOrigBusinessUnit()));
+//            } else {
+//                cr.add(Restrictions.eq("origBusinessUnit", req.getOrigBusinessUnit()));
+//            }
+//        }
 
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.add(Restrictions.in("origBusinessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
 
         /*if(!StringHelper.isNullorEmpty(req.getStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
