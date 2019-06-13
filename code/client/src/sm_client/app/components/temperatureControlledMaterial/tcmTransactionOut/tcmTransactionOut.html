@@ -88,7 +88,7 @@
                     ng-change="vm.valueChanged($event,'locationCode')" />
             </div>
         </div>
-        <div class="col-md-4">
+        <div ng-if="vm.currentRecord.transactionType == 'WorkOrder'" class="col-md-4">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
