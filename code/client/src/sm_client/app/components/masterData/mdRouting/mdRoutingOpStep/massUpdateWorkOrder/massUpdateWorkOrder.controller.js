@@ -1,4 +1,4 @@
-// LINT_TAG ED9C73E8520EF9F0F68B6E69AF5273427B4A834AAA2419A24616B59EA9A12F13
+// LINT_TAG 7AE3E9853C8702F99FB910049773BE60B9F47E6D6F0745308AD55328AD6C93E4
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
@@ -48,7 +48,7 @@ class MassUpdateWorkOrderController {
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
-                    this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
+                    this.attachmentSettings.attachmentGrpList = [];//this.instructionData.instructionConcatenated.attatchmentGrp;
                     if (this.instructionData.nonViewableAttachments && this.instructionData.nonViewableAttachments.length) {
                         this.instructionData.nonViewableAttachments.forEach(grp => {
                             this.attachmentSettings.attachmentGrpList.push(grp);
