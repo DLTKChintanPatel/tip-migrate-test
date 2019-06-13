@@ -1,4 +1,4 @@
-// LINT_TAG 8676E304F245B1BB0EC38C9F9706D85CA4063B55F6FF3C62FD306ED0F65DB8B9
+// LINT_TAG F466BB738D534782302A96250D88253ED3DC32F16B43EA09E0CDD036F6B71265
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -358,8 +358,6 @@ public class InterfaceOracleToTipQaDAO {
                     stgWorkOrder.setHostOrganization((String)queryResult[1]);
                     stgWorkOrder.setWorkOrder((String) queryResult[3]);
                     stgWorkOrder.setOrderQty((Long) queryResult[5]);
-                    stgWorkOrder.setJobDate((Date) queryResult[6]);
-                    stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
                     stgWorkOrder.setProject((String) queryResult[9]);
                     stgWorkOrder.setPartNumber((String) queryResult[10]);
                     stgWorkOrder.setPlanner((String) queryResult[11]);

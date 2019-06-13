@@ -4,8 +4,11 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgWorkOrder" optimistic-lock="version" table="STG_WORK_ORDER">
         <comment></comment>
-        <id name="stgWorkOrderSn" type="long">
-            <column name="STG_WORK_ORDER_SN" precision="10" scale="0"/>
+        <id name="workOrderId" type="long">
+            <column name="WORK_ORDER_ID" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">STG_WORK_ORDER_SEQ</param>
+            </generator>
         </id>
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50" not-null="true"/>
@@ -16,17 +19,11 @@
         <property name="partNumber" type="string">
             <column name="PART_NUMBER" length="50"/>
         </property>
-        <property name="orderQty" type="long">
+        <property name="orderQty" type="java.lang.Long">
             <column name="ORDER_QTY" precision="14" scale="4"/>
         </property>
         <property name="project" type="string">
             <column name="PROJECT" length="50"/>
-        </property>
-        <property name="jobDate" type="timestamp">
-            <column name="JOB_DATE" length="8"/>
-        </property>
-        <property name="schCompleteDate" type="timestamp">
-            <column name="SCH_COMPLETE_DATE" length="8"/>
         </property>
         <property name="planner" type="string">
             <column name="PLANNER" length="12"/>
@@ -40,11 +37,8 @@
         <property name="rStatus" type="string">
             <column name="R_STATUS" length="1" not-null="true"/>
         </property>
-        <property name="partStdCost" type="long">
+        <property name="partStdCost" type="java.lang.Long">
             <column name="PART_STD_COST" precision="15" scale="4"/>
-        </property>
-        <property name="configEffDate" type="timestamp">
-            <column name="CONFIG_EFF_DATE" length="8"/>
         </property>
         <property name="bomConfigId" type="string">
             <column name="BOM_CONFIG_ID" length="20"/>
@@ -58,7 +52,7 @@
         <property name="fracasIdentifier" type="string">
             <column name="FRACAS_IDENTIFIER" length="15"/>
         </property>
-        <property name="actualCost" type="long">
+        <property name="actualCost" type="java.lang.Long">
             <column name="ACTUAL_COST" precision="15" scale="4"/>
         </property>
         <property name="workSupervisor" type="string">
@@ -73,23 +67,26 @@
         <property name="repairNumber" type="string">
             <column name="REPAIR_NUMBER" length="30"/>
         </property>
-        <property name="errorCode" type="java.lang.Boolean">
-            <column name="ERROR_CODE" precision="1" scale="0"/>
-        </property>
-        <property name="errorMsg" type="clob">
-            <column name="ERROR_MSG"/>
-        </property>
         <property name="workOrderStatus" type="string">
             <column name="WORK_ORDER_STATUS" length="3"/>
         </property>
         <property name="warehouse" type="string">
             <column name="WAREHOUSE" length="8"/>
         </property>
-        <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="7"/>
-        </property>
-        <property name="totalIncurredCost" type="long">
+        <property name="totalIncurredCost" type="java.lang.Long">
             <column name="TOTAL_INCURRED_COST" precision="15" scale="4"/>
+        </property>
+        <property name="errorCode" type="java.lang.Boolean">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsg" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
         </property>
         <property name="hostMrpType" type="string">
             <column name="HOST_MRP_TYPE" length="20"/>

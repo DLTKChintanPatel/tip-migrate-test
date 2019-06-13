@@ -1,4 +1,4 @@
-// LINT_TAG DEE98727B01283D47FD24C6B82191AF918B3C839A4C6981B03C61961BE23F319
+// LINT_TAG 3DCF856335F3209B04A48CE4846790CEA3BEED7908BE3635079C8AE89D27CC8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,7 +297,7 @@ try {
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getStgWorkOrderSn());
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrderId());
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if ("A".equals(workOrder.getRStatus())) {
@@ -322,8 +322,6 @@ try {
                     workOrder.setPartRevision(stgWorkOrder.getPartRevision());
                     workOrder.setOrderQty(BigDecimal.valueOf(stgWorkOrder.getOrderQty()));
                     workOrder.setPlanner(stgWorkOrder.getPlanner());
-                    workOrder.setJobdate(stgWorkOrder.getJobDate());
-                    workOrder.setSchCompleteDate(stgWorkOrder.getSchCompleteDate());
                     workOrder.setProject(stgWorkOrder.getProject());
                     workOrder.setWarehouse(stgWorkOrder.getWarehouse());
                     workOrder.setWorkOrderType(stgWorkOrder.getWorkOrderType());
@@ -332,7 +330,6 @@ try {
                     workOrder.setActualCost(BigDecimal.valueOf(stgWorkOrder.getActualCost()));
                     workOrder.setPartStdCost(BigDecimal.valueOf(stgWorkOrder.getPartStdCost()));
                     workOrder.setTotalIncurredCost(BigDecimal.valueOf(stgWorkOrder.getTotalIncurredCost()));
-                    workOrder.setConfigEffDate(stgWorkOrder.getConfigEffDate());
                     workOrder.setWorkOrderStatus(stgWorkOrder.getWorkOrderStatus());
                     workOrder.setWorkSupervisor(stgWorkOrder.getWorkSupervisor());
                     workOrder.setProductGroup(stgWorkOrder.getProductGroup());
