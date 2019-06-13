@@ -1,13 +1,13 @@
-// LINT_TAG AA630C4570DF981A1CB0E7FFFD2171A175AC517205DDA80C7BB29FAA64F7C90F
+// LINT_TAG 22B4E29DAD377706B714319EAEFF597B8CA9F255BE20DDBC911805CAD4405EA7
 
 package com.tiptech.tipqadatamodel.domain;
 
-import java.util.Date;
 
 public class StgItemMaster extends StgMasterBase {
     private String itemMasterId;
     private String partNumber;
     private String partDesc;
+    private String warehouse;
     private String commRefNum;
     private String partDesc2;
     private long partStdCost;
@@ -90,6 +90,14 @@ public class StgItemMaster extends StgMasterBase {
 
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 
     public String getCommRefNum() {

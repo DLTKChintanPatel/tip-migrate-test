@@ -339,6 +339,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSubtiers.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSurvey.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWarehouse.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GWarehouseToItemRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkCenter.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkDays.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderOperationSteps.hbm.xml"/>

@@ -1,4 +1,4 @@
-// LINT_TAG BA051F072DAB1F9E3C43EE8A9660E3C0C5F9F59D9237888D1B1F9D8FE715BC8D
+// LINT_TAG 8676E304F245B1BB0EC38C9F9706D85CA4063B55F6FF3C62FD306ED0F65DB8B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -201,19 +201,29 @@ public class InterfaceOracleToTipQaDAO {
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
-//            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+            if (agentOptions.organizationID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ItemMaster filter 'Organization Code' is empty");
+                return false;
+            }
+
+            String organizationID = agentOptions.organizationID;
+            String[] warehouseFilters = organizationID.split(";");
 
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ITEM_MASTER");
             lastRan = hostDateObj.getDateModified();
 
+
+
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_ITEM_MASTER_V ");
-            //@TODO : SET FILTER
+            sql.append("WHERE WAREHOUSE IN (:warehouseFilters) ");
 
             if (!Objects.isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
@@ -225,7 +235,8 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    //@TODO : SET FILTER
+                    query.setParameterList("warehouseFilters", warehouseFilters);
+
                     if (!Objects.isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -237,37 +248,40 @@ public class InterfaceOracleToTipQaDAO {
                     List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
 
-                        String partNumber = (String) queryResult[3];
+                        String partNumber = (String) queryResult[4];
 
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
                         stgItemMaster.setHostOrganization((String) queryResult[0]);
+                        stgItemMaster.setWarehouse((String) queryResult[1]);
 
-                        hostRecordDate = (Date) queryResult[2];
+                        hostRecordDate = (Date) queryResult[3];
 
-                        stgItemMaster.setPartPlanner((String) queryResult[4]);
-                        stgItemMaster.setClassCode((String) queryResult[5]);
-                        stgItemMaster.setPartRevision((String) queryResult[6]);
-                        stgItemMaster.setPartDesc((String) queryResult[7]);
-                        stgItemMaster.setPartBuyer((String) queryResult[8]);
-                        stgItemMaster.setPartGroup((String) queryResult[9]);
-                        stgItemMaster.setCommRefNum((String) queryResult[10]);
-                        stgItemMaster.setInvCode((String) queryResult[11]);
-                        stgItemMaster.setFactoryCode((String) queryResult[12]);
-                        stgItemMaster.setShelfLife((long) queryResult[13]);
+                        int fieldNo = 5;
+                        stgItemMaster.setPartPlanner((String) queryResult[fieldNo++]);
+                        stgItemMaster.setClassCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setPartRevision((String) queryResult[fieldNo++]);
+                        stgItemMaster.setPartDesc((String) queryResult[fieldNo++]);
+                        stgItemMaster.setPartBuyer((String) queryResult[fieldNo++]);
+                        stgItemMaster.setPartGroup((String) queryResult[fieldNo++]);
+                        stgItemMaster.setCommRefNum((String) queryResult[fieldNo++]);
+                        stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setShelfLife((long) queryResult[fieldNo++]);
 
-                        stgItemMaster.setTraceBySerialNumber((String) queryResult[15]);
-                        stgItemMaster.setTraceByLotCode((String) queryResult[16]);
-                        stgItemMaster.setTraceByDateCode((String) queryResult[17]);
-                        stgItemMaster.setTraceByShelfLife((String) queryResult[18]);
-                        stgItemMaster.setTraceByReceiverNumber((String) queryResult[19]);
-                        stgItemMaster.setUnitOfMeasure((String) queryResult[20]);
-                        stgItemMaster.setModelNumber((String) queryResult[21]);
-                        stgItemMaster.setItemMake((String) queryResult[22]);
-                        stgItemMaster.setItemBuy((String) queryResult[23]);
-                        stgItemMaster.setInspRequired((String) queryResult[24]);
-                        stgItemMaster.setRiPlanningRequired((String) queryResult[25]);
+                        fieldNo = 16;
+                        stgItemMaster.setTraceBySerialNumber((String) queryResult[fieldNo++]);
+                        stgItemMaster.setTraceByLotCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setTraceByDateCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setTraceByShelfLife((String) queryResult[fieldNo++]);
+                        stgItemMaster.setTraceByReceiverNumber((String) queryResult[fieldNo++]);
+                        stgItemMaster.setUnitOfMeasure((String) queryResult[fieldNo++]);
+                        stgItemMaster.setModelNumber((String) queryResult[fieldNo++]);
+                        stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
+                        stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
+                        stgItemMaster.setInspRequired((String) queryResult[fieldNo++]);
+                        stgItemMaster.setRiPlanningRequired((String) queryResult[fieldNo++]);
                         stgItemMaster.setTransType("A");
                         stgItemMaster.setrStatus("A");
                         stgItemMaster.setBusinessUnit(businessUnit);

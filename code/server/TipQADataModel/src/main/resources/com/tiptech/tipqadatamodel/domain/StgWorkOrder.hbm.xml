@@ -7,9 +7,6 @@
         <id name="stgWorkOrderSn" type="long">
             <column name="STG_WORK_ORDER_SN" precision="10" scale="0"/>
         </id>
-        <property name="stgWorkOrderSn" type="long">
-            <column name="STG_WORK_ORDER_SN" precision="10" scale="0" not-null="true"/>
-        </property>
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50" not-null="true"/>
         </property>

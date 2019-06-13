@@ -24,7 +24,7 @@
         <!--statusDescription-->
         <property name="statusDescription" type="string">
             <column length="30" name="STATUS_DESC"/>
-        </property>TRANS_TYPE
+        </property>
 
         <!--common-->
         <!--transactionType-->

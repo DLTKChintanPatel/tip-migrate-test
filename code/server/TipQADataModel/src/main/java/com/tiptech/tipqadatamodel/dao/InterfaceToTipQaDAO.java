@@ -1,4 +1,4 @@
-// LINT_TAG 9B00DEE9B78D76AAF6C50D9C79887B18FD5E557A7AC29647F50245D400C57DBB
+// LINT_TAG DEE98727B01283D47FD24C6B82191AF918B3C839A4C6981B03C61961BE23F319
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -32,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -59,6 +62,12 @@ public class InterfaceToTipQaDAO {
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDAO.class);
 
     @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
     private GCommCodeDAO gCommCodeDAO;
 
     @Autowired
@@ -66,6 +75,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private ItemDAO itemDAO;
+    @Autowired
+    private GWarehouseToItemRelDAO warehouseToItemRelDAO;
+
     @Autowired
     private WorkOrderDAO workOrderDAO;
 
@@ -98,13 +110,13 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
-    
+
     @Autowired
     private StgContractDAO stgContractDAO;
 
     @Autowired
     private StgCustomerDAO stgCustomerDAO;
-    
+
     @Autowired
     private CustomerDAO gCustomerDAO;
 
@@ -211,6 +223,9 @@ try {
     public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        GBusinessUnit businessUnitObject =  businessUnitDAO.getGBusinessUnit(businessUnit);
+        String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
+        String masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
@@ -218,33 +233,45 @@ try {
             List<StgItemMaster> stgItemMasters = stgItemMasterDAO.getItemMasters(businessUnit);
             for (StgItemMaster stgItemMaster : stgItemMasters) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Item Master record: " + stgItemMaster.getPartNumber());
-                GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
-                Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
-                if ("A".equals(itemMaster.getRStatus())) {
+
+                Boolean saveResult = true;
+
+                if ("F".equals(warehouseItemRelationEnabled) || stgItemMaster.getWarehouse().equals(masterItemOrganization)) {
+                    GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
+                    Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
+                    if ("A".equals(itemMaster.getRStatus())) {
+
+                        if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
+                            itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
+                        }
+                        copyProperties(stgItemMaster, itemMaster, getNullPropertyNames(stgItemMaster));
+
+                        try {
+                            itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
+                        } catch (Exception e) {
+                            saveResult = false;
+                        }
+
+                    }
+                } else {
+                    GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
+
+                    Boolean newRecord = warehouseToItemRel.getWarehouse() == null ? true: false;
+
+                    if ("A".equals(warehouseToItemRel.getrStatus())) {
                     /* transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
-                    if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
-                        itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
-                    }
-
-                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgItemMaster.getPartDesc()) && !(stgItemMaster.getPartDesc().equals(itemMaster.getPartDesc())))) {
-                        itemMaster.setPartDesc(stgItemMaster.getPartDesc());
-                    }
-                    itemMaster.setHostLastImportDate(stgItemMaster.getHostLastImportDate());
-                    itemMaster.setHostMrpType(stgItemMaster.getHostMrpType());
-                    itemMaster.setHostOrganization(stgItemMaster.getHostOrganization());
-
-                    copyProperties(stgItemMaster, itemMaster, getNullPropertyNames(stgItemMaster));
-
-                    Boolean saveResult = true;
-
-                    try {
-                        itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
-                    } catch (Exception e) {
-                        saveResult = false;
+                        if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
+                            warehouseToItemRel.setrStatus("I");  //Inactivate the itemMaster in main table
+                        }
+                        copyProperties(stgItemMaster, warehouseToItemRel, getNullPropertyNames(stgItemMaster));
+                        warehouseToItemRel.setDateModified(dateUtils.getDateTime());
+                        //todo set value
+                        //warehouseToItemRel.setWhoModified("");
+                        saveResult = warehouseToItemRelDAO.updateSaveWarehouseItemRel(warehouseToItemRel, true);
                     }
 
                     stgItemMaster.setrStatus(saveResult ? "C" : "E");
@@ -252,7 +279,7 @@ try {
                 }
             }
             response = true;
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ItemMaster");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage());
@@ -533,7 +560,7 @@ try {
                         saveResult = false;
                     }
                     stgSites.setrStatus(saveResult ? "C" : "E");
-                    stgCustomerDAO.saveCustomerSites(stgSites, false,logId, agentInfo);
+                    stgCustomerDAO.saveCustomerSites(stgSites, false, logId, agentInfo);
                 }
             }
             // SITE CONTACTS

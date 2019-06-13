@@ -16,6 +16,9 @@
     <property name="partDesc" type="string">
       <column name="PART_DESC" length="240"/>
     </property>
+    <property name="warehouse" type="string">
+      <column name="WAREHOUSE" length="8"/>
+    </property>
     <property name="commRefNum" type="string">
       <column name="COMM_REF_NUM" length="81"/>
     </property>
