@@ -1,3 +1,4 @@
+// LINT_TAG 131877BB4B8EB5C7BCAE1FB8C9AFB7A69312A09222CD4FD82ED6F3BEED327439
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +29,7 @@ public class ExportLicense implements Serializable, TipQADataModelIF {
     private Boolean activateExportControl;
     private Boolean allowProprietary;
     private Map countryCodeMap;
-    private Map partNumberMap;
+    private Map partNumberMap;  //If value for part number key is null that means that part is allowed to view
     private List licenseDetails;
 
     public String getLoginId() {
