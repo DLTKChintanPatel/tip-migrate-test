@@ -1,4 +1,4 @@
-// LINT_TAG 9F5ECB280C3595623FC89571695F7489C82108A3747ACDC3C0E323EE3D8B50AE
+// LINT_TAG BF52CB90CA46DF91C0CAF91F23B9648EB192933DC3BFEFA56BA3F2550B8539F4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1996,10 +1996,7 @@ public class ReceivingInspectionService {
         String critCode = null;
         Map<String, String> serialPieceMap = new HashMap<>();
         
-        System.out.println("----------BEGIN TEST----------");
-        
         for(RICriteriaRecordDTO rec : critList) {
-            System.out.println("Criteria code: " + rec.getCritCode());
             if(critCode == null) {
                 critCode = rec.getCritCode();
             }
@@ -2165,8 +2162,6 @@ public class ReceivingInspectionService {
         if(fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
         }
-
-        System.out.println("----------END TEST----------");
 
         return tempMessage.trim();
     }
