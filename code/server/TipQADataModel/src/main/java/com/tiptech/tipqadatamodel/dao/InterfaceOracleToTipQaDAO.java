@@ -1,4 +1,4 @@
-// LINT_TAG 106E605DB17BF1B406EFAB4CFBCD52D7D1AEE3F491900B670DB89622AB88105A
+// LINT_TAG 81C5B960637AB4D18AC7BD10DD908B43BC4603AE0E228F6DE436D490F8FDA34E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -751,21 +751,23 @@ public class InterfaceOracleToTipQaDAO {
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
-//            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-//            if (agentOptions.customer.isEmpty()) {
-//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer filter 'Customer Set' is empty");
-//                return false;
-//            }
-//
-//            if(agentOptions.customerSites.isEmpty()) {
-//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Sites filter 'Customer Sites set' is empty");
-//                return false;
-//            }
-//            
-//            if (agentOptions.customerSiteContacts.isEmpty()) {
-//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts set' is empty");
-//                return false;
-//            }
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            if (agentOptions.custSitePhoneType.isEmpty() ) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer filter 'Customer Site Phone Type' is empty");
+                return false;
+            }
+            if (agentOptions.custSiteFaxType.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Sites filter 'Customer Site Fax Type' is empty");
+                return false;
+            }
+            if (agentOptions.custSiteContactPhoneType.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts Phone Type' is empty");
+                return false;
+            }
+            if (agentOptions.custSiteContactFaxType.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts Fax Type' is empty");
+                return false;
+            }
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "CUSTOMER");
@@ -860,7 +862,7 @@ public class InterfaceOracleToTipQaDAO {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + (String) queryResult[2]);
                         StgCustomerSites stgCustomerSites = new StgCustomerSites();
                         stgCustomerSites.setTransType("A");
-                        stgCustomerSites.setRStatus("A");
+                        stgCustomerSites.setrStatus("A");
                         stgCustomerSites.setBusinessUnit(businessUnit);
                         
                         stgCustomerSites.setCustomerNumber((String) queryResult[2]);
@@ -901,7 +903,7 @@ public class InterfaceOracleToTipQaDAO {
             
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CUSTOMER_SITE_CONTACTS_V ");
-            //TODO SET FILTER
+            sql.append("where PHONE_TYPE IN (:agentCustSiteContactPhoneType, :agentCustSiteContactFaxType) ");
             if (!Objects.isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -913,7 +915,8 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    //TODO SET FILTER
+                    query.setParameter("agentCustSiteContactPhoneType", agentOptions.custSiteContactPhoneType);
+                    query.setParameter("agentCustSiteContactFaxType", agentOptions.custSiteContactFaxType);
                     if (!Objects.isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     }
@@ -924,9 +927,12 @@ public class InterfaceOracleToTipQaDAO {
                     List<Object[]> hostCustomerSiteContacts = query.list();
                     for (Object[] queryResult : hostCustomerSiteContacts) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Site Contacts record: " + (String) queryResult[5]);
+                        
+                        String viewPhoneType = (String) queryResult[12];
+                        
                         StgCustomerSiteContacts stgCustomerSiteContacts = new StgCustomerSiteContacts();
                         stgCustomerSiteContacts.setTransType("A");
-                        stgCustomerSiteContacts.setRStatus("A");
+                        stgCustomerSiteContacts.setrStatus("A");
                         stgCustomerSiteContacts.setBusinessUnit(businessUnit);
                         
                         stgCustomerSiteContacts.setHostContactId((String) queryResult[3]);
@@ -935,7 +941,12 @@ public class InterfaceOracleToTipQaDAO {
                         stgCustomerSiteContacts.setLastName((String) queryResult[8]);
                         stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                         stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
-                        stgCustomerSiteContacts.setPhoneNumber((String) queryResult[11]);
+                        
+                        if (viewPhoneType.equals(agentOptions.custSiteContactPhoneType)) {
+                            stgCustomerSiteContacts.setPhoneNumber((String) queryResult[11]);
+                        } else if (viewPhoneType.equals(agentOptions.custSiteContactFaxType)) {
+                            stgCustomerSiteContacts.setFaxNumber((String) queryResult[11]);
+                        }
 
                         response = stgCustomerDAO.saveCustomerSiteContacts(stgCustomerSiteContacts, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {

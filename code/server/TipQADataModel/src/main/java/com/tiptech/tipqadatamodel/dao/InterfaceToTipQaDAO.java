@@ -1,4 +1,4 @@
-// LINT_TAG 2DF7380B5E0D58CCD8E0447EFB9E49CE5DC9A94BEF219A723C1FB319AD16E65E
+// LINT_TAG 98D9BF5FA9E5A6A7E415E9C8E522D7F2AF411F28BFC5DFEFF1E396D3B0E06ADC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -532,7 +532,7 @@ try {
                     } catch (Exception e) {
                         saveResult = false;
                     }
-                    stgSites.setRStatus(saveResult ? "C" : "E");
+                    stgSites.setrStatus(saveResult ? "C" : "E");
                     stgCustomerDAO.saveCustomerSites(stgSites, false,logId, agentInfo);
                 }
             }
@@ -559,7 +559,7 @@ try {
                     } catch (Exception e) {
                         saveResult = false;
                     }
-                    stgSiteContacts.setRStatus(saveResult ? "C" : "E");
+                    stgSiteContacts.setrStatus(saveResult ? "C" : "E");
                     stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false,logId, agentInfo);
                 }
             }

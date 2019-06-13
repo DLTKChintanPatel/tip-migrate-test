@@ -1,4 +1,4 @@
-// LINT_TAG D84F6A58F4DC60A5A74A02B5915BA19BCB18258789A23708F15D78DAB05B7A9D
+// LINT_TAG 4149AA37BCB547ED7EB4C5296AFB206D40BA2DE6CEC2A6294BE208CC051718B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -269,7 +269,7 @@ public class StgCustomerDAO {
         stgCustomerSites.setEmailAddress(stgCustomerSites.validate("EMAIL_ADDRESS", stgCustomerSites.getEmailAddress(), 240, false, logId, agentInfo, agentLog));
         stgCustomerSites.setInstitution(stgCustomerSites.validate("INSTITUTION", stgCustomerSites.getInstitution(), 40, false, logId, agentInfo, agentLog));
         stgCustomerSites.setTransType(stgCustomerSites.validate("TRANS_TYPE", stgCustomerSites.getTransType(), 1, true, logId, agentInfo, agentLog));
-        stgCustomerSites.setRStatus(stgCustomerSites.validate("R_STATUS", stgCustomerSites.getRStatus(), 1, true, logId, agentInfo, agentLog));
+        stgCustomerSites.setrStatus(stgCustomerSites.validate("R_STATUS", stgCustomerSites.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgCustomerSites.setUseForComplaintReport(stgCustomerSites.validate("USE_FOR_COMPLAINT_REPORT", stgCustomerSites.getUseForComplaintReport(), 1, true, logId, agentInfo, agentLog));
         stgCustomerSites.setAddress5(stgCustomerSites.validate("ADDRESS_5", stgCustomerSites.getAddress5(), 240, false, logId, agentInfo, agentLog));
         stgCustomerSites.setAddress6(stgCustomerSites.validate("ADDRESS_6", stgCustomerSites.getAddress6(), 240, false, logId, agentInfo, agentLog));
@@ -286,7 +286,7 @@ public class StgCustomerDAO {
         stgCustomerSiteContacts.setPhoneNumber(stgCustomerSiteContacts.validate("PHONE_NUMBER", stgCustomerSiteContacts.getPhoneNumber(), 25, false, logId, agentInfo, agentLog));
         stgCustomerSiteContacts.setFaxNumber(stgCustomerSiteContacts.validate("FAX_NUMBER", stgCustomerSiteContacts.getFaxNumber(), 25, false, logId, agentInfo, agentLog));
         stgCustomerSiteContacts.setEmailAddress(stgCustomerSiteContacts.validate("EMAIL_ADDRESS", stgCustomerSiteContacts.getEmailAddress(), 240, false, logId, agentInfo, agentLog));
-        stgCustomerSiteContacts.setRStatus(stgCustomerSiteContacts.validate("R_STATUS", stgCustomerSiteContacts.getRStatus(), 1, true, logId, agentInfo, agentLog));
+        stgCustomerSiteContacts.setrStatus(stgCustomerSiteContacts.validate("R_STATUS", stgCustomerSiteContacts.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgCustomerSiteContacts.setTransType(stgCustomerSiteContacts.validate("TRANS_TYPE", stgCustomerSiteContacts.getTransType(), 1, true, logId, agentInfo, agentLog));
     }
 }

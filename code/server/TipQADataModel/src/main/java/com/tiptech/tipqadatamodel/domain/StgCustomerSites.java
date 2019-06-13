@@ -1,4 +1,4 @@
-// LINT_TAG 8FBF87C841113907824E7550779DD94E9500115B6287285FBEE49B0D61B06C27
+// LINT_TAG 5145835036DAB6B01B521440E5EA5C5990153C8A2943EBEB7F2CB090BA663B4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.sql.Clob;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,7 +17,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class StgCustomerSites extends StgBase {
     private long customerSitesId;
-    private String businessUnit;
     private String customerNumber;
     private String hostAddressId;
     private String address1;
@@ -36,12 +34,8 @@ public class StgCustomerSites extends StgBase {
     private String faxNumber;
     private String emailAddress;
     private String institution;
-    private String transType;
-    private String rStatus;
     private String useForComplaintReport;
     private String address5;
     private String address6;
     private String customerName2;
-    private Long errorCode;
-    private Clob errorMsg;
 }
