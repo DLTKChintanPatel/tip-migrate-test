@@ -50,139 +50,8 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		//administration.doubleClickOnElement("Export License", exportLicense);
 		clickOnTab("Part Number Relation");
 
-		// WR-V-35484-0430.01
-		testStepInfo("WR-V-35484-0430.01");
-		administration.verifyTabMayPresent("Part Number Relation");
-		//accessControl.deleteExistingGridRowInPartNumberRelation("Upper Part Number", "Do you want to Delete the Record?", "Yes");
-		// WR-V-35484-0430.02
-		testStepInfo("WR-V-35484-0430.02");
-		administration.verifyGridMayPresent(upperPartNumberRelationGridId);
 
-		// WR-V-35484-0430.03
-		testStepInfo("WR-V-35484-0430.03");
-		accessControl.verifyPartNumberColumnHeaderisPresent(upperPartNumberHeaderName, upperPartNumberRelationGridId,upperPartNumberHeaderName);
-		accessControl.verifyPartNumberColumnHeaderisPresent(lowerPartNumberHeaderName, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
-
-		// WR-V-35484-0430.04
-		testStepInfo("WR-V-35484-0430.04");
-		accessControl.verifyPartNumberColumnHeaderisPresent(partDescription, upperPartNumberRelationGridId,upperPartNumberHeaderName);
-		accessControl.verifyPartNumberColumnHeaderisPresent(partDescription, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
-
-		// WR-V-35484-0430.05
-		testStepInfo("WR-V-35484-0430.05");
-		accessControl.verifyPartNumberColumnHeaderisPresent(revision, upperPartNumberRelationGridId,upperPartNumberHeaderName);
-		accessControl.verifyPartNumberColumnHeaderisPresent(revision, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
-
-		// WR-V-35484-0430.06
-		testStepInfo("WR-V-35484-0430.06");
-		accessControl.verifyPartNumberColumnHeaderisPresent(dateRevised, upperPartNumberRelationGridId,upperPartNumberHeaderName);
-		accessControl.verifyPartNumberColumnHeaderisPresent(dateRevised, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
-
-		// WR-V-35484-0430.07
-		testStepInfo("WR-V-35484-0430.07");
-		accessControl.verifyPartNumberColumnHeaderisPresent(revisedBy, upperPartNumberRelationGridId,upperPartNumberHeaderName);
-		accessControl.verifyPartNumberColumnHeaderisPresent(revisedBy, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
-
-		// WR-V-35484-0430.08
-		testStepInfo("WR-V-35484-0430.08");
-		administration.isInsertMultipleButtonPresentinGridHeader(tabPanel);
-		
-		// WR-V-35484-0430.09
-		testStepInfo("WR-V-35484-0430.09");
-		clickOnButton("Insert Multiple");
-		accessControl.verifyTheFindPartNumber(partNumberFindForm);
-		clickOnConfigurationButton("Cancel", "partNumberQuery");
-		
-		// WR-V-35484-0430.24 & WR-V-35484-0430.25
-		testStepInfo("WR-V-35484-0430.24 & WR-V-35484-0430.25");
-		clickOnConfigurationButton("New", "elPn");
-		clickOnButton("Query");
-		String upperPartNumber = accessControl.clickOnFindFormFirstRow("Find Part Number");
-		//administration.clickOnExistingRow("Part Number", "TESTING18", "partNumberListGridContainer");
-		clickOnConfigurationButton("Ok","partNumberQuery");
-		accessControl.verifyTheEditPartNumberRelation("Save");
-		accessControl.verifyTheEditPartNumberRelation("Cancel");
-		clickOnConfigurationButton("Save", "pageContent");
-
-		// WR-V-35484-0430.23
-		testStepInfo("WR-V-35484-0430.23");
-		administration.clickOnExistingRow("Upper Part Number", upperPartNumber, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonPopupButton("Do you want to Delete the Record", "Yes");
-		clickOnConfigurationButton("Save", "pageContent");
-		administration.verifyTableDoesNotContain("Upper Part Number", upperPartNumber , upperPartNumberRelationGridId);
-		
-		
-		
-		// WR-V-35484-0430.26
-		testStepInfo("WR-V-35484-0430.26");
-		clickOnConfigurationButton("New", "elPn");
-		clickOnButton("Query");
-		String findFormFirstRow = administration.ClickOnFindFormFirstRow("Find Part Number");
-		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
-		administration.verifyTableContains("Upper Part Number", findFormFirstRow, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Cancel", "pageContent");
-		administration.verifyTableDoesNotContain("Upper Part Number", findFormFirstRow, upperPartNumberRelationGridId);
-		
-		
-		// WR-V-35484-0430.28
-		testStepInfo("WR-V-35484-0430.28");
-		clickOnConfigurationButton("New", "elPn");
-		clickOnButton("Query");
-		administration.ClickOnFindFormFirstRow("Find Part Number");
-		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
-		clickOnConfigurationButton("Save", "pageContent");
-		clickOnTab("Export License");
-		clickOnButton("Audit Trail");
-		waitTime(2);
-		int oldRevisionNumber=accessControl.getAuditTrailrevisionValue("auditTrailExportLicense");
-		clickOnConfigurationButton("Ok","auditTrailExportLicense");
-		clickOnTab("Part Number Relation");
-		administration.ClickOnFirstRow();
-		waitTime(2);
-		clickOnConfigurationButton("Delete", "elPn");
-		waitTime(2);
-		clickOnConfigurationButton("Yes","partNumberRelWarningYesNoMess");
-		clickOnConfigurationButton("Save", "pageContent");
-		clickOnTab("Export License");
-		clickOnButton("Audit Trail");
-		waitTime(2);
-		int newRevisionNumber=accessControl.getAuditTrailrevisionValue("auditTrailExportLicense");
-		administration.verifyRevisionIncrement(oldRevisionNumber, newRevisionNumber);
-		waitTime(2);
-		clickOnConfigurationButton("Ok","auditTrailExportLicense");
-		
-		
 	
-		
-		// WR-V-35484-0430.27
-		testStepInfo("WR-V-35484-0430.27");
-		clickOnTab("Part Number Relation");
-		clickOnConfigurationButton("New", "elPn");
-		clickOnButton("Query");
-		String findFormFirstRow1 = administration.ClickOnFindFormFirstRow("Find Part Number");
-		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
-		administration.verifyTableContains("Upper Part Number", findFormFirstRow1, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Save", "pageContent");
-		administration.verifyTableContains("Upper Part Number", findFormFirstRow1, upperPartNumberRelationGridId);
-		
-		
-		
-		
-		
-
-
-		
-		// WR-V-35484-0430.11
-		testStepInfo("WR-V-35484-0430.11");
-		clickOnButton("Insert Multiple");
-		clickOnButton("Query");
-		accessControl.doubleClickFindFromCheckBox("findPartNumberQueryResult");
-		List <String> rowvalues = accessControl.clickOnFindFormFirstThreeRow("Find Part Number");
-		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
-		
-		
-		
 		
 	
 		/*	// WR-V-35484-0430.10
@@ -191,44 +60,12 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		administration.verifyTableContains("Business Unit", cbu, findPartNumberGridId);
 */
 		
-		// TODO: WR-V-35484-0430.27
-	/*	clickOnButton("Save");
 
 	
 
-		// WR-V-35484-0430.26
-		clickOnButton("Cancel");
-		administration.verifyTableContains("Part Number", partNumber1, upperPartNumberRelationGridId);
-
-		// WR-V-35484-0430.28
-		administration.clickOnExistingRow("Part Number", partNumber1, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		administration.clickOnExistingRow("Part Number", partNumber2, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		administration.clickOnExistingRow("Part Number", partNumber3, upperPartNumberRelationGridId);
-		clickOnConfigurationButton("Delete", "elPn");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		administration.clickOnTabs("Export License");
-		String oldRevision = administration.getFieldValue("Revision");
-		clickOnButton("Save");
-		String newRevision = administration.getFieldValue("Revision");
-		if (oldRevision != newRevision) {
-			testStepPassed("The Revision was updated successfully when the user saved a change.");
-		} else {
-			testStepFailed(
-					"The Revision value remained the same, even though the user saved a new change to the record.");
-		}
 		
-		*/
 
-		// TODO: WR-V-35484-0430.12 - Note: Clicking the + button does not open a find
-		// form like the requirement mentions. On Hold for now.
-		// TODO: WR-V-35484-0430.13 - Note: Clicking the + button does not open a find
-		// form like the requirement mentions. On Hold for now.
-		// TODO: WR-V-35484-0430.14 - Note: Clicking the + button does not open a find
-		// form like the requirement mentions. On Hold for now.
+	
 		// TODO: WR-V-35484-0430.15 - Note: Clicking the + button does not open a find
 		// form like the requirement mentions. On Hold for now.
 		// TODO: WR-V-35484-0430.16

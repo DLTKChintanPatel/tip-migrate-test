@@ -5015,9 +5015,9 @@ public class AccessControl extends ApplicationKeywords {
 				doubleClickFindFromCheckBox(formHeaderName);
 				tableRows = getTableRows(table,tableRow);
 				if (!tableRows.isEmpty()) {
-					for (int index = 1; index<=3; index++) {
+					for (int index = 2; index<=3; index++) {
 						columnValue = driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td["+tableColumnHeader+"]")).getAttribute("innerHTML");
-					String firstRow = columnValue+" Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
+					String secondrow = columnValue+" Row#xpath=//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]/td[1]";
 					rowValues.add(columnValue);
 					driver.findElement(By.xpath("//div[@id='"+tableID+"']//tr[contains(@class,'dx-data-row')]["+index+"]//td[1]")).click();
 					}
@@ -5155,6 +5155,57 @@ public class AccessControl extends ApplicationKeywords {
 			}
 		}
 
+		
+		public void verifyPartNumberRelationTableData(String headerName, List<String> expectedResult, String id) {
+		boolean flag = false;
+		boolean partNumberFlag = false;
+			String actualResult = null;
+			try {
+				
+				String table = "Table#xpath=//div[@id='" + id + "']";
+				for (String partNumber: expectedResult){
+				int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
+				int rowIndex = getTableRowIndexs(id, tableHeader, headerName, partNumber);
+				List<WebElement> tableRows = getTableRows(table, tableRow);
+				if (!tableRows.isEmpty()) {
+					for (WebElement tableRow : tableRows) {
+						actualResult = tableRow
+								.findElement(By.xpath("//div[@id='" + id + "']//div[@class='dx-scrollable-wrapper']//tr["
+										+ rowIndex + "]//td[" + coloumnheaderIndex + "]"))
+								.getText();
+						if (actualResult.equals(partNumber)) {
+							testStepPassed("" + headerName + " : " + expectedResult
+									+ " is displayed in the list table.");
+							flag = true;
+							partNumberFlag = true;
+							break;
+						}
+					}
+				} else {
+					partNumberFlag = false;
+				}
+
+				}
+				if (!flag) {
+					testStepFailed("" + headerName + " : " + expectedResult
+							+ " is not displayed in the list table, Instead we get [" + actualResult + "]");
+				}
+
+				if(!partNumberFlag){
+					testStepFailed("No data present in the column");
+
+					}
+
+			} catch (Exception e) {
+				testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+				e.printStackTrace();
+			}
+
+		}
+
+		
+		
+		
 }
 
 
