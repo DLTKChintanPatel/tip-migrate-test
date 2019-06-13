@@ -1,4 +1,4 @@
-// LINT_TAG 971DB671548DCF4892592433768715314C208C68096FED4AEFFD6E5D73E57E19
+// LINT_TAG F6FADA31711F0C364425C34FCA645E959EFBB46A77A437F57DE2ABC57CA8FC01
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -6,7 +6,7 @@ let childScope = {};
 let parentScope = {};
 class MassUpdateRouteController {
     constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
-        this.dataService = dataService
+        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
@@ -21,14 +21,14 @@ class MassUpdateRouteController {
     getSpecificInstructions() {
         let request = {
             "operationCode": this.currentStep.operationCode,
-            "partNumber": this.currentRouteCode.partNumber,
-            "partRevision": this.currentRouteCode.partRevision,
-            "workOrder": this.currentStep.workOrder,
-            "stepOrder": this.currentStep.stepOrder,
-            "subStepOrder": this.currentStep.stepOrderSub,
-            "routeCode": this.currentRouteCode.routeCode,
-            "routeNumber": this.currentRouteCode.routeNumber,
-            "businessUnit": this.userData.businessUnit
+            "partNumber":    this.currentRouteCode.partNumber,
+            "partRevision":  this.currentRouteCode.partRevision,
+            "workOrder":     this.currentStep.workOrder,
+            "stepOrder":     this.currentStep.stepOrder,
+            "subStepOrder":  this.currentStep.stepOrderSub,
+            "routeCode":     this.currentRouteCode.routeCode,
+            "routeNumber":   this.currentRouteCode.routeNumber,
+            "businessUnit":  this.userData.businessUnit
         };
         let stepOrder = this.currentStep.stepOrder;
         this.dataService.getSFEInstructionData(request).then(result => result.data)
@@ -46,6 +46,11 @@ class MassUpdateRouteController {
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
                     this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
+                    if (this.instructionData.nonViewableAttachments && this.instructionData.nonViewableAttachments.length) {
+                        this.instructionData.nonViewableAttachments.forEach(grp => {
+                            this.attachmentSettings.attachmentGrpList.push(grp);
+                        });
+                    }
                 } else {
                     this.setAttachment();
                     this.timeout(() => {
@@ -59,16 +64,16 @@ class MassUpdateRouteController {
 
     setAttachment() {
         this.attachmentSettings = {
-            "isViewOnly": true,
-            "moduleType": "SN",
+            "isViewOnly":          true,
+            "moduleType":          "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": this.userData.businessUnit,
-            "attachmentGrp": 0,
-            "attachmentGrpList": null,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "attachmentGrpList":   null,
+            "viewingDoc":          false
         };
     }
 
@@ -93,8 +98,8 @@ class MassUpdateRouteController {
             "dataSource": 'vm.results'
         };
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: true
+            "mode":          'cell',
+            "allowUpdating": true
         };
         // gridConfig.onContentReady = (e) => {
         //     superContentReady(e);
@@ -139,11 +144,11 @@ class MassUpdateRouteController {
             this.lowerGridData = this.upperToLowerMap[this.currentRouteCode.routeCode];
         } else {
             let params = {
-                routeCode: this.currentRouteCode.routeCode,
-                routeRev: this.currentRouteCode.routeRev,
-                routeNumber: this.currentRouteCode.routeNumber,
-                routingSequenceId: this.currentRouteCode.routingSequenceId,
-                businessUnit: this.userData.businessUnit
+                "routeCode":         this.currentRouteCode.routeCode,
+                "routeRev":          this.currentRouteCode.routeRev,
+                "routeNumber":       this.currentRouteCode.routeNumber,
+                "routingSequenceId": this.currentRouteCode.routingSequenceId,
+                "businessUnit":      this.userData.businessUnit
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
@@ -194,154 +199,154 @@ class MassUpdateRouteController {
     }
 
     getRouteCodeGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'selected',
-                caption: lang.SELECTED,
-                dataType: 'boolean',
-                allowEditing: true
-            }, {
-                alignment: 'center',
-                dataType: 'boolean',
-                dataField: 'updated',
-                caption: lang.UPDATED,
-                allowEditing: false
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routeCode',
-                caption: lang.ROUTE_CODE
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routeNumber',
-                caption: lang.ROUTE_NUMBER
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routeRev',
-                caption: lang.ROUTING_REVISION
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routeDesc',
-                caption: lang.DESCRIPTION
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'mrpRouteRev',
-                caption: lang.MPR_REVISION
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'alternate',
-                caption: lang.ALTERNATE
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORG
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routeType',
-                caption: lang.ROUTING_TYPE
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routeReleased',
-                caption: lang.ROUTING_RELEASED,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.routeReleased == 'T' || data.routeReleased == true)? true: false;
-                    return cellvalue;
-                },
-            }, {
-                alignment: 'center',
-                allowEditing: false,
-                dataField: 'routingSequenceId',
-                caption: lang.ROUTE_SEQ_ID
+        let columns = [ {
+            "alignment":    'center',
+            "dataField":    'selected',
+            "caption":      lang.SELECTED,
+            "dataType":     'boolean',
+            "allowEditing": true
+        }, {
+            "alignment":    'center',
+            "dataType":     'boolean',
+            "dataField":    'updated',
+            "caption":      lang.UPDATED,
+            "allowEditing": false
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'routeCode',
+            "caption":      lang.ROUTE_CODE
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'routeNumber',
+            "caption":      lang.ROUTE_NUMBER
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'routeRev',
+            "caption":      lang.ROUTING_REVISION
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'routeDesc',
+            "caption":      lang.DESCRIPTION
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'mrpRouteRev',
+            "caption":      lang.MPR_REVISION
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'alternate',
+            "caption":      lang.ALTERNATE
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'hostOrganization',
+            "caption":      lang.HOST_ORG
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'businessUnit',
+            "caption":      lang.BUSINESS_UNIT
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'routeType',
+            "caption":      lang.ROUTING_TYPE
+        }, {
+            "alignment":          'center',
+            "allowEditing":       false,
+            "dataField":          'routeReleased',
+            "caption":            lang.ROUTING_RELEASED,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.routeReleased == 'T' || data.routeReleased == true) ? true : false;
+                return cellvalue;
             },
+        }, {
+            "alignment":    'center',
+            "allowEditing": false,
+            "dataField":    'routingSequenceId',
+            "caption":      lang.ROUTE_SEQ_ID
+        },
         ];
         return columns;
     }
 
     getRouteCodeOperationStepsColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'stepOrder',
+            "caption":   lang.STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderDesc',
+            "caption":   lang.STEP_ORDER_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderSub',
+            "caption":   lang.SUB_STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationCode',
+            "caption":   lang.OPERATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationDesc',
+            "caption":   lang.OPERATION_CODE_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'launchExternalType',
+            "caption":   lang.OPERATION_METHOD
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'opControlInspection',
+            "caption":            lang.INSPECTION,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'stepOrderDesc',
-                caption: lang.STEP_ORDER_DESCRIPTION
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'opControlManufacturing',
+            "caption":            lang.MANUFACTURING,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'opControlOsp',
+            "caption":            lang.OSP,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'opcodeRevision',
+            "caption":   lang.OPERATION_CODE_REVISION,
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'reworkStep',
+            "caption":            lang.REWORK_STEP,
+            "calculateCellValue": function (data) {
+                let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'operationDesc',
-                caption: lang.OPERATION_CODE_DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'launchExternalType',
-                caption: lang.OPERATION_METHOD
-            },
-            {
-                alignment: 'center',
-                dataField: 'opControlInspection',
-                caption: lang.INSPECTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'opControlManufacturing',
-                caption: lang.MANUFACTURING,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'opControlOsp',
-                caption: lang.OSP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'opcodeRevision',
-                caption: lang.OPERATION_CODE_REVISION,
-            },
-            {
-                alignment: 'center',
-                dataField: 'reworkStep',
-                caption: lang.REWORK_STEP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
-                    return cellvalue;
-                },
-            },
+        },
         ];
         return columns;
     }
@@ -367,7 +372,7 @@ class MassUpdateRouteController {
 
     selectAll() {
         this.upperGridData.forEach(row => {
-            if(!row.updated) {
+            if (!row.updated) {
                 row.selected = true;
             }
         });
@@ -375,7 +380,7 @@ class MassUpdateRouteController {
 
     unSelectAll() {
         this.upperGridData.forEach(row => {
-            if(!row.updated) {
+            if (!row.updated) {
                 row.selected = false;
             }
         });
@@ -384,13 +389,13 @@ class MassUpdateRouteController {
     applyUpdates() {
         let selectedRows = this.upperGridData.filter(row => row.selected == true);
         let params = {
-            routeCodeList: selectedRows,
-            specificInstruction: this.specificInstruction,
-            businessUnit: this.userData.businessUnit
+            "routeCodeList":       selectedRows,
+            "specificInstruction": this.specificInstruction,
+            "businessUnit":        this.userData.businessUnit
         };
         this.dataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
             .then(data => {
-                if(data.message) {
+                if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach(row => {
@@ -409,7 +414,6 @@ class MassUpdateRouteController {
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
-
 }
 
 export function openMassUpdateRoute(pageScope, specificInstruction, routeCodeList) {
