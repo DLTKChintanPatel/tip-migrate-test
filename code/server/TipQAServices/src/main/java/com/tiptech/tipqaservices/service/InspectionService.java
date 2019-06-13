@@ -1,4 +1,4 @@
-// LINT_TAG FFC55E0C7EC77F0263A82E0B9B2CBB4508839B01B6832D2F92DCC8340DE6FF32
+// LINT_TAG F6498B1E13533E16922F17F68DFEA1DC8F3D7042EE8431839891E6B71704D269
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -125,10 +125,13 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QIFUploadDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqadatamodel.dto.QIFStatisticalDataDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -174,6 +177,7 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
+import java.io.StringReader;
 import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
@@ -182,12 +186,16 @@ import java.util.List;
 import java.util.Locale;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import org.apache.logging.log4j.Level;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 
 @Service( value = "InspectionService" )
 @Scope( "singleton" )
@@ -315,6 +323,9 @@ public class InspectionService {
     
     @Autowired
     private SerialService serialService;
+    
+    @Autowired
+    private QIFService qifService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -4621,6 +4632,253 @@ public class InspectionService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setIpTraceHistsList(inspectionDAO.getIpTraceableHistoryList(request.getWorkOrder(), request.getSerialNumber(), request.getPartNumber(), businessUnitList));
         
+        return response;
+    }
+    
+    public QIFUploadDTO uploadIpInspection(QIFUploadDTO request) throws Exception, Throwable {
+        QIFUploadDTO response = new QIFUploadDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+           
+        IPInspectionResponseDTO ipInspection = new IPInspectionResponseDTO();
+        
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( request.getBusinessUnit() );
+        String ipTypeCode = bu.getIpTypeCodeDefault();
+        String inspectionType = "";
+        
+        IPInspectRecord ipInspectRecord = new IPInspectRecord();
+        IpType ipType = inspectionDAO.retrieveLatestIpTypeRevision(ipTypeCode, request.getBusinessUnit());
+        
+        if ( ipType != null) {
+            inspectionType = ipType.getDfltNewInspType();
+        } else {
+            inspectionType = "L";
+        }
+           
+        GItemMaster qifPartInfo = qifService.getQIFPartInfo(doc);
+            
+        ipInspectRecord.setPartNumber(qifPartInfo.getPartNumber());
+        ipInspectRecord.setPartRevision(qifPartInfo.getPartRevision());
+        ipInspectRecord.setTypeCode(ipTypeCode);
+        ipInspectRecord.setTypeRev(ipType.getTypeRev());
+        ipInspectRecord.setIptype(inspectionType);
+        ipInspectRecord.setInspStatus("S");
+        ipInspectRecord.setQtyAccepted( BigDecimal.ZERO );
+        ipInspectRecord.setQtyMrb( BigDecimal.ZERO );
+        
+        QIFStatisticalDataDTO statisticalData = qifService.getQIFStatisticalData(doc);
+        
+        if ( !isNullorEmpty(statisticalData.getInspectionStart())) {
+            String inspDate = statisticalData.getInspectionStart();
+            inspDate = inspDate.replace("T", " ");
+            inspDate = inspDate.replace("Z", "");
+            ipInspectRecord.setDateInsp(DateUtils.getDateFromISOString(inspDate));
+        }
+        
+        if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
+            ipInspectRecord.setCustomerNumber(statisticalData.getCustomerNumber());
+        }
+        
+        if ( isNullorEmpty(ipInspectRecord.getInspBy()) ) {
+            ipInspectRecord.setInspBy(request.getLoginId());
+        }
+        
+        if ( isNullorEmpty(ipInspectRecord.getStartedBy()) ) {
+            ipInspectRecord.setStartedBy(request.getLoginId());
+        }
+            
+        List<SerialDTO> serialDTOList = qifService.getQIFSerialNumbers(doc);
+        
+        ipInspectRecord.setLotQty(BigDecimal.valueOf(serialDTOList.size()));
+            
+            
+        ipInspection.setIpRec(ipInspectRecord);
+        ipInspection.setSerialList(serialDTOList);
+        
+        createIpRecord(ipInspection);
+            
+        return response;
+    }
+    
+    public QIFUploadDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
+        QIFUploadDTO response = new QIFUploadDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+        
+        Date now = dateUtils.getCurrentDBDate();
+        
+        String unitOfMeasure = null;
+        
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
+        
+        GItemMaster qifPartInfo = qifService.getQIFPartInfo(doc);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        GItemMaster gItemMaster = itemDAO.getItemMaster( qifPartInfo.getPartNumber(), businessUnits );
+        
+        if ( gItemMaster != null && !isNullorEmpty(gItemMaster.getUnitOfMeasure()) ) {
+            unitOfMeasure = gItemMaster.getUnitOfMeasure();            
+        }
+        
+        QIFStatisticalDataDTO statisticalData = qifService.getQIFStatisticalData(doc);
+        
+        List<QIFCriteriaDataDTO> criteriaDataList = qifService.getQIFCriteriaData(doc);
+        GetIpCriteriaHistAuditTrailResponseDTO critList;
+        
+        for ( int i = 0; i < criteriaDataList.size(); i++ ) {
+            QIFCriteriaDataDTO criteriaData = criteriaDataList.get( i );
+            
+            IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+            
+            critRequest.setCritCode(criteriaData.getCritCode());
+            critRequest.setOperationCode(ipSetup.getDfltKeyValue());
+            critRequest.setProcessCode(ipSetup.getDfltKeyValue());
+            if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
+                critRequest.setPartNumber(qifPartInfo.getPartNumber());
+            } else {
+                critRequest.setPartNumber(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+                critRequest.setPartRevision(qifPartInfo.getPartRevision());
+            }
+            if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
+                critRequest.setCustomer(statisticalData.getCustomerNumber());
+            } else {
+                critRequest.setCustomer(ipSetup.getDfltKeyValue());
+            }
+            critRequest.setBusinessUnit(request.getBusinessUnit());
+            
+            critList = inspectionDAO.getSpecificCrit(critRequest, true);
+            if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
+                continue;
+            }
+            
+            SaveIpCriteriaRequestDTO saveIpCriteriaRequest = new SaveIpCriteriaRequestDTO();
+            IpCriteria ipCriteria = new IpCriteria();
+            
+            ipCriteria.setFirstarticle(ipSetup.getDfltFirstarticle());
+            ipCriteria.setLotByLot(ipSetup.getDfltLotByLot());
+            ipCriteria.setRework(ipSetup.getDfltRework());
+            ipCriteria.setEngineering(ipSetup.getDfltEngineering());
+        
+            if ( !isNullorEmpty(ipSetup.getSampMthdDflt()) ) {
+                ipCriteria.setPlanCode(ipSetup.getSampMthdDflt());
+            }
+        
+            if ( ipSetup.getAqlDflt() != null) {
+                ipCriteria.setAql(ipSetup.getAqlDflt());
+            } else {
+                ipCriteria.setPercentQty(100L);
+            }
+        
+            if ( !isNullorEmpty(ipSetup.getDfltClassification()) ) {
+                ipCriteria.setClassification(ipSetup.getDfltClassification());
+            }
+        
+            if ( !isNullorEmpty(ipSetup.getInspLevelDflt()) ) {
+                ipCriteria.setInspectionLevel(ipSetup.getInspLevelDflt());
+            }
+        
+            if ( "F".equals(ipSetup.getReqCritApproval()) ) {
+                ipCriteria.setApprovedBy("system");
+                ipCriteria.setDateApproved(now);
+                if ( "F".equals(ipSetup.getReqNewCritReadyAppr()) ) {
+                    ipCriteria.setCritStatus("A");
+                }
+            } else {
+                if ( "F".equals(ipSetup.getReqNewCritReadyAppr()) ) {
+                    ipCriteria.setCritStatus("W");
+                } else {
+                    ipCriteria.setCritStatus("N");
+                }
+            }
+        
+            if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
+                ipCriteria.setPartNumber(qifPartInfo.getPartNumber());
+            } else {
+                ipCriteria.setPartNumber(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+                ipCriteria.setPartRevision(qifPartInfo.getPartRevision());
+            }
+        
+            ipCriteria.setBusinessUnit(request.getBusinessUnit());
+        
+            ipCriteria.setPeriodType("N");
+            ipCriteria.setPreloadQtyType("1");
+            ipCriteria.setAttachmentGrpViewable(0L);
+            ipCriteria.setToolNumbersRequired("F");
+            ipCriteria.setAllowAttributeSpecs("F");
+            ipCriteria.setRequireRevision("F");
+            ipCriteria.setReviewCommentsMtsn(0L);
+            ipCriteria.setIsReviewTextRevised("F");
+            ipCriteria.setHostMrpType("IMPORT");
+            ipCriteria.setHostLastImportDate(now);
+            ipCriteria.setPrvntIfPriorCritIncmp("F");
+            ipCriteria.setWhoModified("system");
+            ipCriteria.setAccountability("C");
+            ipCriteria.setCritRev(1L);
+            ipCriteria.setCritDate(now);
+            
+            if ( !isNullorEmpty(unitOfMeasure)) {
+                ipCriteria.setUnits2(unitOfMeasure);
+            }        
+                
+            if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
+                ipCriteria.setCustomerNumber(statisticalData.getCustomerNumber());
+            } else {
+                ipCriteria.setCustomerNumber(ipSetup.getDfltKeyValue());
+            }
+            
+            ipCriteria.setOperationCode(ipSetup.getDfltKeyValue());
+            ipCriteria.setProcessCode(ipSetup.getDfltKeyValue());
+            
+            ipCriteria.setCritCode(criteriaData.getCritCode());
+            ipCriteria.setMeasurementReq(criteriaData.getMeasurementReq());
+            ipCriteria.setMeasurementType(criteriaData.getMeasurementType());
+            ipCriteria.setToleranceType(criteriaData.getToleranceType());
+                        
+            if ( !isNullorEmpty(criteriaData.getCritDesc()) ) {
+                ipCriteria.setCritDesc(criteriaData.getCritDesc());
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getSpecMin()) ) {
+                ipCriteria.setSpecMin(new BigDecimal(criteriaData.getSpecMin()));
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getSpecMax()) ) {
+                ipCriteria.setSpecMax(new BigDecimal(criteriaData.getSpecMax()));
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getTarget()) ) {
+                ipCriteria.setTarget(new BigDecimal(criteriaData.getTarget()));
+            }
+        
+            saveIpCriteriaRequest.setCritRecord(ipCriteria);
+            saveIpCriteriaRequest.setBusinessUnit(request.getBusinessUnit());
+            saveIpCriteriaRequest.setIsCreating(true);
+            saveIpCriteriaRequest.setIsUpdating(false);
+        
+            saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+        }
         return response;
     }
 }
