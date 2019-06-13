@@ -524,6 +524,9 @@
                             <div class="col-sm-2" style="margin-top:24px;"> 
                                 <button type="button" class="btn btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
                             </div>
+                            <div class="col-sm-5" style="margin-top: 30px;">
+                                <label>{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{vm.domain.currentOperationInfo.operation.minToolsRequired}}
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12" style="height: 300px">

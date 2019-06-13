@@ -1,4 +1,4 @@
-// LINT_TAG 39603FE40B28F86C7AA05A203C1023746B90EC9FDC7E5CE6FF0A2586A994BBDB
+// LINT_TAG 2B797022A4D7B51560AD7B3F75E1D35568C4D2F32546AA2298C470E8D0ADF616
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -864,36 +864,25 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SFE PwAdmin Data
     getPwadmin() {
-        var deferred = this.$q.defer();
-        if (this.objectIsEmpty(this.domain.sfePwAdmin)) {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getSFEPwAdmin(params)
-                .then(data => {
-                    $log.info('get sfepwadmin: ', data.data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
-                        deferred.resolve();
-                    } else {
-                        this.domain.setSfePwadmin(data.data.sfePwAdmin);
-                        this.sfePwadmin = data.data.sfePwAdmin;
-                        if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
-                            this.completionsVisible = true;
-                        }
-                        deferred.resolve();
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSFEPwAdmin(params)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data.data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningModalParent").modal("show");
+                    deferred.resolve();
+                } else {
+                    this.domain.setSfePwadmin(data.data.sfePwAdmin);
+                    this.sfePwadmin = data.data.sfePwAdmin;
+                    if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
+                        this.completionsVisible = true;
                     }
-                });
-        } else {
-            this.sfePwadmin = this.domain.sfePwAdmin;
-            if (this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T") {
-                this.completionsVisible = true;
-            }
-            deferred.resolve();
-        }
-        return deferred.promise;
+                }
+            });
     }
 
     refreshCurrentData() {
@@ -2394,6 +2383,23 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'workOrderQty',
                 "caption":   lang.TOTAL_QTY,
+                "visible":   false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reqToolUsage',
+                "caption":            lang.REQUIRE_TOOL_NUMBER_ENTRY,
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reqToolUsage == 'T' || data.reqToolUsage == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minToolsRequired',
+                "caption":   lang.MINIMUM_NUMBER_OF_TOOL_REQUIRED,
                 "visible":   false
             },
             {
