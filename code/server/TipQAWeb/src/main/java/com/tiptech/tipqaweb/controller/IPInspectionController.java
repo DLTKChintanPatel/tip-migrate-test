@@ -1,4 +1,4 @@
-// LINT_TAG 8642418955BD40768F9952B6DDEF01503ABAEF46F291C8B04AD5567A6EABDEA3
+// LINT_TAG 5BE6A79DFE461A69942524551165D6135CD4042F81DAF541E2D4DA9E0B0C8E09
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -31,7 +31,6 @@ import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
@@ -73,10 +72,12 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -198,8 +199,8 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
-    public SerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
-        SerialListResponseDTO response = null;
+    public SerialMapDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
+        SerialMapDTO response = null;
         
         try {
             if (req != null && req.validate()) {
@@ -208,7 +209,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
-            response = new SerialListResponseDTO();
+            response = new SerialMapDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
@@ -953,6 +954,34 @@ public class IPInspectionController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IPInspectionTraceHistListResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
+    public QIFUploadDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
+        QIFUploadDTO response = null;
+        try {
+            response = inspectionService.uploadIpCriteria(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new QIFUploadDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/uploadIpInspection", method = RequestMethod.PUT)
+    public QIFUploadDTO uploadIpInspection (@RequestBody QIFUploadDTO request){
+        QIFUploadDTO response = null;
+        try {
+            response = inspectionService.uploadIpInspection(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new QIFUploadDTO();
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

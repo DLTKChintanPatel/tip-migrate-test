@@ -1,8 +1,12 @@
-// LINT_TAG 29421CCB086F8AD67F610A3AC2A55B739816C07FCC85D3B99B70A81B499B4A6
+// LINT_TAG 75E33C471D18535902B42AA5D2C74E29E951BEE4D7B31CD11EBBBE6FF93B561D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -11,13 +15,15 @@ import java.util.Date;
 public class GtTstStationHst  extends DomainBase {
 
 
-     private long gtTstStationHstPk;
-     private String toolNum;
-     private String subToolNum;
-     private String whoModified;
-     private Date dateModified;
-     private String reasonModified;
-     private String businessUnit;
+     protected long gtTstStationHstPk;
+     protected String toolNum;
+     protected String subToolNum;
+     protected String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     protected Date dateModified;
+     protected String reasonModified;
+     protected String businessUnit;
 
     public GtTstStationHst() {
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 38A144E439167FEB348B9C86BE5586AB23E1DCB4A557DE3952A6F757592F3116
+// LINT_TAG FA627F7CC7797D3925FBD4726FFF3A256F3C52B7067257D812924D86EBA379F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
@@ -97,6 +98,7 @@ import com.tiptech.tipqadatamodel.dao.TablesNameDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -339,6 +341,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
@@ -527,6 +530,7 @@ import com.tiptech.tipqaservices.dto.GtStdUsedResponeDTO;
 import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
@@ -889,6 +893,10 @@ public class CommonCodeMaintService {
     private GtCalRecordDAO gtCalRecordDAO;
     
     @Autowired AttachmentsService attachmentService;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -2426,6 +2434,7 @@ public class CommonCodeMaintService {
             gtLocationResponseDTO.setAlternateGtLocationContact(sr.getAlternateGtLocationContact());
             gtLocationResponseDTO.setDateRevised(sr.getDateRevised());
             gtLocationResponseDTO.setRevisedBy(sr.getRevisedBy());
+            gtLocationResponseDTO.setBusinessUnit(sr.getBusinessUnit());
             stockroomList.add(gtLocationResponseDTO);
         }
         response.setGtLocationList(stockroomList);
@@ -3444,20 +3453,34 @@ public class CommonCodeMaintService {
         for(GtProgramToLogin pl : programToLogin) {
             GtProgramToLoginResponseDTO gtProgramToLoginResponseDTO = new GtProgramToLoginResponseDTO();
 
+            AcIds acIdRec = businessUnitDAO.getAcIds(pl.getLoginid());
+            gtProgramToLoginResponseDTO.setFirstname(acIdRec.getFirstname());
+            gtProgramToLoginResponseDTO.setLastname(acIdRec.getLastname());
             gtProgramToLoginResponseDTO.setProgramCode(pl.getProgramCode());
             gtProgramToLoginResponseDTO.setLoginid(pl.getLoginid());
             gtProgramToLoginResponseDTO.setBusinessUnit(pl.getBusinessUnit());
             gtProgramToLoginResponseDTO.setOrigBusinessUnit(pl.getOrigBusinessUnit());
+            gtProgramToLoginResponseDTO.setGtProgramToLoginPk(pl.getGtProgramToLoginPk());
             programToLoginList.add(gtProgramToLoginResponseDTO);
         }
         response.setGtProgramToLoginList(programToLoginList);
         return response;
     }
+    
+    public boolean deleteGtProgramToLoginRel(GtProgramToLoginRequestDTO request) throws Exception {
+        boolean deleteResponse = false;
+        GtProgramToLogin gtProgramToLogin =  new GtProgramToLogin();
+        gtProgramToLogin.setBusinessUnit(request.getBusinessUnit());
+        gtProgramToLogin.setOrigBusinessUnit(request.getOrigBusinessUnit());
+        gtProgramToLogin.setLoginid(request.getLoginid());
+        gtProgramToLogin.setProgramCode(request.getProgramCode());
+        gtProgramToLogin.setGtProgramToLoginPk(request.getGtProgramToLoginPk());
+        deleteResponse = gtProgramToLoginDAO.deleteObject(gtProgramToLogin);
+        return deleteResponse;
+    }
 
     public GtProgramToLoginResponseListDTO saveOrUpdateProgramToLogin(GtProgramToLoginRequestListDTO req) throws Exception {
-        GtProgramToLoginResponseListDTO response = new GtProgramToLoginResponseListDTO();
-        GtProgramToLoginResponseDTO responseDTO = new GtProgramToLoginResponseDTO();
-        List<GtProgramToLoginResponseDTO> gtPLList = new ArrayList<GtProgramToLoginResponseDTO>();
+        GtProgramToLoginResponseListDTO response = null;
         GtProgramToLogin gtProgramToLogin = null;
         String programCode = req.getProgramCode();
         for(GtProgramToLoginRequestDTO gtProgramToLoginRequest : req.getGtProgramToLoginRequest()) {
@@ -3465,23 +3488,24 @@ public class CommonCodeMaintService {
             gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(gtProgramToLoginRequest.getProgramCode(), gtProgramToLoginRequest.getLoginid(), businessUnits);
 
             if(gtProgramToLogin != null && gtProgramToLoginRequest.isIsNew()) {
+                response = new GtProgramToLoginResponseListDTO();
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setMessage("DUPLICATE_INDUSTRIAL_SECURITY_CLASS_CODE");
+                response.setMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
             } else {
                 if(gtProgramToLoginRequest.isIsNew()) {
                     gtProgramToLogin = new GtProgramToLogin(0, programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
                     gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
                 } else {
+                    gtProgramToLogin = new GtProgramToLogin(gtProgramToLoginRequest.getGtProgramToLoginPk(), programCode, gtProgramToLoginRequest.getLoginid(), gtProgramToLoginRequest.getBusinessUnit(), gtProgramToLoginRequest.getOrigBusinessUnit());
                     gtProgramToLogin.setLoginid(gtProgramToLoginRequest.getLoginid());
                     gtProgramToLoginDAO.saveOrUpdateProgramToLogin(gtProgramToLogin, gtProgramToLoginRequest.isIsNew());
                 }
-                PropertyHelper.copyProperties(gtProgramToLogin, responseDTO);
-                gtPLList.add(responseDTO);
-
-                response.setGtProgramToLoginList(gtPLList);
             }
-
         }
+        GtProgramToLoginRequestDTO req2 = new GtProgramToLoginRequestDTO();
+        req2.setBusinessUnit(req.getBusinessUnit());
+        req2.setProgramCode(req.getProgramCode());
+        response = this.getProgramToLogin(req2);
         return response;
 
     }
@@ -5399,7 +5423,6 @@ public class CommonCodeMaintService {
                 woCompResp.getResults().add(0, wo.getWorkOrder());
                 response.getResults().addAll(woCompResp.getResults());
             } 
-
         }
         if(response.getCanClose().equals("N")){
             response.getResults().add(0, "Cannot close this Repair Order due to verification issues on the following Work Orders: ");
@@ -5407,6 +5430,11 @@ public class CommonCodeMaintService {
             response.getResults().add(0, "This Repair Order and associated Work Orders can be closed. ");
         } 
         response.getResults().add(0, "Repair Order Close Verification results: ");
+        return response;
+    }
+    
+    public GtTestStaionAuditTrailResponseDTO getGtTstStationAuditTrail(GtTestStationAuditRequestDTO request){
+        GtTestStaionAuditTrailResponseDTO response = gtTstStationDAO.getGtTstStationAuditTrail(request.getBusinessUnit(), request.getToolNum());
         return response;
     }
     

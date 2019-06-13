@@ -1,4 +1,4 @@
-// LINT_TAG A924092B6BE057EB168A042E80027DCE2A718E7D2C1909743802C0C4F2744B9B
+// LINT_TAG 109AA4325A28CA1E67FD7086E41E216EFFFD3175FF01B3CC6985089F35B1EC95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,7 @@ public class assetInventoryDTO {
     }
     
     public assetInventoryDTO(Object[] element, String toolOption) {
-        this.updatedRecord = (String)element[0]; 
+        this.updatedRecord = "T"; 
         this.toolNum = (String)element[1];
         this.toolNumRev = ((BigDecimal)element[2]).longValue();
         this.gtStatusCode = (String)element[3];

@@ -1,4 +1,4 @@
-// LINT_TAG F1813B064A06DA5FA0BD87D1D9F8CB67C33CC35C15E1278BDC5DBED0CA6344B2
+// LINT_TAG BB366466E7DEDE51C05008C7D276B3ED2B8324C75A3E9750A50E24207F039E1E
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -60,7 +60,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {

@@ -138,6 +138,9 @@ public class OracleToQAOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonProperty("Contract")
+    public String projectCatSet;
 
 
 
