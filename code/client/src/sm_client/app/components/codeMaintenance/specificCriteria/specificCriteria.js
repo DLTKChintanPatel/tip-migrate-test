@@ -18,7 +18,8 @@ import operationFindForm from '../../common/operationFindForm/operationFindForm'
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+import workinstructiondomain from '../../workInstruction/workInstruction';
 import 'angular-ui-sortable';
 
 let specificCriteria = angular.module('app.specificcriteria', [
@@ -30,7 +31,9 @@ let specificCriteria = angular.module('app.specificcriteria', [
     specificCriteriaDetail.name,
     specificCriteriaList.name,
     specificCriteriaReview.name,
-    specificCriteriaUsage.name
+    specificCriteriaUsage.name,
+    messageDialogBox.name,
+    workinstructiondomain.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

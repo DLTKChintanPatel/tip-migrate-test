@@ -328,6 +328,27 @@ class specificCriteriaListService {
        return columns;
    }
 
+   getrequiredToolsGridColumns(lang) {
+    let columns = [
+        {
+            alignment: 'center',
+            dataField: 'assetName',
+            caption: lang.ASSET_NUMBER_ASSET_FAMILY
+        },
+        {
+            alignment: 'center',
+            dataField: 'assetType',
+            allowEditing: false,
+            caption: lang.ASSET_TYPE
+        }];
+        return columns;
+    
+   }
+
+   addNewRequiredTool() {
+       
+   }
+
     static factory ( dataService ) {
         return new specificCriteriaListService( dataService );
     }

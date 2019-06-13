@@ -24,8 +24,11 @@ class IpInspectInspectController extends IpInspectController {
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
         this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
+        this.RIToolListingGridContainer = this.enums.RI_TOOL_USAGE_GRID_CONTAINER;
+        this.RIToolUsageGridGenericName = this.RI_TOOL_USAGE_GRID_GENERIC_NAME;
         this.selectedCriteria = [];
         this.selectedRowIndex = 0;
+        this.RIToolListingData = [];
 
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
@@ -1197,6 +1200,7 @@ class IpInspectInspectController extends IpInspectController {
         $log.info( 'IpInspectionDetailController.getIPRecordToolsGridSettings()' );
 
         this.ipToolUsageGridConfiguration = this.getIpToolUsageGridConfig( this.vari[0] );
+        this.RIToolListingGridConfiguration = this.getRIToolListingGridConfig(this);
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $( '#ipRecordTools' ).on( 'shown.bs.modal', function () {
@@ -1253,6 +1257,62 @@ class IpInspectInspectController extends IpInspectController {
             $log.info( 'onRowClick', e );
         };
         return gridConfig;
+    }
+
+    getRIToolListingGridConfig (self) {
+        this.RIToolListingData = [
+            {
+                id: 1,
+                assetName: 'asfdasd',
+                req_satisfied: true
+            },
+            {
+                id: false,
+                assetName: 'asfdasd',
+                req_satisfied: false
+            },
+            
+
+        ];
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getRIToolGridColumns( self.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+
+                 if (col.dataField === 'req_satisfied') {
+                     col.cellTemplate = (container, options) => {
+                         if(options.data.req_satisfied) {
+                         container.append(self.$compile(`<i class="glyphicon glyphicon-ok
+                         noMargin pull-right" style="color:green"></i>`)(self.scope));
+                         } else {
+                            container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
+                            noMargin pull-right" style="color:red"></i>`)(self.scope));
+                         }
+                    };
+                 }
+            });
+        }
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+    getRIToolGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'assetName',
+                caption: lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                alignment: 'center',
+                dataField: 'req_satisfied',
+                caption: "Req Satisfied"
+            }];
+            return columns;
     }
 
     addTool () { //Validate entered Tool Number and save.

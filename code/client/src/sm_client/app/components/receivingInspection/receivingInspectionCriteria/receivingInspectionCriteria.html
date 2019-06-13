@@ -323,9 +323,15 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-12" style="height: 300px">
+                    <div class="col-sm-5" style="height: 300px">
                         <tipgrid gridcontainer="vm.RIToolUsageGridContainer" gridconfig="vm.riToolUsageGridConfiguration"
                             results="vm.criteriaToolUsageData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
+                        </tipgrid>
+                    </div>
+                    <label>Required Tools Listing</label>
+                    <div class="col-sm-5" style="height: 300px">
+                        <tipgrid gridcontainer="vm.RIToolListingGridContainer" gridconfig="vm.RIToolListingGridConfiguration"
+                            results="vm.RIToolListingData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
                         </tipgrid>
                     </div>
                 </div>

@@ -946,6 +946,8 @@ class Enums {
         // Record Tool lUsage
         this.RECORD_TOOL_USAGE_GRID_CONTAINER = 'recordToolUsageGridContainer';
         this.RECORD_TOOL_USAGE_GRID_GENERIC_NAME = 'recordToolUsageGridGenericName';
+        this.RI_TOOL_USAGE_GRID_CONTAINER = 'RIToolUsageGridContainer';
+        this.RI_TOOL_USAGE_GRID_GENERIC_NAME = 'RIToolUsageGridGenericName';
 
         // CH Type
         this.CH_TYPE_REL_CA_TYPE_GRID_CONTAINER = 'chTypeRelCaTypeGridContainer';

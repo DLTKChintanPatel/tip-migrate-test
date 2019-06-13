@@ -26,6 +26,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.RICriteriaGenericName = this.enums.RECEIVING_INSPECTION_CRITERIA_LIST_GENERIC_NAME;
         this.RIToolUsageGridContainer = this.enums.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER;
         this.riFaiDetailGridContainer = this.enums.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER;
+        this.RIToolListingGridContainer = this.enums.RI_TOOL_USAGE_GRID_CONTAINER;
+        this.RIToolUsageGridGenericName = this.RI_TOOL_USAGE_GRID_GENERIC_NAME;
         this.$q = $q;
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
@@ -34,6 +36,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.loadingFirstArticle = false;
         this.editingField = false;
         this.validationData = null;
+        this.RIToolListingData = [];
+        this.RIToolListingGridConfiguration = this.RIToolListingGridConfig(this);
         this.toolNumEntry = {
             "toolNum":            "",
             "toolNumDesc":        "",
@@ -115,6 +119,31 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             self.changeSelectedRow();
             self.loadInspectionData();
         });
+    }
+
+    RIToolListingGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getRIToolListingGridColumns( this.vari[0] );
+        
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+
+        return gridConfig;
+    }
+
+    getRIToolListingGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'assetName',
+                caption: lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                alignment: 'center',
+                dataField: 'assetType',
+                caption: 'Req Satisfied'
+            }];
+            return columns;
     }
 
     setEditingStatus() {
