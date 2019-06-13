@@ -1,4 +1,4 @@
-// LINT_TAG 4B6C51859CD3F2BB1A21BCA5F396A206DA0ED1B8C639CA7DA022A223355A2E9C
+// LINT_TAG 1463B39939BF148F8ECF314A46A79BED16835696AD0E201736BD8AD1909B7F4C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -155,9 +155,15 @@ public class TemperatureControlledMaterialService {
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
-                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive()) || !"IN".equals(invStatus.getStatus())) {
+                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if (!"IN".equals(invStatus.getStatus())) {
+                    success = false;
+                    response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
@@ -283,9 +289,15 @@ public class TemperatureControlledMaterialService {
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
-                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive()) || !"OUT".equals(invStatus.getStatus())) {
+                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if (!"OUT".equals(invStatus.getStatus())) {
+                    success = false;
+                    response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
