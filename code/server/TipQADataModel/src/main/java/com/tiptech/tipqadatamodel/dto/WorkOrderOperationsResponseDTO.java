@@ -1,4 +1,4 @@
-// LINT_TAG 771E3A76F881904FF4DFCB27307E5749788C98B2F23B0FCF26B47E684997CAB1
+// LINT_TAG 4E31F44EC93BF2CE7F8C30DD6403EFAC3B5A2D7B52E4ED1975BFD483AFD3674
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,8 @@ public class WorkOrderOperationsResponseDTO {
     private Map<String, OperationCustomElement> customDataSegments;
     private long minStepSn;
     private String preventIfPriorIncomplete;
+    private String reqToolUsage;
+    private Long minToolsRequired;
     
     public WorkOrderOperationsResponseDTO () {
 
@@ -134,6 +136,8 @@ public class WorkOrderOperationsResponseDTO {
         this.reqSfeWitness = ( element[47] == null ) ? "N" : (String) element[47];
         this.GOperationPk = ( element[48] != null ) ? ( (BigDecimal) element[48] ).longValue() : 0;
         this.preventIfPriorIncomplete = ((element[49] != null) ? ((String)element[49]) : "F");
+        this.reqToolUsage = ((element[50] != null) ? ((String)element[50]) : "F");
+        this.minToolsRequired = ( element[51] != null ) ? ( (BigDecimal) element[51] ).longValue() : 0;
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -566,6 +570,22 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
+    }
+
+    public String getReqToolUsage() {
+        return reqToolUsage;
+    }
+
+    public void setReqToolUsage(String reqToolUsage) {
+        this.reqToolUsage = reqToolUsage;
+    }
+
+    public Long getMinToolsRequired() {
+        return minToolsRequired;
+    }
+
+    public void setMinToolsRequired(Long minToolsRequired) {
+        this.minToolsRequired = minToolsRequired;
     }
 
 }
