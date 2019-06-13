@@ -19,6 +19,7 @@ class InventoryMasterController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.isImUpdating = false;
         this.domain.isImCreating = false;
+        this.requalificationCommentText = '';
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -439,15 +440,9 @@ class InventoryMasterController extends ComponentController {
 
     openRequalificationPrompt() {
         const self = this;
-        this.dataService.getRequalificationData({
-            "inventoryItemNumber": this.domain.currentSelectedIM.inventoryItemNumber,
-            "businessUnit":        this.userData.businessUnit
-        })
-            .then((data) => {
-                self.domain.requalificationAttachmentGrp = data.data.attachmentGrp;
-                self.requalificationAttachSettings.attachmentGrp = data.data.attachmentGrp ? data.data.attachmentGrp : 0;
-                self.getRequalificationMemoText(data.data.commentMtsn);
-            });
+        self.domain.requalificationAttachmentGrp = 0;
+        self.requalificationAttachSettings.attachmentGrp = 0;
+        self.requalificationCommentText = '';
         self.domain.requalifiedBy = this.userData.loginId;
         angular.element('#requalification').modal('show');
     }
@@ -508,8 +503,8 @@ class InventoryMasterController extends ComponentController {
                 "businessUnit":                   self.userData.businessUnit,
                 "attachmentGrp":                  self.domain.requalificationAttachmentGrp
             },
-            "commentText":    self.domain.requalificationCommentText,
-            "commentUpdated": self.domain.requalificationCommentUpdated,
+            "commentText":    self.requalificationCommentText,
+            "commentUpdated": true,
             "businessUnit":   self.userData.businessUnit,
             "rStatus":        'A'
         };
