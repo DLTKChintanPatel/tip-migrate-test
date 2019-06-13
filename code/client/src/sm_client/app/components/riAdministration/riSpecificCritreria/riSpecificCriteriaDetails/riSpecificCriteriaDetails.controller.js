@@ -1,4 +1,4 @@
-// LINT_TAG E4815D37009C6B6738CF358F920A19AD45B49B861D9AC5D527229E9885BDCB1C
+// LINT_TAG 31E231EFD060C00F0A69D1DEB87FD22BA1BCFF72FB2169AB589B856245A1782C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -651,6 +651,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {
