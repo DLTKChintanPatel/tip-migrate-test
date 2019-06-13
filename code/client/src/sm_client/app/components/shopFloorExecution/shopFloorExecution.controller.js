@@ -1,4 +1,4 @@
-// LINT_TAG 139A0A30C4AE49B987E914EA9BBA0DDD1BBA3AFB32FDDFEEACC96276C491379E
+// LINT_TAG 39603FE40B28F86C7AA05A203C1023746B90EC9FDC7E5CE6FF0A2586A994BBDB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1402,6 +1402,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openSerialNumbersModal() {
+        this.hasDestroyedSerial = false;
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -1475,6 +1476,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSerialNumbersGridColumns(lang) {
+        let self = this;
         let columns = [
             {
                 "alignment":          'center',
@@ -1493,6 +1495,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "cellTemplate": function (container, options) {
                     if (options.data.isScrapped) {
                         container.addClass('tip-red-background');
+                        self.hasDestroyedSerial = true;
                     }
                     container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
                 }
@@ -2514,6 +2517,7 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
                         this.scrapQty = 0;
+                        this.hasDestroyedSerial = false;
                         if (data.data.serializedWorkOrder == true) {
                             // Serializes WO
                             this.serialNumbers = [];
@@ -2522,6 +2526,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.scrapStatusBySerial = {};
                             for (let key in data.data.gSerialAssignList) {
                                 this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                            }
+                            for (let key in this.scrapStatusBySerial) {
+                                this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
                             }
                             for (let key in this.scrapStatusBySerial) {
                                 if (this.scrapStatusBySerial[key]) {
