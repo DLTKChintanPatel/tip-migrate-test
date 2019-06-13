@@ -1,4 +1,4 @@
-// LINT_TAG 1640086F628C5F2661837528F988E1C60EAB1A29628B7F67A031E4190723D8C0
+// LINT_TAG 82604A6BCF12724A3C03E893BE77946DA41E6C1C9D43F0E49023C2816174F0F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,6 +151,11 @@ public class ExportLicenseService {
         Map hm = exportLicense.getPartNumberMap();
         if (isNull(exportLicense.getCountryCodeMap()) || isNull(exportLicense.getLoginId())) {
             throw new IllegalArgumentException(exportLicense.toString());
+        }
+        
+        //If there is no record in ItemMaster then show part
+        if(gItemMaster == null) {
+            return restricted;
         }
         
         // If ActivateExportControl is off, we already know user doesn't have Proprietary
