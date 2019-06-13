@@ -1,4 +1,4 @@
-// LINT_TAG 2263230915E3144967318D1E961F1274DE1D1FF84EFE50229E1146AEB9CCBC8E
+// LINT_TAG B2004BE176EEE4235DA7E9EE0B1C69412DC3FA86F02DDD9DD892A98B018C5AA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -163,10 +163,10 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " +
                     "ASL interface to staging");
             response = interfaceOracleToTipQaDAO.processAgentASL(businessUnit, agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ASL interface to staging");
         }
         catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentASL Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

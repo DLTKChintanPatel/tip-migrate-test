@@ -1,4 +1,4 @@
-// LINT_TAG 81C5B960637AB4D18AC7BD10DD908B43BC4603AE0E228F6DE436D490F8FDA34E
+// LINT_TAG BA051F072DAB1F9E3C43EE8A9660E3C0C5F9F59D9237888D1B1F9D8FE715BC8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -375,18 +375,16 @@ public class InterfaceOracleToTipQaDAO {
         Boolean response = false;
 
 //        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL");
 
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "SR_PART_NUMBER_STATUS");
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ASL");
         lastRan = hostDateObj.getDateModified();
 
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("select * from TIPQA_APROVED_SUPPLIER_LIST_V ");
-
-        //@TODO SET FILTER
-        //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-        sql.append("where ");
+        sql.append("where 1=1 ");
         if (!Objects.isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
         }
@@ -398,8 +396,6 @@ public class InterfaceOracleToTipQaDAO {
             Session session = sessionFactoryORA.openSession();
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
-                //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-//                query.setParameter("workOrder", agentOptions.workOrder);
                 if (!Objects.isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
                 }
@@ -418,12 +414,11 @@ public class InterfaceOracleToTipQaDAO {
                     asl.setBusinessUnit(businessUnit);
                     asl.setHostImportedAt(dateUtils.getDateTime());
                     asl.setHostMrpType(agentInfo.getMrpType());
-                    asl.setHostOrganization((String)queryResult[1]);
 
+                    asl.setSupplierStatus((String) queryResult[10]);
                     asl.setSupplierNumber((String)queryResult[11]);
                     asl.setSiteCode((String)queryResult[12]);
                     asl.setPartNumber((String)queryResult[13]);
-                    asl.setPartNumber((String)queryResult[15]);
                     asl.setCommodityCode((String)queryResult[15]);
 
                     response = stgAslDAO.saveASL(asl, true, logId, agentInfo);
@@ -438,17 +433,16 @@ public class InterfaceOracleToTipQaDAO {
                 session.close();
             }
         }
-
-
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL");
+        
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL STATUS");
+        
         lastRan = null;
-        hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "SR_VALID_STATUS");
+        hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ASL_STATUS");
         lastRan = hostDateObj.getDateModified();
 
         sql.append("select * from TIPQA_ASL_STATUSES_V ");
-
-        //@TODO SET FILTER
-        //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-        sql.append("where ");
+        sql.append("where 1=1 ");
         if (!Objects.isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
         }
@@ -460,8 +454,6 @@ public class InterfaceOracleToTipQaDAO {
             Session session = sessionFactoryORA.openSession();
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
-                //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-//                query.setParameter("workOrder", agentOptions.workOrder);
                 if (!Objects.isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
                 } else {
@@ -473,35 +465,9 @@ public class InterfaceOracleToTipQaDAO {
                 List<Object[]> host = query.list();
                 for (Object[] queryResult : host) {
                     hostRecordDate = (Date) queryResult[0];
-                    /**
-                     * SELECT STATUS_ID, 0
-                     *     (
-                     *     CASE STATUS
-                     *       WHEN 'Approved'
-                     *       THEN 'A'
-                     *       WHEN 'Debarred'
-                     *       THEN 'D'
-                     *       ELSE 'U'
-                     *     END) AS STATUS_CODE, 1
-                     *     STATUS, 2
-                     *     STATUS_DESCRIPTION, 3
-                     *     LAST_UPDATE_DATE, 4
-                     *     (
-                     *     CASE
-                     *       WHEN INACTIVE_DATE > SYSDATE
-                     *       THEN 'A'
-                     *       WHEN INACTIVE_DATE IS NULL
-                     *       THEN 'A'
-                     *       ELSE 'I'
-                     *     END) AS R_STATUS 5
-                     */
+                    
                     StgAslStatus aslStatus = new StgAslStatus();
                     aslStatus.setId(Long.parseLong((String) queryResult[0]));
-//                    aslStatus.setHostOrganization((String) queryResult[2]);
-//                    aslStatus.setBusinessUnit(businessUnit);
-//                    aslStatus.setHostImportedAt(dateUtils.getDateTime());
-//                    aslStatus.setHostMrpType(agentInfo.getMrpType());
-//                    aslStatus.setHostOrganization((String) queryResult[1]);
 
                     aslStatus.setStatusCode((String) queryResult[1]);
                     aslStatus.setSupplierStatus((String) queryResult[2]);
@@ -518,6 +484,8 @@ public class InterfaceOracleToTipQaDAO {
                 session.close();
             }
         }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL STATUS");
+
         return response;
     }
 

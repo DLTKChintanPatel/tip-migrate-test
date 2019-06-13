@@ -1,4 +1,4 @@
-// LINT_TAG 1A67DAA425C46DECD5953C6E658B1BA760DAF994B236846E70D1E4F30F1ECEB5
+// LINT_TAG 31001D57AE21596EB7E51F257D54BEEF3453001FD14985A918A3D5799A143EC6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.io.IOException;
+import java.sql.SQLException;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -47,7 +49,8 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         Criteria cr = session.createCriteria(StgAsl.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
         return (List<StgAsl>) cr.list();
     }
 
@@ -76,6 +79,7 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
 
         Session session = factory.openSession();
         try {
+            validateAsl(asl, logId, agentInfo);
             if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -115,6 +119,7 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
 
         Session session = factory.openSession();
         try {
+            validateAslStatus(asl, logId, agentInfo);
             if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -145,6 +150,29 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         }
 
         return response;
+    }
+    
+    private void validateAsl(StgAsl stgAsl, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        stgAsl.setSupplierNumber(stgAsl.validate("SUPPLIER_NUMBER", stgAsl.getSupplierNumber(), 30, true, logId, agentInfo, agentLog));
+        stgAsl.setSiteCode(stgAsl.validate("SITE_CODE", stgAsl.getSiteCode(), 15, false, logId, agentInfo, agentLog));
+        stgAsl.setPartNumber(stgAsl.validate("PART_NUMBER", stgAsl.getPartNumber(), 50, true, logId, agentInfo, agentLog));
+        stgAsl.setSupplierStatus(stgAsl.validate("SUPPLIER_STATUS", stgAsl.getSupplierStatus(), 20, true, logId, agentInfo, agentLog));
+        stgAsl.setTransactionType(stgAsl.validate("TRANSACTION_TYPE", stgAsl.getTransactionType(), 1, true, logId, agentInfo, agentLog));
+        stgAsl.setrStatus(stgAsl.validate("R_STATUS", stgAsl.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 7, false, logId, agentInfo, agentLog));
+        stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog));
+    }
+    
+    private void validateAslStatus(StgAslStatus stgAslStatus, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        stgAslStatus.setStatusCode(stgAslStatus.validate("STATUS_CODE", stgAslStatus.getStatusCode(), 1, false, logId, agentInfo, agentLog));
+        stgAslStatus.setSupplierStatus(stgAslStatus.validate("SUPPLIER_STATUS", stgAslStatus.getSupplierStatus(), 20, false, logId, agentInfo, agentLog));
+        stgAslStatus.setStatusDescription(stgAslStatus.validate("STATUS_DESCRIPTION", stgAslStatus.getStatusDescription(), 30, false, logId, agentInfo, agentLog));
+        stgAslStatus.setTransactionType(stgAslStatus.validate("TRANSACTION_TYPE", stgAslStatus.getTransactionType(), 1, true, logId, agentInfo, agentLog));
+        stgAslStatus.setrStatus(stgAslStatus.validate("R_STATUS", stgAslStatus.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgAslStatus.setBusinessUnit(stgAslStatus.validate("BUSINESS_UNIT", stgAslStatus.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        stgAslStatus.setHostMrpType(stgAslStatus.validate("HOST_MRP_TYPE", stgAslStatus.getHostMrpType(), 7, false, logId, agentInfo, agentLog));
+        stgAslStatus.setHostOrganization(stgAslStatus.validate("HOST_ORGANIZATION", stgAslStatus.getHostOrganization(), 7, false, logId, agentInfo, agentLog));
     }
 }
 

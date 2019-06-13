@@ -1,11 +1,10 @@
-// LINT_TAG 1A3DD9F3D648697B6CC59E89A53DEA3495F31C501B2C93E423EA6AAF26E66D51
+// LINT_TAG 3ED0BECEB64E984679B82FF9CF973DE4942441F2DBA9CEA95CB62FC208368ABC
 package com.tiptech.tipqadatamodel.domain;
 
 
 import lombok.Getter;
 import lombok.Setter;
 
-import java.sql.Clob;
 import java.util.Date;
 
 /**
@@ -16,11 +15,6 @@ import java.util.Date;
 public class StgCommon extends StgBase {
     private long id;
     private String transactionType;
-    private String rStatus;
-    private String businessUnit;
-
-    private Long errorCode;
-    private Clob errorMsg;
 
     private Date hostImportedAt;
     private Date hostModifiedAt;

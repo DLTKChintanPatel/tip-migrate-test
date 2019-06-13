@@ -1,4 +1,4 @@
-// LINT_TAG F82BAAFB8A3ABD1F2F50AAAE87C556805124422DCC4938141AEADC15440E3AED
+// LINT_TAG 9C14FD90B1826F863505A0C7CB1E75DCE5FC9E1317E5B900D16A9CCB7497F0FC
 package com.tiptech.tipqadatamodel.domain;
 
 import java.sql.Clob;
@@ -28,7 +28,6 @@ public class StgWorkOrder extends StgBase {
     private String workOrderType;
     private String acctClassCode;
     private String repairNumber;
-    private Long errorCode;
     private Clob errorMsg;
     private String workOrderStatus;
     private String warehouse;
@@ -40,7 +39,7 @@ public class StgWorkOrder extends StgBase {
     public StgWorkOrder() {
     }
     
-    public StgWorkOrder(long stgWorkOrderSn, String workOrder, String businessUnit, String partNumber, Long orderQty, String project, Date jobDate, Date schCompleteDate, String planner, String partRevision, String transType, String rStatus, Long partStdCost, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, Long actualCost, String workSupervisor, String workOrderType, String acctClassCode, String repairNumber, Long errorCode, Clob errorMsg, String workOrderStatus, String warehouse, Date hostLastImportDate, Long totalIncurredCost, String hostMrpType, String hostOrganization) {
+    public StgWorkOrder(long stgWorkOrderSn, String workOrder, String businessUnit, String partNumber, Long orderQty, String project, Date jobDate, Date schCompleteDate, String planner, String partRevision, String transType, String rStatus, Long partStdCost, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, Long actualCost, String workSupervisor, String workOrderType, String acctClassCode, String repairNumber, Clob errorMsg, String workOrderStatus, String warehouse, Date hostLastImportDate, Long totalIncurredCost, String hostMrpType, String hostOrganization) {
         this.stgWorkOrderSn = stgWorkOrderSn;
         this.workOrder = workOrder;
         this.businessUnit = businessUnit;
@@ -64,7 +63,6 @@ public class StgWorkOrder extends StgBase {
         this.workOrderType = workOrderType;
         this.acctClassCode = acctClassCode;
         this.repairNumber = repairNumber;
-        this.errorCode = errorCode;
         this.errorMsg = errorMsg;
         this.workOrderStatus = workOrderStatus;
         this.warehouse = warehouse;
@@ -256,14 +254,6 @@ public class StgWorkOrder extends StgBase {
 
     public void setRepairNumber(String repairNumber) {
         this.repairNumber = repairNumber;
-    }
-
-    public Long getErrorCode() {
-        return errorCode;
-    }
-
-    public void setErrorCode(Long errorCode) {
-        this.errorCode = errorCode;
     }
 
     public Clob getErrorMsg() {

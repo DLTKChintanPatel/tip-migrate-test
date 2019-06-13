@@ -1,4 +1,4 @@
-// LINT_TAG 5A4AFB3FCA25F8C5EFC528ACE44A0E57036F20EBCC89B465568E39F3C2CBC14F
+// LINT_TAG 20327C503933EEFC0F8BDCBD7B065BF3946814657380703E9ED4A05593EE137C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_LEVEL;
+import java.io.IOException;
+import java.sql.SQLException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -141,8 +143,8 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
     private boolean processAgentASL(
             String businessUnit,
             AgentInfoDTO agentInfo
-    ) {
-        long logId;
+    ) throws SQLException, IOException {
+        long logId = 0L;
         try {
             // @TODO put the messages in language file
             logId = agentLog.pushAgentLogHeader(
@@ -157,6 +159,8 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
 
             return true;
         } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentASL Exception: " + e.getMessage());
             logger.error(e.getMessage());
             return false;
         }

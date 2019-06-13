@@ -1,4 +1,4 @@
-// LINT_TAG 98D9BF5FA9E5A6A7E415E9C8E522D7F2AF411F28BFC5DFEFF1E396D3B0E06ADC
+// LINT_TAG 9B00DEE9B78D76AAF6C50D9C79887B18FD5E557A7AC29647F50245D400C57DBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -419,9 +419,9 @@ try {
 
                 boolean newRecord = !(b.getIdentifier() > 0L);
 
-                if ("A".equals(e.getRStatus())) {
+                if ("A".equals(e.getrStatus())) {
                     if ("D".equals(e.getTransactionType()) && !newRecord) {
-                        e.setRStatus("I");
+                        e.setrStatus("I");
                     }
 
                     e.setHostImportedAt(e.getHostImportedAt());
@@ -431,9 +431,9 @@ try {
 
                     try {
                         dao.save(b);
-                        e.setRStatus("C");
+                        e.setrStatus("C");
                     } catch (Exception x) {
-                        e.setRStatus("E");
+                        e.setrStatus("E");
                     }
                     dao.update(e);
                 }
@@ -447,7 +447,7 @@ try {
             agentLog.pushAgentLogDetail(logId,
                     agentInfo,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    String.format("InterfaceToTipQaDAO.processAgentWorkOrder Exception: %s", x.getMessage()));
+                    String.format("InterfaceToTipQaDAO.processAgent%s Exception: %s", agent, x.getMessage()));
         }
     }
 
