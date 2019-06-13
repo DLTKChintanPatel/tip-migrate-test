@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.IpCritRequiredTools" optimistic-lock="version" table="IP_CRIT_REQ_TOOLS">
+    <comment>Specific criteria tool.</comment>
+   <id name="ipCritReqToolsPk" type="long">
+      <column name="IP_CRIT_REQ_TOOLS_Pk" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">IP_CRIT_REQ_TOOLS_SEQ</param>
+        </generator>
+
+    <property name="ipCriteriaPk" type="long">
+      <column name="IP_CRITERIA_PK" not-null="true" precision="10" scale="0">
+        <comment>Internal id for criteria</comment>
+      </column>
+    </property>
+    <property name="assetName" type="string">
+      <column length="32" name="ASSET_NAME" not-null="true">
+      </column>
+    </property>
+   <property name="assetType" type="string">
+      <column length="1" name="ASSET_TYPE" not-null="true"/>
+    </property>
+  </class>
+</hibernate-mapping>
