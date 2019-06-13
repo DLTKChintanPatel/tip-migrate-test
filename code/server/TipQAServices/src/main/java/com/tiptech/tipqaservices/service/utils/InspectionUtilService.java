@@ -1,4 +1,4 @@
-// LINT_TAG 8E55ECA56FCCF7663AA517986A2581A7D1CC6EA1CBFEE71951B76DFE5CFF7489
+// LINT_TAG B2DE032F5253938716B1C5BFEB013BB2EFDEDFCCD2F6D09AB668F7AAE0774D81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -210,7 +210,7 @@ public class InspectionUtilService {
         }
 
         if (gWorkOrderOperationSteps.getQtyNcr() != null) {
-            boolean updateNcrQty = gWorkOrderOperationSteps.getQtyNcr().compareTo(qtyNonconform) >= 0;
+            boolean updateNcrQty = (gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform)).compareTo(BigDecimal.ZERO) >= 0;
             if(updateNcrQty) {
                 gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform));
             }
