@@ -28,10 +28,10 @@ Create Table G_PROJECT (
   WHO_MODIFIED nvarchar(8),
   DATE_MODIFIED datetime  
 );
+ 
 alter table G_PROJECT add constraint G_PROJECT_PK primary key (G_PROJECT_PK);
 create unique index G_PROJECT001 on G_PROJECT (BUSINESS_UNIT, PROJECT);
 create index G_PROJECT002 on G_PROJECT (BUSINESS_UNIT, CONTRACT);
-
 
 Create Table G_PROJECT_TASK (
   G_PROJECT_TASK_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
@@ -44,6 +44,6 @@ Create Table G_PROJECT_TASK (
   WHO_MODIFIED nvarchar(8),
   DATE_MODIFIED datetime  
 );
+ 
 alter table G_PROJECT_TASK add constraint G_PROJECT_TASK_PK primary key (G_PROJECT_TASK_PK);
 create unique index G_PROJECT_TASK001 on G_PROJECT_TASK (BUSINESS_UNIT, PROJECT, TASK_ID);
-
