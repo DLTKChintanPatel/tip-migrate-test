@@ -1,4 +1,4 @@
-// LINT_TAG C2763E3FE63D02A765CC830C439A5A6F193D8C65C509FD3D1F306B0AD03C885E
+// LINT_TAG 2EFCF868F86171C263179178FE95EB0EC9F7E9B0F6B1762BD43BA720FCA0106
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -134,7 +134,7 @@ class assetRepairFormViewController extends AssetRepairController {
 
     poNumberFindFormGridClickOK(rows) {
         angular.element('#poNumberQuery').modal('hide');
-        this.record.poNumber = rows[0].poNumber;
+        this.record.purchaseOrder = rows[0].poNumber;
         this.recordEdited();
     }
 

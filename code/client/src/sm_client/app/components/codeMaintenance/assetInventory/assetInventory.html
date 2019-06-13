@@ -14,7 +14,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="equal-margin has-feedback form-group">
-                <input type="text" class="form-control" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputToolOption()" ng-disabled="vm.domain.viewOnly" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.domain.partNumber" capitalize="true"><span ng-click="vm.openPartNumFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" class="form-control" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputToolOption()" ng-disabled="vm.domain.viewOnly" ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.domain.toolNum" capitalize="true"><span ng-click="vm.openToolNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -36,13 +36,13 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.assetinventory.assetinventoryquery"
+                <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.assetinventory.assetinventoryquery"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].QUERY}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].ASSET_INVENTORY}}" class="inner_tab wrap-lablel" ui-sref="app.assetinventory.assetinventorylist"
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].ASSET_INVENTORY}}" class="inner_tab wrap-lablel" ui-sref="app.assetinventory.assetinventorylist"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].ASSET_INVENTORY}}
                 </a>
@@ -81,4 +81,5 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+

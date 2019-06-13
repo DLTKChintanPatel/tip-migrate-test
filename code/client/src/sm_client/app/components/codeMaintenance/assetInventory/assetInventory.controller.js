@@ -1,8 +1,8 @@
-// LINT_TAG A623A239D53BB8E180EFE96CA7E67729BD241F39294D34535B7C77AABA1A5EC4
+// LINT_TAG 10D3C4D714FFF60DDDA1AE4A9F1AA111D2C085DA06CC4EFB1CC0721F97E42CB5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class AssetInventoryController extends CodeMaintenanceController {
     constructor(assetinventoryservice, dataService, $state, assetinventorydomain, $stateParams, $q, $scope) {
@@ -151,14 +151,24 @@ class AssetInventoryController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('DEFAULT_UPDATE');
     }
 
-    openPartNumFindForm() {
-        openPartNumberFindForm(this, true);
+    // openPartNumFindForm() {
+    //     openPartNumberFindForm(this, true);
+    // }
+
+    // partNumberFindFormGridClickOK(selectedRow) {
+    //     angular.element('#partNumberQuery').modal('hide');
+    //     angular.element( '#productTabId' ).trigger( 'click' );
+    //     this.domain.partNumber = selectedRow[0].partNumber;
+    // }
+
+    openToolNumberFindForm() {
+        angular.element('#assetNumberQuery').modal('show');
+        openAssetNumberFindForm(this);
     }
 
-    partNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#partNumberQuery').modal('hide');
-        angular.element( '#productTabId' ).trigger( 'click' );
-        this.domain.partNumber = selectedRow[0].partNumber;
+    assetNumberFindFormGridClickOK(rows) {
+        angular.element('#assetNumberQuery').modal('hide');
+        this.domain.toolNum = rows[0].toolNum;
     }
 }
 

@@ -20,7 +20,7 @@
                     <div class="col-sm-5">
                         <label>{{vm.leftTitle}}</label>
                         <select style="width:100%" id="leftSide" size="15" multiple >
-                            <option ng-repeat="options in vm.leftItems" value="{{options}}">{{options}}</option>
+                            <option ng-repeat="options in vm.leftItems" value="{{options}}" ng-class="{ 'red-bg' : vm.scrapStatusBySerial[options] }" ng-disabled="vm.scrapStatusBySerial[options]">{{options}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">

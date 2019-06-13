@@ -1,18 +1,18 @@
-// LINT_TAG DFA93539AFD1CAEC690EE77AD8609252A057ABA34E064560B5A0D0AF7B047DED
+// LINT_TAG 62CBD9FE356370AF75BCD89E651042067282296ACBF5C9983E9C7A8475C04412
 'use strict';
 
 import template from './hostMapping.html!text';
 import controller from './hostMapping.controller';
 
-let hostMappingComponent = function(){
+let hostMappingComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 export default hostMappingComponent;

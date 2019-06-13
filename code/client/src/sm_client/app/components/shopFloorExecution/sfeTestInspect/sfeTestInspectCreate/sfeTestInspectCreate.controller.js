@@ -1,4 +1,4 @@
-// LINT_TAG 108446C2F3A53E9E8D53494DF4598CFBCFE4AB866E5593F6101628F1D4057706
+// LINT_TAG CB14A367801808558C0AF895DC9634B961806E4DF200C477634289F0F19E2C05
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -331,9 +331,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //     'ui-floating': true,
         //     'disabled': true
         // };
-        if (this.previousState == "/sfetestinspectnccreate") {
+        if (this.$state.previousState.name.includes("app.shopfloorexecution.sfenonconformance")) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            this.ncCreationDone = true;
         }
     }
 
@@ -976,7 +977,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
     }
     pre2DoTestInspectComplete() {
-        if (this.validRtn.data.createNc || this.getDefectsForceNC()) {
+        if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
             if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
                 this.warningMessage = this.validRtn.data.message;
                 this.warningMessOkEvent = this.doCreateNC;
@@ -1430,7 +1431,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         } else {
                             this.dataObject.inspQty = 0;
                         }
-                        if (this.assignedSerialNumbers.length == 0) {
+                        if (this.assignedSerialNumbers.length == 0 && (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length == 0)) {
                             this.disOkButton = true;
                         }
                     }
@@ -1525,7 +1526,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.setRetestReinspect(this.dataObject.selectedSerials);
         angular.element('#serialCompletionModal').modal('hide');
     }
-    clickSubmitSN() {
+    clickSubmitSN(allowOpenNc) {
         $log.info(this.assignedSerialNumbers);
         this.dataObject.serialNumberList = this.assignedSerialNumbers;
         this.openNcSnList = [];
@@ -1543,7 +1544,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
             } else {
                 //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") {
+                if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && !allowOpenNc) {
                     this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
                     angular.element("#openNCSNproceedModal").modal("show");
                 }   // eslint-disable-line
@@ -1558,7 +1559,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     angular.element("#openNCSNNotAllowedModal").modal("show");
                 }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
-                else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") {
+                else if ((this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") || allowOpenNc) {
                     if (this.dataObject.serialNumberList) {
                         this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
                     }

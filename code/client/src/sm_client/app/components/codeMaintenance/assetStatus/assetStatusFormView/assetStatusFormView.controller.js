@@ -1,4 +1,4 @@
-// LINT_TAG ACCEA4B3CB4532C50FFADC88214F99BBE01179D04FF356645BA591CA17139CE4
+// LINT_TAG 3CE76DD1DFD1BB27987CE1E96EB0DF6E58F6C81FA299C336ED9B31D7A9535829
 'use strict';
 import AssetStatusController from '../assetStatus.controller';
 
@@ -65,7 +65,8 @@ class AssetStatusFormViewController extends AssetStatusController {
                 "recalcCalDueChkOutEmp":  "F",
                 "recalcCalDueChkOutSup":  "F",
                 "recalcCalDueTransOut":   "F",
-                "preventToolsFromReport": "F"
+                "preventToolsFromReport": "F",
+                "status":                 "A"
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

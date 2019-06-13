@@ -1,4 +1,4 @@
-// LINT_TAG 3F52AFB2C209C70B698561F0A5F89E975703C6FA70658CD6FFAC5648DF336EAB
+// LINT_TAG 3B4DBDB9A058A535C5C7679DBA2526AD67E50C38AA65CE54650F9F7D5018440
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3123,10 +3123,10 @@ class AppController extends ComponentController {
                                         "url":        "app.recordtoolusage", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
-                                    /* {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                        "name": lang.TRANSACTION_OUT,
-                                        "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                    {
+                                        "isVisible":  this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
+                                        "name":       lang.TRANSACTION_OUT,
+                                        "url":        "app.gttransaction.gttransactiontransferout", // app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
                                     {
@@ -3135,9 +3135,8 @@ class AppController extends ComponentController {
                                                 || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
                                                 || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                         "name": lang.TRANSACTION_IN,
-                                        "url": "app.gtcheckintransaction",
+                                        "url":  "app.gtcheckintransaction",
                                     },
-                                    */
                                     {
                                         "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name":       lang.ASSET_TRANSACTION,
@@ -4213,6 +4212,7 @@ class AppController extends ComponentController {
                 this.$state.go('error', { "data": data.data.message });
             } else {
                 this.userData.gtData.gtPwadmin = data.data.gtPwadmin;
+                this.dataService.getUser().setUserData(this.userData);
             }
         });
     }

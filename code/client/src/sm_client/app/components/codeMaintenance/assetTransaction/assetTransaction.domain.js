@@ -1,4 +1,4 @@
-// LINT_TAG 1679B104668B90DCEEAE600260F36F391FCAFE8EBA91FA86873445BB372E1F20
+// LINT_TAG D56A2BC4795B2762BCEE913785E3DE4A4A214778FF372C2623FB14B9419647E3
 'use strict';
 import $log from 'hlog';
 
@@ -16,19 +16,18 @@ class AssetTransactionDomain {
         this.currentSelectedRecord = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
-        
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -40,7 +39,7 @@ class AssetTransactionDomain {
 
     dumpToLog () {
         $log.info( 'AssetTransactionDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetTransactionDomain();

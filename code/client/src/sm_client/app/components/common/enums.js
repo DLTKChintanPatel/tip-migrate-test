@@ -1,4 +1,4 @@
-// LINT_TAG A88289B00569185056E194DE3A8DC532409B4B7CBA0C1EBFDFB6CCD5344EDC9E
+// LINT_TAG EA1E6DED5AE846A67045D824539E7E93D3170D368D2A8EA70822B5AE1E0AB4F0
 'use strict';
 
 class Enums {
@@ -142,6 +142,8 @@ class Enums {
 
         this.GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer';
         this.GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList';
+        this.TEST_STATION_AUDIT_TRAIL_CONTAINER = 'testStationAuditTrailGridContainer';
+        this.TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName';
 
         this.GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer';
         this.GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList';
