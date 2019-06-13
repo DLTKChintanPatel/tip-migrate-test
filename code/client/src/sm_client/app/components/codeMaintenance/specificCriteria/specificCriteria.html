@@ -7,6 +7,8 @@
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
+            <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importIpCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
+            <!-- <input id="ipCriteriaFileInput" type="file" accept=".xml, .qif" style="display: none;" onchange="vm.uploadIpCriteria(this)" /> -->
             <!-- <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button> -->
         </div>
         <div class="col-md-4 col-sm-4">

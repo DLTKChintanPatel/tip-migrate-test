@@ -1,4 +1,4 @@
-// LINT_TAG 4F6FBEEEEF2D073BA3D0287AAED748E4B19E38E467B8C2719991DDE98F74E6B7
+// LINT_TAG 4B134E5B5468685B5F7F957D72E559A36E7A133B0B4A47BEE607260CD6B38454
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7486,6 +7486,14 @@ class DataService {
 
     updateHostOrganizationForAgents(params) {
         return this.doPut("interface/updateHostOrganizationForAgents", params);
+    }
+
+    uploadIpCriteria(params) {
+        return this.doPut("ip/uploadIpCriteria", params);
+    }
+
+    uploadIpInspection(params) {
+        return this.doPut("ip/uploadIpInspection", params);
     }
 
     static factory($q, $http, restService) {

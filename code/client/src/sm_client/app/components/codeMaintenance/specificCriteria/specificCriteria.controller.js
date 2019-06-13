@@ -1,4 +1,4 @@
-// LINT_TAG FDAB9EECBEB508D71836AE39ED743BCA850599DF6A201BBE442840E091BAF8CA
+// LINT_TAG 5CB4572E14BD754D5596CA93B44606D99D1C03C309C0EA48E572D5291EC01DCA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,8 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 // import GridController from '../grid/grid.controller';
 // import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+
+var inputElem = null;
 
 class SpecificCriteriaController extends ComponentController {
     constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
@@ -862,6 +864,42 @@ class SpecificCriteriaController extends ComponentController {
         if (backToTabName == "critQueryResultTab") {
             this.initializeWizardObjs();
         }
+    }
+
+    importIpCriteria() {
+        if ( inputElem == null ) {
+            inputElem = document.createElement( "INPUT" );
+            inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "ng-model", "file" );
+            inputElem.setAttribute( "ng-change", "uploadCriteriaFile()" );
+            inputElem.setAttribute( "accept", ".qif, .xml" );
+
+            var self = this;
+            inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                var fileRef = selectedFiles[0];
+                self.uploadCriteriaFile(fileRef);
+                evt.target.value = null;
+            }, false );
+        }
+        inputElem.click();
+    }
+
+    uploadCriteriaFile(file) {
+        if ( !file ) {
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = (e) => {
+            var xmlData = e.target.result;
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "xmlString":    xmlData
+            };
+            this.dataService.uploadIpCriteria(params);
+        };
+        reader.readAsText(file);
     }
 
     getListGridColumns(lang, errorVisible) {
