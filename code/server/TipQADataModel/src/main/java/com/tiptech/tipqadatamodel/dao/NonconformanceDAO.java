@@ -1,4 +1,4 @@
-// LINT_TAG 31848FB2333FC0FA41FF8AB6DADA7EE0DED590844EFA6A973C667BDC53432FF3
+// LINT_TAG E26C8CDC442891A67A063A1D3B969984F0D48326088D06AF9D11AC2D3FAC2D75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,9 @@ import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcDispManager;
+import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcHoldRelHist;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
@@ -78,6 +81,8 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.SQLQuery;
@@ -105,6 +110,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "NonconformanceDAO")
 @Transactional
 public class NonconformanceDAO extends BaseDAO {
+    
+    final static Logger logger = LogManager.getLogger(NonconformanceDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -361,6 +368,10 @@ public class NonconformanceDAO extends BaseDAO {
     
     public List<Ncline> getNclines(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNclines(session, ncsn, businessUnit);
+    }
+    
+    public List<Ncline> getNclines(Session session, long ncsn, String businessUnit) {
         Criteria cr = session.createCriteria(Ncline.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -476,6 +487,20 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public void writeNcLine(Session session, Ncline ncline, boolean isNew) throws Exception {
+        if(isNew) {
+                session.save(ncline);
+            } else {
+                session.update(ncline);
+            }
+        
+            NclineHist nclineHist = new NclineHist();
+
+            BeanUtils.copyProperties(ncline, nclineHist);
+            session.save(nclineHist);
+
+    }
 
     //JPC 4/5/16 ID#32239 Delete NC Letter and related serial create records.
     public void deleteNcLetter(Ncline ncl) {
@@ -519,16 +544,18 @@ public class NonconformanceDAO extends BaseDAO {
         return nclineCaCoRecord;
     }
 
-    
     public List<NclineC> getNclinesCaCo(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNclinesCaCo(session, ncsn, businessUnit);
+    }
+    
+    public List<NclineC> getNclinesCaCo(Session session, long ncsn, String businessUnit) {
         Criteria cr = session.createCriteria(NclineC.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NclineC> nclineCaCoRecords = cr.list();
         return nclineCaCoRecords;
     }
-
     
     public long getMaxNclineCaCoRevision(long ncsn, String businessUnit, String ncLetter) {
         Session session = sessionFactory.getCurrentSession();
@@ -586,6 +613,12 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public void writeNcLineCaCo(Session session, NclineC ncl) {
+        session.saveOrUpdate(ncl);
+        NclineCHist ncLineCHist = new NclineCHist();
+        BeanUtils.copyProperties(ncl, ncLineCHist);
+        session.save(ncLineCHist);
+    }
     
     public NclineD getNclineD(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
@@ -597,9 +630,13 @@ public class NonconformanceDAO extends BaseDAO {
         NclineD nclineDRecord = (NclineD)cr.uniqueResult();
         return nclineDRecord;
     }
-
+    
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNclinesD(session, ncsn, businessUnit);
+    }
+
+    public List<NclineD> getNclinesD(Session session, long ncsn, String businessUnit) {
         Criteria cr = session.createCriteria(NclineD.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -721,6 +758,13 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public void writeNclineD(Session session, NclineD ncl) {
+        session.saveOrUpdate(ncl);
+        NclineDHist ncLineDHist = new NclineDHist();
+        BeanUtils.copyProperties(ncl, ncLineDHist);
+        session.save(ncLineDHist);
     }
 
     public void deleteNcLetterFromNclineD(NclineD ncl) {
@@ -1138,6 +1182,27 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    public NcSerialDisp getNcSerialDisp(Session session, long ncsn, String letter, long transSn, String busUnit, long lineNum) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcSerialDisp> criteria = builder.createQuery(NcSerialDisp.class);
+        Root<NcSerialDisp> root = criteria.from(NcSerialDisp.class);
+
+        final List<Predicate> predicates = new ArrayList<>(5);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("ncLetter"), letter));
+        predicates.add(builder.equal(root.get("lineNumber"), lineNum));
+        predicates.add(builder.equal(root.get("ncTransactSn"), transSn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<NcSerialDisp> response = session.createQuery(criteria).getResultList();
+        
+        if(response.isEmpty()) {
+            return null;
+        }
+        return response.get(0);
+    }
     
     public NcSerialCls getNcSerialCls(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -1163,12 +1228,15 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
-    
-    public List<NcSerialDisp> getNcSerialDispList(long ncsn, String aBusinessUnit) {
+    public List<NcSerialDisp> getNcSerialDispList(long ncsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcSerialDispList(session, ncsn, busUnit);
+    }
+    
+    public List<NcSerialDisp> getNcSerialDispList(Session session, long ncsn, String busUnit) {
         Criteria cr = session.createCriteria(NcSerialDisp.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        cr.add(Restrictions.eq("businessUnit", busUnit));
         List<NcSerialDisp> records = cr.list();
         return records;
     }
@@ -1232,6 +1300,14 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public void writeNcSerialCreate(Session session, NcSerialCreate nsc, boolean isNew) throws Exception {
+        if(isNew) {
+            session.save(nsc);
+        } else {
+            session.update(nsc);
+        }
+    }
 
     public void deleteNcSerialDisp(NcSerialDisp traceableElement) {
         Session session = sessionFactory.openSession();
@@ -1279,6 +1355,9 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public void writeNcSerialDisp(Session session, NcSerialDisp nsd) {
+        session.saveOrUpdate(nsd);
+    }
     
     private long getNcSerialDispCount(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -1336,6 +1415,37 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public NcDispManager getNcDispManager(Session session, long ncsn, String letter, long lineNum, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcDispManager> criteria = builder.createQuery(NcDispManager.class);
+        Root<NcDispManager> root = criteria.from(NcDispManager.class);
+
+        final List<Predicate> predicates = new ArrayList<>(5);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("ncLetter"), letter));
+        predicates.add(builder.equal(root.get("lineNumber"), lineNum));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<NcDispManager> response = session.createQuery(criteria).getResultList();
+        
+        if(response.isEmpty()) {
+            return null;
+        }
+        return response.get(0);
+    }
+    
+    public void writeNcDispManager(Session session, NcDispManager dm) {
+        session.saveOrUpdate(dm);
+        NcDispManagerHist hist = new NcDispManagerHist();
+        BeanUtils.copyProperties(dm, hist);
+        session.save(hist);
+    }
+    
+    public void deleteNcDispManager(Session session, NcDispManager dm) {
+        session.delete(dm);
+    }
     
     public List<NcPwadmin> getNcPwadmins(String aLoginId, String aBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
@@ -3520,6 +3630,118 @@ public class NonconformanceDAO extends BaseDAO {
         }
         return response;
     }
+ 
+    public List<NcCustomData> getNcCustomData(Session session, long ncsn, String busUnit, String screen, String letter, long lineNum) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcCustomData> criteria = builder.createQuery(NcCustomData.class);
+        Root<NcCustomData> root = criteria.from(NcCustomData.class);
 
+        final List<Predicate> predicates = new ArrayList<>(6);
 
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        predicates.add(builder.equal(root.get("screenName"), screen));
+        if (StringUtils.isNotEmpty(letter)) {
+            predicates.add(builder.equal(root.get("ncLetter"), letter));
+        }
+        if (lineNum > 0) {
+            predicates.add(builder.equal(root.get("ncLine"), lineNum));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<NcCustomData> response = session.createQuery(criteria).getResultList();
+        
+        return response;
+    }
+    
+    public void saveNcCustomData(Session session, NcCustomData cd) {
+        session.save(cd);
+    }
+    
+    public void deleteNcline(Session session, Ncline ncl) {
+        NclineHist nclineHist = new NclineHist();
+        
+        BeanUtils.copyProperties(ncl, nclineHist);
+        nclineHist.setIsLetterDeleted("T");
+        nclineHist.setRevision(ncl.getRevision() + 1);
+        session.save(nclineHist);
+        
+        session.delete(ncl);
+    }
+    
+    public void deleteNclineC(Session session, NclineC ncl) {
+        NclineCHist nclineHist = new NclineCHist();
+        
+        BeanUtils.copyProperties(ncl, nclineHist);
+        nclineHist.setIsLetterDeleted("T");
+        nclineHist.setRevision(ncl.getRevision() + 1);
+        session.save(nclineHist);
+        
+        session.delete(ncl);
+    }
+    
+    public void deleteNclineD(Session session, NclineD ncl) {
+        NclineDHist nclineHist = new NclineDHist();
+        
+        BeanUtils.copyProperties(ncl, nclineHist);
+        nclineHist.setIsLetterDeleted("T");
+        nclineHist.setRevision(ncl.getRevision() + 1);
+        session.save(nclineHist);
+        
+        session.delete(ncl);
+    }
+    
+    public void removeSerialItems(Session session, String table, long ncsn, String busUnit, List<Long> transSn) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("DELETE FROM ").append(table).append(" \n");
+        sql.append("WHERE NCSN = :ncsn \n");
+        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND NC_TRANSACT_SN IN ( :transList )" );
+        
+        logger.debug(sql.toString());
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", busUnit);
+        query.setParameterList("transList", transSn);
+        query.executeUpdate();
+    }
+    
+    public void moveLineDItems(Session session, String table, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("UPDATE ").append(table).append(" \n");
+        sql.append("SET NCSN = :newNcsn, NC_LETTER = :newLetter, LINE_NUMBER = :newLineNum \n");
+        sql.append("WHERE NCSN = :oldNcsn AND NC_LETTER = :oldLetter \n");
+        sql.append("AND LINE_NUMBER = :oldLineNum AND BUSINESS_UNIT = :busUnit \n");
+        
+        logger.debug(sql.toString());
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("oldNcsn", oldNcsn);
+        query.setParameter("newNcsn", newNcsn);
+        query.setParameter("oldLetter", oldLetter);
+        query.setParameter("newLetter", newLetter);
+        query.setParameter("oldLineNum", oldLineNum);
+        query.setParameter("newLineNum", newLineNum);
+        
+        query.executeUpdate();
+    }
+    
+    public void moveNclineD(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
+        moveLineDItems(session, "NC_LINE_D", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+    }
+    
+    public void moveNclineDHist(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
+        moveLineDItems(session, "NC_LINE_D_HIST", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+    }
+    
+    public void moveNcDispManager(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
+        moveLineDItems(session, "NC_DISP_MANAGER", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+    }
+    
+    public void moveNcDispManagerHist(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
+        moveLineDItems(session, "NC_DISP_MANAGER_HIST", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+    }
 }
