@@ -1,4 +1,4 @@
-// LINT_TAG 844E47F76B9FB2EE086D6666939504F5B611F659E34712FA80909FAFD324A2C9
+// LINT_TAG 10DE1C84DFD6E11BCCD1F3D18C9CC2B42E7F16C7F981E6F96BF3E5D0B04277B0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1423,7 +1423,9 @@ class CorrectiveActionController extends ComponentController {
                         return;
                     }
                 }
-                caSubscription.loginId = this.userData.loginId;
+                if ('T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+                    caSubscription.loginId = this.userData.loginId;
+                }
             }
             this.caSubscriptionGridData.push(caSubscription);
             this.caSubscriptionModified = true;

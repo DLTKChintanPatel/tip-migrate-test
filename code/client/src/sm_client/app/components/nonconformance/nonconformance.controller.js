@@ -1,4 +1,4 @@
-// LINT_TAG F2335009AB769B69B893917103C86600E339AD7F874D7EE1312B79F1893E6BFE
+// LINT_TAG 190ED371E37524A06366A4932B91B9D4B17308EE32ED25EBEAF934EC960DF16E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1062,7 +1062,7 @@ class NonconformanceController extends ComponentController {
 
     ncSplitTypeClickOK() {
         angular.element("#splitTypeChoice").modal('hide');
-        // 
+        //
         if (this.splitBySerial) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
@@ -1617,7 +1617,9 @@ class NonconformanceController extends ComponentController {
                         return;
                     }
                 }
-                ncSubscription.loginId = this.userData.loginId;
+                if ('T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+                    ncSubscription.loginId = this.userData.loginId;
+                }
             }
             this.ncSubscriptionGridData.push(ncSubscription);
             this.ncSubscriptionModified = true;
