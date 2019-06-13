@@ -1,4 +1,4 @@
-// LINT_TAG 97102039D3438D9C8F28A414FBD11774DE1DF56C2332119A01F6E75E30B9F555
+// LINT_TAG DB0B5702F30C9C53C3D14395B01B0A5093CCDE63663CBF020E831BC06B0EF9D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -339,10 +339,14 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " AND deny_view_edit = 'T') \n" );
         sql.append( " AND ( (d.dm_status <> 'VD')) \n" );
         if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
+            sql.append( " AND (r.doc_superseded = 'F') \n" );
         } else {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') ) \n" );
+            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
         }
+
+//        else {
+//            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') ) \n" );
+//        }
 
 //         AND (    r.dmsn = d.dmsn
 //            AND r.business_unit = d.business_unit
@@ -352,15 +356,16 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " AND d.dmsn IN \n" );
         sql.append( " (SELECT dmsn \n" );
         sql.append( " FROM dm_document \n" );
-        sql.append( " WHERE     dm_status NOT IN ('OBS') \n" );
-        sql.append( " AND (business_unit = d.business_unit)) \n" );
         if ( "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
-            sql.append( " AND (t.alw_view_obs_doc <> 'P') \n" );
+            sql.append( " WHERE (dm_status <> 'OBS') \n" );
+        } else {
+            sql.append( " WHERE (t.alw_view_obs_doc <> 'P') \n" );
         }
+        sql.append( " AND (business_unit = d.business_unit)) \n" );
 
-        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
-            sql.append( " AND (r.doc_superseded = 'F') \n" );
-        }
+//        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
+//            sql.append( " AND (r.doc_superseded = 'F') \n" );
+//        }
         sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
 
         if ( "T".equals( req.getIsParentDocument() ) ) {

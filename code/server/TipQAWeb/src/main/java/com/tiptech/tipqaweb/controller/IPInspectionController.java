@@ -1,4 +1,4 @@
-// LINT_TAG 4737F60199AD31FEACD35FBAE9D21FC2571D5DDF0AC350D56A4D87ED22325B4A
+// LINT_TAG 5BE6A79DFE461A69942524551165D6135CD4042F81DAF541E2D4DA9E0B0C8E09
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -72,6 +72,7 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
@@ -953,6 +954,34 @@ public class IPInspectionController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IPInspectionTraceHistListResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
+    public QIFUploadDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
+        QIFUploadDTO response = null;
+        try {
+            response = inspectionService.uploadIpCriteria(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new QIFUploadDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/uploadIpInspection", method = RequestMethod.PUT)
+    public QIFUploadDTO uploadIpInspection (@RequestBody QIFUploadDTO request){
+        QIFUploadDTO response = null;
+        try {
+            response = inspectionService.uploadIpInspection(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new QIFUploadDTO();
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 1315E1E454DED4087FA6EA58C32122D1495294009A97B1C4475C88CEE886C9B7
+// LINT_TAG A9667C1C9CF8455FC85D46B1EF8FA2CBC2C54119DEC45518A48616035632F329
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class SFEInstructionDataResponseDTO extends BaseDTO{
     
     private List<SFEInstructionDTO> instructionData = new ArrayList<>();
     private SFEInstructionConcatenatedDTO instructionConcatenated;
+    private List<Long> nonViewableAttachments;
 
     public SFEInstructionConcatenatedDTO getInstructionConcatenated() {
         return instructionConcatenated;
@@ -35,6 +36,14 @@ public class SFEInstructionDataResponseDTO extends BaseDTO{
 
     public void setInstructionData(SFEInstructionDTO instructionData) {
         this.instructionData.add(instructionData);
+    }
+
+    public List<Long> getNonViewableAttachments() {
+        return nonViewableAttachments;
+    }
+
+    public void setNonViewableAttachments(List<Long> nonViewableAttachments) {
+        this.nonViewableAttachments = nonViewableAttachments;
     }
 
     

@@ -8036,3 +8036,7 @@ WO_TEMPLATE_USED=Work Order Template Used
 ROUTING_FROM_HOST=Routing From Host
 WORK_ORDERS=Work Orders
 INCORRECTLY_NAMED_APPR_GROUP = An approval group cannot be blank or comprised only of numbers.
+DOWNLOADING_DM_DOCUMENT = Downloading DM Document
+THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE = The Document you are about to view has been marked as Obsolete, would you like to still view this document?
+THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED = The Document you are about to view has been Superseded, would you like to still view this document?
+IMPORT_CRITERIA=Import Criteria
