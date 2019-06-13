@@ -1,4 +1,4 @@
-// LINT_TAG 8376AEE6A7D79F2A0C798C31F6BAFBCD04AF23074A50544DAE7DF44FF4F668E8
+// LINT_TAG A6D97A32AE0DCCD239DCB405DA0438564F5232DB61C848745DF3C959E03FCF8B
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -45,7 +45,7 @@ class MassUpdateRouteController {
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
-                    this.attachmentSettings.attachmentGrpList = [];//this.instructionData.instructionConcatenated.attatchmentGrp;
+                    this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
                     if (this.instructionData.nonViewableAttachments && this.instructionData.nonViewableAttachments.length) {
                         this.instructionData.nonViewableAttachments.forEach(grp => {
                             this.attachmentSettings.attachmentGrpList.push(grp);
