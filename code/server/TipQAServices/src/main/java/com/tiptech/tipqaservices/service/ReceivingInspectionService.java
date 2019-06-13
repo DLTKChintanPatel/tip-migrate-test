@@ -1,4 +1,4 @@
-// LINT_TAG 5697AC488916B004CD1EED35EB5C40F5F8D34E72D0F691A669B44B66487F37A4
+// LINT_TAG 9F5ECB280C3595623FC89571695F7489C82108A3747ACDC3C0E323EE3D8B50AE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1995,8 +1995,11 @@ public class ReceivingInspectionService {
         long sampleSize = 0;
         String critCode = null;
         Map<String, String> serialPieceMap = new HashMap<>();
-
+        
+        System.out.println("----------BEGIN TEST----------");
+        
         for(RICriteriaRecordDTO rec : critList) {
+            System.out.println("Criteria code: " + rec.getCritCode());
             if(critCode == null) {
                 critCode = rec.getCritCode();
             }
@@ -2027,8 +2030,7 @@ public class ReceivingInspectionService {
             
             boolean isFail = false;
             
-            if("V".equals(rec.getMeasurementType()) ||
-                    ("A".equals(rec.getMeasurementType()) && (countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE))) {
+            if(countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE) {
                 isFail = criteriaIsFail(rec);
                 if(isFail) {
                     failCnt++;
@@ -2163,6 +2165,8 @@ public class ReceivingInspectionService {
         if(fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
         }
+
+        System.out.println("----------END TEST----------");
 
         return tempMessage.trim();
     }
