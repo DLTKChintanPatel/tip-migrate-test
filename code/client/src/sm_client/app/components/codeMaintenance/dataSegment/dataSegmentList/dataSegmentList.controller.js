@@ -1,4 +1,4 @@
-// LINT_TAG 1A94A3BE56C0C45D97511A57F7B70429C1251E2789DFB175FE1134CD4C6A518
+// LINT_TAG 78C6EC43B559C01E414D6D226CADB1C3805E04D3D67131A44DC69950D3F649B3
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -76,6 +76,8 @@ class DataSegmentListController extends DataSegmentController {
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedDataSegment = rowData;
+                        this.domain.elementType = rowData.elementType;
+                        this.domain.label = rowData.label;
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -109,6 +111,8 @@ class DataSegmentListController extends DataSegmentController {
                 this.$state.go("app.datasegment.datasegmentdetail");
             } else {
                 this.domain.currentSelectedDataSegment = e.data;
+                this.domain.elementType = e.data.elementType;
+                this.domain.label = e.data.label;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
         };

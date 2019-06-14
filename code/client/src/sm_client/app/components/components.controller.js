@@ -1,4 +1,4 @@
-// LINT_TAG C0CB37F16F8644FE32FC33C8C11F740C825914BBD06ADDFA89732E2F60E6EDEE
+// LINT_TAG 66CEA4998B18E6208EBB028A2437BB2DC2C5299036B87ABA9DBC270F149AA146
 /**
  * Base controller class
  */
@@ -27,7 +27,7 @@ class ComponentController {
         this.leavingState;
         this.goingToState;
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
-        this.stateToList = [ "app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
+        this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
         this.selectBoxInstance = {}; //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -1241,7 +1241,7 @@ class ComponentController {
 
     getAuditTrailCaptions(columnNames) {
         columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
-            dataField: nameObj.dataField, caption: "R Status"
+            "dataField": nameObj.dataField, "caption":   "R Status"
         } : nameObj);
 
         return columnNames;

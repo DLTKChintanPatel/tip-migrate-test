@@ -1,4 +1,4 @@
-// LINT_TAG 4093E31CFE2159FDADA6DBF0A05D053460B9FB8D114E7A9BA228F9D608793AD
+// LINT_TAG E9D8CBEB55F48CDEEDA8D4D53328882F56333D446AF3A28D554C83702A6F4C0E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -473,7 +473,7 @@ class NcApprovalsController extends NonconformanceController {
         }
     }
 
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp,  approvalGroup) {
         this.incrementOrd();
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -481,7 +481,7 @@ class NcApprovalsController extends NonconformanceController {
             "locateCode":                 this.ncRecord.ncLocation,
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.userData.loginId,
-            "groupId":                    newWhoResp,
+            "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
             "asmntOrder":                 this.nextOrder,
             "markNoNaAppr":               this.ncApprovalsGridData && this.ncApprovalsGridData.length > 0 ? "F" : "T",
             "isCreateApprovalGroup":      true,

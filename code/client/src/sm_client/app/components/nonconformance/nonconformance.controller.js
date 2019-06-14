@@ -1,4 +1,4 @@
-// LINT_TAG 56070670D0C89416623F81D889C581F2EEB435343FAF591F1C90F950F8D566D0
+// LINT_TAG D7F9258B712B23DA0BBFCF9DC487E6CD43D3C301DB10940C21048889A95D527C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1612,14 +1612,15 @@ class NonconformanceController extends ComponentController {
                 "ncSubscriptionRelationPk": 0,
                 "businessUnit":             this.userData.businessUnit
             };
-            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
-                for (let row of this.ncSubscriptionGridData) {
+            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T'
+                && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+                /*for (let row of this.ncSubscriptionGridData) {
                     if (row.loginId === this.userData.loginId) {
                         this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_FOR_NS;
                         angular.element('#warningMessNc').modal('show');
                         return;
                     }
-                }
+                }*/
                 if ('T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
                     ncSubscription.loginId = this.userData.loginId;
                 }
