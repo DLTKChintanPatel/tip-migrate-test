@@ -1,4 +1,4 @@
-// LINT_TAG 700D049ECD146D3C3B1A61031EA37DD51D9A5167E98787B9C33D2CF54CD3662F
+// LINT_TAG 8A5A47C24BC9DC0F63C0E7B7C4F22CEB8762243BBF6E95F8962EB0973C12CFEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1156,14 +1156,15 @@ class ShopFloorExecutionController extends ComponentController {
         let self = parentScope;
         let self1 = this;
         let params = {
-            "operationCode":      selectedRow.operationCode,
-            "businessUnit":       self.userData.businessUnit,
-            "masterBusinessUnit": self.userData.masterBusinessUnit,
-            "loginid":            self.userData.loginId,
-            "workOrder":          self.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":          selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
-            "stepOrderSub":       selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
-            "stepSn":             selectedRow.stepSn
+            "operationCode":         selectedRow.operationCode,
+            "businessUnit":          self.userData.businessUnit,
+            "masterBusinessUnit":    self.userData.masterBusinessUnit,
+            "loginid":               self.userData.loginId,
+            "workOrder":             self.domain.selectedWorkOrderData.workOrder,
+            "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
+            "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
+            "stepSn":                selectedRow.stepSn,
+            "operationCodeRevision": selectedRow.opcodeRevision
         };
         return self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data => {
             if (data.message) {
@@ -1175,8 +1176,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
                     //process
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I");
-                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I");
+                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && self.domain.selectedWorkOrderData.workOrderStatus != 'CLS');
+                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.domain.selectedWorkOrderData.workOrderStatus == 'CLS');
                     self1.scope.$broadcast('OPERATION_CHANGED');
                     $log.info("setCurrentOperation exit");
                     return true;
@@ -3418,7 +3419,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
                             this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                            if (this.doamin.sfeViewOnly || this.recordIsViewOnly) {
+                            if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
                                 this.customDataCaptureView[i].isReadOnly = true;
                             } else {
                                 this.customDataCaptureView[i].isReadOnly = false;
