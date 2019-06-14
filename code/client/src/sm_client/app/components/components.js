@@ -1,4 +1,4 @@
-// LINT_TAG 3E5242F031749E937E21FC58EAC386320DC30AFA040B41F63507F8108A9A931E
+// LINT_TAG AFDC5C8594ADA7AB0FC029C8793C267A26826F026D7E73D677FFE53A39B30E31
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -147,6 +147,7 @@ import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
+import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
@@ -292,6 +293,7 @@ export default angular.module('app.components', [
     'app.gttransaction',
     'app.gtintransaction',
     checkInTransaction.name,
+    checkOutTransaction.name,
     'app.assettransaction',
     'app.gtescalation',
     //'app.issuetoupdate',
