@@ -5205,6 +5205,49 @@ public class AccessControl extends ApplicationKeywords {
 
 		
 		
+		public void enterDateInRecordLockquery(String fieldName, String inputValues, String dateID) {
+
+			String[] date = inputValues.split("/");
+			String inputField = "input Field#xpath=(//label[text()='" + fieldName +"']/..//following-sibling::div//input[@type='" + dateID +"'])[1]";
+			try {
+				for (int index = 0; index < date.length; index++) {
+					// typeIn(fieldLabel, date[index]);
+					WebElement dateField = driver.findElement(By.xpath("(//label[text()='" + fieldName +"']/..//following-sibling::div//input[@type='" + dateID +"'])[1]"));
+					System.out.println("Select the "+ fieldName + " date ");
+					moveToElement(inputField);
+					dateField.sendKeys(date[index]);
+					dateField.sendKeys(Keys.ENTER);
+				}
+			} catch (Exception e) {
+				testStepFailed(e.getMessage());
+			}
+		}
+
+		
+		public void verifyRecordLockTableIsNotEmpty(String id) {
+			String tableXpath = "Table#xpath=//div[@id='" + id + "']";
+			WebElement table = findWebElement(tableXpath);
+			List<WebElement> tableRows = table.findElements(By.xpath(".//tr[contains(@class,'dx-data-row')]"));
+			if (!tableRows.isEmpty()) {
+				testStepPassed("As expected, the table contains the data.");
+			} else {
+				testStepFailed("Table should be empty, so no data is displaying.");
+			}
+		}
+	
+		
+		public void verifyAuditButtonInRevision(String buttonName) {
+
+			String buttonNameXpath = "" + buttonName
+					+ " Button#xpath=//label[normalize-space(text()) ='Revision']/parent::Div//button[normalize-space()='"+buttonName+"']";
+			String buttonTitleXpath = "" + buttonName
+					+ " Button#xpath=//label[normalize-space(text()) ='Revision']/parent::Div//button[@title='"+buttonName+"']";
+			if (isElementDisplayed(buttonNameXpath) || isElementDisplayed(buttonTitleXpath)) {
+				testStepPassed("[" + buttonName + "] button is available");
+			} else {
+				testStepFailed("[" + buttonName + "] button is not available");
+			}
+		}
 		
 }
 

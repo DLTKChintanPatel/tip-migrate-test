@@ -194,6 +194,28 @@ public class TC014_03_RecordLockTab extends ApplicationKeywords {
 				int rowsize = beforeClickingUnlockAllButton.size();
 				administration.verifyGridContainsSameBeforeClickingUnlockAll(rowsize,"Sequence Number");
 
+				//new issue 10/5/18
+				testStepInfo("new issue 10/5/18");
+				clickOnSideTab("Access Control");
+				clickOnAccessControlTab("Record Lock");
+				accessControl.enterDateInRecordLockquery("To:", "06/12/2019", "date");
+				accessControl.enterDateInRecordLockquery("From:", "01/12/2019", "date");
+				clickOnButton("Ok");
+				accessControl.verifyRecordLockTableIsNotEmpty("reporting");
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
 				
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

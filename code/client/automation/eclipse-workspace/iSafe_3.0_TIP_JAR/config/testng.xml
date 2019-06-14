@@ -83,10 +83,10 @@
         <exclude name="TC013_03_PasswordRequirementsTab"/>
         <exclude name="TC013_04_History"/>
         <exclude name="TC013_05_MenuItemAccess"/>
-        <include name="TC014_01_QueryTab"/>
+        <exclude name="TC014_01_QueryTab"/>
         <exclude name="TC014_01_MenuItemAccess"/>
         <exclude name="TC014_02_Query_ListTabs"/>
-        <exclude name="TC014_03_RecordLockTab"/>
+        <include name="TC014_03_RecordLockTab"/>
         <exclude name="TC015_01_General"/>
         <exclude name="TC016_01_General"/>
         <exclude name="TC017_01_General"/>

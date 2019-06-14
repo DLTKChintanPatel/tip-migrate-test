@@ -49,6 +49,7 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
+		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
 		login();
@@ -65,6 +66,7 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
+		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
 		login();
@@ -87,6 +89,7 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
+		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
 		login();

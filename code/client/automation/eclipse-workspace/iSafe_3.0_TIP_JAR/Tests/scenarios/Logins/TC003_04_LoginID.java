@@ -58,7 +58,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
 		administration.clickOnTabs("Logins");
 		
-
+/*
 		//WR-V-35484-0004.18
 		testStepInfo("WR-V-35484-0004.18");
 		administration.verifyButtonisDisplayed("Modify Password");
@@ -511,14 +511,15 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		administration.verifyFailedLoginCount("Failed Login Count");
 		//accessControl.verifyFailedLoginCount("Failed Login Count");
 			
-		/*//WR-V-35484-0004.21
+		
+		//WR-V-35484-0004.21
 		testStepInfo("WR-V-35484-0004.21");
 		if(Integer.parseInt(administration.getFieldValue("Failed Login Count")) > 0) {
 			clickOnButton("Clear Failed Login Count");
 			administration.clickonPopupButton("Clear Failed Login Count?", "Yes");
 		}
 		administration.verifyButtonDisabled("Clear Failed Login Count");
-		*/
+		
 		
 		testStepInfo("WR-V-35484-0004.22");		
 		logout();
@@ -540,6 +541,18 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.25");
 		accessControl.clickonPopupButton("Clear Failed Login Count?", "Yes");
 		administration.verifyFailedLoginCountisZero("Failed Login Count");
+*/	
+		
+		
+		//WR-V-35484-0004.74
+		testStepInfo("WR-V-35484-0004.74");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		administration.clickOnTabs("Logins");
+		accessControl.verifyAuditButtonInRevision("Audit Trail");
+		
+		
+		
 		
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

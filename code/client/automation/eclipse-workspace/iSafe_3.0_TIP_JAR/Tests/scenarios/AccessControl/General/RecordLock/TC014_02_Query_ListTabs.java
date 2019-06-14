@@ -89,7 +89,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		//WR-AC/NC-JMW0002.06
 		testStepInfo("WR-AC/NC-JMW0002.06");
 		clickOnButton("Ok");
-		administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
+		//administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
 		administration.verifyTableIsNotEmpty("Record Lock");
 		//WR-AC/NC-JMW0002.07
 		testStepInfo("WR-AC/NC-JMW0002.07");

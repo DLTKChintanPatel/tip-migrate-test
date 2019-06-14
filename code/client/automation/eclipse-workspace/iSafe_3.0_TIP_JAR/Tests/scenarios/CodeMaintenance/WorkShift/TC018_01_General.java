@@ -29,11 +29,11 @@
 			administration = new Administration(obj);
 			String loginIdFieldName = retrieve("LoginIdFieldName");
 			String loginId = retrieve("LoginId");
-			String workShift = retrieve("WorkShift");
+		/*	String workShift = retrieve("WorkShift");
 			String description = retrieve("Description");
 			String inactiveWorkShift = retrieve("InactiveWorkShift");
 			String mbu = retrieve("MasterBusinessUnit");
-			String cbu = retrieve("ChildBusinessUnit");
+			String cbu = retrieve("ChildBusinessUnit");*/
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Login ID");	
 			accessControl.enterQueryDetails(loginIdFieldName, loginId);
