@@ -1,4 +1,4 @@
-// LINT_TAG 3B4DBDB9A058A535C5C7679DBA2526AD67E50C38AA65CE54650F9F7D5018440
+// LINT_TAG 8005FC751F504543983F057CD74B42CFC99D406A5C0DD1047B0896347ED9208D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3123,20 +3123,20 @@ class AppController extends ComponentController {
                                         "url":        "app.recordtoolusage", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                        "name":       lang.TRANSACTION_OUT,
-                                        "url":        "app.gttransaction.gttransactiontransferout", // app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
-                                                || this.userCanEditPageForGt('GTfrmCheckInEmp233')
-                                                || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
-                                                || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
-                                        "name": lang.TRANSACTION_IN,
-                                        "url":  "app.gtcheckintransaction",
-                                    },
+                                    // {
+                                    //     "isVisible": true, //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
+                                    //     "name":      lang.TRANSACTION_OUT,
+                                    //     "url":       "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                    //     // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                                    // },
+                                    // {
+                                    //     "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
+                                    //             || this.userCanEditPageForGt('GTfrmCheckInEmp233')
+                                    //             || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
+                                    //             || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
+                                    //     "name": lang.TRANSACTION_IN,
+                                    //     "url":  "app.gtcheckintransaction",
+                                    // },
                                     {
                                         "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name":       lang.ASSET_TRANSACTION,

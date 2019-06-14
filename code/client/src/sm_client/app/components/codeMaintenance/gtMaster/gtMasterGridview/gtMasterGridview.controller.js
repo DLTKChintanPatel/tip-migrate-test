@@ -1,4 +1,4 @@
-// LINT_TAG F9114FAAFBC12CC385A8A8630F87CBB51C6A05E8B42728EC3046EAF613120831
+// LINT_TAG C4DBDDFBD7B6153E7B65BAA365CABE42A0B7FCC21A69260F88AAD47DA58DA6A0
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -719,7 +719,7 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     openContractFind () {
-        openContractFindForm( this, 'GT' );
+        openContractFindForm( this);
         angular.element( '#contractQuery' ).modal( 'show' );
     }
 
