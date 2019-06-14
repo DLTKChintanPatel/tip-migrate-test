@@ -90,6 +90,7 @@
         <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
         <attachmentbar class="dropdown" settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
     </p>
+    <button class="btn btn-default btn-sm pull-right" ng-hide="!vm.domain.selectedWorkOrderData" ng-disabled="vm.domain.selectedWorkOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button" ng-attr-title="{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
     </p>
@@ -525,7 +526,7 @@
                                 <button type="button" class="btn btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">Add</button>
                             </div>
                             <div class="col-sm-5" style="margin-top: 30px;">
-                                <label>{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{vm.domain.currentOperationInfo.operation.minToolsRequired}}
+                                <label>{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{vm.domain.currentOperationInfo.operation.reqToolUsage == 'F' ? '0' : vm.domain.currentOperationInfo.operation.minToolsRequired}}
                             </div>
                         </div>
                         <div class="row">
