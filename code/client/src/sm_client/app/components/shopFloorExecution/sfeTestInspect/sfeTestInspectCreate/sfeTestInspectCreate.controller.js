@@ -1,4 +1,4 @@
-// LINT_TAG CB14A367801808558C0AF895DC9634B961806E4DF200C477634289F0F19E2C05
+// LINT_TAG 46F9979FD9B45C6E833E6804471406514D5F50108AE44ED23F60AE60B0230952
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1404,6 +1404,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.warningMessage = data.data.message;
                 angular.element("#warningModalParent").modal("show");
             } else {
+                this.hasDestroyedSerial = false;
                 if (data.data.serializedWorkOrder == true) {
                     this.serialNumbers = [];
                     this.assignedSerialNumbers = [];
@@ -1411,6 +1412,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.scrapStatusBySerial = {};
                     for (let key in data.data.gSerialAssignList) {
                         this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                    }
+                    for (let key in this.scrapStatusBySerial) {
+                        this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
                     }
                     this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                     if (this.serialNumbers && this.serialNumbers.length > 0) {

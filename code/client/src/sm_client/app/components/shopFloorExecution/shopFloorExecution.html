@@ -4,13 +4,13 @@
     <div class="col-sm-12">
         <div class="row">
             <div ng-if="!vm.woIsActive">
-                <div class="col-sm-4" style="background-color:red">
+                <div class="col-sm-3" style="background-color:red">
                     <label>{{vm.vari[0].WORK_ORDER}} :</label>
                     <span>{{vm.woNumber}}</span>
                 </div>
             </div>
             <div ng-if="vm.woIsActive">
-                <div class="col-sm-4">
+                <div class="col-sm-3">
                     <label>{{vm.vari[0].WORK_ORDER}} :</label>
                     <span>{{vm.woNumber}}</span>
                 </div>
@@ -46,8 +46,11 @@
                 <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
                 <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
             </div>
-
-            <div class="col-sm-3">
+            <div class="col-sm-2">
+                <label>{{vm.vari[0].WO_STATUS }} :</label>
+                <span>{{vm.woStatus}}</span>
+            </div>
+            <div class="col-sm-1">
                 <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
                     <i class="fa fa-ellipsis-v noMargin"></i>
                 </button>
@@ -87,11 +90,9 @@
         <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
         <attachmentbar class="dropdown" settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
     </p>
+    <button class="btn btn-default btn-sm pull-right" ng-hide="!vm.domain.selectedWorkOrderData" ng-disabled="vm.domain.selectedWorkOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button" ng-attr-title="{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
-    </p>
-    <p>{{vm.vari[0].WO_STATUS}}:
-        <span class="blue-text">{{vm.woStatus}}</span>
     </p>
     <p>{{vm.vari[0].PART_NUMBER}}:
         <span class="blue-text">{{vm.partNumber}}</span>
@@ -204,15 +205,15 @@
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
-            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -373,6 +374,9 @@
                         <tipgrid gridcontainer="vm.serialNumbersGridContainer" gridconfig="vm.serialNumbersGridConfig" results="vm.serialNumbersGridData"></tipgrid>
                     </div>
                 </div>
+                <div class="margin-btn-rows red-color" ng-if="vm.hasDestroyedSerial">
+                    <label>{{vm.vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
@@ -472,8 +476,8 @@
                                     <span class="slider round"></span>
                                   </label>
                                   <label>{{vm.vari[0].SHOW_CURRENT_OPERATION}}</label>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getTcLowerLevelListForMassDataEntry()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getTcLowerLevelListForMassDataEntry()" ng-disabled="vm.domain.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <div class="row">
@@ -519,7 +523,10 @@
 			                    <span ng-click="!vm.recordIsViewOnly && vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div class="col-sm-2" style="margin-top:24px;"> 
-                                <button type="button" class="btn btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">Add</button>
+                            </div>
+                            <div class="col-sm-5" style="margin-top: 30px;">
+                                <label>{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{vm.domain.currentOperationInfo.operation.reqToolUsage == 'F' ? '0' : vm.domain.currentOperationInfo.operation.minToolsRequired}}
                             </div>
                         </div>
                         <div class="row">
@@ -529,7 +536,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-offset-8 col-md-4">
-                                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
                             </div>
                         </div>
@@ -544,8 +551,8 @@
                             <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isCustomElementEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
@@ -619,8 +626,8 @@
                 <div id="operationNotes" class="tabcontent" style="display: block;">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.domain.sfeViewOnly || !vm.isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <br/>
@@ -644,7 +651,7 @@
                 </div>
             </div>
             <!-- <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div> -->
         </div>
@@ -730,6 +737,9 @@
                     <div style="padding-top:10px">
                         <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
                     </div>
+                </div>
+				<div class="red-color" ng-if="vm.hasDestroyedSerial">
+                    <label>{{vm.vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
             </div>
             <div class="modal-footer">

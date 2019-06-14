@@ -1,4 +1,4 @@
-// LINT_TAG 1537AA27493730C18CF1980199B0834F10F2FDF016E0830F9C01FECE71D3C0F9
+// LINT_TAG 278DB2C458F77DB26A95D03DC2E83D12E5D7A39B81F311920F48AE792BBE2A79
 'use strict';
 import $log from 'hlog';
 
@@ -88,6 +88,10 @@ class TwoPaneFormController {
         this.minRight = params.minRight;
         this.twoPaneCaller = params.twoPaneCaller;
         this.scrapStatusBySerial = params.scrapStatusBySerial ? params.scrapStatusBySerial : {};
+        this.hasDestroyedSerial = false;
+        for (let key in this.scrapStatusBySerial) {
+            this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
+        }
     }
 
     sendResult () {

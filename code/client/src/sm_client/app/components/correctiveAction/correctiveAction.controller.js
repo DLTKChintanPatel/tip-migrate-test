@@ -1,4 +1,4 @@
-// LINT_TAG 844E47F76B9FB2EE086D6666939504F5B611F659E34712FA80909FAFD324A2C9
+// LINT_TAG E4B19943F26E38AD73731C151D33863D083F8CCBB525512E5DA5DD2FA0E0B1F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1187,9 +1187,11 @@ class CorrectiveActionController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
                     e.editorElement.addClass( "lowercase" );
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
-                        this.domain.getCaPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' &&
+                        'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
+                    } else {
+                        e.editorOptions.disabled = false;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
                     if (this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
@@ -1210,7 +1212,7 @@ class CorrectiveActionController extends ComponentController {
             superCustomizeColumns(columns, index);
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                    if (//this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
                         this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T') {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
@@ -1321,7 +1323,7 @@ class CorrectiveActionController extends ComponentController {
     canCreateCaSubscription() {
         if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                 for (let row of this.caSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
                         return false;
@@ -1341,7 +1343,8 @@ class CorrectiveActionController extends ComponentController {
             if ( dataGrid ) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length > 0) {
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T'
+                    && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         let index = dataGrid.getRowIndexByKey(keys[0]);
                         let row = this.getFilteredCaSubscriptionData()[index];
                         if (row) {
@@ -1415,15 +1418,18 @@ class CorrectiveActionController extends ComponentController {
                 "caSubscriptionRelationPk": 0,
                 "businessUnit":             this.userData.businessUnit
             };
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
-                for (let row of this.caSubscriptionGridData) {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T'
+            && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+                /**for (let row of this.caSubscriptionGridData) {
                     if (row.loginId === this.userData.loginId) {
                         this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA;
                         angular.element('#warningMessCa').modal('show');
                         return;
                     }
+                } */
+                if ('T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+                    caSubscription.loginId = this.userData.loginId;
                 }
-                caSubscription.loginId = this.userData.loginId;
             }
             this.caSubscriptionGridData.push(caSubscription);
             this.caSubscriptionModified = true;

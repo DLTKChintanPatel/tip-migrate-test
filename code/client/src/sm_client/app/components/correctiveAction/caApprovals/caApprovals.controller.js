@@ -1,4 +1,4 @@
-// LINT_TAG F8212EDA354A2BD2B3FA6E5C07D733A524BFC458F69E5D0DCCC13283117B1643
+// LINT_TAG 7A32387E96A8315AA07975CD28330FE7CD0FF84C0600F4EE524799FF1F69CA7B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -663,9 +663,8 @@ class CaApprovalsController extends CorrectiveActionController {
             } );
     }
 
-    //updated to not change reassign to
-    //yesMarkAsReject (reassignTo) {
-    yesMarkAsReject () {
+    yesMarkAsReject (reassignTo) {
+    //yesMarkAsReject () {
         var dataGrid = getGridInstance( this.caApprovalsGridContainer );
         let selectedRowData = dataGrid.getSelectedRowsData()[0];
         let params = {
@@ -679,8 +678,8 @@ class CaApprovalsController extends CorrectiveActionController {
             "asmntOrder":     selectedRowData.asmntOrder,
             "revision":       selectedRowData.revision,
             "isInsert":       false,
-            "reassignTo":     this.caRecord.caWhoResp,
-            //"reassignTo":     reassignTo,
+            //"reassignTo":     this.caRecord.caWhoResp,
+            "reassignTo":     reassignTo,
         };
         this.markNotApplicable = this.caApprovalsService.markNotApplicable( params )
             .then( data => {

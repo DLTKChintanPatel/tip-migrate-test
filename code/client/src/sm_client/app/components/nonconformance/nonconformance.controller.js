@@ -1,4 +1,4 @@
-// LINT_TAG F2335009AB769B69B893917103C86600E339AD7F874D7EE1312B79F1893E6BFE
+// LINT_TAG D7F9258B712B23DA0BBFCF9DC487E6CD43D3C301DB10940C21048889A95D527C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1062,7 +1062,7 @@ class NonconformanceController extends ComponentController {
 
     ncSplitTypeClickOK() {
         angular.element("#splitTypeChoice").modal('hide');
-        // 
+        //
         if (this.splitBySerial) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
@@ -1362,9 +1362,11 @@ class NonconformanceController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
                     e.editorElement.addClass("lowercase");
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
-                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' &&
+                        'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
+                    } else {
+                        e.editorOptions.disabled = false;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
@@ -1385,7 +1387,7 @@ class NonconformanceController extends ComponentController {
             superCustomizeColumns(columns, index);
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                    if (//this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
                         this.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
@@ -1489,7 +1491,7 @@ class NonconformanceController extends ComponentController {
     canCreateNcSubscription() {
         if (!this.ncSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
             this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
                 for (let row of this.ncSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
                         return false;
@@ -1509,7 +1511,8 @@ class NonconformanceController extends ComponentController {
             if (dataGrid) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length > 0) {
-                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T'
+                    && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
                         let index = dataGrid.getRowIndexByKey(keys[0]);
                         let row = this.getFilteredNcSubscriptionData()[index];
                         if (row) {
@@ -1609,15 +1612,18 @@ class NonconformanceController extends ComponentController {
                 "ncSubscriptionRelationPk": 0,
                 "businessUnit":             this.userData.businessUnit
             };
-            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
-                for (let row of this.ncSubscriptionGridData) {
+            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T'
+                && 'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+                /*for (let row of this.ncSubscriptionGridData) {
                     if (row.loginId === this.userData.loginId) {
                         this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_FOR_NS;
                         angular.element('#warningMessNc').modal('show');
                         return;
                     }
+                }*/
+                if ('T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
+                    ncSubscription.loginId = this.userData.loginId;
                 }
-                ncSubscription.loginId = this.userData.loginId;
             }
             this.ncSubscriptionGridData.push(ncSubscription);
             this.ncSubscriptionModified = true;
