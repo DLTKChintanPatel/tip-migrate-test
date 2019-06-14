@@ -1,4 +1,4 @@
-// LINT_TAG 949BA4DC17C655DB8B2BFADE5CDA3BB4FC6EFA614ABB82B1905524BD95FFF83
+// LINT_TAG EE9D96C09FA413CDF833AEFB3545E20C9C16456342F57F56CD667877D0FBA106
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -292,16 +292,22 @@ class IpInspectInspectController extends IpInspectController {
             superOnContentReady( e );
             self.gridInstance = getGridInstance( self.ipInspectInspectionGridContainer );
             var keys = self.gridInstance.getSelectedRowKeys();
-            if ( keys.length == 0 && !self.selectedCriteria) {
-                self.selectedCriteria = self.ipInspectInspectionGridData[0];
-                e.component.selectRowsByIndexes( 0 );
-                self.selectedRowIndex = 0;
-            } else {
-                // let currentRow = self.ipInspectInspectionGridData.indexOf( keys[0] );
-                self.selectedCriteria = self.ipInspectInspectionGridData[self.selectedRowIndex];
-                e.component.selectRowsByIndexes( self.selectedRowIndex );
+            if (keys.length == 0) {
+                this.selectedRowIndex = this.selectedRowIndex && this.selectedRowIndex > 0 ? this.selectedRowIndex : 0;
+                this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
+                e.component.selectRowsByIndexes(this.selectedRowIndex);
+                this.validatedCriteria = false;
+                if (this.inspectionData.ipRec.inspStatus != 'C') {
+                    let params = {
+                        "value":     this.selectedCriteria.critCode,
+                        "valueSn":   this.selectedCriteria.pk,
+                        "valueType": "ipCriteria"
+                    };
+                    this.validationData = this.selectedCriteria;
+                    checkSkillValidation(this, params);
+                }
+                this.loadInspectionData();
             }
-            //$( "#instructionsMemo" ).html( self.selectedCriteria.instructions );
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -448,9 +454,9 @@ class IpInspectInspectController extends IpInspectController {
                     e.cancel = true;
                 }
             }
-            this.$timeout(() => {
-                e.component.selectRows([ e.data ], false);
-            }, 100);
+            // this.$timeout(() => {
+            //     e.component.selectRows([ e.data ], false);
+            // }, 100);
             if (e.cancel != true) {
                 if (e.component.hasEditData()) {
                     e.component.saveEditData();
