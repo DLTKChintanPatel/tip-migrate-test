@@ -1,4 +1,4 @@
-// LINT_TAG 3BB52C2319A77E8A3DCA97A638A9AE62F5AB307CBCF4655807475DD38C3BF346
+// LINT_TAG 57C1123CE8F28D6EC8642600FBCB38A74D510EE4144C5A996D473DC3541DD4DB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2460,7 +2460,7 @@ public class NonconformanceService {
                 int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
                 BigDecimal qtyNcr = ncRecord.getNcQtyNc().subtract(previousNcQtyNc);
 
-                if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+                if ((modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
                     Date currentDBDate = dateUtils.getCurrentDBDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         ncRecord.getWorkOrder(),
