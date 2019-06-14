@@ -1,4 +1,4 @@
-// LINT_TAG C5A593C05CF473D4AEDFD0EA6F3E78E967C2E622B1A6220F9CAC1FA91484996D
+// LINT_TAG 650F986A5E591EB290EE8A5BA328902AB214279AB9F223B226808C00F0CC8433
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -64,6 +64,27 @@ public class OperationDAO extends BaseDAO {
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
+    }
+    
+    public GOperation getOperationByRev(String operationCode, List<String> businessUnits, long revision) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperationHist.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("revision", revision));
+        GOperationHist gOp = (GOperationHist) cr.uniqueResult();
+        //grab and add any extension parameters (or default the value) to GOperation
+        GOperation operationObjCurrent = getOperation(operationCode, businessUnits, null);
+        GOperation operationObj = new GOperation();
+        if(gOp != null && operationObjCurrent != null){
+            GOperationExt ext = getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getRevision());
+            String[] propertiesToIgnore = {"GOperationPk"};
+            BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
+            operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+            operationObj.setGOperationPk(operationObjCurrent.getGOperationPk()); //Need this extra step to make sure that we have correct pk. Hist table doesn't have correct pk always. Otherwise many things can fail at client
+        }
+        return operationObj;
     }
 
     public GOperation getOperation(String operationCode, List<String> businessUnits, String rStatus) {
@@ -210,6 +231,25 @@ public class OperationDAO extends BaseDAO {
         List<GOperation> operations = cr.list();
         return operations;     
     }
+    
+    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, long revision){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperationExt.class);
+        
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("operationCode", operationCode));
+        maxRevisionQuery.add(Restrictions.le("revision", revision));
+        maxRevisionQuery.setProjection(proj);
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GOperationExt result = (GOperationExt) cr.uniqueResult();
+        return result;
+    }
+    
     private GOperationExt getOperationCodeExtension(GOperation operation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperationExt.class);
