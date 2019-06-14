@@ -26,6 +26,7 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
+                <button class="btn btn-default btn-sm" ng-hide="!vm.domain.selectedWorkOrderData" ng-disabled="vm.domain.selectedWorkOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button" ng-attr-title="{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>

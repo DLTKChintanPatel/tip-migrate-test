@@ -1,4 +1,4 @@
-// LINT_TAG DBEBD2A30F63BB90B06D8EEA699D71016128043557956C944B96CAF97A1EA2DE
+// LINT_TAG 700D049ECD146D3C3B1A61031EA37DD51D9A5167E98787B9C33D2CF54CD3662F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5104,6 +5104,36 @@ class ShopFloorExecutionController extends ComponentController {
 
     dismissPushUpdate() {
         angular.element('#sfeModal').modal('hide');
+    }
+
+    orderCloseValidation() {
+        let params = {
+            "orderNum":     this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.domain.selectedWorkOrderData.businessUnit
+        };
+        this.dataService.woCloseValidation(params)
+            .then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.orderCloseValidationResultsList = data.data.results;
+                    this.woCanClose = data.data.canClose;
+                    if (this.woCanClose == "N" &&  this.orderCloseValidationResultsList.length > 0) {
+                        let message;
+                        let finalMessage = "";
+                        for (let i = 0; i < this.orderCloseValidationResultsList.length; i++) {
+                            message = this.orderCloseValidationResultsList[i];
+                            finalMessage = finalMessage + "\n" + message;
+                        }
+                        this.warningMessage = finalMessage;
+                        angular.element('#sfeWarningMess').modal('show');
+                    } else if (this.woCanClose == "Y") {
+                        this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;
+                        angular.element('#sfeWarningMess').modal('show');
+                    }
+                }
+            });
     }
 }
 
