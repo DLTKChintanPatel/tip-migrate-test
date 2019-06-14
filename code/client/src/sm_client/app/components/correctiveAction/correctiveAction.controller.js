@@ -1,4 +1,4 @@
-// LINT_TAG 10DE1C84DFD6E11BCCD1F3D18C9CC2B42E7F16C7F981E6F96BF3E5D0B04277B0
+// LINT_TAG 2A0309BB4D9B7580257988BBB33EBB8A7C0E46944061A3A0217599D8A254F24C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1187,9 +1187,11 @@ class CorrectiveActionController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
                     e.editorElement.addClass( "lowercase" );
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
-                        this.domain.getCaPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' &&
+                        'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
+                    } else {
+                        e.editorOptions.disabled = false;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
                     if (this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
@@ -1210,7 +1212,7 @@ class CorrectiveActionController extends ComponentController {
             superCustomizeColumns(columns, index);
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                    if (//this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
                         this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T') {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
@@ -1321,7 +1323,7 @@ class CorrectiveActionController extends ComponentController {
     canCreateCaSubscription() {
         if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                 for (let row of this.caSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
                         return false;
@@ -1341,7 +1343,8 @@ class CorrectiveActionController extends ComponentController {
             if ( dataGrid ) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length > 0) {
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T'
+                    && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         let index = dataGrid.getRowIndexByKey(keys[0]);
                         let row = this.getFilteredCaSubscriptionData()[index];
                         if (row) {
