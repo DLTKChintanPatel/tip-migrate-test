@@ -1,4 +1,4 @@
-// LINT_TAG 3B4DBDB9A058A535C5C7679DBA2526AD67E50C38AA65CE54650F9F7D5018440
+// LINT_TAG D46DCCA97DBE8405BCF7F12F71F39B91EF014EA02D9F985284E21BF2569CD203
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3683,12 +3683,12 @@ class AppController extends ComponentController {
                                         "url":        "app.auditprocess.auditlist",
                                         "accessType": (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
-                                        "name":       lang.AUDIT_SCHEDULING,
-                                        "url":        "app.auditscheduling.auditschedulinglist",
-                                        "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
-                                    }
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
+                                    //     "name":       lang.AUDIT_SCHEDULING,
+                                    //     "url":        "app.auditscheduling.auditschedulinglist",
+                                    //     "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
+                                    // }
                                 ]
                             }
                         ]
