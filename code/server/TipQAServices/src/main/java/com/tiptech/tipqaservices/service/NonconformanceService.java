@@ -4842,10 +4842,7 @@ public class NonconformanceService {
         
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
-            if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
-                nonconformanceDAO.saveNcAppr(ncAppr);
-                this.updateNc(nonconform, "", true);
-            } else if (!isNullorEmpty(req.getApprGroup())) {
+            if (!isNullorEmpty(req.getApprGroup())) {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
                 if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
@@ -4855,6 +4852,9 @@ public class NonconformanceService {
                 }
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
+                this.updateNc(nonconform, "", true);
+            } else if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
+                nonconformanceDAO.saveNcAppr(ncAppr);
                 this.updateNc(nonconform, "", true);
             }
         }
