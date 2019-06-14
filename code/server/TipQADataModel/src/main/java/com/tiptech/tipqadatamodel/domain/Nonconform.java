@@ -1,4 +1,4 @@
-// LINT_TAG 20DAAF96939C8B3CF8A0CAF559F61F6F8B7102CB537C31F02256D89FBE1F9FE5
+// LINT_TAG 5C462938F7B76314DFC2FAF8BFB3AC8057A19ED2320C727CF2EAA87CBB6F9A4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -156,11 +156,14 @@ public class Nonconform  extends DomainBase {
      private String reworkOperationCode;//Added for issue 31427.
      private Long reworkStepOrder;//Added for issue 31427.
      private Long reworkStepOrderSub;//Added for issue 31427.
-     private String ncPnDesc;
      private String binLocationCode; // WR-II-35481-0160
+     private String hostOrganization;
+     private String splitFromNc;
+     // non-db fields
+     private String ncPnDesc;
      private String unitOfMeasure;   // WR-II-35481-0155
      private String mslLevel;        // WR-II-35481-0154
-
+     
     public Nonconform() {
         super();
     }
@@ -986,6 +989,22 @@ public class Nonconform  extends DomainBase {
         this.binLocationCode = binLocationCode;
     }
 
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public String getSplitFromNc() {
+        return splitFromNc;
+    }
+
+    public void setSplitFromNc(String splitFromNc) {
+        this.splitFromNc = splitFromNc;
+    }
+    
     public String getUnitOfMeasure() {
         return unitOfMeasure;
     }
