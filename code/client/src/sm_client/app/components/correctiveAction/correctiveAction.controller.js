@@ -1,4 +1,4 @@
-// LINT_TAG 2A0309BB4D9B7580257988BBB33EBB8A7C0E46944061A3A0217599D8A254F24C
+// LINT_TAG E4B19943F26E38AD73731C151D33863D083F8CCBB525512E5DA5DD2FA0E0B1F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1418,14 +1418,15 @@ class CorrectiveActionController extends ComponentController {
                 "caSubscriptionRelationPk": 0,
                 "businessUnit":             this.userData.businessUnit
             };
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
-                for (let row of this.caSubscriptionGridData) {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T'
+            && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+                /**for (let row of this.caSubscriptionGridData) {
                     if (row.loginId === this.userData.loginId) {
                         this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA;
                         angular.element('#warningMessCa').modal('show');
                         return;
                     }
-                }
+                } */
                 if ('T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                     caSubscription.loginId = this.userData.loginId;
                 }
