@@ -1,4 +1,4 @@
-// LINT_TAG E26C8CDC442891A67A063A1D3B969984F0D48326088D06AF9D11AC2D3FAC2D75
+// LINT_TAG 6401F6E19E217749352356F4FFAA8935B504EDEBAD13CF122DC7AD7B0E482C92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -881,9 +881,12 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcSerialMasters(session, ncsn, aBusinessUnit);
+    }
+    
+    public List<NcSerialMaster> getNcSerialMasters(Session session, long ncsn, String aBusinessUnit) {
         Criteria cr = session.createCriteria(NcSerialMaster.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
@@ -1414,13 +1417,32 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public List<NcDispManager> getNcDispManagerList(Session session, String busUnit, long ncsn, String letter) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcDispManager> criteria = builder.createQuery(NcDispManager.class);
+        Root<NcDispManager> root = criteria.from(NcDispManager.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+        if(StringUtils.isNotEmpty(letter)) {
+            predicates.add(builder.equal(root.get("ncLetter"), letter));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<NcDispManager> response = session.createQuery(criteria).getResultList();
+        
+        return response;
+    }
 
     public NcDispManager getNcDispManager(Session session, long ncsn, String letter, long lineNum, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<NcDispManager> criteria = builder.createQuery(NcDispManager.class);
         Root<NcDispManager> root = criteria.from(NcDispManager.class);
 
-        final List<Predicate> predicates = new ArrayList<>(5);
+        final List<Predicate> predicates = new ArrayList<>(4);
 
         predicates.add(builder.equal(root.get("businessUnit"), busUnit));
         predicates.add(builder.equal(root.get("ncsn"), ncsn));
@@ -1893,16 +1915,31 @@ public class NonconformanceDAO extends BaseDAO {
         return isSuccess;
     }
 
-    
-    public List<NcAppr> getNcApprovals(long ncsn, String businessUnits) {
+    public List<NcAppr> getNcApprovals(long ncsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcAppr.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.addOrder(Order.desc("revision"));
-        cr.addOrder(Order.asc("asmntOrder"));
-        List<NcAppr> ncApprovals = (List<NcAppr>)cr.list();
-        return ncApprovals;
+        return getNcApprovals(session, ncsn, busUnit);
+    }
+    
+    public List<NcAppr> getNcApprovals(Session session, long ncsn, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<NcAppr> criteria = builder.createQuery(NcAppr.class);
+        Root<NcAppr> root = criteria.from(NcAppr.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("ncsn"), ncsn));
+
+        criteria.select(root).orderBy(
+            builder.desc(root.get("revision")),
+            builder.asc(root.get("asmntOrder"))    
+        );
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<NcAppr> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
 
     

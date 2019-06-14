@@ -1,4 +1,4 @@
-// LINT_TAG 11E40CA891B3C65B67AE0C37E0493567185B75A1C017551D10639337A5BE1B2C
+// LINT_TAG 573F3880CC3F72897A88B89169B165E7F32D88674BC17BB9A7D477370AE5F00D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,11 +10,14 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -59,6 +62,61 @@ public class RiTransactDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
         return riTransactList;
+    }
+    
+    public RiTransact getRiTransactByTransactSn(Session session, String busUnit, long transSn) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("riTransactSn"), transSn));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiTransact> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
+    }
+    
+    public List<RiTransact> getRiTransactByValues(Session session, String busUnit, String receiverNum, String sn, String dateCode, String heatCode, String lotCode, String traceCode, long ncsn) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+
+        final List<Predicate> predicates = new ArrayList<>(8);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        if(StringUtils.isNotEmpty(sn)) {
+            predicates.add(builder.equal(root.get("beginningSn"), sn));
+        }
+        if(StringUtils.isNotEmpty(dateCode)) {
+            predicates.add(builder.equal(root.get("dateCode"), dateCode));
+        }
+        if(StringUtils.isNotEmpty(heatCode)) {
+            predicates.add(builder.equal(root.get("heatCode"), heatCode));
+        }
+        if(StringUtils.isNotEmpty(lotCode)) {
+            predicates.add(builder.equal(root.get("lotCode"), lotCode));
+        }
+        if(StringUtils.isNotEmpty(traceCode)) {
+            predicates.add(builder.equal(root.get("traceCode"), traceCode));
+        }
+        if(ncsn > 0) {
+            predicates.add(builder.equal(root.get("riNcsn"), ncsn));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
     }
 
     @Transactional
