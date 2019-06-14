@@ -1,4 +1,4 @@
-// LINT_TAG E83D96E25D6181A8E8B0042F6EB3B37A018031A4BF49B13E80C6A347666986D7
+// LINT_TAG 3BB52C2319A77E8A3DCA97A638A9AE62F5AB307CBCF4655807475DD38C3BF346
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3895,14 +3895,21 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         BigDecimal scrapQty = BigDecimal.ZERO;
         BigDecimal qtyNcr = BigDecimal.ZERO;
+        List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        Set<Long> destroyedSerials = new HashSet<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
             if(("S").equals(disp.getMrpDisCode())){
-                scrapQty = scrapQty.add(line.getLineQty());         
-                qtyNcr = qtyNcr.subtract(line.getLineQty()); 
+                for(NcSerialDisp ncSerialDisp : ncSerialDispList){
+                    if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
+                        destroyedSerials.add(ncSerialDisp.getNcTransactSn());
+                    }
+                }
             }
         }
-        
+        scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));         
+        qtyNcr = qtyNcr.subtract(ncRecord.getNcQtyNc()); 
+
         String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;

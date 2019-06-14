@@ -1,4 +1,4 @@
-// LINT_TAG 650F986A5E591EB290EE8A5BA328902AB214279AB9F223B226808C00F0CC8433
+// LINT_TAG E144C91DBF7B90E8A80C76F4A3C172CB373B648BAB85F39F5118551799DA005B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -77,6 +77,10 @@ public class OperationDAO extends BaseDAO {
         //grab and add any extension parameters (or default the value) to GOperation
         GOperation operationObjCurrent = getOperation(operationCode, businessUnits, null);
         GOperation operationObj = new GOperation();
+        if(gOp == null && operationObjCurrent != null) {    //Handling bad data. We don't necessarily need to do this but I came across lots of bad data
+            gOp = new GOperationHist();
+            BeanUtils.copyProperties(operationObjCurrent, gOp);
+        }
         if(gOp != null && operationObjCurrent != null){
             GOperationExt ext = getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getRevision());
             String[] propertiesToIgnore = {"GOperationPk"};
