@@ -1,4 +1,4 @@
-// LINT_TAG 23C720A10D6FA46BD00F803622C9D536E57BBBC6A9B82C3F88658597535B0D86
+// LINT_TAG 9ED8633D9865E3E0E78F133BD619EB16EA4B8725CC2999863A546222211A3C70
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -282,11 +282,11 @@ class GtProcessController extends ComponentController {
         if (this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")) {
             this.segmentScope.$broadcast('SAVE_DATA');
         } else {
-            if (this.domain.recordEdited) {
+            if (this.domain.recordEdited && this.domain.gtSelectRow.toolNum) {
                 let gtProcessParams = {};
                 gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
-                gtProcessParams.assetNumber = this.assetNumber;
+                gtProcessParams.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
                     data = data.data;
                     if (data.message) {
