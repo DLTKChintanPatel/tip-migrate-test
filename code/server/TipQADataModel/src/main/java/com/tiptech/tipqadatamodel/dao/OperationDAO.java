@@ -1,4 +1,4 @@
-// LINT_TAG 38C7FCD25E52ADA84CABB8F2DE9E3EA6333BF2F29EA1B33A50293DCAB48F49E4
+// LINT_TAG 650F986A5E591EB290EE8A5BA328902AB214279AB9F223B226808C00F0CC8433
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -79,7 +79,8 @@ public class OperationDAO extends BaseDAO {
         GOperation operationObj = new GOperation();
         if(gOp != null && operationObjCurrent != null){
             GOperationExt ext = getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getRevision());
-            BeanUtils.copyProperties(gOp, operationObj);
+            String[] propertiesToIgnore = {"GOperationPk"};
+            BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
             operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
             operationObj.setGOperationPk(operationObjCurrent.getGOperationPk()); //Need this extra step to make sure that we have correct pk. Hist table doesn't have correct pk always. Otherwise many things can fail at client
         }
