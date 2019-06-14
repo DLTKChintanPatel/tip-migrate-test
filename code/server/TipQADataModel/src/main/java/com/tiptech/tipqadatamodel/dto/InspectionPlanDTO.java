@@ -1,4 +1,4 @@
-// LINT_TAG 52BA814134645D0B1F608A5F8EB8939A61E47CBDB6C852BB9B36E2AD4DEE21D5
+// LINT_TAG 5553586C4E35E380F86D49A775138565594F859F78BA9E6FD51ADC9CA74BD248
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ public class InspectionPlanDTO extends BaseDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateExpires;
     private String quantityType;
+    private String toleranceType;
 
     public InspectionPlanDTO() {
     }
@@ -156,7 +157,10 @@ public class InspectionPlanDTO extends BaseDTO {
                 this.dateExpires = (Date)item[40];
             }
             this.quantityType = (String)item[41];
-        }  
+            this.toleranceType = (String)item[42];
+        } else {
+            this.toleranceType = (String)item[36];
+        }
     }
 
     public String getCritCode() {
@@ -503,6 +507,14 @@ public class InspectionPlanDTO extends BaseDTO {
         this.quantityType = quantityType;
     }
 
+    public String getToleranceType() {
+        return toleranceType;
+    }
+
+    public void setToleranceType(String toleranceType) {
+        this.toleranceType = toleranceType;
+    }
+
     @Override
     public int hashCode() {
         int hash = 7;
@@ -538,6 +550,7 @@ public class InspectionPlanDTO extends BaseDTO {
         hash = 59 * hash + Objects.hashCode(this.getTarget());
         hash = 59 * hash + Objects.hashCode(this.getSpecMax());
         hash = 59 * hash + Objects.hashCode(this.getUnits2());
+        hash = 59 * hash + Objects.hashCode(this.getToleranceType());
         hash = 59 * hash + (int)(this.getAttachmentGrpViewable() ^ (this.getMinDecimalPrecision() >>> 32));
         hash = 59 * hash + Objects.hashCode(this.getMeasurementType());
         hash = 59 * hash + (int)(this.getPercentQty() ^ (this.getPercentQty() >>> 32));
@@ -658,6 +671,16 @@ public class InspectionPlanDTO extends BaseDTO {
             return false;
         }
         if(!StringUtils.equals(o.getPreloadQtyType(), this.preloadQtyType)) {
+            return false;
+        }
+        if(toleranceType != null) {
+            if(o.getToleranceType() != null) {
+                return false;
+            }
+            if(!toleranceType.equals(o.getToleranceType())) {
+                return false;
+            }
+        } else if(o.getToleranceType() != null) {
             return false;
         }
         if(this.getCritGroupOrder() != null) {
