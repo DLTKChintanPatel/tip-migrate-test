@@ -1,4 +1,4 @@
-// LINT_TAG 8B3680174D394D392144D50AF1D40DD0F1067EC244F990610EBF07502A93F390
+// LINT_TAG 528E53F701E7F7C81FF006894087EE6FFCE023217CD0B78636A3B7EF2F69B84C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2145,9 +2145,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 if (dupRows.length == data.sampleSize) {
                     let multiComplete = 0;
                     let multiFailed = 0;
-                    if (row.measure !== null && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType)) {
+                    if (data.measure !== null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
                         data.isMeasurementFailed = false;
-                    } else if (row.measure !== null) {
+                    } else if (data.measure !== null) {
                         data.isMeasurementFailed = true;
                     }
                     for (let j = 0; j < dupRows.length; j++) {

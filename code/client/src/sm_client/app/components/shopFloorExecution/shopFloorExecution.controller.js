@@ -1,4 +1,4 @@
-// LINT_TAG 2B797022A4D7B51560AD7B3F75E1D35568C4D2F32546AA2298C470E8D0ADF616
+// LINT_TAG DBEBD2A30F63BB90B06D8EEA699D71016128043557956C944B96CAF97A1EA2DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -72,7 +72,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
-        this.sfeViewOnly = this.hasViewOnlyAccess();
+        this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
         this.sfeTestAccess = this.userCanViewPage(this.userData.menuAccessMap.SNfrmSnTestInsp5);
@@ -296,7 +296,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     hasViewOnlyAccess() {
-        return (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true);
+        if (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
+            if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrderStatus === 'CLS') {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
     }
 
     afterSplitterDrag() {
@@ -3410,7 +3418,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
                             this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                            if (this.sfeViewOnly || this.recordIsViewOnly) {
+                            if (this.doamin.sfeViewOnly || this.recordIsViewOnly) {
                                 this.customDataCaptureView[i].isReadOnly = true;
                             } else {
                                 this.customDataCaptureView[i].isReadOnly = false;
