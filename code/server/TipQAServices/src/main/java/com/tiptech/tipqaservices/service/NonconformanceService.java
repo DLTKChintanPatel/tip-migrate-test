@@ -1,4 +1,4 @@
-// LINT_TAG E83D96E25D6181A8E8B0042F6EB3B37A018031A4BF49B13E80C6A347666986D7
+// LINT_TAG 2F834B1F352A3B6BE847CFBCDC65AEFFBEE394BB7E9AFFC51A7A2FE788A1DD18
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4835,10 +4835,7 @@ public class NonconformanceService {
         
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
-            if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
-                nonconformanceDAO.saveNcAppr(ncAppr);
-                this.updateNc(nonconform, "", true);
-            } else if (!isNullorEmpty(req.getApprGroup())) {
+            if (!isNullorEmpty(req.getApprGroup())) {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
                 if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
@@ -4849,7 +4846,10 @@ public class NonconformanceService {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
                 this.updateNc(nonconform, "", true);
-            }
+            } else if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
+                nonconformanceDAO.saveNcAppr(ncAppr);
+                this.updateNc(nonconform, "", true);
+            } 
         }
         
         if(!isNullorEmpty(req.getApprovalStatus()) && ncAppr.getApprovalStatus().equals("REJ") && isNullorEmpty(response.getMessage())){
