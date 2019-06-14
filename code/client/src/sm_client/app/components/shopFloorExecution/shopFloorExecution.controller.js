@@ -1,4 +1,4 @@
-// LINT_TAG 700D049ECD146D3C3B1A61031EA37DD51D9A5167E98787B9C33D2CF54CD3662F
+// LINT_TAG 8A5A47C24BC9DC0F63C0E7B7C4F22CEB8762243BBF6E95F8962EB0973C12CFEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1176,8 +1176,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if ((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode) || data.hasSkills) {
                     //process
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I");
-                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I");
+                    self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" && self.domain.selectedWorkOrderData.workOrderStatus != 'CLS');
+                    self.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" || self.domain.selectedWorkOrderData.workOrderStatus == 'CLS');
                     self1.scope.$broadcast('OPERATION_CHANGED');
                     $log.info("setCurrentOperation exit");
                     return true;
