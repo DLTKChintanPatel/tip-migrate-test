@@ -1,4 +1,4 @@
-// LINT_TAG C3931752247536BB1A2B55F7EA6CC4BD19AC5088E8310CE503855970FFDE37CF
+// LINT_TAG 16BF734A57D3DD865FFC95556537773A5626607ECBC2931BC8A1842585E2EB02
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -711,7 +711,7 @@ class NcIdentificationController extends NonconformanceController {
                                     this.dataService.childNcCreating = false;
                                     super.ncDataWasSaved();
                                     if (this.domain.isShopFloorNc) {
-                                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                                        this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
                                     }
                                 });
                             });
