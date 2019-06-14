@@ -1,4 +1,4 @@
-// LINT_TAG B2DE032F5253938716B1C5BFEB013BB2EFDEDFCCD2F6D09AB668F7AAE0774D81
+// LINT_TAG 24DB2BD7FBF73BFD3E78CDFCC11F8E8B72373C05927B9E2B6599A6E298B7CD50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,7 @@ public class InspectionUtilService {
         }
 
         if(("T".equals(operationStep.getOpControlManufacturing()) &&
-                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) &&
+                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg().add(scrapQtyCount)) == 0) &&
                 "F".equals(operationStep.getOpControlInspection()))) {
             response = "C";
         } else if("F".equals(operationStep.getOpControlManufacturing()) &&
