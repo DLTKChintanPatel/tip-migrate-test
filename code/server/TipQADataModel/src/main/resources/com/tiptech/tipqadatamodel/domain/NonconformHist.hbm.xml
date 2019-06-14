@@ -539,9 +539,6 @@
             <column length="60" name="BIN_LOCATION_CODE"/>
         </property>
         <property name="hostOrganization" type="string">
-            <column length="60" name="HOST_ORGANIZATION"/>
-        </property>
-        <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>
         </property>
         <property name="splitFromNc" type="string">
