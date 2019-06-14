@@ -1156,14 +1156,15 @@ class ShopFloorExecutionController extends ComponentController {
         let self = parentScope;
         let self1 = this;
         let params = {
-            "operationCode":      selectedRow.operationCode,
-            "businessUnit":       self.userData.businessUnit,
-            "masterBusinessUnit": self.userData.masterBusinessUnit,
-            "loginid":            self.userData.loginId,
-            "workOrder":          self.domain.selectedWorkOrderData.workOrder,
-            "stepOrder":          selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
-            "stepOrderSub":       selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
-            "stepSn":             selectedRow.stepSn
+            "operationCode":         selectedRow.operationCode,
+            "businessUnit":          self.userData.businessUnit,
+            "masterBusinessUnit":    self.userData.masterBusinessUnit,
+            "loginid":               self.userData.loginId,
+            "workOrder":             self.domain.selectedWorkOrderData.workOrder,
+            "stepOrder":             selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
+            "stepOrderSub":          selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
+            "stepSn":                selectedRow.stepSn,
+            "operationCodeRevision": selectedRow.opcodeRevision
         };
         return self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data => {
             if (data.message) {
@@ -3418,7 +3419,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
                             this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                            if (this.doamin.sfeViewOnly || this.recordIsViewOnly) {
+                            if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
                                 this.customDataCaptureView[i].isReadOnly = true;
                             } else {
                                 this.customDataCaptureView[i].isReadOnly = false;
