@@ -1,4 +1,4 @@
-// LINT_TAG 3DCF856335F3209B04A48CE4846790CEA3BEED7908BE3635079C8AE89D27CC8A
+// LINT_TAG 7F1FE551E337CE14BE00C3EBD2E171D846B0D06E9BE0F6E8C1B8D08BA10BB18F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;

@@ -1,4 +1,4 @@
-// LINT_TAG 139C4FE6EC15BD58BF8A185BCF3CB22A4B12F2959F4498088E9F96E09CA9D922
+// LINT_TAG 4FFEE1B426F1385A02AA4C94C6E92A73FF87B0E5F2BC4827B36DD4FAE7BD3C80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,7 +160,7 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
             return true;
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentASL Exception: " + e.getMessage());
+                    String.format("InterfaceToTipQaService.processAgentASL Exception: %s", e.getMessage()));
             logger.error(e.getMessage());
             return false;
         }
