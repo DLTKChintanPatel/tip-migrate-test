@@ -1,4 +1,4 @@
-// LINT_TAG 8E55ECA56FCCF7663AA517986A2581A7D1CC6EA1CBFEE71951B76DFE5CFF7489
+// LINT_TAG 24DB2BD7FBF73BFD3E78CDFCC11F8E8B72373C05927B9E2B6599A6E298B7CD50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,7 @@ public class InspectionUtilService {
         }
 
         if(("T".equals(operationStep.getOpControlManufacturing()) &&
-                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) &&
+                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg().add(scrapQtyCount)) == 0) &&
                 "F".equals(operationStep.getOpControlInspection()))) {
             response = "C";
         } else if("F".equals(operationStep.getOpControlManufacturing()) &&
@@ -210,7 +210,7 @@ public class InspectionUtilService {
         }
 
         if (gWorkOrderOperationSteps.getQtyNcr() != null) {
-            boolean updateNcrQty = gWorkOrderOperationSteps.getQtyNcr().compareTo(qtyNonconform) >= 0;
+            boolean updateNcrQty = (gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform)).compareTo(BigDecimal.ZERO) >= 0;
             if(updateNcrQty) {
                 gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform));
             }

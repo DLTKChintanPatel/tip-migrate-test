@@ -1,4 +1,4 @@
-// LINT_TAG 4741030DEC92AC8C999624E630EA2EEBBB7409436967835167B74D8BA243890
+// LINT_TAG 2063892F24D7B408E06965CFAD7E6097CEE2E3C10D7A48341155335D9A456C7D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -149,6 +149,15 @@ public class NonconformHist  extends DomainBase {
      private Long stepOrderSub;
      private Long nonconformPk;
      private BigDecimal partExtendedCost;
+     private String holdOperationCode;
+     private Long holdStepOrder;
+     private Long holdStepOrderSub;
+     private String reworkOperationCode;
+     private Long reworkStepOrder;
+     private Long reworkStepOrderSub;
+     private String binLocationCode;
+     private String hostOrganization;
+     private String splitFromNc;
 
     public NonconformHist() {
     }
@@ -1045,8 +1054,77 @@ public class NonconformHist  extends DomainBase {
         this.partExtendedCost = partExtendedCost;
     }
 
+    public String getHoldOperationCode() {
+        return holdOperationCode;
+    }
 
+    public void setHoldOperationCode(String holdOperationCode) {
+        this.holdOperationCode = holdOperationCode;
+    }
 
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public String getReworkOperationCode() {
+        return reworkOperationCode;
+    }
+
+    public void setReworkOperationCode(String reworkOperationCode) {
+        this.reworkOperationCode = reworkOperationCode;
+    }
+
+    public Long getReworkStepOrder() {
+        return reworkStepOrder;
+    }
+
+    public void setReworkStepOrder(Long reworkStepOrder) {
+        this.reworkStepOrder = reworkStepOrder;
+    }
+
+    public Long getReworkStepOrderSub() {
+        return reworkStepOrderSub;
+    }
+
+    public void setReworkStepOrderSub(Long reworkStepOrderSub) {
+        this.reworkStepOrderSub = reworkStepOrderSub;
+    }
+
+    public String getBinLocationCode() {
+        return binLocationCode;
+    }
+
+    public void setBinLocationCode(String binLocationCode) {
+        this.binLocationCode = binLocationCode;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public String getSplitFromNc() {
+        return splitFromNc;
+    }
+
+    public void setSplitFromNc(String splitFromNc) {
+        this.splitFromNc = splitFromNc;
+    }
 
 }
 

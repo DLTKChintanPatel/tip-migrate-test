@@ -1,4 +1,4 @@
-// LINT_TAG 7ECEA5604F96F3849DD26F33ADFDCDB98176994A774A3FD00C6E1F75A36BC795
+// LINT_TAG 24C16C4443F3A702000EE7FA7C648D31D754D9343631BFC55E7311D6507039B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1981,7 +1981,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if(apprGrpResponse.getLoginIdList() == null && isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
                     break;
-                } else if ((apprGrpResponse.getLoginIdList() != null || ("REJ").equals(request.getApprovalStatus())) && !isNullorEmpty(request.getReassignTo())){
+                } else if (apprGrpResponse.getLoginIdList() != null && !isNullorEmpty(request.getReassignTo())){
                     reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, request.getReassignTo(), false);
                     break;
                 } else {

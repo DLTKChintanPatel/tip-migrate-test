@@ -1,4 +1,4 @@
-// LINT_TAG 20327C503933EEFC0F8BDCBD7B065BF3946814657380703E9ED4A05593EE137C
+// LINT_TAG 139C4FE6EC15BD58BF8A185BCF3CB22A4B12F2959F4498088E9F96E09CA9D922
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,7 +81,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             //and so on...add the rest....
 
             default:
-                logger.error("Invalid Agent Type!");
+                logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
                 break;
         }
 

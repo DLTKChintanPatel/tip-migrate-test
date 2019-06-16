@@ -1,4 +1,4 @@
-// LINT_TAG 5EE320BB3B73A66C2B51DDA84C556F735A188639CC574454E6901B19D276EAD8
+// LINT_TAG D05BAB9799431D91F7DA5CD3631060200FD13D6C0AE032958EF4FEBACC1EE11A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -786,6 +786,7 @@ public class ShopFloorService {
         }
         
         instructions = filteredInstructions;
+        List<Long> nonViewableAttachments = new ArrayList<>();
 
         for ( SnSpecInstructions temp : instructions ) {
 
@@ -812,9 +813,15 @@ public class ShopFloorService {
                 memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
                 inst.setMemoText( memoService.getMemoText( memoReq, temp.getBusinessUnit() ).getMemoHtml() );
             }
+            
+            if(temp.getAttachmentGrp() != 0) {
+                nonViewableAttachments.add(temp.getAttachmentGrp());
+            }
 
             response.setInstructionData( inst );
         }
+        
+        response.setNonViewableAttachments(nonViewableAttachments);
         
         //setting view 0
         List<SFEInstructionDTO> instData = response.getInstructionData();

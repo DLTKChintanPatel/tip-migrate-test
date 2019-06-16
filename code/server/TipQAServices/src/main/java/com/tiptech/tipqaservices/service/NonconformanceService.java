@@ -1,4 +1,4 @@
-// LINT_TAG E83D96E25D6181A8E8B0042F6EB3B37A018031A4BF49B13E80C6A347666986D7
+// LINT_TAG 57C1123CE8F28D6EC8642600FBCB38A74D510EE4144C5A996D473DC3541DD4DB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2460,7 +2460,7 @@ public class NonconformanceService {
                 int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
                 BigDecimal qtyNcr = ncRecord.getNcQtyNc().subtract(previousNcQtyNc);
 
-                if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+                if ((modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
                     Date currentDBDate = dateUtils.getCurrentDBDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         ncRecord.getWorkOrder(),
@@ -3895,14 +3895,21 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         BigDecimal scrapQty = BigDecimal.ZERO;
         BigDecimal qtyNcr = BigDecimal.ZERO;
+        List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        Set<Long> destroyedSerials = new HashSet<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
             if(("S").equals(disp.getMrpDisCode())){
-                scrapQty = scrapQty.add(line.getLineQty());         
-                qtyNcr = qtyNcr.subtract(line.getLineQty()); 
+                for(NcSerialDisp ncSerialDisp : ncSerialDispList){
+                    if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
+                        destroyedSerials.add(ncSerialDisp.getNcTransactSn());
+                    }
+                }
             }
         }
-        
+        scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));         
+        qtyNcr = qtyNcr.subtract(ncRecord.getNcQtyNc()); 
+
         String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
@@ -4835,10 +4842,7 @@ public class NonconformanceService {
         
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
-            if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
-                nonconformanceDAO.saveNcAppr(ncAppr);
-                this.updateNc(nonconform, "", true);
-            } else if (!isNullorEmpty(req.getApprGroup())) {
+            if (!isNullorEmpty(req.getApprGroup())) {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
                 if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
@@ -4848,6 +4852,9 @@ public class NonconformanceService {
                 }
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
+                this.updateNc(nonconform, "", true);
+            } else if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
+                nonconformanceDAO.saveNcAppr(ncAppr);
                 this.updateNc(nonconform, "", true);
             }
         }
