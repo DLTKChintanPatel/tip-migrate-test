@@ -452,6 +452,22 @@ public final class EnumTypes {
             return value;
         }
     };
-    
+
+    public static enum LOG_MESSAGE {
+        SYSTEM ("system");
+
+        private final String value;
+        private LOG_MESSAGE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        //public MRP_TYPE getType(String value) {
+        //    return this;
+        //}
+    };
     
 }

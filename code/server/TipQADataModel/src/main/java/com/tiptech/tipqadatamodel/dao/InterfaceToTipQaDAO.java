@@ -269,8 +269,7 @@ try {
                         }
                         copyProperties(stgItemMaster, warehouseToItemRel, getNullPropertyNames(stgItemMaster));
                         warehouseToItemRel.setDateModified(dateUtils.getDateTime());
-                        //todo set value
-                        //warehouseToItemRel.setWhoModified("");
+                        warehouseToItemRel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         saveResult = warehouseToItemRelDAO.updateSaveWarehouseItemRel(warehouseToItemRel, true);
                     }
 
