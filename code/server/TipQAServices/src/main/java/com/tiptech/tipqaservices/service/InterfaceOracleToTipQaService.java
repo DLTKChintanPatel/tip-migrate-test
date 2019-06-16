@@ -1,4 +1,4 @@
-// LINT_TAG 6FAA8FDA1DF534E555D27F85E9C657CBAA4E00C3A4A213C8C622C37A2F3B191E
+// LINT_TAG 68646C69AFEA6FC45F788B947079B9D3F9DA3D221425D87C2AC93F4899672550
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,7 +80,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             //and so on...add the rest....
                 
             default:
-                logger.error("Invalid Agent Type!");
+                logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
                 break;
         }
         

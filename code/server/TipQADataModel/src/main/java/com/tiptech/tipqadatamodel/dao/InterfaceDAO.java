@@ -1,4 +1,4 @@
-// LINT_TAG 2C836EFA839DEFBDAC5AE195983276A59FB609FDB8FFACF94705C7D578B11A35
+// LINT_TAG 775DCF374F0539E8A49C35CCEE549AB98BFCECC3AA447BD5617F20914A51B464
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -256,6 +256,32 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
+
+    public List<AgentInfoDTO> getAgentsInfoByServer(String serviceType, String agentServer) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where SERVICE_TYPE = :serviceType ");
+		sql.append("  and AGENT_SERVER = :agentServer ");
+		sql.append("  and AGENT_STATUS = :agentStatus ");
+		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("agentServer", agentServer);
+        query.setParameter("agentStatus", "Active");
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
