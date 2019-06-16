@@ -1,12 +1,13 @@
-// LINT_TAG 54A5734A3998716335220F9B0A61445455E44B68FB5E83E18204775713196750
+// LINT_TAG D899B48F141F354C74994AE58B0138B6F801AC9D2A52E3EB2805DEA95BFC004D
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import lodash from 'lodash';
 
 class scheduleController extends configurationInterface {
-    constructor(scheduleService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout) {
-        super('schedule', dataService, configurationInterfacedomain, scheduleService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(scheduleService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('schedule', dataService, configurationInterfacedomain, scheduleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = configurationInterfacedomain;
@@ -22,14 +23,138 @@ class scheduleController extends configurationInterface {
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
-            console.log(JSON.stringify(this.queryData));
+            // console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions.interfaceAgentOptionsData)) {
-                this.interfaceAgentOptionsData = this.queryData.agentOptions.interfaceAgentOptionsData;
+                this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                if (this.interfaceAgentOptionsData && !this.interfaceAgentOptionsData.NoOfDaysToPurgeLog) {
+                    this.interfaceAgentOptionsData.NoOfDaysToPurgeLog = 90;
+                }
+                this.setScheduleTime();
             }
         }
         $scope.$on('SCHEDULE', function (event, data) {
             this.queryData = data;
         });
+        $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
+            this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+            this.setScheduleTime();
+        });
+        $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
+            this.saveScheduleData();
+        });
+    }
+
+    setScheduleTime() {
+        if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
+            let timeList = this.interfaceAgentOptionsData.ScheduleInterval.split(':');
+            if (this.interfaceAgentOptionsData.ScheduleType == 'Daily') {
+                this.convertStringToTime(timeList.slice(0));
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+                let i = 0;
+                this.ScheduleDay = this.daysList[Number.parseInt(timeList[i]) ? Number.parseInt(timeList[i]) : 0];
+                i++;
+                this.convertStringToTime(timeList.slice(1));
+            } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+                let i = 0;
+                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.convertStringToTime(timeList.slice(1));
+            } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+                this.ScheduleIntervalNumber = this.interfaceAgentOptionsData.ScheduleInterval ? Number.parseInt(this.interfaceAgentOptionsData.ScheduleInterval) : null;
+            } else {
+                this.ScheduleDay = '';
+                this.ScheduleTime = null;
+                this.ScheduleDate = 1;
+            }
+        }
+        this.queryData.dateRevisedDate = new Date(this.queryData.dateRevised);
+    }
+
+    convertStringToTime(timeList, i = 0) {
+        if (!timeList.length) return;
+        let hh;
+        let mm = 0;
+        let ss = 0;
+        if (timeList.length > i) {
+            hh = Number.parseInt(timeList[i]);
+        }
+        i++;
+        if (timeList.length > i) {
+            mm = Number.parseInt(timeList[i]);
+        }
+        i++;
+        if (timeList.length > i) {
+            ss = Number.parseInt(timeList[i]);
+            if (timeList[i].includes('PM')) {
+                hh = hh == 12 ? 12 : (hh + 12);
+            } else {
+                hh = hh == 12 ? 0 : hh;
+            }
+        }
+        i++;
+        this.ScheduleTime = new Date();
+        this.ScheduleTime.setHours(hh, mm, ss, 0);
+    }
+
+    convertScheduleTimeToString() {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Daily' && this.ScheduleTime) {
+            return this.convertTimeToString();
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Weekly') {
+            return '' + this.daysList.indexOf(this.ScheduleDay) + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
+            return '' + this.ScheduleDate + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
+        } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily' ) {
+            return '' + this.ScheduleIntervalNumber;
+        } else {
+            return '';
+        }
+    }
+
+    convertTimeToString() {
+        const hours = (this.ScheduleTime.getHours() % 12) ? this.ScheduleTime.getHours() % 12 : 12;
+        const minutes = this.ScheduleTime.getMinutes();
+        const seconds = this.ScheduleTime.getSeconds();
+        const suffix = (this.ScheduleTime.getHours() > 11) ? 'PM' : 'AM';
+        return '' +
+            (hours < 10 ? '0' : '') +
+            hours +
+            ':' +
+            (minutes < 10 ? '0' : '') +
+            minutes +
+            ':' +
+            (seconds < 10 ? '0' : '') +
+            seconds +
+            '' +
+            suffix;
+    }
+
+    saveScheduleData() {
+        let agentOptionsString = this.queryData.agentOptionsString;
+        let agentOptionsJson = JSON.parse(agentOptionsString);
+        agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
+        agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
+        agentOptionsString = JSON.stringify(agentOptionsJson);
+        let params = {
+            "agentStatusPk":  this.queryData.agentStatusPk,
+            "businessUnit":   this.userData.businessUnit,
+            "agentOptions":   agentOptionsString,
+            "updateSchedule": true,
+            "updateOptions":  false
+        };
+        this.dataService.saveAgentsInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.domain.recordEdited = false;
+                    lodash.merge(this.queryData, data.agentInfo);
+                    this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                    this.setScheduleTime();
+                }
+            });
     }
 
     getActiveRecords() {
@@ -42,6 +167,7 @@ class scheduleController extends configurationInterface {
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
         this.interfaceAgentOptionsData.AdminLoginId = rows[0].loginId;
+        this.valueChanged();
     }
 
     scheduledTypesShowhide(value) {

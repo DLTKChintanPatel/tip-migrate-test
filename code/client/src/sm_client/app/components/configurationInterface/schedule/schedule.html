@@ -23,9 +23,9 @@
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
-                <div class="col-md-3">
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.interfaceAgentOptionsData.AdminLoginId"><span
-                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                <div class="col-md-3 has-feedback">
+                    <input type="text" class="form-control " ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()"><span
+                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -37,35 +37,36 @@
                 </div>
                 <div class="col-md-3">
                     <select class="form-control" ng-change="vm.scheduledTypesShowhide(select)" ng-disabled="vm.isScreenReadOnly"
-                        ng-model="vm.interfaceAgentOptionsData.ScheduleType">
+                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
-                <div class="col-md-1" style="text-align:right; padding-top:8px">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
                 <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select class="form-control">
+                        <select class="form-control" ng-model="vm.ScheduleDay" ng-change="vm.valueChanged()">
                             <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div> 
                 <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
                     <div class="col-md-2"  style="padding-left: 0;">   
-                        <select class="form-control">
-                            <option ng-repeat="select in vm.monthList" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.ScheduleDate" ng-change="vm.valueChanged()">
+                            <option ng-repeat="select in vm.monthList" ng-value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div>    
                 <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Minutes' || vm.interfaceAgentOptionsData.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57" value="" style="color: rgb(153, 153, 153);">
+                        <input type="number" class="form-control" ng-change="vm.valueChanged()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
                     </div>
                 </div>  
                 <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Daily' || vm.interfaceAgentOptionsData.ScheduleType == 'Weekly' || vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
-                    <div class="col-md-2" style="padding-left: 0;">
-                        <input type="time" class="form-control" value="" style="color: rgb(153, 153, 153);">
+                    <div class="col-md-3" style="padding-left: 0;">
+                        <input type="time" class="form-control" ng-model="vm.ScheduleTime"
+                            style="color: rgb(153, 153, 153);" ng-change="vm.valueChanged()" step="1">
                     </div>
                 </div>
             </div>
@@ -74,7 +75,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.interfaceAgentOptionsData.ErrorLoggingName">
+                    <select class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.interfaceAgentOptionsData.ErrorLoggingName">
                             <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -84,7 +85,7 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+                    <div dx-number-box="{min:1, max:9999999999 }" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeLog"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
@@ -95,7 +96,7 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="number" class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.interfaceAgentOptionsData.noOfDays">
+                    <div dx-number-box="{min:0, max:9999999999 }" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
@@ -140,7 +141,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input type="datetime-local" class="form-control" ng-model="vm.queryData.dateRevised"/>
+                    <input type="datetime-local" class="form-control" ng-model="vm.queryData.dateRevisedDate" readonly>
                 </div>
             </div>
         </div>

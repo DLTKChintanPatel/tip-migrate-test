@@ -1,4 +1,4 @@
-// LINT_TAG 7CAE4EF33F51C906C8B86695FD1E3BCD0463715577A9474F5AAA2C641A96F09A
+// LINT_TAG C7F886AB076448A5B02EC313B36347CEE3B4AB7DF299019D846064D7EAC6FFB1
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -54,7 +54,9 @@ class DataSegmentDetailController extends DataSegmentController {
         $scope.$on('DELETE_SEGMENT', function (event, arg) {
             self.deleteCustomElement();
         });
-
+        if ($stateParams.initNew) {
+            self.initNew();
+        }
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true
@@ -161,6 +163,8 @@ class DataSegmentDetailController extends DataSegmentController {
     loadData() {
         if (this.domain.currentSelectedDataSegment) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedDataSegment);
+            this.domain.elementType = this.segmentRecord.elementType;
+            this.domain.label = this.segmentRecord.label;
             this.selectedElementType = this.segmentTypeList.find(x => x.id === this.segmentRecord.elementType);
             //Convert String to JSON object
             if (this.segmentRecord.attributes) {
@@ -213,6 +217,8 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     initNew() {
+        this.domain.elementType = "";
+        this.domain.label = "";
         this.segmentRecord = {};
         this.segmentRecord.guiElementsPk = 0;
         this.segmentRecord.radioGroupOptions = "";
@@ -257,6 +263,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 } else {
                     if (data.success) {
                         this.domain.currentSelectedDataSegment = "";
+                        this.domain.elementType = "";
+                        this.domain.label = "";
                         if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
                             for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
                                 if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk) {
@@ -361,6 +369,8 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
                         this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                        this.domain.elementType = this.segmentRecord.elementType;
+                        this.domain.label = this.segmentRecord.label;
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                         this.newRecord = false;
                     }
@@ -504,7 +514,15 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
-                    this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
+                    this.domain.elementType = params.elementType;
+                    this.domain.label = this.segmentRecord.label;
+                    if (this.newRecord) {
+                        this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
+                        this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
+                    }
                     this.newRecord = false;
                 }
                 this.domain.saveDataDisable = true;

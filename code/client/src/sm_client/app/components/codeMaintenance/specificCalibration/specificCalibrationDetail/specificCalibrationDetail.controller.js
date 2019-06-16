@@ -1,4 +1,4 @@
-// LINT_TAG 3CEFA064C9880F2430D130C90E28F720F57F06207A605A0392FF63C2088E2493
+// LINT_TAG 694E72ED8223533F00776E02435922978A2A8A6DDB8B55BC8BEA1DEA286A9EF8
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -20,6 +20,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         //this.critRecord.preloadQtyType=true;
+        this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
         this.getValue = function() {
             if (this.critRecord.TControl == "S")
@@ -27,9 +28,9 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             else
                 this.preloadQtyType = true;
         };
-        this.EnableDataCapture = function() {
-            alert(this.DataCapture);
-        };
+        // this.EnableDataCapture = function() {
+        //     alert(this.DataCapture);
+        // };
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCalibrationDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -159,7 +160,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-        this.measurementReqDisable = true;this.measurementShowDisable = true;
+        this.measurementReqDisable = true;
+        this.measurementShowDisable = true;
         this.critRecord = this.specificcalibrationdomain.modifiedCritRecord ? angular.copy( this.specificcalibrationdomain.modifiedCritRecord ) : angular.copy( this.specificcalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
             this.specificcalibrationdomain.toolNum = this.critRecord.toolNum;
@@ -227,15 +229,15 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     enableDisableMeasurmentReq () {
-        //if ( this.critRecord.measurementType == "A" ) {
-        if ( this.DataCapture == "A" ) {
+        if ( this.critRecord.measurementType == "A" ) {
+        // if ( this.DataCapture == "A" ) {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.measurementShowDisable = false;
             this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
-        } else if (this.DataCapture == "V") {
+        } else {
             this.measurementReqDisable = false;
             this.measurementShowDisable = true;
             this.critRecord.measurementReq = "F";
@@ -920,12 +922,13 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     openPartNumberFindForm() {
-        angular.element('#partFamilyQuery').modal('show');//
         openPartNumberFindForm(this);
     }
-    partFamilyFindFormGridClickOK(res) {
-        angular.element('#partFamilyQuery').modal('hide');
-        this.critRecord.componentPartNumber = res.componentPartNumber;
+
+    partNumberFindFormGridClickOK(res) {
+        if (res && res[0]) {
+            this.critRecord.componentPartNumber = res[0].partNumber;
+        }
     }
 }
 

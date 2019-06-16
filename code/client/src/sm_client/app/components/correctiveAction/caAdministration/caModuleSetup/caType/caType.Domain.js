@@ -1,4 +1,4 @@
-// LINT_TAG 7F128B8A6C3E288766DFCDBC6C190DA4941FDF0DBC2FD472B07A681D7CF908A2
+// LINT_TAG 76718915CC14998A9B8D1CBBDE0297CE4C7E23B3219DB23AF624B166A6586C0C
 'use strict';
 import $log from 'hlog';
 
@@ -33,23 +33,23 @@ class CaTypeDomain {
     }
 
     updateCaTypeGridData() {
-        if(this.currentSelectedRecordOriginalData.typeRev > 1) {
-            if(this.caTypeGridOriginalData && this.caTypeGridOriginalData.length > 0) {
+        if (this.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.caTypeGridOriginalData && this.caTypeGridOriginalData.length > 0) {
                 let rowIndex = this.caTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.caTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
-            if(this.caTypeGridData && this.caTypeGridData.length > 0) {
+            if (this.caTypeGridData && this.caTypeGridData.length > 0) {
                 let rowIndex = this.caTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.caTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
                     this.createMapSource();
                 }
             }
-            if(this.caTypeGridResults && this.caTypeGridResults.length > 0) {
+            if (this.caTypeGridResults && this.caTypeGridResults.length > 0) {
                 let rowIndex = this.caTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.caTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
@@ -63,8 +63,8 @@ class CaTypeDomain {
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.caTypeGridData.slice(),
-            paginate: false
+            "store":    this.caTypeGridData.slice(),
+            "paginate": false
         });
     }
 
@@ -93,7 +93,7 @@ class CaTypeDomain {
             let minutes = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
-            let amOrPm = hours >= 12 ? ' pm' : ' am';
+            let amOrPm = date.getHours() >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             return frmtDate;
@@ -194,7 +194,7 @@ class CaTypeDomain {
         item.editQtyEffOnFlwTabValue =  item.editQtyEffOnFlwTab == 'T' ? true : false;
         item.editUnitEffOnFlwTabValue =  item.editUnitEffOnFlwTab == 'T' ? true : false;
         item.editPopupWoReverseFlwValue =  item.editPopupWoReverseFlw == 'T' ? true : false;
-        
+
         item.forceCaSummary = item.forceCaSummary == 'T' ? true : false;
         item.forceCaDateIdentified = item.forceCaDateIdentified == 'T' ? true : false;
         item.forceDateActionDue = item.forceDateActionDue == 'T' ? true : false;

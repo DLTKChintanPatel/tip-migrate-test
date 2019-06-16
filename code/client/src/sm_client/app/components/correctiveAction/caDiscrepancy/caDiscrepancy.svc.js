@@ -1,4 +1,4 @@
-// LINT_TAG F93DF22BF7BB8DA943F4DB154E906C606793429622DD73AA7857AF54BB9F754
+// LINT_TAG 26B6536D154E54555D2B67485B19C1ED3A2DE6D1B84C4E349AB4BDE3C5E92C7A
 'use strict';
 import $log from 'hlog';
 
@@ -15,38 +15,74 @@ class caDiscrepancyService {
         return this.dataService.saveCaDiscrepancy(request).then(result => result.data);
     }
 
-    getStandardText(request){
+    getStandardText(request) {
         return this.dataService.getStandardText(request).then(result => result.data);
     }
 
-    getStandardTextList(request){
+    getStandardTextList(request) {
         return this.dataService.getStandardTextList(request).then(result => result.data);
     }
 
-    getNextDateInRange(request){
+    getNextDateInRange(request) {
         return this.dataService.getNextDateInRange(request).then(result => result.data);
     }
 
-    getStandardTextGridColumns(lang) {
+    getCaTypeListGridColumns ( lang ) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'messagenum',
-                caption: lang.STANDARD_TEXT_CODE
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'type',
+                "caption":   lang.CA_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.CA_TYPE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeStyle',
+                "caption":   lang.TYPE_STYLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caTypeClass',
+                "caption":   lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;
     }
 
-      static factory(dataService) {
+    getCaTypeCurrentList (useRisk) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "useRisk":      useRisk,
+            "businessUnit": userData.businessUnit
+        };
+
+        return this.dataService.getCaTypeCurrentList( request ).then( result => result.data );
+    }
+
+    getStandardTextGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'messagenum',
+                "caption":   lang.STANDARD_TEXT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    static factory(dataService) {
         return new caDiscrepancyService(dataService);
     }
 }
 
-caDiscrepancyService.factory.$inject = ['dataService'];
+caDiscrepancyService.factory.$inject = [ 'dataService' ];
 export default caDiscrepancyService;

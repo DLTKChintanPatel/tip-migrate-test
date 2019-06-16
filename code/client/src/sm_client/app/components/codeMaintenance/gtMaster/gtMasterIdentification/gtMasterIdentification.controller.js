@@ -1,4 +1,4 @@
-// LINT_TAG 3B3C119C7475DB51F8FE0C9461C8CCA9B7EABEE12282B4105C4B740B1F8BFDD2
+// LINT_TAG C6937F7A6F9B150B8EC441FAC031CFF66B39A62A77BF702DB68DFC995B3B4AA3
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -754,14 +754,14 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": true
             },
             {
-                "id":                      "customdian",
+                "id":                      "custodian",
                 "elementType":             "input",
                 "displayLabelID":          "CUSTODIAN",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
-                "bindValue":               "customdian",
+                "bindValue":               "custodian",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,

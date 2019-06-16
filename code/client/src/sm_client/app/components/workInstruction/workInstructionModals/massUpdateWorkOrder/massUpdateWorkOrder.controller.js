@@ -1,4 +1,4 @@
-// LINT_TAG C46FF037B22413B215A0F3BD9B5B97DB86E08E59BB3775B2EB15139D90EE414D
+// LINT_TAG 47A2C947648C9DB37706C719B86BB18531115748A36F826DF892E93D86C0A259
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -47,6 +47,11 @@ class MassUpdateWorkOrderController {
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
                     this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
+                    if (this.instructionData.nonViewableAttachments && this.instructionData.nonViewableAttachments.length) {
+                        this.instructionData.nonViewableAttachments.forEach(grp => {
+                            this.attachmentSettings.attachmentGrpList.push(grp);
+                        });
+                    }
                 } else {
                     this.setAttachment();
                     this.timeout(() => {
@@ -221,7 +226,7 @@ class MassUpdateWorkOrderController {
 
     stepOrderNotes() {
         if (this.currentStepSn) {
-            this.setStepOrderAttachment(this.currentStep.stepOrderAttachmentGrp);
+            this.setStepOrderAttachment(this.currentStep.stepOrderAttachmentGrp, this.currentStep.businessUnit);
             let stepSn = this.currentStep.stepSn;
             let mtsn = this.currentStep.stepOrderMtsn;
             let businessUnit = this.currentStep.businessUnit;

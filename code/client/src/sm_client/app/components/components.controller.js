@@ -1,4 +1,4 @@
-// LINT_TAG 5CB7E649F970158298102C34E16F1FF53705AA45A988357047B85BA07E1046F1
+// LINT_TAG 66CEA4998B18E6208EBB028A2437BB2DC2C5299036B87ABA9DBC270F149AA146
 /**
  * Base controller class
  */
@@ -27,7 +27,7 @@ class ComponentController {
         this.leavingState;
         this.goingToState;
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
-        this.stateToList = [ "app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
+        this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
         this.selectBoxInstance = {}; //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -621,6 +621,16 @@ class ComponentController {
                 if (element.viewPastResultsEventName) {
                     element.viewPastResultsEvent = (id) => {
                         this[element.viewPastResultsEventName](id);
+                    };
+                }
+                if (element.allOpenEventName) {
+                    element.allOpenEvent = (id) => {
+                        this[element.allOpenEventName](id);
+                    };
+                }
+                if (element.clearEventName) {
+                    element.clearEvent = (id) => {
+                        this[element.clearEventName](id);
                     };
                 }
             });
@@ -1226,7 +1236,15 @@ class ComponentController {
 
     getAuditTrailGridColumns(index) {
         let dataFromDb = this.allAuditTrails[index];
-        return dataFromDb.columnNames;
+        return this.getAuditTrailCaptions(dataFromDb.columnNames);
+    }
+
+    getAuditTrailCaptions(columnNames) {
+        columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
+            "dataField": nameObj.dataField, "caption":   "R Status"
+        } : nameObj);
+
+        return columnNames;
     }
 
     getAuditTrailGridData(index) {
@@ -1234,7 +1252,7 @@ class ComponentController {
         return dataFromDb.rowData;
     }
 
-    viewInfoDrilldown(value, caption, type) {
+    viewInfoDrilldown(value, caption, type, id) {
         //caption is the title for said drilldown
         if (!this.isNullOrEmpty(value) && type != null) {
             let userData = this.dataService.getUser().getUserData();
@@ -1243,7 +1261,7 @@ class ComponentController {
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params);
+            showInfoDrilldown(this, caption, params, id);
         }
     }
 

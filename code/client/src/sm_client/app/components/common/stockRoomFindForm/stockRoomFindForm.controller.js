@@ -1,4 +1,4 @@
-// LINT_TAG FCC0E36B283635B13DFE91BF71DFD501C377235508291CCF457D58D1E0CCA624
+// LINT_TAG 3853726793DA4DDBDD3D0DD354B979128F116D57EA967C4230BF212C8D7D3DD8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -37,7 +37,7 @@ class StockRoomFindFormController {
     }
 
     findStockRoomCodes() {
-        angular.element('#stockRoomQueryTab').trigger('click');
+        angular.element('#stockRoomQueryResultTab').trigger('click');
         this.stockRoomListGridData = [];
         let params = {
             "stockRoom":     this.findForm.stockRoom,
@@ -175,7 +175,7 @@ class StockRoomFindFormController {
 }
 
 export function openStockRoomFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#stockRoomQueryResultTab').trigger('click');
+    angular.element('#stockRoomQueryTab').trigger('click');
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

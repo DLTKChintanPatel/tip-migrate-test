@@ -1,4 +1,4 @@
-// LINT_TAG EFE711504B9E231C113205FC839707D2424D76D2A4E20254B08E601EC9DDFC77
+// LINT_TAG 56079B914B4833924D0101BCB02C595A68B20DD093DADE1278643A32CE97C482
 
 'use strict';
 import $log from 'hlog';
@@ -35,7 +35,8 @@ class ItemMasterController extends ComponentController {
         this.initAttachmentBars();
         this.disableItemControlFields = true;
         this.isDataModified = false;
-        this.currentHoldRecord ={};
+        this.currentHoldRecord = {};
+        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953.accessType;
 
         // set default manufacturingPlanRequired
         if (!this.domain.headerData.manufacturingPlanRequired) {
@@ -78,40 +79,40 @@ class ItemMasterController extends ComponentController {
     prevRecord () {
         $log.info( 'prevRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentItemMasterRecordIndex > 0 ) {
-                this.domain.currentItemMasterRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentItemMasterRecordIndex > 0 ) {
+            this.domain.currentItemMasterRecordIndex--;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
+        }
         // }
     }
 
     nextRecord () {
         $log.info( 'nextRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentItemMasterRecordIndex < this.domain.currentGridResults.length - 1 ) {
-                this.domain.currentItemMasterRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentItemMasterRecordIndex < this.domain.currentGridResults.length - 1 ) {
+            this.domain.currentItemMasterRecordIndex++;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
+        }
         // }
     }
 
     firstRecord () {
         $log.info( 'firstRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentItemMasterRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentItemMasterRecordIndex = 0;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
+        }
         // }
     }
 
     lastRecord () {
         $log.info( 'lastRecord' );
         // if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
-            }
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex], this.Scope );
+        }
         // }
     }
 
@@ -120,9 +121,9 @@ class ItemMasterController extends ComponentController {
         this.domain.selectedListRow = record;
         Object.assign(this.domain.selectedListRow, record.gItemMasterExt);
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = this.domain.accessType != "E" ? true: false;
-        this.domain.createNewDisable = this.domain.accessType != "E" ? true: false;
-        this.domain.headerDisable = this.domain.accessType != "E" ? true: false;
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
         this.updateHeaderInfo( record );
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
@@ -142,18 +143,18 @@ class ItemMasterController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
-        this.domain.headerDisable = false
+        this.domain.headerDisable = false;
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    activateRecord(){
+    activateRecord() {
         this.deleteData(true);
     }
 
-    deleteRecord(){
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD
+    deleteRecord() {
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
         angular.element( "#itemMasterYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteData
+        this.softWarningMessageClickYes = this.deleteData;
     }
 
     deleteData (isActivate) {
@@ -163,7 +164,7 @@ class ItemMasterController extends ComponentController {
                 "businessUnit": this.domain.selectedListRow.businessUnit,
                 "isCreating":   false,
                 "isUpdating":   false,
-                "isActivate":   isActivate ? isActivate: false
+                "isActivate":   isActivate ? isActivate : false
             };
             this.dataService.activateDeactivateItemMasterRecord( params ).then( data =>{
                 if ( data.data.message ) {
@@ -211,7 +212,7 @@ class ItemMasterController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
-        if(!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)){
+        if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
             let params = {
                 "gItemMaster":          this.domain.modifiedItemMasterRecord,
                 "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
@@ -243,8 +244,7 @@ class ItemMasterController extends ComponentController {
                         angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
                     } else if ( data.data.message.includes("SN_MATCH_PATTERN") ) {
                         this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
-                    }
-                    else {
+                    } else {
                         this.warningMessage = data.data.message;
                         angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
                         // this.saveFunc = this.saveDataToDb;
@@ -272,68 +272,60 @@ class ItemMasterController extends ComponentController {
                 }
             } );
         }
-
     }
 
-    validatePnScreenFields(record){
+    validatePnScreenFields(record) {
         let error = false;
         let showError = false;
-        if(!record || !record.partNumber){
-            this.warningMessage = this.vari[0].PART_NUMBER_CANNOT_BE_EMPTY
-            error = true
-            showError = true
-        }
-        else if(record.routeCodeSn && !(record.routeNumber > 0)){
-            this.warningMessage = this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO
-            error = true
-            showError = true
-            this.preventWarningMessageClickOk = function(){ 
-                                                    setTimeout( function () {
-                                                    $("#routeNumber").focus();
-                                                }, 300 );}
-        }
-        else if(!record.partFamily && record.serialNumberUniqueness =="F"){
+        if (!record || !record.partNumber) {
+            this.warningMessage = this.vari[0].PART_NUMBER_CANNOT_BE_EMPTY;
+            error = true;
+            showError = true;
+        } else if (record.routeCodeSn && !(record.routeNumber > 0)) {
+            this.warningMessage = this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO;
+            error = true;
+            showError = true;
+            this.preventWarningMessageClickOk = function() {
+                setTimeout( function () {
+                    $("#routeNumber").focus();
+                }, 300 );
+            };
+        } else if (!record.partFamily && record.serialNumberUniqueness == "F") {
             this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_PART_FAMILY" );
-            error = true
-            showError = false
-        }
-        else if(this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F"){
+            error = true;
+            showError = false;
+        } else if (this.userData.businessUnitObj.activateSnSpecialChars == "T" && record.allowSnSpecialChars == "F") {
             let specialCharArray = this.userData.businessUnitObj.specialCharacters.split(',');
-            for(let i=0;i<specialCharArray.length && !error ;i++){
-                if(this.checkSpecialCharsInSerialNumber("startingSerialNumber",specialCharArray[i], record)){
-                    error = true
-                    showError = false
+            for (let i = 0;i < specialCharArray.length && !error ;i++) {
+                if (this.checkSpecialCharsInSerialNumber("startingSerialNumber", specialCharArray[i], record)) {
+                    error = true;
+                    showError = false;
                     this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_START_SN" );
-                }
-                else if(this.checkSpecialCharsInSerialNumber("lastSerialNumberUsed",specialCharArray[i], record)){
-                    error = true
-                    showError = false
+                } else if (this.checkSpecialCharsInSerialNumber("lastSerialNumberUsed", specialCharArray[i], record)) {
+                    error = true;
+                    showError = false;
                     this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_LAST_SN" );
-                }
-                else if(this.checkSpecialCharsInSerialNumber("endingSerialNumber",specialCharArray[i], record)){
-                    error = true
-                    showError = false
+                } else if (this.checkSpecialCharsInSerialNumber("endingSerialNumber", specialCharArray[i], record)) {
+                    error = true;
+                    showError = false;
                     this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "SN_CONTAINS_PROHIBITED_SPECIAL_CHARACTERS_END_SN" );
                 }
             }
-        }
-        else if(record.autoGenSerialNumber != "O" && !record.startingSerialNumber){
-            error = true
-            showError = false
+        } else if (record.autoGenSerialNumber != "O" && !record.startingSerialNumber) {
+            error = true;
+            showError = false;
             this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
         }
 
-
-        
-        if(error && showError){
+        if (error && showError) {
             angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
         }
-        return error
+        return error;
     }
 
-    checkSpecialCharsInSerialNumber(serialNumberProperty, specialChar, record){
-        if(record[serialNumberProperty] && record[serialNumberProperty].includes(specialChar)){
-            return true
+    checkSpecialCharsInSerialNumber(serialNumberProperty, specialChar, record) {
+        if (record[serialNumberProperty] && record[serialNumberProperty].includes(specialChar)) {
+            return true;
         }
         return false;
     }
@@ -349,136 +341,132 @@ class ItemMasterController extends ComponentController {
     //     return true;
     // }
 
-
     //Hold Release code
     dataChanged () {
-        this.isDataModified = true; 
+        this.isDataModified = true;
     }
 
-    itemHoldAttachmentSaveEvent(attachmentGrp){
+    itemHoldAttachmentSaveEvent(attachmentGrp) {
         this.currentHoldRecord.attachGrpReason = attachmentGrp;
         this.currentHoldRecord.isAttachmentRevised = "T";
         this.dataChanged();
     }
 
-    memoTextChanged(){
+    memoTextChanged() {
         this.currentHoldRecord.isTextRevised = "T";
         this.currentHoldRecord.memoText =  $('#reasonForHoldCurrentRecord').html();
         this.dataChanged();
     }
 
-    openCurrentRecordModal(data, isScreenReadOnly){
-        if(data){
-            this.scope.$parent.$parent.vm.currentHoldRecord ={}
+    openCurrentRecordModal(data, isScreenReadOnly) {
+        if (data) {
+            this.scope.$parent.$parent.vm.currentHoldRecord = {};
             angular.element("#itemMasterControlHoldModal").modal("show");
             this.scope.$parent.$parent.vm.currentHoldRecord = angular.copy(data);
-            this.scope.$parent.$parent.vm.currentHoldRecord.isTextRevised = "F"
-            this.scope.$parent.$parent.vm.currentHoldRecord.isAttachmentRevised = "F"
-            this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.attachmentGrp = this.scope.$parent.$parent.vm.currentHoldRecord.attachGrpReason
+            this.scope.$parent.$parent.vm.currentHoldRecord.isTextRevised = "F";
+            this.scope.$parent.$parent.vm.currentHoldRecord.isAttachmentRevised = "F";
+            this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.attachmentGrp = this.scope.$parent.$parent.vm.currentHoldRecord.attachGrpReason;
             this.scope.$parent.$parent.vm.disableItemControlFields = true;
             this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = true;
-           
-            if(data.highestRecord == "T" && data.activeHold == "T" &&  !isScreenReadOnly){
-                this.scope.$parent.$parent.vm.disableItemControlFields = false; 
+
+            if (data.highestRecord == "T" && data.activeHold == "T" &&  !isScreenReadOnly) {
+                this.scope.$parent.$parent.vm.disableItemControlFields = false;
                 this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = false;
-            }    
-            $('#reasonForHoldCurrentRecord').attr('contenteditable',!this.scope.$parent.$parent.vm.disableItemControlFields);
-            this.scope.$parent.$parent.vm.isDataModified = false; 
-            
+            }
+            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.scope.$parent.$parent.vm.disableItemControlFields);
+            this.scope.$parent.$parent.vm.isDataModified = false;
+
             this.scope.$parent.$parent.vm.loadMemoText(this.scope.$parent.$parent.vm.currentHoldRecord);
             this.scope.$parent.$parent.vm.formatDates(this.scope.$parent.$parent.vm.currentHoldRecord);
         }
     }
 
-    holdPart(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.partIsOnHold == "F"){
+    holdPart() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.partIsOnHold == "F") {
             let itemMasterHold = {
-                gItemMasterHoldPk: 0,
-                holdsn: 0,
-                partNumber: this.domain.selectedListRow.partNumber,
-                businessUnit: this.domain.selectedListRow.businessUnit,
-                revision: 1,
-                holdWoClose: "F",
-                holdSnAssign: "F",
-                holdCompleteConfig: "F",
-                holdDeviceApproval: "F",
-                holdConfigLower: "F",
-                holdInternalSn: "F",
-                holdScanStock: "F",
-                holdTestInspect: "F",
-                holdCompleteInspect: "F",
-                holdRiInspect: "F",
-                reasonForHoldMtsn: 0,
-                attachGrpReason: 0,
-                holdCompleteSfeOperation: "F",
-                holdBeginInspect: "F",
-                holdBeginRiInspect: "F",
-                holdBeginSfeOperation: "F",
-            //nonDB fields
-                isTextRevised: "F",
-                isAttachmentRevised: "F",
-                memoText: ""
-            }
-            this.currentHoldRecord ={};
+                "gItemMasterHoldPk":        0,
+                "holdsn":                   0,
+                "partNumber":               this.domain.selectedListRow.partNumber,
+                "businessUnit":             this.domain.selectedListRow.businessUnit,
+                "revision":                 1,
+                "holdWoClose":              "F",
+                "holdSnAssign":             "F",
+                "holdCompleteConfig":       "F",
+                "holdDeviceApproval":       "F",
+                "holdConfigLower":          "F",
+                "holdInternalSn":           "F",
+                "holdScanStock":            "F",
+                "holdTestInspect":          "F",
+                "holdCompleteInspect":      "F",
+                "holdRiInspect":            "F",
+                "reasonForHoldMtsn":        0,
+                "attachGrpReason":          0,
+                "holdCompleteSfeOperation": "F",
+                "holdBeginInspect":         "F",
+                "holdBeginRiInspect":       "F",
+                "holdBeginSfeOperation":    "F",
+                //nonDB fields
+                "isTextRevised":            "F",
+                "isAttachmentRevised":      "F",
+                "memoText":                 ""
+            };
+            this.currentHoldRecord = {};
             this.currentHoldRecord = angular.copy(itemMasterHold);
-            this.disableItemControlFields = false; 
-            if(this.userData.consolidatedSecurityGroup.allowPartHoldRelease == "F"){
-                this.disableItemControlFields = true; 
+            this.disableItemControlFields = false;
+            if (this.userData.consolidatedSecurityGroup.allowPartHoldRelease == "F") {
+                this.disableItemControlFields = true;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable',!this.disableItemControlFields);
-            this.isDataModified = true; 
+            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.disableItemControlFields);
+            this.isDataModified = true;
             angular.element("#itemMasterControlHoldModal").modal("show");
             this.loadMemoText(this.currentHoldRecord);
             this.formatDates(this.currentHoldRecord);
-            this.itemHoldControlAttachSettings.attachmentGrp = this.currentHoldRecord.attachGrpReason
+            this.itemHoldControlAttachSettings.attachmentGrp = this.currentHoldRecord.attachGrpReason;
             this.itemHoldControlAttachSettings.isViewOnly = false;
         }
     }
 
-    holdOrReleasePartSaveData(){
-        if(this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk > 0){
+    holdOrReleasePartSaveData() {
+        if (this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk > 0) {
             this.saveItemControlData(this.currentHoldRecord, "");
-        }
-        else if(this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk == 0){
+        } else if (this.currentHoldRecord && this.currentHoldRecord.gItemMasterHoldPk == 0) {
             this.saveItemControlData(this.currentHoldRecord, "HOLD");
         }
-        
     }
 
-    saveItemControlData(currentHoldRecord, operationType){
-        if(this.isDataModified || operationType == "RELEASE"){
-            let params ={
-                isCreating: (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk != 0 && currentHoldRecord.gItemMasterHoldPk > 0 ) ? false : true,
-                isUpdating: (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk > 0) ? true : false,
-                gItemMasterHold: currentHoldRecord,
-                gItemMaster: this.domain.selectedListRow,
-                operationType: operationType
-            }
+    saveItemControlData(currentHoldRecord, operationType) {
+        if (this.isDataModified || operationType == "RELEASE") {
+            let params = {
+                "isCreating":      (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk != 0 && currentHoldRecord.gItemMasterHoldPk > 0 ) ? false : true,
+                "isUpdating":      (currentHoldRecord && currentHoldRecord.gItemMasterHoldPk > 0) ? true : false,
+                "gItemMasterHold": currentHoldRecord,
+                "gItemMaster":     this.domain.selectedListRow,
+                "operationType":   operationType
+            };
             this.dataService.saveOrUpdateItemMasterHold(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element("#itemMasterParentWarningModal").modal("show");
-                }
-                else{
+                } else {
                     //update itemmaster
-                    if((operationType == "HOLD" || operationType == "RELEASE") && data.data.gItemMaster){
+                    if ((operationType == "HOLD" || operationType == "RELEASE") && data.data.gItemMaster) {
                         this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
                         this.domain.selectedListRow = data.data.gItemMaster;
                     }
                     this.itemMasterScope.$broadcast( 'LOAD_ITEM_MASTER_HOLD_DATA' );
                 }
-            })
+            });
         }
     }
 
-    formatDates(record){
+    formatDates(record) {
         this.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.dateHeld = this.dateToFrmtDateDetailed(record.dateHeld);
         this.dateReleased = this.dateToFrmtDateDetailed(record.dateReleased);
     }
 
     loadMemoText (cuurentRecord) {
-        if(cuurentRecord){
+        if (cuurentRecord) {
             let memoRequestDto = {
                 "moduleType":   "G",
                 "rStatus":      "A",
@@ -493,15 +481,13 @@ class ItemMasterController extends ComponentController {
             } else {
                 $("#reasonForHoldCurrentRecord").html("");
             }
-        }
-        else{
+        } else {
             $("#reasonForHoldCurrentRecord").html("");
         }
     }
 
     initAttachmentBars () {
-
-        this.itemHoldControlAttachSettings ={
+        this.itemHoldControlAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -511,607 +497,597 @@ class ItemMasterController extends ComponentController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
+        };
 
         this.setupAttachBars( this.itemHoldControlAttachSettings );
     }
 
-
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {
-               alignment: 'center',
-               dataField: 'partNumber',
-               caption: lang.PART_NUMBER
-           },
-           {
-               alignment: 'center',
-               dataField: 'partDesc',
-               caption: lang.DESCRIPTION
-           },
-           {
-               alignment: 'center',
-               dataField: 'businessUnit',
-               caption: lang.BUSINESS_UNIT
-           },
-           {
-               alignment: 'center',
-               dataField: 'partIsOnHold',
-               caption: lang.ON_HOLD
-           },
-           {
-               alignment: 'center',
-               dataField: 'mslLevel',
-               caption: lang.MOISTURE_SENSITIVITY_LEVEL
-           },
-           {
-               alignment: 'center',
-               dataField: 'partRevision',
-               caption: lang.PART_REVISION
-           },
-           {
-               alignment: 'center',
-               dataField: 'partCriticalityCode',
-               caption: lang.PART_CRITICALITY_CODE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'appliesToFracas',
-               caption: lang.APPLIES_TO_FRACAS,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partIsOnHold',
+                "caption":   lang.ON_HOLD
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mslLevel',
+                "caption":   lang.MOISTURE_SENSITIVITY_LEVEL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY_CODE
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToFracas',
+                "caption":            lang.APPLIES_TO_FRACAS,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.appliesToFracas == 'T' || data.appliesToFracas == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {
-               alignment: 'center',
-               dataField: 'unitOfMeasure',
-               caption: lang.UNIT_OF_MEASURE
-           },
-           {
-               alignment: 'center',
-               dataField: 'commRefNum',
-               caption: lang.COMMODITY_CODE
-           },
-           {
-               alignment: 'center',
-               dataField: 'classCode',
-               caption: lang.ITEM_CLASS_CODE
-           },
-           {
-               alignment: 'center',
-               dataField: 'invCode',
-               caption: lang.INVENTORY_CODE
-           },
-           {
-               alignment: 'center',
-               dataField: 'partGroup',
-               caption: lang.PART_GROUP
-           },
-           {
-               alignment: 'center',
-               dataField: 'factoryCode',
-               caption: lang.FACTORY_CODE,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'routeCodeSn',
-               caption: lang.ROUTE_CODE,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'routeNumber',
-               caption: lang.ROUTE_NUMBER,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'partBuyer',
-               caption: lang.BUYER,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'partPlanner',
-               caption: lang.PLANNER,
-           },
-           {
-               alignment: 'center',
-               dataField: 'prodGroup',
-               caption: lang.PRODUCT_GROUP,
-           },
-           {
-               alignment: 'center',
-               dataField: 'productSubgroup',
-               caption: lang.PRODUCT_SUB_GROUP,
-           },
-           {            
-               alignment: 'center',
-               dataField: 'shelfLife',
-               caption: lang.SHELF_LIFE_DAYS
-           },
-           {            
-               alignment: 'center',
-               dataField: 'patternNumber',
-               caption: lang.SN_PATTERN_FORMAT
-           },
-           {            
-                alignment: 'center',
-                dataField: 'classKDefectLimit',
-                caption: lang.CLASS_K_DEFECT_LIMIT,
-                width: 192
             },
-            {            
-                alignment: 'center',
-                dataField: 'excessiveReworkLimit',
-                caption: lang.EXCESSIVE_REWORK_LIMIT,
-                width: 166
+            {
+                "alignment": 'center',
+                "dataField": 'unitOfMeasure',
+                "caption":   lang.UNIT_OF_MEASURE
             },
-            {            
-                alignment: 'center',
-                dataField: 'excessiveDeliddingLimit',
-                caption: lang.EXCESSIVE_DELIDDING_LIMIT,
-                width: 160
+            {
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.COMMODITY_CODE
             },
-           {            
-               alignment: 'center',
-               dataField: 'tariffCode',
-               caption: lang.TARIFF_CODE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'whoModified',
-               caption: lang.WHO_MODIFIED,
-           },
-           {            
-               alignment: 'center',
-               dataField: 'dateModified',
-               caption: lang.DATE_MODIFIED,
-               dataType: "date"
-           },
-           {            
-               alignment: 'center',
-               dataField: 'modelNumber',
-               caption: lang.END_USE_PART_NUMBER
-           },
-           {            
-               alignment: 'center',
-               dataField: 'endUsePartModelNumberLoginId',
-               caption: lang.END_USE_PART_MODEL_NUMBER_LOGIN_ID
-           },
-           {            
-                alignment: 'center',
-                dataField: 'designAuthority',
-                caption: lang.DESIGN_AUTHORITY
+            {
+                "alignment": 'center',
+                "dataField": 'classCode',
+                "caption":   lang.ITEM_CLASS_CODE
             },
-           {            
-               alignment: 'center',
-               dataField: 'traceBySerialNumber',
-               caption: lang.TRACE_BY_SERIAL_NUMBER,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            {
+                "alignment": 'center',
+                "dataField": 'invCode',
+                "caption":   lang.INVENTORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeCodeSn',
+                "caption":   lang.ROUTE_CODE,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTE_NUMBER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption":   lang.BUYER,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption":   lang.PLANNER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prodGroup',
+                "caption":   lang.PRODUCT_GROUP,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "caption":   lang.PRODUCT_SUB_GROUP,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'shelfLife',
+                "caption":   lang.SHELF_LIFE_DAYS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'patternNumber',
+                "caption":   lang.SN_PATTERN_FORMAT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'classKDefectLimit',
+                "caption":   lang.CLASS_K_DEFECT_LIMIT,
+                "width":     192
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'excessiveReworkLimit',
+                "caption":   lang.EXCESSIVE_REWORK_LIMIT,
+                "width":     166
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'excessiveDeliddingLimit',
+                "caption":   lang.EXCESSIVE_DELIDDING_LIMIT,
+                "width":     160
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'tariffCode',
+                "caption":   lang.TARIFF_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_MODIFIED,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'modelNumber',
+                "caption":   lang.END_USE_PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'endUsePartModelNumberLoginId',
+                "caption":   lang.END_USE_PART_MODEL_NUMBER_LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'designAuthority',
+                "caption":   lang.DESIGN_AUTHORITY
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceBySerialNumber',
+                "caption":            lang.TRACE_BY_SERIAL_NUMBER,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-               alignment: 'center',
-               dataField: 'traceByLotCode',
-               caption: lang.TRACE_BY_LOT_CODE,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByLotCode',
+                "caption":            lang.TRACE_BY_LOT_CODE,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-               alignment: 'center',
-               dataField: 'traceByDateCode',
-               caption: lang.TRACE_BY_DATE_CODE,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByDateCode',
+                "caption":            lang.TRACE_BY_DATE_CODE,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-               alignment: 'center',
-               dataField: 'traceByReceiverNumber',
-               caption: lang.TRACE_BY_RECEIVER_NUMBER,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByReceiverNumber',
+                "caption":            lang.TRACE_BY_RECEIVER_NUMBER,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-               alignment: 'center',
-               dataField: 'traceByHeatCode',
-               caption: lang.TRACE_BY_HEAT_CODE,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByHeatCode',
+                "caption":            lang.TRACE_BY_HEAT_CODE,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-               alignment: 'center',
-               dataField: 'traceByTraceCode',
-               caption: lang.TRACE_BY_TRACE_CODE,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByTraceCode',
+                "caption":            lang.TRACE_BY_TRACE_CODE,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-               alignment: 'center',
-               dataField: 'traceByWorkOrder',
-               caption: lang.TRACE_BY_WORK_ORDER,
-               dataType: 'boolean',
-               "calculateCellValue": function ( data ) {
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByWorkOrder',
+                "caption":            lang.TRACE_BY_WORK_ORDER,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'traceByUid',
-                caption: lang.TRACE_BY_UID,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByUid',
+                "caption":            lang.TRACE_BY_UID,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'itemMake',
-                caption: lang.ITEM_MAKE,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'itemMake',
+                "caption":            lang.ITEM_MAKE,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.itemMake == 'T' || data.itemMake == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'itemBuy',
-                caption: lang.ITEM_BUY,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'itemBuy',
+                "caption":            lang.ITEM_BUY,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.itemBuy == 'T' || data.itemBuy == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'itemCfeGfe',
-                caption: lang.ITEM_CFE_GFE,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'itemCfeGfe',
+                "caption":            lang.ITEM_CFE_GFE,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.itemCfeGfe == 'T' || data.itemCfeGfe == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'inspRequired',
-                caption: lang.INSP_REQUIRED,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'inspRequired',
+                "caption":            lang.INSP_REQUIRED,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.inspRequired == 'T' || data.inspRequired == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'riPlanningRequired',
-                caption: lang.RI_PLANNING_REQUIRED,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'riPlanningRequired',
+                "caption":            lang.RI_PLANNING_REQUIRED,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.riPlanningRequired == 'T' || data.riPlanningRequired == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'autoGenSerialNumber',
-                caption: lang.AUTO_GEN_SERIAL_NUMBER,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'autoGenSerialNumber',
+                "caption":            lang.AUTO_GEN_SERIAL_NUMBER,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = "";
-                    if(data.autoGenSerialNumber == "O"){
+                    if (data.autoGenSerialNumber == "O") {
                         cellvalue = "Off";
-                    }
-                    else if(data.autoGenSerialNumber == "S"){
+                    } else if (data.autoGenSerialNumber == "S") {
                         cellvalue = "From Screen";
-                    }
-                    else if(data.autoGenSerialNumber == "I"){
+                    } else if (data.autoGenSerialNumber == "I") {
                         cellvalue = "From Interface";
                     }
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'startingSerialNumber',
-                caption: lang.STARTING_SERIAL_NUMBER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'lastSerialNumberUsed',
-                caption: lang.LAST_SERIAL_NUMBER_USED
-           },
-           {            
-                alignment: 'center',
-                dataField: 'serialNumberUniqueness',
-                caption: lang.SERIAL_NUMBER_UNIQUENESS
-           },
-           {            
-                alignment: 'center',
-                dataField: 'proprietary',
-                caption: lang.PROPRITARY_EXPORT_RESTRICTED,
-                dataType: "boolean",
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'startingSerialNumber',
+                "caption":   lang.STARTING_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastSerialNumberUsed',
+                "caption":   lang.LAST_SERIAL_NUMBER_USED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNumberUniqueness',
+                "caption":   lang.SERIAL_NUMBER_UNIQUENESS
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'proprietary',
+                "caption":            lang.PROPRITARY_EXPORT_RESTRICTED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.proprietary == 'T' || data.proprietary == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'coutryCode',
-                caption: lang.COUNTRY_CODE
-           },
-           {            
-                alignment: 'center',
-                dataField: 'drawingNumber',
-                caption: lang.DRAWING_NUMBER
-           },
-           {            
-                alignment: 'center',
-                dataField: 'lineReplaceableUnit',
-                caption: lang.LINE_REPLACEABLE_UNIT
-           },
-           {            
-                alignment: 'center',
-                dataField: 'configurationRequired',
-                caption: lang.CONFIGURATION_REQUIRED,
-                dataType: "boolean",
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coutryCode',
+                "caption":   lang.COUNTRY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'drawingNumber',
+                "caption":   lang.DRAWING_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineReplaceableUnit',
+                "caption":   lang.LINE_REPLACEABLE_UNIT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'configurationRequired',
+                "caption":            lang.CONFIGURATION_REQUIRED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.configurationRequired == 'T' || data.configurationRequired == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'prvntWoCloseOpenIp',
-                caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_OPEN_IP_TRANSACTION_EXIST,
-                width: 216,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'prvntWoCloseOpenIp',
+                "caption":            lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_OPEN_IP_TRANSACTION_EXIST,
+                "width":              216,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseOpenIp == 'T' || data.prvntWoCloseOpenIp == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'prvntWoCloseOpenNc',
-                caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_OPEN_NCS_EXIST,
-                width: 205,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'prvntWoCloseOpenNc',
+                "caption":            lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_OPEN_NCS_EXIST,
+                "width":              205,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseOpenNc == 'T' || data.prvntWoCloseOpenNc == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'prvntWoCloseMissingConfig',
-                caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST,
-                width: 252,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'prvntWoCloseMissingConfig',
+                "caption":            lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST,
+                "width":              252,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseMissingConfig == 'T' || data.prvntWoCloseMissingConfig == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'prvntWoCloseIncompConfig',
-                caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_INCOMPLETE_CONFIGURATIONS_EXIST,
-                width: 232,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'prvntWoCloseIncompConfig',
+                "caption":            lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_INCOMPLETE_CONFIGURATIONS_EXIST,
+                "width":              232,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseIncompConfig == 'T' || data.prvntWoCloseIncompConfig == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'prvntWoCloseDeviceConfig',
-                caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_DEVICE_APPROVAL_IS_NOT_COMPLETED,
-                width: 212,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'prvntWoCloseDeviceConfig',
+                "caption":            lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_DEVICE_APPROVAL_IS_NOT_COMPLETED,
+                "width":              212,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseDeviceConfig == 'T' || data.prvntWoCloseDeviceConfig == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'prvntWoCloseRoutedQty',
-                caption: lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE,
-                width: 287,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'prvntWoCloseRoutedQty',
+                "caption":            lang.PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE,
+                "width":              287,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.prvntWoCloseRoutedQty == 'T' || data.prvntWoCloseRoutedQty == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'traceByShelfLife',
-                caption: lang.TRACE_BY_SHELF_LIFE,
-                dataType: 'boolean',
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByShelfLife',
+                "caption":            lang.TRACE_BY_SHELF_LIFE,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'lifeCycleDuration',
-                caption: lang.LIFE_CYCLE_DURATION,
-           },
-           {            
-                alignment: 'center',
-                dataField: 'timeControlledItem',
-                caption: lang.TIME_CONTROLLED_ITEM,
-                dataType: "boolean",
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeCycleDuration',
+                "caption":   lang.LIFE_CYCLE_DURATION,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'timeControlledItem',
+                "caption":            lang.TIME_CONTROLLED_ITEM,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.timeControlledItem == 'T' || data.timeControlledItem == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'softwareRequired',
-                caption: lang.SOFTWARE_REQUIRED,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'softwareRequired',
+                "caption":            lang.SOFTWARE_REQUIRED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.softwareRequired == 'T' || data.softwareRequired == true ) ? true : false;
                     return cellvalue;
                 },
-           },
-           {            
-                alignment: 'center',
-                dataField: 'hazmatControlled',
-                caption: lang.HAZMAT_CONTROLLED,
-                dataType: "boolean",
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'hazmatControlled',
+                "caption":            lang.HAZMAT_CONTROLLED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.hazmatControlled == 'T' || data.hazmatControlled == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'msdsNumber',
-                caption: lang.MSDS_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'msdsNumber',
+                "caption":   lang.MSDS_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'nationalStockNumber',
-                caption: lang.NATIONAL_STOCK_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'nationalStockNumber',
+                "caption":   lang.NATIONAL_STOCK_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'softwareType',
-                caption: lang.SOFTWARE_TYPE,
+            {
+                "alignment":          'center',
+                "dataField":          'softwareType',
+                "caption":            lang.SOFTWARE_TYPE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = "";
-                    if(data.softwareType == "N"){
+                    if (data.softwareType == "N") {
                         cellvalue = lang.N_A;
-                    }
-                    else if(data.softwareType == "C"){
+                    } else if (data.softwareType == "C") {
                         cellvalue = lang.CSC;
-                    }
-                    else if(data.softwareType == "I"){
+                    } else if (data.softwareType == "I") {
                         cellvalue = lang.CSCI;
                     }
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'itemType',
-                caption: lang.ITEM_TYPE,
+            {
+                "alignment":          'center',
+                "dataField":          'itemType',
+                "caption":            lang.ITEM_TYPE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = "";
-                    if(data.itemType == "E"){
+                    if (data.itemType == "E") {
                         cellvalue = lang.ENGINEERING;
-                    }
-                    else if(data.itemType == "M"){
+                    } else if (data.itemType == "M") {
                         cellvalue = lang.MANUFACTURING;
-                    }
-                    else if(data.itemType == "P"){
+                    } else if (data.itemType == "P") {
                         cellvalue = lang.PHANTOM;
-                    }
-                    else if(data.itemType == "R"){
+                    } else if (data.itemType == "R") {
                         cellvalue = lang.REPAIR;
                     }
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'cotsItem',
-                caption: lang.COTS_ITEM
+            {
+                "alignment": 'center',
+                "dataField": 'cotsItem',
+                "caption":   lang.COTS_ITEM
             },
-            {            
-                alignment: 'center',
-                dataField: 'promptCustSnInfo',
-                caption: lang.PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT,
-                width: 205,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'promptCustSnInfo',
+                "caption":            lang.PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT,
+                "width":              205,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.promptCustSnInfo == 'T' || data.promptCustSnInfo == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'allowQtyGreaterThanOne',
-                caption: lang.ALLOW_QUANTITIES_GREATER_THAN_ONE,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'allowQtyGreaterThanOne',
+                "caption":            lang.ALLOW_QUANTITIES_GREATER_THAN_ONE,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.allowQtyGreaterThanOne == 'T' || data.allowQtyGreaterThanOne == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'manageByAssetNumber',
-                caption: lang.MANAGE_BY_ASSET_NUMBER,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'manageByAssetNumber',
+                "caption":            lang.MANAGE_BY_ASSET_NUMBER,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.manageByAssetNumber == 'T' || data.manageByAssetNumber == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'externallyManaged',
-                caption: lang.EXTERNALLY_MANAGED,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'externallyManaged',
+                "caption":            lang.EXTERNALLY_MANAGED,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'customerReportable',
-                caption: lang.CUSTOMER_REPORTABLE,
-                dataType: "boolean",
+            {
+                "alignment":          'center',
+                "dataField":          'customerReportable',
+                "caption":            lang.CUSTOMER_REPORTABLE,
+                "dataType":           "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'recevingOpportunityCount',
-                caption: lang.RECEIVING_OPPORUNITY_COUNT
+            {
+                "alignment": 'center',
+                "dataField": 'recevingOpportunityCount',
+                "caption":   lang.RECEIVING_OPPORUNITY_COUNT
             },
 
-       ];
-       return columns;
-   }
-
-
+        ];
+        return columns;
+    }
 }
 
 export default ItemMasterController;

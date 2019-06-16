@@ -1,4 +1,4 @@
-// LINT_TAG F29E7B1EDFD8697C30D8452F155F8EB4F1AED0C34010256EF34A1B69DC870C6A
+// LINT_TAG EF0034201768231449E0D626D67D66D5151DE902F1A3FD82F32DA297871BB73F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -73,6 +73,7 @@ class AssetStatusController extends CodeMaintenanceController {
                     if ( self.domain.newRecord == true ) {
                         self.domain.originalGridData.push(params);
                         self.domain.currentRecordIndex = ( self.domain.originalGridData.length - 1 );
+                        self.domain.currentSelectedRecord = params;
                     } else {
                         self.domain.originalGridData[self.domain.currentRecordIndex].statusDesc = data.statusDesc;
                         self.domain.originalGridData[self.domain.currentRecordIndex].revisedBy = data.revisedBy;

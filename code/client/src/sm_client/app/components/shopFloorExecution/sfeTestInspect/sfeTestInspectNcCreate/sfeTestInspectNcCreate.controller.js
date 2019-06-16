@@ -1,3 +1,4 @@
+// LINT_TAG 28C4794CFBE56524006297540874BCEBB32EADF68717D1C8A79C3F0075F714F7
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -20,7 +21,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.createDefectList(this.siRecordData.defects[0]);
         this.sourceNcGridContainer = 'sourceNcGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
-        //If we are looping back from NC Create, exculde NCs already used. 
+        //If we are looping back from NC Create, exculde NCs already used.
         // let unUsed = this.failedCriteria.filter(row =>{
         //     return row.consumed === false;
         // });
@@ -31,7 +32,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.hasSelected = false;
         this.sourceNcgridCanEdit = true;
         this.sourceNCGenericName = this.enums.SOURCE_NC_GENERIC_NAME;
-        this.isSerialized = this.siRecordData.isSerialized; //view is not shown if isSerialized is false. 
+        this.isSerialized = this.siRecordData.isSerialized; //view is not shown if isSerialized is false.
 
         this.gridConfiguration = this.getGridConfiguration();
 
@@ -47,16 +48,16 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         //super.activate();
 
         // if (!this.isSerialized) {  //For Non-serialized W/O all criteria are used to generate the NC.
-        //     this.entryStateParams.allCriteriaUsed = true; 
+        //     this.entryStateParams.allCriteriaUsed = true;
         //     this.selectedCriteria = angular.merge([], this.failedCriteria);
         //     this.generateNC();
         // } else {
-        //     //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
+        //     //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used.
         //     setTimeout(()=>{
         //         //$("#gridContainer").dxDataGrid('instance').selectAll();
-        //          gridSelectAll(this.sourceNcGridContainer);                       
-        //     }, 250);             
-        // }   
+        //          gridSelectAll(this.sourceNcGridContainer);
+        //     }, 250);
+        // }
     }
 
     activate() {
@@ -73,27 +74,27 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     createDefectList(defectData) {
         this.defectList = [];
         let param = {
-            critCode: defectData.critCode,
-            critSN: defectData.critSN,
-            critType: defectData.critType,
-            defectCode: defectData.defectCode,
-            defectQty: defectData.failQty,
-            instructions: defectData.instructions,
-            defectLocation: defectData.defectLocation,
-            remarks: defectData.remarks,
-            measurementText: defectData.measurementText,
-            loginId: defectData.loginId,
-            modLinkFrom: defectData.modLinkFrom,
-            modLinkSn: defectData.modLinkSn,
-            serials: defectData.serials,
-            componentPart: defectData.componentPart,
-            componentSerial: defectData.componentSerial,
-            refDesignator: defectData.refDesignator,
-            supplier: defectData.supplier,
-            siteCode: defectData.siteCode,
-            serial: null,
-            lineQty: 1
-        }
+            "critCode":        defectData.critCode,
+            "critSN":          defectData.critSN,
+            "critType":        defectData.critType,
+            "defectCode":      defectData.defectCode,
+            "defectQty":       defectData.failQty,
+            "instructions":    defectData.instructions,
+            "defectLocation":  defectData.defectLocation,
+            "remarks":         defectData.remarks,
+            "measurementText": defectData.measurementText,
+            "loginId":         defectData.loginId,
+            "modLinkFrom":     defectData.modLinkFrom,
+            "modLinkSn":       defectData.modLinkSn,
+            "serials":         defectData.serials,
+            "componentPart":   defectData.componentPart,
+            "componentSerial": defectData.componentSerial,
+            "refDesignator":   defectData.refDesignator,
+            "supplier":        defectData.supplier,
+            "siteCode":        defectData.siteCode,
+            "serial":          null,
+            "lineQty":         1
+        };
         if (this.serialNums && this.serialNums.length > 0) {
             for (var i = 0; i < this.serialNums.length; i++) {
                 let tempParam = angular.copy(param);
@@ -109,44 +110,44 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding': false,
-            'editing.allowColumnResizing': true,
+            "dataSource":                    'vm.results',
+            'editing.allowUpdating':         false,
+            'editing.allowDeleting':         false,
+            'editing.allowAdding':           false,
+            'editing.allowColumnResizing':   true,
             'editing.allowColumnReordering': true,
-        }
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.hasSelected = e.selectedRowsData.length > 0;
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             e.component.selectAll();
-        }
+        };
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
-        }
+        };
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }
+        };
 
         gridConfig['onInitialized'] = (e) => {
             $log.info('onInitialized', e);
             e.component.selectAll();
-        }
+        };
 
-        gridConfig['paging'] = { pageSize: 10 }
+        gridConfig['paging'] = { "pageSize": 10 };
         return gridConfig;
     }
 
     onclickCreateNC() {
-        $log.info('Create NC Onclick');  //Only gives the Key row. 
+        $log.info('Create NC Onclick');  //Only gives the Key row.
         let selectedKeys = gridGetSelectedRowKeys(this.sourceNcGridContainer);
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {
@@ -159,7 +160,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     }
 
     onclickCancel() {
-        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { data: this.entryStateParams.nonconformanceListDto });
+        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": this.entryStateParams.nonconformanceListDto });
     }
     createNc() {
         //Clear domain data
@@ -168,14 +169,13 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     angular.element('#NcTypeSelect').modal('show');
                 }
-
             });
-    };
+    }
 
     getNcTypeListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -183,8 +183,8 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
@@ -198,15 +198,15 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                 //     this.getCA(this.caType);
                 // }
             }
-        }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             if (gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
-        }
+        };
         gridConfig['onKeyDown'] = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch (e.jQueryEvent.key) {
@@ -219,7 +219,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                     angular.element('#NcTypeSelect').modal('hide');
                     break;
             }
-        }
+        };
         return gridConfig;
     }
 
@@ -243,7 +243,6 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
     }
 
-
     saveNcDataToDb() {
         this.ncRecord.ncPn = this.entryStateParams.nonconformanceListDto.partNumber;
         this.ncRecord.workOrder = this.entryStateParams.nonconformanceListDto.workOrder;
@@ -266,6 +265,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.modLinkFrom = this.entryStateParams.nonconformanceListDto.modLinkFrom;
         this.ncRecord.stepOrderSub = this.entryStateParams.nonconformanceListDto.subStepOrder;
         this.ncRecord.stepOrder = this.entryStateParams.nonconformanceListDto.stepOrder;
+        this.ncRecord.operationCode = this.entryStateParams.nonconformanceListDto.operationCode;
         if (this.ncRecord.ncDateCreat) {
             this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
         } else {
@@ -273,7 +273,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
         this.ncRecordParams.ncLineList = [];
         //this.ncLineCritQtyCalc();
-        for (var i = 0; i < this.defectList.length; i++) {
+        for (let i = 0; i < this.defectList.length; i++) {
             this.createNcLine(i);
         }
         this.ncRecordParams.nonconformance = angular.copy(this.ncRecord);
@@ -282,24 +282,24 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecordParams.isNcCreating = true;
         this.ncRecordParams.createFromSFE = true;
         if (this.isNcCreating) {
-            this.ncRecordParams.isSerialized = true
-            this.ncRecordParams.isLotControlled = false
+            this.ncRecordParams.isSerialized = true;
+            this.ncRecordParams.isLotControlled = false;
         }
         this.ncRecordParams.serialMaster = [];
         // let uniqueSerials = this.selectedCritUnqSerials();
-        for (var i = 0; i < this.defectList.length; i++) {
+        for (let i = 0; i < this.defectList.length; i++) {
             this.serialMasterList(this.defectList[i]);
             //}   this.serialMasterList(this.ncRecordParams.defects.serialNumber);
         }
         this.ncRecordParams.serialCreate = [];
         this.ncRecordParams.defects = [];
-        for (var i = 0; i < this.defectList.length; i++) {
+        for (let i = 0; i < this.defectList.length; i++) {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
         // if(cleanup){
         //     if(!ncRecordParams.isNcCreating){
-        //         super.saveAndCleanup(ncRecordParams, cleanup);                    
+        //         super.saveAndCleanup(ncRecordParams, cleanup);
         //     }
         // }else{
         this.sfeTestInspectNcCreateService.createNcFromSi(this.ncRecordParams)
@@ -315,16 +315,16 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     let reqParams = {
-                        ncnumber: data.nonconformance.ncnumber,
-                        loginId: this.userData.loginId,
-                        businessUnit: this.userData.businessUnit,
-                        ncsn: data.nonconformance.ncsn,
-                        siteCode: this.ncRecord.siteCode,
-                        supplierNumber: this.ncRecord.ncSupplier,
-                        securityGroups: this.userData.securityGroups
-                    }
-                    this.sfeTestInspectNcCreateService.getNcRecord(reqParams).
-                        then(ncData => {
+                        "ncnumber":       data.nonconformance.ncnumber,
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "ncsn":           data.nonconformance.ncsn,
+                        "siteCode":       this.ncRecord.siteCode,
+                        "supplierNumber": this.ncRecord.ncSupplier,
+                        "securityGroups": this.userData.securityGroups
+                    };
+                    this.sfeTestInspectNcCreateService.getNcRecord(reqParams)
+                        .then(ncData => {
                             if (ncData.message) {
                                 this.warningMessage = ncData.message;
                                 angular.element('#warningMess').modal('show');
@@ -333,7 +333,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                                 this.ncRecord = ncData.ncRecord;
                                 this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                             }
-                        })
+                        });
                 }
             });
     }
@@ -349,44 +349,43 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         let currentNumber = i;
         this.ncLineItem =
             {
-                "ncsn": this.ncRecord.ncsn,
-                "ncLetter": this.getLetterFromNumber(currentNumber),
-                "lineQty": this.defectList[i].lineQty,
-                "causeCode": '',
-                "disposition": '',
-                "defectCode": this.defectList[i].defectCode,
+                "ncsn":                       this.ncRecord.ncsn,
+                "ncLetter":                   this.getLetterFromNumber(currentNumber),
+                "lineQty":                    this.defectList[i].lineQty,
+                "causeCode":                  '',
+                "disposition":                '',
+                "defectCode":                 this.defectList[i].defectCode,
                 //"nclineMtsn":this.selectedfailedCritData[i].resultMtsn,
-                "ncDesc": this.defectList[i].remarks,
-                "loginid": null,
-                "ndate": null,
-                "canumber": '',
-                "ncLetterOrd": 0,
-                "popupComplete": 'F',
-                "defectQty": this.defectList[i].defectQty,
+                "ncDesc":                     this.defectList[i].remarks,
+                "loginid":                    null,
+                "ndate":                      null,
+                "canumber":                   '',
+                "ncLetterOrd":                0,
+                "popupComplete":              'F',
+                "defectQty":                  this.defectList[i].defectQty,
                 //"attachmentGrp":this.selectedfailedCritData[i].ncDiscrepancyAttachmentGrp,
-                "businessUnit": this.userData.businessUnit,
-                "defectLocation": '',
-                "complainCode": '',
-                "revision": 1,
-                "isTextRevised": 'F',
-                "dispPn": '',
-                "dispPnSn": '',
-                "childDocNcsn": 0,
-                "processCode": '',
-                "isPopupRevised": 'F',
-                "isAttachmentRevised": 'F',
-                "detailTaskPlanReq": this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
-                "isLetterDeleted": 'F',
-                "referenceDesignator": this.defectList[i].refDesignator,
-                "investigationMtsn": 0,
+                "businessUnit":               this.userData.businessUnit,
+                "defectLocation":             '',
+                "complainCode":               '',
+                "revision":                   1,
+                "isTextRevised":              'F',
+                "dispPn":                     '',
+                "dispPnSn":                   '',
+                "childDocNcsn":               0,
+                "processCode":                '',
+                "isPopupRevised":             'F',
+                "isAttachmentRevised":        'F',
+                "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
+                "isLetterDeleted":            'F',
+                "referenceDesignator":        this.defectList[i].refDesignator,
+                "investigationMtsn":          0,
                 "attachmentGrpInvestigation": 0,
-                "isInvestTextRevised": 'F',
-                "isInvestAttachmentRevised": 'F',
-                "modLinkFrom": 'SN',
-                "modLinkSn": 0
+                "isInvestTextRevised":        'F',
+                "isInvestAttachmentRevised":  'F',
+                "modLinkFrom":                'SN',
+                "modLinkSn":                  0
             };
         this.ncRecordParams.ncLineList.push(this.ncLineItem);
-
     }
 
     getLetterFromNumber(currentNumber) {
@@ -408,10 +407,10 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         let param = {
             "businessUnit": this.userData.businessUnit,
             "serialNumber": e.serial,
-            "quantity": e.defectQty,
-            "modLinkFrom": 'SN',
-            "receiverNum": 0
-        }
+            "quantity":     e.defectQty,
+            "modLinkFrom":  'SN',
+            "receiverNum":  0
+        };
         this.ncRecordParams.serialMaster.push(param);
     }
 
@@ -419,13 +418,12 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         let serial = this.defectList[i].serial;
         var letter = this.ncRecordParams.ncLineList[i].ncLetter;
         let param = {
-            "ncsn": this.ncRecord.ncsn,
+            "ncsn":         this.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
             "serialNumber": serial,
-            "ncLetter": letter,
-        }
+            "ncLetter":     letter,
+        };
         this.ncRecordParams.serialCreate.push(param);
-
     }
 
     createNcDefects(i) {
@@ -434,16 +432,14 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         let currentNumber = i;
         this.ncdefects =
             {
-                "ncsn": this.ncRecord.ncsn,
-                "defectCode": this.defectList[i].defectCode,
+                "ncsn":        this.ncRecord.ncsn,
+                "defectCode":  this.defectList[i].defectCode,
                 "modLinkFrom": 'SN',
-                "modLinkSn": 0
+                "modLinkSn":   0
             };
 
         this.ncRecordParams.defects.push(this.ncdefects);
     }
-
-
 }
 
 export default SourceNcCriteriaSelectController;

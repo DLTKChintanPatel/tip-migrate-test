@@ -1,4 +1,4 @@
-// LINT_TAG 9437D8410674DB6263DAE2956BE33AFCC41C205054C2DB36FF81357071F290A
+// LINT_TAG E694DA5296082A32D189F494BEC6598B066F7F0A690D2B9E460DC37C71148279
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,14 +11,14 @@ import assetInventoryList from './assetInventoryList/assetInventoryList';
 import assetInventoryDomain from './assetInventory.domain';
 import 'angular-ui-sortable';
 
-import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import assetNumberFindForm from '../../common/assetNumberFindForm/assetNumberFindForm';
 
 let assetInventory = angular.module('app.assetinventory', [
     'ui.router',
     'ui.bootstrap',
     assetInventoryQuery.name,
     assetInventoryList.name,
-    partNumberFindForm.name,
+    assetNumberFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

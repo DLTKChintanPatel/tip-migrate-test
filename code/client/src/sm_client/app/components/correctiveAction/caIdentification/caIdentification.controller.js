@@ -1,4 +1,4 @@
-// LINT_TAG 92871F59692B204BD4036F4692B46C13AA9F3E26D1634EC077A4A6B606B212A8
+// LINT_TAG 5A2D2917140F7DA302A5E8796755A2488E454DA1AD49C3AC4D4C28136134BCF9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -73,6 +73,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
             this.domain.clear();
+            this.casn = null;
             this.caTypeDomain = caTypeDomain;
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
@@ -100,6 +101,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
         let self = this;
         $scope.$on('CA_RECORD_CHANGED', function () {
+            self.continueWithoutSaving = true;
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
             self.activate();
         });
@@ -118,6 +120,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.initUISortingOptions();
             self.loadCAIdentificationData();
             self.showCaLinkedDocuments();
+            //self.$state.go( 'app.correctiveaction.caidentification', {}, { "reload": true } );
         });
 
         setTimeout(() => {
@@ -1552,6 +1555,9 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
+                                        this.domain.setCaRecord(this.caRecord);
+                                        this.domain.setSelectedListRow(this.caRecord);
+                                        this.domain.caData.caResults = this.caRecord;
                                         // this.eraseRedBorders();
                                         this.updateViews();
                                     } else {
@@ -1638,7 +1644,7 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info("isElementValid");
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.ncRecord[element.id])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.caRecord[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
@@ -2217,6 +2223,12 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caPo = selectedRow[0].poNumber;
         this.caRecord.caLn = selectedRow[0].poLine;
         this.caRecord.releaseNum = selectedRow[0].releaseNum;
+        this.caRecord.caCommodity = selectedRow[0].commodity;
+        this.caRecord.productGroup = selectedRow[0].partGroup;
+        this.caRecord.caPn = selectedRow[0].partNumber;
+        this.caRecord.caSupplier = selectedRow[0].supplier;
+        this.caRecord.siteCode = selectedRow[0].siteCode;
+        this.updateSiteCode();
         this.dataModified();
     }
 
@@ -2246,6 +2258,9 @@ class CaIdentificationController extends CorrectiveActionController {
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
         this.caRecord.caProject = projectRowData[0].project;
+        if (projectRowData[0].contract) {
+            this.caRecord.caContract = projectRowData[0].contract;
+        }
         this.dataModified();
     }
 
@@ -2304,6 +2319,9 @@ class CaIdentificationController extends CorrectiveActionController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.caRecord.caContract = selectedRow[0].contract;
+        if (selectedRow[0].project) {
+            this.caRecord.caProject = selectedRow[0].project;
+        }
         this.dataModified();
     }
 
@@ -2891,6 +2909,55 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
         });
+    }
+
+    openCaTypeChangeModal( confirm ) {
+        if ( confirm ) {
+            this.caTypeListGridConfig = this.getCaTypeListGrid();
+            this.caTypeListGridConfig.onRowClick = ( e ) => {
+                if ( gridDoubleClick( e ) ) {
+                    this.changeDocumentType();
+                }
+            };
+
+            this.correctiveactionservice.getCaTypeList()
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.caTypeListGridData = data.caTypes;
+                        angular.element( '#CaChangeSelect' ).modal( 'show' );
+                    }
+                } );
+        } else {
+            let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.openCaTypeChangeModal(true);
+                    }
+                });
+        }
+    }
+
+    changeDocumentType() {
+        angular.element( '#CaChangeSelect' ).modal( 'hide' );
+        let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        if ( selectedRows.length > 0 ) {
+            let caType = selectedRows[0];
+            this.domain.setCaType( caType );
+            this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
+            this.caRecord.caType = caType.type;
+            this.caRecord.typeRev = caType.typeRev;
+            this.caRecord.caRev = "B";
+            this.caRecord.caWhoResp = this.userData.loginId;
+            this.caType = this.domain.getCaType();
+            super.setHeaderInfo(this.caRecord, this.parentScope);
+            this.dataModified();
+            this.loadUILayout();
+        }
     }
 }
 

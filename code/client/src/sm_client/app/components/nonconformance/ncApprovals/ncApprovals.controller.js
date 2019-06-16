@@ -1,4 +1,4 @@
-// LINT_TAG 576D718BEA512DB0246B9A42CD6043731F539E3823FEAC7E5C13A85F86E5FF35
+// LINT_TAG E9D8CBEB55F48CDEEDA8D4D53328882F56333D446AF3A28D554C83702A6F4C0E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class NcApprovalsController extends NonconformanceController {
-    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
@@ -473,7 +473,7 @@ class NcApprovalsController extends NonconformanceController {
         }
     }
 
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp,  approvalGroup) {
         this.incrementOrd();
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -481,7 +481,7 @@ class NcApprovalsController extends NonconformanceController {
             "locateCode":                 this.ncRecord.ncLocation,
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.userData.loginId,
-            "groupId":                    newWhoResp,
+            "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
             "asmntOrder":                 this.nextOrder,
             "markNoNaAppr":               this.ncApprovalsGridData && this.ncApprovalsGridData.length > 0 ? "F" : "T",
             "isCreateApprovalGroup":      true,
@@ -579,7 +579,7 @@ class NcApprovalsController extends NonconformanceController {
         } );
     }
 
-    markNotApplicable ( markedTrue ) {
+    markNotApplicable ( markedTrue, approvalGroup ) {
         if ( !markedTrue ) {
             if ( this.selectedRowData.na != null ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -600,14 +600,19 @@ class NcApprovalsController extends NonconformanceController {
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      this.selectedRowData.presp
+                //"apprGroup":      this.selectedRowData.presp
+                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        }
                     } else {
                         this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
@@ -660,14 +665,14 @@ class NcApprovalsController extends NonconformanceController {
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.ncRecord);
+                            this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -683,23 +688,40 @@ class NcApprovalsController extends NonconformanceController {
         }
     }
 
-    getApprovalData(record) {
+    getApprovalData(record, status) {
+        let self = this;
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "approvalGroup": record.ncWhoResp
+            "approvalGroup": record
         };
         this.ncApprovalsService.getApprovalData( params )
             .then( appData =>  {
                 if ( appData.message ) {
-                    this.warningMessage = appData.message;
+                    if (self.vari[0][appData.message]) {
+                        self.warningMessage = self.vari[0][appData.message];
+                    } else {
+                        self.warningMessage = appData.message;
+                    }
                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                 } else {
                     this.loginIdGridData = appData.loginIdList;
                     if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
                         this.loginIdGridConfig = this.getLoginIdGridConfig();
-                        angular.element( '#forceLoginIdModal' ).modal( 'show' );
+                        if (status === "ACC") {
+                            angular.element( '#forceLoginIdModal' ).modal( 'show' );
+                        } else if (status === "REJ") {
+                            angular.element( '#forceLoginIdModalRej' ).modal( 'show' );
+                        } else if (status === "N/A") {
+                            angular.element( '#forceLoginIdModalNa' ).modal( 'show' );
+                        }
                     } else {
-                        this.markAsApprove(true, record.ncWhoResp);
+                        if (status === "ACC") {
+                            this.markAsApprove(true, record.ncWhoResp);
+                        } else if (status === "REJ") {
+                            this.markAsReject(true, record.ncWhoResp);
+                        } else if (status === "N/A") {
+                            this.markNotApplicable(true, record.ncWhoResp);
+                        }
                     }
                 }
             } );
@@ -715,8 +737,28 @@ class NcApprovalsController extends NonconformanceController {
         this.markAsApprove(true, this.assignToTemp);
     }
 
+    forceLoginIdModalRejClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        angular.element( '#forceLoginIdModalRej' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalRejClickOk() {
+        angular.element( '#forceLoginIdModalRej' ).modal( 'hide' );
+        this.markAsReject(true, this.assignToTemp);
+    }
+
+    forceLoginIdModalNaClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        angular.element( '#forceLoginIdModalNa' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalNaClickOk() {
+        angular.element( '#forceLoginIdModalNa' ).modal( 'hide' );
+        this.markNotApplicable(true, this.assignToTemp);
+    }
+
     //copyed functionality not ideal but works for now
-    markAsReject( clickedYes ) {
+    markAsReject( clickedYes, approvalGroup ) {
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -757,14 +799,19 @@ class NcApprovalsController extends NonconformanceController {
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      this.selectedRowData.presp
+                //"apprGroup":      this.selectedRowData.presp,
+                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(this.selectedRowData.presp, "REJ");
+                        } else {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        }
                     } else {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;

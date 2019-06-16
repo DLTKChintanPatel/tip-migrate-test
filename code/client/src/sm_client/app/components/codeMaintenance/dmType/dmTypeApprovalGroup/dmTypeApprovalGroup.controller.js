@@ -1,10 +1,11 @@
-// LINT_TAG 15FA59A3EAF225E544F25EF68C1A09DE7648D8D75E0705DBEE655F108E1E5F3E
+// LINT_TAG E40933BF9C4EEDBD779DD615140B0F33A5EB0BD65AEAFE1444E7634FD37EBF6
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class dmTypeApprovalGroupController extends dmTypeController {
     constructor(dmTypeApprovalGroupService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile) {
@@ -165,14 +166,14 @@ class dmTypeApprovalGroupController extends dmTypeController {
             //     e.editorOptions.maxLength = 3;
             //     self.columnValueChanged(e, "disposition");
             // }
-            // if ( e.dataField == 'approvalGroup' ) {
-            //     e.editorElement.addClass( "uppercase" );
-            //     e.editorOptions.maxLength = 8;
-            //     self.columnValueChanged(e, "approvalGroup");
-            // }
-            // if ( e.dataField == 'asmntOrder' ) {
-            //     self.columnValueChanged(e, "asmntOrder");
-            // }
+            if ( e.dataField == 'approvalGroup' ) {
+                // e.editorElement.addClass( "uppercase" );
+                // e.editorOptions.maxLength = 8;
+                self.columnValueChanged(e, "approvalGroup");
+            }
+            if ( e.dataField == 'asmntOrder' ) {
+                self.columnValueChanged(e, "asmntOrder");
+            }
             // if ( e.dataField == 'applyToWa' ) {
             //     self.columnValueChanged(e, "applyToWa");
             // }
@@ -367,8 +368,9 @@ class dmTypeApprovalGroupController extends dmTypeController {
             };
             this.dataService.saveOrUpdateDmTypeToApprovals( params ).then( data =>{
                 $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    if ( data.message == "RELATION_EXIST" ) {
+                data = data.data;
+                if ( data.message && data.message != "RECORD_UPDATE" ) {
+                    if ( data.message == "DUPLICATE_APPROVALS_CODE" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
                     } else if ( data.message == "INVALID_DISPOSITION" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
@@ -425,6 +427,23 @@ class dmTypeApprovalGroupController extends dmTypeController {
     }
 
     openGridPersonApprovalGroupModal(index) {
+        if (!this.isScreenReadOnlyGrid) {
+            let datagrid = getGridInstance(this.approvalGroupDMTypeListGridContainer);
+            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+            openPersonApprovalGroupModal(this, "DM_TYPE_APPR", false);
+        }
+    }
+
+    approvalGroupClickOk(apprGroup) {
+        if (apprGroup) {
+            this.gridDataKey.approvalGroup = apprGroup;
+            this.gridDataKey.isEdited = "T";
+            this.dataChangedInGrid();
+        }
+    }
+
+    /*
+    openGridPersonApprovalGroupModal(index) {
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
@@ -443,9 +462,13 @@ class dmTypeApprovalGroupController extends dmTypeController {
             if (data != null && data[0] != null) {
                 this.approvalGroupDMTypeList[this.selectedRelationIndex].approvalGroup = data[0].loginId;
             }
+        } else {
+            this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
+            angular.element( '#apprWarningMess' ).modal( 'show' );
         }
         angular.element('#loginIdQuery').modal('hide');
     }
+    */
 
     locationChange() {
         getGridInstance(this.approvalGroupDMTypeListGridContainer).columnOption( "locateCode", "visible",  this.domain.dmType.enableApprovalRelation == "T" );

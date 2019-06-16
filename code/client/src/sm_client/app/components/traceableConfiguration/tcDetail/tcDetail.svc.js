@@ -1,4 +1,4 @@
-// LINT_TAG 7AE082964F1A39293B160613B5CFB4D6EAEA73F818BF16281E9CAC59C4A1B71A
+// LINT_TAG 2317F942CE6A990E96EF556BBD1A552CC9E6255DA573FB05E8E5E3E70211E9C
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2225,6 +2225,10 @@ class tcDetailService {
                     case "PN":
                         notFoundFields += " " + lang.PART_NUMBER;
                         notFoundFieldsArray.push( "PN" );
+                        break;
+                    case "SN":
+                        notFoundFields += lang.SERIAL_NUMBER;
+                        notFoundFieldsArray.push( "SERIAL_NUMBER" );
                         break;
                     case "INVENTORY_ITEM_NUMBER":
                         notFoundFields += lang.INVENTORY_ITEM_NUMBER;

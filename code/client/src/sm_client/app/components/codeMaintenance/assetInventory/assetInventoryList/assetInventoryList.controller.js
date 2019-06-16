@@ -1,4 +1,4 @@
-// LINT_TAG B22E96F521DDD0EF71AA8E322AD75D317AE4CED8902287FDC3371A91C26B77A1
+// LINT_TAG BF3679E5ACB1B8A632E0353AB4623DD8167647C4D7BEE24E9E273409782A72EF
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -240,7 +240,7 @@ class AssetInventoryListController extends AssetInventoryController {
 
     validateEnteredTool() {
         let params = {
-            "toolNum":      ( this.domain.partNumber ).toUpperCase(),
+            "toolNum":      ( this.domain.toolNum ).toUpperCase(),
             "businessUnit": this.userData.businessUnit
         };
         this.dataService.listGTMaster( params ).then( data =>{

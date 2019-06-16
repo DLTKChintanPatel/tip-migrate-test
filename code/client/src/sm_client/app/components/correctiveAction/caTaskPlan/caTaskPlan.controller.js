@@ -1,4 +1,4 @@
-// LINT_TAG 5FD739E2B34A45928AD71C6A74C38FEA733FFEFBE143E6723AF9547BA1BD50C3
+// LINT_TAG 5DDC52C033D6E943CBC22CFDF06D70091CF18ECA2800155431390F203C470B23
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -435,10 +435,14 @@ class CaTaskPlanController extends CorrectiveActionController {
                         $log.info( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
+                            /*if ( message.indexOf( "exception" ) >= 0 ) {
                                 this.warningMessage = message;
                             } else {
                                 this.warningMessage = this.vari[0][message];
+                            }*/
+                            this.warningMessage = this.vari[0][message];
+                            if (!this.warningMessage) {
+                                this.warningMessage = message;
                             }
                             angular.element( '#warningMessCaTask' ).modal( 'show' );
                         } else {
@@ -454,12 +458,19 @@ class CaTaskPlanController extends CorrectiveActionController {
                         }
                     } );
             }
+        } else {
+            let deferred = this.$q.defer();
+            deferred.resolve([]);
+            return deferred.promise;
         }
     }
 
     clickComplete () {
         let row = this.getSelectedRow();
-        if ( row && this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA ) ) {
+        if (this.caData.caTypes.restrictTaskCompletion == 'T' && row && !row.dateVerified &&  !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA )) {
+            this.warningMessage = this.vari[0].RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID;
+            angular.element( '#warningMessCaTask' ).modal( 'show' );
+        } else if ( row ) {
             row.isTaskCompleting = !row.dateVerified ? true : false;
             row.isTaskReopening = row.dateVerified ? true : false;
             this.isModified = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 470964B4F80B677DD42A9CD7A13791499BE6DB62930F2519F31A02B88644A733
+// LINT_TAG 912C42083E9BDAE08ED6BA369DD14B9773C89E866173CCCEA47A63F3738741F4
 'use strict';
 
 class ncLoginIdRelationService {
@@ -7,73 +7,93 @@ class ncLoginIdRelationService {
     }
 
     getListGridColumns ( lang ) {
+        let self = this;
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang.LOGIN_ID,
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID,
                 // "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'useAsPrimary',
-                "caption":      lang.PRIMARY_NC_EMAIL_RECIPIENT,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
+                "allowEditing": false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'useAsPrimary',
+                "caption":            lang.PRIMARY_NC_EMAIL_RECIPIENT,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'useAsEscalation',
-                "caption":      lang.USE_FOR_NC_ESCALATION,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'useAsEscalation',
+                "caption":            lang.USE_FOR_NC_ESCALATION,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'appliesToApprovals',
-                "caption":      lang.APPLIES_TO_APPROVALS,
-                "allowEditing": true,
-                "dataType": 'boolean',
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'appliesToApprovals',
+                "caption":            lang.APPLIES_TO_APPROVALS,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToApprovals == 'T' || data.appliesToApprovals == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment":          'center',
+                "dataField":          'whoModified',
+                "caption":            lang.REVISED_BY,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.whoModified) ? data.whoModified : null;
+                    return cellvalue;
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
-                dataType : 'date'
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.dateModified) ? self.dataService.dateToFrmtDateDetailed(data.dateModified) : null;
+                    return cellvalue;
+                },
+                "dataType": 'date'
             },
             {
                 "alignment":    'center',

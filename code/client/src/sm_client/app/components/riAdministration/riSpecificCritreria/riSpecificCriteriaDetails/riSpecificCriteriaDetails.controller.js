@@ -1,4 +1,4 @@
-// LINT_TAG 46014D0C650D503679ADE43BB5826BD8FB746BD5F64E0D01D004AD8BF88FEF30
+// LINT_TAG 31E231EFD060C00F0A69D1DEB87FD22BA1BCFF72FB2169AB589B856245A1782C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -438,9 +438,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         switch ( pcode ) {
             case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
-                // this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                // this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
 
                 switch ( level ) {
                     case 'Minor':
@@ -651,6 +651,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     updateDomainCritObjectOnTabChange () {

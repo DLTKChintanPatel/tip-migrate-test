@@ -1,4 +1,4 @@
-// LINT_TAG D25806E5628146CE0497245408E1AA5195FDB368EA50FC155B1F0D5EB0ADEF9
+// LINT_TAG 6B73B8C01D46E5EC67BEAC8C4595140720E26EB6827C50F61C9C19EB00FB1257
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -20,7 +20,7 @@ class DataSegmentController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -38,23 +38,24 @@ class DataSegmentController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     // save data
-    saveData(){
+    saveData() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    cancelData(){
+    cancelData() {
         this.segmentScope.$broadcast('CANCEL_DATA');
     }
 
-    createNewSegment(){
+    createNewSegment() {
+        this.domain.elementType = "";
+        this.domain.label = "";
         this.segmentScope.$broadcast('CREATE_SEGMENT');
     }
 
-    deleteSegment(){
+    deleteSegment() {
         this.segmentScope.$broadcast('DELETE_SEGMENT');
     }
 
@@ -88,6 +89,8 @@ class DataSegmentController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedDataSegment = record;
+        this.domain.elementType = record.elementType;
+        this.domain.label = record.label;
         this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
     }
 
@@ -98,8 +101,6 @@ class DataSegmentController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
-
-
 }
 
 export default DataSegmentController;

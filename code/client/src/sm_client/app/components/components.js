@@ -1,4 +1,4 @@
-// LINT_TAG 8BA5E94DCA4069427BCEC35104469973DD3E41B0B30E3264CE4EB2B549ACFB51
+// LINT_TAG AFDC5C8594ADA7AB0FC029C8793C267A26826F026D7E73D677FFE53A39B30E31
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -36,7 +36,7 @@ import './cavoid/cavoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
-import './auditscheduling/auditscheduling';
+// import './auditscheduling/auditscheduling';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
@@ -147,6 +147,7 @@ import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
 import './codeMaintenance/gtInTransaction/gtInTransaction';
 import checkInTransaction from './gageAndTool/process/transactions/checkInTransaction/checkInTransaction';
+import checkOutTransaction from './gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction';
 import './codeMaintenance/assetTransaction/assetTransaction';
 import './codeMaintenance/gtEscalation/gtEscalation';
 //import './codeMaintenance/issuetoUpdate/issuetoUpdate';
@@ -195,7 +196,7 @@ export default angular.module('app.components', [
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',
-    'app.auditscheduling',
+    // 'app.auditscheduling',
     'app.operationcode',
     'dashboard',
     'transfer',
@@ -292,6 +293,7 @@ export default angular.module('app.components', [
     'app.gttransaction',
     'app.gtintransaction',
     checkInTransaction.name,
+    checkOutTransaction.name,
     'app.assettransaction',
     'app.gtescalation',
     //'app.issuetoupdate',

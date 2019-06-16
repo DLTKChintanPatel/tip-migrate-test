@@ -1,4 +1,4 @@
-// LINT_TAG 9F2C72CFEF099B054C3D07D90DF632734A44076B206FBB56C0E517815A9166B4
+// LINT_TAG E64B871C78DFE22AE1D600498CF67C8B11AF34294479AE8EC6630B50297F6A05
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -27,7 +27,7 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         let self = this;
 
         if ($stateParams && $stateParams.accessType) {
-            this.domain.accessType = $stateParams.accessTypes;
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.domain.isScreenReadOnly = this.domain.accessType != 'E';

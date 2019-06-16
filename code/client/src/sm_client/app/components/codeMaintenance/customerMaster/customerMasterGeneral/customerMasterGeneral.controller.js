@@ -1,4 +1,4 @@
-// LINT_TAG 359336B194CC2E8D2E10753A57A89C9B520E1D416AC8BDA4475D829B6608D5D7
+// LINT_TAG 90A060F39F65ECD1576D54264AF13374998EB0F76532BE477DBD6D670CACDFF9
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -16,6 +16,23 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
         this.userData = this.dataService.getUser().getUserData();
+
+        this.agencyCodeList = [
+            { "id": "D" },
+            { "id": "LB" },
+            { "id": "LD" },
+            { "id": "LH" },
+            { "id": "0" },
+            { "id": "1" },
+            { "id": "2" },
+            { "id": "3" },
+            { "id": "4" },
+            { "id": "5" },
+            { "id": "6" },
+            { "id": "7" },
+            { "id": "8" },
+            { "id": "9" }
+        ];
 
         let self = this;
         self.copyGeneralData = {};

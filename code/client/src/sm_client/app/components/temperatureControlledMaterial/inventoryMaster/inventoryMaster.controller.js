@@ -1,4 +1,4 @@
-// LINT_TAG D5DFF2D0A087E625FBA745191879166657CA34251D52B1F38902A9967258B9A1
+// LINT_TAG AFA9AE83FC58CEEF06B016E8111870B8D484429BD93F5E5B0898D943F7202D76
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -20,6 +20,7 @@ class InventoryMasterController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.isImUpdating = false;
         this.domain.isImCreating = false;
+        this.requalificationCommentText = '';
         if (!this.vari) {
             this.initLanguage(this.timeout);
         }
@@ -58,6 +59,68 @@ class InventoryMasterController extends ComponentController {
 
     disableChangeStatus() {
         return !this.domain.currentSelectedIM.inventoryItemNumber || this.domain.currentSelectedIM.statusType == 'OUT';
+    }
+
+    downloadReport(reportType) {
+        if (this.validateRequestData()) {
+            let form = this.constructDownloadForm(reportType);
+            form.submit();
+            document.body.removeChild(form);
+        }
+    }
+
+    validateRequestData() {
+        if (this.domain.currentSelectedIM.inventoryItemNumber) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "tcm/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport() {
+        let params = {};
+        params.inventoryItemNumber = this.domain.currentSelectedIM.inventoryItemNumber;
+        params.description = this.domain.currentSelectedIM.partDesc ? this.domain.currentSelectedIM.partDesc : '';
+        params.supplier = this.domain.currentSelectedIM.supplier ? this.domain.currentSelectedIM.supplier : '';
+        params.siteCode = this.domain.currentSelectedIM.siteCode ? this.domain.currentSelectedIM.siteCode : '';
+        params.partNumber = this.domain.currentSelectedIM.partNumber ? this.domain.currentSelectedIM.partNumber : '';
+        params.dateOfInventory = this.domain.currentSelectedIM.dateOfInventory ? this.domain.currentSelectedIM.dateOfInventory : '';
+        params.supplierLotCode = this.domain.currentSelectedIM.lotCode ? this.domain.currentSelectedIM.lotCode : '';
+        params.container = this.domain.currentSelectedIM.container ? this.domain.currentSelectedIM.container : '';
+        params.materialExpirationDate = this.domain.currentSelectedIM.shelfLifeExpirationDate;
+        params.businessUnit = this.userData.businessUnit;
+
+        return params;
     }
 
     getActiveStatuses() {
@@ -388,15 +451,9 @@ class InventoryMasterController extends ComponentController {
 
     openRequalificationPrompt() {
         const self = this;
-        this.dataService.getRequalificationData({
-            "inventoryItemNumber": this.domain.currentSelectedIM.inventoryItemNumber,
-            "businessUnit":        this.userData.businessUnit
-        })
-            .then((data) => {
-                self.domain.requalificationAttachmentGrp = data.data.attachmentGrp;
-                self.requalificationAttachSettings.attachmentGrp = data.data.attachmentGrp ? data.data.attachmentGrp : 0;
-                self.getRequalificationMemoText(data.data.commentMtsn);
-            });
+        self.domain.requalificationAttachmentGrp = 0;
+        self.requalificationAttachSettings.attachmentGrp = 0;
+        self.requalificationCommentText = '';
         self.domain.requalifiedBy = this.userData.loginId;
         angular.element('#requalification').modal('show');
     }
@@ -457,8 +514,8 @@ class InventoryMasterController extends ComponentController {
                 "businessUnit":                   self.userData.businessUnit,
                 "attachmentGrp":                  self.domain.requalificationAttachmentGrp
             },
-            "commentText":    self.domain.requalificationCommentText,
-            "commentUpdated": self.domain.requalificationCommentUpdated,
+            "commentText":    self.requalificationCommentText,
+            "commentUpdated": true,
             "businessUnit":   self.userData.businessUnit,
             "rStatus":        'A'
         };
@@ -481,6 +538,7 @@ class InventoryMasterController extends ComponentController {
                                 self.updateCurrentImAfterRequalification('shelfLifeExpirationDate', self.domain.newShelfLifeExpirationDate);
                                 self.updateCurrentImAfterRequalification('remainingRoomMinutes', self.domain.newRemainingRoomMinutes);
                                 self.updateCurrentImAfterRequalification('dateRevised', new Date());
+                                self.updateCurrentImAfterRequalification('revision', self.domain.currentSelectedIM.revision + 1);
                                 self.domain.clearRequalificationData();
                                 self.$scope.$broadcast('INVENTORY_MASTER_RECORD_CHANGED');
                             }

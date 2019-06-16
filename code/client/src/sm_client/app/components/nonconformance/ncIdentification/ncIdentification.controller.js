@@ -1,4 +1,4 @@
-// LINT_TAG B5B82D08D519632BB969EA386703E88B23011EA2464D5DCA6947E11C0C0C547E
+// LINT_TAG 16BF734A57D3DD865FFC95556537773A5626607ECBC2931BC8A1842585E2EB02
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -25,8 +25,8 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain) {
-        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService) {
+        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
@@ -707,12 +707,13 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.getNcRecordInfo(data).then(() => {
                                 //Can not save cutom element data without NCSN
-                                this.saveCustomElementsData();
-                                this.dataService.childNcCreating = false;
-                                super.ncDataWasSaved();
-                                if (this.domain.isShopFloorNc) {
-                                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                                }
+                                this.saveCustomElementsData().then(() => {
+                                    this.dataService.childNcCreating = false;
+                                    super.ncDataWasSaved();
+                                    if (this.domain.isShopFloorNc) {
+                                        this.$scope.$root.$broadcast('UPDATE_STEP_NC_STATUS');
+                                    }
+                                });
                             });
                         }
                     });
@@ -934,22 +935,25 @@ class NcIdentificationController extends NonconformanceController {
 
     popUpTracebilityModal() {
         this.workOrderSerials = [];
+        let self = this;
         if (this.ncRecord.workOrder) {
             let foundSerial = false;
             let params = {
+                "partNumber":   this.ncRecord.ncPn,
                 "workOrder":    this.ncRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            let self = this;
-            this.ncIdentificationService.getWoSerialNumbers(params).then(data => {
+            this.dataService.findSerialAssignList(params).then(data => {
                 $log.info("getWoSerialNumbers: ", data);
+                data = data.data;
                 if (data.message) {
                     self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#warningMessNcIdent').modal('show');
                 } else {
-                    for (let entry of data.snTransCurrList) {
+                    for (let entry of data.serialAssignList) {
                         let serialNumObj = {
-                            "serialNumber": entry.serialnum
+                            "serialNumber": entry.serialnum,
+                            "isScrapped":   entry.isScrapped
                         };
                         self.workOrderSerials.push(serialNumObj);
                         foundSerial = true;
@@ -1039,21 +1043,32 @@ class NcIdentificationController extends NonconformanceController {
         }
         let minLeft = 0;
         let minRight = this.ncRecord.ncQtyNc;
-        let lrparams = {
-            "title":        this.vari[0].Allocated_SN_FROM_WO,
-            "itemOneTitle": this.vari[0].PART_NUMBER,
-            "itemOne":      this.ncRecord.ncPn,
-            "itemTwoTitle": this.vari[0].WORK_ORDER,
-            "itemTwo":      this.ncRecord.workOrder,
-            "leftTitle":    this.vari[0].UNASSIGNED,
-            "leftItems":    this.unassigned,
-            "rightTitle":   this.vari[0].ASSIGNED,
-            "rightItems":   this.assigned,
-            "minLeft":      minLeft,
-            "minRight":     minRight
-        };
-        openTwoPaneForm(this, lrparams);
-        angular.element("#twoPaneForm").modal("show");
+        let scrapStatusBySerial = {};
+        for (let key in this.workOrderSerials) {
+            scrapStatusBySerial[this.workOrderSerials[key].serialNumber] = this.workOrderSerials[key].isScrapped;
+        }
+        if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
+            this.assigned.push(this.unassigned[0]);
+            this.unassigned = [];
+            this.twoPaneDone();
+        } else {
+            let lrparams = {
+                "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
+                "itemOneTitle":        this.vari[0].PART_NUMBER,
+                "itemOne":             this.ncRecord.ncPn,
+                "itemTwoTitle":        this.vari[0].WORK_ORDER,
+                "itemTwo":             this.ncRecord.workOrder,
+                "leftTitle":           this.vari[0].UNASSIGNED,
+                "leftItems":           this.unassigned,
+                "rightTitle":          this.vari[0].ASSIGNED,
+                "rightItems":          this.assigned,
+                "minLeft":             minLeft,
+                "minRight":            minRight,
+                "scrapStatusBySerial": scrapStatusBySerial
+            };
+            openTwoPaneForm(this, lrparams);
+            angular.element("#twoPaneForm").modal("show");
+        }
     }
 
     tracebilityModal() {
@@ -1311,11 +1326,7 @@ class NcIdentificationController extends NonconformanceController {
 
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
-                if (this.traceBySerialGridData[i].serialNumber === this.traceBySerialGridSelectedData) {
-                    this.traceBySerialGridData.splice(i, 1);
-                }
-            }
+            this.traceBySerialGridData = this.traceBySerialGridData.filter(element => !this.traceBySerialGridSelectedData.includes(element.serialNumber));
             if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
             } else {
@@ -2601,7 +2612,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "maxlength":               30,
         },
         {
             "id":                      "ncDrawRev",
@@ -2617,7 +2629,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "maxlength":               10,
         },
         {
             "id":                      "ncReferenceDoc",
@@ -3528,8 +3541,11 @@ class NcIdentificationController extends NonconformanceController {
     getTraceBySerialGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncIdentificationService.getTraceBySerialGridColumns(this.vari[0]);
-        gridConfig.editing = {
-            "mode": 'cell'
+        // gridConfig.editing = {
+        //     "mode": 'cell'
+        // };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
@@ -3552,32 +3568,18 @@ class NcIdentificationController extends NonconformanceController {
                 let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 if (this.selectedRowIndex !== currentRow) {
                     gridSaveEditData(this.traceBySerialGridContainer);
-                    // this.saveTaskPlans(true);
-                    // this.updateMemoText(e.selectedRowsData[0]);
-                    // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
-                    // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
                 }
-                this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNumber;
+                this.traceBySerialGridSelectedData = e.selectedRowsData ? e.selectedRowsData.map(function(snElement) {
+                    return snElement.serialNumber;
+                }) : [];
             }
-            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
-            }
+            // if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+            //     e.component.selectRowsByIndexes(this.selectedRowIndex);
+            // }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            // let defer = this.getCA(e.data);
-            // defer.then(data => {
-            //     $log.info('Received Selected Row Data: ', data);
-            //     if (data.message) {
-            //         this.$state.go('error', { data: data.message });
-            //     }else{
-            //         if(data){
-            //             this.domain.setDomainData(data);
-            //             this.navigateToIdentificationTab(data.caResults);
-            //         }
-            //     }
-            // });
         };
         return gridConfig;
     }
@@ -4062,6 +4064,9 @@ class NcIdentificationController extends NonconformanceController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.ncRecord.ncProject = selectedRow[0].project;
+        if (selectedRow[0].contract) {
+            this.ncRecord.ncContract = selectedRow[0].contract;
+        }
     }
 
     openContractFindForm() {
@@ -4072,6 +4077,9 @@ class NcIdentificationController extends NonconformanceController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.ncRecord.ncContract = selectedRow[0].contract;
+        if (selectedRow[0].project) {
+            this.ncRecord.ncProject = selectedRow[0].project;
+        }
     }
 
     drilldownAuthor() {
@@ -4380,7 +4388,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     snTraceMoveRightAll() {
-        var selectedOpts = $('#unassignedSerial option');
+        var selectedOpts = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts);
     }
 
@@ -4778,10 +4786,19 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
                 this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
-
                 if (defaultAssigned) {
+                    //Keep scrapped serial at left side
                     this.traceGridData = [];
-                    this.assignGridData = data.data.serialAssignList;
+                    this.traceGridData = data.data.serialAssignList.filter(function (x) {
+                        return x.isScrapped == true;
+                    });
+                    this.traceGridDataIndexMap = this.traceGridData.map(function (x) {
+                        return x.serialnum;
+                    });
+                    //Keep rest serials to the right
+                    this.assignGridData = data.data.serialAssignList.filter(function (x) {
+                        return x.isScrapped == false;
+                    });
                     this.assignGridDataIndexMap = this.assignGridData.map(function (x) {
                         return x.serialnum;
                     });
@@ -4791,6 +4808,19 @@ class NcIdentificationController extends NonconformanceController {
                         return x.serialnum;
                     });
                     this.assignGridData = [];
+                    //Autoselect serial if only 1 is available
+                    if (this.traceGridData && this.traceGridData.length == 1 && this.traceGridData[0].isScrapped == false && this.assignGridData.length == 0) {
+                        let serialToAutoSelect = this.traceGridData[0].serialnum;
+                        let elementIndex = this.traceGridDataIndexMap.indexOf(serialToAutoSelect);
+                        if (elementIndex > -1) {
+                            this.assignGridData.push(this.traceGridData[elementIndex]);
+                            this.traceGridData.splice(elementIndex, 1);
+                            this.assignGridDataIndexMap.push(this.traceGridDataIndexMap[elementIndex]);
+                            this.traceGridDataIndexMap.splice(elementIndex, 1);
+                            angular.element("#allocateDeallocateTraceableModal").modal("hide");
+                            this.saveAllocateDeallocateTraceable();
+                        }
+                    }
                 }
             }
         });

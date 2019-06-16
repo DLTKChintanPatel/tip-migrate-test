@@ -1,10 +1,23 @@
 <div class="white-bk">
-    <div class="sidenav">
+    <div class="sidenav" style="padding: 5px">
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <i ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION_MAPPING}}" ng-disabled="vm.domain.recordEdited"
+                    style="
+                    font-size: 20px;
+                    padding: 5px;
+                    margin-top: 30px;
+                    margin-right: 10px;
+                    cursor: pointer;
+                    "
+                    class="glyphicon glyphicon-random" ng-click="vm.openHostOrganizationMapping()"></i>
+            </div>
+        </div>
         <fieldset> 
            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INBOUND_AGENTS}}">{{vm.vari[0].INBOUND_AGENTS}}</legend> 
             <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
-                <!-- <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: 'T' }"> -->
-                <li ng-repeat="agents in vm.domain.originalGridData">
+                <li ng-repeat="agents in vm.domain.originalGridData | filter: { interfaceType: 'TOQA' }">
+                <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-8">
@@ -12,7 +25,8 @@
                             </div> 
                             <div class="col-md-4" style="padding-top:10px">   
                                 <label class="switch">
-                                    <input type="checkbox"/>
+                                    <input type="checkbox" ng-model="agents.agentStatus" ng-true-value="'Active'"
+                                        ng-false-value="'Stopped'" ng-change="vm.changeAgentStatus(agents)"/>
                                     <span class="slider round" style="color: #6A759B;"></span>
                                 </label>
                             </div>   
@@ -24,8 +38,8 @@
         <fieldset> 
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OUTBOUND_AGENTS}}">{{vm.vari[0].OUTBOUND_AGENTS}}</legend> 
              <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
-                 <!-- <li ng-repeat="agents in vm.domain.originalGridData | filter: { isInbound: !'T' }"> -->
-                 <li ng-repeat="agents in vm.domain.originalGridData">
+                 <li ng-repeat="agents in vm.domain.originalGridData | filter: { interfaceType: 'QATO' }">
+                 <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                      <div class="col-md-12">
                          <div class="row">
                              <div class="col-md-8">
@@ -33,7 +47,8 @@
                              </div> 
                              <div class="col-md-4" style="padding-top:10px">   
                                  <label class="switch">
-                                     <input type="checkbox"/>
+                                    <input type="checkbox" ng-model="agents.agentStatus" ng-true-value="'Active'"
+                                        ng-false-value="'Stopped'" ng-change="vm.changeAgentStatus(agents)"/>
                                      <span class="slider round" style="color: #6A759B;"></span>
                                  </label>
                              </div>   
@@ -46,36 +61,55 @@
     <div class="main">
         <div class="Header-drawable-wrapper">
             <div class="row">
+                <div class="col-md-12 text-right">
+                    <button class="btn btn-default" style="padding-left: 30px; padding-right: 30px;" ng-disabled="vm.domain.recordEdited" ng-click="vm.goBackToBusinessScreen()">{{vm.vari[0].UPPER_OK}}</button>
+                </div>
+            </div>
+            <div class="row">
                 <div class="col-md-12">
                     <ul class="nav nav-tabs" role="tablist">
-                        <li id="agentlog" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <li id="agentlog" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="!vm.domain.hostOrganizationMapOpen">
                             <a id="tab_0" ng-attr-title="{{vm.vari[0].LOG}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.agentlog"
                                 aria-controls="" role="tab">
                                 {{vm.vari[0].LOG}}
                             </a>
                         </li>
-                        <li id="options" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <li id="options" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="!vm.domain.hostOrganizationMapOpen">
                             <a id="tab_1" ng-attr-title="{{vm.vari[0].OPTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.options"
                                 aria-controls="" role="tab">
                                 {{vm.vari[0].OPTIONS}}
                             </a>
                         </li>
-                        <li id="schedule" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <li id="schedule" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="!vm.domain.hostOrganizationMapOpen">
                             <a ng-attr-title="{{vm.vari[0].SCHEDULE}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.schedule"
                                 aria-controls="" role="tab">
                                 {{vm.vari[0].SCHEDULE}}
                             </a>
                         </li>
-                        <li id="maintainence" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <li id="maintainence" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="!vm.domain.hostOrganizationMapOpen">
                             <a ng-attr-title="{{vm.vari[0].MAINTENANCE}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.maintainence"
                                 aria-controls="" role="tab">
                                 {{vm.vari[0].MAINTENANCE}}
+                            </a>
+                        </li>
+                        <li id="hostmapping" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="vm.domain.hostOrganizationMapOpen">
+                            <a ng-attr-title="{{vm.vari[0].HOST_MAPPING}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.hostmapping"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].HOST_MAPPING}}
                             </a>
                         </li>
                     </ul>
                 </div>
             </div>
             <ui-view></ui-view>
+        </div>
+        <div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 text-right">
+                    <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.saveChanges()">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>

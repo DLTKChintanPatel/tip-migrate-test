@@ -1,4 +1,4 @@
-// LINT_TAG C8E5D17CEAA9EB4FB7630CABD12C6A6E8F38D0762C9CD2E6DAAC99EEAE3527B8
+// LINT_TAG 26E2E75FAA3DD1B598AB0752552687FC85B3A8770874D433FB7B294939BC8498
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -16,7 +16,7 @@ class dmReleaseController extends dmProcessController {
         this.$stateParams = $stateParams;
         this.domain = dmprocessdomain;
         this.saveDataDisable = false;
-        this.ncScope = $scope;
+        this.dmScope = $scope;
         this.disObsoleteBtn(false);
         this.dmReleaseService = dmReleaseService;
         this.lookUp = {};
@@ -351,8 +351,12 @@ class dmReleaseController extends dmProcessController {
                         };
                         self.dmReleaseService.getApprovalData(params)
                             .then(result => {
-                                if (result.message) {
-                                    self.warningMessage = result.message;
+                                if ( result.message ) {
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element('#warningMessNcDiscrep').modal('show');
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
@@ -706,7 +710,7 @@ class dmReleaseController extends dmProcessController {
                             container.append(`${""} `);
                         }
                         if (this.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.dmScope));
                         }
                     };
                 }
@@ -836,6 +840,12 @@ class dmReleaseController extends dmProcessController {
     displayErrorMessage(message) {
         this.warningMessage = message;
         angular.element('#warningMessNcDiscrep').modal('show');
+    }
+
+    drilldownAssignedTo(fieldValue) {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
+            this.viewInfoDrilldown(fieldValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO, this.Scope.$id);
+        }
     }
 }
 

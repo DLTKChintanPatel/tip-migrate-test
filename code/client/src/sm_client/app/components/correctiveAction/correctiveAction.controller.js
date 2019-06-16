@@ -1,4 +1,4 @@
-// LINT_TAG 7AE16F60C93A51387EEC1A19653B24C180AA8D317E5C91947A4338FE99D3F94
+// LINT_TAG E4B19943F26E38AD73731C151D33863D083F8CCBB525512E5DA5DD2FA0E0B1F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -31,6 +31,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionModified = false;
         this.caSubscriptionModifiedRow = null;
         this.caSubscriptionSavedRow = null;
+        this.caTypeListGridData = [];
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
         };
@@ -636,6 +637,7 @@ class CorrectiveActionController extends ComponentController {
 
     createCorrectiveAction () {
         //Clear domain data
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListGridConfig = this.getCaTypeListGrid();
         this.correctiveactionservice.getCaTypeList()
             .then( data => {
@@ -663,6 +665,10 @@ class CorrectiveActionController extends ComponentController {
 
     caTypeSelectOKClick () {
         $log.info( 'Submit CA type' );
+        // let dataGrid = getGridInstance( this.caTypeListGridContainer );
+        // let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let selectedRows = [];
+        selectedRows.push(this.caTypeSelect);
         let newCaRecord = {
             "revision":     1,
             "caStatus":     'NA',
@@ -672,11 +678,9 @@ class CorrectiveActionController extends ComponentController {
             "siteCode":     this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,
             "modLinkFrom":  '',
-            "canumber":     'CA-NEW'
+            "canumber":     selectedRows[0] ? selectedRows[0].type + '-NEW' : 'CA-NEW'
         };
         this.setHeaderInfo( newCaRecord, this.Scope );
-        let dataGrid = getGridInstance( this.caTypeListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let self = this;
         angular.element( '#CaTypeSelect' ).modal( 'hide' );
 
@@ -697,6 +701,7 @@ class CorrectiveActionController extends ComponentController {
                 .then( data => {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         self.domain.setCaData( data );
+                        newCaRecord.caDateReq = this.dateToFrmtDate(data.caDateReq);
                         self.domain.setCaRecord( newCaRecord );
                         self.domain.setSelectedListRow( null );
                         self.domain.setIsCaCreating( true );
@@ -709,8 +714,11 @@ class CorrectiveActionController extends ComponentController {
     }
 
     navigateToIdentificationCreate () {
-        this.$state.go( 'app.correctiveaction.caidentification', {} );
-        this.scope.$broadcast( 'CA_RECORD_CREATE' );
+        if (this.$state.current.name.includes('app.correctiveaction.caidentification')) {
+            this.scope.$broadcast( 'CA_RECORD_CREATE' );
+        } else {
+            this.$state.go( 'app.correctiveaction.caidentification', {} );
+        }
     }
 
     getCaTypeListGrid () {
@@ -726,15 +734,21 @@ class CorrectiveActionController extends ComponentController {
             var dataGrid = getGridInstance( this.caTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                // this.caType = e.component.getSelectedRowsData(0)[0];
-                // if(this.caType){
-                //     this.getCA(this.caType);
-                // }
+                if (this.caTypeListGridData.length > 0) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.caTypeSelect = this.caTypeListGridData[0];
+                }
+            // this.caType = e.component.getSelectedRowsData(0)[0];
+            // if(this.caType){
+            //     this.getCA(this.caType);
+            // }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            if (e.currentSelectedRowKeys.length > 0) {
+                this.caTypeSelect = e.currentSelectedRowKeys[0];
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             if ( gridDoubleClick( e ) ) {
@@ -1173,9 +1187,11 @@ class CorrectiveActionController extends ComponentController {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
                     e.editorElement.addClass( "lowercase" );
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
-                        this.domain.getCaPwadmin().allowSubscribeAllLogin !== 'T') {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' &&
+                        'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
+                    } else {
+                        e.editorOptions.disabled = false;
                     }
                 } else if (e.dataField === 'subscriptionIdent') {
                     if (this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
@@ -1196,7 +1212,7 @@ class CorrectiveActionController extends ComponentController {
             superCustomizeColumns(columns, index);
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                    if (//this.domain.getCaPwadmin().allowSubscribeOwnLogin !== 'T' &&
                         this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T') {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
@@ -1307,7 +1323,7 @@ class CorrectiveActionController extends ComponentController {
     canCreateCaSubscription() {
         if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                 for (let row of this.caSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
                         return false;
@@ -1327,7 +1343,8 @@ class CorrectiveActionController extends ComponentController {
             if ( dataGrid ) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length > 0) {
-                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
+                    if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T'
+                    && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         let index = dataGrid.getRowIndexByKey(keys[0]);
                         let row = this.getFilteredCaSubscriptionData()[index];
                         if (row) {
@@ -1401,15 +1418,18 @@ class CorrectiveActionController extends ComponentController {
                 "caSubscriptionRelationPk": 0,
                 "businessUnit":             this.userData.businessUnit
             };
-            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T') {
-                for (let row of this.caSubscriptionGridData) {
+            if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T'
+            && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+                /**for (let row of this.caSubscriptionGridData) {
                     if (row.loginId === this.userData.loginId) {
                         this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_CA;
                         angular.element('#warningMessCa').modal('show');
                         return;
                     }
+                } */
+                if ('T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
+                    caSubscription.loginId = this.userData.loginId;
                 }
-                caSubscription.loginId = this.userData.loginId;
             }
             this.caSubscriptionGridData.push(caSubscription);
             this.caSubscriptionModified = true;
@@ -1655,7 +1675,8 @@ class CorrectiveActionController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, validationOnly ) {
+        let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
@@ -1665,33 +1686,39 @@ class CorrectiveActionController extends ComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[ dataFromDb[i].elementId ]);
+                                        });
+                                    }
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    if ( !validationOnly ) {
+                                        this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
+                                customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
@@ -1699,6 +1726,91 @@ class CorrectiveActionController extends ComponentController {
                     }
                 }
             }
+        }
+        return customElementData;
+    }
+
+    loadCustomElementsDataForValidation ( caLines ) {
+        var deferred = this.$q.defer();
+        var promiseList = [];
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
+                }
+            }
+        }
+        this.customElementDataByLetter = {};
+        for ( let i = 0; i < caLines.length;i++ ) {
+            let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
+            promiseList.push( promise );
+        }
+
+        Promise.all( promiseList ).then( function () {
+            deferred.resolve( [] );
+        } );
+        return deferred.promise;
+    }
+
+    loadCustomElementDataForLine ( lineIndex, elementIdList, caLines, caLetter ) {
+        var deferred = this.$q.defer();
+        if ( lineIndex > -1 && caLines.length > lineIndex && elementIdList.length > 0 ) {
+            let promise1 = this.getCustomElementsDataByLetterForValidation( elementIdList, caLetter );
+            Promise.all( [ promise1 ] ).then( function () {
+                deferred.resolve( [] );
+            } );
+        } else {
+            deferred.resolve( [] );
+        }
+        return deferred.promise;
+    }
+
+    /**Get custom element data from DB */
+    getCustomElementsDataByLetterForValidation(elementIdList, caLetter) {
+        //No need to call if there are no custom elements in screen
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && elementIdList.length > 0) {
+            let params = {
+                "elementId":    elementIdList,
+                "casn":         this.domain.getCaRecord().casn,
+                "screenName":   this.name,
+                "caLetter":     caLetter,
+                "businessUnit": this.domain.getCaRecord().businessUnit
+            };
+            return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
+                data = data.data;
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMessCa').modal('show');
+                } else {
+                    if (data.customElementsData) {
+                        let customElementData = this.assignCustomDataToElement(data.customElementsData, true);
+                        this.customElementDataByLetter[caLetter] = angular.copy(customElementData);
+                    }
+                }
+            });
+        }
+    }
+
+    isCustomElementValid(element, chLetter) {
+        $log.info("isElementValid --> " + element);
+        let customElementData = this.customElementDataByLetter[chLetter];
+        if (element.isRequired && element.isCustomElement && customElementData && this.isNullOrEmpty(customElementData[element.bindValue])) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
         }
     }
 
@@ -1797,6 +1909,119 @@ class CorrectiveActionController extends ComponentController {
             }
         }
         return customElementDataDTO;
+    }
+
+    isZeroNullOrEmpty ( field ) {
+        if ( !field || field == '' || field == null || field == 0 ) {
+            return true;
+        }
+        return false;
+    }
+
+    forceLoginIdOpen(loginList) {
+        this.loginIdContainer = 'loginIdContainer';
+        this.loginIdGridConfig = this.getLoginIdGridConfig();
+        this.loginIdGridData = loginList;
+        angular.element( '#forceLoginIdModal' ).modal( 'show' );
+    }
+
+    getLoginIdGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            if (this.loginIdGridData.length > 0) {
+                $log.info( 'onContentReady', e );
+                superOnContentReady(e);
+                let dataGrid = getGridInstance( this.loginIdContainer );
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            this.setData( e.data );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    getLoginIdGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    forceLoginIdModalClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalClickOk() {
+        let dataGrid = getGridInstance( this.loginIdContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToTemp = selectedRows[0].loginid;
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+        console.log("parent", this.assignToTemp);
+        this.scope.$broadcast( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
     }
 }
 

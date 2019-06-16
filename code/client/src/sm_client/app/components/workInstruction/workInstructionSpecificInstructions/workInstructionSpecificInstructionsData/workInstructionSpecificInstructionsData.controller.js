@@ -1,4 +1,4 @@
-// LINT_TAG 14C6E2251DA11E2486F8C0A34E0C625160419F8D8B86FB237E14F093D5ADDABB
+// LINT_TAG 6A63C46B6B0B0264478DBC136414343856956E170242C579BC09350336F93FEA
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -35,7 +35,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
+            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
             "viewingDoc":          false
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4040633CD08DC2637AF1A6DC420F91429E0FBCB6F0A1BAE8FE777AFCA086BDB7
+// LINT_TAG 2B16EC835F434EA9A8264AA0C612074FD9A047776B08F5E759828C9A23CD48B8
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -24,11 +24,6 @@ class caReportsParetoController extends caReportsController {
         this.scope = $scope;
         this.domain = careportsdomain;
         this.caReportsParetoService = caReportsParetoService;
-        this.record = [];
-        this.record.dateCreatedTo = new Date();
-        let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 180);
-        this.record.dateCreatedFrom = fromDate;
         this.setupReport();
         this.activate();
     }
@@ -213,6 +208,11 @@ class caReportsParetoController extends caReportsController {
     }
 
     setupReport() {
+        this.record = [];
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
         //this.record.reportStyle = "R";
         this.record.paretoOption = "N";
         this.record.groupBy = "partNumber";

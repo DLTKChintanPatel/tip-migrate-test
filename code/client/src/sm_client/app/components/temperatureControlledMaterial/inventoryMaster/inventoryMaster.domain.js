@@ -43,8 +43,6 @@ class InventoryMasterDomain {
         this.newRemainingRoomMinutes = '';
         this.requalifiedBy = '';
         this.authorizingDocument = '';
-        this.requalificationComment = '';
-        this.requalificationCommentUpdated = false;
         this.requalificationAttachmentGrp = 0;
     }
 

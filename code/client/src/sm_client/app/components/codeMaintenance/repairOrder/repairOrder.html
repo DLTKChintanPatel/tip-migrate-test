@@ -1,9 +1,17 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-2 col-sm-2">
             <h4>{{ vm.vari[0].REPAIR_ORDER}}</h4>
         </div>
-        <div class="col-md-8 col-sm-8">
+        <div class="col-md-2 col-sm-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.repairNumber" readonly />
+        </div>
+        <div class="col-md-2 col-sm-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly />
+        </div>
+        <div class="col-md-6 col-sm-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -37,6 +45,12 @@
                 <a id="tab_7" ng-attr-title="{{vm.vari[0].REPAIR_ORDER}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.repairorder.repairorderformview" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].REPAIR_ORDER}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].WORK_ORDERS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.repairorder.repairorderworkorders" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].WORK_ORDERS}}
                 </a>
             </li>
         </ul>

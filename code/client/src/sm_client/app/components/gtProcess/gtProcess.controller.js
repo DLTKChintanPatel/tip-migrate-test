@@ -1,4 +1,4 @@
-// LINT_TAG 7ACA74B704C9312F5C47457D3A4EBEBE1620D2E1697EA670D90A428380581BE1
+// LINT_TAG 3B3C270A4575F5B49FFAB5029FB28343C9FA9D2EC425D2F7B5FC4EE51742B07A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -127,9 +127,37 @@ class GtProcessController extends ComponentController {
                 angular.element('#gtWarn').modal('show');
             } else {
                 this.domain.toolCriteria = data.toolCriteria;
-                this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+                if (data.toolCriteria.length > 0) {
+                    this.reloadData(data.toolCriteria[0]);
+                }
+                //this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
             }
         });
+    }
+
+    reloadData(crit) {
+        self = this;
+        let request = {
+            "businessUnit": self.userData.businessUnit,
+            "gtsn":         crit.gtsn,
+            "gtype":        this.domain.gtSelectRow.gtype,
+            "status":       self.domain.calStatus,
+            "stockRoom":    this.domain.gtSelectRow.stockRoom
+        };
+        this.dataService.getgtProcessData(request)
+            .then(data => {
+                if ( data.data.message ) {
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    angular.element( '#gtWarn' ).modal( 'show' );
+                } else {
+                    self.domain.selectedGtProcessData = data.data;
+                    self.domain.gtCalRecord = data.data.gtCalRecord;
+                    self.domain.setToolCriteria(data.data.toolCriteria);
+                    this.domain.gtSelectRow.inspStatus = "S";
+                    //this.navigateToState('app.gtprocess.gtprocessident');
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
+                }
+            });
     }
 
     getProcedureListGridConfigs (self) {
@@ -254,11 +282,11 @@ class GtProcessController extends ComponentController {
         if (this.$state.current.name.includes("gtprocess.gtprocesspmresults") || this.$state.current.name.includes("gtprocess.gtprocesscaliresults")) {
             this.segmentScope.$broadcast('SAVE_DATA');
         } else {
-            if (this.domain.recordEdited) {
+            if (this.domain.recordEdited && this.domain.gtSelectRow.toolNum) {
                 let gtProcessParams = {};
                 gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
-                gtProcessParams.assetNumber = this.assetNumber;
+                gtProcessParams.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
                     data = data.data;
                     if (data.message) {

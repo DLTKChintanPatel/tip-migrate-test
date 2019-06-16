@@ -288,12 +288,12 @@
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')">{{vm.vari[0].CONFIRM_ROW}}</button>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                     </div>
+                    <!-- <div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
+                    </div>
                     <div>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
-                    </div>
-                    <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].APPLY}}</button>
-                    </div>
+                    </div> -->
 
                     <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
 
@@ -316,6 +316,14 @@
                         <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')"  ng-click="vm.clickDeleteLower()">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
+                        <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">
+                            <span class="glyphicon glyphicon-ok"></span>
+                        </button>
+                        <button class="btn btn-default btn-md" ng-click="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">
+                            <span class="glyphicon glyphicon-remove"></span>
+                        </button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].APPLY}}</button>
+                    
                         <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
                             <span class="glyphicon glyphicon-ok"></span>
                         </button>

@@ -1,4 +1,4 @@
-// LINT_TAG 44C686C08F2CE6BFCB3F1984E8E8C4169209C64293793CB81325EC7E0A26A2A3
+// LINT_TAG E45793FCFBBF103EB7CD9253EB52D40AFEE2B537CA945C8B30601934E7D945A0
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -28,7 +28,9 @@ class RiSpecificCriteriaController extends ComponentController {
 
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-            self.specCritWizListGridConfig = self.getSpecCritWizListGridConfig( );
+            getGridInstance(self.specCritWizListGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
+            getGridInstance(self.newSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0], self.showError));
+            getGridInstance(self.prevSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
         } );
 
         this.lookupObj = {
@@ -559,8 +561,8 @@ class RiSpecificCriteriaController extends ComponentController {
         // $("#critQueryResultTab").hide();
         // $("#newHeaderTab").hide();
         // $("#copyCriteriaResultTab").hide();
-        angular.element("#critQueryTab").tab('show');
-        angular.element("#critQueryTab").click();
+        // angular.element("#critQueryTab").tab('show');
+        angular.element("#fndContQuery").trigger('click');
     }
 
     queryCriteria() {
@@ -585,8 +587,10 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.selectedCritCopyFromList = [];
                 this.isCritCreated = false;
                 this.specCritWizList = data.data.riCriteriaRecords ?  data.data.riCriteriaRecords : [];
-                angular.element("#critQueryResultTab").tab('show');
-                angular.element("#critQueryResultTab").click();
+                // angular.element("#critQueryResultTab").tab('show');
+                setTimeout(() => {
+                    angular.element("#fndContResult").trigger('click');
+                }, 100);
                 this.refreshQueryResultGrid();
             }
         });
@@ -595,13 +599,20 @@ class RiSpecificCriteriaController extends ComponentController {
     refreshQueryResultGrid() {
         setTimeout(() => {
             getGridInstance(this.specCritWizListGridContainer).refresh();
+            setTimeout(() => {
+                getGridInstance(this.specCritWizListGridContainer).updateDimensions();
+            }, 100);
         }, 50);
     }
 
     refreshCopyCritResultGrids() {
-        setTimeout(function() {
+        setTimeout(() => {
             getGridInstance(this.newSpecCritGridContainer).refresh();
             getGridInstance(this.prevSpecCritGridContainer).refresh();
+            setTimeout(() => {
+                getGridInstance(this.newSpecCritGridContainer).updateDimensions();
+                getGridInstance(this.prevSpecCritGridContainer).updateDimensions();
+            }, 100);
         }, 50);
     }
 
@@ -625,6 +636,9 @@ class RiSpecificCriteriaController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            if (e.component.getSelectedRowKeys().length == 0) {
+                e.component.selectRowsByIndexes([ 0 ]);
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -670,8 +684,8 @@ class RiSpecificCriteriaController extends ComponentController {
     openNewHeader() {
         if (this.selectedCritCopyFromList && this.selectedCritCopyFromList.length > 0) {
             // $("#newHeaderTab").show();
-            angular.element("#newHeaderTab").tab('show');
-            angular.element("#newHeaderTab").click();
+            // angular.element("#newHeaderTab").tab('show');
+            angular.element("#fndContNewHeader").trigger('click');
         } else {
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             angular.element("#specCriteriaParentWarningModal").modal("show");
@@ -687,8 +701,10 @@ class RiSpecificCriteriaController extends ComponentController {
             this.warningMessage = this.vari[0].AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
             angular.element("#specCriteriaParentWarningModal").modal("show");
         } else {
-            angular.element("#copyCriteriaResultTab").tab('show');
-            angular.element("#copyCriteriaResultTab").click();
+            // angular.element("#copyCriteriaResultTab").tab('show');
+            setTimeout(() => {
+                angular.element("#fndContCopyCriteria").trigger('click');
+            }, 100);
             this.validateNewCritEntries();
         }
     }
@@ -713,6 +729,7 @@ class RiSpecificCriteriaController extends ComponentController {
             if (data.data.message && data.data.message != "RI_CRIT_EXIST") {
                 this.warningMessage = data.data.message;
                 angular.element("#specCriteriaParentWarningModal").modal("show");
+                this.refreshCopyCritResultGrids();
             } else {
                 if (data.data.message == "RI_CRIT_EXIST") {
                     this.showError = true;
@@ -720,9 +737,11 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.showError = false;
                 }
                 this.newSpecCritList = data.data.riCritList;
-                this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
-                angular.element("#copyCriteriaResultTab").tab('show');
-                angular.element("#copyCriteriaResultTab").click();
+                getGridInstance(this.newSpecCritGridContainer).option('columns', this.getListGridColumns(this.vari[0], this.showError));
+                // this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+                // angular.element("#copyCriteriaResultTab").tab('show');
+                angular.element("#fndContCopyCriteria").trigger('click');
+                this.refreshCopyCritResultGrids();
             }
         });
     }

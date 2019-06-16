@@ -1,4 +1,4 @@
-// LINT_TAG F918AAE21143E8F4DEBBC28045280788857D057C99040F19A1C9C0EC4F3564D7
+// LINT_TAG 1A20AA143AA25388BDFE7A8B4FD533D77C8C734CE7851EBED7D6233085ABF54E
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -852,6 +852,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                     if ( data.gtCalCriteriahst ) {
                         this.specificCalibrationHistoryList = data.gtCalCriteriahst;
                     }
+                    getGridInstance(this.defaultCalibrationListGridContainer).refresh();
                 }
             } );
         }

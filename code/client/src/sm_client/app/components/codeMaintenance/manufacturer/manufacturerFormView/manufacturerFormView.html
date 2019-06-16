@@ -126,7 +126,41 @@
                         ng-change="vm.valueChanged()" ng-options="option for option in vm.issuingAgencyCodeOptions"></select>
                 </div>
             </div>
-
+            <div class="col-md-12 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].WWW_ADDRESS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.www" ng-disabled="vm.isFieldReadOnly()"
+                        ng-change="vm.valueChanged()" maxlength='' />
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].CAGE_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.cageCode" ng-disabled="vm.isFieldReadOnly()"
+                        ng-change="vm.valueChanged()" maxlength='' />
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].DODAAC}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.doDaac" ng-disabled="vm.isFieldReadOnly()"
+                        ng-change="vm.valueChanged()" maxlength='' />
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].DUNS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.duns" ng-disabled="vm.isFieldReadOnly()"
+                        ng-change="vm.valueChanged()" maxlength='' />
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].CAOADP}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.caoAdp" ng-disabled="vm.isFieldReadOnly()"
+                        ng-change="vm.valueChanged()" maxlength='' />
+                </div>
+            </div>
         </div>
     </div>
 </div>

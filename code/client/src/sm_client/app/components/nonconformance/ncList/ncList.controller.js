@@ -1,4 +1,4 @@
-// LINT_TAG EEFEBDB4B2B4967F431C318D6CDBE840FEBCCF85AB87D07D25353D895DF3586
+// LINT_TAG F3F30D093405C06BE20B130F74A3FA3F38257ECD18D45F778BBFFE787A63D0D5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openCopyMultiNcForm } from '../../common/copyMultiNcForm/copyMultiNcForm.controller';
 
 class NcListController extends NonconformanceController {
-    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window) {
-        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
+        super('ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -518,7 +518,9 @@ class NcListController extends NonconformanceController {
                         if (!data.message || data.messageType === 'INFO') {
                             self.domain.setNcData(data.data);
                             super.setHeaderInfo(data.data.ncRecord, self.parentScope);
-                            self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
+                            if (data.data.ncRecord) {
+                                self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
+                            }
                         }
                     });
             }, 600);

@@ -1,4 +1,4 @@
-// LINT_TAG 3BDA2FA27020D0F94F666A86D0714D96B5840737623486A3CC3CD83C767FB021
+// LINT_TAG 21E0F61486C066590B37D48B3517B4DC7CF7A0A463D01C9B314964AB1927687A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -62,7 +62,9 @@ class DmEvaluationController extends dmProcessController {
                     let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd);
-                    this.adminDrawerView.push(newElementToAdd);
+                    if (this.adminDrawerView) {
+                        this.adminDrawerView.push(newElementToAdd);
+                    }
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -75,9 +77,9 @@ class DmEvaluationController extends dmProcessController {
     loadCustomElements() {
         let params = {
             "moduleFk":     ((this.domain.dmData.dmType) ? this.domain.dmData.dmType.dmTypePk : 0),
-            "moduleRev":    ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 0),
+            "moduleRev":    ((this.domain.dmData.revision ) ? this.domain.dmData.dmType.revision : 1),
             "moduleSn":     this.domain.dmData.dmRecord ? this.domain.dmData.dmRecord.dmsn : "",
-            "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
+            "businessUnit": this.domain.dmData.dmRecord.businessUnit ? this.domain.dmData.dmRecord.businessUnit : this.userData.businessUnit,
             "screenName":   this.name,
             "moduleName":   "DM"
         };
@@ -96,7 +98,9 @@ class DmEvaluationController extends dmProcessController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
+                            if (this.adminDrawerView) {
+                                this.adminDrawerView.push(data.elements[i]);
+                            }
                         }
                     }
                 }
@@ -124,7 +128,7 @@ class DmEvaluationController extends dmProcessController {
             }
         }
         elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
+        elementToView.ngChangeEventName = "dataUpdated";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -177,7 +181,7 @@ class DmEvaluationController extends dmProcessController {
                 "businessUnit": this.domain.amRecord.businessUnit,
                 "screenName":   this.name,
             };
-            return this.dmEvaluationService.getSavedCustomElementDataForAm(params).then(data => {
+            return this.dmEvaluationService.getSavedCustomElementDataForDM(params).then(data => {
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -265,7 +269,8 @@ class DmEvaluationController extends dmProcessController {
                 "dmsn":               this.domain.dmData.dmRecord.dmsn,
                 "screenName":         this.name,
             };
-            this.dmEvaluationService.saveCustomElementDataForAm(params).then(data => {
+            this.dataService.saveCustomElementDataForDM(params).then(data => {
+                data = data.data;
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -346,7 +351,7 @@ class DmEvaluationController extends dmProcessController {
             let params = {
                 "enableDataCapture": true,
                 "moduleFk":          this.domain.dmData.dmType.dmTypePk,
-                "moduleRev":         this.domain.dmData.dmType.revision,
+                "moduleRev":         1,
                 "moduleName":        "DM",
                 "loginId":           this.userData.loginId,
                 "elementIds":        elementIds,

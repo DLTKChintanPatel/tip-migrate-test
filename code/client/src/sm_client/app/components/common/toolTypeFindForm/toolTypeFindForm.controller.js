@@ -1,4 +1,4 @@
-// LINT_TAG 42CF3129B8E8CAAB9F5EA51666B3A31ABD6A6A2D66A0D4F227229DD5C15B20F
+// LINT_TAG 3A3B562D017CEF7D35C23D0C9F775FEEE683802C2203DB8A7C2846A3D373A30D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -41,10 +41,11 @@ class ToolTypeFindFormController {
         angular.element('#toolTypeQueryResultTab').trigger('click');
         this.toolTypeListGridData = [];
         let params = {
-            "gtype":     this.findForm.gtype,
-            "gtypeDesc": this.findForm.gtypeDesc,
+            "gtype":        this.findForm.gtype,
+            "gtypeDesc":    this.findForm.gtypeDesc,
+            "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getToolTypeList(params).then(data => {
+        this.dataService.getGTTypeList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#toolTypeFindFormQuery').modal('hide');

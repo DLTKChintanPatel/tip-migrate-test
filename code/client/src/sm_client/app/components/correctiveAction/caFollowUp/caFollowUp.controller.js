@@ -1,4 +1,4 @@
-// LINT_TAG BC52F2BC0DDAB36006A81582680668E45EB78644CF240E2EFF9C5AB04240DEE3
+// LINT_TAG AD139A57936CE817C9412BCD6A5058D4F1CF0CDA1B55D5C5B2A0B5CE642EB026
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -72,8 +72,13 @@ class CaFollowUpController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'CA_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
+            if (opt && opt.assignTo) {
+                console.log("child", opt.assignTo);
+                self.process(opt.assignTo);
+            } else {
+                self.process();
+            }
         } );
 
         var displayAdminPane = false;
@@ -790,6 +795,9 @@ class CaFollowUpController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin().allowProcWfl !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -960,22 +968,27 @@ class CaFollowUpController extends CorrectiveActionController {
         });
     }
 
-    processToWCL () {
+    processToWCL (reassignTo) {
         let params = {
             "nextState":    'WCL',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId":      this.userData.loginId,
+            "reassignTo":   reassignTo,
         };
         this.processCa( params ).then( data => {
             let message = data.message;
-            if ( message && data.messageType === 'ERROR' ) {
+            if (message === "ASSIGN_LOGIN") {
+                this.parentScope.forceLoginIdOpen(data.loginIdList);
+            } else if ( message && data.messageType === 'ERROR' ) {
                 this.warningMessage = this.getMessageOrException( message );
                 angular.element( '#warningMessCaFlw' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
                 this.$state.go( 'app.correctiveaction.caclosure', {} );
             }
@@ -1090,15 +1103,16 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caRecord.isEffectAttachmentRevised = 'F';
     }
 
-    process () {
+    process (reassignTo) {
         if ( this.validateCaFlw() ) {
             this.saveData().then( () => {
-                this.processToWCL();
+                this.processToWCL(reassignTo);
             } );
         }
     }
 
     validateCaFlw () {
+        let self = this;
         this.warningMessage = '';
         if ( this.caRecord.caFlwOk === 'F' ) {
             this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
@@ -1109,11 +1123,50 @@ class CaFollowUpController extends CorrectiveActionController {
         } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
+        this.followUpView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.reinspectionResultView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.effectivityView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.d6PermanentCorrectiveView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+        this.d7EffectivenessView.forEach(function (element) {
+            self.isElementValid(element);
+        });
+
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
+            self.cascope.$apply(function () {
+                self.warningMessage = self.warningMessage + "";
+            });
             return false;
         }
         return true;
+    }
+
+    isElementValid(element) {
+        $log.info("isElementValid");
+        if (element.isRequired && (element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
+            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.validData = false;
+            if (element.elementType == 'number') {
+                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+            }
+            if (element.isCustomElement) {
+                this.warningMessage = this.warningMessage.replace("%1%", element.label);
+            } else {
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else {
+            this.lookUpUIElementById[element.id].drawRedBorder = false;
+        }
     }
 
     openTaskPlanning () {

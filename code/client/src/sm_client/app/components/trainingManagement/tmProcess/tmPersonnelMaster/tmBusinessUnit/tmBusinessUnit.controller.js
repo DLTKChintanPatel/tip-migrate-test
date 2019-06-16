@@ -1,8 +1,8 @@
-// LINT_TAG C4CAC74B29F62F8913D69B724B43A016AE1CBEA734359E7500D706B16CDC6BB4
+// LINT_TAG E83D32A648E505242DD3A157C553EB865899CDC05B70337D13E0CEEE8E02DBC6
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from './../../../../grid/grid.controller';
 // import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class TmBusinessUnitController extends TmPersonnelMasterController {
@@ -20,13 +20,13 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.tmBusinessUnitListGenericName = this.enums.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME;
         this.tmBusinessUnitListData = [];
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.loadBusinessUnitData();
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-            }
+            };
         }
 
         let self = this;
@@ -37,11 +37,13 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.record);
         } );
+        $scope.$on( 'SAVE_JOB_DATA', function ( ) {
+            self.saveJobData();
+        } );
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
             self.warningMessage = self.vari[0][arg];
-         } );
-
+        } );
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -52,15 +54,15 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit
-            }
+                "businessUnit": self.userData.businessUnit
+            };
             self.tmBusinessUnitListData = [];
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -73,18 +75,18 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.loadData();
     }
 
-    convertDate(record){
+    convertDate(record) {
         this.record.dateModified = this.frmtDateToDate( record.dateModified );
     }
 
-    loadBusinessUnitData(){
+    loadBusinessUnitData() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
-        this.tmBusinessUnitListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
+        this.tmBusinessUnitListData = angular.copy(this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.tmpersonnelJobDTO : []);
         this.originalTmBusinessUnitListData = angular.copy( this.tmBusinessUnitListData );
         this.convertDate(this.record);
     }
 
-    loadData(){
+    loadData() {
         this.gridcanedit = this.domain.currentSelectedRecord && !this.domain.viewOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadBusinessUnitData();
         this.tmBusinessUnitListGridConfig = this.tmClassSchedulingSetGridConfig( this );
@@ -97,7 +99,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.export = {
@@ -108,19 +110,18 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         };
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.onContentReady = ( e ) => {
             let dataGrid = getGridInstance( self.tmBusinessUnitListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
-           
+
             if ( selectedRows && selectedRows.length > 0 ) {
                 dataGrid.selectRows( selectedRows[0], false );
             } else {
                 e.component.selectRowsByIndexes( 0 );
             }
-            
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -128,19 +129,19 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             if ( refreshColumnOnly ) {
                 return;
             }
-            $.each( columns, ( index, col ) => {
-                if(col.dataField === 'jobCode'){
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.jobCode) {
-                            container.append(`${options.data.jobCode} `);
-                        } else {
-                            container.append(` `);
-                        }
-                        let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
-                    };
-                }
-            } );
+            // $.each( columns, ( index, col ) => {
+            //     if (col.dataField === 'jobCode') {
+            //         col.cellTemplate = (container, options) => {
+            //             if (options.data.jobCode) {
+            //                 container.append(`${options.data.jobCode} `);
+            //             } else {
+            //                 container.append(` `);
+            //             }
+            //             let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
+            //             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
+            //         };
+            //     }
+            // } );
         };
         // gridConfig.onEditingStart = (e) => {
         //     let index = self.tmBusinessUnitListData.indexOf(e.data);
@@ -152,20 +153,18 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
         gridConfig.onEditingStart = ( e ) => {
             var index = self.tmBusinessUnitListData.indexOf( e.data );
-            if(self.domain.recordEdited == true && index != self.tmBusinessUnitListData.indexOf( self.selectedRelationKey )){
-               e.cancel = true;
+            if (self.domain.recordEdited == true && index != self.tmBusinessUnitListData.indexOf( self.selectedRelationKey )) {
+                e.cancel = true;
             }
-            
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if(self.domain.recordEdited == false){
+            if (self.domain.recordEdited == false) {
                 e.component.selectRowsByIndexes(e.rowIndex);
-            }else{
+            } else {
                 e.cancel = true;
             }
-            
-        }
+        };
 
         gridConfig.onEditorPreparing = ( e ) => {
             if ( e.dataField == "jobCode" ) {
@@ -173,7 +172,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                     e.row.data.jobCode = args.value;
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
-                }
+                };
             }
 
             if ( e.parentType == 'dataRow' ) {
@@ -183,14 +182,12 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             }
         };
 
-
         gridConfig.onSelectionChanged = ( e ) => {
             if (!self.domain.recordEdited) {
-                let key = e.selectedRowKeys.length > 0? e.selectedRowKeys[0] : null;
+                let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 self.selectedRelationKey = key;
-            }
-            else{
-                 e.component.selectRowsByIndexes( self.tmBusinessUnitListData.indexOf(self.selectedRelationKey) );
+            } else {
+                e.component.selectRowsByIndexes( self.tmBusinessUnitListData.indexOf(self.selectedRelationKey) );
             }
         };
         gridConfig.onRowRemoved = (e) => {
@@ -198,7 +195,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             self.domain.saveDataDisable = true;
             self.selectedRelationKey = null;
             self.deleteRelation(e.data);
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmBusinessUnitListGridContainer, self.tmBusinessUnitListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.tmBusinessUnitListGridContainer, self.tmBusinessUnitListGenericName, self.tmBusinessUnitListGridConfig, self.vari[0], self.qyeryButton );
@@ -206,44 +203,44 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         return gridConfig;
     }
 
-        
     getTmBusinessUnitGridColumns(lang) {
         let columns = [
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'jobCode',
-                caption: lang.JOB_CODE
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'jobCode',
+                "caption":      lang.JOB_CODE
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'jobCodeDesc',
-                caption: lang.DESCRIPTION
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'jobCodeDesc',
+                "caption":      lang.DESCRIPTION
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT
             },
-        
+
         ];
         return columns;
     }
 
     createNewRelation () {
         let entry = {
-            jobCode: this.domain.currentSelectedRecord.jobCode,
-            businessUnit: this.userData.businessUnit,
-            origBusinessUnit: this.userData.businessUnit
-        }
+            "jobCode":          this.domain.currentSelectedRecord.jobCode,
+            "businessUnit":     this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "pisn":             this.domain.currentSelectedRecord.pisn
+        };
         this.tmBusinessUnitListData.push(entry);
         this.selectedRelationKey = entry;
         this.newRelation = true;
@@ -255,7 +252,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     triggerDeleteRelation () {
         let dataGrid = getGridInstance( this.tmBusinessUnitListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        if ( selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.jobCode ) {
+        if ( selectedRows && this.domain.currentSelectedRecord ) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             let self = this;
             angular.forEach( rowKeys, ( row, key ) => {
@@ -265,7 +262,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         }
     }
 
-    saveData () {
+    saveJobData () {
         if ( this.domain.recordEdited ) {
             let dataGrid = getGridInstance(this.tmBusinessUnitListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
@@ -273,33 +270,29 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 jobList.push(keyData);
                 let params = {
                     "tmpersonnelJobDTO": jobList,
-                    "businessUnit": this.userData.businessUnit,
-                    "pisn": this.domain.currentSelectedRecord.pisn
+                    "businessUnit":      this.userData.businessUnit,
+                    "pisn":              this.domain.currentSelectedRecord.pisn
                 };
                 let repeatCount = 0;
-                for(var i = 0; i < this.tmBusinessUnitListData.length; i++){
-                    if(this.tmBusinessUnitListData[i].jobCode == keyData.jobCode){
+                for (var i = 0; i < this.tmBusinessUnitListData.length; i++) {
+                    if (this.tmBusinessUnitListData[i].jobCode == keyData.jobCode) {
                         repeatCount++;
                     }
                 }
-                if(repeatCount <= 1){ 
+                if (repeatCount <= 1) {
                     this.saveOrUpdatePersonnelJobCode(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element("#tmClassSchedulingWarningModal").modal("show");
+                            angular.element("#warningMessTmClass").modal("show");
                         } else {
                             this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
                             this.originalTmBusinessUnitListData = angular.copy(this.tmBusinessUnitListData);
-                            this.domain.recordEdited = false;
-                            this.domain.saveDataDisable = true;
-                            this.selectedRelationKey = null;
-                            this.newRelation = false;
+                            this.saveData(this.record);
                         }
                     });
-                }
-                else{
-                    this.warningMessage = this.vari[0].DUPLICATE_BIN_LOCATION;
-                    angular.element("#tmClassSchedulingWarningModal").modal("show");
+                } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_JOB_CODE_EXIST;
+                    angular.element("#warningMessTmClass").modal("show");
                 }
             });
         }
@@ -328,32 +321,33 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             let locList = [];
             locList.push(record);
             let params = {
-                "isDeleting": true,
-                "tmpersonnelJobDTO": jobList,
-                "businessUnit": this.userData.businessUnit,
-                "pisn": this.domain.currentSelectedRecord.pisn
+                "isDeleting":        true,
+                "tmpersonnelJobDTO": locList,
+                "businessUnit":      this.userData.businessUnit,
+                "pisn":              this.domain.currentSelectedRecord.pisn
             };
             this.saveOrUpdatePersonnelJobCode(params).then(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#locationCodeBinLocationWarningModal").modal("show");
-                }else{
-                        this.tmBusinessUnitListData = data.locToBinLocRel;
-                        this.originalBinRelationData = angular.copy(this.locationCodeBinLocationListData);
-                        this.domain.recordEdited = false;
-                        this.domain.saveDataDisable = true;
-                        this.selectedRelationKey = null;
-                        this.newRelation = false;
+                } else {
+                    this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
+                    this.originalBinRelationData = angular.copy(this.tmBusinessUnitListData);
+                    this.saveData(this.record);
+                    this.selectedRelationKey = null;
+                    this.newRelation = false;
                 }
             });
         }
     }
 
-
     valChanged () {
         this.domain.setCurrentModified();
     }
 
+    auditTrailBtnClicked() {
+        this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
 }
 
 export default TmBusinessUnitController;

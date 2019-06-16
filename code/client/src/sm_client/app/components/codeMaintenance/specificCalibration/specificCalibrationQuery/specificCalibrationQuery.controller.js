@@ -1,4 +1,4 @@
-// LINT_TAG 2355FD02A7801A0B240FADBA4EB1E14E6A13AE6E4BCEEF18DBA8B928A29F3961
+// LINT_TAG 6605F04AE33C603564EDA3376C0C3040BB63A2A45EF920B7225213A6810E7EFC
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -121,7 +121,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
 
     skillLevelFindFormGridClickOK(rowData) {
         angular.element('#skillLevelQuery').modal('hide');
-        this.domain.queryData.skillLevel = rowData[0].skillLevel;
+        this.domain.queryData.skillLevel = rowData.skillLevel;
     }
 
     // /** classificationCodeFindForm */

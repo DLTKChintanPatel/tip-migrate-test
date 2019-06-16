@@ -1,4 +1,4 @@
-// LINT_TAG B2DE100B3EBFC2EAB9051ECC2A910969E967E007DCF099156335642AB8F4E45B
+// LINT_TAG 2F1C175B6DF804A7DEBF2A9D3378E64C04B66276CB6FC37AE87A1E4D642E9CC8
 'use strict';
 import $log from 'hlog';
 
@@ -8,36 +8,45 @@ class acSecurityGroupApprovalRelService {
     }
 
     getListGridColumns ( lang, userData) {
+        let self = this;
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "caption":      lang.APPROVAL_GROUP,
+                "alignment":     'center',
+                "dataField":     'approvalGroup',
+                "caption":       lang.APPROVAL_GROUP,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvalGroupDesc' ? 'approvalGroupDesc' : null,
-                "caption":      lang.DESCRIPTION,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment":          'center',
+                "dataField":          'approvalGroupDesc',
+                "caption":            lang.DESCRIPTION,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.approvalGroupDesc) ? data.approvalGroupDesc : null;
+                    return cellvalue;
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment":          'center',
+                "dataField":          'whoModified',
+                "caption":            lang.REVISED_BY,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.whoModified) ? data.whoModified : null;
+                    return cellvalue;
+                }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
-                "caption":      lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType" : 'date',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'date',
+                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
@@ -55,5 +64,5 @@ class acSecurityGroupApprovalRelService {
     }
 }
 
-acSecurityGroupApprovalRelService.factory.$inject = ['dataService'];
+acSecurityGroupApprovalRelService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupApprovalRelService;

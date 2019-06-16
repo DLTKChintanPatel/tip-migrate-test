@@ -1,4 +1,4 @@
-// LINT_TAG 6CD9571BD2E493C28779190AF5EFCA3A99CC0DFF2CFF3898B49E8B5DF3DD3E47
+// LINT_TAG CD90BA0695597579210570C50D38F2407C235991754D97C23C65388B9803F33
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -24,7 +24,7 @@ import WorkCenterFindForm from '../../common/workCenterFind/workCenterFind';
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
-import alternatePartFindForm from '../../common/alternatePartFindForm/alternatePartfindForm';
+import alternatePartFindForm from '../../common/alternatePartFindForm/alternatePartFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import dataSegmentFindForm from '../../common/dataSegmentFindForm/dataSegmentFindForm';
 import partCriticalityFindForm from '../../common/partCriticalityFindForm/partCriticalityFindForm';

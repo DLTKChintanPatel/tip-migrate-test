@@ -13,7 +13,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MASTER_ITEM_ORGANIZATION}}">{{vm.vari[0].MASTER_ITEM_ORGANIZATION}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.MasterItemOrganization">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.MasterItemOrganization">
                     </div>
                 </div>
             </div>  
@@ -23,7 +23,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CATEGORY_SET}}">{{vm.vari[0].COMMODITY_CATEGORY_SET}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.CommCode">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommCode">
                     </div>
                 </div>
             </div> 
@@ -33,7 +33,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT_CATEGORY_SET}}">{{vm.vari[0].PROJECT_CATEGORY_SET}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.Project">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.Project">
                     </div>
                 </div>
             </div> 
@@ -43,10 +43,10 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_TYPES}}">{{vm.vari[0].REPAIR_TYPES}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.RepairTypes">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.RepairTypes">
                     </div>
                 </div>
-                <!-- <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_ORDER_START_DATE}}">{{vm.vari[0].REPAIR_ORDER_START_DATE}}</label>
                     </div>
@@ -54,29 +54,30 @@
                         <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.RepairOrderStartDate">
                     </div>
                 </div>
+            </div>        
+            <div ng-if="vm.queryData.agentType == 'Receiver'">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3" style="text-align:right">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIPT_START_DATE}}">{{vm.vari[0].RECEIPT_START_DATE}}</label>
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].RECEIPT_START_DATE}}">{{vm.vari[0].RECEIPT_START_DATE}}</label>
                     </div>
                     <div class="col-md-3">
                         <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.StartDate">
                     </div>
-                </div> -->   
-            </div>        
-            <div ng-if="vm.queryData.agentType == 'Receiver'">
+                </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6" style="text-align:right; padding-top:8px">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}">{{vm.vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber">
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREFIX_RECEIVER_NUM_WITH_ORG_CODE}}">
                             {{vm.vari[0].PREFIX_RECEIVER_NUM_WITH_ORG_CODE}}
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.PrefixReceiver">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.PrefixReceiver">
                         </label>
                     </div>
                 </div>  
@@ -84,7 +85,7 @@
                     <div class="col-md-4" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMBINE_RECEIVERS}}">
                             {{vm.vari[0].COMBINE_RECEIVERS}}
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.CombineReceivers">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.CombineReceivers">
                         </label>
                     </div>
                 </div>
@@ -95,19 +96,19 @@
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_DISTRIBUTIONS}}">
                                     {{vm.vari[0].PO_DISTRIBUTIONS}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverDistributions"> 
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverDistributions"> 
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_RI_SERIALS}}">
                                     {{vm.vari[0].PROCESS_RI_SERIALS}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateRISerials"> 
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateRISerials"> 
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SALES_ORDER}}">
                                     {{vm.vari[0].INTERNAL_SALES_ORDER}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverInternal"> 
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateReceiverInternal"> 
                                 </label>
                             </div>
                         </fieldset>
@@ -119,7 +120,7 @@
                     <div class="col-md-5" style="text-align:right">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPLODE_REF_DESIGNATOR}}">
                             {{vm.vari[0].EXPLODE_REF_DESIGNATOR}}
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
+                            <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ExplodeBOM">
                         </label>
                     </div>
                 </div>
@@ -130,25 +131,25 @@
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
                                     {{vm.vari[0].WO_PICK_LIST}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList"> 
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList"> 
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
                                     {{vm.vari[0].WO_BOM}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM"> 
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM"> 
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
                                     {{vm.vari[0].WO_ROUTING}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
                                 </label>
                             </div>
                             <div class="col-md-3" style="text-align:right">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_CUSTOMER}}">
                                     {{vm.vari[0].WO_CUSTOMER}}
-                                    <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer">
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOCustomer">
                                 </label>
                             </div>
                         </fieldset>
@@ -161,7 +162,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}">
-                                        <input type="radio" ng-attr-title="{{vm.vari[0].DISCRETE_JOBS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="0" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].DISCRETE_JOBS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="0" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                         {{vm.vari[0].DISCRETE_JOBS}}
                                     </label>
                                 </div>
@@ -169,7 +170,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}">
-                                        <input type="radio" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="1" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].WIP_OPERATIONS}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="1" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                         {{vm.vari[0].WIP_OPERATIONS}}
                                     </label>
                                 </div>
@@ -177,13 +178,26 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONE}}">
-                                        <input type="radio" ng-attr-title="{{vm.vari[0].NONE}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="2" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-change="vm.valueChanged()" ng-attr-title="{{vm.vari[0].NONE}}" ng-model="vm.interfaceAgentOptionsData.SNAssignFrom" data-ng-value="2" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                         {{vm.vari[0].NONE}}
                                     </label>
                                 </div>
                             </div>
                         </fieldset>
-                    </div> 
+                    </div>
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].WIP_OPERATIONS}}</legend>
+                            <tipgrid
+                                gridcontainer="vm.gridAgentWipOperationContainer"
+                                gridconfig="vm.gridAgentWipOperationConfig"
+                                results="vm.interfaceAgentOptionsData.SNAssignTransTypeList"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridLogContainer]"
+                                lang="vm.vari[0]"
+                                pagescope="vm">
+                            </tipgrid>
+                        </fieldset>
+                    </div>
                 </div>   
             </div>
             <div ng-if="vm.queryData.agentType == 'Customer'">
@@ -196,7 +210,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_PHONE_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_PHONE_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSitePhoneType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSitePhoneType">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -204,7 +218,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_FAX_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_FAX_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteFaxType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteFaxType">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -212,7 +226,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactPhoneType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactPhoneType">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -220,12 +234,134 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactFaxType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactFaxType">
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                 </div>            
+            </div>
+            <div ng-if="vm.queryData.agentType == 'POLine'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORACLE_APP_ATTACHMENT}}">
+                                {{vm.vari[0].ORACLE_APP_ATTACHMENT}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12">
+                                    <label>
+                                        {{vm.vari[0].ACTIVATE_QUALITY_CLAUSE_ATTACHMENTS}}
+                                        <input type="checkbox" ng-change="vm.valueChanged()"
+                                         ng-model="vm.interfaceAgentOptionsData.ActivateAttachments" ng-disabled="vm.screenIsViewOnly"/>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label ng-attr-title="{{vm.vari[0].CATEGORIES}}">{{vm.vari[0].CATEGORIES}}</label>
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control"
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentCategories" ng-disabled="vm.screenIsViewOnly">
+                                </div>
+                                <div class="col-md-6">
+                                    <label ng-attr-title="{{vm.vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}">{{vm.vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}</label>
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control"
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentUsageType" ng-disabled="vm.screenIsViewOnly">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label ng-attr-title="{{vm.vari[0].TITLE_FILTER}}">{{vm.vari[0].TITLE_FILTER}}</label>
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control"
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentTitleFilter" ng-disabled="vm.screenIsViewOnly">
+                                    <span class="help-block">{{vm.vari[0].EG_QUALITY}}</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label ng-attr-title="{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}">{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}</label>
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control"
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentOrganization" ng-disabled="vm.screenIsViewOnly">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'Vendor'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY}}
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.currentBuRecord.oraVendorSupplierOnly"
+                                ng-change="vm.valueChanged()"
+                                ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY}}
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.currentBuRecord.oraPurchaseSupplierOnly"
+                                ng-change="vm.valueChanged()"
+                                ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED}}
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.currentBuRecord.oraDeleteSupplier"
+                                ng-change="vm.valueChanged()"
+                                ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'ReceiverOut'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION_OPTION}}">
+                                {{vm.vari[0].TRANSACTION_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NONE}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].NONE}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="0"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].NONE}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="1"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].PASS_MRB_QTY_AS_REJECT_QTY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}">
+                                        <input type="radio" ng-change="vm.valueChanged()"
+                                            ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
+                                            ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="2"
+                                            ng-disabled="vm.screenIsViewOnly">
+                                        {{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 3EE0492CA5DAD6B0ACC26C123056A63529CF2116D49771064199810C0884EE2A
+// LINT_TAG 9FA10A138FACA0DEDB9C0C97721C0274E056D2D239FA8108FA9405C54726F34F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,8 +7,8 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncClosureController extends NonconformanceController {
-    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
+        super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -396,12 +396,20 @@ class ncClosureController extends NonconformanceController {
         let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            self.validateNclinesData();
+            let promise1 = self.loadCustomElementsDataForValidation(self.ncData.nclinesCls);
+            Promise.all( [ promise1 ] ).then( () => {
+                self.validateNclinesData();
+            }, () => {
+                deferred.reject( "nclines not valid" );
+            } );
         } );
     }
 
     validateNclinesData ( continueWithEmptyComments ) {
+        this.origIdx = this.scope.currentNumber;
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
+            this.scope.currentNumber = i;
+            this.ncLineItem = this.getNCLine(i);
             if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.ncData.nclinesCls[i].closeMtsn ) ) {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -414,6 +422,24 @@ class ncClosureController extends NonconformanceController {
                     return false;
                 }
             }
+            let self = this;
+            this.validData = true;
+            this.focusId = "";
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.standardView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element('#warningMessNcClose').modal('show');
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.updateViews(self);
+                return false;
+            }
+            /* Custom Element validation ends */
         }
         //Total physical qty must be equal to nonconforming qty
         let physicalQty = 0;
@@ -424,6 +450,10 @@ class ncClosureController extends NonconformanceController {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
             return false;
+        }
+        if ( this.scope.currentNumber != this.origIdx ) {
+            this.scope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine(this.scope.currentNumber);
         }
         this.processToNextNcStatus();
     }
@@ -455,24 +485,26 @@ class ncClosureController extends NonconformanceController {
                 if ( message ) {
                     self.warningMessage = self.getVariMessage(message);
                     angular.element( '#warningMessNcClose' ).modal( 'show' );
+                    deferred.resolve([]);
                 } else {
-                    self.ncData.nclinesCls = data.ncLineClsList;
-                    super.ncDataWasSaved ();
-                    self.dataLoading = true;
-                    self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber);
-                    self.ncLineItem = self.getNCLine( self.scope.currentNumber );
-                    self.ncLineItem.lineQty = self.getLineQtyFromNclineD( self.ncLineItem.letterAndLine );
-                    self.domain.setNcData( self.ncData );
-                    self.updateWithNcRecord(self.ncData.ncRecord);
-                    if ( !self.processClick ) {
-                        self.checkFromState();
-                    }
-                    self.updateViews(self).then( () => {
-                        deferred.resolve();
+                    self.saveCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber).then(() => {
+                        self.ncData.nclinesCls = data.ncLineClsList;
+                        super.ncDataWasSaved();
+                        self.dataLoading = true;
+                        self.ncLineItem = self.getNCLine(self.scope.currentNumber);
+                        self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);
+                        self.domain.setNcData(self.ncData);
+                        self.updateWithNcRecord(self.ncData.ncRecord);
+                        if (!self.processClick) {
+                            self.checkFromState();
+                        }
+                        self.updateViews(self).then(() => {
+                            deferred.resolve([]);
+                        });
+                        setTimeout(function () {
+                            self.dataLoading = false;
+                        }, 250);
                     });
-                    setTimeout( function () {
-                        self.dataLoading = false;
-                    }, 250 );
                 }
             } );
         }
@@ -490,6 +522,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        let self = this;
         if ( this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase() ) {
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
             this.processToNextStatus();
@@ -501,7 +534,11 @@ class ncClosureController extends NonconformanceController {
             this.ncClosureService.getApprovalData( params )
                 .then( data => {
                     if ( data.message ) {
-                        this.warningMessage = data.message;
+                        if (self.vari[0][data.message]) {
+                            self.warningMessage = self.vari[0][data.message];
+                        } else {
+                            self.warningMessage = data.message;
+                        }
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.loginIdGridData = data.loginIdList;
@@ -997,7 +1034,7 @@ class ncClosureController extends NonconformanceController {
     getTraceGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getTraceGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -1025,7 +1062,7 @@ class ncClosureController extends NonconformanceController {
     getAssignGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getAssignGridColumns( this.vari[0] );
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };

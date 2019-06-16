@@ -1,4 +1,4 @@
-// LINT_TAG 95EA27B127E43F90DE739C499897CA1076134FA25413D5476CC646377DA1E31F
+// LINT_TAG 85651ED30E716E015AA565E89FB35F9D2988A5F7EE148AEDDE925FAD6A3FC1DB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,36 +8,36 @@ var parentScope = {};
 var lookupParams = {};
 var lrmc;
 
-class SkillValidationController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class SkillValidationController {
+    constructor ($stateParams, $state, $q, $scope, dataService) {
         this.name = 'skillValidation';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
 
-        this.skillValidationGridContainer = 'skillValidationGridContainer'
+        this.skillValidationGridContainer = 'skillValidationGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
     }
 
-    initialize(){
+    initialize() {
         this.skillValidationGridConfig = this.getSkillValidationListGridConfig();
         this.skillValidationGridData = [];
         this.resultsAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "G",
+            "isViewOnly":          true,
+            "moduleType":          "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         parentScope.setupAttachBars(this.resultsAttachSettings);
         this.overrideComments = null;
         this.supervisorPassword = "";
-        this.supervisorLoginId = "";
+        this.supervisorLoginId = this.userData.supervisor;
         this.errorMessageShow = false;
         this.supervisorAuthenticateSuccess = false;
         this.resultsAttachSettings.isViewOnly = true;
@@ -45,15 +45,15 @@ class SkillValidationController{
         this.checkSkill();
     }
 
-    getSkillValidationListGridConfig(){
+    getSkillValidationListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSkillValListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -61,86 +61,84 @@ class SkillValidationController{
             // getGridInstance( this.skillValidationGridContainer ).option( 'selection.mode', 'single' );
             // var dataGrid = getGridInstance(this.skillValidationGridContainer);
             // var keys = dataGrid.getSelectedRowKeys();
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+        };
         return gridConfig;
     }
 
-    getSkillValListGridColumns(lang){
+    getSkillValListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption": lang.SKILL_LEVEL
+                "caption":   lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption": lang.SKILL_DESCRIPTION
+                "caption":   lang.SKILL_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillCurrent',
-                "caption": lang.SKILL_CURRENT
+                "caption":   lang.SKILL_CURRENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'hasSkillObtained',
-                "caption": lang.OBTAINED
+                "caption":   lang.OBTAINED
             },
             {
                 "alignment": 'center',
                 "dataField": 'hasSkillExpired',
-                "caption": lang.EXPIRED
+                "caption":   lang.EXPIRED
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExpired',
-                "dataType": 'date',
-                "caption": lang.DATE_EXPIRED
+                "dataType":  'date',
+                "caption":   lang.DATE_EXPIRED
             }
         ];
         return columns;
     }
 
-    skillLevelValidationCancel(){
+    skillLevelValidationCancel() {
         parentScope.skillValidationDone(false);
     }
 
-    openSupervisorOverrideModal(){
+    openSupervisorOverrideModal() {
         angular.element("#supervisorOverride").modal("show");
     }
 
-    checkSkill(){
+    checkSkill() {
         this.skillValidationGridData = [];
         let params = {
-            value: lookupParams.value,
-            valueSn: lookupParams.valueSn,
-            valueType: lookupParams.valueType, 
-            businessUnit: this.userData.businessUnit
-        }
+            "value":        lookupParams.value,
+            "valueSn":      lookupParams.valueSn,
+            "valueType":    lookupParams.valueType,
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getSkillLevelValidation(params).then(data =>{
-            if(data.data.message){
-                this.warningMessage = data.data.message;
-            }
-            else{
+            if (data.data.message) {
+                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+            } else {
                 this.skillValidationGridData = data.data.skillList;
                 let lacksSkill = false;
-                for(let skill of this.skillValidationGridData) {
-                    if(skill.skillCurrent == 'No') {
+                for (let skill of this.skillValidationGridData) {
+                    if (skill.skillCurrent == 'No') {
                         lacksSkill = true;
                         break;
                     }
                 }
-                if(lacksSkill){
+                if (lacksSkill) {
                     angular.element("#skillLevelModal").modal("show");
                 } else {
                     parentScope.skillValidationDone(true);
                     angular.element("#skillLevelModal").modal("hide");
                 }
-                
             }
         });
     }
@@ -148,7 +146,7 @@ class SkillValidationController{
     validateSupervisor() {
         if (this.supervisorLoginId && this.supervisorPassword) {
             let params = {
-                "loginId": this.supervisorLoginId,
+                "loginId":  this.supervisorLoginId,
                 "password": this.supervisorPassword
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
@@ -173,25 +171,26 @@ class SkillValidationController{
         }
     }
 
-    performOverride(){
+    performOverride() {
         if (this.overrideComments) {
             parentScope.skillValidationDone(true, this.overrideComments, this.resultsAttachSettings.attachmentGrp, this.supervisorLoginId);
             angular.element("#supervisorOverride").modal("hide");
+            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            angular.element('#warningMessageSkillValidation').modal('show');
         } else {
             this.drawRedBorder = true;
             this.authenticateWarningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
             this.errorMessageShow = true;
         }
     }
-
 }
 
-export function checkSkillValidation(pageScope, params){
+export function checkSkillValidation(pageScope, params) {
     parentScope = pageScope;
     if (params) {
         lookupParams = params;
     } else {
-        lookupParams ={};
+        lookupParams = {};
     }
     lrmc.initialize();
 }

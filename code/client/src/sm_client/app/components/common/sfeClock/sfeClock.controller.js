@@ -1,9 +1,9 @@
-// LINT_TAG 9FE1E4BE475F8D1F399E5AAFDAE3A91F25E52DA425546C8F223AED19F4CF9DED
+// LINT_TAG E5211933706B34A69C10E55B9409E55A5B47E2386E413DD1F1670E7D8A8EED72
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openTwoPaneForm } from '../twoPaneForm/twoPaneForm.controller';
-import { openNonconformanceFindForm } from '../nonconformanceFindForm/nonconformanceFindForm.controller'
+import { openNonconformanceFindForm } from '../nonconformanceFindForm/nonconformanceFindForm.controller';
 
 var parentScope = {};
 var scthis;
@@ -33,10 +33,10 @@ class SFEClockController extends ComponentController {
     sfeClockOnModalCancel() {
         angular.element("#sfeClockOnModal").modal("hide");
         let val = {
-            "userId": this.userId,
-            "message": null,
+            "userId":    this.userId,
+            "message":   null,
             "clockedOn": false
-        }
+        };
         this.deferred.resolve(val);
     }
 
@@ -52,15 +52,15 @@ class SFEClockController extends ComponentController {
                     self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
                 } else {
-                    if(data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
+                    if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
                         this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus = data.data.clockedOnOperationStatus;
                     }
                     // resolve
                     let val = {
-                        "userId": this.userId,
-                        "message": null,
+                        "userId":    this.userId,
+                        "message":   null,
                         "clockedOn": true
-                    }
+                    };
                     this.deferred.resolve(val);
                 }
             });
@@ -71,12 +71,12 @@ class SFEClockController extends ComponentController {
         $log.info("extendChecks");
         let currentOp = this.sfeDomain.currentOperationInfo;
         let params = {
-            "workOrder": this.sfeDomain.selectedWorkOrderData.workOrder,
+            "workOrder":    this.sfeDomain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "operation": currentOp.woOperationStepRecord.operationCode,
-            "stepOrder": currentOp.woOperationStepRecord.stepOrder,
+            "operation":    currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
-            "controlMfg": currentOp.operation.opControlManufacturing
+            "controlMfg":   currentOp.operation.opControlManufacturing
         };
         var self = this;
         this.dataService.getGSerialAssignRecords(params).then(data => {
@@ -90,25 +90,25 @@ class SFEClockController extends ComponentController {
                     self.assigned = [];
                     self.unassigned = data.data.gSerialUnassigned;
                     //if only one unassigned serial number then don't open serial number selection(openTwoPaneForm)
-                    if(self.unassigned.length > 1){
+                    if (self.unassigned.length > 1) {
                         let minLeft = 0;
                         let minRight = 1;
                         let lrparams = {
-                            "title": self.vari[0].Allocated_SN_FROM_WO,
+                            "title":        self.vari[0].ALLOCATED_SN_FROM_WO,
                             "itemOneTitle": self.vari[0].PART_NUMBER,
-                            "itemOne": self.sfeDomain.selectedWorkOrderData.partNumber,
+                            "itemOne":      self.sfeDomain.selectedWorkOrderData.partNumber,
                             "itemTwoTitle": self.vari[0].WORK_ORDER,
-                            "itemTwo": self.sfeDomain.selectedWorkOrderData.workOrder,
-                            "leftTitle": self.vari[0].UNASSIGNED,
-                            "leftItems": self.unassigned,
-                            "rightTitle": self.vari[0].ASSIGNED,
-                            "rightItems": self.assigned,
-                            "minLeft": minLeft,
-                            "minRight": minRight                       
+                            "itemTwo":      self.sfeDomain.selectedWorkOrderData.workOrder,
+                            "leftTitle":    self.vari[0].UNASSIGNED,
+                            "leftItems":    self.unassigned,
+                            "rightTitle":   self.vari[0].ASSIGNED,
+                            "rightItems":   self.assigned,
+                            "minLeft":      minLeft,
+                            "minRight":     minRight
                         };
                         openTwoPaneForm(self, lrparams);
                         angular.element("#twoPaneForm").modal("show");
-                    }else{
+                    } else {
                         self.assigned = self.unassigned;
                         self.clockOnValidateSerialNumbers();
                     }
@@ -137,11 +137,11 @@ class SFEClockController extends ComponentController {
         $log.info("clockOnValidateSerialNumbers");
         let currentOp = this.sfeDomain.currentOperationInfo;
         var params = {
-            "workOrder": this.sfeDomain.selectedWorkOrderData.workOrder,
-            "businessUnit": this.userData.businessUnit,
-            "operation": currentOp.woOperationStepRecord.operationCode,
-            "stepOrder": currentOp.woOperationStepRecord.stepOrder,
-            "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
+            "workOrder":     this.sfeDomain.selectedWorkOrderData.workOrder,
+            "businessUnit":  this.userData.businessUnit,
+            "operation":     currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
+            "subStepOrder":  currentOp.woOperationStepRecord.stepOrderSub,
             "serialNumbers": this.assigned,
         };
         let nextIdx = 1 + this.sfeDomain.opGridResults.indexOf(currentOp.woOperationStepRecord);
@@ -165,8 +165,7 @@ class SFEClockController extends ComponentController {
                     self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
                     self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
-                }
-                else {
+                } else {
                     if (self.sfeDomain.currentOperationInfo.operation.warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
                         self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
                         self.ynBranch = 'WarnClockOn';
@@ -215,19 +214,19 @@ class SFEClockController extends ComponentController {
 
     newClockRec() {
         let sfeClock = {
-            "clockSn": 0,
-            "loginid": this.userId,
-            "workOrder": this.sfeDomain.selectedWorkOrderData.workOrder,
-            "operationCode": this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "transactType": "I",
-            "stepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-            "stepOrderSub": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
-            "workCenter": this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter,
+            "clockSn":        0,
+            "loginid":        this.userId,
+            "workOrder":      this.sfeDomain.selectedWorkOrderData.workOrder,
+            "operationCode":  this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "transactType":   "I",
+            "stepOrder":      this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+            "stepOrderSub":   this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
+            "workCenter":     this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter,
             "clockInOutTime": null,
-            "businessUnit": this.userData.businessUnit,
-            "laborType": this.laborType,
+            "businessUnit":   this.userData.businessUnit,
+            "laborType":      this.laborType,
             "rejectDocument": this.ncNumber,
-            "deptNum": this.sfeDomain.currentOperationInfo.woOperationStepRecord.deptCode
+            "deptNum":        this.sfeDomain.currentOperationInfo.woOperationStepRecord.deptCode
         };
         return sfeClock;
     }
@@ -238,24 +237,23 @@ class SFEClockController extends ComponentController {
             let sfeClock = this.newClockRec();
 
             let gWorkOrderStep = {
-                "workOrder": this.sfeDomain.selectedWorkOrderData.workOrder,
+                "workOrder":       this.sfeDomain.selectedWorkOrderData.workOrder,
                 "operationStatus": this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus,
                 "whoModifiedStep": this.userId,
-                "stepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                "stepOrderSub": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
-                "businessUnit": this.userData.businessUnit,
-                "routeRev": this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
-                "mfgQty": null,
-                "partNumber": this.sfeDomain.selectedWorkOrderData.partNumber
+                "stepOrder":       this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                "stepOrderSub":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
+                "businessUnit":    this.userData.businessUnit,
+                "routeRev":        this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+                "mfgQty":          null,
+                "partNumber":      this.sfeDomain.selectedWorkOrderData.partNumber
             };
 
             let params = {
-                "sfeClock": sfeClock,
+                "sfeClock":       sfeClock,
                 "gWorkOrderStep": gWorkOrderStep
             };
 
             return this.dataService.saveClockOnClockOffData(params);
-
         }
     }
 
@@ -268,7 +266,7 @@ class SFEClockController extends ComponentController {
         crec.clockInOutTime = null;
         crec.sfeClockPk = 0;
         let params = {
-            "sfeClock": crec,
+            "sfeClock":       crec,
             "gWorkOrderStep": null
         };
         return this.dataService.saveClockOnClockOffData(params);
@@ -277,11 +275,15 @@ class SFEClockController extends ComponentController {
     sfeClockYesNoNo() {
         angular.element("#sfeClockYesNoModal").modal("hide");
         let val = {
-            "userId": this.userId,
-            "message": this.warningMessage,
+            "userId":    this.userId,
+            "message":   this.warningMessage,
             "clockedIn": false
+        };
+        if ('WarnClockOn' == this.ynBranch) {
+            angular.element("#sfeClockOnModal").modal("hide");
         }
-        switch (this.ynBranch) {
+        this.deferred.resolve(val);
+        /*switch (this.ynBranch) {
             case 'WarnClockOn':
                 angular.element("#sfeClockOnModal").modal("hide");
             case 'WarnClockOff':
@@ -289,7 +291,7 @@ class SFEClockController extends ComponentController {
             default:
                 this.deferred.resolve(val);
                 break;
-        }
+        }*/
     }
 
     sfeClockYesNoYes() {
@@ -308,10 +310,10 @@ class SFEClockController extends ComponentController {
                         angular.element('#sfeClockWarning').modal('show');
                     } else {
                         let val = {
-                            "userId": this.userId,
-                            "message": "",
+                            "userId":     this.userId,
+                            "message":    "",
                             "clockedOff": true
-                        }
+                        };
                         this.deferred.resolve(val);
                     }
                 });
@@ -328,7 +330,7 @@ class SFEClockController extends ComponentController {
                 });
                 break;
             default:
-                $log.info("default on sfeClockYesNoYes switch, should never get here...")
+                $log.info("default on sfeClockYesNoYes switch, should never get here...");
                 break;
         }
     }
@@ -347,10 +349,10 @@ class SFEClockController extends ComponentController {
             if (this.clockState && this.clockState.transactType == 'I') {
                 if (this.checkMatchStep()) {
                     let val = {
-                        "userId": this.userId,
-                        "message": null,
+                        "userId":    this.userId,
+                        "message":   null,
                         "clockedOn": false
-                    }
+                    };
                     this.deferred.resolve(val);
                 } else {
                     // do you want to clock off?
@@ -373,10 +375,10 @@ class SFEClockController extends ComponentController {
             } else {
                 // no need to clock off...
                 let val = {
-                    "userId": this.userId,
-                    "message": null,
+                    "userId":     this.userId,
+                    "message":    null,
                     "clockedOff": false
-                }
+                };
                 this.deferred.resolve(val);
             }
         }
@@ -386,7 +388,7 @@ class SFEClockController extends ComponentController {
         angular.element('#sfeClockWarning').modal('hide');
         if (this.failOnWarn) {
             let val = {
-                "userId": this.userId,
+                "userId":  this.userId,
                 "message": this.warningMessage
             };
             if (this.onFlag) {
@@ -425,7 +427,6 @@ class SFEClockController extends ComponentController {
         } else {
             this.checkState();
         }
-
     }
 
     setSfeDomain(domain) {
@@ -441,7 +442,7 @@ class SFEClockController extends ComponentController {
         openNonconformanceFindForm(this);
     }
 
-    nonconformanceFindFormGridClickOK(rowData){
+    nonconformanceFindFormGridClickOK(rowData) {
         angular.element('#nonconformanceQuery').modal('hide');
         this.ncNumber = rowData.ncnumber;
     }
@@ -451,10 +452,10 @@ class SFEClockController extends ComponentController {
         this.deferred = this.$q.defer();
         if (this.userData.businessUnitObj.activateTimeCharging != "T") {
             let val = {
-                "userId": this.userId,
-                "message": null,
+                "userId":    this.userId,
+                "message":   null,
                 "clockedOn": false
-            }
+            };
             this.deferred.resolve(val);
         } else if (!this.sfeDomain) {
             let t = this.vari[0].PROGRAM_ERROR;
@@ -474,10 +475,10 @@ class SFEClockController extends ComponentController {
         if (this.userData.businessUnitObj.activateTimeCharging != "T") {
             this.deferred = this.$q.defer();
             let val = {
-                "userId": this.userId,
-                "message": null,
+                "userId":     this.userId,
+                "message":    null,
                 "clockedOff": false
-            }
+            };
             this.deferred.resolve(val);
         } else {
             this.deferred = this.$q.defer();
@@ -508,5 +509,4 @@ export function runClockOff(userId, domain, pageScope) {
 }
 
 export default SFEClockController;
-
 

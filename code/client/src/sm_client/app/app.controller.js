@@ -1,4 +1,4 @@
-// LINT_TAG ABF124A8C085A5474EC9D7B2379E5B37F305C399E088E36199156CF105586E51
+// LINT_TAG 8005FC751F504543983F057CD74B42CFC99D406A5C0DD1047B0896347ED9208D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3123,21 +3123,20 @@ class AppController extends ComponentController {
                                         "url":        "app.recordtoolusage", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
-                                    /* {
-                                        "isVisible": this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                        "name": lang.TRANSACTION_OUT,
-                                        "url": "app.gttransaction.gttransactiontransferout",// app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
-                                                || this.userCanEditPageForGt('GTfrmCheckInEmp233')
-                                                || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
-                                                || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
-                                        "name": lang.TRANSACTION_IN,
-                                        "url": "app.gtcheckintransaction",
-                                    },
-                                    */
+                                    // {
+                                    //     "isVisible": true, //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
+                                    //     "name":      lang.TRANSACTION_OUT,
+                                    //     "url":       "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                    //     // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                                    // },
+                                    // {
+                                    //     "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
+                                    //             || this.userCanEditPageForGt('GTfrmCheckInEmp233')
+                                    //             || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
+                                    //             || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
+                                    //     "name": lang.TRANSACTION_IN,
+                                    //     "url":  "app.gtcheckintransaction",
+                                    // },
                                     {
                                         "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name":       lang.ASSET_TRANSACTION,
@@ -3684,12 +3683,12 @@ class AppController extends ComponentController {
                                         "url":        "app.auditprocess.auditlist",
                                         "accessType": (this.userData.menuAccessMap.AMfrmAMAudit384 ? this.userData.menuAccessMap.AMfrmAMAudit384.accessType : "N")
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
-                                        "name":       lang.AUDIT_SCHEDULING,
-                                        "url":        "app.auditscheduling.auditschedulinglist",
-                                        "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
-                                    }
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('AMfrmAmAuditMaint384'),
+                                    //     "name":       lang.AUDIT_SCHEDULING,
+                                    //     "url":        "app.auditscheduling.auditschedulinglist",
+                                    //     "accessType": (this.userData.menuAccessMap.AMfrmAmAuditMaint384 ? this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType : "N")
+                                    // }
                                 ]
                             }
                         ]
@@ -3978,10 +3977,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmProject953 ? this.userData.menuAccessMap.MDfrmProject953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmStandardText953'),
+                                        "isVisible":  this.userCanViewPage('MDfrmRepairOrders953'),
                                         "name":       lang.REPAIR_ORDER,
                                         "url":        "app.codemaintenance.repairorder.repairorderquery",
-                                        "accessType": this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmRepairOrders953 ? this.userData.menuAccessMap.MDfrmRepairOrders953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmStandardText953'),
@@ -4244,6 +4243,7 @@ class AppController extends ComponentController {
                 this.$state.go('error', { "data": data.data.message });
             } else {
                 this.userData.gtData.gtPwadmin = data.data.gtPwadmin;
+                this.dataService.getUser().setUserData(this.userData);
             }
         });
     }

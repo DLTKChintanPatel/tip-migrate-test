@@ -1,4 +1,4 @@
-// LINT_TAG AF599DA779FE0581AC892095B816D7820DDF3953BBF631C0F05595FAF5B9AC8A
+// LINT_TAG F6E642624D6072B519FAD11AE3FA227CB76DC8B6188D6F0E23CEDB2176B39206
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -15,7 +15,7 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartfindForm.controller';
+import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openPartCriticalityFindForm } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openFracasIdentifierFindForm } from '../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
 import GridController from '../../grid/grid.controller';

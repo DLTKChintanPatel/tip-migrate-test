@@ -123,6 +123,7 @@ class ConditionFormatController extends ComponentController {
                 "caption":   'Revised By'
             },
             {
+                "dataType": 'date',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   'Date Reviesed'
@@ -146,6 +147,8 @@ class ConditionFormatController extends ComponentController {
                     .findIndex(login => login.loginId === item.loginId) > -1;
 
                 if (!available) {
+                    item.revisedBy = this.userData.loginId;
+                    item.dateRevised = new Date();
                     this.emailRecipientList.push(item);
                     this.cancelDisable = false;
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG BB6D67F7A2C093ECA8307E5EAA602DD8998EA7540CACE1E6219B206493B2C7EB
+// LINT_TAG C02F2912F0483AA2A0F829567B89CF356422365F4AF64856AA7517AD04A38EC8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -148,9 +148,12 @@ class WOOpStepRelController extends MasterDataController {
             "text":                   "",
             "textEdited":             false
         };
-        this.opStepListGridData.push(params);
-        this.selectedStepIndex = this.opStepListGridData.length - 1;
-        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
+        if (this.selectedStepIndex > this.opStepListGridData.length) {
+            this.selectedStepIndex = this.opStepListGridData.length;
+        }
+        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
+        this.selectedStep = params;
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);

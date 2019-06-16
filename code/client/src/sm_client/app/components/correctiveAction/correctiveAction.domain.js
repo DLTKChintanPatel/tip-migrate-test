@@ -1,4 +1,4 @@
-// LINT_TAG 4DB3C4E5232234CF319C5CA1A444693939E43CDDC49D99FC03B7A1020290CCE4
+// LINT_TAG 451611566A8B61FFEA65F9FDB5ABC23D2EDB4DADA9A1D76B80F3A75F346D08D4
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class CorrectiveActionDomain {
         //this.setCAList({});
         //this.setDomainData({});
         this.isStateFromCaUIConfig = false;
+        this.caData = {};
         this.clearMemoText();
     }
 

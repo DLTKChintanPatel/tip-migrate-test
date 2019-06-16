@@ -430,7 +430,7 @@
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
                     <input type="text" class="" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">Add</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -440,7 +440,7 @@
             </div>
         </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.domain.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -544,7 +544,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].Allocated_SN_FROM_WO}}</h5>
+                <h5 class="modal-title">{{vm.vari[0].ALLOCATED_SN_FROM_WO}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -561,7 +561,7 @@
                     <div class="col-sm-5">
                         <label>{{vm.vari[0].UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                            <option ng-repeat="options in vm.serialNumbers" value="{{options}}">{{options}}</option>
+                            <option ng-repeat="options in vm.serialNumbers" value="{{options}}" ng-class="{ 'red-bg' : vm.scrapStatusBySerial[options] }" ng-disabled="vm.scrapStatusBySerial[options]">{{options}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -590,6 +590,9 @@
                     <div style="padding-top:10px; margin-left:auto;margin-right:auto ;display:block;width:40%">
                         <label>Serial Number</label><input id="inputAssignedSerial" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" class="form-control input-sm" type="text" />
                     </div>
+                </div>
+                <div class="red-color" ng-if="vm.hasDestroyedSerial">
+                    <label>{{vm.vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
             </div>
             <div class="modal-footer">
@@ -771,7 +774,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.openNCSNProceed()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickSubmitSN(true)">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

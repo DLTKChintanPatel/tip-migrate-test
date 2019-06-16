@@ -1,4 +1,4 @@
-// LINT_TAG 9A56F509AF5F4D49CE91F9C930D347838D73476FC743AF04C0A5A5F087F88514
+// LINT_TAG C736624A982B5E111E1F153F82DEAEE225130BC46973721404BFA39BF9B59918
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -63,8 +63,13 @@ class CaClosureController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'CA_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
+            if (opt && opt.assignTo) {
+                console.log("child", opt.assignTo);
+                self.process(opt.assignTo);
+            } else {
+                self.process();
+            }
         } );
 
         var displayAdminPane = false;
@@ -355,6 +360,8 @@ class CaClosureController extends CorrectiveActionController {
                         angular.element( '#warningMessCaClo' ).modal( 'show' );
                     } else {
                         this.caData.caClosure = data.calineClsList;
+                        this.domain.setIsCaCreating(false);
+                        this.domain.setIsCaUpdating(false);
                     }
                 } );
         }
@@ -496,6 +503,9 @@ class CaClosureController extends CorrectiveActionController {
 
     setIsStatusViewOnly ( disabled ) {
         this.isCaViewOnly = disabled;
+        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl !== "T") {
+            disabled = true;
+        }
         this.domain.setProcessEnabled( !disabled );
     }
 
@@ -517,24 +527,47 @@ class CaClosureController extends CorrectiveActionController {
         }
     }
 
-    process () {
-        if ( this.validateCaLines() ) {
-            let self = this;
-            this.saveData().then( () =>{
-                self.processToCLS();
-            } );
-        }
+    process (reassignTo) {
+        let self = this;
+        self.saveData().then( () =>{
+            let promise1 = self.loadCustomElementsDataForValidation(self.caData.caClosure);
+            Promise.all( [ promise1 ] ).then( () => {
+                if ( self.validateCaLines() ) {
+                    self.processToCLS(reassignTo);
+                }
+            });
+        } );
     }
 
     validateCaLines () {
         this.warningMessage = '';
+        let self = this;
         for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
             if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
             }
+            this.validData = true;
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.caClosure[i].caLetter);
+            });
+            this.teamRecognitionView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.caClosure[i].caLetter);
+            });
+            if (!this.validData) {
+                //TODO - Navigate to letter where error is occurred
+                // this.loadCustomElementsData(this.caLineItem.caLetter);
+                // this.checkModifyNcline();
+                // this.checkViewUpdate();
+            }
+            /* Custom Element validation ends */
         }
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaClo' ).modal( 'show' );
+            self.cascope.$apply(function () {
+                self.warningMessage = self.warningMessage + "";
+            });
             return false;
         }
         return true;
@@ -545,27 +578,35 @@ class CaClosureController extends CorrectiveActionController {
         this.lookUpUIElementById.teamRecognized.isRequired = this.caType.typeStyle === 'T' ? true : false;
     }
 
-    processToCLS () {
+    processToCLS (reassignTo) {
         let params = {
             "nextState":    'CLS',
             "currentState": this.caRecord.caStatus,
             "casn":         this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId":      this.userData.loginId,
+            "reassignTo":   reassignTo,
         };
         this.processCa( params ).then( data => {
             let message = data.message;
             if ( message ) {
-                if ( message.indexOf( "exception" ) >= 0 ) {
+                if (message === "ASSIGN_LOGIN") {
+                    this.parentScope.forceLoginIdOpen(data.loginIdList);
+                } else if ( message.indexOf( "exception" ) >= 0 ) {
                     this.warningMessage = message;
+                    angular.element( '#warningMessCaClo' ).modal( 'show' );
                 } else {
                     this.warningMessage = this.vari[0][message];
+                    angular.element( '#warningMessCaClo' ).modal( 'show' );
                 }
-                angular.element( '#warningMessCaClo' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caRecord = data.caRecord;
                 this.setScreenViewOnly();
+                this.domain.setIsCaCreating(false);
+                this.domain.setIsCaUpdating(false);
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
                 if (this.domain.getCaReturnState()) {
                     super.returnToParent();
@@ -794,6 +835,11 @@ class CaClosureController extends CorrectiveActionController {
                 break;
         }
         return doLogout;
+    }
+
+    dataModified () {
+        this.userAcceptedClientWarnings = false;
+        this.domain.setIsCaUpdating( true );
     }
 
     openZoomMemoForm ( element ) {

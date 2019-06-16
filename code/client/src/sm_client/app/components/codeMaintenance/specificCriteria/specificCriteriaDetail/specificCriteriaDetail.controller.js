@@ -1,4 +1,4 @@
-// LINT_TAG B1C06D4D7DD286249A3D0932C33381C2D74C4A578B46DA3D717958707B75512D
+// LINT_TAG E0B4A4AC4527870D6B656E0101234D49E60A0578825ABDB8C9498A0A106DCD7B
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -527,7 +527,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     default:
                         break;
                 }
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             }
             case "Z14":
@@ -536,6 +535,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 tarr = this.levelList.filter( item => item.planCode == pcode );
                 this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
                 break;
+        }
+        if (this.critRecord.inspectionLevel) {
+            this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
         }
     }
 
@@ -827,6 +829,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.getAqlSampleListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
+        }
+        if (this.critRecord.inspectionLevel) {
+            this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
         }
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );

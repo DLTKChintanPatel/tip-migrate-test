@@ -1,4 +1,4 @@
-// LINT_TAG ABDB4206BD55D2F63DE29E7BB25EA32CF0AEE330D8BD977413D7AF8158E69BD1
+// LINT_TAG 95F83318B95126296CEE28813490583A3C4C0F5B994C4856623761CADB20743F
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -256,7 +256,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !this.domain.screenIsViewOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -390,6 +390,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                         this.warningMessage = result.data.message;
                         angular.element('#projectToProgramRelWarningModal').modal('show');
                     }
+                    this.setParamOnError();
                 } else {
                     if (this.multiSelectProgramFindForm) {
                         this.relationDataEdited = false;

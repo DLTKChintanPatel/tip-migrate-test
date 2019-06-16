@@ -344,13 +344,13 @@
                         </div>
                         <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.drawingNumValidate == 'D'">
                             <label >{{vm.vari[0].DRAWING_NUMBER}}</label><span ng-show="vm.typeCode.forceDrawingNum == 'T'" class="required">*</span>
-                            <input id="ncDrawNum" type="text" class="form-control input-sm" ng-model="vm.newNc.ncDrawNum" ng-class="[{'required-field': vm.redBorder['ncDrawNum']}]" ng-change="vm.setChanged()"/>
+                            <input id="ncDrawNum" type="text" maxlength="30" class="form-control input-sm" ng-model="vm.newNc.ncDrawNum" ng-class="[{'required-field': vm.redBorder['ncDrawNum']}]" ng-change="vm.setChanged()"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.drawingRevValidate == 'D'">
                             <label >{{vm.vari[0].DRAWING_REVISION}}</label><span ng-show="vm.typeCode.forceDrawingRev == 'T'" class="required">*</span>
-                            <input id="ncDrawRev" type="text" class="form-control input-sm" ng-model="vm.newNc.ncDrawRev" ng-class="[{'required-field': vm.redBorder['ncDrawRev']}]" ng-change="vm.setChanged()"/>
+                            <input id="ncDrawRev" type="text" maxlength="10" class="form-control input-sm" ng-model="vm.newNc.ncDrawRev" ng-class="[{'required-field': vm.redBorder['ncDrawRev']}]" ng-change="vm.setChanged()"/>
                         </div>
                         <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.programValidate == 'D'">
                             <label >{{vm.vari[0].PROGRAM_CODE}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG CEEBBA0948D9080358E0E2ACB1FFF51E19FFE969AAA595EC9D5D3E8BB5F0EAC7
+// LINT_TAG B7828D3EC7B226E0FE00D8A7DFD1AD99565DA9908C2F1D2108AA61B14829575
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -67,7 +67,10 @@ class ReassigneeFindFormController {
 
     findAssigneeModalClickCancel() {
         angular.element('#findAssigneeModel').modal('hide');
-        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") || (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") || (fromModuleScreen == "LOGIN_ID")) {
+        if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
+            (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
+            (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR")) {
             angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
@@ -423,7 +426,7 @@ class ReassigneeFindFormController {
             switch (fromModuleScreen) {
                 case "NC_APPROVALS":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
-                        parentScope.createNCApprovalGroup(this.newWhoResp);
+                        parentScope.createNCApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
                     break;
                 case "CH_APPROVALS":
@@ -431,11 +434,23 @@ class ReassigneeFindFormController {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
                     break;
+                case "CA_APPROVALS":
+                    if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
+                        parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
+                    }
+                    break;
                 default:
                     this.reassign();
                     break;
             }
         }
+    }
+
+    approvalIdsCancelClick() {
+        //added in cancel incase user does not see login id they want to assign to
+        angular.element('#approvalIds').modal('hide');
+        angular.element('#findAssigneeModel').modal('show');
+        angular.element('#approvalGroupQueryTab').trigger('click');
     }
 
     commentTextChanged() {
@@ -507,9 +522,17 @@ class ReassigneeFindFormController {
                     parentScope.approvalGroupFindFormGridClickOK(selectedRows);
                 } else if (parentScope.isCreateApprovalGroup) {
                     if (fromModuleScreen == "CA_APPROVALS") {
-                        parentScope.createCAApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createCAApprovalGroup(this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "NC_APPROVALS") {
-                        parentScope.createNCApprovalGroup(this.newWhoResp);
+                        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+                            this.getAppIds();
+                        } else {
+                            parentScope.createNCApprovalGroup(this.newWhoResp);
+                        }
                     } else if (fromModuleScreen == "CH_APPROVALS") {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
@@ -527,7 +550,7 @@ class ReassigneeFindFormController {
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     }
-                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID") {
+                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR") {
                     angular.element('#findAssigneeModel').modal('hide');
                     parentScope.approvalGroupClickOk(this.newWhoResp);
                 } else if (fromModuleScreen == "APPROVAL_FIND_FORM") {
@@ -713,6 +736,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
             break;
         case "CH_APPROVALS":
             funcModule = "CH";
+            break;
+        case "CA_APPROVALS":
+            funcModule = "CA";
             break;
         default:
             funcModule = fromModule;

@@ -1,4 +1,4 @@
-// LINT_TAG BB82D01B9812E45344F1D752F4AA0D36E1DA9F4E6DE46B30F2B5986E2BA33F1A
+// LINT_TAG ED84F0FC39E460A961DE14312BB2A58F1AF6A86537A18EAE34449CA63C75AA5B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -29,21 +29,23 @@ import ReceiverFindForm from '../../../../common/receiverFindForm/receiverFindFo
 import PoNumberFindForm from '../../../../common/poNumberFindForm/poNumberFindForm';
 import LinkedNcCreationPrompt from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import DataSegmentFindForm from '../../../../common/dataSegmentFindForm/dataSegmentFindForm';
+import fracasIdentifierFindForm from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm';
 
+// eslint-disable-next-line no-sparse-arrays
 let dmParentDocument = angular.module('dmparentdocument', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     ,FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name,
-     AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, DataSegmentFindForm.name, LinkedNcCreationPrompt.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform', 'adminuidrawer', 'tipqauicomponent', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',,
+    FactoryFindForm.name, DepartmentFindForm.name, loginidfindform.name, opendmcategoryFindForm.name, openkeywordFindForm.name, ProductGroupFindForm.name, ProductSubGroupFindForm.name, LocationFindForm.name,
+    AuditFindForm.name, ReceiverFindForm.name, PoNumberFindForm.name, DataSegmentFindForm.name, LinkedNcCreationPrompt.name, fracasIdentifierFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {
-                url: '/dmparentdocument',
-                template: '<dmparentdocument></dmparentdocument>'
+                "url":      '/dmparentdocument',
+                "template": '<dmparentdocument></dmparentdocument>'
             });
     })
-.directive('dmparentdocument', dmParentDocumentComponent)
-.factory('dmParentDocumentService', dmParentDocumentService.factory);
+    .directive('dmparentdocument', dmParentDocumentComponent)
+    .factory('dmParentDocumentService', dmParentDocumentService.factory);
 
 export default dmParentDocument;

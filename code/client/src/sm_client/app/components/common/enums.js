@@ -1,4 +1,4 @@
-// LINT_TAG D17D53E1CFE75AB27D038D6C45F57C4CE15C4900A449444A8C339A370FB0DF34
+// LINT_TAG E530395932D91C1AEADC14569DACC61FF668243535A9783D4690752481340351
 'use strict';
 
 class Enums {
@@ -142,6 +142,8 @@ class Enums {
 
         this.GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer';
         this.GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList';
+        this.TEST_STATION_AUDIT_TRAIL_CONTAINER = 'testStationAuditTrailGridContainer';
+        this.TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName';
 
         this.GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer';
         this.GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList';
@@ -1001,6 +1003,8 @@ class Enums {
         this.GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer";
         this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
         this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
+        this.GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtOutByEmployeeTreeListContainer";
+
         this.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer";
         this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer";
         this.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteWorkInstructionGridContainer";
@@ -1114,7 +1118,13 @@ class Enums {
 
         this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
         this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
+        this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
 
+        // Repair Order constants
+        this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
+        this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
+        this.REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = 'repairOrderWorkOrdersListGridContainer';
+        this.REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = 'repairOrderWorkOrdersListGenericName';
         //PLANNING TYPE
         this.PLANNING_TYPE_GRID_CONTAINER = "planningTypeGridContainer";
         this.PLANNING_TYPE_GRID_GENERIC_NAME = "planningTypeGridGenericName";

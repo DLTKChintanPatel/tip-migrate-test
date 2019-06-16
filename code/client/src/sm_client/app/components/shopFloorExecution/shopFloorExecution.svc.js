@@ -1,4 +1,4 @@
-// LINT_TAG 4D041B3431B637E347364FF84007B870B9AD2F04F3F2FBBE61F0BBFD171E7E50
+// LINT_TAG CA4A296A750F21262C791183E93B4B3BC803072E3CF6F0AA75141626C1B7297B
 'use strict';
 import $log from 'hlog';
 
@@ -141,6 +141,21 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'workOrderQty',
                 "caption":   lang.TOTAL_QTY
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reqToolUsage',
+                "caption":            lang.REQUIRE_TOOL_NUMBER_ENTRY,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reqToolUsage == 'T' || data.reqToolUsage == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minToolsRequired',
+                "caption":   lang.MINIMUM_NUMBER_OF_TOOL_REQUIRED,
             },
             {
                 "alignment": 'center',

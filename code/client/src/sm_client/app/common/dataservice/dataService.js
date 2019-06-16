@@ -1,4 +1,4 @@
-// LINT_TAG 9FFD5D7685BFEB03E639B630B5AA63E97AA1FA13BB1421A53C88F878343611CB
+// LINT_TAG 4B134E5B5468685B5F7F957D72E559A36E7A133B0B4A47BEE607260CD6B38454
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4254,6 +4254,14 @@ class DataService {
         return this.doPut('am/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForDM(params) {
+        return this.doPut('dm/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForDM(params) {
+        return this.doPut('dm/dataCapture/saveData', params);
+    }
+
     getSavedCustomElementDataForCa(params) {
         return this.doPut('ca/dataCapture/getSavedData', params);
     }
@@ -4878,6 +4886,18 @@ class DataService {
         return this.doPut('gd/deleteGdProjectToLogin', params);
     }
 
+    getProgramToLoginRelList(params) {
+        return this.doPut('cm/getProgramToLogin', params);
+    }
+
+    saveUpdateProgramToLoginRelList(params) {
+        return this.doPut('cm/saveorUpdateProgramToLoginRelation', params);
+    }
+
+    deleteGtProgramToLoginRel(params) {
+        return this.doPut('cm/deleteGtProgramToLoginRel', params);
+    }
+
     saveUpdateProcessCode(params) {
         return this.doPut('cm/updateSaveProcessCode', params);
     }
@@ -5251,6 +5271,10 @@ class DataService {
 
     getRepairOrderList(params) {
         return this.doPut("cm/getRepairOrderList", params);
+    }
+
+    getWorkOrderRepairNumList(params) {
+        return this.doPut("cm/getWorkOrderRepairNumList", params);
     }
 
     getRiCriteriaList(params) {
@@ -6078,6 +6102,10 @@ class DataService {
 
     saveAndUpdateGtTstStation(params) {
         return this.doPut('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    getTestStationAuditTrail(params) {
+        return this.doPut('gt/getTestStationAuditTrail', params);
     }
 
     saveAndUpdareGtStdUsed(params) {
@@ -6926,6 +6954,10 @@ class DataService {
         return this.doPut('tm/updatePersonnelToSkillFromWhenChangingLoginId', params);
     }
 
+    getTmPmHistoryList(params) {
+        return this.doPut("tm/getTmPersonnelMasterHistory", params);
+    }
+
     validateDocumentAttachment(params) {
         return this.doPut('dm/validateFiles', params);
     }
@@ -7624,6 +7656,26 @@ class DataService {
 
     getManufacturingPlanForDashboard(params) {
         return this.doPut("gd/getManufacturingPlanForDashBoard", params);
+    }
+
+    saveAgentsInfo(params) {
+        return this.doPut("interface/saveAgentsInfo", params);
+    }
+
+    changeAgentStatus(params) {
+        return this.doPut("interface/changeAgentStatus", params);
+    }
+
+    updateHostOrganizationForAgents(params) {
+        return this.doPut("interface/updateHostOrganizationForAgents", params);
+    }
+
+    uploadIpCriteria(params) {
+        return this.doPut("ip/uploadIpCriteria", params);
+    }
+
+    uploadIpInspection(params) {
+        return this.doPut("ip/uploadIpInspection", params);
     }
 
     static factory($q, $http, restService) {

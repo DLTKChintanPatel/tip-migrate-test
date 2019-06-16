@@ -1,4 +1,4 @@
-// LINT_TAG 622C370807370DA7AC77226682E4F8103A581599F4E7DFF5DC1D5028D9212F86
+// LINT_TAG 1BB38AC5F19BDF11898FFBDDF736D1FDB8FBFEB9AF307C979C1D9D017F64FF87
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -31,8 +31,8 @@ import  ReceiverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import  PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
 
 let dmProcess = angular.module('dmProcess', [
-    'ui.router','dx','ngSanitize','app.common',
-    'grid','infodrilldownform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common',
+    'grid',
     'infodrilldownform',
     'loginidfindform',
     dmList.name,
@@ -57,12 +57,12 @@ let dmProcess = angular.module('dmProcess', [
 
         $stateProvider
             .state('app.documentmanagement.dmprocess', {
-                url: '/dmprocess',
-                template: '<dmprocess></dmprocess>'
+                "url":      '/dmprocess',
+                "template": '<dmprocess></dmprocess>'
             });
     })
-.directive('dmprocess', dmProcessComponent)
-.factory( 'dmprocessdomain', dmProcessDomain.factory )
-.factory('dmProcessService', dmProcessService.factory);
+    .directive('dmprocess', dmProcessComponent)
+    .factory( 'dmprocessdomain', dmProcessDomain.factory )
+    .factory('dmProcessService', dmProcessService.factory);
 
 export default dmProcess;

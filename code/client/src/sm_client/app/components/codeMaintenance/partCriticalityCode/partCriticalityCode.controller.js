@@ -1,4 +1,4 @@
-// LINT_TAG 99223B7DE0F57F0A633648932EE401A53E95BD1C6E5BA68C46A53C320417D825
+// LINT_TAG 3866E3CC1B1999612E8680B8CBB09765F382683327345E5629FA2A25742E97F4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -15,7 +15,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.codemaintenance.partcriticalitycode")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.partcriticalitycode")) {
             this.domain.clear();
         }
         console.log("PartCriticalityCode:", this);
@@ -45,7 +45,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
+        if (this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -90,7 +90,7 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
                 }
             });
@@ -98,11 +98,15 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
 
     deleteOrReactivatePartCriticality() {
         let params = {
-            partCriticalityCode: this.domain.currentSelectedRecord.partCriticalityCode,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "partCriticality": this.domain.currentSelectedRecord,
+            "businessUnit":    this.domain.currentSelectedRecord.businessUnit
         };
-
-        this.partCriticalityCodeService.deleteOrReactivatePartCriticality(params).then(data => {
+        if (this.domain.currentSelectedRecord.RStatus === "A") {
+            this.domain.currentSelectedRecord.RStatus = "I";
+        } else {
+            this.domain.currentSelectedRecord.RStatus = "A";
+        }
+        this.partCriticalityCodeService.saveOrUpdatePartCriticality(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

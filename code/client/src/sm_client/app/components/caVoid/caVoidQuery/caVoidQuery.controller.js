@@ -1,4 +1,4 @@
-// LINT_TAG 9FE7DECEAB88A0941383D9D97AB6C7D98D454B5469B6663355EA02A6F51384EB
+// LINT_TAG 9E0FD4D548736D47CC338EA2D3438C53235F6FF0C16EE0C64FF84C97DAF2028A
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -23,12 +23,11 @@ class CaVoidQueryController extends CaVoidController {
         this.query = this.newQuery();
 
         this.initialize();
-        
     }
 
     initialize() {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView];
+        let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.criticalView);
     }
@@ -54,167 +53,169 @@ class CaVoidQueryController extends CaVoidController {
     defaultUiFields() {
         this.criticalView = [
             {
-                "id": "canumber",
-                "elementType": "searchableinput",
-                "displayLabelID": "CA_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "canumber",
+                "id":               "canumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "CA_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "canumber",
                 "ngClickEventName": "openCaNumberFindForm"
             },
             {
-                "id": "caStatus",
-                "elementType": "dropdownMulti",
-                "displayLabelID": "CA_STATUS",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
+                "id":                "caStatus",
+                "elementType":       "dropdownMultiButtons",
+                "displayLabelID":    "CA_STATUS",
+                "showLabel":         true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "query",
                 "dropdownselection": "statusList",
-                "bindValue": "caStatus"
+                "bindValue":         "caStatus",
+                "allOpenEventName":  "allOpenCaStatus",
+                "clearEventName":    "clearCaStatus"
             },
             {
-                "id": "caPn",
-                "elementType": "searchableinput",
-                "displayLabelID": "PART_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "caPn",
+                "id":               "caPn",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "caPn",
                 "ngClickEventName": "lookupPartNumber"
             },
             {
-                "id": "caCommodity",
-                "elementType": "searchableinput",
-                "displayLabelID": "COMMODITY_CODE",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "caCommodity",
+                "id":               "caCommodity",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "COMMODITY_CODE",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "caCommodity",
                 "ngClickEventName": "lookupCommodity"
             },
             {
-                "id": "caWhoResp",
-                "elementType": "searchableinput",
-                "displayLabelID": "ASSIGNED_TO",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "caWhoResp",
+                "id":               "caWhoResp",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "ASSIGNED_TO",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "caWhoResp",
                 "ngClickEventName": "lookupAssignedTo"
             },
             {
-                "id": "caRecNum",
-                "elementType": "searchableinput",
-                "displayLabelID": "RECEIVER_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "caRecNum",
+                "id":               "caRecNum",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "RECEIVER_NUMBER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "caRecNum",
                 "ngClickEventName": "lookupReceiver"
             },
             {
-                "id": "caPo",
-                "elementType": "input",
+                "id":             "caPo",
+                "elementType":    "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "caPo"
+                "bindValue":      "caPo"
             },
             {
-                "id": "caLn",
-                "elementType": "number",
+                "id":             "caLn",
+                "elementType":    "number",
                 "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "caLn"
+                "bindValue":      "caLn"
             },
             {
-                "id": "caSupplier",
-                "elementType": "searchableinput",
-                "displayLabelID": "SUPPLIER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "caSupplier",
+                "id":               "caSupplier",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "SUPPLIER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "caSupplier",
                 "ngClickEventName": "lookupSupplier"
             },
             {
-                "id": "caSupPn",
-                "elementType": "input",
+                "id":             "caSupPn",
+                "elementType":    "input",
                 "displayLabelID": "SUPPLIER_PART_NUMBER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "caSupPn"
+                "bindValue":      "caSupPn"
             },
             {
-                "id": "caFailChain",
-                "elementType": "input",
+                "id":             "caFailChain",
+                "elementType":    "input",
                 "displayLabelID": "FAIL_CHAIN",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "caFailChain"
+                "bindValue":      "caFailChain"
             },
             {
-                "id": "caReferenceDoc",
-                "elementType": "input",
+                "id":             "caReferenceDoc",
+                "elementType":    "input",
                 "displayLabelID": "REFERENCE_DOCUMENT",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue": "caReferenceDoc"
+                "bindValue":      "caReferenceDoc"
             },
             {
-                "id": "workOrder",
-                "elementType": "searchableinput",
-                "displayLabelID": "WORK_ORDER",
-                "showLabel": true,
-                "isVisible": true,
-                "isReadOnly": false,
-                "isRequired": false,
-                "drawRedBorder": false,
-                "dataSourceName": "query",
-                "bindValue": "workOrder",
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "showLabel":        true,
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "query",
+                "bindValue":        "workOrder",
                 "ngClickEventName": "lookupWorkOrder"
             }
         ];
@@ -225,19 +226,19 @@ class CaVoidQueryController extends CaVoidController {
     }
 
     runQuery() {
-        let params = Object.assign({}, this.query, { statusList: undefined });
+        let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.caStatus) {
             if ( Array.isArray(this.query.caStatus) ) {
                 params.caStatus = this.query.caStatus;
             } else {
-                params.caStatus = [this.query.caStatus];
+                params.caStatus = [ this.query.caStatus ];
             }
         } else {
             this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
             angular.element('#warningMessCaVoidQuery').modal('show');
             return;
         }
-            
+
         var self = this;
         this.caVoidQueryService.runQuery(params).then(data => {
             $log.info("runQuery", data);
@@ -256,7 +257,6 @@ class CaVoidQueryController extends CaVoidController {
                 self.navigateToPage("cavoidlist", null, false);
             }
         });
-
     }
 
     clearQuery() {
@@ -288,7 +288,7 @@ class CaVoidQueryController extends CaVoidController {
 
     lookupPartNumber() {
         $log.info("lookupPartNumber");
-        openPartNumberFindForm(this, true)
+        openPartNumberFindForm(this, true);
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');
@@ -298,6 +298,7 @@ class CaVoidQueryController extends CaVoidController {
     lookupReceiver() {
         $log.info("lookupReceiver");
         openReceiverFindForm(this);
+        angular.element('#receiverQuery').modal('show');
     }
     receiverFindFormGridClickOK(row) {
         angular.element('#receiverQuery').modal('hide');
@@ -327,7 +328,6 @@ class CaVoidQueryController extends CaVoidController {
     openCaNumberFindForm () {
         angular.element( '#correctiveActionQuery' ).modal( 'show' );
         openCorrectiveActionFindForm( this, 'CA', null );
-        
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
@@ -337,6 +337,13 @@ class CaVoidQueryController extends CaVoidController {
         }
     }
 
+    allOpenCaStatus(element) {
+        this.query.caStatus = this.query.statusList.map(item => item.id);
+    }
+
+    clearCaStatus(element) {
+        this.query.caStatus = [];
+    }
 }
 
 export default CaVoidQueryController;

@@ -1,4 +1,4 @@
-// LINT_TAG 8F2C1BE9F4C9126D59E98A46F903A17B734DB30965BAA1FDB8C0B61B354678BE
+// LINT_TAG 314FF4B7EB30B69D65F575F1C7BD92B5365C0CB657D6115A22FF4F3454E2749C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,14 +12,18 @@ import agentlog from './agentLog/agentLog';
 import options from './options/options';
 import schedule from './schedule/schedule';
 import maintainence from './maintainence/maintainence';
+import hostMapping from './hostMapping/hostMapping';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let configurationInterface = angular.module( 'app.configurationInterface', [
     'ui.router',
-    'ui.bootstrap',  
+    'ui.bootstrap',
     agentlog.name,
-    options.name, 
-    schedule.name, 
-    maintainence.name, 
+    options.name,
+    schedule.name,
+    maintainence.name,
+    hostMapping.name,
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -28,9 +32,10 @@ let configurationInterface = angular.module( 'app.configurationInterface', [
             .state( 'app.configurationinterface', {
                 "abstract": true,
                 "url":      '/configurationinterface',
-                params: {
-                    listData: null,
-                    agentData: null
+                "params":   {
+                    "listData":        null,
+                    "agentData":       null,
+                    "currentBuRecord": null
                 },
                 "template": '<configurationinterface></configurationinterface>'
             } );

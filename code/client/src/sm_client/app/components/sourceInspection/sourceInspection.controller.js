@@ -1,4 +1,4 @@
-// LINT_TAG B57A528A594E24F407CE08F4AA7D7AD8285CCC3608BDCA081EF92C1FD22628B6
+// LINT_TAG B7BD91707785A5AE189D95C8DC2F8531BA27E2B5937256F290CBFA4A22F7721B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -579,6 +579,7 @@ class SourceInspectionController extends ComponentController {
             "partNumber":   siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,
             "inspStatus":   siRecord.inspStatus,
+            "businessUnit": this.userData.businessUnit
         };
         let defer = this.getSiIdentification(reqParams, true);
         defer.then(data => {

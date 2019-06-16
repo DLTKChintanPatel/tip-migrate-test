@@ -1,4 +1,4 @@
-// LINT_TAG 143EE56B7CDE9E67773463DFA24C0BA47923BE3F060E95F73FF7E5911EFC5B3C
+// LINT_TAG 3BEFFE283436ED2DD0D2D9F5A93C931A2D8C15A39DFEE477D6BDE4BD1EA19C59
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
+        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         this.ncScope = $scope;
         this.siState = this.domain.getSiStateData();
@@ -68,14 +68,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         });
 
         $scope.$on( 'NC_RECORD_SAVE', function () {
-            self.saveCustomElementsData( self.ncLineItem.ncLetter );
+            // self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.saveData();
         } );
         //        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.saveCustomElementsData( self.ncLineItem.ncLetter );
+            // self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.process();
         } );
 
@@ -365,48 +365,55 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     saveData ( cleanup ) {
-        let ncLineList = angular.copy( this.ncDomainData.nclinesCaCo );
-        let self = this;
-        let params = {
-            "ncLineCList":  ncLineList,
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
+        return this.$q((resolve, reject) => {
+            let ncLineList = angular.copy(this.ncDomainData.nclinesCaCo);
+            let self = this;
+            let params = {
+                "ncLineCList":  ncLineList,
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
 
-        this.domain.clearMemoText();
+            this.domain.clearMemoText();
 
-        if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
-        } else {
-            return this.ncCaCoService.saveCaCoForNc( params )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    let message = data.message;
-                    if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            self.warningMessage = message;
+            if (cleanup) {
+                super.saveAndCleanup(params, cleanup);
+                resolve([]);
+            } else {
+                this.ncCaCoService.saveCaCoForNc(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                self.warningMessage = message;
+                            } else {
+                                self.warningMessage = self.vari[0][message];
+                            }
+                            angular.element('#warningMessNcCause').modal('show');
+                            resolve([]);
                         } else {
-                            self.warningMessage = self.vari[0][message];
+                            self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                                self.ncDomainData.nclinesCaCo = data.ncLineCList;
+                                super.ncDataWasSaved();
+                                self.dataLoading = true;
+                                self.ncLineItem = self.getNCLine(self.ncDomainData.nclinesCaCo, self.getLetterFromNumber(self.scope.currentNumber));
+                                self.checkModifyNclineC();
+                                self.updateViews();
+                                self.resetMemoTextFlags();
+                                if (!self.processClick) {
+                                    self.checkFromState();
+                                }
+                                setTimeout(function () {
+                                    self.dataLoading = false;
+                                }, 250);
+                                resolve([]);
+                            });
                         }
-                        angular.element( '#warningMessNcCause' ).modal( 'show' );
-                    } else {
-                        self.ncDomainData.nclinesCaCo = data.ncLineCList;
-                        super.ncDataWasSaved ();
-                        self.dataLoading = true;
-                        self.ncLineItem = self.getNCLine( self.ncDomainData.nclinesCaCo, self.getLetterFromNumber( self.scope.currentNumber ) );
-                        self.checkModifyNclineC();
-                        self.updateViews();
-                        self.resetMemoTextFlags();
-                        if ( !self.processClick ) {
-                            self.checkFromState();
-                        }
-                        setTimeout( function () {
-                            self.dataLoading = false;
-                        }, 250 );
-                    }
-                } );
-        }
+                    });
+            }
+        });
     }
 
     checkFromState () {
@@ -420,15 +427,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setActiveRecord ( index ) {
-        this.scope.currentNumber = index;
-        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-        this.loadCustomElementsData( this.ncLineItem.ncLetter );
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
+            this.scope.currentNumber = index;
+            this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.loadCustomElementsData( this.ncLineItem.ncLetter );
             this.checkModifyNclineC();
             this.updateViews();
         } else {
             this.saveData().then( () => {
+                this.scope.currentNumber = index;
+                this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+                this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 this.checkModifyNclineC();
                 this.updateViews();
             } );
@@ -648,9 +658,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     process () {
         this.processClick = true;
         this.saveData().then( () => {
-            if ( this.validateNcLinesCaCo() ) {
-                this.processToNextNcStatus();
-            }
+            let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
+            Promise.all( [ promise1 ] ).then( () => {
+                if ( this.validateNcLinesCaCo() ) {
+                    this.processToNextNcStatus();
+                }
+            }, () => {
+                return false;
+            } );
         } );
     }
 
@@ -685,12 +700,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     validateNcLinesCaCo () {
         this.warningMessage = '';
         this.origIdx = this.scope.currentNumber;
+
         for ( let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++ ) {
             if ( this.scope.currentNumber != i ) {
                 this.scope.currentNumber = i;
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             }
-
             if ( this.isRequired( "caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
                 this.checkModifyNclineC();
                 return false;
@@ -703,6 +718,22 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.checkModifyNclineC();
                 return false;
             }
+            /* Custom Element validation starts */
+            //Include all view except adminDrawerView
+            let self = this;
+            this.validData = true;
+            this.focusId = "";
+            this.generalView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            if (!this.validData) {
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
+                this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.ncLine);
+                this.checkViewUpdate();
+                this.checkModifyNclineC();
+                return false;
+            }
+            /* Custom Element validation ends */
         }
         if ( this.scope.currentNumber != this.origIdx ) {
             this.scope.currentNumber = this.origIdx;
@@ -739,7 +770,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         self.ncCaCoService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    self.warningMessage = result.message;
+                                    if (self.vari[0][result.message]) {
+                                        self.warningMessage = self.vari[0][result.message];
+                                    } else {
+                                        self.warningMessage = result.message;
+                                    }
                                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                                 } else {
                                     self.loginIdGridData = result.loginIdList;
@@ -1123,7 +1158,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     /**Used when WD status is disabled and while processing from WCA to WA */
-    createNCApprovalGroup ( newWhoResp ) {
+    createNCApprovalGroup ( newWhoResp, approvalGroup ) {
         if ( newWhoResp ) {
             let self = this;
             let params = {
@@ -1134,9 +1169,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "locateCode":                 this.ncRecord.ncLocation,
                 "businessUnit":               this.userData.businessUnit,
                 "loginId":                    this.userData.loginId,
-                "groupId":                    newWhoResp,
+                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
+                "ncWhoResp":                  newWhoResp,
 
             };
             self.createApproval( params ).then( data => {

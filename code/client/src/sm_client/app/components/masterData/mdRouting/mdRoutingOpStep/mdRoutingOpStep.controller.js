@@ -1,4 +1,4 @@
-// LINT_TAG 81D7879F134344C7E65F9C850729ED49F0F5C4B3A95CC3A63F5C6103DA6C50B8
+// LINT_TAG 6F3BFC1C4A3755CF533B43DA80168D15A29289BDF14F38347A4C55EFABDF7831
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -98,9 +98,12 @@ class mdRoutingOpStepController extends mdRoutingController {
             "reworkStep":             'F'
 
         };
-        this.opStepListGridData.push(params);
-        this.selectedStepIndex = this.opStepListGridData.length - 1;
-        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
+        if (this.selectedStepIndex > this.opStepListGridData.length) {
+            this.selectedStepIndex = this.opStepListGridData.length;
+        }
+        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
+        this.selectedStep = params;
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRowsByIndexes( this.selectedStepIndex );

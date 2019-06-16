@@ -1,4 +1,4 @@
-// LINT_TAG 593A15AC53B935A295E55B654EC7DEA02EF80A129953F22C4F2B1E8F78D9F1A5
+// LINT_TAG B3C0BABB2B21A05BA4A2F12B12F2630827812E296B2D55422A6C2E7DD0473771
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,7 +13,6 @@ import tmSkillLevelTraining from './tmSkillLevelTraining/tmSkillLevelTraining';
 import tmSkillLevelDomain from './tmSkillLevel.domain';
 import Grid from '../../../grid/grid';
 import * as dx from 'DevExpress';
-
 
 import 'angular-ui-sortable';
 
@@ -32,15 +31,15 @@ let tmSkillLevel = angular.module('app.tmskilllevel', [
 
         $stateProvider
             .state('app.trainingmanagement.tmskilllevel', {
-                abstract: true,
-                url: '/tmskilllevel',
-                template: '<tmskilllevel></tmskilllevel>',
-                params: {
-                    accessType: null,
+                "abstract": true,
+                "url":      '/tmskilllevel',
+                "template": '<tmskilllevel></tmskilllevel>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('tmskilllevel', tmSkillLevelComponent)
-.factory('tmskillleveldomain', tmSkillLevelDomain.factory)
-.factory('tmskilllevelservice', tmSkillLevelService.factory)
+    .directive('tmskilllevel', tmSkillLevelComponent)
+    .factory('tmskillleveldomain', tmSkillLevelDomain.factory)
+    .factory('tmskilllevelservice', tmSkillLevelService.factory);
 export default tmSkillLevel;

@@ -1,11 +1,11 @@
-// LINT_TAG 7BB32030753C44822BE0985DB5973D662B271A9FF2F308CF9C58B47BB7D14EE0
+// LINT_TAG 224FB8858823D495743591491A7AD6658FFB266EE984D393A7087D4BC8079123
 'use strict';
 import $log from 'hlog';
-import CustomerMasterController from '../customerMaster.controller'
+import CustomerMasterController from '../customerMaster.controller';
 
 class CustomerMasterQueryController extends CustomerMasterController {
     constructor(customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
-        super(customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
+        super(customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,60 +15,59 @@ class CustomerMasterQueryController extends CustomerMasterController {
         this.customerMasterService = customermasterservice;
         this.domain = customermasterdomain;
         this.userData = this.dataService.getUser().getUserData();
-        this.loadInit();     
+        this.loadInit();
 
         let self = this;
 
-/*         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        /*         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } ); */
+    }
 
-    } 
-
-    loadInit(){
+    loadInit() {
         this.agencyCodeList = [
-            {"id":"D"},
-            {"id":"LB"}, 
-            {"id":"LD"},
-            {"id":"LH"}, 
-            {"id":"0"}, 
-            {"id":"1"}, 
-            {"id":"2"}, 
-            {"id":"3"}, 
-            {"id":"4"}, 
-            {"id":"5"}, 
-            {"id":"6"}, 
-            {"id":"7"}, 
-            {"id":"8"}, 
-            {"id":"9"}
+            { "id": "D" },
+            { "id": "LB" },
+            { "id": "LD" },
+            { "id": "LH" },
+            { "id": "0" },
+            { "id": "1" },
+            { "id": "2" },
+            { "id": "3" },
+            { "id": "4" },
+            { "id": "5" },
+            { "id": "6" },
+            { "id": "7" },
+            { "id": "8" },
+            { "id": "9" }
         ];
     }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            customerNumber: this.domain.queryData.customerNumber,
-            customerName: this.domain.queryData.customerName,
-            city: this.domain.queryData.city,
-            state: this.domain.queryData.state,
-            county: this.domain.queryData.county,
-            hostAddressId: this.domain.queryData.hostAddressId,
-            appliesToFracas: this.domain.queryData.appliesToFracas === false ? 'F' : 'T',
-            issuingAgencyCode: this.domain.queryData.issuingAgencyCode,
-            enterpriseIdentifier: this.domain.queryData.enterpriseIdentifier,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "customerNumber":       this.domain.queryData.customerNumber,
+            "customerName":         this.domain.queryData.customerName,
+            "city":                 this.domain.queryData.city,
+            "state":                this.domain.queryData.state,
+            "county":               this.domain.queryData.county,
+            "hostAddressId":        this.domain.queryData.hostAddressId,
+            "appliesToFracas":      this.domain.queryData.appliesToFracas === false ? 'F' : this.domain.queryData.appliesToFracas === true ? "T" : null,
+            "issuingAgencyCode":    this.domain.queryData.issuingAgencyCode,
+            "enterpriseIdentifier": this.domain.queryData.enterpriseIdentifier,
+            "RStatus":              this.domain.active == true ? "A" : "I",
+            "businessUnit":         this.userData.businessUnit
         };
         this.dataService.getCustomerMasterQueryResult( params )
             .then( data => {
                 $log.info( 'getCustomerMasterQueryResult: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.customerListGridData = data.data.customerMasterQueryList;
@@ -77,8 +76,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
                     this.navToListTab();
                 }
             } );
-    } 
-  
+    }
 }
 
 export default CustomerMasterQueryController;
