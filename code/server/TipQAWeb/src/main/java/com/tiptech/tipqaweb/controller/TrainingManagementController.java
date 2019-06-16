@@ -1,4 +1,4 @@
-// LINT_TAG 828E88EC6E3F247DF9EF399B7864B969F0F20D288657DE985862886C0002C09E
+// LINT_TAG 1FC3AD23BE7BA5CD5236E4248E17F0E62B63A42B30769A83D6F8485E0715AE8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,8 @@ import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -506,6 +508,19 @@ public class TrainingManagementController {
         return response;
     }
     
+    @RequestMapping(value = "/tm/getTmPersonnelMasterHistory", method = RequestMethod.PUT)
+    public TmPersonnelMasterAuditResponseDTO saveOrUpdatePersonnelMaster(@RequestBody TmPersonnelMasterAuditRequestDTO request) {
+        TmPersonnelMasterAuditResponseDTO response = null;
+        try {
+            response = trainingManagementService.getTmPersonnelMasterHistory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmPersonnelMasterAuditResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
 
 

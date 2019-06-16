@@ -1,4 +1,4 @@
-// LINT_TAG AF665D54E21AE6A26AC6B62A994D95A6F14D417B4C7BABF677591B1FC51BD4D8
+// LINT_TAG 33DEF34A0B1D6BF97A82809CCF479D6B03ACB3D5B85BAEECA0ED426A72D1D22C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -570,7 +570,7 @@ public class DMDocumentService {
             dmType1.setMessage("DUPLICATE_DMTYPE_CODE");
                 return dmType1;
         } else {
-            if(dmTypeHist != null && req.getDmTypePk() == 0){
+            if(dmTypeHist != null && req.getDmTypePk() == 0 && isNullorEmpty(req.getUseHistory())){
                 dmType1.setMessage("DUPLICATE_DMTYPE_CODE_IN_HIST");
                 return dmType1;
             }
@@ -579,13 +579,22 @@ public class DMDocumentService {
                 DmType dmType4= new DmType();
                 PropertyHelper.copyProperties(req, dmType4);
                 dmType4.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
+                dmType4.setRevisedBy(userInfo.getLoginId());
+                dmType4.setRevisionDate(dateUtils.getCurrentDBDate());
                DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
                dmType1.setDmType(dmType3);
             } else {
                  DmType dmType2 = new DmType();
                  PropertyHelper.copyProperties(req, dmType2);
-                dmType2.setRevision(dmType.getRevision()+1);
-                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType.getCommentsMtsn()));
+                 if(isNullorEmpty(req.getUseHistory())){
+                    dmType2.setRevision(dmType.getRevision()+1); 
+                 }
+                dmType2.setRevisedBy(userInfo.getLoginId());
+                dmType2.setRevisionDate(dateUtils.getCurrentDBDate());
+                if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
+                    dmType2.setDmTypePk(0l);
+                }
+                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType != null ? dmType.getCommentsMtsn() : 0));
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
                dmType1.setDmType(dmType3);
             }
@@ -1775,12 +1784,12 @@ public class DMDocumentService {
     
     public UpdateDmEscalationResponseDTO dmEscalationUpdate(UpdateDmEscalationRequestDTO request) throws IllegalAccessException, InvocationTargetException, SQLException, Throwable {
         UpdateDmEscalationResponseDTO response = new UpdateDmEscalationResponseDTO();
-        List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        //List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         request.getDmDocument().setDateModified(dateUtils.getCurrentDBDate());
         request.getDmDocument().setWhoModified(userInfo.getLoginId());
         request.getDmDocument().setRevision(request.getDmDocument().getRevision() + 1);
         dmDocumentDAO.saveOrUpdateDmDocument(request.getDmDocument());
-        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), businessUnitsWithMBU);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(request.getDmDocument().getDmsn(), request.getDmDocument().getBusinessUnit());
         getNcRecordForDm(dmDocument);
         response.setDmDocument(dmDocument);
         return response;

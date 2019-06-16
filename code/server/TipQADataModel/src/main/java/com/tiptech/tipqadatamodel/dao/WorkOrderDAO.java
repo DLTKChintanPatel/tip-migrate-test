@@ -1,4 +1,4 @@
-// LINT_TAG D0F5EA57153BEEC5A7127ADFD65D367099CD885391339CB7E048FF9A034D4EAE
+// LINT_TAG EB9F3B4A78D330F336BCB3B47E7FBEB9B40A2920C38D4C2423AF5EFA25928AA9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -726,7 +726,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
         sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS, \n" );
         sb.append("          G_OPERATION.G_OPERATION_PK, \n" );
-        sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE \n" );
+        sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n" );
+        sb.append("          G_OPERATION_HIST.REQ_TOOL_USAGE, \n" );
+        sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n");
         sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n");
@@ -1822,6 +1824,7 @@ public class WorkOrderDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GWorkOrders.class);
         cr.add(Restrictions.eq("repairNumber", repairNumber));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GWorkOrders> gWorkOrders = cr.list();
         return gWorkOrders;
     }

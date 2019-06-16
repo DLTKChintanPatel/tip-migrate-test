@@ -1,4 +1,4 @@
-// LINT_TAG 3FBD65D6AE524E58E649D368781C6581275B680144F1BFBF49D7C4BC4993C927
+// LINT_TAG D05BAB9799431D91F7DA5CD3631060200FD13D6C0AE032958EF4FEBACC1EE11A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -816,6 +817,27 @@ public class ShopFloorService {
                 }
             }
         }
+        
+        List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
+        
+        for (SnSpecInstructions temp : instructions) {
+            if (!StringHelper.isNullorEmpty(req.getWorkOrder())
+                    && (!StringHelper.isNullorEmpty(temp.getWorkOrder()))
+                    && (!req.getWorkOrder().equals(temp.getWorkOrder()))
+                    && (!"N/A".equals(temp.getWorkOrder()))) {
+                continue;
+            } else if (!StringHelper.isNullorEmpty(req.getRouteCode())
+                    && (!StringHelper.isNullorEmpty(temp.getRouteCode()))
+                    && !"N/A".equals(temp.getRouteCode())
+                    && (!req.getRouteCode().equals(temp.getRouteCode()))
+                    && !temp.getRouteCode().isEmpty()) {
+                continue;
+            }
+            filteredInstructions.add(temp);
+        }
+        
+        instructions = filteredInstructions;
+        List<Long> nonViewableAttachments = new ArrayList<>();
 
         for ( SnSpecInstructions temp : instructions ) {
 
@@ -842,9 +864,15 @@ public class ShopFloorService {
                 memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
                 inst.setMemoText( memoService.getMemoText( memoReq, temp.getBusinessUnit() ).getMemoHtml() );
             }
+            
+            if(temp.getAttachmentGrp() != 0) {
+                nonViewableAttachments.add(temp.getAttachmentGrp());
+            }
 
             response.setInstructionData( inst );
         }
+        
+        response.setNonViewableAttachments(nonViewableAttachments);
         
         //setting view 0
         List<SFEInstructionDTO> instData = response.getInstructionData();
@@ -1033,10 +1061,24 @@ public class ShopFloorService {
         return response;
     }
 
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) {
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response;
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder() );
+        List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList = response.getAssignedSerialNumberList();
+        if(!assignedSerialNumberList.isEmpty()) {
+            String partNumber = assignedSerialNumberList.get(0).getPartNumber();
+            List<String> assignedSerials = assignedSerialNumberList.stream().map(AssignedSerialNumberForWorkOrderDTO::getSerialNum).collect(Collectors.toList());
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, request.getBusinessUnit(), assignedSerials );
+            for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
+                for(AssignedSerialNumberForWorkOrderDTO serialAssignObj : assignedSerialNumberList) {
+                    if(serialAssignObj.getSerialNum().equals(serialNuber) ) {
+                        serialAssignObj.setIsScrapped(true);
+                    }
+                }
+            }
+        }
         return response;
     }
 
@@ -1132,7 +1174,7 @@ public class ShopFloorService {
                     assignStep = step;
                     continue;
                 }
-                if(assignStep != null) {
+                if(assignStep == null) {
                     nextStep = step;
                     break;
                 }
@@ -2424,13 +2466,46 @@ public class ShopFloorService {
         }
         response.setOpenNcList(openNcList);
 
-        List<SnTransCurr> transCurrlist = shopFloorDAO.checkSnNextStep(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        List<WoOpStepResultDTO> woOpStepRelList = new ArrayList<>();
+        GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        boolean isPriorOperationIncomplete = true;
         Set<String> compPriorSerial = new HashSet<>();
-        for (SnTransCurr transCurrlist1 : transCurrlist) {
-            if (!StringHelper.isNullorEmpty(transCurrlist1.getNextOperation()) && !transCurrlist1.getNextOperation().equals(req.getOperation())){
-                compPriorSerial.add(transCurrlist1.getNextOperation());
+        if(!isNull(workOrderObj)) {
+            woOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            List<SnTransCurrAudit> getSnTransCurrHistory = shopFloorDAO.getSnTransCurrHistory(req.getBusinessUnit(), req.getSerialNumbers(), req.getWorkOrder());
+            for (int i =0; i< woOpStepRelList.size(); i++) {
+                //We only care about previous operations
+                if(woOpStepRelList.get(i).getOperationCode().equals(req.getOperation()) && woOpStepRelList.get(i).getStepOrder() == req.getStepOrder() && woOpStepRelList.get(i).getStepOrderSub() == req.getSubStepOrder()) {
+                    break;
+                }
+                //We only need to validate completing serials
+                for (int k =0; k< req.getSerialNumbers().size(); k++) {
+                    boolean isPriorOperationCompleteForSerial = false;
+                    //Use SnTransCurrAudit (not SnTransCurr) because we want to see all operation performed on a serial
+                    for (int j =0; j< getSnTransCurrHistory.size(); j++) {
+                        //Work Order can have same operation multiple time with different step order and/or sub step order. Hnece compare all three for each serial
+                        if(getSnTransCurrHistory.get(j).getSerialnum().equals(req.getSerialNumbers().get(k)) && getSnTransCurrHistory.get(j).getLastOperation().equals(woOpStepRelList.get(i).getOperationCode()) && Objects.equals(getSnTransCurrHistory.get(j).getStepOrder(), woOpStepRelList.get(i).getStepOrder()) && Objects.equals(getSnTransCurrHistory.get(j).getStepOrderSub(), woOpStepRelList.get(i).getStepOrderSub())) {
+                            isPriorOperationCompleteForSerial = true;
+                        }
+                        //If atleast one prior operation is incomplete for a serial then exit
+                        if(isPriorOperationCompleteForSerial) {
+                            break;
+                        }
+                    }
+                    //Capture the incomplete operation for a serial
+                    if(!isPriorOperationCompleteForSerial) {
+                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
+                        isPriorOperationIncomplete = false;
+                        break;
+                    }
+                }
+                //Since we started from first operation, we can exit right away if we find incomplete operation for any serial number
+                if(!isPriorOperationIncomplete) {
+                    break;
+                }
             }
         }
+        
         response.setCompPriorSerial(compPriorSerial);
         return response;
     }
@@ -2735,6 +2810,7 @@ public class ShopFloorService {
                     respStep.setWorkOrder(operationStepDb.getWorkOrder());
                     respStep.setStepOrder(operationStepDb.getStepOrder());
                     respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    respStep.setRouteRev(operationStepDb.getRouteRev());
                     responseWoStep.add(respStep);
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
@@ -2752,6 +2828,7 @@ public class ShopFloorService {
                     respStep.setWorkOrder(operationStepDb.getWorkOrder());
                     respStep.setStepOrder(operationStepDb.getStepOrder());
                     respStep.setStepOrderSub(operationStepDb.getStepOrderSub());
+                    respStep.setRouteRev(operationStepDb.getRouteRev());
                     responseWoStep.add(respStep);
                 }
             }

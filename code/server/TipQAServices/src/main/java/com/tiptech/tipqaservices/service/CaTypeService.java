@@ -1,4 +1,4 @@
-// LINT_TAG 9671D2ADC7F28FE16EF4D66D0C280469C84FB61765242892867CBECB019DEC61
+// LINT_TAG FCB5118701ED0DBB280ACB268FEAB51E64DE036A099168987B948FA13748D174
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -70,6 +71,7 @@ import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -107,7 +109,12 @@ public class CaTypeService {
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<CaType> caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList);
+        List<CaType> caTypeList = new ArrayList<>();
+        if(isNullorEmpty(request.getUseRisk())) {
+            caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList);
+        } else {
+            caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk());
+        }
         response.setCaTypeList(caTypeList);
         return response;
     }

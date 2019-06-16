@@ -1,4 +1,4 @@
-// LINT_TAG 476E8CAFA92F08B3BA0297CA51639DE530DEDA2EB9BE2480AF1BB4B64315B4D2
+// LINT_TAG CD78AFDA7842CEF280B57011CC5DBADA0D27F8ABBAF2F0957747F68779B17B87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,17 +633,19 @@ public class CustomDataCaptureService {
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiRecordsToElements recordToElementRel : recordsToElementsRel){
             GUiElements element = elementsMap.get(recordToElementRel.getGUiElementsPk());
-            CustomElementDTO customElement = new CustomElementDTO();
-            String[] propertiesToIgnore = {"attributes"};
-            PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
-            if(element.getAttributes() != null){
-                Clob clobObject = element.getAttributes();
-                String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                customElement.setAttributes(clobString);
+            if (element != null) { //36939 - This can happen if someone delete the data segment which is being used in operation
+                CustomElementDTO customElement = new CustomElementDTO();
+                String[] propertiesToIgnore = {"attributes"};
+                PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
+                if(element.getAttributes() != null){
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    customElement.setAttributes(clobString);
+                }
+                customElement.setIsRequired(recordToElementRel.getIsRequired()); 
+                customElement.setScreenName(recordToElementRel.getScreenName()); 
+                customElementsDto.add(customElement);
             }
-            customElement.setIsRequired(recordToElementRel.getIsRequired()); 
-            customElement.setScreenName(recordToElementRel.getScreenName()); 
-            customElementsDto.add(customElement);
         }
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
@@ -1414,7 +1416,7 @@ public class CustomDataCaptureService {
                 && ((ncCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (ncCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
                 && ((ncCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (ncCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
                 && (!elementData.isIsMemoTextChanged())        
-                && ((ncCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (ncCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
+                && ((ncCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (elementData.getDateValue() != null) && (ncCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }

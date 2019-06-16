@@ -1,4 +1,4 @@
-// LINT_TAG 8DD9B8E02BACFFD9657F3BAD571ECCA4775085A8670967473308194097EED4E9
+// LINT_TAG E58F5AC02DA59897FF2F1A6B62434FBD9501590F864B8BBF95DC748A2A2B0750
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,13 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmLabel;
+import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -57,13 +64,22 @@ import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+
+import java.io.File;
+import java.io.IOException;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
+
+import javax.servlet.ServletContext;
 
 /**
  *
@@ -100,7 +116,13 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private SessionFactory factory;
-    
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
+
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -392,5 +414,51 @@ public class TCMInventoryMasterService {
 
         Object[] rawQResult = (Object[]) query.getSingleResult();
         return new MaterialInfoResponseDTO(rawQResult);
+    }
+
+    public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "tcmLabelReport" + File.separator + "TCMLabelReport.jasper";
+        response = this.fillTcmLabel(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<TcmLabel> labelContents = new ArrayList<>();
+
+        TcmLabel label = new TcmLabel();
+
+        label.setLotCode(request.getSupplierLotCode());
+        label.setSupplier(request.getSupplier() + "-" + request.getSiteCode());
+        label.setPartNumber(request.getPartNumber());
+        label.setInventoryItemNumber(request.getInventoryItemNumber());
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        String expirationDate = df.format(request.getMaterialExpirationDate());
+        label.setExpirationDate(expirationDate);
+        df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateOfInventory = df.format(request.getMaterialExpirationDate());
+        label.setDateOfInventory(dateOfInventory);
+        label.setContainer(request.getContainer());
+        label.setDescription(request.getDescription());
+        Date printDate = dateUtils.getCurrentDBDate();
+        label.setDate(df.format(printDate));
+
+        labelContents.add(label);
+
+        JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
+
+        Map parameters = new HashMap();
+        parameters.put("labelData", ncLabelDataSource);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        String split[] = request.getInventoryItemNumber().split("/");
+        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
+
+        return response;
     }
 }

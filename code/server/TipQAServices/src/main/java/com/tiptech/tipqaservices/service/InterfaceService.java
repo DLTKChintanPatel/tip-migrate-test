@@ -1,4 +1,4 @@
-// LINT_TAG B432C6F6CECFFC5007BD919014FAB0C9887E950BA4E44867634B0B12C20673DA
+// LINT_TAG 8D4C8ACEE13A8753DFFBC314B086CBFB950E96F1071D3C32EB9EB97C897C7BD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,19 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
-//import com.fasterxml.jackson.annotation.JsonProperty;
-//import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.fasterxml.jackson.databind.PropertyNamingStrategy;
-//import com.fasterxml.jackson.databind.cfg.MapperConfig;
-//import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
+import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
@@ -27,7 +22,14 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -55,6 +57,15 @@ public class InterfaceService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private GBusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -100,16 +111,15 @@ public class InterfaceService {
         return interfaceDAO.getInterfaceProfileBu(businessUnit);
     }
     
-    private static Connection getDbConnection(DbConnectionRequestDTO request) throws Exception {
+    public static Connection getDbConnection(String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
         Connection conn = null;
-        String dbConnUrl = request.getDbConnUrl(); 
         Boolean foundDriver = false;
         try {
-            if (request.getDbConnUrl().toLowerCase().contains("oracle")) {
+            if (dbConnUrl.toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
             }
-            else if (request.getDbConnUrl().toLowerCase().contains("sqlserver")) {
+            else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
             }
@@ -117,7 +127,7 @@ public class InterfaceService {
                 logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
             }
             if (foundDriver) {
-                conn = DriverManager.getConnection(dbConnUrl, request.getSchemaName(), request.getSchemaPassword());
+                conn = DriverManager.getConnection(dbConnUrl, schemaName, schemaPassword);
             }
         }
         catch (ClassNotFoundException | SQLException e) {
@@ -133,7 +143,7 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         Connection connection = null;
         try {
-            connection = getDbConnection(request);
+            connection = getDbConnection(request.getDbConnUrl(), request.getSchemaName(), request.getSchemaPassword());
             if (connection.isValid(0)) {
                 response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -157,12 +167,80 @@ public class InterfaceService {
         return response;
     }
     
-    public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
-        AgentLogListResponseDTO response = new AgentLogListResponseDTO();
+    public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
+        return response;
+    }
+    
+    public AgentInfoListResponseDTO updateHostOrganizationForAgents(UpdateHostOrganizationRequestDTO request) throws SQLException, IOException {
+        AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
+        for(HostOrganizationMappingDTO agent: request.getAgentList()) {
+            interfaceDAO.updateAgentOptions(
+                    agent.getInterfaceOptionsPk(),
+                    agent.getInterfaceOptionsString(),
+                    dateUtils.getCurrentDBDate(),
+                    userInfo.getLoginId()
+            );
+        }
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(request.getBusinessUnit(), request.getServiceType());
+        response.setAgentInfoList(agentsInfo);
         
-        List<AgentLogDTO> agentLogs = interfaceDAO.getAgentLog(businessUnit, serviceType, processType, agentType);
-        response.setAgentLogList(agentLogs);
-        
+        return response;
+    }
+    
+    public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
+        AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
+        if(request.isUpdateVendorOptions() == true) {
+            GBusinessUnit bu = businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit());
+            
+            if(request.getOraPurchaseSupplierOnly() == null) {
+                request.setOraPurchaseSupplierOnly("F");
+            }
+            if(request.getOraDeleteSupplier() == null) {
+                request.setOraDeleteSupplier("F");
+            }
+            if(request.getOraVendorSupplierOnly() == null) {
+                request.setOraVendorSupplierOnly("F");
+            }
+            
+            bu.setOraPurchaseSupplierOnly(request.getOraPurchaseSupplierOnly());
+            bu.setOraDeleteSupplier(request.getOraDeleteSupplier());
+            bu.setOraVendorSupplierOnly(request.getOraVendorSupplierOnly());
+            
+            SaveOrUpdateBusinessUnitRequestDTO saveBuRequestDto = new SaveOrUpdateBusinessUnitRequestDTO();
+            bu.setIsCommentRevised("F");
+            saveBuRequestDto.setBusinessUnitObj(bu);
+            saveBuRequestDto.setIsUpdating(true);
+            saveBuRequestDto.setIsDeleting(false);
+            saveBuRequestDto.setIsCreating(false);
+            businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
+            
+            UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
+            response.setCurrentBusinsessUnit(businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit()));
+            return response;
+        }
+        if(agentStatus == null) {
+            return new UpdateAgentStatusViewResponseDTO();
+        }
+        if(request.isUpdateSchedule() == true && request.getAgentOptions() != null && !request.getAgentOptions().isEmpty() && agentStatus.getAgentOptionsPk() != 0) {
+            interfaceDAO.updateAgentOptions(
+                    agentStatus.getAgentOptionsPk(),
+                    request.getAgentOptions(),
+                    dateUtils.getCurrentDBDate(),
+                    userInfo.getLoginId()
+            );
+        }
+        if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
+            interfaceDAO.updateAgentOptions(
+                    agentStatus.getInterfaceOptionsPk(),
+                    request.getInterfaceOptions(),
+                    dateUtils.getCurrentDBDate(),
+                    userInfo.getLoginId()
+            );
+        }
+        UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
+        response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
         return response;
     }
     

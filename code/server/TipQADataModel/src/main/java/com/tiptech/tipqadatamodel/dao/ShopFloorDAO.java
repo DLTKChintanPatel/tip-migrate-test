@@ -1,4 +1,4 @@
-// LINT_TAG 136AC5E70B9EA2B7DBFAF4B3EB441BCF81CF3A98A822CDE5D2EF6306B711260B
+// LINT_TAG 870DD25C41F94A4FF2A7017EC7830F6F6DF870242CF7BF1325FF1584052324BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -55,6 +56,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
@@ -1259,7 +1261,18 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnTransCurr> snList = cr.list();
         return snList;
     }
-
+    
+     public List<SnTransCurrAudit> getSnTransCurrHistory (String businessUnit, List<String> serialNumbers, String workOrder ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnTransCurrAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("workOrder", workOrder));
+        ca.add(Restrictions.in("serialnum", serialNumbers));
+        ca.addOrder(Order.desc("revision"));
+        List<SnTransCurrAudit> records = ca.list();
+        return records;
+    }
+    
     public List<GSkillLevelOverride> getOverriddedSkill( String businessUnitList, String modLinkFrom, long modLinkPk, String overriddenFor ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GSkillLevelOverride.class );

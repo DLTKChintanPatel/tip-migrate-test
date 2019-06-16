@@ -1,4 +1,4 @@
-// LINT_TAG 6FCDEFCE594E7B5478C5157AC8D2FF811461238EB1C5E262EA9205D1D3ED4540
+// LINT_TAG 775DCF374F0539E8A49C35CCEE549AB98BFCECC3AA447BD5617F20914A51B464
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,17 +8,20 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.CriteriaBuilder;
 //import javax.persistence.criteria.CriteriaQuery;
@@ -33,6 +36,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -76,6 +80,28 @@ public class InterfaceDAO {
         query.setParameter("businessUnit", businessUnit);
         Object queryResult = query.uniqueResult();
         InterfaceProfileToBuDTO response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+        return response;
+    }
+
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_ORACLE_VERSION mrpVersion) {
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select B.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
+		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
+		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
+		sql.append("  and P.MRP_TYPE = :mrpType");
+		sql.append("  and P.MRP_VERSION = :mrpVersion");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("mrpType", mrpType.getValue());
+        query.setParameter("mrpVersion", mrpVersion.getValue());
+        Object queryResult = query.uniqueResult();
+        InterfaceProfileToBuDTO response = null;
+        if (!Objects.isNull(queryResult)) {
+            response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+        }
         return response;
     }
 
@@ -239,34 +265,144 @@ public class InterfaceDAO {
 
         return response;
     }
-    
-    public List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
-        List<AgentLogDTO> response = new ArrayList();
+
+    public List<AgentInfoDTO> getAgentsInfoByServer(String serviceType, String agentServer) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select D.LOG_DATE, D.LOG_TRACE ");
-		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
-		sql.append("where H.LOG_ID = D.LOG_ID");
-		sql.append("  and BUSINESS_UNIT = :businessUnit ");
-		sql.append("  and SERVICE_TYPE = :serviceType ");
-		sql.append("  and PROCESS_TYPE = :processType ");
-		sql.append("  and AGENT_TYPE = :agentType ");
-		sql.append("order by H.LOG_ID, D.LOG_DATE ");
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where SERVICE_TYPE = :serviceType ");
+		sql.append("  and AGENT_SERVER = :agentServer ");
+		sql.append("  and AGENT_STATUS = :agentStatus ");
+		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
-        query.setParameter("processType", processType);
-        query.setParameter("agentType", agentType);
+        query.setParameter("agentServer", agentServer);
+        query.setParameter("agentStatus", "Active");
 
-        List<Object[]> agentLogs = query.list();
-        for (Object[] queryResult : agentLogs) {
-            AgentLogDTO dto = new AgentLogDTO(queryResult);
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             response.add(dto);
         }    
 
         return response;
     }
+
+    public AgentInfoDTO getAgentsInfoByStatusPk(long pk) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where AGENT_STATUS_PK = :agentStatusPk ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("agentStatusPk", pk);
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response == null || response.isEmpty() ? null : response.get(0);
+    }
     
+    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent) throws SQLException, IOException {
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("  and AGENT_TYPE = :agentType ");
+		sql.append("order by INTERFACE_TYPE");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("agentType", interfaceAgent);
+
+        AgentInfoDTO response = null;
+        Object queryResult = query.uniqueResult();
+        if (!Objects.isNull(queryResult)) {
+            response = new AgentInfoDTO((Object[])queryResult);
+        }
+
+        return response;
+    }
+    
+    public GHostTableDates getAgentHostTableDate(String businessUnit, String tableName) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTableDates.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("tableName", tableName));
+        GHostTableDates response = (GHostTableDates) cr.uniqueResult();
+        if (Objects.isNull(response)) {
+            response = new GHostTableDates();
+            response.setBusinessUnit(businessUnit);
+            response.setTableName(tableName);
+        }
+        return response;
+    }
+    
+    public void setAgentHostTableDate(GHostTableDates hostDateObj, Date currentDate, Date lastRan) throws SQLException {
+        
+        if (!Objects.isNull(currentDate) && currentDate.after(lastRan)) {
+            hostDateObj.setDateModified(currentDate);
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                session.saveOrUpdate(hostDateObj);
+                tx.commit();
+                session.close();
+            }
+            catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+                session.close();
+                throw e;
+            }
+        }
+    }
+    
+    public boolean updateAgentOptions(long optionPk, String optionString, Date dateRevised, String revisedBy) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" UPDATE G_AGENT_OPTIONS "
+                + " SET AGENT_OPTIONS = :optionString, "
+                + " REVISED_BY = :revisedBy, "
+                + " DATE_REVISED = :dateRevised ");
+        sb.append("	WHERE (AGENT_OPTIONS_PK = :optionPk)  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("optionPk", optionPk);
+        query.setParameter("optionString", optionString);
+        query.setParameter("dateRevised", dateRevised);
+        query.setParameter("revisedBy", revisedBy);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" UPDATE G_AGENT_STATUS "
+                + " SET AGENT_STATUS = :agentStatus ");
+        sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("agentStatusPk", agentStatusPk);
+        query.setParameter("agentStatus", agentStatus);
+        query.executeUpdate();
+        return true;
+    }
+
 }

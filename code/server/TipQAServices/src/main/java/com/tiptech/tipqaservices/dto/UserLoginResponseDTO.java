@@ -1,4 +1,4 @@
-// LINT_TAG B122C600FD090239FF74C935752957096FBD1383207314E3FFCCB6F0BCFC2977
+// LINT_TAG A3C48F4173E0747FEEB73B919C908EA6F2EA78FBD482B9EEE16B7102A254462C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -54,6 +54,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private List<String> empSkillLevel;
     private LicenseResponseDTO licenseInfo;
     private List<GSetupModule> clientModuleList;
+    private String supervisor;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -375,6 +376,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setClientModuleList(List<GSetupModule> clientModuleList) {
         this.clientModuleList = clientModuleList;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
     }
     
   

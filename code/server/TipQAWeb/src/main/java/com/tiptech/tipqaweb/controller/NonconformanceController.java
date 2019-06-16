@@ -1,4 +1,4 @@
-// LINT_TAG 2DC432BDDBEB462A4E4043AC2D7628BAE0519A9BDDED8EE8F8225CC2E4B64446
+// LINT_TAG 13E40724E7C19F264EA29A840CBA69A3104D8415C2C77225BDB2BE8FBE23E361
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,7 +101,10 @@ import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.service.NcTypeService;
+import com.tiptech.tipqaservices.service.NonconformSplitService;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -134,6 +137,9 @@ public class NonconformanceController {
 
     @Autowired
     private NonconformanceReportService nonconformanceReportService;
+
+    @Autowired
+    private NonconformSplitService nonconformSplitService;
 
     @Autowired
     private RecordLockingService recordLockingService;
@@ -725,6 +731,7 @@ public class NonconformanceController {
         }
         return response;
     }
+    
     @Loggable
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
@@ -1778,4 +1785,42 @@ public class NonconformanceController {
         return response;        
     }
     
+    @RequestMapping(value = "nc/splitTraceable", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO splitTraceable(@RequestBody NonconformSplitTraceRequestDTO req) {
+        NonconformanceDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                NonconformanceGetRequestDTO dto =  nonconformSplitService.splitTraceable(req);
+                if (dto != null) {
+                    response = nonconformanceService.getNcRecord(dto);
+                }
+            }
+        } catch (Throwable e) {
+            response = new NonconformanceDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/splitLetter", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO splitLetter(@RequestBody NonconformSplitLetterRequestDTO req) {
+        NonconformanceDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                NonconformanceGetRequestDTO dto =  nonconformSplitService.splitLetter(req);
+                if (dto != null) {
+                    response = nonconformanceService.getNcRecord(dto);
+                }
+            }
+            
+        } catch (Throwable e) {
+            response = new NonconformanceDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
 }

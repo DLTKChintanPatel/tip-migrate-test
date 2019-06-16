@@ -1,4 +1,4 @@
-// LINT_TAG 7ABBD94DEC7A40EA40D0E9575483E37A331ECFEE507C8AB4243BDE2862F9F836
+// LINT_TAG 1A2480D5CBB585D965631583C2500C9C1DD060EA9858EC59F06248224A0F2844
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.TcmMemoHist;
 import com.tiptech.tipqadatamodel.domain.TcmMemoText;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.io.BufferedReader;
 import java.sql.Clob;
 import java.util.HashMap;
@@ -209,25 +210,6 @@ public class MemosDAO extends BaseDAO {
     }
 
     @Transactional
-    private void insertMemo(String moduleType, String businessUnit, Clob text, long mtsn) {
-        Session session = sessionFactory.getCurrentSession();
-        insertMemo(session, moduleType, businessUnit, text, mtsn);
-    }
-
-    private void insertMemo(Session session, String moduleType, String businessUnit, Clob text, long mtsn) {
-
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("INSERT INTO ").append(moduleType).append("_MEMO_TEXT (MTSN, MEMO_TEXT, R_STATUS, BUSINESS_UNIT) \n");
-        sb.append("VALUES (:sn, :txt, 'A', :bu) \n");
-        logger.debug(sb.toString());
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("bu", businessUnit);
-        query.setParameter("sn", mtsn);
-        query.setParameter("txt", text);
-        query.executeUpdate();
-    }
-
-    @Transactional
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
         if(mtsn > 0) {
@@ -310,14 +292,18 @@ public class MemosDAO extends BaseDAO {
         long dstMtsn = 0;
         
         MemoTextIntfc res = (srcMtsn > 0 ? getMemoText(session, srcBusinessUnit, srcModule, null, srcMtsn, false) : null);
-
-        if(res != null && res.getMemoText() != null && res.getMemoText().length() > 0) {
-            //Get a new memo sequence number
-            dstMtsn = getMemoSN(dstModule, dstBusinessUnit);
-            //Next insert the memo
-            insertMemo(session, dstModule, dstBusinessUnit, res.getMemoText(), dstMtsn);
+        
+        if (res != null) {
+            Clob txt = res.getMemoText();
+            String text = TipUtils.clobToString(txt);
+        
+            if (txt != null && txt.length() > 0) {
+                //Get a new memo sequence number
+                dstMtsn = getMemoSN(dstModule, dstBusinessUnit);
+                //Next insert the memo
+                insertMemo(session, dstModule, dstBusinessUnit, text, dstMtsn);
+            }
         }
-
         return dstMtsn;
     }
 }

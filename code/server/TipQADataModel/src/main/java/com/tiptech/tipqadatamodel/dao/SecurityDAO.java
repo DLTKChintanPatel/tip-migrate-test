@@ -1,4 +1,4 @@
-// LINT_TAG CA2435327ACF8363B803DA4E1C36BC858BFA09E1AD1D4172ABEE4944489D698A
+// LINT_TAG B5FA70F4D3D91B8EA6051F9C70A7EFC97D2FC3D46335C941E29465963EF23F02
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -295,7 +295,9 @@ public class SecurityDAO extends BaseDAO {
         sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
         sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
         sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sb.append("AND MA.SECURITY_GROUP IN (:SECURITYGROUP ) ");
+        if (securityGroupList != null && !securityGroupList.isEmpty()) {
+            sb.append("AND MA.SECURITY_GROUP IN (:SECURITYGROUP ) ");
+        }
         sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
@@ -310,7 +312,9 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameterList("SECURITYGROUP", securityGroupList);
+        if (securityGroupList != null && !securityGroupList.isEmpty()) {
+            query.setParameterList("SECURITYGROUP", securityGroupList);
+        }
         query.setParameterList("MODULES", modules);
         if (gtsnGroup != null && !gtsnGroup.isEmpty()) {
             query.setParameterList("GTSN", gtsnGroup);
@@ -435,6 +439,27 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return menuItemChanges;
+    }
+    
+    public Object saveObjectInDb(Object object) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            session.save(object);
+                
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+        return object;
     }
 
     private List<MenuItemAccessSaveDTO> readAndUpdatePKForRecordsInDB(List<AcModuleAccess> newRecordsInsertedToDb) {

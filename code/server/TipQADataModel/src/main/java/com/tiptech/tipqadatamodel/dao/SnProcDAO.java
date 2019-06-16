@@ -1,4 +1,4 @@
-// LINT_TAG 848B415F51C754B109B9C35D7CC2EF661610566EB479F21FBDCEE8F4DBAE9550
+// LINT_TAG 8DD98A9903914F1C0E1E9588DF0CBB2BED71F67E3EC2790A3A48940A66E6970E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
@@ -75,6 +77,9 @@ public class SnProcDAO extends BaseDAO {
     
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     final static Logger logger = LogManager.getLogger( SnProcDAO.class );
 
@@ -971,12 +976,27 @@ public class SnProcDAO extends BaseDAO {
         boolean result = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
+        List<GWorkOrderOperationSteps> stepList = null;
+        if(wo != null) {
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev());
+        }
+        GWorkOrderOperationSteps nextStep = null;
+        if(stepList != null && !stepList.isEmpty()) {
+            for(GWorkOrderOperationSteps step : stepList) {
+                nextStep = step;
+                break;//NOPMD
+            }
+        }
         //String opCode = "NOOP FOUND";
         long opRev = 1L;
         String opCtrlIns = "F";
         String opCtrlMfg = "F";
         String opCtrlOsp = "F";
+        //Next operation details
+        String nextOp = "";
+        long nextStepOrder = 0L;
+        long nextStepOrderSub = 0L;
 
         if ( !isNull( gOperation ) ) {
             //opCode = gOperation.getOperationCode();
@@ -984,6 +1004,12 @@ public class SnProcDAO extends BaseDAO {
             opCtrlIns = gOperation.getOpControlInspection();
             opCtrlMfg = gOperation.getOpControlManufacturing();
             opCtrlOsp = gOperation.getOpControlOsp();
+        }
+        
+        if ( nextStep != null ) {
+            nextOp = nextStep.getOperationCode();
+            nextStepOrder = nextStep.getStepOrder();
+            nextStepOrderSub = nextStep.getStepOrderSub();
         }
 
         try {
@@ -1023,9 +1049,9 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurrRecord.setAccepted( "F" );
                     snTransCurrRecord.setStepOrder( 0L );
                     snTransCurrRecord.setStepOrderSub( 0L );
-                    snTransCurrRecord.setNextOperation( "" );
-                    snTransCurrRecord.setNextOperationStepOrder( 0L );
-                    snTransCurrRecord.setNextOperationStepOrderSub( 0L );
+                    snTransCurrRecord.setNextOperation( nextOp );
+                    snTransCurrRecord.setNextOperationStepOrder( nextStepOrder );
+                    snTransCurrRecord.setNextOperationStepOrderSub( nextStepOrderSub );
                     saveSnTransCurr( snTransCurrRecord, null );
 
                     //get SN_UPPER_LEVEL TRANSACTION

@@ -1,4 +1,4 @@
-// LINT_TAG AA7CCBC281040348B50DDA5EE710BD19FA916EADF8ED4F22CDBB51F8F437938B
+// LINT_TAG 7728478783244ED46BC93324EEB0DB1785B3E7A5E0D96D5811A4E2B52148F457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -135,7 +136,7 @@ public class EmailService {
             whoByFormattedName = loginRecord.getFirstname().trim() + " " + loginRecord.getLastname().trim();
             whoByEmail = loginRecord.getEmail();
 
-            if (StringHelper.isNullorEmpty(whoRespEmail)) {
+            if (StringHelper.isNullorEmpty(whoByEmail)) {
                 whoByEmail = "Email not on file";
             }
         }
@@ -302,7 +303,7 @@ public class EmailService {
     }
     
     private boolean isApprovalGroup(String aValue) {
-        return aValue.equals(aValue.toUpperCase());
+        return (aValue.equals(aValue.toUpperCase()) && (!StringUtils.isNumeric(aValue)));
     }
     
     private String generateCaEmailText(String documentNumber, String status, String businessUnit, 

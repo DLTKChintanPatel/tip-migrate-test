@@ -1,3 +1,4 @@
+// LINT_TAG 6234D095F900DE7B151FBCD8D9F4CC62B0700974AECCA1E27E41562C276EE0EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,12 +127,13 @@ public class GDmItemMasterDAO {
         return true;
     }
      
-     public GItemMaster getValidPartNumber(String partNumber) {
+     public GItemMaster getValidPartNumber(String partNumber, List<String> businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         if (!StringHelper.isNullorEmpty(partNumber)) {
             cr.add(Restrictions.eq("partNumber", partNumber));
         }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
         GItemMaster gContract = (GItemMaster) cr.uniqueResult();
         return gContract;

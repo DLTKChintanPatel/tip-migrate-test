@@ -1,4 +1,4 @@
-// LINT_TAG 61A87F44ADD26D00F26E627C70F9E69F21B1150C5DE160D3DF7385A22BBF6421
+// LINT_TAG B307267A61045FB3B3572DB1608AA764D11F832E3AD17122A08229C0A231BE50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1231,15 +1231,15 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "ca/updateRiskAssessmentLevel", method = RequestMethod.PUT)
-    public ResultDTO updateRiskAssessmentLevel(@RequestBody RiskAssessmentLevelSaveUpdateRequestDTO req) {
-        ResultDTO response = new ResultDTO();
+    public RiskAssessmentLevelSaveUpdateRequestDTO updateRiskAssessmentLevel(@RequestBody RiskAssessmentLevelSaveUpdateRequestDTO req) {
+        RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.saveUpdateRiskAssessmentLevelData(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
+            response = new RiskAssessmentLevelSaveUpdateRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 6F257B9C6DF9BC1B19D6B74C1607AE3B41468F1B4F735B0042EF6103E9A4BB87
+// LINT_TAG 3B1AE455B5AFC9C9FBE5CCEE2B80F9011E5CD52C7047AD216A55841F334969A9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -125,10 +125,13 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QIFUploadDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqadatamodel.dto.QIFStatisticalDataDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -167,12 +170,14 @@ import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.IOException;
+import java.io.StringReader;
 import java.math.RoundingMode;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
@@ -181,12 +186,16 @@ import java.util.List;
 import java.util.Locale;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import org.apache.logging.log4j.Level;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 
 @Service( value = "InspectionService" )
 @Scope( "singleton" )
@@ -311,6 +320,12 @@ public class InspectionService {
     
     @Autowired
     private ShopFloorService shopFloorService;
+    
+    @Autowired
+    private SerialService serialService;
+    
+    @Autowired
+    private QIFService qifService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -499,8 +514,8 @@ public class InspectionService {
         return response;
     }
     
-    public SerialListResponseDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) {
-        SerialListResponseDTO response = new SerialListResponseDTO();
+    public SerialMapDTO getWorkOrderSerialList ( IPWorkOrderSerialListRequestDTO req ) throws Exception {
+        SerialMapDTO response = new SerialMapDTO();
         String busUnit = req.getBusinessUnit();
         if ( StringUtils.isEmpty( busUnit ) ) {
             busUnit = userInfo.getBusinessUnit();
@@ -534,7 +549,24 @@ public class InspectionService {
 //            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
 
         }
-        response.setSerialList( serialList );
+        Map<String, Boolean> serialByScrapStatus = new HashMap<>();
+        if(!serialList.isEmpty()) {
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( req.getPartNumber(), busUnit, serialList );
+            //Set scrap status for all serials to False
+            for(String serialNumberTemp : serialList) {
+                serialByScrapStatus.put(serialNumberTemp, Boolean.FALSE);
+            }
+            //Set the correct scrap status
+            for(String serialNuber : serialWithFailedDisposition.getSerialList()) {
+                for(String serialNumberTemp : serialList) {
+                    if(serialNumberTemp.equals(serialNuber) ) {
+                        serialByScrapStatus.put(serialNuber, Boolean.TRUE);
+                    }
+                }
+            }
+        }
+        response.setSerialList( serialByScrapStatus );
         return response;
     }
     
@@ -876,6 +908,7 @@ public class InspectionService {
         
         if ( !isNull( req.isIsFromSfe() ) && req.isIsFromSfe() == true && !isNull( req.getSerialList() ) && req.getSerialList().size() > 0 ) {
             BigDecimal inspectQty = BigDecimal.ZERO;
+            BigDecimal scrapQty = BigDecimal.ZERO;
 //            for(SerialDTO traceableElement : req.getSerialList()){
 //                SnTransHist snTransHist = snProcDAO.getSnTransHist(ipRec.getPartNumber(), traceableElement.getSerialNum(), ipRec.getBusinessUnit(), ipRec.getWorkOrder(), ipRec.getStepOrder(), ipRec.getStepOrderSub());
 //                inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
@@ -884,7 +917,7 @@ public class InspectionService {
 //            }
 //            inspectQty = inspectQty.negate();
 
-            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact( ipRec.getStepOrder() ), Math.toIntExact( ipRec.getStepOrderSub() ), true, inspectQty, userInfo.getLoginId(), now );
+            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact( ipRec.getStepOrder() ), Math.toIntExact( ipRec.getStepOrderSub() ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
             
         }
         
@@ -2626,6 +2659,7 @@ public class InspectionService {
             inspectionDAO.saveIpRecord( ipRecord );
             logger.debug( "IPRecord saved successfully :" + ipRecord );
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+            BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
@@ -2646,6 +2680,16 @@ public class InspectionService {
                                 ipRecord.getBusinessUnit(),
                                 isPassed );
                         inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add( qty );
+                        if(!isPassed) { //Don't worry if qty is accepted
+                            BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(), 
+                                                    ipRecord.getOperationCode(), 
+                                                    ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
+                                                    ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
+                                                    serialNumberSaveDTO.getSerialNum(), 
+                                                    ipRecord.getBusinessUnit(), 
+                                                    isPassed);
+                            inspectionQtyToScrap = inspectionQtyToScrap.add(qtyToScrap);
+                        }
                     }
                 }
             } else {
@@ -2658,6 +2702,7 @@ public class InspectionService {
                         null,
                         ipRecord.getBusinessUnit(),
                         isPassed );
+                //TODO: Handle scrap qty for non serialized work order
                 if ( req.getQtyAccepted() == null || !req.getQtyAccepted().equals( BigDecimal.ZERO ) ) {
                     if ( inspectionQtyToAddOrRemove.equals( BigDecimal.ONE ) ) {
                         inspectionQtyToAddOrRemove = req.getQtyAccepted();
@@ -2711,7 +2756,7 @@ public class InspectionService {
                 }
             }
             
-            if ( writeWoUpdates && !inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) ) {
+            if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO ))) {
                 inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
                         ipRecord.getBusinessUnit(),
                         ( ( req.getMasterBusinessUnit() != null ) ? req.getMasterBusinessUnit() : "" ),
@@ -2720,6 +2765,7 @@ public class InspectionService {
                         ( ( ipRecord.getStepOrderSub() != null ) ? Math.toIntExact( ipRecord.getStepOrderSub() ) : 0 ),
                         ( ( !( "T".equals( ipRecord.getReinspect() ) ) ) && ( ipRecord.getQtyAccepted() != null ) ),
                         inspectionQtyToAddOrRemove,
+                        inspectionQtyToScrap,
                         req.getWhoModified(),
                         currentDBDate ); //In Proficy's case, we are sending accepted quantity alone
             }
@@ -4431,14 +4477,20 @@ public class InspectionService {
             case "1916":
                 letter = receivingInspectionService.getSampleLetter(session, businessUnit, inspectLevel, lotQty);
                 if(session != null) {
-                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, currentLevel, letter, measurementType);
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, null, inspectLevel, letter, measurementType);
                 } else {
-                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, currentLevel, letter, measurementType);
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, inspectLevel, letter, measurementType);
                 }
                 sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             default:
-                sampleSize = BigDecimal.ZERO;
+                letter = receivingInspectionService.getSampleLetter(session, businessUnit, inspectLevel, lotQty);
+                if(session != null) {
+                    gas = gAqlSampleDAO.getGAqlSample(session, businessUnit, aql, planCode, letter, null);
+                } else {
+                    gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, planCode, letter, null);
+                }
+                sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
         if(sampleSize.compareTo(lotQty) > 0) {
@@ -4541,7 +4593,7 @@ public class InspectionService {
                     // find index of currentLevel
                     int idx = 0;
                     for(idx = 0; idx < milLevels.size(); idx++) {
-                        if(currentLevel.equals(milLevels.get(idx).getAutoLevel())) {
+                        if(inspectionLevel.equals(milLevels.get(idx).getAutoLevel())) {
                             break;
                         }
                     }
@@ -4556,6 +4608,7 @@ public class InspectionService {
 
                 break;
             default:
+                inspectLevel = inspectionLevel;
                 break;
         }
         return inspectLevel;
@@ -4580,6 +4633,253 @@ public class InspectionService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setIpTraceHistsList(inspectionDAO.getIpTraceableHistoryList(request.getWorkOrder(), request.getSerialNumber(), request.getPartNumber(), businessUnitList));
         
+        return response;
+    }
+    
+    public QIFUploadDTO uploadIpInspection(QIFUploadDTO request) throws Exception, Throwable {
+        QIFUploadDTO response = new QIFUploadDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+           
+        IPInspectionResponseDTO ipInspection = new IPInspectionResponseDTO();
+        
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( request.getBusinessUnit() );
+        String ipTypeCode = bu.getIpTypeCodeDefault();
+        String inspectionType = "";
+        
+        IPInspectRecord ipInspectRecord = new IPInspectRecord();
+        IpType ipType = inspectionDAO.retrieveLatestIpTypeRevision(ipTypeCode, request.getBusinessUnit());
+        
+        if ( ipType != null) {
+            inspectionType = ipType.getDfltNewInspType();
+        } else {
+            inspectionType = "L";
+        }
+           
+        GItemMaster qifPartInfo = qifService.getQIFPartInfo(doc);
+            
+        ipInspectRecord.setPartNumber(qifPartInfo.getPartNumber());
+        ipInspectRecord.setPartRevision(qifPartInfo.getPartRevision());
+        ipInspectRecord.setTypeCode(ipTypeCode);
+        ipInspectRecord.setTypeRev(ipType.getTypeRev());
+        ipInspectRecord.setIptype(inspectionType);
+        ipInspectRecord.setInspStatus("S");
+        ipInspectRecord.setQtyAccepted( BigDecimal.ZERO );
+        ipInspectRecord.setQtyMrb( BigDecimal.ZERO );
+        
+        QIFStatisticalDataDTO statisticalData = qifService.getQIFStatisticalData(doc);
+        
+        if ( !isNullorEmpty(statisticalData.getInspectionStart())) {
+            String inspDate = statisticalData.getInspectionStart();
+            inspDate = inspDate.replace("T", " ");
+            inspDate = inspDate.replace("Z", "");
+            ipInspectRecord.setDateInsp(DateUtils.getDateFromISOString(inspDate));
+        }
+        
+        if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
+            ipInspectRecord.setCustomerNumber(statisticalData.getCustomerNumber());
+        }
+        
+        if ( isNullorEmpty(ipInspectRecord.getInspBy()) ) {
+            ipInspectRecord.setInspBy(request.getLoginId());
+        }
+        
+        if ( isNullorEmpty(ipInspectRecord.getStartedBy()) ) {
+            ipInspectRecord.setStartedBy(request.getLoginId());
+        }
+            
+        List<SerialDTO> serialDTOList = qifService.getQIFSerialNumbers(doc);
+        
+        ipInspectRecord.setLotQty(BigDecimal.valueOf(serialDTOList.size()));
+            
+            
+        ipInspection.setIpRec(ipInspectRecord);
+        ipInspection.setSerialList(serialDTOList);
+        
+        createIpRecord(ipInspection);
+            
+        return response;
+    }
+    
+    public QIFUploadDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
+        QIFUploadDTO response = new QIFUploadDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+        
+        Date now = dateUtils.getCurrentDBDate();
+        
+        String unitOfMeasure = null;
+        
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
+        
+        GItemMaster qifPartInfo = qifService.getQIFPartInfo(doc);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        GItemMaster gItemMaster = itemDAO.getItemMaster( qifPartInfo.getPartNumber(), businessUnits );
+        
+        if ( gItemMaster != null && !isNullorEmpty(gItemMaster.getUnitOfMeasure()) ) {
+            unitOfMeasure = gItemMaster.getUnitOfMeasure();            
+        }
+        
+        QIFStatisticalDataDTO statisticalData = qifService.getQIFStatisticalData(doc);
+        
+        List<QIFCriteriaDataDTO> criteriaDataList = qifService.getQIFCriteriaData(doc);
+        GetIpCriteriaHistAuditTrailResponseDTO critList;
+        
+        for ( int i = 0; i < criteriaDataList.size(); i++ ) {
+            QIFCriteriaDataDTO criteriaData = criteriaDataList.get( i );
+            
+            IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+            
+            critRequest.setCritCode(criteriaData.getCritCode());
+            critRequest.setOperationCode(ipSetup.getDfltKeyValue());
+            critRequest.setProcessCode(ipSetup.getDfltKeyValue());
+            if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
+                critRequest.setPartNumber(qifPartInfo.getPartNumber());
+            } else {
+                critRequest.setPartNumber(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+                critRequest.setPartRevision(qifPartInfo.getPartRevision());
+            }
+            if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
+                critRequest.setCustomer(statisticalData.getCustomerNumber());
+            } else {
+                critRequest.setCustomer(ipSetup.getDfltKeyValue());
+            }
+            critRequest.setBusinessUnit(request.getBusinessUnit());
+            
+            critList = inspectionDAO.getSpecificCrit(critRequest, true);
+            if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
+                continue;
+            }
+            
+            SaveIpCriteriaRequestDTO saveIpCriteriaRequest = new SaveIpCriteriaRequestDTO();
+            IpCriteria ipCriteria = new IpCriteria();
+            
+            ipCriteria.setFirstarticle(ipSetup.getDfltFirstarticle());
+            ipCriteria.setLotByLot(ipSetup.getDfltLotByLot());
+            ipCriteria.setRework(ipSetup.getDfltRework());
+            ipCriteria.setEngineering(ipSetup.getDfltEngineering());
+        
+            if ( !isNullorEmpty(ipSetup.getSampMthdDflt()) ) {
+                ipCriteria.setPlanCode(ipSetup.getSampMthdDflt());
+            }
+        
+            if ( ipSetup.getAqlDflt() != null) {
+                ipCriteria.setAql(ipSetup.getAqlDflt());
+            } else {
+                ipCriteria.setPercentQty(100L);
+            }
+        
+            if ( !isNullorEmpty(ipSetup.getDfltClassification()) ) {
+                ipCriteria.setClassification(ipSetup.getDfltClassification());
+            }
+        
+            if ( !isNullorEmpty(ipSetup.getInspLevelDflt()) ) {
+                ipCriteria.setInspectionLevel(ipSetup.getInspLevelDflt());
+            }
+        
+            if ( "F".equals(ipSetup.getReqCritApproval()) ) {
+                ipCriteria.setApprovedBy("system");
+                ipCriteria.setDateApproved(now);
+                if ( "F".equals(ipSetup.getReqNewCritReadyAppr()) ) {
+                    ipCriteria.setCritStatus("A");
+                }
+            } else {
+                if ( "F".equals(ipSetup.getReqNewCritReadyAppr()) ) {
+                    ipCriteria.setCritStatus("W");
+                } else {
+                    ipCriteria.setCritStatus("N");
+                }
+            }
+        
+            if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
+                ipCriteria.setPartNumber(qifPartInfo.getPartNumber());
+            } else {
+                ipCriteria.setPartNumber(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+                ipCriteria.setPartRevision(qifPartInfo.getPartRevision());
+            }
+        
+            ipCriteria.setBusinessUnit(request.getBusinessUnit());
+        
+            ipCriteria.setPeriodType("N");
+            ipCriteria.setPreloadQtyType("1");
+            ipCriteria.setAttachmentGrpViewable(0L);
+            ipCriteria.setToolNumbersRequired("F");
+            ipCriteria.setAllowAttributeSpecs("F");
+            ipCriteria.setRequireRevision("F");
+            ipCriteria.setReviewCommentsMtsn(0L);
+            ipCriteria.setIsReviewTextRevised("F");
+            ipCriteria.setHostMrpType("IMPORT");
+            ipCriteria.setHostLastImportDate(now);
+            ipCriteria.setPrvntIfPriorCritIncmp("F");
+            ipCriteria.setWhoModified("system");
+            ipCriteria.setAccountability("C");
+            ipCriteria.setCritRev(1L);
+            ipCriteria.setCritDate(now);
+            
+            if ( !isNullorEmpty(unitOfMeasure)) {
+                ipCriteria.setUnits2(unitOfMeasure);
+            }        
+                
+            if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
+                ipCriteria.setCustomerNumber(statisticalData.getCustomerNumber());
+            } else {
+                ipCriteria.setCustomerNumber(ipSetup.getDfltKeyValue());
+            }
+            
+            ipCriteria.setOperationCode(ipSetup.getDfltKeyValue());
+            ipCriteria.setProcessCode(ipSetup.getDfltKeyValue());
+            
+            ipCriteria.setCritCode(criteriaData.getCritCode());
+            ipCriteria.setMeasurementReq(criteriaData.getMeasurementReq());
+            ipCriteria.setMeasurementType(criteriaData.getMeasurementType());
+            ipCriteria.setToleranceType(criteriaData.getToleranceType());
+                        
+            if ( !isNullorEmpty(criteriaData.getCritDesc()) ) {
+                ipCriteria.setCritDesc(criteriaData.getCritDesc());
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getSpecMin()) ) {
+                ipCriteria.setSpecMin(new BigDecimal(criteriaData.getSpecMin()));
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getSpecMax()) ) {
+                ipCriteria.setSpecMax(new BigDecimal(criteriaData.getSpecMax()));
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getTarget()) ) {
+                ipCriteria.setTarget(new BigDecimal(criteriaData.getTarget()));
+            }
+        
+            saveIpCriteriaRequest.setCritRecord(ipCriteria);
+            saveIpCriteriaRequest.setBusinessUnit(request.getBusinessUnit());
+            saveIpCriteriaRequest.setIsCreating(true);
+            saveIpCriteriaRequest.setIsUpdating(false);
+        
+            saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+        }
         return response;
     }
 }

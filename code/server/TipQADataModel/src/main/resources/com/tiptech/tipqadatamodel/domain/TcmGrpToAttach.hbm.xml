@@ -6,7 +6,9 @@
         <comment></comment>
         <id name="tcmGrpToAttachPk" type="long">
             <column name="TCM_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
-            <generator class="identity" />
+            <generator class="native">
+                <param name="sequence">TCM_GRP_TO_ATTACH_SEQ</param>
+            </generator>
         </id>
         <property name="attachmentGrp" type="long">
             <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"/>

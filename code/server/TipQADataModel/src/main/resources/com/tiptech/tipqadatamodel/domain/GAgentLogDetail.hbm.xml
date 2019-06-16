@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated May 23, 2019 10:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GAgentLogDetail" optimistic-lock="version" table="G_AGENT_LOG_DETAIL">
+    <composite-id>
+        <key-property name="logId" column="LOG_ID" type="long"/>
+        <key-property name="logDate" column="LOG_DATE" type="timestamp" length="7"/>
+    </composite-id>
+    <property name="logLevel" type="int">
+      <column length="1" name="LOG_LEVEL" not-null="true">
+        <comment>Info, detail, error, exception, or debug</comment>
+      </column>
+    </property>
+    <property name="logTrace" type="string">
+      <column length="255" name="LOG_TRACE" not-null="true">
+        <comment>Log content</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

@@ -1,8 +1,9 @@
-// LINT_TAG BFCE0436824297905AA2FA7C3F9E82A36B4F463EAADFC0A7651331C68C3D4326
+// LINT_TAG 21CA13F0EB152445A7A9FFE4B3BB12512E24830D3C2CF6FB97C006A65E694BC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Date;
 
 
 
@@ -20,6 +21,9 @@ public class GCommCode  extends DomainBase {
      private String RStatus;
      private String businessUnit;
      private long opportunityCount;
+     private Date hostLastImportDate;
+     private String hostMrpType;
+     private String hostOrganization;
 
     public GCommCode() {
     }
@@ -83,11 +87,35 @@ public class GCommCode  extends DomainBase {
         this.opportunityCount = opportunityCount;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
     @Override
     public String toString() {
-        return "GCommCode{" + "GCommCodePk=" + GCommCodePk + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", opportunityCount=" + opportunityCount + '}';
+        return "GCommCode{" + "GCommCodePk=" + GCommCodePk + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", opportunityCount=" + opportunityCount + ", hostLastImportDate=" + hostLastImportDate + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + '}';
     }
-    
+
 }
 
 

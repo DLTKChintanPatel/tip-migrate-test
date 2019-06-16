@@ -1,4 +1,4 @@
-// LINT_TAG 6788DF3E2C14DCD84BD040E136C9FDECB95EBE0385DE71FC4A867697EC162784
+// LINT_TAG B48BC8E66B0862BE3DCEBAA9248E5A732026F2DAE27DC5E7AF89FEA9EDC0E734
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -10,7 +10,9 @@ import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -627,6 +629,13 @@ public class TrainingManagementDAO extends BaseDAO {
         
     public void updateSaveTmClassSchedule(TmClassSchedule tmClassSchedule, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
+        if(tmClassSchedule.getTmClassSchedulePk() == 0){
+            ZNextId zNextIdTmClassSched = null;
+            if(tmClassSchedule.getClassScheduleSn()== 0){
+                zNextIdTmClassSched = getNext("TM_CLASS_SCHEDULE", tmClassSchedule.getBusinessUnit(), "CLASS_SCHEDULE_SN");
+                tmClassSchedule.setClassScheduleSn(zNextIdTmClassSched.getNextId());
+            }
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -636,8 +645,26 @@ public class TrainingManagementDAO extends BaseDAO {
             PropertyHelper.copyProperties(tmClassSchedule, tmClassScheduleHist, PropertyHelper.getNullPropertyNames(tmClassSchedule));
             
             session.saveOrUpdate(tmClassSchedule);
-            session.update(tmClassSchedule);
+            session.save(tmClassScheduleHist);
             
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteTmClassSchedule(TmClassSchedule tmClassSchedule) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(tmClassSchedule);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -1320,5 +1347,20 @@ public class TrainingManagementDAO extends BaseDAO {
         return success;
     }
     
+    public List<TmPersonnelBumAudit> getTmPersonnelBumAuditList(long pisn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelBumAudit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("pisn", pisn));
+        List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
+        return response;
+    }
     
+    public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnelAudit.class);
+        cr.add(Restrictions.eq("pisn", pisn));
+        List<TmPersonnelAudit> response = (List<TmPersonnelAudit>) cr.list();
+        return response;
+    }
 }

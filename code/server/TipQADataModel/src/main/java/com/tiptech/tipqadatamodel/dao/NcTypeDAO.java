@@ -1,4 +1,4 @@
-// LINT_TAG E3AFAF0E63E3E1AB47827F44AD8C8D2EE906843F50083F69769AC3C70A31BBAD
+// LINT_TAG 23A6EEBE7F57043CEDB09C25CDBD6A8613C1B22E8161D921900349B3126F9FE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,8 +103,18 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.eq("typeCode", aTypeCode));
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType) cr.uniqueResult();
-            
         }
+        return ncType;
+    }
+    
+    public NcType getNcType(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
+        NcType ncType;
+        Criteria cr = session.createCriteria(NcType.class);
+
+        cr.add(Restrictions.eq("typeCode", aTypeCode));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        ncType = (NcType) cr.uniqueResult();
+        
         return ncType;
     }
     
@@ -116,10 +126,13 @@ public class NcTypeDAO extends BaseDAO {
     public NcTypeExtDTO getNcTypeExtDTO(Session session, String aTypeCode, long aTypeRev, String aBusinessUnit) {
         NcTypeExtDTO response = new NcTypeExtDTO();
         NcType ncType;
-        NcTypeExt ncTypeExt;
+        NcTypeExt ncTypeExt = null;
 
         if(aTypeRev > 0) {
             NcTypeHist ncTypeHist = this.getNcTypeHist(session, aTypeCode, aTypeRev, aBusinessUnit);
+            if(ncTypeHist == null) {
+                return response;
+            }
             PropertyHelper.copyProperties(ncTypeHist, response, PropertyHelper.getNullPropertyNames(ncTypeHist));
             NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
             if (ext == null) {
@@ -128,26 +141,30 @@ public class NcTypeDAO extends BaseDAO {
             String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
             PropertyHelper.copyProperties(ext, response, exclude );
             
-        } else { //lgh 12/9/2015: get current type from NC_TYPE
+        } else { 
+            //get current type from NC_TYPE
 
             Criteria cr = session.createCriteria(NcType.class);
 
             cr.add(Restrictions.eq("typeCode", aTypeCode));
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType)cr.uniqueResult();
-            ncTypeExt = ncType.getNcTypeExt();
-            if(ncTypeExt == null) {
-                ncTypeExt = new NcTypeExt();
-                ncTypeExt.setBusinessUnit(ncType.getBusinessUnit());
-                ncTypeExt.setTypeCode(ncType.getTypeCode());
+            
+            if (ncType != null) {
+                ncTypeExt = ncType.getNcTypeExt();
+                if (ncTypeExt == null) {
+                    ncTypeExt = new NcTypeExt();
+                }
+                ncTypeExt.setBusinessUnit(aBusinessUnit);
+                ncTypeExt.setTypeCode(aTypeCode);
                 ncTypeExt.setNcType(ncType);
                 ncType.setNcTypeExt(ncTypeExt);
                 session.saveOrUpdate(ncType);
-            }
-            PropertyHelper.copyProperties(ncType, response);
-            String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
-            PropertyHelper.copyProperties(ncTypeExt, response, exclude);
+                PropertyHelper.copyProperties(ncType, response);
+                String[] exclude = {"ncTypePk", "businessUnit", "typeCode"};
+                PropertyHelper.copyProperties(ncTypeExt, response, exclude);
 
+            }
         }
         return response;
     }
@@ -534,11 +551,11 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcTypeExtDTO saveOrUpdateNcType(Session session, NcTypeExtDTO nctype, boolean isNew) throws Exception {
 
-        NcType saveNcType = new NcType();
-        NcTypeExt ncExt = saveNcType.getNcTypeExt();
+        NcType saveNcType = null;
+        NcTypeExt ncExt = null;
         Long typeRev = Long.valueOf(0);
         if(isNew) {
-            BeanUtils.copyProperties(nctype, saveNcType);
+            saveNcType = new NcType();
             //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
             //meaning getLatestNcTypeHistForBu was called previous.
             if(nctype.getTypeRev() > 0) {
@@ -548,22 +565,28 @@ public class NcTypeDAO extends BaseDAO {
             saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
             ncExt = saveNcType.getNcTypeExt();
             typeRev = saveNcType.getTypeRev();
-            
-            Set<String> excludeSet = PropertyHelper.getNullPropertyNamesSet(nctype);
-            excludeSet.add("ncTypePk");
-            String[] propertiesToIgnore = new String[excludeSet.size()];
-            propertiesToIgnore = excludeSet.toArray(propertiesToIgnore);
-            BeanUtils.copyProperties(nctype, saveNcType, propertiesToIgnore);
-            if(ncExt == null) {
-                ncExt = new NcTypeExt();
-                saveNcType.setNcTypeExt(ncExt);
-                ncExt.setNcType(saveNcType);
-            }
-            BeanUtils.copyProperties(nctype, ncExt, propertiesToIgnore);
         }
+        
+        Set<String> excludeSet = PropertyHelper.getNullPropertyNamesSet(nctype);
+        excludeSet.add("ncTypePk");
+        String[] propertiesToIgnore = new String[excludeSet.size()];
+        propertiesToIgnore = excludeSet.toArray(propertiesToIgnore);
+        BeanUtils.copyProperties(nctype, saveNcType, propertiesToIgnore);
+        if(ncExt == null) {
+            ncExt = new NcTypeExt();
+            saveNcType.setNcTypeExt(ncExt);
+            ncExt.setNcType(saveNcType);
+        }
+        BeanUtils.copyProperties(nctype, ncExt, propertiesToIgnore);
 
         saveNcType.setRevDate(utilDAO.getDBCurrentDate(session));
         saveNcType.setTypeRev(typeRev + 1);
+
+        if(isNew) {
+            session.save(saveNcType);
+        } else {
+            session.update(saveNcType);
+        }
         
         NcTypeHist ncTypeHist = new NcTypeHist();
         BeanUtils.copyProperties(saveNcType, ncTypeHist);
@@ -573,13 +596,6 @@ public class NcTypeDAO extends BaseDAO {
         
         ncTypeExtHist.setNcTypeHist(ncTypeHist);
         ncTypeHist.setNcTypeExtHist(ncTypeExtHist);
-
-        
-        if(isNew) {
-            session.save(saveNcType);
-        } else {
-            session.update(saveNcType);
-        }
 
         session.save(ncTypeHist);
         
@@ -962,7 +978,7 @@ public class NcTypeDAO extends BaseDAO {
     public List<caRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
         List<caRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC  \n" +
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
                     " FROM  CA_TYPE_HIST ca \n" +
                     " INNER JOIN  \n" +
                     "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
@@ -982,6 +998,7 @@ public class NcTypeDAO extends BaseDAO {
             caRelationDTO temp = new caRelationDTO();
             temp.setType((String) item[0]);
             temp.setTypeDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
             response.add(temp);
         }
         return response;

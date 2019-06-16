@@ -1,4 +1,4 @@
-// LINT_TAG D29DF3AD6F724021F6FD55319712C85EF3E03102A00AAB0C2E8A882A24BAD0B
+// LINT_TAG B2A83F0394C88D4BC4B9462070FEC207148510B3E6C217F6F7E7AAEFCED51BC1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,7 @@ public class GSerialAssign  extends DomainBase {
      protected String commentsText;
      protected String modelNumber;
      protected String itemType;
+     protected boolean isScrapped;
 
     public GSerialAssign() {
     }
@@ -367,6 +368,14 @@ public class GSerialAssign  extends DomainBase {
 
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public boolean isIsScrapped() {
+        return isScrapped;
+    }
+
+    public void setIsScrapped(boolean isScrapped) {
+        this.isScrapped = isScrapped;
     }
 
 }

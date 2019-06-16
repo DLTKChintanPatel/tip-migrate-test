@@ -1,4 +1,4 @@
-// LINT_TAG 6875F2620BA53DDE21781A6565B56B13A14D2675A24E426AFA28FEDCE812EDC6
+// LINT_TAG 2E276407DB816E614B8E8484A30F6FEF9F366BE4DD4C9B2A3DFAD55F2A30ECF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -400,6 +400,9 @@ public class LookupService {
     @Autowired
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
     
+    @Autowired
+    private SerialService serialService;
+    
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -603,7 +606,9 @@ public class LookupService {
 
     public FindFormLoginIdResponseDTO getLoginIdList(FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
         response.setLoginIdList(loginIdList);
         return response;
@@ -646,10 +651,23 @@ public class LookupService {
         return response;
     }
 
-    public FindFormSerialAssignResponseDTO getSerialAssignList(FindFormSerialAssignRequestDTO req) {
+    public FindFormSerialAssignResponseDTO getSerialAssignList(FindFormSerialAssignRequestDTO req) throws Exception {
         FindFormSerialAssignResponseDTO response = new FindFormSerialAssignResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
+        if(!serialAssignList.isEmpty()) {
+            String partNumber = serialAssignList.get(0).getPartNumber();
+            List<String> assignedSerials = serialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+            //Get serials which are dispositioned to scrap or distroyed
+            List<String> serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, businessUnits, assignedSerials );
+            for(String serialNuber : serialWithFailedDisposition) {
+                for(GSerialAssign serialAssignObj : serialAssignList) {
+                    if(serialAssignObj.getSerialnum().equals(serialNuber) ) {
+                        serialAssignObj.setIsScrapped(true);
+                    }
+                }
+            }
+        }
         response.setSerialAssignList(serialAssignList);
         return response;
     }
@@ -789,7 +807,13 @@ public class LookupService {
         FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GAltItem> altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
-        response.setAltItemList(altItemList);
+        List<GAltItem> newAltItemList = new ArrayList<>();
+        for(GAltItem altItem : altItemList) {
+            if(!exportLicenseSvc.exportRestricted(altItem.getPartNumber(), null, true)) {
+                newAltItemList.add(altItem);
+            }
+        }
+        response.setAltItemList(newAltItemList);
         return response;
     }
 

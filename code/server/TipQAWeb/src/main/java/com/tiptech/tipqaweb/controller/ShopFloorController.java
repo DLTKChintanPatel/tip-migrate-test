@@ -1,4 +1,4 @@
-// LINT_TAG 7883F934CF65767B418A8C3EDCBFC7E47E0D3FE624ABC9C458E795E53BE90972
+// LINT_TAG F18AF64F3B526039CC7E2A71B1EC99B40351EBF7253250B806A1D741D97E6844
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -827,7 +827,11 @@ public class ShopFloorController {
                 for (int i=0; i<stepList.size(); i++) {
                     WoOpStepResultDTO step = stepList.get(i);
                     List<Long> steps = new ArrayList<>();
-                    for(int j=i;j<stepList.size(); j++) {
+                    for(int j=i;j<=stepList.size(); j++) {
+                        if(stepList.size() == j) {
+                            i=j;
+                            break;
+                        }
                         if(stepList.get(j).getWorkOrder() == null ? step.getWorkOrder() == null : stepList.get(j).getWorkOrder().equals(step.getWorkOrder())) {
                             steps.add(stepList.get(j).getStepOrder());
                         } else {

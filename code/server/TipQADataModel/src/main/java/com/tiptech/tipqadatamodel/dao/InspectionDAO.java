@@ -1,4 +1,4 @@
-// LINT_TAG 77A0BC1955D344749D4750E43CCEB628C24BB65FC177C01C96950B4E4F65C497
+// LINT_TAG DCB883B09A8C6F543794723B7EF4CC04DE5A8964C220855ACDDC02CED987C432
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1145,6 +1145,26 @@ public class InspectionDAO extends BaseDAO {
 
         List<IpTransact> transact = cr.list();
         return transact;
+    }
+    
+    public IpTransact getIpTransactByTransactSn(Session session, String busUnit, long transSn) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpTransact> criteria = builder.createQuery(IpTransact.class);
+        Root<IpTransact> root = criteria.from(IpTransact.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("riTransactSn"), transSn));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<IpTransact> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
     }
     
     public List<IpTransact> getIpTransactionData ( List<String> businessUnit, Long ipsn ) {

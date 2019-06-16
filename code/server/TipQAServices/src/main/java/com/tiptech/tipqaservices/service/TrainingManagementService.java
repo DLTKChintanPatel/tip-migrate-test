@@ -1,4 +1,4 @@
-// LINT_TAG 51E7BFFE8B8834718B84DFE30F4BD0E7D7FCA045538ED8BB7F2AA684E13D0536
+// LINT_TAG 48E157FDAD1D542CEB6FABC2F92040D936F41C8B8C286FCAF78E168A51EFFA6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.habarisoft.scroogexhtml.ScroogeXHTML;
+import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -43,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
@@ -88,12 +91,20 @@ import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import static java.util.Objects.isNull;
 import java.util.logging.Level;
 import org.apache.commons.lang3.StringUtils;
 
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
+import java.io.InputStream;
+import java.io.StringWriter;
+import static java.util.Objects.isNull;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Document;
+import javax.swing.text.rtf.RTFEditorKit;
+import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -563,14 +574,17 @@ public class TrainingManagementService {
                 TmClassSchedule  tmClassSchedule = new TmClassSchedule();
                 PropertyHelper.copyProperties(result, tmClassSchedule, getNullPropertyNames(result));
            
-                if(req.isIsNew()){
-                    tmClassSchedule.setRevision(1);
-                }else{
-                    tmClassSchedule.setRevision(tmClassScheduleDTO.getRevision() + 1);
-                }     
-                tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
-                trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
+                if(req.getIsDeleting() == null || !req.getIsDeleting()){
+                  tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
+                  tmClassSchedule.setWhoModified(userInfo.getLoginId());
+                  tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                  trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
+                }   
+                else if(req.getIsDeleting()){
+                    trainingManagementDAO.deleteTmClassSchedule(tmClassSchedule);
+                }
+
+                
                 
             }
         }
@@ -1012,6 +1026,7 @@ public class TrainingManagementService {
                 if(!isNull(tmJobCode)) {
                     TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
                     BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                    tmPersonnelBumJob.setRStatus("A");
                     trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
                 } else {
                     response.setMessage("ENTER_VALID_JOB_CODE");
@@ -1033,7 +1048,7 @@ public class TrainingManagementService {
     public TmPersonnelMasterSaveUpdateDTO saveOrUpdatePersonnelMaster(TmPersonnelMasterSaveUpdateDTO request) throws Exception {
         TmPersonnelMasterSaveUpdateDTO response = new TmPersonnelMasterSaveUpdateDTO();
 
-        TmPersonnelDTO tmPersonnelDTO = request.getTmPersonnelDTO().get(0);
+        TmPersonnelDTO tmPersonnelDTO = request.getTmPersonnelDTO();
         tmPersonnelDTO.setBusinessUnit(request.getBusinessUnit());
         tmPersonnelDTO.setWhoModified(userInfo.getLoginId());
         tmPersonnelDTO.setDateModified(dateUtils.getCurrentDBDate());
@@ -1091,6 +1106,11 @@ public class TrainingManagementService {
             tmPersonnel.setPisn(pisn);
         }
         trainingManagementDAO.saveUpdateObject(tmPersonnel);
+        TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
+        BeanUtils.copyProperties(tmPersonnel , tmPersonnelAudit);
+        tmPersonnelAudit.setTmPersonnelAuditPk(0);
+        trainingManagementDAO.saveUpdateObject(tmPersonnelAudit);
+
         
         TmPersonnelBum tmPersonnelBum = trainingManagementDAO.getTmPersonalBum(tmPersonnel.getPisn(), request.getBusinessUnit());
         if(tmPersonnelBum == null) {
@@ -1110,8 +1130,10 @@ public class TrainingManagementService {
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelMasterQueryListRequestDTO);
 //        TmPwadmin tmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TmPwadmin.class);
         
-        List<TmPersonnelDTO> tmPersonnelDTOList =  trainingManagementDAO.getPersonnelMasterQueryResult(tmPersonnelMasterQueryListRequestDTO,  2, request.getBusinessUnit(), userInfo.getLoginId(), null, userInfo.getDeptResp());
-        response.setTmPersonnelDTO(tmPersonnelDTOList);
+        List<TmpersonnelJobDTO> jobList = trainingManagementDAO.getTmPersonnelBumJob(tmPersonnelBum.getPisn(), tmPersonnelBum.getBusinessUnit());
+        tmPersonnelDTO.setTmpersonnelJobDTO(jobList);
+        
+        response.setTmPersonnelDTO(tmPersonnelDTO);
         return response;
     }
     
@@ -1223,6 +1245,61 @@ public class TrainingManagementService {
         
         response.setTmClassScheduleDTO(list);
         
+        return response;
+    }
+    
+    public TmPersonnelMasterAuditResponseDTO getTmPersonnelMasterHistory(TmPersonnelMasterAuditRequestDTO request) throws SQLException, IOException, BadLocationException{
+        TmPersonnelMasterAuditResponseDTO response = new TmPersonnelMasterAuditResponseDTO();
+        if(request.getPisn() > 0){
+            if(request.isIsFromTmPmBumScreen()){
+                response.setTmPersonnelBumAuditList(trainingManagementDAO.getTmPersonnelBumAuditList(request.getPisn(), request.getBusinessUnit()));
+            }
+            else{
+                List<TmPersonnelAudit> tmPersonnelAuditList = trainingManagementDAO.getTmPersonnelAuditList(request.getPisn());
+                for(TmPersonnelAudit record : tmPersonnelAuditList){
+                    if(record.getCommentsText() != null){
+                        InputStream inForText = null;
+                        InputStream inForHtml = null;
+                        String text = null;
+                        String htmlText = null;
+                        
+                        htmlText = record.getCommentsText().getSubString(1, (int) record.getCommentsText().length());
+                        if (htmlText.startsWith("{\\rtf1")) {
+                            inForText = record.getCommentsText().getAsciiStream();
+                            inForHtml = record.getCommentsText().getAsciiStream();
+                            RTFEditorKit rtfParser = new RTFEditorKit();
+                            Document document = rtfParser.createDefaultDocument();
+                            rtfParser.read(inForText, document, 0);
+                            text = document.getText(0, document.getLength());
+                            String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                            // create a converter instance
+                            ScroogeXHTML scrooge = new ScroogeXHTML();
+        //                 configure conversion options
+                            scrooge.setAddOuterHTML(true);
+                            scrooge.setConvertTables(true);
+                            scrooge.setDocumentType(DocumentType.HTML5);
+                            htmlText = scrooge.convert(rtfText);
+                        } else {
+                            htmlText = record.getCommentsText().getSubString(1, (int) record.getCommentsText().length());
+                            text = htmlText;
+                        }
+
+                        if (!isNull(htmlText)) { // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
+                            htmlText = htmlText.replace("<title>Untitled document</title>", "");
+                        }
+                        if (text.length() == 0) {
+                            StringWriter w = new StringWriter();
+                            IOUtils.copy(record.getCommentsText().getCharacterStream(), w);
+                            text = w.toString();
+                            htmlText = text;
+                        }
+                        record.setCommentsTextString(htmlText);
+                        record.setCommentsText(null);
+                    }
+                }
+                response.setTmPersonnelAuditList(tmPersonnelAuditList);
+            }
+        }
         return response;
     }
 }

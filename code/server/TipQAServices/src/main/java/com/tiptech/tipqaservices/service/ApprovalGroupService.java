@@ -1,4 +1,4 @@
-// LINT_TAG D789508A96DE5FAEB4B97FEE220B7A50CC8D46827AAA109A1D4F2BED06D3BE9A
+// LINT_TAG A0A60FEC0DA5D6BC9049E9F43DA954F16E0FE15341BB590AB982745AE1300FD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,13 +21,15 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRelUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
@@ -360,7 +362,18 @@ public class ApprovalGroupService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-
+        
+        if (result != null) {
+            for (GApprGroupsToLoginRel rel : result) {
+                if (rel.getLoginid() != null) {
+                    AcIds acIds = userDAO.getAcIds(rel.getLoginid());
+                    if (acIds != null) {
+                        rel.setFirstName(acIds.getFirstname());
+                        rel.setLastName(acIds.getLastname());
+                    }
+                }
+            }
+        }
         response.setRelations(result);
 
         return response;
@@ -452,7 +465,7 @@ public class ApprovalGroupService {
         for (int i = 0; i < req.getRelations().size(); i++) {
             AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
             if (!isNull(loginIdObj)) {
-                if(StringHelper.isNullorEmpty(loginIdObj.getEmail()) || "F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))) {
+                if(isNullorEmpty(loginIdObj.getEmail()) || "F".equals(this.canLoginIdReceiveEmail(req.getAppliesToModule(), loginIdObj))) {
                     invalidLoginIds.add(loginIdObj.getLoginid());
                     response.setMessage("LOGIN_ID_NOT_CONFIGURED");
                 } else {
@@ -470,10 +483,10 @@ public class ApprovalGroupService {
                         // clear existing
                         gApprGroupsToLoginRelDAO.clearUseForEscalation(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
                         rec.setUseAsEscalation("T");
-                    } else if(StringHelper.isNullorEmpty(rec.getUseAsEscalation())) {
+                    } else if(isNullorEmpty(rec.getUseAsEscalation())) {
                         rec.setUseAsEscalation("F");
                     } 
-                    if(StringHelper.isNullorEmpty(rec.getAppliesToApprovals())) {
+                    if(isNullorEmpty(rec.getAppliesToApprovals())) {
                         rec.setAppliesToApprovals("F");
                     }
                     if("T".equals(rec.getUseAsPrimary())) {
@@ -481,7 +494,7 @@ public class ApprovalGroupService {
                         //removed because you can manually allow multiple primary. 
                         //gApprGroupsToLoginRelDAO.clearUseAsPrimary(req.getApprovalGroup(), req.getBusinessUnit(), req.getAppliesToModule(), rec.getLoginid());
                         rec.setUseAsPrimary("T");
-                    } else if(StringHelper.isNullorEmpty(rec.getUseAsPrimary())) {
+                    } else if(isNullorEmpty(rec.getUseAsPrimary())) {
                         rec.setUseAsPrimary("F");
                     }
                     gApprGroupsToLoginRelDAO.saveOrUpdate(rec);
@@ -490,7 +503,7 @@ public class ApprovalGroupService {
                 response.setMessage("ENTER_VALID_LOGIN_ID");
             }
         }
-        if(StringHelper.isNullorEmpty(response.getMessage())) {
+        if(isNullorEmpty(response.getMessage())) {
             List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
             List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
             response.setRelations(result);
@@ -513,6 +526,31 @@ public class ApprovalGroupService {
         ApprGroupsOverviewResponseDTO response = new ApprGroupsOverviewResponseDTO();
         List<ApprGroupsOverviewDTO> res = gApprGroupsToLoginRelDAO.getApprGroupsIds(req.getApprovalGroup(), req.getModule(), req.getBusinessUnit(), req.isApproval());
         response.setApprovalGroupRelOverview(res);
+        return response;
+    }
+    
+    public ApprovalGroupResponseDTO checkApprForceLoginId(ApprovalGroupRequestDTO req) {
+        ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if(!isNullorEmpty(req.getApprovalGroup()) && (req.getApprovalGroup().equals(req.getApprovalGroup().toUpperCase()))){
+            GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
+            if(!isNull(gApprGroupsRecord)){
+                if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
+                    List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList, req.getModule());
+                    if (recordList != null) {
+                        for (GApprGroupsToLoginRel rel : recordList) {
+                            AcIds acIds = userDAO.getAcIds(rel.getLoginid());
+                            rel.setFirstName(acIds.getFirstname());
+                            rel.setLastName(acIds.getLastname());
+                        }
+                        response.setLoginIdList(recordList);
+                    } else {
+                        response.setMessage("LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP");
+                    }
+                }
+                response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
+            }
+        }
         return response;
     }
 }

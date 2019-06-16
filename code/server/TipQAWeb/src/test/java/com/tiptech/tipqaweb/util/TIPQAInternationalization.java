@@ -1,4 +1,4 @@
-// LINT_TAG ADE86B6E3C9496383C43A556841E61C9915A65B05CD37D950A4B138C62D62FE0
+// LINT_TAG C81CA16DAE4467C0B0906C7EF51B7360153ED3483FB1111B801D3C0E9679609C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,10 @@ public class TIPQAInternationalization {
 
         String spanish_i18N_file = rootFolderPath + "language.properties_Updated.es_ES";
         String french_i18N_file = rootFolderPath + "language.properties_Updated.fr_FR";
+        
+        String chinese_i18N_file = rootFolderPath + "language.properties_Updated.zh-CN";
+        String japanese_i18N_file = rootFolderPath + "language.properties_Updated.ja_JP";
+        String korean_i18N_file = rootFolderPath + "language.properties_Updated.ko_KR";
 
         
         try {
@@ -43,11 +47,43 @@ public class TIPQAInternationalization {
             english.load(reader);
             FileWriter writer = new FileWriter(english_i18N_reorderedFile);
             english.store(writer, english_i18N_reorderedFile);
-
+            
+            /**
+             * Logic to find which keys are not UPPER CASE by Standard - BEGINS
+            */
+            /*FileWriter badPropertywriter = new FileWriter(english_i18N_file+".bad");
+            Properties badEnglishProperties = new Properties();
+            
+            
+            Iterator englishIter = english.entrySet().iterator();
+            String key, value;
+            while (englishIter.hasNext()) {
+                Map.Entry<String, String> pair = (Map.Entry<String, String>) englishIter.next();
+                key = pair.getKey();
+                if(!key.equals(key.toUpperCase())) {
+                    badEnglishProperties.setProperty(key, pair.getValue());
+                }
+            }
+            badEnglishProperties.store(badPropertywriter, english_i18N_file+".bad");
+            if(!badEnglishProperties.isEmpty()) {
+                System.err.println("The property keys are not up to standard. Please review the file with .bad extension for details");
+                System.exit(-1);
+            }*/
+            /**
+             * Logic to find which keys are not UPPER CASE by Standard - ENDS
+            */
+            
             Properties spanishProperties = new Properties();
             FileWriter spanishWriter = new FileWriter(spanish_i18N_file);
             Properties frenchProperties = new Properties();
             FileWriter frenchWriter = new FileWriter(french_i18N_file);
+            
+            Properties chineseProperties = new Properties();
+            FileWriter chineseWriter = new FileWriter(chinese_i18N_file);
+            Properties japaneseProperties = new Properties();
+            FileWriter japaneseWriter = new FileWriter(japanese_i18N_file);
+            Properties koreanProperties = new Properties();
+            FileWriter koreanWriter = new FileWriter(korean_i18N_file);
 
             
             Translate translate = TranslateOptions.newBuilder().setApiKey("AIzaSyCN-f0A7AC_L6avOKkIRYIiZz-b16YHh0Y").build().getService();
@@ -63,10 +99,22 @@ public class TIPQAInternationalization {
 
                 Translation frenchTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("fr"));
                 frenchProperties.setProperty(pair.getKey(), frenchTranslation.getTranslatedText());
+                
+                Translation chineseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("zh-CN"));
+                chineseProperties.setProperty(pair.getKey(), chineseTranslation.getTranslatedText());
+
+                Translation japaneseTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ja"));
+                japaneseProperties.setProperty(pair.getKey(), japaneseTranslation.getTranslatedText());
+                
+                Translation koreanTranslation = translate.translate(pair.getValue(), TranslateOption.sourceLanguage("en"), TranslateOption.targetLanguage("ko"));
+                koreanProperties.setProperty(pair.getKey(), koreanTranslation.getTranslatedText());
             }
 
             spanishProperties.store(spanishWriter, spanish_i18N_file);
             frenchProperties.store(frenchWriter, french_i18N_file);
+            chineseProperties.store(chineseWriter, chinese_i18N_file);
+            japaneseProperties.store(japaneseWriter, japanese_i18N_file);
+            koreanProperties.store(koreanWriter, korean_i18N_file);
         } catch (Exception e) {
             e.printStackTrace();
         }

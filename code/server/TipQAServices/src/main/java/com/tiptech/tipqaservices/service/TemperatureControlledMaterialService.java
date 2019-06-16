@@ -1,4 +1,4 @@
-// LINT_TAG EBCA3464181368EBD094CFFAC873D737DA8BCC992EA0B1353D40E7BA59437B6A
+// LINT_TAG 1463B39939BF148F8ECF314A46A79BED16835696AD0E201736BD8AD1909B7F4C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -155,16 +155,22 @@ public class TemperatureControlledMaterialService {
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
-                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive()) || !"IN".equals(invStatus.getStatus())) {
+                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if (!"IN".equals(invStatus.getStatus())) {
+                    success = false;
+                    response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
                 }
@@ -194,7 +200,9 @@ public class TemperatureControlledMaterialService {
                 BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn");
                 Calendar roomTemperatureExpirationDate = Calendar.getInstance();
                 roomTemperatureExpirationDate.setTime(dateUtils.getCurrentDBDate());
-                roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
+                if(inventoryRecord.getRemainingRoomMinutes() != null) {
+                    roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
+                }
                 transactionRecord.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate.getTime());
                 transactionRecord.setStatusType(invStatus.getStatus());
                 transactionRecord.setTcmTransactionPk(0L);
@@ -281,16 +289,22 @@ public class TemperatureControlledMaterialService {
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
-                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive()) || !"OUT".equals(invStatus.getStatus())) {
+                if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
+                    response.setErrorValue(invStatus.getTitle());
+                    break;
+                }
+                if (!"OUT".equals(invStatus.getStatus())) {
+                    success = false;
+                    response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
                     response.setErrorValue(invStatus.getTitle());
                     break;
                 }
                 Calendar compareDate = Calendar.getInstance();
                 compareDate.setTime(dateUtils.getCurrentDBDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-                if (record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
                 }

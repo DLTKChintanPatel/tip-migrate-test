@@ -1,4 +1,4 @@
-// LINT_TAG 58BBCDB2A9F764EDCF83941FF58D0CF25211879152898508628282D4D56D0A89
+// LINT_TAG 452ABB6E794E95B3B9665D53CA674F11A1103297F14573035CEDE376A0C460
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,12 @@ public class InterfaceAgentOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonProperty("NoOfDaysToPurgeLog")
+    public Long noOfDaysToPurgeLog;
+    
+    @JsonProperty("NoOfDaysToPurgeSuccRec")
+    public Long noOfDaysToPurgeSuccRec;
 
     public InterfaceAgentOptions() {
     }

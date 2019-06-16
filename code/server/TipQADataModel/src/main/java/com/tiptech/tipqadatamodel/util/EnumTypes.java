@@ -1,5 +1,9 @@
-// LINT_TAG B9BAF07787F5D6138539D494113B1F6830EEE006E37F53F524D8ACC7E590C4FD
+// LINT_TAG BB366466E7DEDE51C05008C7D276B3ED2B8324C75A3E9750A50E24207F039E1E
 package com.tiptech.tipqadatamodel.util;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class EnumTypes {
     
@@ -56,7 +60,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -128,7 +132,7 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    }
+    };
               
     public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {
         RECEIVE,
@@ -196,7 +200,7 @@ public final class EnumTypes {
 
             return isSupported;
         }
-    }
+    };
 
     public static enum INFO_DRILLDOWN_TYPE {
         ASSIGNTO(0),
@@ -252,8 +256,202 @@ public final class EnumTypes {
         public char getValue() {
             return value;
         }
+    };
+    
+    public static enum MRP_TYPE {
+        DELTEK ("DELTEK"),
+        INFOR ("INFOR"),
+        MANUGISTICS ("MANU"),
+        ORACLE ("ORACLE"),
+        SAP ("SAP"),
+        TIPQA ("TIPQA");
+
+        private final String value;
+        private MRP_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
         
+        //public MRP_TYPE getType(String value) {
+        //    return this;
+        //}
+    };
+    
+    public static enum INTERFACE_TYPE {
+        DELTEKTOQA ("DELTEKTOQA"),
+        QATODELTEK ("QATODELTEK"),
+        INFORTOQA ("INFORTOQA"),
+        QATOINFOR ("QATOINFOR"),
+        QAVALIDATION ("QAVALIDATION"),    //Infor To QA
+        QATRANSACTION ("QATRANSACTION"),  //QA To Infor
+        ORACLETOQA ("ORACLETOQA"),
+        QATOORACLE ("QATOORACLE"),
+        SAPTOQA ("SAPTPQA"),
+        QATOSAP ("QATOSAP"),
+        HOSTTOQA ("HOSTTOQA"),
+        QATOHOST ("QATOHOST");
+
+        private final String value;
+        private INTERFACE_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+        //public MRP_TYPE getType(String value) {
+        //    return this;
+        //}
+    };
+    
+    public static enum MRP_ORACLE_VERSION {
+        V11 ("V11.0"),
+        R12 ("R12"),
+        R1225 ("R12.2.5");
+
+        private final String value;
+        private MRP_ORACLE_VERSION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT {
+        ASL ("ASL"),
+        BOM ("BOM"),
+        COMMODITY ("Commodity"),
+        CONTRACT ("Contract"),
+        CUSTOMER ("Customer"),
+        ITEM_MASTER ("ItemMaster"),
+        PO_LINE ("POLine"),
+        RECEIVER ("Receiver"),
+        REPAIR_ORDER ("RepairOrder"),
+        ROUTING ("Routing"),
+        SN_ASSIGN ("SNAssign"),
+        VENDOR ("Vendor"),
+        WORK_ORDER ("WorkOrder"),
+        ASL_OUT ("ASLOut"),
+        RCEIVER_OUT ("ReceiverOut");
+
+        private final String value;
+
+        private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;
+
+        private BACKGROUND_AGENT(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, BACKGROUND_AGENT> map = new ConcurrentHashMap<String, BACKGROUND_AGENT>();
+            for (BACKGROUND_AGENT instance : BACKGROUND_AGENT.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_LOG_LEVEL {
+        FATAL (0),
+        EXCEPTION (1),
+        ERROR (2),
+        WARNING (3),
+        DETAIL (4),
+        DEBUG (5);
+
+        private final int value;
+
+        private BACKGROUND_AGENT_LOG_LEVEL(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
+    
+    public static enum BACKGROUND_AGENT_LOG_OPTION {
+        ERROR ("Errors"),
+        WARNING ("Warnings"),
+        DETAIL ("Detailed"),
+        DEBUG ("All Msgs");
+
+        private final String value;
+
+        private static final Map<String, BACKGROUND_AGENT_LOG_OPTION> ENUM_MAP;
+
+        private BACKGROUND_AGENT_LOG_OPTION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
+        static {
+            Map<String, BACKGROUND_AGENT_LOG_OPTION> map = new ConcurrentHashMap<String, BACKGROUND_AGENT_LOG_OPTION>();
+            for (BACKGROUND_AGENT_LOG_OPTION instance : BACKGROUND_AGENT_LOG_OPTION.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static BACKGROUND_AGENT_LOG_OPTION getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+
+        public int getIntValue() {
+            int response = 6;  //DEBUG
+            switch (value) {
+                case "Errors":
+                    response = 3;
+                    break;
+                case "Warnings":
+                    response = 4;
+                    break;
+                case "Detailed":
+                    response = 5;
+                    break;
+                case "All Msgs":
+                    response = 6;
+                    break;
+                default:
+                    response = -1;
+                    break;
+            }
+            return response;
+        }
+    };
+    
+    public static enum AGENT_STAT {
+        SUCCESS (0),
+        WARNING (1),
+        FAILURE (2);
+
+        private final int value;
+
+        private AGENT_STAT(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+    };
     
     
-}
 }

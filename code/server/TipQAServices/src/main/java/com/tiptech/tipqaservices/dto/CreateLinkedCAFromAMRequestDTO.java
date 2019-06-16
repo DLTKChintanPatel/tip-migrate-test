@@ -1,4 +1,4 @@
-// LINT_TAG 835DB2886BDA388CE54D5CEB3200EF78EBCFE2D70205B43B1170336418863FFC
+// LINT_TAG FC0FB208927BA224CE6F78169086C3D3CDEFCD9459209AB0D43EE5E155950398
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,8 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AmResult;
-import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CalineDDTO;
 import java.util.List;
 
 /**
@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class CreateLinkedCAFromAMRequestDTO {
     private CaCreateOrUpdateRequestDTO caRecordDataInfo;
-    private List<CalineD> calineList;
+    private List<CalineDDTO> calineList;
     private List<AmResult> amResultList;
 //    private long typeRev;
 //    private String caType;
@@ -31,11 +31,11 @@ public class CreateLinkedCAFromAMRequestDTO {
         this.caRecordDataInfo = caRecordDataInfo;
     }
 
-    public List<CalineD> getCalineList() {
+    public List<CalineDDTO> getCalineList() {
         return calineList;
     }
 
-    public void setCalineList(List<CalineD> calineList) {
+    public void setCalineList(List<CalineDDTO> calineList) {
         this.calineList = calineList;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 412A2E4787C91CE7DD4D72B58D192D6C45D86AC2F2E2232345204D9204D66733
+// LINT_TAG 340DF0A505F5A0F518544FB356888F0AF8D0862D13D8945F1FBC0D9AB3CFA65B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -268,6 +268,9 @@ public class SecurityGroupService {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();
             BeanUtils.copyProperties(secGrpToApprList.get(i), obj);
             GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, secGrpToApprList.get(i).getApprovalGroup());
+            if(apprGroup == null) {
+                continue;
+            }
             obj.setApprovalGroupDesc(apprGroup.getGroupName());
             res.add(obj);
         }

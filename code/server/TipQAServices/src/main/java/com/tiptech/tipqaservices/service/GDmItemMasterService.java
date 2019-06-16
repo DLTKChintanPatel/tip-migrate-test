@@ -1,4 +1,4 @@
-// LINT_TAG F72ABEA3C490766A388866C177704E8539E7D918BDF6C5CBB5486B269F74A9C5
+// LINT_TAG 66D59A5DD8414BDD9EEF4BD065EE7996978ADB1D6EDB6D22DFA0E00ECFC0579D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,19 +39,22 @@ public class GDmItemMasterService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public ResultDTO saveOrUpdateGDmItemMasterRel(GDmItemMasterRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
         GDmItemMasterRel gDmItemMasterRel = null;
-
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         for (GDmItemMasterRel gDmItemMasterRelObj : req.getDmItemMasterRelList()) {
             gDmItemMasterRel = gDmItemMasterDAO.getGDmItemMasterRel(req.getDmsn(), gDmItemMasterRelObj.getPartNumber(), gDmItemMasterRelObj.getBusinessUnit());
             if (gDmItemMasterRel != null && gDmItemMasterRelObj.getGDmItemMasterRelPk() == 0) {
-                response.setMessage("DUPLICATE_PART_NUMBER");
+                response.setMessage("DUPLICATE_PART_NUMBER_EXIST");
                 return response;
             } else {
                 if(!StringHelper.isNullorEmpty(gDmItemMasterRelObj.getPartNumber())){
-                  GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber());
+                  GItemMaster gItemMaster  = gDmItemMasterDAO.getValidPartNumber(gDmItemMasterRelObj.getPartNumber(), businessUnits);
                   if(gItemMaster == null){
                    response.setMessage("PART_NUMBER_IS_NOT_VALID");
                    return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 206903ED5989880CC33A8CFBC15A2710DFF5757C27CCAC968B48D2DE7D1A82CD
+// LINT_TAG 4B2B5319A2042902A59CCC2F4BF16F05C6F77AF78E7911053B96EEF583C57C60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,13 +16,6 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-/*
-import java.lang.annotation.Annotation;
-import javax.persistence.ColumnResult;
-import javax.persistence.ConstructorResult;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
-import javax.persistence.SqlResultSetMapping;*/
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -293,6 +286,7 @@ public class GCommCodeDAO {
             nativeQueryStr.append(" GCommCodeToClauseRel.COMM_REF_NUM = (:COMMCODE) ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = (:CLAUSE_CODE) ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.CLAUSE_CODE = GCLauseCode.CLAUSE_CODE ");
+            nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT = GCLauseCode.BUSINESS_UNIT ");
             nativeQueryStr.append(" AND GCommCodeToClauseRel.BUSINESS_UNIT IN (:BULIST) ");
             Session session = sessionFactory.getCurrentSession();
             NativeQuery commCodeToClauseRelQuery = session.createNativeQuery(nativeQueryStr.toString());
@@ -472,7 +466,8 @@ public class GCommCodeDAO {
         return commCodes;
     }
     
-    public void updateSaveCommodityCode(GCommCode commCode, Boolean isNewRecord) throws Exception{
+    public Boolean updateSaveCommodityCode(GCommCode commCode, Boolean isNewRecord) throws Exception{
+        Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -489,6 +484,7 @@ public class GCommCodeDAO {
 
             tx.commit();
             session.close();
+            response = true;
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
@@ -496,5 +492,6 @@ public class GCommCodeDAO {
             session.close();
             throw e;
         }
+        return response;
     }
 }

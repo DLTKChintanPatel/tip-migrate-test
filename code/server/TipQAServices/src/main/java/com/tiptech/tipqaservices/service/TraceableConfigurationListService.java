@@ -1,4 +1,4 @@
-// LINT_TAG 832742CF7AED6836DAD423238C8E2FE2A76E69DEFE3484A326BF603DFE8BE06C
+// LINT_TAG 4F57CFCF21791E0972D6142AA7B3C8F05E6DE7B9162287D65174B46B374419F6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1915,8 +1915,7 @@ public class TraceableConfigurationListService {
     public TcBOMResponseDTO getTraceableBOM(TcBOMRequestDTO req) {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        SnBomUpper upper = itemDAO.getBomUpper(req.getUlsn(), req.getRev(), businessUnits);
-        
+        SnBomUpper upper = itemDAO.getBomUpper(req.getUlsn(), req.getRev(), req.getBusinessUnit());
         if(upper != null){
             GItemMaster upperItem = itemDAO.getItemMaster(upper.getUlPartNumber(), businessUnits);
             upper.setPartDesc(upperItem.getPartDesc());
@@ -1924,9 +1923,9 @@ public class TraceableConfigurationListService {
             upper.setPartCriticalityCode(upperItem.getPartCriticalityCode());
             response.setUpperLevel(upper);
             List<SnBomLower> lower = itemDAO.getBomLower(upper.getUlsn(), upper.getUlRev(), businessUnits);
-            for(SnBomLower temp : lower){
+            for(SnBomLower temp : lower) {
                 GItemMaster item = itemDAO.getItemMaster(temp.getLlPartNumber(), businessUnits);
-                if(item != null){
+                if(item != null) {
                     temp.setPartDesc(item.getPartDesc());
                     temp.setExternallyManaged(item.getExternallyManaged());
                     temp.setPartCriticalityCode(item.getPartCriticalityCode());
@@ -1934,7 +1933,6 @@ public class TraceableConfigurationListService {
                 response.addLowerLevels(temp);
             }
         }
-        
         return response;
     }
 
@@ -2032,7 +2030,7 @@ public class TraceableConfigurationListService {
             List<SnBomLower> bomLowerList = req.getLowerList();
             updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
             //get old record to turn inactive
-            SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, buList);
+            SnBomUpper upperOld = itemDAO.getBomUpper(bomUpperLevel.getUlsn(), null, req.getBusinessUnit());
             upperOld.setRStatus("I");
             if(req.isUlMemoTextEdited()) {
                 bomUpperLevel.setUlBomMtsn(memoService.saveMemoHtml("SN", req.getBusinessUnit(), req.getUlMemoText(), bomUpperLevel.getUlBomMtsn()));

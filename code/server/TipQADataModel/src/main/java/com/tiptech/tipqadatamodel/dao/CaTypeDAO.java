@@ -1,4 +1,4 @@
-// LINT_TAG CC76F852EAAC0764939C4DB10B3C8EE326655B3FF33E8E003CF05AC0EFA2BAE3
+// LINT_TAG ABD653E794D08F4E42E292DA92F7BD26FC7A3552E0EB5E14B2C0868928BC185D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,22 @@ public class CaTypeDAO {
         if(!isNullorEmpty(type)) {
             ca.add(Restrictions.like("type", type));
         }
+        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<CaType> response = new ArrayList<>();
+        if(caTypes != null && !caTypes.isEmpty()) {
+            response.addAll(caTypes);
+        }
+        return response;
+    }
+    
+    public List<CaType> getCaTypeListUsingRisk(String type, List<String> businessUnitList, String riskAssesment) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaType.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!isNullorEmpty(type)) {
+            ca.add(Restrictions.like("type", type));
+        }
+        ca.add(Restrictions.eq("useRiskAssessment", riskAssesment));
         List<CaType> caTypes = (List<CaType>)ca.list();
         List<CaType> response = new ArrayList<>();
         if(caTypes != null && !caTypes.isEmpty()) {
@@ -321,7 +337,22 @@ public class CaTypeDAO {
         query.setParameter("caType", caType);
         query.setParameter("groupId", groupId);
 
-        Object[] queryResponse = (Object[])query.uniqueResult();
+        List<Object[]> queryList = (List<Object[]>)query.list();
+        Object[] queryResponse = null;
+        if(queryList.size() > 1) {
+            for(Object[] object : queryList) {
+                if(object[4].equals(businessUnits.get(0))) {
+                    queryResponse = object;
+                    break;
+                }
+            }
+            if(isNull(queryResponse)) {
+                queryResponse = queryList.get(0);
+            }
+        } else if(!queryList.isEmpty()) {
+            queryResponse = queryList.get(0);
+        }
+                
         if(queryResponse != null) {
             CaTypeApprGroupRelDTO dto = new CaTypeApprGroupRelDTO();
             dto.setCaType((String)queryResponse[0]);

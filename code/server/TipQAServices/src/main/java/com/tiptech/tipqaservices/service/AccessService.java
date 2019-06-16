@@ -1,4 +1,4 @@
-// LINT_TAG 12BFFFEC260E8B9CEA93A57FA63946F03BCBEA02C85F5B71AC0D00AD864E9D10
+// LINT_TAG D709308DD81791388B0EBD2FBCF7E67F5F96A8E6645E956E77EB3342AE770F37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ import java.util.ArrayList;
 import com.tiptech.tipqaservices.dto.SfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -263,10 +264,16 @@ public class AccessService {
 
     public GtPwadminResponseDTO getGageAndToolModuleData(ModuleSetupRequestDTO request) {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
-        response.setGtPwadmin(
-                securityDAO.getGageAndToolModuleData(
-                        request.getAcGtsn(), 
-                        request.getBusinessUnit()));
+         GtPwadmin gtPwadmin = securityDAO.getGageAndToolModuleData(
+            request.getAcGtsn(), 
+            request.getBusinessUnit());
+         if(isNull(gtPwadmin)){
+             gtPwadmin = new GtPwadmin(0, request.getAcGtsn(), "F", "T", "F", "F", request.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
+             Object objectFromDb = (GtPwadmin) securityDAO.saveObjectInDb(gtPwadmin);
+             gtPwadmin = (GtPwadmin)objectFromDb;
+         }
+         response.setGtPwadmin(gtPwadmin);
+
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CDE0B186B31B5EBC0A8D4F4F6BF7D6CBE70557EAEC65470517EB2AA6056754BE
+// LINT_TAG E144C91DBF7B90E8A80C76F4A3C172CB373B648BAB85F39F5118551799DA005B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -78,6 +78,31 @@ public class OperationDAO extends BaseDAO {
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
+    }
+    
+    public GOperation getOperationByRev(String operationCode, List<String> businessUnits, long revision) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperationHist.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("revision", revision));
+        GOperationHist gOp = (GOperationHist) cr.uniqueResult();
+        //grab and add any extension parameters (or default the value) to GOperation
+        GOperation operationObjCurrent = getOperation(operationCode, businessUnits, null);
+        GOperation operationObj = new GOperation();
+        if(gOp == null && operationObjCurrent != null) {    //Handling bad data. We don't necessarily need to do this but I came across lots of bad data
+            gOp = new GOperationHist();
+            BeanUtils.copyProperties(operationObjCurrent, gOp);
+        }
+        if(gOp != null && operationObjCurrent != null){
+            GOperationExt ext = getOperationCodeExtensionByRev(gOp.getOperationCode(), gOp.getBusinessUnit(), gOp.getRevision());
+            String[] propertiesToIgnore = {"GOperationPk"};
+            BeanUtils.copyProperties(gOp, operationObj, propertiesToIgnore);
+            operationObj.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+            operationObj.setGOperationPk(operationObjCurrent.getGOperationPk()); //Need this extra step to make sure that we have correct pk. Hist table doesn't have correct pk always. Otherwise many things can fail at client
+        }
+        return operationObj;
     }
 
     public GOperation getOperation(String operationCode, List<String> businessUnits, String rStatus) {
@@ -336,6 +361,25 @@ public class OperationDAO extends BaseDAO {
         List<GOperation> operations = cr.list();
         return operations;     
     }
+    
+    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, long revision){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperationExt.class);
+        
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GOperationExt.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("operationCode", operationCode));
+        maxRevisionQuery.add(Restrictions.le("revision", revision));
+        maxRevisionQuery.setProjection(proj);
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GOperationExt result = (GOperationExt) cr.uniqueResult();
+        return result;
+    }
+    
     private GOperationExt getOperationCodeExtension(GOperation operation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperationExt.class);

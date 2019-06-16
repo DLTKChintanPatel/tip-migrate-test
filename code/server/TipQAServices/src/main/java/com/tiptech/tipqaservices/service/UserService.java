@@ -1,4 +1,4 @@
-// LINT_TAG 44EC11F0C373A33743BCBFA57DFC224BF01FE49165E99805DFBD60C39BE6BB7
+// LINT_TAG 77FD6B17CC9ACDC74DB3EAA6A3F472BAF8A5525777D3DE173989FF1AAB1CCCF5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -220,6 +220,7 @@ public class UserService {
             return userLoginResponseDTO;
         }
         userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
+        userLoginResponseDTO.setSupervisor(acIdsBum.getSupervisor());
 
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
@@ -1080,7 +1081,7 @@ public class UserService {
                 response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
             }
         }
-        GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList, null);
+        GOperation operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList, req.getOperationCodeRevision());
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);

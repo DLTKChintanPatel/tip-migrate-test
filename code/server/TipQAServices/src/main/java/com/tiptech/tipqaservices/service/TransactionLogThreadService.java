@@ -1,4 +1,4 @@
-// LINT_TAG F817C22E98960639506D99B5F3B58F2313CF3BB5500A41638A58049549161C86
+// LINT_TAG 21E22ECD9BC04A5FD66E39336A9549B15B5EE0DA7E79934606F29A8567B2352A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,7 @@ public class TransactionLogThreadService implements Callable<Boolean> {
     @Override
     public Boolean call() throws Exception {
 
-        System.out.println("Thread Name: " + Thread.currentThread().getName());  
+        System.out.println("Transaction Log thread name: " + Thread.currentThread().getName());  
 
         return this.aspectUtilsDAO.save(this.transactLog);
         

@@ -643,19 +643,19 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormatEmailRecipient.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransactExt.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResult.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsed.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsedHist.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtNumResult.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResultHist.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/AmCustomData.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/DmCustomData.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtCustomData.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/IpCustomData.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCustomData.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/SpcMemoText.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/SpcMemoHist.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostSerialAssignments.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResult.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsed.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsedHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtNumResult.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResultHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RiCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SpcMemoText.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SpcMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GHostSerialAssignments.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ServiceRegistry.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/MessageJob.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GManufacturingPlan.hbm.xml"/>
@@ -665,5 +665,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanAppr.hbm.xml"/>    
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanningApprovalType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanApprTypeApprGrp.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCommCode.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTableDates.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogHeader.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogDetail.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

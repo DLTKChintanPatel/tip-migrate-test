@@ -9,7 +9,7 @@
         <id name="pk" type="long">
             <column name="TCM_ALLOC_STAT_PK" precision="10" scale="0"/>
             <generator class="native">
-                <param name="sequence">TCM_AS_SEQ</param>
+                <param name="sequence">TCM_ALLOC_STAT_SEQ</param>
             </generator>
         </id>
         <property name="title" type="string">
