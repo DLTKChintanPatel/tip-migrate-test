@@ -4,10 +4,10 @@
             <label>Clause Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="clauseCode" class="form-control" ng-model="vm.domain.currentClauseCodeData.clauseCode" readonly>
+            <input type="text" id="clauseCode" class="form-control" ng-model="vm.domain.currentClauseCodeData.clauseCode" readonly name="clauseCode" name="clauseCode" autocomplete="off">
         </div>
         <div class="col-sm-2">
-            <input type="text" id="clauseDesc" class="form-control" ng-model="vm.domain.currentClauseCodeData.clauseDesc" readonly>
+            <input type="text" id="clauseDesc" class="form-control" ng-model="vm.domain.currentClauseCodeData.clauseDesc" readonly name="clauseDesc" name="clauseDesc" autocomplete="off">
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

@@ -12,7 +12,7 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
-                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.repairNumber" ng-change="vm.domain.domain.queryDataIsEdited()" capitalize="true">
+                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.repairNumber" ng-change="vm.domain.domain.queryDataIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.partNumber" capitalize="true">
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.partRevision" capitalize="true">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.partRevision" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -37,7 +37,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.serialNumber" capitalize="true">
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.serialNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}">{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
-                    <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.problemDescription" capitalize="true">
+                    <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.problemDescription" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -53,7 +53,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.customerNumber" capitalize="true">
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.customerNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -61,7 +61,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}">{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
-                    <input type="text" maxlength="64" class="form-control" ng-model="vm.domain.queryData.serviceRequestNumber" capitalize="true">
+                    <input type="text" maxlength="64" class="form-control" ng-model="vm.domain.queryData.serviceRequestNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -69,7 +69,7 @@
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}">{{vm.vari[0].REQUEST_TYPE}}</label>
-                    <input type="text" maxlength="90" class="form-control" ng-model="vm.domain.queryData.requestType" capitalize="true">
+                    <input type="text" maxlength="90" class="form-control" ng-model="vm.domain.queryData.requestType" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -109,7 +109,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                    <input type="text" maxlength="3" class="form-control" ng-model="vm.domain.queryData.unitOfMeasure">
+                    <input type="text" maxlength="3" class="form-control" ng-model="vm.domain.queryData.unitOfMeasure" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -149,7 +149,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.businessUnit" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.businessUnit" readonly name="none" name="none" autocomplete="off">
                 </div>
             </div>
         </div>

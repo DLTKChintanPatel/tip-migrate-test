@@ -43,15 +43,15 @@
                 <div class="row">
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true"/>
+                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true" name="commonCriteriaCode" autocomplete="off"/>
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true"  name="none" autocomplete="off"/>
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div> -->
@@ -59,14 +59,14 @@
                 <div class="row">
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].AUDIT_TYPE}}</label>
-                        <input id="auditType" type="text" class="form-control input" ng-model="vm.domain.headerData.auditType" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <input id="auditType" type="text" class="form-control input" ng-model="vm.domain.headerData.auditType" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" name="auditType" autocomplete="off"/>
                         <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-8 form-group has-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.location" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.location" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -75,25 +75,25 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" ng-onblur="vm.validateSupplier();"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" ng-onblur="vm.validateSupplier();" name="none" autocomplete="off"/>
                         <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess" name="none" name="none" autocomplete="off"/>
                         <select ng-model="vm.domain.headerData.siteCode" class="form-control" ng-options="x for x in vm.domain.siteCodeList" style="width:auto;" ng-if="vm.domain.recordCreationInProcess"></select>
                     </div>
                     <div class="col-sm-2 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 form-group has-feedback">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="partNumberMRUList">

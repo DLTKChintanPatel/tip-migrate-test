@@ -32,7 +32,7 @@
                             <label for="routeCode">{{vm.vari[0].SOURCE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.findForm.sourceCode" capitalize="true"/>
+                            <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.findForm.sourceCode" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                             <label for="routeCode">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.findForm.sourceDesc" />
+                            <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.findForm.sourceDesc"  name="none" autocomplete="off"/>
                         </div>
                     </div>  
                 </div>

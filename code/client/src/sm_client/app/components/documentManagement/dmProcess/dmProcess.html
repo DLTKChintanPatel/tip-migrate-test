@@ -245,7 +245,7 @@
                             }}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" ng-model="vm.createDm.documentRevision" maxlength="30">
+                        <input type="text" ng-model="vm.createDm.documentRevision" maxlength="30" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
@@ -261,7 +261,7 @@
                             }}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" ng-model="vm.createDm.docRev" maxlength="5">
+                        <input type="text" ng-model="vm.createDm.docRev" maxlength="5" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
@@ -298,7 +298,7 @@
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.dmTypeCode" class="form-control" ng-disabled="true"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -307,7 +307,7 @@
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.type.typeDesc" class="form-control"
-                                    ng-disabled="true">
+                                    ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -317,7 +317,7 @@
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.docAuthor" class="form-control" ng-change="vm.createMultipleModified()"
                                     ng-disabled="vm.createDm.type.autoAssignDocAuthor == 'T'" ng-class="{'required-field': true}"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                                 <span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -329,7 +329,7 @@
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.owner" class="form-control" ng-change="vm.createMultipleModified()"
                                     ng-disabled="vm.createDm.type.autoAssignDocOwner" ng-class="{'required-field': true}"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                                 <span ng-click="vm.openAutoFillOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -481,7 +481,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <input type="text" ng-model="vm.reassign.loginId" class="form-control">
+                        <input type="text" ng-model="vm.reassign.loginId" class="form-control" name="none" autocomplete="off">
                         <span ng-click="vm.assigneeLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -494,7 +494,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
-                            <input type="text" ng-model="vm.reassign.emailId" class="form-control">
+                            <input type="text" ng-model="vm.reassign.emailId" class="form-control" name="none" autocomplete="off">
                             <span ng-click="vm.emailIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>

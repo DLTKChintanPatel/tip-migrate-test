@@ -19,13 +19,13 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.whoModified" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.whoModified" readonly name="none" name="none" autocomplete="off">
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly>
+                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>
@@ -38,7 +38,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_SORT_CODE}}">{{vm.vari[0].SKILL_SORT_CODE}} </label>  
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillSortCode" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillSortCode" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -54,7 +54,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}">{{vm.vari[0].TRAINING_TYPE}} </label>  
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true" name="none" autocomplete="off"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -62,7 +62,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_CLASSIFICATION}}">{{vm.vari[0].SKILL_CLASSIFICATION}} </label>  
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillClass" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openSkillClassModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skillClass" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true" name="none" autocomplete="off"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openSkillClassModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -94,7 +94,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}">{{vm.vari[0].GRADE_PARAMETERS}} </label>  
                     </div>
                     <div class="col-md-2">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.gradeParams" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.gradeParams" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>

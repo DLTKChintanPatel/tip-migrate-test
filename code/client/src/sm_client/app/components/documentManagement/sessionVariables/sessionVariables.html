@@ -17,7 +17,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}">{{vm.vari[0].DM_TYPE_SELECT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType">
+                            <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType" name="none" autocomplete="off">
                             <span ng-click="vm.openDmTypeFindForm()" ng-disabled="!vm.canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -30,7 +30,7 @@
                             </label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="">
+                            <input type="text" class="form-control" ng-model="" name="none" autocomplete="off">
                         </div>
                     </div> -->
                     <div class="row margin-btn-rows">
@@ -39,7 +39,7 @@
                             <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev">
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev">
+                            <input type="text" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -71,7 +71,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TIME_UPDATED }}">{{vm.vari[0].TIME_UPDATED}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.sessionVar.time" readonly>
+                            <input type="text" class="form-control" ng-model="vm.sessionVar.time" readonly name="none" name="none" autocomplete="off">
                         </div>
                     </div>
                 </fieldset>

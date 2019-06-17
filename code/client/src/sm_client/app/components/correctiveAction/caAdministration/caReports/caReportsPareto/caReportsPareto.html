@@ -36,7 +36,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
-                                <input type="text" class="form-control" list="caNumberMRUList" ng-model="vm.record.caNumber" capitalize="true">
+                                <input type="text" class="form-control" list="caNumberMRUList" ng-model="vm.record.caNumber" capitalize="true" name="none" autocomplete="off">
                                 <datalist id="caNumberMRUList">
                                     <option ng-repeat="mruData in vm.caNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -45,7 +45,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.caPn" capitalize="true"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.caPn" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="partNumberMRUList">
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -54,7 +54,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                                <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.record.caCommodity" capitalize="true"><span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.record.caCommodity" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="commodityCodeMRUList">
                                     <option ng-repeat="mruData in vm.commodityCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -63,7 +63,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                <input type="text" class="form-control" list="locationMRUList" ng-model="vm.record.caLocation" capitalize="true"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="locationMRUList" ng-model="vm.record.caLocation" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="locationMRUList">
                                     <option ng-repeat="mruData in vm.locationMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -72,7 +72,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
-                                <input type="text" class="form-control" list="assignedToMRUList" ng-model="vm.record.caWhoResp"><span ng-click="vm.openPersonApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="assignedToMRUList" ng-model="vm.record.caWhoResp" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="assignedToMRUList">
                                     <option ng-repeat="mruData in vm.assignedToMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -81,19 +81,19 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNEE_DEPARTMENT_NUMBER}}">{{vm.vari[0].ASSIGNEE_DEPARTMENT_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.caDeptResp" capitalize="true"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" ng-model="vm.record.caDeptResp" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.caRecNum" capitalize="true"><span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" ng-model="vm.record.caRecNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                                <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.record.caPo" capitalize="true"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.record.caPo" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="poNumberMRUList">
                                     <option ng-repeat="mruData in vm.poNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -108,7 +108,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                                <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.record.caSupplier" capitalize="true"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.record.caSupplier" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="supplierMRUList">
                                     <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -117,7 +117,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                                <input type="text" class="form-control" list="factoryCodeMRUList" ng-model="vm.record.caFactoryCode" capitalize="true"><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="factoryCodeMRUList" ng-model="vm.record.caFactoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="factoryCodeMRUList">
                                     <option ng-repeat="mruData in vm.factoryCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -126,7 +126,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control" list="customerNumberMRUList" ng-model="vm.record.customerNumber" capitalize="true"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="customerNumberMRUList" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="customerNumberMRUList">
                                     <option ng-repeat="mruData in vm.customerNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -247,7 +247,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" class="form-control" list="contractMRUList" ng-model="vm.record.caContract" capitalize="true"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="contractMRUList" ng-model="vm.record.caContract" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="contractMRUList">
                                     <option ng-repeat="mruData in vm.contractMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -256,7 +256,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control" list="projectMRUList" ng-model="vm.record.caProject" capitalize="true"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="projectMRUList" ng-model="vm.record.caProject" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="projectMRUList">
                                     <option ng-repeat="mruData in vm.projectMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -265,13 +265,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.caPriority" capitalize="true">
+                                <input type="text" class="form-control" ng-model="vm.record.caPriority" capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                                <input type="text" class="form-control" list="programCodeMRUList" ng-model="vm.record.caProgramcode" capitalize="true"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="programCodeMRUList" ng-model="vm.record.caProgramcode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="programCodeMRUList">
                                     <option ng-repeat="mruData in vm.programCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -280,7 +280,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.record.workCenter" capitalize="true"><span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" list="workCenterMRUList" ng-model="vm.record.workCenter" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="workCenterMRUList">
                                     <option ng-repeat="mruData in vm.workCenterMRUValues" value="{{mruData}}"></option>
                                 </datalist>

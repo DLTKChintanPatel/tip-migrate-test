@@ -41,13 +41,13 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.supplier">
+                                        <input type="text" class="form-control" ng-model="vm.record.supplier" name="none" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.siteCode"><span
+                                        <input type="text" class="form-control" ng-model="vm.record.siteCode" name="none" autocomplete="off"><span
                                             ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -55,7 +55,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.location"><span
+                                        <input type="text" class="form-control" ng-model="vm.record.location" name="none" autocomplete="off"><span
                                             ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -63,7 +63,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.project"><span
+                                        <input type="text" class="form-control" ng-model="vm.record.project" name="none" autocomplete="off"><span
                                             ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -71,7 +71,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.factoryCode"><span
+                                        <input type="text" class="form-control" ng-model="vm.record.factoryCode" name="none" autocomplete="off"><span
                                             ng-click="vm.openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -87,7 +87,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.record.toBeAudited"><span
+                                        <input type="text" class="form-control" ng-model="vm.record.toBeAudited" name="none" autocomplete="off"><span
                                             ng-click="vm.openToBeAuditedFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -101,7 +101,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.toBeAudited"><span ng-click="vm.openToBeAuditedFindForm()"
+                            <input type="text" class="form-control" ng-model="vm.record.toBeAudited" name="none" autocomplete="off"><span ng-click="vm.openToBeAuditedFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>

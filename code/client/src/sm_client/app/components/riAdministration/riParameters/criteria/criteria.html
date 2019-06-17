@@ -17,13 +17,13 @@
                         <label>{{vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             max-length="60" ng-model="vm.domain.currentSelectedRevision.noCritCmnt1" ng-change="vm.valueChanged()"
-                            style="margin-bottom:5px" />
+                            style="margin-bottom:5px"  name="none" autocomplete="off"/>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             max-length="60" ng-model="vm.domain.currentSelectedRevision.noCritCmnt2" ng-change="vm.valueChanged()"
-                            style="margin-bottom:5px" />
+                            style="margin-bottom:5px"  name="none" autocomplete="off"/>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             max-length="60" ng-model="vm.domain.currentSelectedRevision.noCritCmnt3" ng-change="vm.valueChanged()"
-                            style="margin-bottom:5px" />
+                            style="margin-bottom:5px"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row" style="">
@@ -160,7 +160,7 @@
                             <label>{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
                             <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"
-                                ng-change="vm.valueChanged()" style="width: 10%;"/><span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                ng-change="vm.valueChanged()" style="width: 10%;" name="none" autocomplete="off"/><span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>

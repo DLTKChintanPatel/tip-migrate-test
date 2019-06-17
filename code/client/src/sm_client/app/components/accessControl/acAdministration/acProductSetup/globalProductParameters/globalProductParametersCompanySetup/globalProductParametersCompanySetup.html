@@ -9,7 +9,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMPANY_CODE}}">{{vm.vari[0].COMPANY_CODE}}</label>    
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.companyId" ng-disabled="true">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.companyId" ng-disabled="true" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -17,7 +17,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMPANY_NAME}}">{{vm.vari[0].COMPANY_NAME}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="true" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyName">
+                            <input type="text" class="form-control" ng-disabled="true" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyName" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -25,7 +25,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOCATION}}">{{vm.vari[0].LOCATION}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.location">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.location" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -33,7 +33,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADDRESS_LINE_1}}">{{vm.vari[0].ADDRESS_LINE_1}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd1">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd1" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -41,7 +41,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADDRESS_LINE_2}}">{{vm.vari[0].ADDRESS_LINE_2}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd2">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd2" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -49,7 +49,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADDRESS_LINE_3}}">{{vm.vari[0].ADDRESS_LINE_3}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd3">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.companyAdd3" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -68,7 +68,7 @@
                                 <legend class="scheduler-border">{{ vm.vari[0].REGISTRATION}}</legend>
                                 <div class="row margin-btn-rows text-right">
                                     <label>{{vm.vari[0].LICENSE_REGISTRATION}}</label>
-                                    <input type="text" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.serialNumber">
+                                    <input type="text" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.serialNumber" name="none" name="none" autocomplete="off">
                                 </div>
                                 <div class="row margin-btn-rows text-right">
                                     <label>{{vm.vari[0].LICENSED_NUM_TIP_USER}}</label>
@@ -76,7 +76,7 @@
                                 </div>
                                 <div class="row margin-btn-rows text-right">
                                     <label>{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
-                                    <input type="text" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.expiration">
+                                    <input type="text" readonly ng-model="vm.domain.currentSelectedRecord.licenseInfo.expiration" name="none" name="none" autocomplete="off">
                                 </div>
                                 <div class="row margin-btn-rows text-right">
                                     <label>{{vm.vari[0].LICENSED_NUM_TIPSFE_USER}}</label>

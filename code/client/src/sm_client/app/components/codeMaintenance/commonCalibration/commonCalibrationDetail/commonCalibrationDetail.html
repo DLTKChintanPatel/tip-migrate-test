@@ -5,13 +5,13 @@
                 }}</label>
             <input type="text" id="critCode" ng-disabled="vm.isScreenReadOnly || vm.critRecord.critSn != 0"
                 ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" capitalize="true"
-                ng-class="{'required-field': vm.element.drawRedBorder}" />
+                ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
                 }}</label>
             <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control"
-                ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" />
+                ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off"  name="none"/>
         </div>
         <div class="col-md-3">
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -22,7 +22,7 @@
                     </select>
                 </div>
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                    <input type="text" class="form-control" ng-model="vm.classificationCodeDesc" />
+                    <input type="text" class="form-control" ng-model="vm.classificationCodeDesc"  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -35,7 +35,7 @@
                         ng-disabled="vm.isScreenReadOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                    <input type="text" class="form-control" ng-model="vm.skillLevelDesc" ng-disabled="true" />
+                    <input type="text" class="form-control" ng-model="vm.skillLevelDesc" ng-disabled="true"  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -161,7 +161,7 @@
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION
                                 }}</label>
                             <input type="text" ng-disabled="true"
-                                ng-model="vm.critRecord.critRev" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.critRev" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
@@ -176,13 +176,13 @@
                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                     </select> -->
                     <input type="text" ng-model="vm.critDate" readonly class="form-control"
-                    readonly />
+                    readonly  name="none" name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-3">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY
                         }}</label>
                     <input type="text" ng-model="vm.whoModified" readonly class="form-control"
-                        readonly />
+                        readonly  name="none" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -223,7 +223,7 @@
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
                         }}</label>
                     <input type="text" ng-model="vm.gdtDescription" ng-disabled="vm.isScreenReadOnly" class="form-control"
-                        ng-class="{'required-field': vm.drawRedBorder}" readonly />
+                        ng-class="{'required-field': vm.drawRedBorder}" readonly  name="none" name="none" autocomplete="off"/>
                 </div> -->
             </div>
         </div>
@@ -264,7 +264,7 @@
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-xs-12">
                                 <input type="text" id="" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.numberRowsPerPiece"
-                                    ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                    ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -368,7 +368,7 @@
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM
                                 }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.specMinDisable"
-                                ng-model="vm.critRecord.specMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.specMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE
@@ -384,14 +384,14 @@
                                 }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                             ng-disabled="vm.isScreenReadOnly || vm.targetDisable"
-                                ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE
                                 }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                             ng-disabled="vm.isScreenReadOnly || vm.bilateralToleranceDisable"
-                                ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -399,14 +399,14 @@
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM
                                 }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-disabled="m.isScreenReadOnly || vm.specMaxDisable"
-                                ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE
                                 }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                             ng-disabled="vm.isScreenReadOnly || vm.positiveToleranceDisable"
-                                ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                  <!-- </fieldset> -->
@@ -425,7 +425,7 @@
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE
                                                 }}</label>
                                             <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
-                                                ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                                                ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -438,7 +438,7 @@
                                         <div class="col-sm-6">
                                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                             <input type="text" ng-model="vm.critRecord.gdtDescription" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly" class="form-control"
-                                                ng-class="{'required-field': vm.drawRedBorder}" autocomplete="off"/>
+                                                ng-class="{'required-field': vm.drawRedBorder}" autocomplete="off" name="none"/>
                                         </div>
                                     </div>
                                 </div>

@@ -2,19 +2,19 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].CLAUSE_ID}}</label>
-            <input id="clauseCode" type="text" class="form-control" maxlength="20" ng-model="vm.record.clauseCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/>
+            <input id="clauseCode" type="text" class="form-control" maxlength="20" ng-model="vm.record.clauseCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="clauseCode" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.clauseDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.clauseDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">

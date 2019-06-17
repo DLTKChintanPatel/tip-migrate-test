@@ -6,7 +6,7 @@
             </div> 
             <div class="col-md-4 co-md-6">
                 <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
                     <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div> 
@@ -21,7 +21,7 @@
             </div> 
             <div class="col-md-4 co-md-8">
                 <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.description">
+                    <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off">
                 </div>
             </div>   
         </div> 

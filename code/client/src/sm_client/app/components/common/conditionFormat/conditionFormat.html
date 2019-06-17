@@ -44,7 +44,7 @@
                 <div class="row" ng-hide="vm.showList">
                     <div class="col-sm-12" >
                         <label>{{vm.lang.DESCRIPTION}}</label>
-                        <input type="text" style="width:70%" maxlength="255" ng-model="vm.currCF.formatName" ng-readonly="!vm.isNew"/>
+                        <input type="text" style="width:70%" maxlength="255" ng-model="vm.currCF.formatName" ng-readonly="!vm.isNew" name="none" autocomplete="off"/>
                         <div class="pull-right">
                             <button type="button" class="btn-sm"  ng-click="vm.cancelCF()">{{vm.lang.CANCEL}}</button>
                             <button type="button" class="btn-sm"  ng-click="vm.saveCF()">{{vm.lang.OK}}</button>

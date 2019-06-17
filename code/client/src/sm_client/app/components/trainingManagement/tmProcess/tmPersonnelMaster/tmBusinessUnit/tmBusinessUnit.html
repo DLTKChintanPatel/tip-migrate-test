@@ -8,7 +8,7 @@
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.revision" readonly>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.revision" readonly name="none" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
@@ -16,7 +16,7 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.whoModified" readonly>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.whoModified" readonly name="none" name="none" autocomplete="off">
                 </div>
             </fieldset>
         </div>
@@ -25,7 +25,7 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
@@ -41,7 +41,7 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER }}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.deptNum" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.deptNum" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <!-- TODO -->
@@ -51,19 +51,19 @@
                 <div class="row">
                     <div class="col-md-5 col-sm-10">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR_PERSONNEL_ID }}">{{vm.vari[0].SUPERVISOR_PERSONNEL_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.personnelId" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.personnelId" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-5 col-sm-10">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}">{{vm.vari[0].WORK_SHIFT}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.workShift" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.workShift" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-8 col-sm-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE }}">{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationCode" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationCode" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>
@@ -90,7 +90,7 @@
                     </div> 
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER }}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supplier" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supplier" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
                 </div>
             </fieldset>
         </div>

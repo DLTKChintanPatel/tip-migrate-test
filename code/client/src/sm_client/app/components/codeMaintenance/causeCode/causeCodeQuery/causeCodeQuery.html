@@ -12,7 +12,7 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
-                <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.causeCode">
+                <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.causeCode" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -20,7 +20,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.causeLongDesc"  autocomplete="off"/>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.causeLongDesc"  autocomplete="off" name="none"/>
             </div>
         </div>
     </div>

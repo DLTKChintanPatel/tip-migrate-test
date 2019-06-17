@@ -6,13 +6,13 @@
                     <div class="row">
                         <div class="col-md-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAMME_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.programCode">
+                            <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.programCode" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                             <div class="col-md-12 has-feedback">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.description">
+                                <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.queryData.description" name="none" autocomplete="off">
                             </div>
                         </div>
                 </div>

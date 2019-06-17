@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].MANUFACTURER_SITE}}</label>
                 <input id="manufactureSite" type="text" class="form-control" ng-model="vm.record.manufactureSite"
-                    capitalize="true" ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='30' />
+                    capitalize="true" ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='30'  name="manufactureSite" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
                 <input id="manufactureSiteDesc" type="text" class="form-control" ng-model="vm.record.manufactureSiteDesc" ng-disabled='vm.isFieldReadOnly()'
-                    ng-change="vm.valueChanged()" maxlength='60' />
+                    ng-change="vm.valueChanged()" maxlength='60'  name="manufactureSiteDesc" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()"
-                    maxlength='3' />
+                    maxlength='3'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

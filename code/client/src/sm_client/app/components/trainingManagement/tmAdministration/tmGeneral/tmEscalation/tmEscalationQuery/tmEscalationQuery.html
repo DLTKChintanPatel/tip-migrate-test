@@ -13,13 +13,13 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.skillLevel" capitalize="true"/>
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 has-feedback">
                         <label>{{vm.vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.loginid" tolowercase="true"/>
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.loginid" tolowercase="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

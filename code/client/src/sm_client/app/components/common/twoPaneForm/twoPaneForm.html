@@ -9,11 +9,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="itemOne">{{vm.itemOneTitle}}</label>
-                        <input type="text" class="form-control" capitalize="true" style="width: 250px" ng-model="vm.itemOne" ng-readonly="true">
+                        <input type="text" class="form-control" capitalize="true" style="width: 250px" ng-model="vm.itemOne" ng-readonly="true" name="none" autocomplete="off">
                     </div>
                     <div class="col-xs-6">
                         <label for="itemTwo">{{vm.itemTwoTitle}}</label>
-                        <input type="text" class="form-control" capitalize="true" style="width: 250px" ng-model="vm.itemTwo" ng-readonly="true">
+                        <input type="text" class="form-control" capitalize="true" style="width: 250px" ng-model="vm.itemTwo" ng-readonly="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -47,7 +47,7 @@
                 </div>
                 <div class="row">
                     <div style="padding-top:10px">
-                        <input id="inputField" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputOption()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                        <input id="inputField" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputOption()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputField" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="red-color" ng-if="vm.hasDestroyedSerial">
