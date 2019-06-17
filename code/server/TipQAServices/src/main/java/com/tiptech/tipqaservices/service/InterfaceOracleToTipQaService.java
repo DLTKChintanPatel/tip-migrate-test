@@ -92,6 +92,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             case ASL:
                 response = processAgentASL(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
+            case PO_LINE:
+                response = processAgentPoLine(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
 
             default:
                 logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
@@ -225,5 +228,20 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
         return response;
     }
+private Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po line to staging");
+            response = interfaceOracleToTipQaDAO.processAgentPoLine(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po line interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgent Po line Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
 
+        return response;
+    }
 }

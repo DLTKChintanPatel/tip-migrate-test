@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
@@ -29,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
@@ -121,6 +124,12 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private CustomerDAO gCustomerDAO;
+
+    @Autowired
+    private StgPoLineDAO stgPoLineDAO;
+
+    @Autowired
+    private RiPoLineItemDAO riPoLineItemDAO;
 
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
@@ -682,5 +691,44 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
+    public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws SQLException, IOException, Exception {
+        Boolean response = false;
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
+            List<StgPoLineItem> stgPoLineItems = stgPoLineDAO.getPoLines(businessUnit);
+            for(StgPoLineItem stgPoLineItem : stgPoLineItems) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line record: " + stgPoLineItem.getPoLine() );
+                RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
+                RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum());
+                Boolean newRecord = !(riPoLineItem.getRiPoLineItemPk() > 0L);
+                if("A".equals(riPoLineItem.getRStatus())) {
+                    if("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
+                        riPoLineItem.setRStatus("I");
+                    }
+
+                    riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
+                    riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
+                    riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
+
+                    copyProperties(stgPoLineItem, riPoLineItem, getNullPropertyNames(stgPoLineItem));
+                    Boolean saveResult = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
+
+                   stgPoLineItem.setrStatus(saveResult ? "C" : "E");
+                   stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo);
+                }
+            }
+
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
+
+        }catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
+
+        }
+        return  response;
+    }
 
 }

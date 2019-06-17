@@ -67,7 +67,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
-		break;
+		        break;
             case VENDOR:
                 response = processAgentVendor(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
@@ -76,6 +76,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 break;
             case ASL:
                 response = processAgentASL(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case PO_LINE:
+                response = processAgentPoLine(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
 
             //and so on...add the rest....
@@ -177,7 +180,7 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentVendor Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 
@@ -220,6 +223,24 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
         }
         return response;
     }
+
+    private Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po Line staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentPoLine(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po Line staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentPoLine Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
     
 
 }

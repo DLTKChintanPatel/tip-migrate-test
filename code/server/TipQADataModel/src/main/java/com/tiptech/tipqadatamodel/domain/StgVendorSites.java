@@ -2,11 +2,8 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
-import java.sql.Clob;
-
-
 public class StgVendorSites extends StgBase {
-    private long stgVendorSitesId;
+    private long vendorSitesId;
     private String vNumber;
     private String siteCode;
     private String add1;
@@ -28,22 +25,18 @@ public class StgVendorSites extends StgBase {
     private String contact2Phone;
     private String contact2Email;
     private String useForReports;
-    private String rStatus;
     private String add4;
     private String add5;
     private String add6;
     private String vName2;
-    private String transType;
-    private Boolean errorCode;
-    private Clob errorMsg;
-    private String businessUnit;
 
-    public long getStgVendorSitesId() {
-        return stgVendorSitesId;
+
+    public long getVendorSitesId() {
+        return vendorSitesId;
     }
 
-    public void setStgVendorSitesId(long stgVendorSitesId) {
-        this.stgVendorSitesId = stgVendorSitesId;
+    public void setVendorSitesId(long vendorSitesId) {
+        this.vendorSitesId = vendorSitesId;
     }
 
     public String getvNumber() {
@@ -214,14 +207,6 @@ public class StgVendorSites extends StgBase {
         this.useForReports = useForReports;
     }
 
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
     public String getAdd4() {
         return add4;
     }
@@ -254,35 +239,4 @@ public class StgVendorSites extends StgBase {
         this.vName2 = vName2;
     }
 
-    public String getTransType() {
-        return transType;
-    }
-
-    public void setTransType(String transType) {
-        this.transType = transType;
-    }
-
-    public Boolean getErrorCode() {
-        return this.errorCode;
-    }
-
-    public void setErrorCode(Boolean errorCode) {
-        this.errorCode = errorCode;
-    }
-
-    public Clob getErrorMsg() {
-        return errorMsg;
-    }
-
-    public void setErrorMsg(Clob errorMsg) {
-        this.errorMsg = errorMsg;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
 }

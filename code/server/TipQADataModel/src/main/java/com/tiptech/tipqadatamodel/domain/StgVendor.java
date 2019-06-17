@@ -11,7 +11,7 @@ public class StgVendor extends StgMasterBase {
     private String parentVNumber;
     private String subtierType;
     private String vType;
-    private long stgVendorId;
+    private long vendorId;
 
     public String getvNumber() {
         return vNumber;
@@ -78,11 +78,11 @@ public class StgVendor extends StgMasterBase {
     }
 
 
-    public long getStgVendorId() {
-        return stgVendorId;
+    public long getVendorId() {
+        return vendorId;
     }
 
-    public void setStgVendorId(long stgVendorId) {
-        this.stgVendorId = stgVendorId;
+    public void setVendorId(long vendorId) {
+        this.vendorId = vendorId;
     }
 }
