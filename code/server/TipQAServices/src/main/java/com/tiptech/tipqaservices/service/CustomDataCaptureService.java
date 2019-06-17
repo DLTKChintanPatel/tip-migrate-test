@@ -1,4 +1,4 @@
-// LINT_TAG CD78AFDA7842CEF280B57011CC5DBADA0D27F8ABBAF2F0957747F68779B17B87
+// LINT_TAG B6F6FC2D41AFB7DFF4D9DB975B66B00E5D43F41D0E8CF3C9D7C9B46D5C4A1209
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -352,6 +352,7 @@ public class CustomDataCaptureService {
                 return null;
         }
         QOpGroup opGroup = queryDAO.getOpGroup ( session, name );
+        LOGGER.debug("The QOpGroup retrieved is : "+ opGroup);
         if(opGroup == null && isCustom) {
             List<ChoicePairDTO> options = getOptionList(elem);
             opGroup = queryService.addOpGroup(session, name, options, false, false);
@@ -362,6 +363,7 @@ public class CustomDataCaptureService {
     
     private QTypeFields getTypeField(Session session, String qType, QField field, QOpGroup opGroup) throws Exception {
         QTypeFields typeField = queryDAO.getTypeField(session, qType, field.getId());
+        LOGGER.debug("The typeField retrieved is : "+ typeField);
         if (typeField == null) {
             int order = queryDAO.getMaxTypeFieldOrder(session, qType);
             order += 1;
@@ -371,6 +373,7 @@ public class CustomDataCaptureService {
             typeField.setGroupingKey("CUSTOM_GROUP");
             typeField.setqOpGroupName(opGroup.getName());
             typeField.setqOrder(order);
+            LOGGER.debug("The new QTypeField to be saved is : "+ typeField);
             queryDAO.saveTypeField(session, typeField, true);
             session.flush();
         }
@@ -379,12 +382,17 @@ public class CustomDataCaptureService {
     
     private void updateQueryBuilder(Session session, long elementPk, String module, String screenName) throws Throwable {
         GUiElements elem = customElementDao.getUiElementByPk(session, elementPk);
+        
+        LOGGER.debug("The element retrieved for the session is : "+ elem);
+        
         String fieldName = buildFieldName(elem, module, screenName);
+        LOGGER.debug("The field name built is : "+ fieldName);
         if(fieldName == null) {
             // not a queryable field, nothing to do
             return;
         }
         QField field = queryDAO.getCustomField ( session, fieldName );
+        LOGGER.debug("The QField retrieved is : "+ field);
         if(field == null) {
             String displayKey = elem.getLabel() + ("shopData".equals(screenName) ? "" : "-" + screenName);
             if(displayKey.length() > 50) {
@@ -395,6 +403,7 @@ public class CustomDataCaptureService {
             field.setId(newId);
             field.setDbField(fieldName);
             field.setDisplayKey(displayKey);
+            LOGGER.debug("The QField to be saved is : "+ field);
             queryDAO.saveField(session, field, true);
         }
         
@@ -402,6 +411,7 @@ public class CustomDataCaptureService {
         session.flush();
         // check choice items
         List<QOperation> opList = queryDAO.getQueryOperations(session, opGroup.getName());
+        LOGGER.debug("The list of query operations retrieved is : "+ opList.toString());
         String opId = null;
         for(QOperation op : opList) {
             if(op.getValueType().startsWith("choice") ) {
@@ -412,6 +422,7 @@ public class CustomDataCaptureService {
         // add any missing choices 
         if(StringUtils.isNotEmpty(opId)) {
             List<QChoice> cList = queryDAO.getOperationChoices(session, opId);
+            LOGGER.debug("The list of operation choices retrieved is : "+ cList.toString());
             Set<String> choiceVals = cList.stream().map(QChoice::getqValue).collect(Collectors.toSet());
             List<ChoicePairDTO> options = getOptionList(elem);
             short order = cList.get(cList.size() - 1).getqOrder();
@@ -425,6 +436,7 @@ public class CustomDataCaptureService {
                 newChoice.setDisplayKey(dto.getDisplayKey());
                 order++;
                 newChoice.setqOrder(order);
+                LOGGER.debug("The new QChoice" + order +" to be saved is : "+ newChoice);
                 queryDAO.saveChoice(newChoice, true, session);
             }
         }
@@ -472,6 +484,7 @@ public class CustomDataCaptureService {
             Date currentDate = utilDAO.getDBCurrentDate(session);
             
             GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+            LOGGER.debug("The last custom record is : "+ customRecord);
             
             GUiCustomRecords originalCustomRecord = new GUiCustomRecords();
             
@@ -481,6 +494,7 @@ public class CustomDataCaptureService {
             if(customRecord == null) {
                 //If GUiCustomRecords for most recent version of operation code not found, check for maximum of old revision
                 GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+                LOGGER.debug("The last max versioned record is : "+ lastMaxVersioned);
                 //customRecord = new GUiCustomRecords();
                 if(lastMaxVersioned != null) {
                     canHaveElementInOtherScreen = true;
@@ -505,7 +519,7 @@ public class CustomDataCaptureService {
             customRecordToSave.setEnableCustomDataCapture(request.isEnableDataCapture() ? "T" : "F");
             customRecordToSave.setWhoModified(request.getLoginId());
             customRecordToSave.setDateModified(currentDate);
-
+            LOGGER.debug("The custom record to save is : "+ customRecordToSave);
             //This block only applies to only if we have elements grouped by screen name such as NC (eventually CA, AM)
             //This code doesn't  apply to operation code since elements are not grouped by screen name there.
             List<CustomElementDTO> elementInOtherScreen = new ArrayList<>();
@@ -516,6 +530,7 @@ public class CustomDataCaptureService {
                 customElementRequest.setModuleName(request.getModuleName());
                 //Get all elements regardless of screen name
                 CustomElementGetResponseDTO customElementsForForOtherScreen = this.getElementsByCustomRecord(session, customElementRequest);
+                LOGGER.debug("The custom elements for other screen is : "+ customElementsForForOtherScreen);
                 //Remove those which are cureenly in opened screen where user is adding/removing elements 
                 for(Iterator<CustomElementDTO> iterator = customElementsForForOtherScreen.getElements().iterator(); iterator.hasNext();) {
                     CustomElementDTO oldElement = iterator.next();
@@ -525,7 +540,7 @@ public class CustomDataCaptureService {
                 }
                 elementInOtherScreen = customElementsForForOtherScreen.getElements();
             }
-
+            LOGGER.debug("The custom elements in other screen is : "+ elementInOtherScreen);
             LOGGER.debug(customRecordToSave.getModuleFk() + ":" + customRecordToSave.getModuleName() + ":" +
                     customRecordToSave.getModuleRev() + ":" + customRecordToSave.getRevision());
             boolean success = customElementDao.createOrUpdateCustomRecord(session, customRecordToSave);
@@ -538,6 +553,9 @@ public class CustomDataCaptureService {
                 for(long elmentId : request.getElementIds().keySet()) {
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName());
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                    
+                    LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
+                    
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
                         this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName());
@@ -546,6 +564,7 @@ public class CustomDataCaptureService {
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName());
+                    LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FE607F046C237C05E6250F8DCB14D0B4BC6C37B1820B2A2C6E45E2A5FF21F5B
+// LINT_TAG 559D17F36407F249EB64B565898DE98CEEDBBDCA615F9EDD6B9E5A2C6DCF3A47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,11 @@ public class QOpGroup extends DomainBase {
 
     public void setQuery ( String query ) {
         this.query = query;
+    }
+
+    @Override
+    public String toString() {
+        return "QOpGroup{" + "name=" + name + ", query=" + query + '}';
     }
 
 }

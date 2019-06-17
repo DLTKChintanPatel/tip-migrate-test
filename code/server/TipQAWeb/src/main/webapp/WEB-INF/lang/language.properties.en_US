@@ -8050,4 +8050,10 @@ CHECK_OUT = Check Out
 CANCEL_CHECK_OUT = Cancel Check Out
 GT_COMPLETE_TOOL_VALIDATION_FAILED = GT Completion Tool Number validation failed for criteria(s) %1%. Please enter required number of Tools.
 GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO = GT Completion Tool Number validation failed for criteria(s) %1%. Do you want to continue?
-CRIT_STATUS_VALID_FAILED = Please enter criteria status for following criteria(s): %1%
+CRIT_STATUS_VALID_FAILED = Please enter criteria status for following criteria(s): %1%KEY_FIELD = Key Field
+OVERWRITE_FIELD = Overwrite Field
+OVERWRITE_SETTING = Overwrite Setting
+OVERWRITE_SETTINGS = Overwrite Settings
+DENY = Deny
+ALLOW = Allow
+ALLOW_EXCEPT_NULLS = Allow Except Nulls

@@ -1,4 +1,4 @@
-// LINT_TAG 256A493EC73443CC7A912C3D2E7C0707EA1FB6D0CAEF3DDC375A50160AE75F77
+// LINT_TAG 639B26835469F2B364BE2311F3421AAF0B44F60C6850A739EF69232AFFA27B51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,5 +81,11 @@ public class QOperation extends DomainBase {
     public void setValueAllowed(String valueAllowed) {
         this.valueAllowed = valueAllowed;
     }
+
+    @Override
+    public String toString() {
+        return "QOperation{" + "id=" + id + ", displayKey=" + displayKey + ", qOpGroupName=" + qOpGroupName + ", template=" + template + ", valueType=" + valueType + ", valueAllowed=" + valueAllowed + '}';
+    }
+    
     
 }

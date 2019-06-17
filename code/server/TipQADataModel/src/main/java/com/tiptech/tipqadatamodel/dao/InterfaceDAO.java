@@ -1,4 +1,4 @@
-// LINT_TAG 2C836EFA839DEFBDAC5AE195983276A59FB609FDB8FFACF94705C7D578B11A35
+// LINT_TAG 72592F33102FB39DD2D8A86CF666CCB5ADAA0C5F0034D51FBCE3FA9321F6BCCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
@@ -22,6 +23,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.CriteriaBuilder;
 //import javax.persistence.criteria.CriteriaQuery;
@@ -266,6 +271,32 @@ public class InterfaceDAO {
         return response;
     }
 
+    public List<AgentInfoDTO> getAgentsInfoByServer(String serviceType, String agentServer) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where SERVICE_TYPE = :serviceType ");
+		sql.append("  and AGENT_SERVER = :agentServer ");
+		sql.append("  and AGENT_STATUS = :agentStatus ");
+		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("agentServer", agentServer);
+        query.setParameter("agentStatus", "Active");
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
+
     public AgentInfoDTO getAgentsInfoByStatusPk(long pk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
@@ -377,6 +408,44 @@ public class InterfaceDAO {
         query.setParameter("agentStatus", agentStatus);
         query.executeUpdate();
         return true;
+    }
+    
+    public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GAgentOverwriteSettings> criteria = builder.createQuery(GAgentOverwriteSettings.class);
+        Root<GAgentOverwriteSettings> root = criteria.from(GAgentOverwriteSettings.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("agent")).value(interfaceType));
+        predicates.add(builder.in(root.get("agentObject")).value(agentType));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).list();
+    }
+    
+    
+    public Boolean saveOrUpdateObjectList(List<? extends Object> objects){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (Object object: objects) {
+                session.saveOrUpdate(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
 }

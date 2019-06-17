@@ -1,4 +1,4 @@
-// LINT_TAG AE8066C463BDEE24E2B727B65B72DFF7238F71635AFC7196CA4A2B4FF5741A6D
+// LINT_TAG A6B2F196EC3647236D7E3B795EDB8D894CDAB101E149FBD73F01E9684B3F2B73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,11 +10,16 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Future;
@@ -38,46 +43,58 @@ public class ProcessTipQaAgentSchedule {
     ScheduledTaskExecutorService scheduledTaskExecutorService;
 
     public static Map<String, Future<Boolean>> futuresToTipQa = new HashMap<>();
+    public static Map<String, InterfaceAgentOptions> agents = new HashMap<>();
 
 
-    /** @TODO uncomment the constructor code to activate scheduling */
+    /** comment the constructor code to inactivate scheduling */
     @Autowired
     public ProcessTipQaAgentSchedule(InterfaceToTipQaService interfaceToTipQaService, InterfaceDAO interfaceDAO) {
 
-        /**@TODO get this information from interfaceDAO 
-         * get a list of all the agents and run a thread for each...
-         */
-        AgentProcessRequestDTO localRequest = new AgentProcessRequestDTO("PRD", "ORACLE", "Commodity"); 
-        
-        AgentInfoDTO localAgentInfo = null;
-        try {
-            if (!Objects.isNull(localRequest)) {
-                localAgentInfo = interfaceDAO.getAgentInfo(localRequest.getBusinessUnit(), 
-                    localRequest.getMrpType(), localRequest.getAgentType());
+            String serverName = null;
+            try {
+                serverName = InetAddress.getLocalHost().getHostName();
+            } catch (UnknownHostException ex) {
+                logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
             }
-        }
+        
+            List<AgentInfoDTO> localAgentsInfo = new ArrayList();
+            try {
+                if (!StringHelper.isNullorEmpty(serverName)) {
+                    localAgentsInfo = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.ORACLE.getValue(), serverName);
+                }
+
+            }
         catch (SQLException ex) {
             logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
         }
         catch (IOException ex) {
             logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
         }
+            
+        if (!Objects.isNull(localAgentsInfo) && !localAgentsInfo.isEmpty()) { 
+            for (AgentInfoDTO agentInfo : localAgentsInfo) {
+                if (!Objects.isNull(agentInfo) && "Active".equals(agentInfo.getAgentStatus())) {
+                    AgentProcessRequestDTO agentRequest = new AgentProcessRequestDTO(agentInfo.getBusinessUnit(), agentInfo.getMrpType(), agentInfo.getAgentType()); 
+                    String agentKey = agentRequest.getBusinessUnit() + agentRequest.getMrpType() + agentRequest.getAgentType();
 
-        if (!Objects.isNull(localAgentInfo) && "Active".equals(localAgentInfo.getAgentStatus())) {
-            ScheduledExecutorService scheduler = scheduledTaskExecutorService.getInstance();
-            ProcessTipQaAgentThreadSchedule processAgent = new ProcessTipQaAgentThreadSchedule(interfaceToTipQaService, localAgentInfo, localRequest);
+                    if (!agents.containsKey(agentKey)) {
+                        InterfaceAgentOptions agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
+                        agents.putIfAbsent(agentKey, agentOptions);
+                        ScheduledExecutorService scheduler = scheduledTaskExecutorService.getInstance();
+                        ProcessTipQaAgentThreadSchedule processAgent = new ProcessTipQaAgentThreadSchedule(interfaceToTipQaService, agentInfo, agentRequest);
 
-            String agentKey = localRequest.getBusinessUnit() + localRequest.getMrpType() + localRequest.getAgentType();
-            InterfaceAgentOptions agentOptions = localAgentInfo.getAgentOptions().interfaceAgentOptions;
-            String sInterval = (StringHelper.isNullorEmpty(agentOptions.scheduleInterval) ? "1" : agentOptions.scheduleInterval);
-            int scheduleInterval = Integer.parseInt(sInterval);
-            String sType = (StringHelper.isNullorEmpty(agentOptions.scheduleType) ? "Minutes" : agentOptions.scheduleType);
-            TimeUnit scheduleType = AgentUtil.convertScheduleType(sType);
+                        String sInterval = (StringHelper.isNullorEmpty(agentOptions.scheduleInterval) ? "1" : agentOptions.scheduleInterval);
+                        int scheduleInterval = Integer.parseInt(sInterval);
+                        String sType = (StringHelper.isNullorEmpty(agentOptions.scheduleType) ? "Minutes" : agentOptions.scheduleType);
+                        TimeUnit scheduleType = AgentUtil.convertScheduleType(sType);
 
-            //int scheduleInterval = 5;
-            //TimeUnit scheduleType = TimeUnit.MILLISECONDS;
-            if (!Objects.isNull(scheduler) && !futuresToTipQa.containsKey(agentKey)) {
-                futuresToTipQa.putIfAbsent(agentKey, (Future<Boolean>) scheduler.scheduleWithFixedDelay(processAgent, 0, scheduleInterval, scheduleType));
+                        //int scheduleInterval = 5;
+                        //TimeUnit scheduleType = TimeUnit.MILLISECONDS;
+                        if (!Objects.isNull(scheduler) && !futuresToTipQa.containsKey(agentKey)) {
+                            futuresToTipQa.putIfAbsent(agentKey, (Future<Boolean>) scheduler.scheduleWithFixedDelay(processAgent, 0, scheduleInterval, scheduleType));
+                        }
+                    }
+                }
             }
         }
     }

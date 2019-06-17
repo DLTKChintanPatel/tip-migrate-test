@@ -1,4 +1,4 @@
-// LINT_TAG 3E7E2044E7529774EF7506AE23467388DE8D7CF5592E49243A85AD9B6C22BEA3
+// LINT_TAG BFA776AFF2E3E9DC38DA1833FC12F1E8B55F25409DDD2F1D0703ED179E65C5E1
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
@@ -14,6 +14,7 @@ public class TestInspectListRequestDTO {
     private String businessUnit;
     private String masterBusinessUnit;
     private List<String> serials;
+    private long operationCodeRevision;
     private String loginid;
 
     public String getWorkOrder() {
@@ -86,6 +87,14 @@ public class TestInspectListRequestDTO {
 
     public void setStepSn(long stepSn) {
         this.stepSn = stepSn;
+    }
+
+    public long getOperationCodeRevision() {
+        return operationCodeRevision;
+    }
+
+    public void setOperationCodeRevision(long operationCodeRevision) {
+        this.operationCodeRevision = operationCodeRevision;
     }
 
     public boolean validate() throws Exception {

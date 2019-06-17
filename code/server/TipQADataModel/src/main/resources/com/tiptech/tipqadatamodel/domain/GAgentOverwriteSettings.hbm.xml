@@ -24,8 +24,8 @@
     <property name="overwriteField" type="string">
       <column length="30" name="OVERWRITE_FIELD" not-null="true"/>
     </property>
-    <property name="overwriteSetting" type="boolean">
-      <column name="OVERWRITE_SETTING" not-null="true" precision="1" scale="0"/>
+    <property name="overwriteSetting" type="long">
+      <column name="OVERWRITE_SETTING" not-null="true" length="1"/>
     </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">

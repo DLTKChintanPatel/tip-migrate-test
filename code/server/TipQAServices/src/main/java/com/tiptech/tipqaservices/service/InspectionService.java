@@ -1,4 +1,4 @@
-// LINT_TAG F6498B1E13533E16922F17F68DFEA1DC8F3D7042EE8431839891E6B71704D269
+// LINT_TAG 3B1AE455B5AFC9C9FBE5CCEE2B80F9011E5CD52C7047AD216A55841F334969A9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2680,15 +2680,16 @@ public class InspectionService {
                                 ipRecord.getBusinessUnit(),
                                 isPassed );
                         inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add( qty );
-                        
-                        BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(), 
-                                                                            ipRecord.getOperationCode(), 
-                                                                            ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
-                                                                            ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
-                                                                            serialNumberSaveDTO.getSerialNum(), 
-                                                                            ipRecord.getBusinessUnit(), 
-                                                                            isPassed);
-                        inspectionQtyToScrap = inspectionQtyToScrap.add(qtyToScrap);
+                        if(!isPassed) { //Don't worry if qty is accepted
+                            BigDecimal qtyToScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(ipRecord.getWorkOrder(), 
+                                                    ipRecord.getOperationCode(), 
+                                                    ( ( ipRecord.getStepOrder() != null ) ? ipRecord.getStepOrder() : 0 ),
+                                                    ( ( ipRecord.getStepOrderSub() != null ) ? ipRecord.getStepOrderSub() : 0 ),
+                                                    serialNumberSaveDTO.getSerialNum(), 
+                                                    ipRecord.getBusinessUnit(), 
+                                                    isPassed);
+                            inspectionQtyToScrap = inspectionQtyToScrap.add(qtyToScrap);
+                        }
                     }
                 }
             } else {
