@@ -1,4 +1,4 @@
-// LINT_TAG 4BC0C17ED4D45190322FC715FF202186B6209583B56D9B8D612281A692E65E6E
+// LINT_TAG 91E8102C4CEF8AEE1BDC2CDE236510E2F0817AD95CDE581140F225BC71578F07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ public class CustomDataCaptureController {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         try {
             if(request != null && request.validate()){
+                logger.debug("The request object is : "+request);
                 response = customDataCaptureService.updateRecordsToElementsRelation(request);
             }
         } catch (Throwable e) {
@@ -98,6 +99,7 @@ public class CustomDataCaptureController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        logger.debug("The response object is : "+response);
         return response;
     }
     @Loggable

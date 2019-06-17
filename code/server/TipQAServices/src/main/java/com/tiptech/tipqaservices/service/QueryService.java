@@ -1,4 +1,4 @@
-// LINT_TAG 4CC36953833401C4E6CCB36FA672506476CF4320CC36A65354C3F045B20BB38
+// LINT_TAG CA8639A103078CB44D58A21C33ABEF5D8EB022385533DB7060E49E023848542C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -870,7 +870,7 @@ public class QueryService {
         }
         opGroup = new QOpGroup();
         opGroup.setName(name);
-        
+        logger.debug("The opGroup to be saved [without the query] is : "+ opGroup);
         queryDAO.saveOpGroup(opGroup, true, session);
         //
         // Create operations
@@ -891,6 +891,7 @@ public class QueryService {
             op.setValueType("choice");
         }
         op.setValueAllowed("T");
+        logger.debug("The QOperation 1 to be saved is : "+ op);
         queryDAO.saveOperation(op, true, session);
 
         if(allowBlankSearch) {
@@ -902,6 +903,7 @@ public class QueryService {
             op2.setTemplate("(col is null or col = '')");
             op2.setValueType("text");
             op2.setValueAllowed("F");
+            logger.debug("The QOperation2 to be saved is : "+ op2);
             queryDAO.saveOperation(op2, true, session);
         }
         // build choices
@@ -913,10 +915,9 @@ public class QueryService {
             newq.setqOrder(idx);
             newq.setqValue(dto.getValue());
             newq.setDisplayKey(dto.getDisplayKey());
+            logger.debug("The QChoice" +idx +" to be saved is : "+ newq);
             queryDAO.saveChoice(newq, true, session);
         }
-        
-
         return opGroup;
     }
 
