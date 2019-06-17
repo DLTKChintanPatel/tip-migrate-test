@@ -1,4 +1,4 @@
-// LINT_TAG E45793FCFBBF103EB7CD9253EB52D40AFEE2B537CA945C8B30601934E7D945A0
+// LINT_TAG 5910BA05814A14920E1B0F5C55550CCC90330E2D71065D830DC0295581DE790E
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -190,11 +190,18 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                     return;
-                } else if ( this.checkIfHeaderValuesEmpty() ) {
+                }
+
+                if ( this.checkIfHeaderValuesEmpty() ) {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
                     return;
                 }
+            }
+            if (this.checkIfInspectionTypesSelected()) {
+                this.warningYesNoMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+                return;
             }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
@@ -324,6 +331,7 @@ class RiSpecificCriteriaController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
+        this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
         let params = {
             "critRecord":           this.domain.modifiedCritRecord,
             "businessUnit":         this.userData.businessUnit,
@@ -331,6 +339,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
+
         this.dataService.saveRiCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
@@ -512,6 +521,16 @@ class RiSpecificCriteriaController extends ComponentController {
             return true;
         }
         return false;
+    }
+
+    checkIfInspectionTypesSelected () {
+        $log.info( "checkIfInspectionTypesSelected" );
+        let result = false;
+        if ("F" == this.critRecord.firstarticle && "F" == this.critRecord.lotByLot &&
+            "F" == this.critRecord.periodicInsp && "F" == this.critRecord.engineering  && "F" == this.critRecord.sourceInsp) {
+            result = true;
+        }
+        return result;
     }
 
     isEmptyOrNull ( fieldValue ) {
