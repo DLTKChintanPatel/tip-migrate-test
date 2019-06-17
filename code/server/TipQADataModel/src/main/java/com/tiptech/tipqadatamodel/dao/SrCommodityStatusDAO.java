@@ -1,3 +1,4 @@
+// LINT_TAG 21C9AE90D5332BE69C6D5B9748125327DD4CACAB4F3432B992A009A0AF6BE63E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -26,8 +23,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
 /**
- *
  * @author jmc
  */
 @Repository(value = "SrCommodityStatusDAO")
@@ -40,7 +41,18 @@ public class SrCommodityStatusDAO extends BaseDAO {
     public SrCommodityStatusDAO() {
     }
 
-    public SrCommodityStatus getCommodityStatus(String commRefNum, String supplierNumber, String siteCode, String businessUnit){
+    public SrCommodityStatus getCommodityStatus(String commRefNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrCommodityStatus.class);
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        try {
+            return (SrCommodityStatus) cr.uniqueResult();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public SrCommodityStatus getCommodityStatus(String commRefNum, String supplierNumber, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrCommodityStatus.class);
         cr.add(Restrictions.eq("commRefNum", commRefNum));
@@ -50,31 +62,31 @@ public class SrCommodityStatusDAO extends BaseDAO {
         SrCommodityStatus srCommodityStatus = (SrCommodityStatus) cr.uniqueResult();
         return srCommodityStatus;
     }
-    
-    public Boolean saveCommodityStatus(SrCommodityStatus srCommodityStatus) throws SQLException{
+
+    public Boolean saveCommodityStatus(SrCommodityStatus srCommodityStatus) throws SQLException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.saveOrUpdate(srCommodityStatus); 
-            tx.commit(); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(srCommodityStatus);
+            tx.commit();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
             isSuccess = false;
-            throw e; 
+            throw e;
         } finally {
-            session.close(); 
+            session.close();
         }
         return isSuccess;
     }
 
-    public List<SrCommodityStatusResponseDTO> getCommodityStatusList(String businessUnit, String supplierNumber, String siteCode){
-        
+    public List<SrCommodityStatusResponseDTO> getCommodityStatusList(String businessUnit, String supplierNumber, String siteCode) {
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select s.supplier_number,  \n");
         sql.append("       s.site_code,  \n");
@@ -91,7 +103,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         sql.append("where s.business_unit = :businessUnit  \n");
         sql.append("and s.supplier_number = :supplierNumber  \n");
         sql.append("and s.site_code = :siteCode ");
-                  
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString())
                 .addScalar("SUPPLIER_NUMBER", StringType.INSTANCE)
@@ -103,31 +115,31 @@ public class SrCommodityStatusDAO extends BaseDAO {
                 .addScalar("DATE_MODIFIED", DateType.INSTANCE)
                 .addScalar("BUSINESS_UNIT", StringType.INSTANCE)
                 .addScalar("SR_COMMODITY_STATUS_PK", LongType.INSTANCE);
-        
+
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("supplierNumber", supplierNumber);
         query.setParameter("siteCode", siteCode);
-        
+
         List<Object[]> queryResponse = query.list();
         List<SrCommodityStatusResponseDTO> response = new ArrayList();
-        for(Object item[] : queryResponse){
+        for (Object item[] : queryResponse) {
             SrCommodityStatusResponseDTO commodityStatus = new SrCommodityStatusResponseDTO();
-            
-            commodityStatus.setSupplierNumber((String)item[0]);
-            commodityStatus.setSiteCode((String)item[1]);
-            commodityStatus.setCommDesc((String)item[3]);
-            commodityStatus.setCommRefNum((String)item[2]);
-            commodityStatus.setSupplierStatus((String)item[4]);
-            commodityStatus.setWhoModified((String)item[5]);
-            commodityStatus.setDateModified((Date)item[6]);
-            commodityStatus.setBusinessUnit((String)item[7]);
-            commodityStatus.setSrCommodityStatusPk((Long)item[8]);
-           response.add(commodityStatus);
+
+            commodityStatus.setSupplierNumber((String) item[0]);
+            commodityStatus.setSiteCode((String) item[1]);
+            commodityStatus.setCommDesc((String) item[3]);
+            commodityStatus.setCommRefNum((String) item[2]);
+            commodityStatus.setSupplierStatus((String) item[4]);
+            commodityStatus.setWhoModified((String) item[5]);
+            commodityStatus.setDateModified((Date) item[6]);
+            commodityStatus.setBusinessUnit((String) item[7]);
+            commodityStatus.setSrCommodityStatusPk((Long) item[8]);
+            response.add(commodityStatus);
         }
-        
+
         return response;
     }
-    
+
     private GHostVendorCommodityStatus getGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostVendorCommodityStatus.class);
@@ -138,79 +150,79 @@ public class SrCommodityStatusDAO extends BaseDAO {
         GHostVendorCommodityStatus gHost = (GHostVendorCommodityStatus) cr.uniqueResult();
         return gHost;
     }
-        
+
     public Boolean deleteGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
         Boolean isSuccess = false;
         GHostVendorCommodityStatus gHost = getGHostVendorCommodityStatus(businessUnit, supplier, site, commRef);
-        if ( gHost != null ) {
+        if (gHost != null) {
             gHost.setTransType("D");
             Transaction tx = null;
             Session session = sessionFactory.openSession();
 
-            try { 
-                tx = session.beginTransaction(); 
-                tx.setTimeout(1000); 
-                session.saveOrUpdate(gHost); 
-                tx.commit(); 
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                session.saveOrUpdate(gHost);
+                tx.commit();
                 isSuccess = true;
-            } catch (Exception e) { 
-                if (tx != null) { 
-                    tx.rollback(); 
-                } 
+            } catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
                 isSuccess = false;
-                throw e; 
+                throw e;
             } finally {
-                session.close(); 
+                session.close();
             }
         }
         return isSuccess;
     }
-    
+
     public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef) {
         Boolean isSuccess = false;
-        
+
         GHostVendorCommodityStatus gHost = getGHostVendorCommodityStatus(businessUnit, supplier, site, commRef);
-        
-        if ( gHost != null ) {
-            if ( gHost.getSupplierStatus() != null && gHost.getSupplierStatus().equals( supStat ) ) {
+
+        if (gHost != null) {
+            if (gHost.getSupplierStatus() != null && gHost.getSupplierStatus().equals(supStat)) {
                 return true;
             }
             gHost.setTransType("U");
         } else {
             gHost = new GHostVendorCommodityStatus();
-            
-            ZNextId tId = getNext("G_HOST_VENDOR_COMMODITY_STATUS", businessUnit, "TRANS_ID");   
+
+            ZNextId tId = getNext("G_HOST_VENDOR_COMMODITY_STATUS", businessUnit, "TRANS_ID");
             gHost.setTransId(tId.getNextId());
-            gHost.setBusinessUnit( businessUnit );
-            gHost.setSupplierNumber( supplier );
-            gHost.setSiteCode( site );
-            gHost.setCommRefNum( commRef );
-            gHost.setTransType( "A" );
+            gHost.setBusinessUnit(businessUnit);
+            gHost.setSupplierNumber(supplier);
+            gHost.setSiteCode(site);
+            gHost.setCommRefNum(commRef);
+            gHost.setTransType("A");
         }
-        gHost.setTranstat( "R" );
-        gHost.setSupplierStatus( supStat );
-        
+        gHost.setTranstat("R");
+        gHost.setSupplierStatus(supStat);
+
         Transaction tx = null;
         Session session = sessionFactory.openSession();
 
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.saveOrUpdate(gHost); 
-            tx.commit(); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gHost);
+            tx.commit();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
             isSuccess = false;
-            throw e; 
+            throw e;
         } finally {
-            session.close(); 
+            session.close();
         }
-        
+
         return isSuccess;
     }
-    
-    
+
+
 }

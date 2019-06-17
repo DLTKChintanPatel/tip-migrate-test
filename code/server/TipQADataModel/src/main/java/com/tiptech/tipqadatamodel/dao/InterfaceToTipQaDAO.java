@@ -1,4 +1,4 @@
-// LINT_TAG 7F1FE551E337CE14BE00C3EBD2E171D846B0D06E9BE0F6E8C1B8D08BA10BB18F
+// LINT_TAG 75A839CDFB96E5CE73D37416DC564EC250FC8586B36B8F010EE9A97A4FEB7CBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,10 +19,9 @@ import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
+import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -49,6 +48,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Objects;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -99,9 +99,10 @@ public class InterfaceToTipQaDAO {
 
 
     @Autowired
-    @Qualifier(value = "StgAslStatusDAO")
-    private StgDao<StgAslStatus, SrValidStatus> stgAslStatusDAO;
+    private SrCommodityStatusDAO srCommodityStatusDAO;
 
+    @Autowired
+    private SrPartNumberStatusDAO srPartNumberStatusDAO;
 
     @Autowired
     private GVendorDAO gVendorDAO;
@@ -183,14 +184,14 @@ public class InterfaceToTipQaDAO {
             List<StgProject> stgProjects = stgProjectDAO.getProjects(businessUnit);
             for (StgProject stgProject : stgProjects) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project record: " + stgProject.getProject());
-                GProject project = stgProjectDAO.getProject(businessUnit,stgProject.getProject());
+                GProject project = stgProjectDAO.getProject(businessUnit, stgProject.getProject());
                 Boolean newRecord = !(project.getgProjectPK() > 0L);
                 if ("A".equals(project.getrStatus())) {
                     /** transType -
-                            A=Add
-                            U=Update - If the record does not exist, then it will act as an "A" (add).
-                            D=Delete
-                    */
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
                     if ("D".equals(stgProject.getTransType()) && !newRecord) {
                         project.setrStatus("I");  //Inactivate the commodity in main table
                     }
@@ -202,7 +203,7 @@ public class InterfaceToTipQaDAO {
                     project.setHostLastImportDate(stgProject.getHostLastImportDate());
                     project.setHostMrpType(stgProject.getHostMrpType());
                     project.setHostOrganization(stgProject.getHostOrganization());
-                    
+
                     project.setAppliesToFracas("F");
                     project.setContractType(null);
 
@@ -213,12 +214,12 @@ public class InterfaceToTipQaDAO {
                     stgProject.setrStatus(saveResult ? "C" : "E");
                     stgProjectDAO.saveProject(stgProject, false, logId, agentInfo);
                 }
-                
-                
+
+
                 GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit,stgProject.getProject());
                 newRecord = !(projectTask.getgProjectTaskPK() > 0L);
                 if ("A".equals(projectTask.getrStatus())) {
-                   
+
                     if ("D".equals(stgProject.getTransType()) && !newRecord) {
                         projectTask.setrStatus("I");  //Inactivate the commodity in main table
                     }
@@ -237,18 +238,17 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage());
-}
+        }
         return response;
     }
 
     public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
-        GBusinessUnit businessUnitObject =  businessUnitDAO.getGBusinessUnit(businessUnit);
+        GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
         String masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
 
@@ -281,7 +281,7 @@ public class InterfaceToTipQaDAO {
                 } else {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
 
-                    Boolean newRecord = warehouseToItemRel.getWarehouse() == null ? true: false;
+                    Boolean newRecord = warehouseToItemRel.getWarehouse() == null ? true : false;
 
                     if ("A".equals(warehouseToItemRel.getrStatus())) {
                     /* transType -
@@ -500,8 +500,68 @@ public class InterfaceToTipQaDAO {
     }
 
     public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-        this.processAgent(businessUnit, agentInfo, logId, "ASL", stgAslDAO);
-        this.processAgent(businessUnit, agentInfo, logId, "ASL_STATUS", stgAslStatusDAO);
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Started ASL");
+        List<StgAsl> stgASL = stgAslDAO.getList(businessUnit);
+
+
+        try {
+            for (StgAsl asl : stgASL) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer " +
+                        "record: " + asl.getId());
+
+
+                if (!Objects.isNull(asl.getCommodityCode())) {
+//                if COMMODITY is not null then
+//                        table = SR_COMMODITY_STATUS
+//                key field name = COMM_REF_NUM
+                    SrCommodityStatus b = srCommodityStatusDAO.getCommodityStatus(asl.getCommodityCode());
+
+                    agentLog.pushAgentLogDetail(
+                            logId, agentInfo,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            String.format("%s record %d", agentInfo, asl.getId())
+                    );
+
+                    SrCommodityStatus b1 = new SrCommodityStatus();
+                    if (null == b) {
+                        // new
+                        copyProperties(asl, b1);
+                        b1.setCommRefNum(asl.getCommodityCode());
+
+                        srCommodityStatusDAO.saveObject(b1);
+                    } else {
+                        //old
+                        copyProperties(asl, b);
+                        b1.setCommRefNum(asl.getCommodityCode());
+
+                        srCommodityStatusDAO.saveOrUpdate(b1);
+                    }
+                } else {
+                    //else //part status
+                    //			table = SR_PART_NUMBER_STATUS
+                    //			key field name = PART_NUMBER
+                    //			EFFECTIVE_FROM and EFFECTIVE_TO are applicable with part status
+                    SrPartNumberStatus b = srPartNumberStatusDAO.getPartStatusRecord(asl.getPartNumber());
+                    SrPartNumberStatus b1 = new SrPartNumberStatus();
+                    if (null == b) {
+                        // new
+                        copyProperties(asl, b1);
+
+                        srCommodityStatusDAO.saveObject(b1);
+                    } else {
+                        //old
+                        copyProperties(asl, b);
+                        srCommodityStatusDAO.saveOrUpdate(b1);
+                    }
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage());
+        }
     }
 
     public Boolean processAgentWorkOrderPickList(String businessUnit, AgentInfoDTO agentInfo) {
@@ -519,32 +579,32 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
-    
+
     public Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
         Boolean response = false;
-        try{
+        try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             List<StgCustomer> stgCustomers = stgCustomerDAO.getCustomers(businessUnit);
-            for(StgCustomer stgCustomer : stgCustomers) {
+            for (StgCustomer stgCustomer : stgCustomers) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer record: " + stgCustomer.getCustomerId());
                 GCustomer gCustomer = stgCustomerDAO.getGCustomer(businessUnit, stgCustomer.getCustomerNumber());
                 Boolean newRecord = !(gCustomer.getGCustomerPk() > 0L);
 
-                if("A".equals(gCustomer.getRStatus())) {
+                if ("A".equals(gCustomer.getRStatus())) {
                     /** transType -
                      A=Add
                      U=Update - If the record does not exist, then it will act as an "A" (add).
                      D=Delete
                      */
-                    if("D".equals(stgCustomer.getTransType()) && !newRecord) {
+                    if ("D".equals(stgCustomer.getTransType()) && !newRecord) {
                         gCustomer.setRStatus("I");
                     }
 
                     gCustomer.setHostLastImportDate(stgCustomer.getHostLastImportDate());
                     gCustomer.setHostMrpType(stgCustomer.getHostMrpType());
                     gCustomer.setHostOrganization(stgCustomer.getHostOrganization());
-                    copyProperties(stgCustomer, gCustomer , getNullPropertyNames(stgCustomer));
+                    copyProperties(stgCustomer, gCustomer, getNullPropertyNames(stgCustomer));
 
                     Boolean saveResult = true;
                     try {
@@ -559,11 +619,11 @@ public class InterfaceToTipQaDAO {
             }
             // SITES
             List<StgCustomerSites> stgCustomerSites = stgCustomerDAO.getCustomerSites(businessUnit);
-            for(StgCustomerSites stgSites : stgCustomerSites) {
+            for (StgCustomerSites stgSites : stgCustomerSites) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSites record: " + stgSites.getCustomerSitesId());
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit, stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
-                if("A".equals(gCustomerSites.getRStatus())) {
+                if ("A".equals(gCustomerSites.getRStatus())) {
                     if ("D".equals(stgSites.getTransType()) && !newRecord) {
                         gCustomerSites.setRStatus("I");
                     }
@@ -572,10 +632,10 @@ public class InterfaceToTipQaDAO {
 //                    gCustomerSites.setHostMrpType(stgSites.getHostMrpType());
 //                    gCustomerSites.setHostOrganization(stgSites.getHostOrganization());
 
-                    copyProperties(stgSites, gCustomerSites , getNullPropertyNames(stgSites));
+                    copyProperties(stgSites, gCustomerSites, getNullPropertyNames(stgSites));
 
                     Boolean saveResult = true;
-                    try{
+                    try {
                         gCustomerDAO.saveAddressCustomerData(gCustomerSites);
                     } catch (Exception e) {
                         saveResult = false;
@@ -586,11 +646,11 @@ public class InterfaceToTipQaDAO {
             }
             // SITE CONTACTS
             List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(businessUnit);
-            for(StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
+            for (StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId());
                 GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(businessUnit, stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(), stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
-                if("A".equals(gCustomerSiteContacts.getRStatus())) {
+                if ("A".equals(gCustomerSiteContacts.getRStatus())) {
                     if ("D".equals(stgSiteContacts.getTransType()) && !newRecord) {
                         gCustomerSiteContacts.setRStatus("I");
                     }
@@ -599,19 +659,19 @@ public class InterfaceToTipQaDAO {
 //                    gCustomerSiteContacts.setHostMrpType(stgSiteContacts.getHostMrpType());
 //                    gCustomerSiteContacts.setHostOrganization(stgSiteContacts.getHostOrganization());
 
-                    copyProperties(stgSiteContacts, gCustomerSiteContacts , getNullPropertyNames(stgSiteContacts));
+                    copyProperties(stgSiteContacts, gCustomerSiteContacts, getNullPropertyNames(stgSiteContacts));
 
                     Boolean saveResult = true;
-                    try{
+                    try {
                         gCustomerDAO.saveUpdateCustomerContact(gCustomerSiteContacts);
                     } catch (Exception e) {
                         saveResult = false;
                     }
                     stgSiteContacts.setrStatus(saveResult ? "C" : "E");
-                    stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false,logId, agentInfo);
+                    stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo);
                 }
             }
-            
+
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
