@@ -75,7 +75,7 @@ def changeFile(path, makeChanges, storePath):
             store.write(nameMatch.group(1))
             store.write(nameMatch.group(2))
             tagValue = lowerIfNotNone(nameMatch.group(2))
-            sys.stdout.write('tagValue: %s\n' % tagValue)
+            # sys.stdout.write('tagValue: %s\n' % tagValue)
             attrData = nameMatch.group(3)
             attrMatch = attrRegex.match(attrData)
             while attrMatch:
