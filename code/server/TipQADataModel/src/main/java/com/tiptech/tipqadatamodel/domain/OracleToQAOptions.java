@@ -1,4 +1,4 @@
-// LINT_TAG 5040D3FCA25F41D57370CE47710B1AA0E35BE81C340FE9250B1D3136B0662BFF
+// LINT_TAG C53B0148D6464DF18CE75EE584E399235B247904F698222E20DB08997C4DA082
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,8 @@ public class OracleToQAOptions {
     @JsonProperty("CommCode")
     public String commCode;
 
+    @JsonProperty("ASL")
+    public String asl;
 
     @JsonProperty("OrganizationID")
     public String organizationID;
