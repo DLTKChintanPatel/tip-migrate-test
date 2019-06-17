@@ -1,4 +1,4 @@
-// LINT_TAG 8A5A47C24BC9DC0F63C0E7B7C4F22CEB8762243BBF6E95F8962EB0973C12CFEA
+// LINT_TAG FC0A53C6443821C74C241843E7931EF2F8BBB1B7EA7BD5AAA027824AFC3090A9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1765,6 +1765,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
+        this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         //Load operation notes data
         this.getOperationNotesData();
 

@@ -90,7 +90,7 @@
         <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
         <attachmentbar class="dropdown" settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
     </p>
-    <button class="btn btn-default btn-sm pull-right" ng-hide="!vm.domain.selectedWorkOrderData" ng-disabled="vm.domain.selectedWorkOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button" ng-attr-title="{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
+    <button class="btn btn-default btn-md pull-right" ng-hide="!vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || !vm.domain.selectedWorkOrderData.businessUnit" ng-disabled="vm.domain.selectedWorkOrderData.workOrderStatus == 'CLS'" ng-click="vm.orderCloseValidation()" type="button" name="button" ng-attr-title="{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
     </p>
@@ -504,7 +504,7 @@
                                     <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                                     <label ng-click="vm.openZoomMemoFindForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
-                                <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete"></textarea>
+                                <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.recordIsViewOnly"></textarea>
                                 <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
                             </div>
                         </div>

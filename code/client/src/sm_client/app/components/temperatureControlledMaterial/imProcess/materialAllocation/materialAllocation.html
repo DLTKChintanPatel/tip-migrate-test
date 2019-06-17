@@ -6,7 +6,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.saveData()">Submit</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.cancelAllChanges()">Cancel</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.cancelAllChanges()" ng-disabled="vm.domain.isScreenReadOnly">Cancel</button>
             </div>
         </div>
     </div>
@@ -142,7 +142,7 @@
         <div class="col-md-8">
             <div class="pull-right">
                 <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal('byItemNumber')"
-                        ng-disabled="vm.domain.buttonDisableState.delete"><i
+                        ng-disabled="vm.domain.buttonDisableState.delete || vm.domain.isScreenReadOnly"><i
                         class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
             </div>

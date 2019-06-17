@@ -1,4 +1,4 @@
-// LINT_TAG 4B134E5B5468685B5F7F957D72E559A36E7A133B0B4A47BEE607260CD6B38454
+// LINT_TAG FE8ADF442154814C3DC145E8573290B0712DFEC7329B657B07DA39F2A52EF5A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7486,6 +7486,14 @@ class DataService {
 
     updateHostOrganizationForAgents(params) {
         return this.doPut("interface/updateHostOrganizationForAgents", params);
+    }
+
+    getAgentOverwriteSettings(params) {
+        return this.doPut("interface/getAgentOverwriteSettings", params);
+    }
+
+    saveAgentOverwriteSettings(params) {
+        return this.doPut("interface/saveAgentOverwriteSettings", params);
     }
 
     uploadIpCriteria(params) {
