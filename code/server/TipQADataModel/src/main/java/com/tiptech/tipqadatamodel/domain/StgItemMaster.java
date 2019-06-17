@@ -4,7 +4,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 public class StgItemMaster extends StgMasterBase {
-    private String itemMasterId;
+    private long itemMasterId;
     private String partNumber;
     private String partDesc;
     private String warehouse;
@@ -68,11 +68,11 @@ public class StgItemMaster extends StgMasterBase {
     private String cotsItem;
     private String externallyManaged;
 
-    public String getItemMasterId() {
+    public long getItemMasterId() {
         return itemMasterId;
     }
 
-    public void setItemMasterId(String itemMasterId) {
+    public void setItemMasterId(long itemMasterId) {
         this.itemMasterId = itemMasterId;
     }
 

@@ -464,10 +464,6 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-
-        //public MRP_TYPE getType(String value) {
-        //    return this;
-        //}
     };
     
 }
