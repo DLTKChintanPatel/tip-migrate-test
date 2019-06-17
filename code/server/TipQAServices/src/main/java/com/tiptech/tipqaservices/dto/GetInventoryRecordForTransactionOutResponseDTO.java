@@ -1,4 +1,4 @@
-// LINT_TAG E18442FD2555C22BE3233D7291BC54F323C1944A2D394BA47A7F5C31C093CF6B
+// LINT_TAG B9A07817B2F8DACC1AB7AA1AB0A920CF9DD747F1160D422F6715F4295F4101B8
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -16,6 +16,7 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private String workOrder;
     private String locationCode;
     private String toolNum;
+    private String containerTransacCB;
 
     public GetInventoryRecordForTransactionOutResponseDTO() {
     }
@@ -91,4 +92,13 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     public void setTransactionSnList(List<Long> transactionSnList) {
         this.transactionSnList = transactionSnList;
     }
+
+    public String getContainerTransacCB() {
+        return containerTransacCB;
+    }
+
+    public void setContainerTransacCB(String containerTransacCB) {
+        this.containerTransacCB = containerTransacCB;
+    }
+    
 }

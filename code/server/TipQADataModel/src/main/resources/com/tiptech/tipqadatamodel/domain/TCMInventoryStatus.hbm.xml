@@ -48,5 +48,8 @@
         <property name="active" type="string">
             <column name="R_STATUS" length="1" not-null="true"/>
         </property>
+        <property name="dfltOpnCntnrTransVal" type="string">
+            <column name="DFLT_OPN_CNTNR_TRNCTN" length="1" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>

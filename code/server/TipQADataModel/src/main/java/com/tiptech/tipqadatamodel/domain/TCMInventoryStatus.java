@@ -1,4 +1,4 @@
-// LINT_TAG 66452C3E796ABDAE14DC38D56AA10F059CEF92F166B29C0E3C62A9ED615A3E67
+// LINT_TAG 56D23A8068E1B78DE4C864A7D9F9159BF726806480088AE9C474665CCFEFE978
 package com.tiptech.tipqadatamodel.domain;
 
 import lombok.Getter;
@@ -23,4 +23,6 @@ public class TCMInventoryStatus extends DomainBase implements Serializable {
     private String defaultForNew;
     private String inActive;
     private String active;
+    private  String dfltOpnCntnrTransVal;
+
 }

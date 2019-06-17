@@ -1,4 +1,4 @@
-// LINT_TAG 336B475284E0D3369129AE791A0B27E3C441D62246F5E4251968144DCC14767F
+// LINT_TAG 92F8DDEAC7599B8480EA703749F4713938E29530A2933C149BF7A349904E18EB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
@@ -204,6 +204,10 @@ public class TCMCodeMaintenanceService {
         if (!dto.getInActive().isEmpty()) {
             e.setInActive(dto.getInActive());
         }
+        
+        if (!dto.getDfltOpnCntnrTransVal().isEmpty()) {
+            e.setDfltOpnCntnrTransVal(dto.getDfltOpnCntnrTransVal());
+        }
 
         e.setAuthor(userInfo.getLoginId());
         e.setAuthoredAt(dateUtils.getDateTime());
@@ -298,6 +302,10 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getDefaultForNew().isEmpty()) {
             e.setDefaultForNew(dto.getDefaultForNew());
+        }
+        
+        if (!dto.getDfltOpnCntnrTransVal().isEmpty()) {
+            e.setDfltOpnCntnrTransVal(dto.getDfltOpnCntnrTransVal());
         }
 
         if (!dto.getInActive().isEmpty()) {

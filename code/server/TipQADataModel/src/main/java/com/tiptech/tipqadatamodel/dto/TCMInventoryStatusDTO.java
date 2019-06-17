@@ -1,4 +1,4 @@
-// LINT_TAG CB7BEAD4FF20655D883F04548A14D42A3429B8A0C7A67200BE1C7CF3052A28FB
+// LINT_TAG 95FE2FF02F765051A1BACA810F3D99E55715E62CD759A4554B71399A902EEE78
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -51,6 +51,7 @@ public class TCMInventoryStatusDTO {
     @JsonProperty(value = "rStatus")
     @NotBlank(message = "rStatus is required")
     private String active;
+    private String dfltOpnCntnrTransVal;
 
     public TCMInventoryStatusDTO(TCMInventoryStatus e) {
         setId(e.getPk());
@@ -66,5 +67,6 @@ public class TCMInventoryStatusDTO {
         setDefaultForNew(e.getDefaultForNew());
         setInActive(e.getInActive());
         setActive(e.getActive());
+        setDfltOpnCntnrTransVal(e.getDfltOpnCntnrTransVal());
     }
 }

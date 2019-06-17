@@ -1,11 +1,13 @@
-// LINT_TAG 1463B39939BF148F8ECF314A46A79BED16835696AD0E201736BD8AD1909B7F4C
+// LINT_TAG 689E2B2D89AA4478D5AAD923B92B87470CB795BF0C3AF994A046CF0AB7CE3C0A
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
@@ -36,6 +38,7 @@ import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.apache.logging.log4j.LogManager;
@@ -77,6 +80,8 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    @Autowired 
+    private ItemDAO itemDAO;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -192,6 +197,24 @@ public class TemperatureControlledMaterialService {
             if(completedInventoryRecords.contains(record.getInventoryItemNumber()) == false) {
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(req.getInventoryStatus(), buList);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
+                if("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
+                    inventoryRecord.setContainerOpened("T");
+                    inventoryRecord.setDateContainerOpened(dateUtils.getCurrentDBDate());
+                    String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(),inventoryRecord.getPoNumber(),inventoryRecord.getPoReleaseNum());
+                    List<String> partNumBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+                    if(inventoryRecordPartNumber != null){
+                       GItemMasterExt itemMaster = itemDAO.getItemMasterExt(inventoryRecordPartNumber, partNumBuList);
+                       if(itemMaster != null && itemMaster.getShelfLifeDaysWip() != null){
+                           Date newShelfLifeExpirationDate = dateUtils.addDay( inventoryRecord.getDateContainerOpened(), itemMaster.getShelfLifeDaysWip().intValue());
+
+                           if(newShelfLifeExpirationDate.compareTo(inventoryRecord.getShelfLifeExpirationDate()) < 0) {
+                               inventoryRecord.setShelfLifeExpirationDate(newShelfLifeExpirationDate);
+                           }
+                       }
+                       
+                    }
+                    
+                }
                 TcmTransaction transactionRecord = new TcmTransaction();
                 inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                 inventoryRecord.setRevisedBy(userInfo.getLoginId());
@@ -222,6 +245,8 @@ public class TemperatureControlledMaterialService {
                 saveObjectList.add(inventoryRecord);
                 saveObjectList.add(inventoryHist);
                 saveObjectList.add(transactionRecord);
+                
+                
                 temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                 completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
             }

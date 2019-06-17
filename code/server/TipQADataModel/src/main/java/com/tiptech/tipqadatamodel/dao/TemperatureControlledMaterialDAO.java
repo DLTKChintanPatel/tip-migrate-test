@@ -1,4 +1,4 @@
-// LINT_TAG BDD9DDBECCA9C81244AA9AC80AEED4D51FD3086540A277FAA3A44C4A080F58E5
+// LINT_TAG 7D26FA074D10725CC3AA8E988AA320E876FD69B39CD0F210A52CD173D5E3EE48
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -339,4 +339,21 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         }
         return response;
     }
+   public String  getPartNum(Long po_line, String po_number, Long po_release_num) {
+         StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT PART_NUMBER FROM ");
+        sql.append("    RI_PO_LINE_ITEM WHERE ");
+        sql.append(" 	PO_NUMBER= :po_number AND ");
+        sql.append(" 	PO_LINE= :po_line AND ");
+        sql.append(" 	RELEASE_NUM= :po_release_num ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("po_number", po_number);
+        query.setParameter("po_line", po_line);
+        query.setParameter("po_release_num", po_release_num);
+        List<String> records = query.list();
+        
+        return records.get(0);
+   }
 }
