@@ -1,4 +1,4 @@
-// LINT_TAG BCB598D8D1F75B3925F9CF490145E52AEC3A5ADCD713129EC39BD10232B2C8C8
+// LINT_TAG CEC6FBD48F33DA229331499C65D255B73CA3A123B9858231CA7524663F100A79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -282,6 +282,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                     that.isCreatingNew = false;
                     that.domain.setBrowseModeButtonState();
                     that.domain.currentInputField.childWorkOrder = "";
+                    angular.element('#tcmWorkOrderParentInput').focus();
                 } else {
                     let warningMessage = data.message;
                     that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
@@ -291,6 +292,8 @@ class TcmWorkOrderRelationController extends ComponentController {
                                     $("#tcmWorkOrderParentInput").focus();
                                 } else if (warningMessage === "PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER" ||
                                            warningMessage === "THE_TARGET_COMBINATION_ALREADY_EXISTS") {
+                                    $("#tcmWorkOrderChildInput").focus();
+                                } else if (warningMessage.startsWith("The Child Work Order entered is already associated to a Parent Work Order")) {
                                     $("#tcmWorkOrderChildInput").focus();
                                 }
                             }
