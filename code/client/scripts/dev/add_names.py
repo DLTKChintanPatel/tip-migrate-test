@@ -29,12 +29,20 @@ nameRegex = re.compile(r'(\s*?)(\S*)(\s*.*)$', re.DOTALL)
 attrRegex = re.compile(r'^(\s*?)(\S*?)(\s*=\s*)("(.*?)"|\'(.*?)\'|(\S*))(.*)$', re.DOTALL)
 
 def getAttrValue(attrMatch):
-    if attrMatch.group(5) != None:
-        return attrMatch.group(5)
-    elif attrMatch.group(6) != None:
-        return attrMatch.group(6)
-    elif attrMatch.group(7) != None:
-        return attrMatch.group(7)
+    if attrMatch != None:
+        # sys.stdout.write('attribute data: %s\n' % attrMatch.group(4))
+        if attrMatch.group(5) != None:
+            return attrMatch.group(5)
+        elif attrMatch.group(6) != None:
+            return attrMatch.group(6)
+        elif attrMatch.group(7) != None:
+            return attrMatch.group(7)
+    else:
+        return None
+
+def lowerIfNotNone(x):
+    if x != None:
+        return x
     else:
         return None
 
@@ -66,21 +74,21 @@ def changeFile(path, makeChanges, storePath):
         if nameMatch:
             store.write(nameMatch.group(1))
             store.write(nameMatch.group(2))
-            tagValue = nameMatch.group(2).lower()
+            tagValue = lowerIfNotNone(nameMatch.group(2))
             # sys.stdout.write('tagValue: %s\n' % tagValue)
             attrData = nameMatch.group(3)
             attrMatch = attrRegex.match(attrData)
             while attrMatch:
                 # sys.stdout.write('attrValue: %s\n' % attrMatch.group(2))
                 if tagValue == 'input':
-                    if attrMatch.group(2).lower() == 'type':
-                        typeValue = getAttrValue(attrMatch).lower()
+                    if lowerIfNotNone(attrMatch.group(2)) == 'type':
+                        typeValue = lowerIfNotNone(getAttrValue(attrMatch))
                         # sys.stdout.write('typeValue: %s\n' % typeValue)
-                    elif attrMatch.group(2).lower() == 'id':
-                        idValue = getAttrValue(idValue).lower()
+                    elif lowerIfNotNone(attrMatch.group(2)) == 'id':
+                        idValue = lowerIfNotNone(getAttrValue(attrMatch))
                         # sys.stdout.write('idValue: %s\n' % idValue)
-                    elif attrMatch.group(2).lower() == 'name':
-                        nameValue = getAttrValue(nameValue).lower()
+                    elif lowerIfNotNone(attrMatch.group(2)) == 'name':
+                        nameValue = lowerIfNotNone(getAttrValue(attrMatch))
                         # sys.stdout.write('nameValue: %s\n' % nameValue)
                 store.write(attrMatch.group(1))
                 store.write(attrMatch.group(2))
