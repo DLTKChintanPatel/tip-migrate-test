@@ -1,4 +1,4 @@
-// LINT_TAG 335C7186128174EB3690692BE9047C3D298097C86F00F8939BF7039E4EADD5E3
+// LINT_TAG FE69A89F92A9EB1B000D52E6468517AB85E3FD0986C266B677B116955385C5FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -86,6 +86,7 @@ class TcmTransactionOutController extends ComponentController {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
+                this.inventoryStatusListData = data.inventoryStatusList ? data.inventoryStatusList.sort() : [];
                 this.inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
                     return row.title;
                 }).sort() : [];
@@ -268,11 +269,12 @@ class TcmTransactionOutController extends ComponentController {
                 this.currentRecord.allocationStatus
         )) {
             let params = {
-                "inventoryList":    this.transactionGridData,
-                "inventoryStatus":  this.currentRecord.inventoryStatus,
-                "allocationStatus": this.currentRecord.allocationStatus,
-                "locationCode":     this.currentRecord.locationCode,
-                "businessUnit":     this.userData.businessUnit,
+                "containerTransacCB": this.openContainerTransaction ? 'T' : 'F',
+                "inventoryList":      this.transactionGridData,
+                "inventoryStatus":    this.currentRecord.inventoryStatus,
+                "allocationStatus":   this.currentRecord.allocationStatus,
+                "locationCode":       this.currentRecord.locationCode,
+                "businessUnit":       this.userData.businessUnit,
             };
             this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
                 if (data.message) {
@@ -408,7 +410,8 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     inventoryStatusChanged() {
-
+        this.selectedInventoryStatus =  this.inventoryStatusListData.filter((data)=> data.title == this.currentRecord.inventoryStatus)[0];
+        this.openContainerTransaction =  this.selectedInventoryStatus.dfltOpnCntnrTransVal == "T" ? true : false;
     }
 
     valueChanged(event, fieldName) {

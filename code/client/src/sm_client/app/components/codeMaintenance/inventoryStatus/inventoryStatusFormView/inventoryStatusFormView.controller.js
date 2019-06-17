@@ -1,14 +1,13 @@
-// LINT_TAG 648229B2D0051902A014D22B18403B4A3BACE9FFE7094DDEB4D6959D621708E4
+// LINT_TAG 4E473C9AC0D5A48848D0FC1076CF7692F0744854E85CDB71292C479FF71FB3F5
 'use strict';
 import $log from 'hlog';
-import InventoryStatusController from '../inventoryStatus.controller'
+import InventoryStatusController from '../inventoryStatus.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
-
 class InventoryStatusFormViewController extends InventoryStatusController {
     constructor(inventorystatusFormViewService, dataService, $state, inventoryStatusDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("inventoryStatusFormView", inventorystatusFormViewService, dataService, $state, inventoryStatusDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("inventoryStatusFormView", inventorystatusFormViewService, dataService, $state, inventoryStatusDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,25 +19,23 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         let self = this;
 
         this.newInventoryStatusRecord = {
-            revisedBy: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            "revisedBy":    this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (this.domain.newRecord) {
             this.domain.formMode = this.enums.FROM_MODE_NEW;
             this.disabledState = {
-                inventoryStatus: false,
-                inventoryStatusDesc: false,
-            }
-            this.changeRecordTo(this.newInventoryStatusRecord)
+                "inventoryStatus":     false,
+                "inventoryStatusDesc": false,
+            };
+            this.changeRecordTo(this.newInventoryStatusRecord);
             self.setFormNewMode();
-
         } else {
-
             this.disabledState = {
-                inventoryStatus: true,
-                inventoryStatusDesc: false,
-            }
+                "inventoryStatus":     true,
+                "inventoryStatusDesc": false,
+            };
             self.setFormBrowseMode();
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -46,7 +43,6 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         $scope.$on('CREATE_INVENTORY_STATUS_RECORD', function (event, arg) {
             self.setFormNewMode();
             self.setInventoryCheckBoxToBoolean();
-
         });
 
         $scope.$on('LANGUAGE_READY', function () {
@@ -65,7 +61,6 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         $scope.$on('SAVE_INVENTORY_STATUS_CHANGES', (event) => {
             self.saveData();
         });
-
     }
 
     getCheckBoxValue(value) {
@@ -74,7 +69,6 @@ class InventoryStatusFormViewController extends InventoryStatusController {
     }
 
     setFormBrowseMode() {
-
         let record = this.domain.currentSelectedRecord;
         this.disabledState.inventoryStatus = true;
 
@@ -86,13 +80,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
 
         this.disabledState.inventoryStatusDesc = calculateReadOnly;
 
-
-
         this.disabledState.businessUnit = true;
-
-
-
-
 
         if (record == null) record = {};
 
@@ -101,7 +89,6 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.setInventoryCheckBoxToBoolean();
             this.domain.setBrowseModeBtnState();
         }, 0);
-
     }
 
     setInventoryCheckBoxToBoolean() {
@@ -112,12 +99,14 @@ class InventoryStatusFormViewController extends InventoryStatusController {
             this.preventCheckIn = false;
             this.preventCheckOut = false;
             this.defaultForNew = false;
+            this.dfltOpnCntnrTransVal = true;
         } else {
             this.inActive = this.getCheckBoxValue(this.record.inActive);
             this.preReleaseState = this.getCheckBoxValue(this.record.preReleaseState);
             this.preventCheckIn = this.getCheckBoxValue(this.record.preventCheckIn);
             this.preventCheckOut = this.getCheckBoxValue(this.record.preventCheckOut);
             this.defaultForNew = this.getCheckBoxValue(this.record.defaultForNew);
+            this.dfltOpnCntnrTransVal = this.getCheckBoxValue(this.record.dfltOpnCntnrTransVal);
         }
     }
 
@@ -125,39 +114,33 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         this.timeout(() => {
             this.record = angular.copy(record);
             this.setInventoryCheckBoxToBoolean();
-
-
         }, 0);
-
-
     }
 
     setFormNewMode() {
-
         //Update model
         this.timeout(() => {
             this.record = {
-                title: '',
-                status: 'INV',
-                desc: '',
-                businessUnit: this.userData.businessUnit,
-                revisedBy: this.userData.loginId,
-                revisedAt: '',
-                defaultForNew: 'F',
-                preventCheckOut: 'F',
-                preventCheckIn: 'F',
-                preReleaseState: 'F',
-                inActive: 'F',
-                rStatus: "A"
-            }
+                "title":                '',
+                "status":               'INV',
+                "desc":                 '',
+                "businessUnit":         this.userData.businessUnit,
+                "revisedBy":            this.userData.loginId,
+                "revisedAt":            '',
+                "defaultForNew":        'F',
+                "preventCheckOut":      'F',
+                "preventCheckIn":       'F',
+                "preReleaseState":      'F',
+                "dfltOpnCntnrTransVal": 'T',
+                "inActive":             'F',
+                "rStatus":              "A"
+            };
 
             this.disabledState = {
-                inventoryStatus: false,
-                inventoryStatusDesc: false,
-            }
-
+                "inventoryStatus":     false,
+                "inventoryStatusDesc": false,
+            };
         }, 0);
-
     }
 
     cleanup(eventType, event) {
@@ -168,8 +151,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     super.cleanup();
                 }
                 break;
@@ -180,7 +162,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
     }
 
     valueChanged() {
-        this.domain.formMode = this.enums.FROM_MODE_EDIT
+        this.domain.formMode = this.enums.FROM_MODE_EDIT;
         this.domain.setEditModeBtnState();
     }
 
@@ -193,14 +175,13 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         if (!this.record.title) {
             let warningMessage = this.vari[0].PLEASE_ENTER_INVENTORY_STATUS_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
         }
         if (!this.record.desc) {
             let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
         }
-
 
         return false;
     }
@@ -217,6 +198,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         this.record.preventCheckIn = this.preventCheckIn ? 'T' : 'F';
         this.record.preventCheckOut = this.preventCheckOut ? 'T' : 'F';
         this.record.defaultForNew = this.defaultForNew ? 'T' : 'F';
+        this.record.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
         this.record.rStatus = 'A';
         this.record.revisedAt = "";
     }
@@ -230,7 +212,6 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         };
 
         if (this.domain.newRecord) {
-
             this.inventorystatusFormViewService.createInventoryStatus(params).then(response => {
                 let self = this;
                 if (response.message) {
@@ -250,8 +231,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     this.setFormBrowseMode();
                 }
             });
-        }
-        else {
+        } else {
             this.inventorystatusFormViewService.updateInventoryStatus(params).then(response => {
                 let self = this;
                 if (response.message) {
@@ -272,10 +252,7 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                 }
             });
         }
-
     }
-
-
 }
 
 export default InventoryStatusFormViewController;
