@@ -1,4 +1,4 @@
-// LINT_TAG 28C4794CFBE56524006297540874BCEBB32EADF68717D1C8A79C3F0075F714F7
+// LINT_TAG FBFFD0C2AAA9E9C7312E3DF8AB94E608289293D49721CD5DFB9EEEB782823605
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -267,7 +267,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.stepOrder = this.entryStateParams.nonconformanceListDto.stepOrder;
         this.ncRecord.operationCode = this.entryStateParams.nonconformanceListDto.operationCode;
         if (this.ncRecord.ncDateCreat) {
-            this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
+            this.ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(this.ncRecord.ncDateCreat);
         } else {
             this.ncRecord.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
         }

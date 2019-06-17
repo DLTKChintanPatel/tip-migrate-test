@@ -1,4 +1,4 @@
-// LINT_TAG 16BF734A57D3DD865FFC95556537773A5626607ECBC2931BC8A1842585E2EB02
+// LINT_TAG 23D45EEABBCE9AA14C4C5E49323420BA13D455B0AF7BF23498D5B0141BBBF159
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -634,7 +634,7 @@ class NcIdentificationController extends NonconformanceController {
             let ncRecordParams = {};
             ncRecordParams.nonconformance = angular.copy(this.ncRecord);
             if (ncRecordParams.nonconformance.ncDateCreat) {
-                ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDate(ncRecordParams.nonconformance.ncDateCreat);
+                ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
             } else {
                 ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
             }
@@ -4758,7 +4758,7 @@ class NcIdentificationController extends NonconformanceController {
 
     changeDatesToDbCompatibleFormat(ncRecord) {
         if (ncRecord.ncDateCreat) {
-            ncRecord.ncDateCreat = this.dateToFrmtDate(ncRecord.ncDateCreat);
+            ncRecord.ncDateCreat = this.dateToFrmtDateDetailed(ncRecord.ncDateCreat);
         } else {
             ncRecord.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
         }
