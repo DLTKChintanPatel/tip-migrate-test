@@ -328,6 +328,7 @@ public final class EnumTypes {
         BOM ("BOM"),
         COMMODITY ("Commodity"),
         CONTRACT ("Contract"),
+        PROJECT ("Project"),
         CUSTOMER ("Customer"),
         ITEM_MASTER ("ItemMaster"),
         PO_LINE ("POLine"),

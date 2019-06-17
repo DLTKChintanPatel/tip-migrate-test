@@ -141,11 +141,8 @@ public class OracleToQAOptions {
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
     
-    @JsonProperty("Contract")
-    public String projectCatSet;
 
-
-
+     
 
 
     @Override
@@ -166,7 +163,7 @@ public class OracleToQAOptions {
                 + activateReceiverInternal + ", embeddedSNAssign=" + embeddedSNAssign + ", activateWOCustomer="
                 + activateWOCustomer + ", masterItemOrganization=" + masterItemOrganization + ", hostProfileName="
                 + hostProfileName + ", commCode=" + commCode + ", organizationID=" + organizationID
-                + ", CombineReceivers=" + CombineReceivers +  '}';
+                + ", CombineReceivers=" + CombineReceivers + '}';
     }
 
 }

@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgContract;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -67,8 +68,11 @@ public class InterfaceOracleToTipQaDAO {
     private StgItemMasterDAO stgItemMasterDAO;
 
     @Autowired
-    private StgContractDAO stgContractDAO;
-
+    private StgProjectDAO stgProjectDAO;
+    
+//    @Autowired
+//    private GProjectTaskDAO gProjectTaskDAO;
+    
     @Autowired
     private AgentLog agentLog;
 
@@ -741,28 +745,24 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
         return response;
     }
 
-    public Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Contract");
-//            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+           OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
-//            if (agentOptions.contract.isEmpty()) {
-//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Contract filter 'Contract Set' is empty");
-//                return false;
-//            }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "CONTRACT");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "PROJECT");
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
-            sql.append("select * from TIPQA_CONTRACT_V ");
-            //sql.append("where upper(CATEGORY_SET_NAME) = :categorySetName ");
+            sql.append("select * from TIPQA_PROJECT_V ");
+            //sql.append("where upper(PROJECT_CATEGORY_SET) = :projectCategorySet ");
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
@@ -775,7 +775,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     //@TODO add filter
-                    //query.setParameter("categorySetName", agentOptions.contract);  //"PURCHASING"
+                    //query.setParameter("categorySetName", agentOptions.project);  //"PURCHASING"
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -788,21 +788,26 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     for (Object[] queryResult : hostContracts) {
                         hostRecordDate = (Date) queryResult[6];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Contract record: ");
+ 
+                        StgProject stgProject = new StgProject();
+                        stgProject.setTransType("A");
+                        stgProject.setrStatus("A");
+                        stgProject.setBusinessUnit(businessUnit);
+                        stgProject.setHostOrganization((String)queryResult[1]);
+                        stgProject.setProjectId((int)queryResult[2]);
+                        stgProject.setProject((String)queryResult[3]);
+                        stgProject.setProjectDesc((String)queryResult[4]);
+                        stgProject.setTaskId((int)queryResult[5]);
+                        stgProject.setTaskNumber((String)queryResult[6]);
+                        stgProject.setTaskName((String)queryResult[7]);            
+                        stgProject.setContract((String)queryResult[8]);
+                        stgProject.setPriorityRating((String)queryResult[9]);
+                        stgProject.setUseProjMrbAppr((String)queryResult[10]);
+                        stgProject.setHostLastImportDate(dateUtils.getDateTime());
+                        stgProject.setHostMrpType(agentInfo.getMrpType());
+                        stgProject.setHostLastModifiedDate(hostRecordDate);
 
-                        StgContract stgContract = new StgContract();
-                        stgContract.setTransType("A");
-                        stgContract.setrStatus("A");
-                        stgContract.setBusinessUnit(businessUnit);
-                        stgContract.setProject((String) queryResult[2]);
-                        stgContract.setProjectDesc((String) queryResult[3]);
-                        stgContract.setContract((String) queryResult[4]);
-                        stgContract.setPriorityRating((String) queryResult[5]);
-                        stgContract.setHostLastImportDate(dateUtils.getDateTime());
-                        stgContract.setHostMrpType(agentInfo.getMrpType());
-                        stgContract.setHostLastModifiedDate(hostRecordDate);
-                        stgContract.setHostOrganization((String) queryResult[1]);
-
-                        response = stgContractDAO.saveContract(stgContract, true, logId, agentInfo);
+                        response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -813,17 +818,18 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     session.close();
                 }
             }
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Contract");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentContract Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
         }
         return response;
     }
 
 
     public Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+            throws  Exception {
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");

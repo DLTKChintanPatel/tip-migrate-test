@@ -59,8 +59,8 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-            case CONTRACT:
-                response = processAgentContract(agentProcessRequest.getBusinessUnit(), agentInfo);
+            case PROJECT:
+                response = processAgentProject(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case CUSTOMER:
                 response = processAgentCustomer(agentProcessRequest.getBusinessUnit(), agentInfo);
@@ -185,16 +185,19 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
 
     }
 
-    private Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
+        long logId = 0L;
         try {
             /** @TODO put the messages in language file */
-            long logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Contract interface staging to TipQa");
-            response = interfaceToTipQaDAO.processAgentContract(businessUnit, agentInfo, logId);
-            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Contract interface staging to TipQa");
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentProject(businessUnit, agentInfo, logId);
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
         }
         catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentProject Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

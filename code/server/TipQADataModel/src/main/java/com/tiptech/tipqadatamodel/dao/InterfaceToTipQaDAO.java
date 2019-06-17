@@ -8,11 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
@@ -24,7 +25,7 @@ import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
-import com.tiptech.tipqadatamodel.domain.StgContract;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
@@ -82,7 +83,7 @@ public class InterfaceToTipQaDAO {
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
-    private ContractDAO contractDAO;
+    private ProjectDAO projectDAO;
     @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
 
@@ -112,7 +113,7 @@ public class InterfaceToTipQaDAO {
     private GVendorSitesDAO gVendorSitesDAO;
 
     @Autowired
-    private StgContractDAO stgContractDAO;
+    private StgProjectDAO stgProjectDAO;
 
     @Autowired
     private StgCustomerDAO stgCustomerDAO;
@@ -172,50 +173,74 @@ public class InterfaceToTipQaDAO {
     }
 
 
-    public Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
-try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
-            List<StgContract> stgContracts = stgContractDAO.getContracts(businessUnit);
-            for (StgContract stgContract : stgContracts) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Contract record: " + stgContract.getContract());
-                GContract contract = stgContractDAO.getContract(businessUnit,stgContract.getContract());
-                Boolean newRecord = !(contract.getGContractPk() > 0L);
-                if ("A".equals(contract.getRStatus())) {
+            List<StgProject> stgProjects = stgProjectDAO.getProjects(businessUnit);
+            for (StgProject stgProject : stgProjects) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project record: " + stgProject.getProject());
+                GProject project = stgProjectDAO.getProject(businessUnit,stgProject.getProject());
+                Boolean newRecord = !(project.getgProjectPK() > 0L);
+                if ("A".equals(project.getrStatus())) {
                     /** transType -
                             A=Add
                             U=Update - If the record does not exist, then it will act as an "A" (add).
                             D=Delete
                     */
-                    if ("D".equals(stgContract.getTransType()) && !newRecord) {
-                        contract.setRStatus("I");  //Inactivate the commodity in main table
+                    if ("D".equals(stgProject.getTransType()) && !newRecord) {
+                        project.setrStatus("I");  //Inactivate the commodity in main table
                     }
 
-//                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgContract.getCommDesc()) && !(stgContract.getCommDesc().equals(contract.getCommDesc())))) {
-//                        contract.setCommDesc(stgContract.getCommDesc());
+//                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgProject.getCommDesc()) && !(stgProject.getCommDesc().equals(project.getCommDesc())))) {
+//                        project.setCommDesc(stgProject.getCommDesc());
 //                    }
 
-                    contract.setHostLastImportDate(stgContract.getHostLastImportDate());
-                    contract.setHostMrpType(stgContract.getHostMrpType());
-                    contract.setHostOrganization(stgContract.getHostOrganization());
+                    project.setHostLastImportDate(stgProject.getHostLastImportDate());
+                    project.setHostMrpType(stgProject.getHostMrpType());
+                    project.setHostOrganization(stgProject.getHostOrganization());
+                    
+                    project.setAppliesToFracas("F");
+                    project.setContractType(null);
 
-                    copyProperties(stgContract, contract, getNullPropertyNames(stgContract));
+                    copyProperties(stgProject, project, getNullPropertyNames(stgProject));
 
-                    Boolean saveResult = contractDAO.updateSaveContract(contract, newRecord);
+                    Boolean saveResult = projectDAO.updateSaveProject(project, newRecord);
 
-                    stgContract.setrStatus(saveResult ? "C" : "E");
-                    stgContractDAO.saveContract(stgContract, false, logId, agentInfo);
+                    stgProject.setrStatus(saveResult ? "C" : "E");
+                    stgProjectDAO.saveProject(stgProject, false, logId, agentInfo);
+                }
+                
+                
+                GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit,stgProject.getProject());
+                newRecord = !(projectTask.getgProjectTaskPK() > 0L);
+                if ("A".equals(projectTask.getrStatus())) {
+                   
+                    if ("D".equals(stgProject.getTransType()) && !newRecord) {
+                        projectTask.setrStatus("I");  //Inactivate the commodity in main table
+                    }
+
+                    projectTask.setHostLastImportDate(stgProject.getHostLastImportDate());
+                    projectTask.setHostMrpType(stgProject.getHostMrpType());
+                    projectTask.setHostOrganization(stgProject.getHostOrganization());
+
+                    copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
+
+                    Boolean saveResult = projectDAO.updateSaveProject(projectTask, newRecord);
+
+                    stgProject.setrStatus(saveResult ? "C" : "E");
+                    stgProjectDAO.saveProject(stgProject, false, logId, agentInfo);
                 }
             }
             response = true;
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Contract");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentContract Exception: " + e.getMessage());
+                    "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage());
 }
         return response;
     }

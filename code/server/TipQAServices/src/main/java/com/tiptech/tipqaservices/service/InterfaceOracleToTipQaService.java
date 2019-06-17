@@ -73,8 +73,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case 
-                CONTRACT:
-                response = processAgentContract(agentProcessRequest.getBusinessUnit(), agentInfo);
+                PROJECT:
+                response = processAgentProject(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case CUSTOMER:
                 response = processAgentCustomer(agentProcessRequest.getBusinessUnit(), agentInfo);
@@ -190,15 +190,15 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
     
-    private Boolean processAgentContract(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Contract interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentContract(businessUnit, agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Contract interface to staging");
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentProject(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface to staging");
         }    
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentContract Exception: " + e.getMessage());
