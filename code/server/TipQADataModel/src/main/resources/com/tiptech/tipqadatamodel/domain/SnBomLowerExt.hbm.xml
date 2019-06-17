@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.SnBomLowerExt" optimistic-lock="version" table="SN_BOM_LOWER_EXT">
+        <comment>Lower Level Serialized Configuration Records</comment>
+        <id name="snBomLowerPk" type="long">
+            <column name="SN_BOM_LOWER_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">snBomLower</param>
+            </generator>
+        </id>
+        <one-to-one name="snBomLower" class="com.tiptech.tipqadatamodel.domain.SnBomLower" constrained="true"/>
+        <property name="traceByInventoryItemNumber" type="string">
+            <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="F"/>
+        </property>
+    </class>
+</hibernate-mapping>

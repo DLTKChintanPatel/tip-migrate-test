@@ -1,4 +1,4 @@
-// LINT_TAG 4F57CFCF21791E0972D6142AA7B3C8F05E6DE7B9162287D65174B46B374419F6
+// LINT_TAG A73C57D57DDB3022DFA06390F3F79EB1CD5ED46CF949F226AF3E54DE684E78F1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
@@ -1930,6 +1931,14 @@ public class TraceableConfigurationListService {
                     temp.setExternallyManaged(item.getExternallyManaged());
                     temp.setPartCriticalityCode(item.getPartCriticalityCode());
                 }
+                
+                if(temp.getSnBomLowerExt() != null) {
+                    String[] excludedProperties =  {"snBomLowerPk"};
+                    PropertyHelper.copyProperties(temp.getSnBomLowerExt(), temp, excludedProperties);
+                } else {
+                    temp.setTraceByInventoryItemNumber("F");
+                }
+                
                 response.addLowerLevels(temp);
             }
         }
@@ -2138,14 +2147,17 @@ public class TraceableConfigurationListService {
             if(!isNullorEmpty(bomLowerList.get(i).getLlComponentRelease())) {
                 bomLowerList.get(i).setLlComponentRelease("F");
             }
-            if (!isNullorEmpty(bomLowerList.get(i).getTraceByInventoryItemNumber())) {
-                String value = bomLowerList.get(i).getTraceByInventoryItemNumber();
-                if ("true".equals(value)) {
-                    bomLowerList.get(i).setTraceByInventoryItemNumber("T");
-                } else if ("false".equals(value)) {
-                    bomLowerList.get(i).setTraceByInventoryItemNumber("F");
-                }
+            
+            SnBomLowerExt snBomLowerExt = new SnBomLowerExt();
+            snBomLowerExt.setSnBomLowerPk(0);
+            String traceByInventoryItemNumber = bomLowerList.get(i).getTraceByInventoryItemNumber();
+            if ("true".equals(traceByInventoryItemNumber) || "T".equals(traceByInventoryItemNumber)) {
+                snBomLowerExt.setTraceByInventoryItemNumber("T");
+            } else {
+                snBomLowerExt.setTraceByInventoryItemNumber("F");
             }
+            snBomLowerExt.setSnBomLower(bomLowerList.get(i));
+            bomLowerList.get(i).setSnBomLowerExt(snBomLowerExt);
             
            //set defaults 
             if(item == null){

@@ -233,13 +233,11 @@
     <property name="ecpNumber" type="string">
       <column length="30" name="ECP_NUMBER"/>
     </property>
-    <property name="traceByInventoryItemNumber" type="string" not-null="true">
-      <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER"/>
-    </property>
     <property name="stepOrder" type="java.lang.Long">
       <column name="STEP_ORDER" precision="10" scale="0">
         <comment>A numerical value used to reference the Step Order field.</comment>
       </column>
     </property>
+    <one-to-one name="snBomLowerExt" class="com.tiptech.tipqadatamodel.domain.SnBomLowerExt" cascade="all" />
   </class>
 </hibernate-mapping>
