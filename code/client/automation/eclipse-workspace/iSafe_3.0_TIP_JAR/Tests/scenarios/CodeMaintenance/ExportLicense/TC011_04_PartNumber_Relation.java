@@ -50,8 +50,19 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		//administration.doubleClickOnElement("Export License", exportLicense);
 		clickOnTab("Part Number Relation");
 
+		// WR-V-35484-0430.01
+		testStepInfo("WR-V-35484-0430.01");
+		administration.verifyTabMayPresent("Part Number Relation");
+		//accessControl.deleteExistingGridRowInPartNumberRelation("Upper Part Number", "Do you want to Delete the Record?", "Yes");
+		// WR-V-35484-0430.02
+		testStepInfo("WR-V-35484-0430.02");
+		administration.verifyGridMayPresent(upperPartNumberRelationGridId);
 
-	
+		// WR-V-35484-0430.03
+		testStepInfo("WR-V-35484-0430.03");
+		accessControl.verifyPartNumberColumnHeaderisPresent(upperPartNumberHeaderName, upperPartNumberRelationGridId,upperPartNumberHeaderName);
+		accessControl.verifyPartNumberColumnHeaderisPresent(lowerPartNumberHeaderName, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
+
 		
 	
 		/*	// WR-V-35484-0430.10

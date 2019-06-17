@@ -1,5 +1,7 @@
 package scenarios.AccessControl.General.RecordLock;
 
+import java.net.ConnectException;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -82,13 +84,15 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0001.03");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", ""
+				+ "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type", "Record Lock", "tab_identification", "Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
+	
 		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
