@@ -1,4 +1,4 @@
-// LINT_TAG 5C5B3D394CDDEECDB3170A14184855967927AA4BF6AF6B46132205C22B9F7DB9
+// LINT_TAG 9CA43EB6E90E3CE5BE9417EAFD0F233B96B0C26BCF24FE7B9B46E789E8E4CB4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1186,7 +1186,8 @@ public class SupplierMasterService {
         for ( PartStatusSaveRequestDTO record : partStatusRecords ) {
             // if we don't have a PK, see if we can get one
             if ( record.getSrPartNumberStatusPk() == 0 ) {
-                partStatus = srPartNumberStatusDAO.getPartStatusRecord( record.getSupplierNumber(),
+                partStatus = srPartNumberStatusDAO.getPartStatusRecord(
+                        record.getSupplierNumber(),
                         record.getPartNumber(),
                         record.getSiteCode(),
                         record.getBusinessUnit(),

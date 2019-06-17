@@ -1,4 +1,4 @@
-// LINT_TAG 75A839CDFB96E5CE73D37416DC564EC250FC8586B36B8F010EE9A97A4FEB7CBA
+// LINT_TAG 55E5C0971A17C0B43F8578EB8A7660D34238040F3828A07CABA7E6035656E772
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -548,11 +548,11 @@ public class InterfaceToTipQaDAO {
                         // new
                         copyProperties(asl, b1);
 
-                        srCommodityStatusDAO.saveObject(b1);
+                        srPartNumberStatusDAO.saveObject(b1);
                     } else {
                         //old
                         copyProperties(asl, b);
-                        srCommodityStatusDAO.saveOrUpdate(b1);
+                        srPartNumberStatusDAO.saveOrUpdate(b1);
                     }
                 }
             }
