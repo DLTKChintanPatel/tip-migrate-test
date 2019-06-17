@@ -1,4 +1,4 @@
-// LINT_TAG 6D84C998955F12DB975624D014FD3FCB1954015E6B11BAFD90CE74612F783FD7
+// LINT_TAG 708F6C7539E94E682A93BD5B9B9466CA5D7DB3C6780BCDAF3E6CADF3C8956AC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -16,13 +16,13 @@ public class GAgentOverwriteSettings  extends DomainBase {
      private String keyField;
      private String keyValue;
      private String overwriteField;
-     private boolean overwriteSetting;
+     private long overwriteSetting;
      private String businessUnit;
 
     public GAgentOverwriteSettings() {
     }
 
-    public GAgentOverwriteSettings(long GAgentOverwriteSettingsPk, String agent, String agentObject, String keyField, String keyValue, String overwriteField, boolean overwriteSetting, String businessUnit) {
+    public GAgentOverwriteSettings(long GAgentOverwriteSettingsPk, String agent, String agentObject, String keyField, String keyValue, String overwriteField, long overwriteSetting, String businessUnit) {
        this.GAgentOverwriteSettingsPk = GAgentOverwriteSettingsPk;
        this.agent = agent;
        this.agentObject = agentObject;
@@ -75,11 +75,12 @@ public class GAgentOverwriteSettings  extends DomainBase {
     public void setOverwriteField(String overwriteField) {
         this.overwriteField = overwriteField;
     }
-    public boolean isOverwriteSetting() {
-        return this.overwriteSetting;
+
+    public long getOverwriteSetting() {
+        return overwriteSetting;
     }
-    
-    public void setOverwriteSetting(boolean overwriteSetting) {
+
+    public void setOverwriteSetting(long overwriteSetting) {
         this.overwriteSetting = overwriteSetting;
     }
     public String getBusinessUnit() {
