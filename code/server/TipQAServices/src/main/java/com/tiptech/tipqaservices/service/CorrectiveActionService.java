@@ -1169,9 +1169,9 @@ public class CorrectiveActionService extends BaseDAO {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-//            if (caType.getDfltRespDays() != null) {
-//                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
-//            }
+            if (caType.getDfltRespDays() != null && caRecord.getCaDateReq() == null) {
+                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
+            }
             //Set next escalation date
             if (caType.getEscNotifyNew() != null) {
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
