@@ -50,8 +50,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -270,6 +272,8 @@ public class InterfaceToTipQaDAO {
 
                 Boolean saveResult = true;
 
+                String[] propertiesToSkip = null;
+
                 if ("F".equals(warehouseItemRelationEnabled) || stgItemMaster.getWarehouse().equals(masterItemOrganization)) {
                     GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
                     Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
@@ -278,7 +282,39 @@ public class InterfaceToTipQaDAO {
                         if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
                             itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
                         }
-                        copyProperties(stgItemMaster, itemMaster, getNullPropertyNames(stgItemMaster));
+                        String[] nullPropertyNames = getNullPropertyNames(stgItemMaster);
+                        String[] skipPropertyNames;
+
+                        if (newRecord) {
+                            itemMaster.setAppliesToFracas("F");
+                            itemMaster.setClassKDefectLimit(1L);
+                            itemMaster.setExcessiveReworkLimit(1L);
+                            itemMaster.setExcessiveDeliddingLimit(1L);
+                            itemMaster.setAllowSnSpecialChars("F");
+                            itemMaster.setAllowDupLlForAQty("F");
+                            itemMaster.setAllowQtyGreaterThanOne("F");
+                            itemMaster.setSerialNumberUniqueness("F");
+                            itemMaster.setPartIsOnHold("F");
+                            itemMaster.setLineReplaceableUnit("F");
+                            itemMaster.setReleased("F");
+                            itemMaster.setPromptCustSnInfo("F");
+                            itemMaster.setManageByAssetNumber("F");
+                            itemMaster.setCustomerReportable("F");
+                        }
+                        else{
+                            String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode",
+                            "autoGenSerialNumber", "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder",
+                            "configurationRequired", "prvntWoCloseOpenIp", "prvntWoCloseOpenNc", "prvntWoCloseMissingConfig",
+                            "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty", "traceByShelfLife",
+                            "timeControlledItem", "softwareRequired", "hazmatControlled", "itemType", "softwareType", "setLineReplaceableUnit",
+                            "mslLevel", "cotsItem", "externallyManaged"};
+
+                            propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
+                        }
+
+                        copyProperties(stgItemMaster, itemMaster, propertiesToSkip);
+
 
                         try {
                             itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);

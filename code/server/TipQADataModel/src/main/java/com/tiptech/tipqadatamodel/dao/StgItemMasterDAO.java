@@ -1,4 +1,4 @@
-// LINT_TAG 6575F8C2722644E651A6CD3C566ADE380F3260304D8B0682487907262F781808
+// LINT_TAG 3587C2242585631594D039EDC4FD22CD6423875E1A71AA5D8FE85B0C85904724
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,12 +148,12 @@ public class StgItemMasterDAO {
         itemMaster.setSoftwareRequired(itemMaster.validate("SOFTWARE_REQUIRED", itemMaster.getSoftwareRequired(), 1, true, logId, agentInfo, agentLog));
         itemMaster.setHazmatControlled(itemMaster.validate("HAZMAT_CONTROLLED", itemMaster.getHazmatControlled(), 10, false, logId, agentInfo, agentLog));
         itemMaster.setMsdsNumber(itemMaster.validate("MSDS_NUMBER", itemMaster.getMsdsNumber(), 15, false, logId, agentInfo, agentLog));
-        itemMaster.setNationalStockNumber(itemMaster.validate("NATIONAL_STOCK_NUMBER", itemMaster.getNationalStockNumber(), 1, true, logId, agentInfo, agentLog));
+        itemMaster.setNationalStockNumber(itemMaster.validate("NATIONAL_STOCK_NUMBER", itemMaster.getNationalStockNumber(), 1, false, logId, agentInfo, agentLog));
         itemMaster.setItemType(itemMaster.validate("ITEM_TYPE", itemMaster.getItemType(), 1, true, logId, agentInfo, agentLog));
         itemMaster.setSoftwareType(itemMaster.validate("SOFTWARE_TYPE", itemMaster.getSoftwareType(), 1, true, logId, agentInfo, agentLog));
         itemMaster.setLineReplaceableUnit(itemMaster.validate("LINE_REPLACEABLE_UNIT", itemMaster.getLineReplaceableUnit(), 2, true, logId, agentInfo, agentLog));
         itemMaster.setMslLevel(itemMaster.validate("MSL_LEVEL", itemMaster.getMslLevel(), 10, false, logId, agentInfo, agentLog));
-        itemMaster.setProductSubgroup(itemMaster.validate("PRODUCT_SUBGROUP", itemMaster.getProductSubgroup(), 1, true, logId, agentInfo, agentLog));
+        itemMaster.setProductSubgroup(itemMaster.validate("PRODUCT_SUBGROUP", itemMaster.getProductSubgroup(), 1, false, logId, agentInfo, agentLog));
         itemMaster.setCotsItem(itemMaster.validate("COTS_ITEM", itemMaster.getCotsItem(), 1, true, logId, agentInfo, agentLog));
         itemMaster.setExternallyManaged(itemMaster.validate("EXTERNALLY_MANAGED", itemMaster.getExternallyManaged(), 1, true, logId, agentInfo, agentLog));
         itemMaster.setTransType(itemMaster.validate("TRANS_TYPE", itemMaster.getTransType(), 1, true, logId, agentInfo, agentLog));

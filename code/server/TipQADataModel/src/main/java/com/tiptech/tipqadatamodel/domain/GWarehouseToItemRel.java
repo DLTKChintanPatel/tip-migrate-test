@@ -1,11 +1,10 @@
-// LINT_TAG D24099CAFAA8D615E453F52C3BA904C5E881CF6DD2E4042B4CAC661F93650471
+// LINT_TAG DA7E00CF8C614B8A222679EC2E5B48C27CE320D7935EB3CF165A7F8F07540025
 
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
 public class GWarehouseToItemRel extends DomainBase {
-    private String itemRelPk;
     private String partNumber;
     private String businessUnit;
     private String warehouse;
@@ -20,15 +19,6 @@ public class GWarehouseToItemRel extends DomainBase {
     private String rStatus;
     private String whoModified;
     private Date dateModified;
-
-
-    public String getItemRelPk() {
-        return itemRelPk;
-    }
-
-    public void setItemRelPk(String itemRelPk) {
-        this.itemRelPk = itemRelPk;
-    }
 
     public String getBusinessUnit() {
         return businessUnit;

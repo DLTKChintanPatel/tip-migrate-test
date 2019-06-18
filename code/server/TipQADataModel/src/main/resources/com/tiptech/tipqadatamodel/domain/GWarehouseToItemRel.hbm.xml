@@ -4,18 +4,23 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel" optimistic-lock="version" table="G_WAREHOUSE_TO_ITEM_REL">
     <comment></comment>
-    <id name="itemRelPk" type="string">
-      <column name="ITEM_REL_PK" precision="10" scale="0"/>
-    </id>
-    <property name="businessUnit" type="string">
-      <column name="BUSINESS_UNIT" length="3" not-null="true"/>
-    </property>
-    <property name="partNumber" type="string">
-      <column name="PART_NUMBER" length="50" not-null="true"/>
-    </property>
-    <property name="warehouse" type="string">
-      <column name="WAREHOUSE" length="8" not-null="true"/>
-    </property>
+    <composite-id>
+      <key-property name="businessUnit" type="string">
+        <column length="3" name="BUSINESS_UNIT" not-null="true">
+          <comment>Business Unit</comment>
+        </column>
+      </key-property>
+      <key-property name="partNumber" type="string">
+        <column name="PART_NUMBER" length="50" not-null="true">
+          <comment>Part Number</comment>
+        </column>
+      </key-property>
+      <key-property name="warehouse" type="string">
+        <column name="WAREHOUSE" length="8" not-null="true">
+          <comment>Warehouse</comment>
+        </column>
+      </key-property>
+    </composite-id>
     <property name="itemType" type="string">
       <column name="ITEM_TYPE" length="1" not-null="true"/>
     </property>
