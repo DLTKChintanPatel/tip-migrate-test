@@ -1,4 +1,4 @@
-// LINT_TAG 49080878E598532B254109BC5B83DA7F3609E79EFA609D9457300CACF7A3171D
+// LINT_TAG F9A646DC885AD502939E1201D916D7BF638136FD6154E2859FFACE25E1616F4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,5 +58,11 @@ public class GUiRecordsToElements extends DomainBase {
     public void setScreenName(String screenName) {
         this.screenName = screenName;
     }
+
+    @Override
+    public String toString() {
+        return "GUiRecordsToElements{" + "GUiCustomRecordsPk=" + GUiCustomRecordsPk + ", GUiElementsPk=" + GUiElementsPk + ", isRequired=" + isRequired + ", screenName=" + screenName + '}';
+    }
+    
 
 }
