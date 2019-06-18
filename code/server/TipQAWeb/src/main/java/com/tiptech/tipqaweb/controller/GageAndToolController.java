@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
@@ -69,7 +70,9 @@ import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionOutByEmployeeRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -670,6 +673,22 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtToolFamilyListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutByEmployee", method = RequestMethod.PUT)
+    public GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(@RequestBody SaveGtTransactionOutByEmployeeRequestDTO request, HttpServletRequest req){
+        GtTransactionOutByEmployeeResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionByEmployee(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutByEmployeeResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

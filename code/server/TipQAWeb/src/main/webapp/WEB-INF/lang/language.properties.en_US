@@ -8057,3 +8057,5 @@ OVERWRITE_SETTINGS = Overwrite Settings
 DENY = Deny
 ALLOW = Allow
 ALLOW_EXCEPT_NULLS = Allow Except Nulls
+PLEASE_ENTER_DATE_OF_EXPECTED_RETURN = Please enter a Date of Expected Return
+

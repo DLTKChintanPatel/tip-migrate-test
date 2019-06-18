@@ -5,19 +5,20 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class SaveGtTransactionOutByEmployeeRequestDTO {
+public class SaveGtTransactionOutByEmployeeRequestDTO extends BaseRequestDTO{
     private List<String> transactionToolList;
     private String gtType;
     private String stockRoom;
     private String employee;
     private List<String> warningAccepted;
-    private String businessUnit;
+//    private String businessUnit;
     private CheckOutByEmpScreenInfoObj employeeScreenInfo;
 
     public List<String> getTransactionToolList() {
@@ -60,13 +61,13 @@ public class SaveGtTransactionOutByEmployeeRequestDTO {
         this.warningAccepted = warningAccepted;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
+//    public String getBusinessUnit() {
+//        return businessUnit;
+//    }
+//
+//    public void setBusinessUnit(String businessUnit) {
+//        this.businessUnit = businessUnit;
+//    }
 
     public CheckOutByEmpScreenInfoObj getEmployeeScreenInfo() {
         return employeeScreenInfo;

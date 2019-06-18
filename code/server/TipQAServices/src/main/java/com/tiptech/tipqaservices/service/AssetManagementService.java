@@ -56,7 +56,9 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.net.InetAddress;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -112,6 +114,10 @@ public class AssetManagementService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private GageAndToolService gageAndToolService;
+
 
     /**
      *
@@ -166,6 +172,58 @@ public class AssetManagementService {
 
         return resp;
     }
+    
+//    public Map<String, String> getAssetForWebGtCheckout(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
+//        AssetResponseDTO resp = new AssetResponseDTO();
+//        Map<String, String> fails = new HashMap();
+//        ResultAndMessage resultPair;
+//        ValidationType validation;
+//        String validationResult;
+//        boolean doContinue = true;
+//        GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+//        Date currentDate = new Date();
+//        if (isNull(tool)) {
+//            validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
+//            doContinue = false;
+//            validation = ValidationType.fromString("V");
+//            resultPair = new ResultAndMessage();
+//            resultPair.isSuccessful = false;
+//            if (gageAndToolService.addThisFailure(resultPair, validation, false)) {
+//                fails.put(validationResult, validation.getText());
+//            }
+//        } else {
+//            if (tool.getCalDueDate() != null && currentDate.after(tool.getCalDueDate())) {
+//                validationResult = String.format("Calibration on tool %s is due. Cannot Check Out/Record Tool Usage.", req.getToolNum());
+//            }
+//            if (isNullorEmpty(validationResult)) {
+//                validationResult = validationService.validateAsset(req, tool);
+//                if(!isNullorEmpty(validationResult)){
+//                    doContinue = false;
+//                }  
+//            }
+//            if (doContinue) {
+//                resp.setToolNum(tool.getToolNum());
+//                resp.setToolNumDesc(tool.getToolNumDesc());
+//                resp.setCalDueDate(tool.getCalDueDate());
+//                resp.setGtStatusCode(tool.getGtStatusCode());
+//                resp.setGtype(tool.getGtype());
+//                resp.setStockRoom(tool.getStockRoom());
+//                resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+//                resp.setPriority(tool.getPriority());
+//                resp.setStockRoomLocation(tool.getLocation());
+//                resp.setLocationCode(tool.getLocationCode());
+//            }
+//        }
+//
+//        if (!validationResult.isEmpty()) {
+//            if(doContinue){
+//                resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
+//            resp.setMessage(validationResult);
+//        }
+//
+//        return resp;
+//    }
 
     /**
      * for each asset in the AssetSaveRequestListDTO, call updateAsset
