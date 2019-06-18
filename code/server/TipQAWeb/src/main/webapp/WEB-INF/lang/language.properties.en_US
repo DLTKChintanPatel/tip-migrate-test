@@ -8058,3 +8058,4 @@ DENY = Deny
 ALLOW = Allow
 ALLOW_EXCEPT_NULLS = Allow Except Nulls
 NONE_OF_INSPECTION_TYPES_SELECTED = None of the Inspection Types (First Article, Standard Lot By Lot, Periodic, Engineering, or Source Inspection) have been selected. Do you wish to continue ? 
+DO_NOT_ALLOW = Do Not Allow
