@@ -67,13 +67,13 @@ class overwriteSettingsController extends configurationInterface {
     }
 
     saveOverwriteSettings() {
-        let pkToSettingMap = {};
-        this.clonedOverwriteSettings.forEach(row => {
-            pkToSettingMap[row.gagentOverwriteSettingsPk] = row.overwriteSetting;
-        });
-        let paramList = this.overwriteSettings.filter(row => pkToSettingMap[row.gagentOverwriteSettingsPk] != row.overwriteSetting);
+        // let pkToSettingMap = {};
+        // this.clonedOverwriteSettings.forEach(row => {
+        //     pkToSettingMap[row.gagentOverwriteSettingsPk] = row.overwriteSetting;
+        // });
+        // let paramList = this.overwriteSettings.filter(row => pkToSettingMap[row.gagentOverwriteSettingsPk] != row.overwriteSetting);
         let params = {
-            "overwriteSettings": paramList,
+            "overwriteSettings": this.overwriteSettings,
             "interfaceType":     this.queryData.interfaceType,
             "agentType":         this.queryData.agentType,
             "businessUnit":      this.queryData.businessUnit

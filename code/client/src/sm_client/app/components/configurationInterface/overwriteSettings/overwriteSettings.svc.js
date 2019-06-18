@@ -28,7 +28,7 @@ class overwriteSettingsService {
                     "dataSource": [
                         { "id": 0, "name": lang.ALLOW },
                         { "id": 1, "name": lang.ALLOW_EXCEPT_NULLS },
-                        { "id": 2, "name": lang.DENY },
+                        { "id": 2, "name": lang.DO_NOT_ALLOW },
                     ],
                     "valueExpr":   "id",
                     "displayExpr": "name"
