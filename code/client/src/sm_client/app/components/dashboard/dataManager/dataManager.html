@@ -31,7 +31,7 @@
                 <form class="datasetDetails">
                     <div class="form-group col-md-3">
                         <label for="datasetName" class="label-block"> {{ vm.vari[0].DATASET_NAME }} </label>
-                        <input type="text" class="form-control" ng-model="vm.addDataSet.dataSetName">
+                        <input type="text" class="form-control" ng-model="vm.addDataSet.dataSetName" name="none" autocomplete="off">
                     </div>
                     <div class="form-group col-md-3">
                         <label for="dataSource" class="label-block"> {{ vm.vari[0].DATA_SOURCE }} </label>
@@ -43,7 +43,7 @@
                     </div>
                     <div class="form-group custom-frequency-area col-md-3" ng-show="vm.addDataSet.updateFrequency === 'custom'">
                         <label for="customFrequency" class="label-custom-frequency"> {{ vm.vari[0].EVERY }} </label>
-                        <input type="text" class="form-control number-field inline-form-control" ng-model="vm.addDataSet.customFrequencyNumber" value="2"/>
+                        <input type="text" class="form-control number-field inline-form-control" ng-model="vm.addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
                         <select class="form-control inline-form-control frequency-selection-select-box" ng-model="vm.addDataSet.customFrequencyType" ng-options="option.value as option.displayLabel for option in vm.frequencyIntervals"></select>
                     </div>
                 </form>

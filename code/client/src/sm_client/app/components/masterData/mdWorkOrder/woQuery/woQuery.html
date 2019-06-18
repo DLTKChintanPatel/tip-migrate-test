@@ -41,7 +41,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" class="form-control input" list="partNumberMRUList"  ng-model="vm.dataObject.mdPartNumber"  capitalize="true"/>
+                    <input type="text" class="form-control input" list="partNumberMRUList"  ng-model="vm.dataObject.mdPartNumber"  capitalize="true" name="none" autocomplete="off"/>
                     <datalist id="partNumberMRUList">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>

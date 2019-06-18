@@ -3,13 +3,13 @@
         <div class="col-lg-2 col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
-                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.taskCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <input type="text" maxlength="10" ng-disabled="vm.domain.viewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.taskCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-lg-10 col-md-10 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.taskDesc" ng-change="vm.domain.recordIsEdited()">
+                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.taskDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -18,7 +18,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 <div class="col-sm-12 input-group add-on">
-                    <input type="text" class="form-control input-sm" ng-disabled="vm.domain.viewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-model="vm.record.skillLevel" capitalize="true" maxlength="10"/>
+                    <input type="text" class="form-control input-sm" ng-disabled="vm.domain.viewOnly || !vm.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-model="vm.record.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"/>
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-disabled="vm.domain.viewOnly || !this.domain.currentSelectedRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" ng-click="vm.findSkillLevel()">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -28,7 +28,7 @@
         <div class="col-lg-2 col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" name="none" autocomplete="off">
             </div>
         </div>
     </div>

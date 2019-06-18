@@ -17,7 +17,7 @@
                 <input type="text" id="workOrderMetarialAllocation" ng-model="vm.submitData.workOrder" ng-disabled="vm.domain.isScreenReadOnly"
                     class="form-control"
                     capitalize = "true"
-                    ng-keydown="vm.keypressOnWorkOrder($event)"/>
+                    ng-keydown="vm.keypressOnWorkOrder($event)" name="workOrderMetarialAllocation" autocomplete="off"/>
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openWorkOrderFindForm()"
@@ -107,7 +107,7 @@
                     ng-disabled="vm.domain.isScreenReadOnly"
                     capitalize = "true"
                     class="form-control"
-                    ng-keydown="vm.keypressOnInvItemNumber($event)">
+                    ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openInventoryItemNumberFindForm()" 

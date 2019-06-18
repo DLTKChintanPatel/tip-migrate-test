@@ -4,13 +4,13 @@
             <label>{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
         </div>
         <div class="col-sm-6 col-md-3 col-lg-3">
-            <input type="text" class="form-control" ng-model="vm.dataObject.templateName" maxlength="30" ng-disabled="vm.disabledUpperDataField || vm.domain.screenIsViewOnly" capitalize="true">
+            <input type="text" class="form-control" ng-model="vm.dataObject.templateName" maxlength="30" ng-disabled="vm.disabledUpperDataField || vm.domain.screenIsViewOnly" capitalize="true" name="none" autocomplete="off">
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="text" class="form-control" ng-model="vm.dataObject.whoModified" readonly>
+            <input type="text" class="form-control" ng-model="vm.dataObject.whoModified" readonly name="none" name="none" autocomplete="off">
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].DATE_REVISED}}</label>
@@ -24,7 +24,7 @@
             <label>{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
-            <input ng-change="vm.updateTemplateDesc()" type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.dataObject.templateDesc">
+            <input ng-change="vm.updateTemplateDesc()" type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.dataObject.templateDesc" name="none" autocomplete="off">
         </div>
     </div>
     <hr/>

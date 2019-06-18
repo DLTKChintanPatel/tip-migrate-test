@@ -27,9 +27,9 @@
                         <form class="criteriaFilterRow form-inline padLeft">
                             <div>
                                 {{vm.vari[0].PASS}}:
-                                <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty">
+                                <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty" name="none" name="none" autocomplete="off">
                                 &nbsp {{vm.vari[0].FAIL}}:
-                                <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty">
+                                <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty" name="none" name="none" autocomplete="off">
                                 <!--<button class="btn btn-default btn-sm" type="button" style="margin-left: 25px" ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class="glyphicon glyphicon-arrow-up"></span></button>-->
                             </div>
                         </form>
@@ -48,28 +48,28 @@
                                     <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">{{vm.vari[0].INSPECTION_STATUS}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.siInspection.inspStatus"
-                                            readonly>
+                                            readonly name="ISDropDown_InspectionStatus" name="ISDropDown_InspectionStatus" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">{{vm.vari[0].OPEN_QTY}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.siInspection.openQty"
-                                            readonly>
+                                            readonly name="ISDropDown_OpenQuantity" name="ISDropDown_OpenQuantity" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">{{vm.vari[0].ACCEPT_QTY}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.siInspection.qtyAccepted"
-                                            readonly>
+                                            readonly name="ISDropDown_AcceptQuantity" name="ISDropDown_AcceptQuantity" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">{{vm.vari[0].NCR_QTY}}</label>
                                     <div class="col-sm-6">
                                         <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.siInspection.qtyMrb"
-                                            readonly>
+                                            readonly name="ISDropDown_NCRQuantity" name="ISDropDown_NCRQuantity" autocomplete="off">
                                     </div>
                                 </div>
                             </form>

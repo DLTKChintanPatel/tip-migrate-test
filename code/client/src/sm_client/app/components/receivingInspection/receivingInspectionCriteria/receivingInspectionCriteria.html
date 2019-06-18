@@ -243,7 +243,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" /><span
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"/><span
                                 ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v" /></span>
                         </div>
@@ -253,7 +253,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control" />
+                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
@@ -262,7 +262,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control" />
+                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
@@ -315,7 +315,7 @@
                         <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true" name="txtToolNumber" autocomplete="off"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-1">
                         <button type="button" class="btn btn-sm btn-success" ng-click="vm.addTool()">{{vm.vari[0].ADD

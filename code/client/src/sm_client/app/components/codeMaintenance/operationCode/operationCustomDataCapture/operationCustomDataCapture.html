@@ -10,11 +10,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly>    
+                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" name="none" autocomplete="off">    
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.whoModified" readonly>    
+                        <input type="text" class="form-control" ng-model="vm.whoModified" readonly name="none" name="none" autocomplete="off">    
                     </div>
                 </div>
             </div>
@@ -99,20 +99,20 @@
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_LABEL}}">{{vm.vari[0].FIELD_LABEL}}</label><span class="required">*</span>
-                            <input type="text" class="form-control" ng-model="vm.label">    
+                            <input type="text" class="form-control" ng-model="vm.label" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.numMinValue">    
+                            <input type="text" class="form-control" ng-model="vm.numMinValue" name="none" autocomplete="off">    
                         </div>
                         <!-- Don't know what is the use of group name field-->
                         <!-- <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
-                            <input type="text" class="form-control" ng-model="vm.groupName">    
+                            <input type="text" class="form-control" ng-model="vm.groupName" name="none" autocomplete="off">    
                         </div> -->
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.numMaxValue">    
+                            <input type="text" class="form-control" ng-model="vm.numMaxValue" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'input'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
@@ -120,15 +120,15 @@
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.defaultSelectedOption">    
+                            <input type="text" class="form-control" ng-model="vm.defaultSelectedOption" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
-                            <input type="text" class="form-control" ng-model="vm.radioGroupOptions">    
+                            <input type="text" class="form-control" ng-model="vm.radioGroupOptions" name="none" autocomplete="off">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'dropdown'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
-                            <input type="text" class="form-control" ng-model="vm.dropDownOptions">    
+                            <input type="text" class="form-control" ng-model="vm.dropDownOptions" name="none" autocomplete="off">    
                         </div>
                         <div class="row col-md-6 col-sm-6" ng-show="vm.selectedElementType.id != 'timeControlled'">
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">

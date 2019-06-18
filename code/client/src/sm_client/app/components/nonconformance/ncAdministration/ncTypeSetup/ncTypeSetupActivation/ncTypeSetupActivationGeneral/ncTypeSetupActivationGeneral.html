@@ -7,7 +7,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
                 </div>
                 <div class="col-md-2">
-                    <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
+                    <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk  name="ncTypeFld" name="ncTypeFld" autocomplete="off"> 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
                     ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" ng-blur="vm.ncTypeBlur();" >
                 </div>
                 <div class="col-md-2">
@@ -15,7 +15,7 @@
                 </div>
                 <div class="col-md-6">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" ng-disabled="vm.screenIsViewOnly" 
-                ng-change="vm.domain.setEditedNcType('typeDesc', vm.domain.ncType.typeDesc);" >
+                ng-change="vm.domain.setEditedNcType('typeDesc', vm.domain.ncType.typeDesc);"  name="none" autocomplete="off">
                 </div>
             </div>
             <div class="equal-margin">
@@ -31,12 +31,12 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.ncType.typeAdmin" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedNcType('typeAdmin', vm.domain.ncType.typeAdmin);" >
+                ng-change="vm.domain.setEditedNcType('typeAdmin', vm.domain.ncType.typeAdmin);"  name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}">{{vm.vari[0].REPORT_TITLE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle" ng-disabled="vm.screenIsViewOnly"
-                ng-change="vm.domain.setEditedNcType('typeSpecTitle', vm.domain.ncType.typeSpecTitle);" >
+                ng-change="vm.domain.setEditedNcType('typeSpecTitle', vm.domain.ncType.typeSpecTitle);"  name="none" autocomplete="off">
             </div>
         </fieldset>
     </div>    
@@ -80,15 +80,15 @@
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeRev">
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeRev" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.whoModified">
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.whoModified" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.revDate">
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.revDate" name="none" autocomplete="off">
             </div>
         </fieldset>
     </div>

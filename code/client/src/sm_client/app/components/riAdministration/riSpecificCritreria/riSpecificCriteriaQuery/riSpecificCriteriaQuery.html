@@ -4,20 +4,20 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PART_NUMBER }}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" ng-model="vm.domain.queryObject.partNumber" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <input type="text" ng-model="vm.domain.queryObject.partNumber" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
                     <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION }}</label>
-                <input type="text" ng-model="vm.domain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.domain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
                 <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.domain.queryObject.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.supplierNumber" ng-change="vm.updateSiteCode()" capitalize="true">
+                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.supplierNumber" ng-change="vm.updateSiteCode()" capitalize="true" name="none" autocomplete="off">
                     <span ng-click="vm.openSupplierFindModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -28,13 +28,13 @@
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].MANUFACTURER }}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" ng-model="vm.domain.queryObject.manufacturer" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <input type="text" ng-model="vm.domain.queryObject.manufacturer" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
                     <span ng-click="vm.openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PO_NUMBER }}</label>
-                <input type="text" ng-model="vm.domain.queryObject.poNumber" class="form-control" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.domain.queryObject.poNumber" class="form-control" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PO_LINE_NUMBER }}</label>
@@ -45,13 +45,13 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" ng-model="vm.domain.queryObject.customer" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <input type="text" ng-model="vm.domain.queryObject.customer" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
                     <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryObject.critCode" maxlength="15">
+                <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryObject.critCode" maxlength="15" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_FROM}}">{{vm.vari[0].DATE_REVISED_FROM }}</label>
@@ -64,14 +64,14 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" ng-model="vm.domain.queryObject.revisedBy" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                    <input type="text" ng-model="vm.domain.queryObject.revisedBy" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
                     <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="15">
+                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="15" name="none" autocomplete="off">
                     <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

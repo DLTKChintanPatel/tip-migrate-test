@@ -26,15 +26,15 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SUPPLIER}}</label>
-            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="supplier" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SITE_CODE}}</label>
@@ -44,11 +44,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].MANUFACTURER}}</label>
-            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PO_NUMBER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+            <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PO_LINE_NUMBER}}</label>
@@ -56,7 +56,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true">
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true" name="none" autocomplete="off">
         </div>
     </div>
 </div>
@@ -180,7 +180,7 @@
                             <label >{{vm.vari[0].CRITERIA_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.critCode" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.critCode" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -188,13 +188,13 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -202,7 +202,7 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -210,7 +210,7 @@
                             <label >{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.siteCode" capitalize="true"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.siteCode" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -218,7 +218,7 @@
                             <label >{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -226,7 +226,7 @@
                             <label >{{vm.vari[0].PO_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.poNumber" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.poNumber" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>
@@ -279,13 +279,13 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -293,7 +293,7 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -301,7 +301,7 @@
                             <label >{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.siteCode" capitalize="true"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.siteCode" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -309,7 +309,7 @@
                             <label >{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -317,7 +317,7 @@
                             <label >{{vm.vari[0].PO_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.poNumber" capitalize="true" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.poNumber" capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>

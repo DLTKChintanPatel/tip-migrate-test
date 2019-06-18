@@ -2,21 +2,21 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-disabled='vm.domain.isScreenReadOnly' ng-model="vm.record.shortDesc" ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-disabled='vm.domain.isScreenReadOnly' ng-model="vm.record.shortDesc" ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-sm-4">
             <label>{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" name="none" autocomplete="off"/>
         </div>
         <div class="col-sm-4">
             <label>{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateModifiedText" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.dateModifiedText" readonly name="none" name="none" autocomplete="off"/>
         </div>
         <div class="col-sm-4">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">

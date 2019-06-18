@@ -67,6 +67,7 @@ def changeFile(path, makeChanges, storePath):
         typeValue = None
         idValue = None
         nameValue = None
+        autocompleteValue = None
         store.write(tagMatch.group(1))
         store.write(tagMatch.group(2))
         # sys.stdout.write('tag: %s\n' % tagMatch.group(3))
@@ -90,6 +91,9 @@ def changeFile(path, makeChanges, storePath):
                     elif lowerIfNotNone(attrMatch.group(2)) == 'name':
                         nameValue = lowerIfNotNone(getAttrValue(attrMatch))
                         # sys.stdout.write('nameValue: %s\n' % nameValue)
+                    elif lowerIfNotNone(attrMatch.group(2)) == 'autocomplete':
+                        autocompleteValue = lowerIfNotNone(getAttrValue(attrMatch))
+                        # sys.stdout.write('autocompleteValue: %s\n' % autocompleteValue)
                 store.write(attrMatch.group(1))
                 store.write(attrMatch.group(2))
                 store.write(attrMatch.group(3))
@@ -105,6 +109,9 @@ def changeFile(path, makeChanges, storePath):
                 store.write(' %s="%s"' % ('name', idValue))
             else:
                 store.write(' %s="%s"' % ('name', 'none'))
+            updateCount += 1
+        if tagValue == 'input' and typeValue == 'text' and autocompleteValue == None:
+            store.write(' %s="%s"' % ('autocomplete', 'off'))
             updateCount += 1
         store.write(tagMatch.group(4))
         data = tagMatch.group(5)

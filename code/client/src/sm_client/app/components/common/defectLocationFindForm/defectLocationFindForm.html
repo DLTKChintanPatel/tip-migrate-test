@@ -32,7 +32,7 @@
                             <label for="DefectLocation">{{vm.vari[0].DEFECT_LOCATION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " list="defectLocationMRUList" ng-model="vm.findForm.defectLocation" />
+                            <input type="text" class="form-control input-sm " list="defectLocationMRUList" ng-model="vm.findForm.defectLocation"  name="none" autocomplete="off"/>
                             <datalist id="defectLocationMRUList">
                                 <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -43,7 +43,7 @@
                             <label for="DefectLocation">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description"  autocomplete="off" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description"  autocomplete="off"  name="none"/>
                         </div>
                     </div>          
                 </div>

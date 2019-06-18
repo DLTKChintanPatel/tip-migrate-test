@@ -63,7 +63,7 @@
                 <label>{{vm.vari[0].RI_EMAIL_RECIPIENT}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord || !vm.domain.currentSelectedRecord.activateControlRulesValue" ng-model="vm.domain.currentSelectedRecord.riEmailRecipient">
+                <input type="text" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord || !vm.domain.currentSelectedRecord.activateControlRulesValue" ng-model="vm.domain.currentSelectedRecord.riEmailRecipient" name="none" autocomplete="off">
                 <span ng-click="vm.openLoginIdForm('riEmailRecipient')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="!vm.domain.currentSelectedRecord.activateControlRulesValue" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -76,7 +76,7 @@
                 <label>{{vm.vari[0].IP_TI_EMAIL_RECIPIENT}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord || !vm.domain.currentSelectedRecord.activateControlRulesValue" ng-model="vm.domain.currentSelectedRecord.ipEmailRecipient">
+                <input type="text" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord || !vm.domain.currentSelectedRecord.activateControlRulesValue" ng-model="vm.domain.currentSelectedRecord.ipEmailRecipient" name="none" autocomplete="off">
                 <span ng-click="vm.openLoginIdForm('ipEmailRecipient')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="!vm.domain.currentSelectedRecord.activateControlRulesValue" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -89,7 +89,7 @@
                 <label>{{vm.vari[0].SHOP_EMAIL_RECIPIENT}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord || !vm.domain.currentSelectedRecord.activateControlRulesValue" ng-model="vm.domain.currentSelectedRecord.shopEmailRecipient">
+                <input type="text" class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord || !vm.domain.currentSelectedRecord.activateControlRulesValue" ng-model="vm.domain.currentSelectedRecord.shopEmailRecipient" name="none" autocomplete="off">
                 <span ng-click="vm.openLoginIdForm('shopEmailRecipient')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="!vm.domain.currentSelectedRecord.activateControlRulesValue" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

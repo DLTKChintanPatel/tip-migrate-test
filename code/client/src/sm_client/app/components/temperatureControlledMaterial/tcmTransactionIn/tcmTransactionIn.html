@@ -49,7 +49,7 @@
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
-                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
+                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
@@ -86,7 +86,7 @@
             <div class="equal-margin">
                 <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum"
-                    ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly" />
+                    ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="col-md-4">
@@ -97,7 +97,7 @@
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
+                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
                             style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">

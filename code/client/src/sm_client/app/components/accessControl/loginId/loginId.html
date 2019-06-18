@@ -8,14 +8,14 @@
                 </div>
                 <div class="col-md-4">
                     <input type="text" class="form-control" readonly
-                    ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid">
+                    ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid" name="none" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
                     <label>{{vm.vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-4 has-feedback">
                     <input type="text" class="form-control" id="personnelIdFld"
-                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly || !(!vm.domain.currentSelectedLoginIdDetail.personnelId)" ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly || !(!vm.domain.currentSelectedLoginIdDetail.personnelId)" ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()" name="personnelIdFld" autocomplete="off"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -115,7 +115,7 @@
                             <label for="loginId">{{vm.vari[0].USERNAME}}</label>
                         </div>
                         <div class="col-sm-7">
-                            <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly />
+                            <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"/>
                         </div>
                         <div class="col-sm-5" align="right">
                             <label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label>

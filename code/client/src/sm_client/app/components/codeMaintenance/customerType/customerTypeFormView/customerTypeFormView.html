@@ -2,19 +2,19 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
-            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.customerType" ng-disabled='!vm.domain.newRecord || vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" capitalize="true"/>
+            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.customerType" ng-disabled='!vm.domain.newRecord || vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.customerTypeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"  autocomplete="off"/>
+            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.customerTypeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"  autocomplete="off" name="none"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" name="none" autocomplete="off"/>
         </div>
     </div>
 </div>

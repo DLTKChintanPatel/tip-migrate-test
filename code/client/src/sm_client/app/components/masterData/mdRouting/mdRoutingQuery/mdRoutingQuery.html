@@ -6,13 +6,13 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.routeCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.routeCode" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.description">
+                            <input type="text" class="form-control" ng-model="vm.queryData.description" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -31,27 +31,27 @@
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.mrpRevision">
+                            <input type="text" class="form-control" ng-model="vm.queryData.mrpRevision" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.alternate">
+                            <input type="text" class="form-control" ng-model="vm.queryData.alternate" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.hostOrganization">
+                            <input type="text" class="form-control" ng-model="vm.queryData.hostOrganization" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ORIGINAL_ROUTE_CODE}}">{{vm.vari[0].ORIGINAL_ROUTE_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.orgRouteCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.orgRouteCode" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.ncNumber">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.ncNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -75,7 +75,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.revisedBy">
+                            <input type="text" class="form-control" ng-model="vm.queryData.revisedBy" name="none" autocomplete="off">
                         </div>
                     </div>
                     
@@ -100,14 +100,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.operationCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.operationCode" name="none" autocomplete="off">
                             <span ng-click="vm.openOperation()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.workCenter">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.workCenter" name="none" autocomplete="off">
                             <span ng-click="vm.openWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -116,14 +116,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_CODE}}">{{vm.vari[0].DEPARTMENT_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.departmentCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.departmentCode" name="none" autocomplete="off">
                             <span ng-click="vm.openDepartmentCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.processCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.processCode" name="none" autocomplete="off">
                             <span ng-click="vm.openProcessCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -132,14 +132,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.toolNumber">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.toolNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.skillLevel">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.skillLevel" name="none" autocomplete="off">
                             <span ng-click="vm.findSkillLevel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>

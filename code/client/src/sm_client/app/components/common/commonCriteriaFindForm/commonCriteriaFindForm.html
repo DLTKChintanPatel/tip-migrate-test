@@ -34,7 +34,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm " style="text-transform: uppercase" list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true"/>
+                                    <input type="text" class="form-control input-sm " style="text-transform: uppercase" list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true" name="none" autocomplete="off"/>
                                     <datalist id="commonCriteriaMRUList">
                                         <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
                                     </datalist>
@@ -45,7 +45,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc" />
+                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -53,7 +53,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" capitalize="true"/>
+                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" capitalize="true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         <!-- <div class="row">
@@ -61,7 +61,7 @@
                                 <label for="CommonCriteria">{{vm.vari[0].SKILL_LEVEL}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-sm " list="skillLevelMRUList" ng-model="vm.findForm.skillLevel" capitalize="true"/>
+                                <input type="text" class="form-control input-sm " list="skillLevelMRUList" ng-model="vm.findForm.skillLevel" capitalize="true" name="none" autocomplete="off"/>
                                 <datalist id="skillLevelMRUList">
                                     <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -75,7 +75,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                                 </div>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true"/>
+                                    <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true" name="none" autocomplete="off"/>
                                     <datalist id="commonCriteriaMRUList" ng-hide="vm.moduleType == 'RI'">
                                         <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
                                     </datalist>
@@ -86,7 +86,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc" />
+                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -94,7 +94,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                                 </div>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" capitalize="true"/>
+                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" capitalize="true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>  -->
@@ -105,7 +105,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].SKILL_LEVEL}}</label>
                                 </div>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true"/>
+                                    <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" capitalize="true" name="none" autocomplete="off"/>
                                     <datalist id="commonCriteriaMRUList">
                                         <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
                                     </datalist>
@@ -116,7 +116,7 @@
                                     <label for="CommonCriteria">{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc" />
+                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc"  name="none" autocomplete="off"/>
                                 </div>
                             </div> -->
                             <!-- </div>

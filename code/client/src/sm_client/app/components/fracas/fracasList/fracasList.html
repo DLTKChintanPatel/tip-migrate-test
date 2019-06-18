@@ -5,7 +5,7 @@
                     <label style="text-align: right">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-4">
-                    <input type='text' ng-model="vm.domain.queryFracas" class="form-control" ></input>
+                    <input type='text' ng-model="vm.domain.queryFracas" class="form-control"  name="none" autocomplete="off"></input>
                 </div>
                 <div class="pull-right flex-box">
                     <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
@@ -18,7 +18,7 @@
                 <label style="text-align: right">{{vm.vari[0].DESCRIPTION}}</label>
             </div>
             <div class="col-md-3 col-sm-4">
-                <input type='text' ng-model="vm.domain.queryDesc" class="form-control" ></input>
+                <input type='text' ng-model="vm.domain.queryDesc" class="form-control"  name="none" autocomplete="off"></input>
             </div>
         </div>
         <div class="row">

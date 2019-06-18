@@ -18,15 +18,15 @@
         <div class="col-sm-12 form-inline">
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays">
+                <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays" name="allowableDaysEarly" name="allowableDaysEarly" autocomplete="off">
             </div>
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays">
+                <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays" name="allowableDaysLate" name="allowableDaysLate" autocomplete="off">
             </div>
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
-                <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr">
+                <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr" name="activityItem" name="activityItem" autocomplete="off">
             </div>
             <hr class="sqm-hr">
             <div class="col-sm-12">&nbsp;</div>
@@ -51,56 +51,56 @@
                 <div class="col-sm-12">
                     <div class="col-md-2 col-sm-4"><label  style="float:right">{{vm.vari[0].RECEIVED}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="receivePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal">
+                        <input type="text" size="4" class="form-control input-sm" id="receivePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal" name="receivePieces" name="receivePieces" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="receivedLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal">
+                        <input type="text" size="4" class="form-control input-sm" id="receivedLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal" name="receivedLots" name="receivedLots" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].ON_TIME}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime">
+                        <input type="text" size="4" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime" name="onTimePieces" name="onTimePieces" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime">
+                        <input type="text" size="4" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime" name="onTimeLots" name="onTimeLots" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-md-2 col-sm-4"><label style="float:right">{{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyEarly">
+                        <input type="text" size="4" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyEarly" name="earlyPieces" name="earlyPieces" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="earlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyEarly">
+                        <input type="text" size="4" class="form-control input-sm" id="earlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyEarly" name="earlyLots" name="earlyLots" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].EARLY}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly">
+                        <input type="text" size="4" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly" name="percentEarlyPieces" name="percentEarlyPieces" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="percentEarlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly">
+                        <input type="text" size="4" class="form-control input-sm" id="percentEarlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly" name="percentEarlyLots" name="percentEarlyLots" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="col-md-2 col-sm-4"><label style="float:right">{{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyLate">
+                        <input type="text" size="4" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyLate" name="latePieces" name="latePieces" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="lateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyLate">
+                        <input type="text" size="4" class="form-control input-sm" id="lateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyLate" name="lateLots" name="lateLots" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].LATE}}</label></div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultLate">
+                        <input type="text" size="4" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultLate" name="percentLatePieces" name="percentLatePieces" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input type="text" size="4" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate">
+                        <input type="text" size="4" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate" name="percentLateLots" name="percentLateLots" autocomplete="off">
                     </div>
                     <hr class="sqm-hr">
                     <div class="col-sm-12">
                         <div class="col-sm-2"></div>
                         <div class="col-sm-4"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                         <div class="col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result">
+                            <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result" name="riDeliveryRating" name="riDeliveryRating" autocomplete="off">
                         </div>
                         
                     </div>

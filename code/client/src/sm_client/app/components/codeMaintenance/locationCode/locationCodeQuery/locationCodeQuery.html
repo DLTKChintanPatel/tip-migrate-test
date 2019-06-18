@@ -12,7 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.locateCode" capitalize="true">
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.locateCode" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -20,7 +20,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.locateCodeDesc">
+                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.locateCodeDesc" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                 <div class="input-group add-on">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.primaryLocationContact">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.primaryLocationContact" name="none" autocomplete="off">
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('primary')">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -42,7 +42,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTRACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                 <div class="input-group add-on">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.secondaryLocationContact">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.secondaryLocationContact" name="none" autocomplete="off">
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('secondary')">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -55,7 +55,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTRACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                 <div class="input-group add-on">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.alternateLocationContact">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.alternateLocationContact" name="none" autocomplete="off">
                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('alternate')">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
