@@ -9,9 +9,9 @@
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DM_TYPE_CODE}}">{{vm.vari[0].DM_TYPE_CODE
                                 }}</label>
                             <input type="text" id="dmTypeCode" capitalize="true"
-                                ng-disabled="(vm.domain.dmType.dmTypePk  name="dmTypeCode" name="dmTypeCode" autocomplete="off"> 0)" class="form-control"
+                                ng-disabled="(vm.domain.dmType.dmTypePk > 0)" class="form-control"
                                 ng-class="{'required-field': vm.element.drawRedBorder}"
-                                ng-model="vm.domain.dmType.dmTypeCode" />
+                                ng-model="vm.domain.dmType.dmTypeCode" name="dmTypeCode" autocomplete="off"/>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
