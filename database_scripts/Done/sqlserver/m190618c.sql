@@ -1,7 +1,17 @@
-/* Add a new Allow Create and Schedule Audits field that is not-null and defaulting to 'F' to the AM PW Admin table. */
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Travis
+       date: 06/18/2019
+   versions: WEB
+      issue: 
+       desc: Add a new Allow Create and Schedule Audits field that is not-null and defaulting to 'F' to the AM PW Admin table.
+	         Set ALW_CREATE_SCHED_AUDIT to 'T' for Security Groups where Menu Item Access Key 'frmAmAuditMaint' = 'E'.
+ New Fields: 
+*/
+
 ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT NVARCHAR(1) DEFAULT 'F' NOT NULL;
 
-/* Set ALW_CREATE_SCHED_AUDIT to 'T' for Security Groups where Menu Item Access Key 'frmAmAuditMaint' = 'E'. */
 UPDATE
 	AM_PWADMIN
 SET
