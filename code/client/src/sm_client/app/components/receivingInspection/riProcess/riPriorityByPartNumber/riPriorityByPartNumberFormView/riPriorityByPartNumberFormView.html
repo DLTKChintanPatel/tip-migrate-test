@@ -9,7 +9,7 @@
         <div class="col-md-6 col-sm-12 has-feedback">
             <label>{{vm.vari[0].PART_NUMBER}}</label>
             <div class="input-group add-on" style="width: 100%;">
-                <input type="text" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()" capitalize="true"/>
+                <input type="text" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
                 <span ng-click="vm.openPartNumberFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -25,25 +25,25 @@
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-4">
             <label>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-5">
             <label>{{vm.vari[0].ADDED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-4">
             <label>{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.editDate" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-5">
             <label>{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.editBy" readonly/>
+            <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" name="none" autocomplete="off"/>
         </div>
     </div>
 

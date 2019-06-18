@@ -20,19 +20,19 @@
                     ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategory"
                     class="form-control input-sm" ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()"
-                    capitalize="true">
+                    capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategoryDesc"
-                    class="form-control input-sm" ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()">
+                    class="form-control input-sm" ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" name="none" autocomplete="off">
                 </div>
             </div>
         </div>

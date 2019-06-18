@@ -21,7 +21,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.record.programCode"
-                        ng-disabled="vm.domain.screenIsViewOnly">
+                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -33,7 +33,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTACT}}">{{vm.vari[0].OWNING_CONTACT}}</label>
                            
                         <input type="text" class="form-control  has-feedback" ng-model="vm.record.owningContract"
-                                    ng-disabled="vm.domain.screenIsViewOnly">
+                                    ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                     <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -48,7 +48,7 @@
                     <div class="equal-margin has-feedback form-group  ">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PACKING_SLIP }}">{{vm.vari[0].PACKING_SLIP }}</label>
                         <input type="text" maxlength="20" class="form-control  " ng-model="vm.record.completedBY"
-                            id="completedBY">
+                            id="completedBY" name="completedBY" autocomplete="off">
                             
                     </div>
                 </div>
@@ -56,14 +56,14 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHIPPING_DOCUMENTS  }}">{{vm.vari[0].SHIPPING_DOCUMENTS   }}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.shipperAuthDoc"
-                            id="shipperAuthDoc">
+                            id="shipperAuthDoc" name="shipperAuthDoc" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-12">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHIPPING_AUTH_DOC  }}">{{vm.vari[0].SHIPPING_AUTH_DOC   }}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.shipperAuthDoc"
-                                id="shipperAuthDoc">
+                                id="shipperAuthDoc" name="shipperAuthDoc" autocomplete="off">
                         </div>
                     </div>
                 
@@ -90,7 +90,7 @@
                         <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="">&nbsp;&nbsp;&nbsp;&nbsp; </label>    
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.categoryDesc"
-                                id="ncStatus">
+                                id="ncStatus" name="ncStatus" autocomplete="off">
                             
                           
                         </div>
@@ -99,7 +99,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT  }}">{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT  }}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.shipperDate"
-                                id="shipperDate">
+                                id="shipperDate" name="shipperDate" autocomplete="off">
                         </div>
                     </div>
     
@@ -107,7 +107,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_SENT}}">{{vm.vari[0].DATE_SENT}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.outDate"
-                                id="outDate">
+                                id="outDate" name="outDate" autocomplete="off">
                         </div>
                     </div>
     

@@ -60,7 +60,7 @@
         <div class='row'>
             <div class='col-md-4 col-sm-4 col-xs-12'>
                 <label for="user_lastname">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
-                <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.partNumFilter" ng-enter="vm.filterChange()" />
+                <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.partNumFilter" ng-enter="vm.filterChange()"  name="none" autocomplete="off"/>
                 <datalist id="partNumberMRUList">
                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>

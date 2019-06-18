@@ -5,18 +5,18 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.record.taskCode" 
                 ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || !vm.domain.newRecord" 
-                ng-change="vm.dataModified()" capitalize="true">
+                ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.taskDesc"
-                ng-change="vm.dataModified()">
+                ng-change="vm.dataModified()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.userData.businessUnit" readonly>
+                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.userData.businessUnit" readonly name="none" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -25,7 +25,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.whoModified" readonly>
+                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -33,7 +33,7 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.dateModifiedValue" readonly>
+                        <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.dateModifiedValue" readonly name="none" name="none" autocomplete="off">
                     </div>
                 </div>
             </div> -->

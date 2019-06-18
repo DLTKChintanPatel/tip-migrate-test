@@ -32,7 +32,7 @@
                                 <label for="serialAssign">{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialNumber" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialNumber"  name="none" autocomplete="off"/>
                             </div>
                         </div> 
                         <div class="row">
@@ -40,7 +40,7 @@
                                 <label for="serialAssign">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.partNumber" ng-disabled="vm.isPnDisabled" /><span ng-click="!vm.isPnDisabled && vm.partNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.partNumber" ng-disabled="vm.isPnDisabled"  name="none" autocomplete="off"/><span ng-click="!vm.isPnDisabled && vm.partNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div> 
                         <div class="row">
@@ -48,7 +48,7 @@
                                 <label for="serialAssign">{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" ng-disabled="vm.isWoDisabled" /><span ng-click="!vm.isWoDisabled && vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" ng-disabled="vm.isWoDisabled"  name="none" autocomplete="off"/><span ng-click="!vm.isWoDisabled && vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row">
@@ -56,7 +56,7 @@
                                 <label for="serialAssign">{{vm.vari[0].OPERATOR}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.operator" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.operator"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row">
@@ -72,7 +72,7 @@
                                 <label for="serialAssign">{{vm.vari[0].LAST_OPERATION}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.lastOperation" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.lastOperation"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row">
@@ -80,7 +80,7 @@
                                 <label for="serialAssign">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.customerSn" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.customerSn"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row">

@@ -23,7 +23,7 @@
                             <label>{{ vm.vari[0].DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION }}</label> 
                         </div>
                         <div class="col-md-4 col-sm-4 has-feedback">
-                            <input type="text" class="form-control" ng-model="vm.sessionVarObj.dfltOpCodeForTc" ng-disabled="vm.isScreenViewOnly()"> <span ng-click="!vm.isScreenViewOnly() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" ng-model="vm.sessionVarObj.dfltOpCodeForTc" ng-disabled="vm.isScreenViewOnly()" name="none" autocomplete="off"> <span ng-click="!vm.isScreenViewOnly() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </fieldset>

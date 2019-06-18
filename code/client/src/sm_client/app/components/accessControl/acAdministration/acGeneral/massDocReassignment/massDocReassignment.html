@@ -9,13 +9,13 @@
                     <label>{{ vm.vari[0].NEW_ASSIGNMENT_TO}}</label>
                 </div>
                 <div class="col-md-3 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.newAssignedTo" ng-disabled="vm.isMassDocViewOnly() || vm.domain.queryObject.queryBy == 'AUTHOR'"><span ng-click="!vm.isMassDocViewOnly() && vm.domain.queryObject.queryBy != 'AUTHOR' && vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.newAssignedTo" ng-disabled="vm.isMassDocViewOnly() || vm.domain.queryObject.queryBy == 'AUTHOR'" name="none" autocomplete="off"><span ng-click="!vm.isMassDocViewOnly() && vm.domain.queryObject.queryBy != 'AUTHOR' && vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <label>{{ vm.vari[0].NEW_AUTHOR}}</label>
                 </div>
                 <div class="col-md-3 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.newAuthor"  ng-disabled="vm.isMassDocViewOnly() || vm.domain.queryObject.queryBy == 'ASSIGNED'" ><span ng-click="!vm.isMassDocViewOnly() && vm.domain.queryObject.queryBy != 'ASSIGNED' && vm.openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.newAuthor"  ng-disabled="vm.isMassDocViewOnly() || vm.domain.queryObject.queryBy == 'ASSIGNED'"  name="none" autocomplete="off"><span ng-click="!vm.isMassDocViewOnly() && vm.domain.queryObject.queryBy != 'ASSIGNED' && vm.openLoginIdFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

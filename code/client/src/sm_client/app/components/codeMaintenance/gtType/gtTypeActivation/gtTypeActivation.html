@@ -16,7 +16,7 @@
                                     <div class="equal-margin has-feedback form-group">
                                             <input type="text" maxlength="4" id="gtype" ng-disabled="vm.domain.viewOnly || vm.domain.gtType.isNew != true"
                                             class="form-control" ng-model="vm.domain.gtType.gtype" ng-change="vm.domain.setRecordEdited()"
-                                            capitalize="true">
+                                            capitalize="true" name="gtype" autocomplete="off">
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-12">
@@ -24,7 +24,7 @@
                                         <label ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
                                         <input type="text" maxlength="5" id="gtype" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                             class="form-control" ng-model="vm.domain.gtType.gtype" ng-change="vm.domain.setRecordEdited()"
-                                            capitalize="true">
+                                            capitalize="true" name="gtype" autocomplete="off">
                                     </div>
                                 </div> -->
                             </div>
@@ -37,14 +37,14 @@
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
                                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.gtypeDesc"
-                                            ng-change="vm.domain.setRecordEdited()" id="gtypeDesc">
+                                            ng-change="vm.domain.setRecordEdited()" id="gtypeDesc" name="gtypeDesc" autocomplete="off">
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.gtypeDesc"
-                                            ng-change="vm.domain.setRecordEdited()" id="gtypeDesc">
+                                            ng-change="vm.domain.setRecordEdited()" id="gtypeDesc" name="gtypeDesc" autocomplete="off">
                                     </div>
                                 </div> -->
                             </div>
@@ -64,7 +64,7 @@
                                     <div class="equal-margin has-feedback form-group">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.typeOrder"
-                                            ng-change="vm.domain.setRecordEdited()" id="typeOrder">
+                                            ng-change="vm.domain.setRecordEdited()" id="typeOrder" name="typeOrder" autocomplete="off">
                                     </div>
                                 </div> -->
                             </div>
@@ -76,13 +76,13 @@
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly>
+                                        <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly name="none" name="none" autocomplete="off">
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-6">
                                     <div class="equal-margin has-feedback form-group">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                                        <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly>
+                                        <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly name="none" name="none" autocomplete="off">
                                     </div>
                                 </div> -->
                             </div>
@@ -102,7 +102,7 @@
                                 <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                     <input type="text" maxlength="5" id="typeRev" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                         class="form-control" ng-model="vm.domain.gtType.typeRev" ng-change="vm.domain.setRecordEdited()"
-                                        capitalize="true">
+                                        capitalize="true" name="typeRev" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row equal-margin">
@@ -117,7 +117,7 @@
                                         capitalize="true"> -->
                                     <input type="text" id="revDate"
                                         ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
-                                        class="form-control" ng-model="vm.domain.gtType.revDate" ng-change="vm.domain.setRecordEdited()"s>
+                                        class="form-control" ng-model="vm.domain.gtType.revDate" ng-change="vm.domain.setRecordEdited()"s name="revDate" name="revDate" autocomplete="off">
                                 </div>
     
                             </div>
@@ -130,7 +130,7 @@
                                         col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                         <input type="text" maxlength="5" id="whoModified" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                             class="form-control" ng-model="vm.domain.gtType.whoModified" ng-change="vm.domain.setRecordEdited()"
-                                            capitalize="true">
+                                            capitalize="true" name="whoModified" autocomplete="off">
                                 </div>
     
                             </div>
@@ -236,12 +236,12 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                     <input type="text" maxlength="5" id="toolNumPrefix" class="form-control" ng-model="vm.domain.gtType.toolNumPrefix"
-                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F'" capitalize="true">
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F'" capitalize="true" name="toolNumPrefix" autocomplete="off">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_PREFIX}"> 
                                         <input type="text" maxlength="5" id="toolNumPrefix" class="form-control" ng-model="vm.domain.gtType.toolNumPrefix"
-                                        ng-change="vm.domain.setRecordEdited()" capitalize="true">
+                                        ng-change="vm.domain.setRecordEdited()" capitalize="true" name="toolNumPrefix" autocomplete="off">
                                         {{vm.vari[0].ASSET_NUMBER_PREFIX}}</label></div> -->
                             </div>
                             <div class="row equal-margin">
@@ -250,12 +250,12 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                         <input type="text" maxlength="5" id="category" class="form-control" ng-model="vm.domain.gtType.category"
-                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.forceAutoSequenceUse == 'F'" capitalize="true">
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.forceAutoSequenceUse == 'F'" capitalize="true" name="category" autocomplete="off">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}"> 
                                         <input type="text" maxlength="5" id="category" class="form-control" ng-model="vm.domain.gtType.category"
-                                        ng-change="vm.domain.setRecordEdited()" capitalize="true"> {{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}}</label> <br>
+                                        ng-change="vm.domain.setRecordEdited()" capitalize="true" name="category" autocomplete="off"> {{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}}</label> <br>
                                 </div> -->
                             </div>
                         </div>

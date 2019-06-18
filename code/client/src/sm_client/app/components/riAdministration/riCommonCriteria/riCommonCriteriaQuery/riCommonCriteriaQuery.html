@@ -18,7 +18,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critCode" maxlength="20" capitalize="true">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -26,7 +26,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critDesc" maxlength="30" >
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critDesc" maxlength="30"  name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -34,7 +34,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].CLASSIFICATION_CODE}}">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.classification" maxlength="8" capitalize="true"><span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.classification" maxlength="8" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -58,7 +58,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.revisedBy" maxlength="8"><span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.revisedBy" maxlength="8" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -66,7 +66,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" maxlength="10"><span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"><span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">

@@ -8,7 +8,7 @@
                     ng-model="vm.domain.currentSelectedRecord.courseId" 
                     ng-change="vm.dataChanged()" 
                     capitalize="true"
-                >
+                 name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-md-6 col-sm-12">
@@ -17,7 +17,7 @@
                     ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"
                     ng-model="vm.domain.currentSelectedRecord.courseDesc"
                     ng-change="vm.dataChanged()"
-                >
+                 name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -30,7 +30,7 @@
                     ng-model="vm.domain.currentSelectedRecord.skillLevel" 
                     ng-change="vm.dataChanged()" 
                     capitalize="true"
-                >
+                 name="none" autocomplete="off">
                 <span ng-click="!vm.domain.isScreenReadOnly &&  vm.domain.currentSelectedRecord.rstatus == 'A' && vm.openSkillLevelFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -42,7 +42,7 @@
                     ng-disabled="true"
                     ng-model="vm.domain.currentSelectedRecord.skillLevelDesc"
                     ng-change="vm.dataChanged()"
-                >
+                 name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -53,7 +53,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label>{{vm.vari[0].COURSE_DURATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.courseDuration"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.courseDuration"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                     </div>
                     <div class="col-md-8">
                         <label>{{vm.vari[0].TRAINING_METHOD}}</label>
@@ -87,19 +87,19 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].TRAINING_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingLocation"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingLocation"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-8">
                         <label>{{vm.vari[0].INSTRUCTOR_ID}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.instructorId"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.instructorId"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
                         <label>{{vm.vari[0].START_TIME}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.startTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.startTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                     </div>
                     <div class="col-md-4">
                         <label>{{vm.vari[0].MIN_ATTENDEES}}</label>
@@ -109,7 +109,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label>{{vm.vari[0].END_TIME}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.endTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.endTime"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                     </div>
                     <div class="col-md-4">
                         <label>{{vm.vari[0].MAX_ATTENDEES}}</label>
@@ -123,7 +123,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].COURSE_BUDGET}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.courseBudget"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.courseBudget"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -135,7 +135,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].ACTUAL_COST}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.actualCost"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()"/>
+                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.actualCost"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </fieldset>
@@ -198,7 +198,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label>{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gradeParams" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gradeParams" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()" name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </fieldset>

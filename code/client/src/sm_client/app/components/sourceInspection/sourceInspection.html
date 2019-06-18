@@ -103,7 +103,7 @@
                                     </div>
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                     <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
-                                        <input type="text" ng-model="vm.supplier" class="form-control" ng-disabled="vm.disableSupplierField" ng-change="vm.updateSiteCode()" />
+                                        <input type="text" ng-model="vm.supplier" class="form-control" ng-disabled="vm.disableSupplierField" ng-change="vm.updateSiteCode()"  name="none" autocomplete="off"/>
                                         <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <br/>
                                     </div>
@@ -136,7 +136,7 @@
                                         <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required" ng-show="vm.appliesToSiPoNumber && !vm.siPoLock && vm.poValidate == 'V' && ((vm.releaseNum || vm.releaseNum == 0) && !vm.siPoLineLock)">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
+                                        <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase" name="none" autocomplete="off">
                                         <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <div ng-show="vm.invalidPO" class="alert alert-danger">
                                             <strong>{{vm.vari[0].ENTER_VALID_PO}}</strong>
@@ -158,7 +158,7 @@
                                         <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show="vm.reqPoLineSI && vm.appliesToSiNumber && !vm.siPoLineLock" class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" ng-model="vm.poLineNumber" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
+                                        <input type="text" ng-model="vm.poLineNumber" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock" name="none" autocomplete="off">
                                         <div ng-show="vm.invalidPOLine" class="alert alert-danger">
                                             <strong>{{vm.vari[0].ENTER_VALID_POLINE}}</strong>
                                         </div>
@@ -170,7 +170,7 @@
                                         <label>{{vm.vari[0].PART_NUMBER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" ng-model="vm.siPoPartNumber" class="form-control uppercase" disabled>
+                                        <input type="text" ng-model="vm.siPoPartNumber" class="form-control uppercase" disabled name="none" name="none" autocomplete="off">
                                         <br/>
                                     </div>
                                 </div>
@@ -179,7 +179,7 @@
                                         <label>{{vm.vari[0].PART_REVISION}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" ng-model="vm.siPoPartRevision" class="form-control uppercase" ng-disabled="!vm.editPartRev">
+                                        <input type="text" ng-model="vm.siPoPartRevision" class="form-control uppercase" ng-disabled="!vm.editPartRev" name="none" autocomplete="off">
                                         <br/>
                                     </div>
                                 </div>
@@ -218,7 +218,7 @@
                                         <label>{{vm.vari[0].MANUFACTURER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-disabled="vm.disManDropDown"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
+                                        <input type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-disabled="vm.disManDropDown" name="none" autocomplete="off"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                                         <div ng-show="vm.manufactureReq" class="alert alert-danger">
                                             <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>
                                         </div>
@@ -240,7 +240,7 @@
                                         <label>{{vm.vari[0].ASSIGNED_TO}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input type="text" ng-model="vm.internalContact" class="form-control" maxlength="8">
+                                        <input type="text" ng-model="vm.internalContact" class="form-control" maxlength="8" name="none" autocomplete="off">
                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.internalContact, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>

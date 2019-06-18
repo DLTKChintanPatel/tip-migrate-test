@@ -14,7 +14,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -22,7 +22,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.partRevision">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.partRevision" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
-                    <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.manufacturer" capitalize="true"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                    <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                 </div>
             </div>
         </div>
@@ -38,7 +38,7 @@
             <div class="col-md-4 col-sm-8">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -78,7 +78,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.reviewedBy" tolowercase="true">
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.reviewedBy" tolowercase="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -94,7 +94,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER_CODE}}">{{vm.vari[0].SUPPLIER_CODE}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode">
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -102,7 +102,7 @@
             <div class="col-md-5 col-sm-10">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" capitalize="true">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -126,7 +126,7 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" tolowercase="true">
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" tolowercase="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>

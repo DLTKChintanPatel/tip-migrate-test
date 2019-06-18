@@ -28,7 +28,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].SALUTATION}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.salutation" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='30' />
+                        ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>

@@ -5,7 +5,7 @@
                 <label class="control-label">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase"
                        ng-model="vm.domain.currentSelectedRecord.rptHeader" ng-disabled="!vm.domain.newRecord"
-                       ng-change="vm.dataModified()" capitalize="true">
+                       ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-md-1 col-lg-4">
@@ -21,7 +21,7 @@
             <div class="form-group">
                 <label class="control-label">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                       readonly>
+                       readonly name="none" name="none" autocomplete="off">
             </div>
         </div>
     </div>

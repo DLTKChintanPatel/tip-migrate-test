@@ -5,7 +5,7 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.query.critCode" capitalize="true"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.query.critCode" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -22,7 +22,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.query.partNumber">
+                        <input type="text" class="form-control" ng-model="vm.domain.query.partNumber" name="none" autocomplete="off">
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="partNumberMRUList">
@@ -36,7 +36,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.query.supplierNumber">
+                        <input type="text" class="form-control" ng-model="vm.domain.query.supplierNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openSupplierFind()" list="supplierMRUList" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="supplierMRUList">
@@ -50,7 +50,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.domain.query.siteCode" />
+                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.domain.query.siteCode"  name="none" autocomplete="off"/>
                         <datalist id="siteCodeMRUList">
                             <option ng-repeat="mruData in vm.siteCodeMRUValues" value="{{mruData}}"></option>
                         </datalist>
@@ -61,7 +61,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label style="width:170px;">{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.query.locationCode">
+                        <input type="text" class="form-control" ng-model="vm.domain.query.locationCode" name="none" autocomplete="off">
                             <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -72,7 +72,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.query.auditType">
+                        <input type="text" class="form-control" ng-model="vm.domain.query.auditType" name="none" autocomplete="off">
                             <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>

@@ -2,19 +2,19 @@
         <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.statusCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/>
+            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.statusCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.statusCodeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" autocomplete="off"/>
+            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.statusCodeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" autocomplete="off" name="none"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
@@ -104,16 +104,16 @@
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right"><label>{{vm.vari[0].REVISED_BY}}</label></div>
                     <div class="col-sm-4">
-                        <span> <input type="text" class="form-control" readonly ng-model="vm.record.whoModified"><span ng-click="vm.showInfoDrilldownFrom(vm.record.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.record.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
+                        <span> <input type="text" class="form-control" readonly ng-model="vm.record.whoModified" name="none" name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.record.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.record.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right"><label>{{vm.vari[0].DATE_REVISED}}</label></div>
-                    <div class="col-sm-6"><input type="text" class="form-control" ng-model="vm.record.dateModified" ng-change="vm.dataModified()" readonly/></div>
+                    <div class="col-sm-6"><input type="text" class="form-control" ng-model="vm.record.dateModified" ng-change="vm.dataModified()" readonly name="none" name="none" autocomplete="off"/></div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right"><label>{{vm.vari[0].REVISION}}</label></div>
-                    <div class="col-sm-3"><input type="text" class="form-control" ng-model="vm.record.revision" ng-change="vm.dataModified()" readonly/></div>
+                    <div class="col-sm-3"><input type="text" class="form-control" ng-model="vm.record.revision" ng-change="vm.dataModified()" readonly name="none" name="none" autocomplete="off"/></div>
                     <button class="btn btn-primary" title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail()">{{ vm.vari[0].AUDIT_TRAIL}}</i></button>
                 </div>
             </fieldset>

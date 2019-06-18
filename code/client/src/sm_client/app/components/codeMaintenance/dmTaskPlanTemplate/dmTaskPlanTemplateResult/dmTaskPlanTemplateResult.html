@@ -5,19 +5,19 @@
         </div>
         <div class="col-sm-6 col-md-3 col-lg-3">
             <input type="text" class="form-control" ng-model="vm.record.templateName" ng-disabled="!vm.domain.newRecord"
-                capitalize="true">
+                capitalize="true" name="none" autocomplete="off">
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly>
+            <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" name="none" autocomplete="off">
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
             <label>{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="text" class="form-control" ng-model="vm.record.dateModified" readonly>
+            <input type="text" class="form-control" ng-model="vm.record.dateModified" readonly name="none" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
@@ -26,7 +26,7 @@
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
             <input ng-change="vm.valueChanged()" type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()"
-                ng-model="vm.record.templateDesc">
+                ng-model="vm.record.templateDesc" name="none" autocomplete="off">
         </div>
         <div class="col-sm-6 col-md-4 col-lg-4">
             <div dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_DM}'

@@ -65,7 +65,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus name="qeInput" name="qeInput" autocomplete="off"/>
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
                         </datalist>
@@ -330,7 +330,7 @@
                         <label>{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
+                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" name="none" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
@@ -400,11 +400,11 @@
                         <form class="form-inline">
                                 <div class="form-group">
                                     <label>{{vm.vari[0].WORK_ORDER}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.ctWoNumber"/>
+                                    <input type="text" class="form-control" ng-model="vm.ctWoNumber" name="none" autocomplete="off"/>
                                 </div>
                                 <div class="form-group" style="margin-top:5px;">
                                     <label>{{vm.vari[0].STEP_ORDER}}  </label>
-                                    <input type="text" class="form-control" ng-model="vm.ctStepOrder"/>
+                                    <input type="text" class="form-control" ng-model="vm.ctStepOrder" name="none" autocomplete="off"/>
                                 </div>
                         </form>
                     </div>
@@ -412,11 +412,11 @@
                         <form class="form-inline">
                             <div class="form-group">
                                     <label>{{vm.vari[0].OPERATION_CODE}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.ctOperationCode"/>
+                                    <input type="text" class="form-control" ng-model="vm.ctOperationCode" name="none" autocomplete="off"/>
                             </div>
                             <div class="form-group" style="margin-top:5px;">
                                     <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.ctSubStepOrder"/>
+                                    <input type="text" class="form-control" ng-model="vm.ctSubStepOrder" name="none" autocomplete="off"/>
                             </div>
                         </form>
                     </div>
@@ -519,7 +519,7 @@
                         <div class="row">
                             <div class="col-sm-5 form-group has-feedback">
                                 <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
-                                <input type="text" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" class="form-control" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true"/>
+                                <input type="text" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" class="form-control" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off"/>
 			                    <span ng-click="!vm.recordIsViewOnly && vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div class="col-sm-2" style="margin-top:24px;"> 
@@ -566,7 +566,7 @@
                                         <div class="col-sm-6" style="padding-left: 0px">
                                             <input type="text" ng-model="element.ovenAutoclave"
                                                 class="form-control col-md-6"
-                                                ng-disabled="element.ovenAutoclaveNeeded != 'T'" />
+                                                ng-disabled="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
@@ -697,11 +697,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" ng-model="vm.partNumber" ng-readonly="true" capitalize="true">
+                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" ng-model="vm.partNumber" ng-readonly="true" capitalize="true" name="serialPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-6">
                         <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true">
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true" name="serialWorkOrder" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -735,7 +735,7 @@
                 </div>
                 <div class="row">
                     <div style="padding-top:10px">
-                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
 				<div class="red-color" ng-if="vm.hasDestroyedSerial">
@@ -910,7 +910,7 @@
                                 <label>{{ vm.vari[0].LOGIN_ID }}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" id="witnessLoginId" class="form-control" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()" >
+                                <input type="text" id="witnessLoginId" class="form-control" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()"  name="witnessLoginId" autocomplete="off">
                             </div>
                             <div class="col-sm-2">
                                 <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -1001,11 +1001,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" ng-model="vm.partNumber" ng-readonly="true" capitalize="true">
+                        <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" ng-model="vm.partNumber" ng-readonly="true" capitalize="true" name="witnessSerialPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-6">
                         <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true">
+                        <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true" name="witnessSerialWorkOrder" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -1039,7 +1039,7 @@
                 </div>
                 <div class="row">
                     <div style="padding-top:10px">
-                        <input id="witnessInputSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.witnessInputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                        <input id="witnessInputSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.witnessInputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="witnessInputSerial" autocomplete="off"/>
                     </div>
                 </div>
             </div>

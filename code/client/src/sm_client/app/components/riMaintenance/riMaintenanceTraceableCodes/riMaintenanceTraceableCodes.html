@@ -23,7 +23,7 @@
                         <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" id="snPattern" style="width: 200px;" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.riRecord.snPattern" ng-change="vm.valueChanged()"/>
+                        <input type="text" id="snPattern" style="width: 200px;" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.riRecord.snPattern" ng-change="vm.valueChanged()" name="snPattern" autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -84,7 +84,7 @@
                             <label>{{vm.vari[0].DATE_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultDateCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode"/>
+                            <input type="text" id="defaultDateCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode" name="defaultDateCode" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -92,7 +92,7 @@
                             <label>{{vm.vari[0].LOT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultLotCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode"/>
+                            <input type="text" id="defaultLotCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode" name="defaultLotCode" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -100,7 +100,7 @@
                             <label>{{vm.vari[0].HEAT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultHeatCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode"/>
+                            <input type="text" id="defaultHeatCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode" name="defaultHeatCode" autocomplete="off"/>
                         </div>
                     </div>
                 </div>

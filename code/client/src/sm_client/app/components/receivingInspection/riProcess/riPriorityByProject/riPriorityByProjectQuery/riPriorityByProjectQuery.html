@@ -5,7 +5,7 @@
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PROJECT}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="projectMRUList" ng-model="vm.domain.query.project" capitalize="true"/>
+                        <input type="text" class="form-control" list="projectMRUList" ng-model="vm.domain.query.project" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

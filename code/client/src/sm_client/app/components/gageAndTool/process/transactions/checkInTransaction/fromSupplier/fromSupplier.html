@@ -32,7 +32,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CERTIFICATION_NUMBER}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" id="certificateNumFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()" />
+                                    ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()"  name="certificateNumFromSupplier" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -51,7 +51,7 @@
                                 <label>{{vm.vari[0].SUPPLIER_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="supplierAuthDocFromSupplier" ng-model="vm.currentSelectedRecord.supplierAuthDoc"
-                                    ng-disabled="vm.fieldReadOnly()" />
+                                    ng-disabled="vm.fieldReadOnly()"  name="supplierAuthDocFromSupplier" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -90,7 +90,7 @@
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
-                                    id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" />
+                                    id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"  name="locationFromSupplier" autocomplete="off"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" 
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">

@@ -2,13 +2,13 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].FINDING_CODE}}</label>
-            <input id="findingCode" type="text" maxlength="20" class="form-control" ng-model="vm.record.findingCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/>
+            <input id="findingCode" type="text" maxlength="20" class="form-control" ng-model="vm.record.findingCode" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="findingCode" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input id="description" type="text" class="form-control" ng-model="vm.record.findingCodeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
+            <input id="description" type="text" class="form-control" ng-model="vm.record.findingCodeDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" name="description" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
@@ -26,7 +26,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
 </div>

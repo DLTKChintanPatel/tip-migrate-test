@@ -11,7 +11,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].CONNECTION_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.exportRequestData.connectionName"/>
+                <input type="text" class="form-control" ng-model="vm.exportRequestData.connectionName" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -30,7 +30,7 @@
             <div class="equal-margin has-feedback">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].FIELD_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.exportRequestData.fieldValue"/>
+                    <input type="text" class="form-control" ng-model="vm.exportRequestData.fieldValue" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@
             <div class="equal-margin has-feedback">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].STARTING_TABLE_NAME}}</label>
-                    <input type="text" class="form-control uppercase" ng-model="vm.exportRequestData.startingTableName"/>
+                    <input type="text" class="form-control uppercase" ng-model="vm.exportRequestData.startingTableName" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
             <div class="equal-margin has-feedback">
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].FILE_LOCATION}}</label>
-                    <input type="text" class="form-control" placeholder="C:\TipQa\csvFiles" ng-model="vm.exportRequestData.fileLocation"/>
+                    <input type="text" class="form-control" placeholder="C:\TipQa\csvFiles" ng-model="vm.exportRequestData.fileLocation" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>

@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                <input type="text" maxlength="5" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <input type="text" maxlength="5" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="location" autocomplete="off">
             </div>
         </div>
     </div>
@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc" ng-disabled="vm.domain.viewOnly">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc" ng-disabled="vm.domain.viewOnly" name="locationDesc" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                    <input type="text" maxlength="120" class="form-control" ng-model="vm.record.stockRoom" id="stockRoom">
+                    <input type="text" maxlength="120" class="form-control" ng-model="vm.record.stockRoom" id="stockRoom" name="stockRoom" autocomplete="off">
                 </div>
             </div>
         </div> -->
@@ -35,7 +35,7 @@
                     ng-change="vm.domain.recordIsEdited(); vm.stockRoomModified()" ng-disabled="vm.domain.viewOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" ng-model="vm.stockRoomObj.stockRoomDesc" readonly />
+                    <input type="text" class="form-control" ng-model="vm.stockRoomObj.stockRoomDesc" readonly  name="none" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -43,7 +43,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE }}">{{vm.vari[0].TOOL_TYPE }}</label>
-                    <input type="text" maxlength="120" class="form-control" ng-model="vm.record.gtype" id="gtype">
+                    <input type="text" maxlength="120" class="form-control" ng-model="vm.record.gtype" id="gtype" name="gtype" autocomplete="off">
                 </div>
             </div>
         </div> -->
@@ -57,7 +57,7 @@
                         ng-change="vm.domain.recordIsEdited(); vm.toolTypeModified()" ng-disabled="vm.domain.viewOnly"></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" ng-model="vm.toolTypeObj.gtypeDesc" readonly />
+                    <input type="text" class="form-control" ng-model="vm.toolTypeObj.gtypeDesc" readonly  name="none" name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
-                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()"><span ng-click="vm.openLoginIdFindForm('primary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('primary')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -83,7 +83,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.secondaryGtLocationContact"
-                                    tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly"><span ng-click="vm.openLoginIdFindForm('second')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly" name="secondaryGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('second')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -97,7 +97,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.alternateGtLocationContact"
-                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()"><span ng-click="vm.openLoginIdFindForm('alternate')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()" name="alternateGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('alternate')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
                                 <datalist id="partNumberMRUList">
@@ -112,13 +112,13 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly>
+                    <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly name="none" name="none" autocomplete="off">
                 </div>
             </div>
         </div>

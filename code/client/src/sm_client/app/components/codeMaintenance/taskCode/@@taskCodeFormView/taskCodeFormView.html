@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.deptNumber"  ng-disabled="!vm.domain.newRecord || vm.readOnly" maxlength="20"/>
+                <input type="text" class="form-control" ng-model="vm.record.deptNumber"  ng-disabled="!vm.domain.newRecord || vm.readOnly" maxlength="20" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -11,7 +11,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DEPARTMENT_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.record.deptCode" ng-change="vm.valueChanged()"  ng-disabled="vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit" maxlength="20"/>
+                <input type="text" class="form-control uppercase" ng-model="vm.record.deptCode" ng-change="vm.valueChanged()"  ng-disabled="vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit" maxlength="20" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -19,7 +19,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DEPARTMENT_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.deptName" ng-disabled="vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit" ng-change="vm.valueChanged()" maxlength="20"/>
+                <input type="text" class="form-control" ng-model="vm.record.deptName" ng-disabled="vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit" ng-change="vm.valueChanged()" maxlength="20" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true" maxlength="3"/>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled="true" maxlength="3" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
