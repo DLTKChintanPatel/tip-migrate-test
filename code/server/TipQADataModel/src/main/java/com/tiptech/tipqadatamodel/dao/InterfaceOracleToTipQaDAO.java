@@ -42,6 +42,7 @@ import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
@@ -658,9 +659,11 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
     public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+
+        this.getOracleEBSConnection();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "VENDOR");
             lastRan = hostDateObj.getDateModified();
@@ -690,25 +693,25 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
                     List<Object[]> hostVendor = query.list();
                     for (Object[] queryResult : hostVendor) {
+                        hostRecordDate = (Date)queryResult[2];
                         String vNumber = (String) queryResult[4];
                         String vType = (String) queryResult[6];
                         String vName = (String) queryResult[5];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Vendor record: " + vNumber);
-                        //hostRecordDateSets = (Date)queryResult[2];
                         StgVendor stgVendor = new StgVendor();
                         stgVendor.setTransType("A");
                         stgVendor.setrStatus("A");
                         stgVendor.setvNumber(vNumber);
                         stgVendor.setBusinessUnit(businessUnit);
-                        //  stgVendor.setHostLastImportDate(hostRecordDate);
                         stgVendor.setvName(vName);
                         stgVendor.setvType(vType);
+                        stgVendor.setSubtierType("P");
 
 
                         stgVendor.setHostLastModifiedDate(hostRecordDate);
                         stgVendor.setHostLastImportDate(dateUtils.getDateTime());
                         stgVendor.setHostMrpType(agentInfo.getMrpType());
-                        stgVendor.setHostOrganization((String) queryResult[0]);
+                        stgVendor.setHostOrganization( queryResult[0].toString());
 
 
                         response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo);
@@ -724,7 +727,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     session.close();
                 }
             }
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
 
             lastRan = null;
@@ -734,7 +737,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_VENDOR_SITES_V ");
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             hostRecordDate = null;
@@ -752,6 +755,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     currentDate = lastRan;
                     List<Object[]> hostVendorSites = query.list();
                     for (Object[] queryResult : hostVendorSites) {
+                        hostRecordDate = (Date) queryResult[2];
                         StgVendorSites vendorSites = new StgVendorSites();
                         vendorSites.setTransType("A");
                         vendorSites.setrStatus("A");
@@ -769,6 +773,11 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         vendorSites.setPhone((String) queryResult[16]);
                         vendorSites.setFax((String) queryResult[17]);
                         vendorSites.setWww((String) queryResult[18]);
+                        vendorSites.setUseForReports("F");
+
+                        vendorSites.setBusinessUnit(businessUnit);
+                        vendorSites.setTransType("A");
+                        vendorSites.setrStatus("A");
 
                         response = stgVendorDAO.saveVendorSites(vendorSites, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
@@ -785,6 +794,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+
         }
         return response;
     }
@@ -1263,12 +1273,21 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                                 subQuery.setParameter("attachmentUsageType", agentOptions.attachmentUsageType);
                             }
 
-                            List<Objects> queries = query.list();
-                            String headerText;
-                            String purchaseText;
-                            for(Objects QR : queries) {
-                                    //@TODO
+                            List<Object[]> queries = query.list();
+                            String headerText ="";
+                            String purchaseText = "";
+                            for(Object[] QR : queries) {
+                                String poLevel = (String) QR[5];
+                                if(poLevel.equals("PO_HEAD") || poLevel.equals("PO_HEADERS") || poLevel.equals("PO_VENDORS")) {
+                                    headerText = headerText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
+                                }
+                                else if(poLevel.equals("PO_LINES") || poLevel.equals("MTL_SYSTEM_ITEMS")) {
+                                    purchaseText = purchaseText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
+                                }
                             }
+                            //Clob text = clob.setString(1, headerText);
+
+                            //stgPoLineItem.setPurchaseHeaderText();
 
                         }
 
@@ -1378,7 +1397,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
                     for(Object[] queryResults : hostQualityClause) {
                         String clauseCode = (String) queryResults[10];
-                        String clauseDes =  (String)queryResults[22] + (String)queryResults[23];
+                        String clauseDes =  (String)queryResults[23] + (String)queryResults[22];
                         String transType = (String) queryResults[1];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line Item Clause record: " + clauseCode);
 

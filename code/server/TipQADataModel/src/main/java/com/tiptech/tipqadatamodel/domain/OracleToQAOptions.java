@@ -16,7 +16,7 @@ import java.util.List;
 public class OracleToQAOptions {
     
     //Public properties only; don't generate getter/setters
-    
+
     @JsonProperty("Project")
     public String project;
 

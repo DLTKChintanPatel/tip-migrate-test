@@ -748,11 +748,16 @@ public class InterfaceToTipQaDAO {
                     riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
                     riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
 
-                    copyProperties(stgPoLineItem, riPoLineItem, getNullPropertyNames(stgPoLineItem));
-                    Boolean saveResult = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
 
-                   stgPoLineItem.setrStatus(saveResult ? "C" : "E");
-                   stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo);
+
+                    copyProperties(stgPoLineItem, riPoLineItem, getNullPropertyNames(stgPoLineItem));
+                    copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
+
+                    Boolean saveResult = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
+                    stgPoLineItem.setrStatus(saveResult ? "C" : "E");
+                    stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo);
+
+
                 }
             }
 

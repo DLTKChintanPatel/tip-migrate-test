@@ -171,7 +171,7 @@ public class StgVendorDAO {
         stgVendor.setvNumber(stgVendor.validate("V_NUMBER", stgVendor.getvNumber(),30, true, logId, agentInfo, agentLog));
         stgVendor.setvName(stgVendor.validate("V_NAME",stgVendor.getvName(),80,false, logId, agentInfo, agentLog));
         stgVendor.setParentVNumber(stgVendor.validate("PARENT_V_NUMBER",stgVendor.getParentVNumber(),30,false,logId,agentInfo,agentLog));
-        stgVendor.setSubtierType(stgVendor.validate("SUBTIER_TYPE", stgVendor.getSubtierType(),1,true, logId, agentInfo, agentLog));
+        stgVendor.setSubtierType(stgVendor.validate("SUBTIER_TYPE", stgVendor.getSubtierType(),1,false, logId, agentInfo, agentLog));
         stgVendor.setvType(stgVendor.validate("V_TYPE", stgVendor.getvType(), 25, false, logId, agentInfo, agentLog));
         stgVendor.setrStatus(stgVendor.validate("R_STATUS", stgVendor.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgVendor.setBusinessUnit(stgVendor.validate("BUSINESS_UNIT", stgVendor.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
@@ -200,7 +200,7 @@ public class StgVendorDAO {
         stgVendorSites.setContact2(stgVendorSites.validate("CONTACT2", stgVendorSites.getContact2(), 80, false, logId, agentInfo, agentLog));
         stgVendorSites.setContact2Phone(stgVendorSites.validate("CONTACT2_PHONE", stgVendorSites.getContact2Phone(), 32, false, logId, agentInfo, agentLog));
         stgVendorSites.setContact2Email(stgVendorSites.validate("CONTACT2_EMAIL", stgVendorSites.getContact2Email(), 100, false, logId, agentInfo, agentLog));
-        stgVendorSites.setUseForReports(stgVendorSites.validate("USE_FOR_REPORTS", stgVendorSites.getUseForReports(), 1, true, logId, agentInfo, agentLog));
+        stgVendorSites.setUseForReports(stgVendorSites.validate("USE_FOR_REPORTS", stgVendorSites.getUseForReports(), 1, false, logId, agentInfo, agentLog));
         stgVendorSites.setrStatus(stgVendorSites.validate("R_STATUS", stgVendorSites.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgVendorSites.setAdd4(stgVendorSites.validate("ADD4", stgVendorSites.getAdd4(), 35, false, logId, agentInfo, agentLog));
         stgVendorSites.setAdd5(stgVendorSites.validate("ADD5", stgVendorSites.getAdd5(), 35, false, logId, agentInfo, agentLog));
