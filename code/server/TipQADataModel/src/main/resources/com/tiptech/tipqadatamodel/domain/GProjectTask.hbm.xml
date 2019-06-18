@@ -4,13 +4,13 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GProjectTask" optimistic-lock="version" table="G_PROJECT_TASK">
         <comment>G task table  for TIPQA Project Interface</comment>
-        <id name="gProjectTaskPk" type="long">
+        <id name="gProjectTaskPK" type="long">
           <column name="G_PROJECT_TASK_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">G_PROJECT_TASK_SEQ</param>
             </generator>
         </id>
-        <property name="businessUnit" type="string">
+<property name="businessUnit" type="string">
   <column name="BUSINESS_UNIT" length="3" not-null="true"/>
 </property>
 <property name="project" type="string">

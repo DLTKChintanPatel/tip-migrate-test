@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GProject" optimistic-lock="version" table="G_PROJECT">
         <comment>G table for TIPQA Project Interface</comment>
-        <id name="gProjectPk" type="long">
+        <id name="gProjectPK" type="long">
           <column name="G_PROJECT_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">G_PROJECT_SEQ</param>
