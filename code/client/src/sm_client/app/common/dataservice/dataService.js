@@ -1,4 +1,4 @@
-// LINT_TAG FE8ADF442154814C3DC145E8573290B0712DFEC7329B657B07DA39F2A52EF5A7
+// LINT_TAG 4517A20BBB6402550955EDD0936EEE12940FB6678C98B338DE57A36B15200C14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1051,6 +1051,13 @@ class DataService {
         }
         if (gridSetting.filterValue) {
             delete gridSetting.filterValue;
+        }
+        if (gridSetting.columns) {
+            for (var i = 0; i < gridSetting.columns.length; i++) {
+                if (gridSetting.columns[i].filterValue) {
+                    delete gridSetting.columns[i].filterValue;
+                }
+            }
         }
         var settings = JSON.stringify(gridSetting);
 
