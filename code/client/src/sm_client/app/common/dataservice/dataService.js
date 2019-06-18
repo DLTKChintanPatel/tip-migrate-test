@@ -1,4 +1,4 @@
-// LINT_TAG 4517A20BBB6402550955EDD0936EEE12940FB6678C98B338DE57A36B15200C14
+// LINT_TAG DA255A30DD666D02039E561F52D9096FDD125CEDAE65E415B5103E16BE740EBF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1028,48 +1028,58 @@ class DataService {
     getGridLayout(user, gridName, configName) {
         let d = $.Deferred();
         let state = {};
-        const params = {
-            "loginId":    user.getLoginId(),
-            "moduleId":   'WEB',
-            "screenName": gridName,
-            "configName": configName
-        };
+        if (gridName) {
+            const params = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName
+            };
 
-        this.doPut('getGridLayout', params, true).then(result => {
-            var data = result.data;
-            if (data && data.ldata) {
-                state = JSON.parse(data.ldata);
-            }
+            this.doPut('getGridLayout', params, true).then(result => {
+                var data = result.data;
+                if (data && data.ldata) {
+                    state = JSON.parse(data.ldata);
+                }
+                d.resolve(state);
+            });
+        } else {
             d.resolve(state);
-        });
+        }
         return d.promise();
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
-        if (gridSetting.selectedRowKeys) {
-            delete gridSetting.selectedRowKeys;
-        }
-        if (gridSetting.filterValue) {
-            delete gridSetting.filterValue;
-        }
-        if (gridSetting.columns) {
-            for (var i = 0; i < gridSetting.columns.length; i++) {
-                if (gridSetting.columns[i].filterValue) {
-                    delete gridSetting.columns[i].filterValue;
+        if (gridName) {
+            if (gridSetting.selectedRowKeys) {
+                delete gridSetting.selectedRowKeys;
+            }
+            if (gridSetting.filterValue) {
+                delete gridSetting.filterValue;
+            }
+            if (gridSetting.columns) {
+                for (var i = 0; i < gridSetting.columns.length; i++) {
+                    if (gridSetting.columns[i].filterValue) {
+                        delete gridSetting.columns[i].filterValue;
+                    }
                 }
             }
+            var settings = JSON.stringify(gridSetting);
+
+            const params = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName,
+                "ldata":      settings
+            };
+
+            return this.doPut('setGridLayout', params, true).then(result => result.data);
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve({});
+            });
         }
-        var settings = JSON.stringify(gridSetting);
-
-        const params = {
-            "loginId":    user.getLoginId(),
-            "moduleId":   'WEB',
-            "screenName": gridName,
-            "configName": configName,
-            "ldata":      settings
-        };
-
-        return this.doPut('setGridLayout', params, true).then(result => result.data);
     }
 
     // Splitter Settings Save Process Begins Here
