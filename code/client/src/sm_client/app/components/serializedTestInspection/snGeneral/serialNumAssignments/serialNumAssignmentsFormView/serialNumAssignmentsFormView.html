@@ -15,7 +15,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}">{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.serialnum" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" autocomplete="off"> 0">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.serialnum" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -23,7 +23,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.partNumber" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" autocomplete="off"> 0" ng-blur=""><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openPartNumberFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.partNumber" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0" ng-blur="" name="none" autocomplete="off"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openPartNumberFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -39,7 +39,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" autocomplete="off"> 0"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0" name="none" autocomplete="off"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
