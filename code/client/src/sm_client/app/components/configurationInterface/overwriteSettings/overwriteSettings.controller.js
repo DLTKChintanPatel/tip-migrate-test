@@ -1,4 +1,4 @@
-// LINT_TAG 6AEBBCCA7974D6DFD0D4361348EE80073CC5754E71EEDA539099C85AB7A1516C
+// LINT_TAG C7EF6865CE9678D0A3D6814C0C1CD686948D545FE4B2A4CEDEB851FF0290AD30
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -67,13 +67,13 @@ class overwriteSettingsController extends configurationInterface {
     }
 
     saveOverwriteSettings() {
-        let pkToSettingMap = {};
-        this.clonedOverwriteSettings.forEach(row => {
-            pkToSettingMap[row.gagentOverwriteSettingsPk] = row.overwriteSetting;
-        });
-        let paramList = this.overwriteSettings.filter(row => pkToSettingMap[row.gagentOverwriteSettingsPk] != row.overwriteSetting);
+        // let pkToSettingMap = {};
+        // this.clonedOverwriteSettings.forEach(row => {
+        //     pkToSettingMap[row.gagentOverwriteSettingsPk] = row.overwriteSetting;
+        // });
+        // let paramList = this.overwriteSettings.filter(row => pkToSettingMap[row.gagentOverwriteSettingsPk] != row.overwriteSetting);
         let params = {
-            "overwriteSettings": paramList,
+            "overwriteSettings": this.overwriteSettings,
             "interfaceType":     this.queryData.interfaceType,
             "agentType":         this.queryData.agentType,
             "businessUnit":      this.queryData.businessUnit

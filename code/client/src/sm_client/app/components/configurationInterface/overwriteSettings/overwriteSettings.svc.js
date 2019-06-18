@@ -1,4 +1,4 @@
-// LINT_TAG C0B2B4555D0D5A0B53C0BFB997896A1BCF3005A4DABB31BE136A44ED45A50BD1
+// LINT_TAG 7E192A1F685C609927E6CC541B4786E4AA5504D79776623AD3E959A6427703F1
 'use strict';
 
 class overwriteSettingsService {
@@ -28,7 +28,7 @@ class overwriteSettingsService {
                     "dataSource": [
                         { "id": 0, "name": lang.ALLOW },
                         { "id": 1, "name": lang.ALLOW_EXCEPT_NULLS },
-                        { "id": 2, "name": lang.DENY },
+                        { "id": 2, "name": lang.DO_NOT_ALLOW },
                     ],
                     "valueExpr":   "id",
                     "displayExpr": "name"
