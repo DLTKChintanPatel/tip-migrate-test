@@ -1,4 +1,4 @@
-// LINT_TAG 340DF0A505F5A0F518544FB356888F0AF8D0862D13D8945F1FBC0D9AB3CFA65B
+// LINT_TAG FBE7084E8089E5FF28D5B7D5C857794689A3F18FB167B2AC977964E0742E2F36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,7 +211,7 @@ public class SecurityGroupService {
         sfePwadmin.update(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
         srPwadmin.update(0, securityGroup, "F", "T", businessUnit);
         tmPwadmin.update(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
-        amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
+        amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F", "F");
         dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
 
