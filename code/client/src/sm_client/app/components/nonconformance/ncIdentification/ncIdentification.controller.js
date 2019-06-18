@@ -1,4 +1,4 @@
-// LINT_TAG 23D45EEABBCE9AA14C4C5E49323420BA13D455B0AF7BF23498D5B0141BBBF159
+// LINT_TAG D0D94EA624B314E973E865350B8AFB7792FBE3D679BD18B04F3A86A702FFAC0D
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -210,7 +210,7 @@ class NcIdentificationController extends NonconformanceController {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   this.userData.businessUnit,
                 "ncsn":           this.ncsn,
-                "isNcViewOnly":   true,
+                "isNcViewOnly":   false,
                 "securityGroups": this.userData.securityGroups,
             };
             this.ncIdentificationService.getNcRecord(request)
@@ -1277,7 +1277,7 @@ class NcIdentificationController extends NonconformanceController {
             "serialPattern":  this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial":   this.endSerialNum,
-            "quantity":       this.ncRecord.ncLotQty
+            "quantity":       0
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
