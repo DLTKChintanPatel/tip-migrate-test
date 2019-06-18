@@ -15,7 +15,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}">{{vm.vari[0].INTERNAL_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.serialnum" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" name="none" autocomplete="off"> 0">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.serialnum" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" autocomplete="off"> 0">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -23,7 +23,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.partNumber" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" name="none" autocomplete="off"> 0" ng-blur=""><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openPartNumberFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.partNumber" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" autocomplete="off"> 0" ng-blur=""><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openPartNumberFindFormModal() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -31,7 +31,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM}}">{{vm.vari[0].END_USE_PART_MODEL_NUM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.modelNumber" readonly name="none" name="none" autocomplete="off">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.modelNumber" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -39,7 +39,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" name="none" autocomplete="off"> 0"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk  name="none" autocomplete="off"> 0"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
@@ -99,7 +99,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STORED_ID}}">{{vm.vari[0].STORED_ID}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.storedId" readonly name="none" name="none" autocomplete="off">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.storedId" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -107,7 +107,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONCATENATED_ID}}">{{vm.vari[0].CONCATENATED_ID}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.concatenatedId" readonly name="none" name="none" autocomplete="off">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.concatenatedId" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -159,7 +159,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LAST_OPERATION}}" >{{vm.vari[0].LAST_OPERATION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.lastOperation" readonly name="none" name="none" autocomplete="off">
+                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.lastOperation" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -167,7 +167,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assetNumber" readonly name="none" name="none" autocomplete="off">
+                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assetNumber" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
