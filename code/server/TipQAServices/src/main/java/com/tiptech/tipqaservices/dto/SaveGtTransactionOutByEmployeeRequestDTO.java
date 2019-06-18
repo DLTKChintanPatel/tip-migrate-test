@@ -1,4 +1,4 @@
-// LINT_TAG 55EC049DA6D9AEA4891BB557B39B699A3D7C3505EC360120085E6EDD84CFA1BC
+// LINT_TAG 2B53402401873EA148478295AB671B47B834DCEB4FEB35289992D2D7451B402D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,19 +6,20 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class SaveGtTransactionOutByEmployeeRequestDTO {
+public class SaveGtTransactionOutByEmployeeRequestDTO extends BaseRequestDTO{
     private List<String> transactionToolList;
     private String gtType;
     private String stockRoom;
     private String employee;
     private List<String> warningAccepted;
-    private String businessUnit;
+//    private String businessUnit;
     private CheckOutByEmpScreenInfoObj employeeScreenInfo;
 
     public List<String> getTransactionToolList() {
@@ -61,13 +62,13 @@ public class SaveGtTransactionOutByEmployeeRequestDTO {
         this.warningAccepted = warningAccepted;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
+//    public String getBusinessUnit() {
+//        return businessUnit;
+//    }
+//
+//    public void setBusinessUnit(String businessUnit) {
+//        this.businessUnit = businessUnit;
+//    }
 
     public CheckOutByEmpScreenInfoObj getEmployeeScreenInfo() {
         return employeeScreenInfo;
