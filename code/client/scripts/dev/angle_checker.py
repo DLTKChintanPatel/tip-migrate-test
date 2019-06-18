@@ -38,7 +38,6 @@ def lintFiles(paths):
         singleQuoted = False
         commented = 0
         hasError = False
-        suppressError = False
         skipUntil = None
         lines = theFile.readlines()
         for line in lines:
@@ -73,9 +72,8 @@ def lintFiles(paths):
                                 angleCount -= 1
                                 if angleCount < 0:
                                     hasError = True
-            if hasError and not suppressError:
+            if hasError:
                 sys.stdout.write('%s: %d: %s\n' % (path, lineNo, line))
-                suppressError = True
         if not hasError:
             passPaths.append(path)
         else:
