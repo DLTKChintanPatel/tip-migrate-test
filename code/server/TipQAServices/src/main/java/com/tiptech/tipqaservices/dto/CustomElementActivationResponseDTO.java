@@ -1,4 +1,4 @@
-// LINT_TAG E3742E7D352DD58DCDFBB9A947EE80E37C3C7BF0FB6C64872A42527CC0C9FA1F
+// LINT_TAG 2E02CB0687C4548E27FBD276A5C50662CFEE62F88A604A4F14D129EC2678DA0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,5 +50,11 @@ public class CustomElementActivationResponseDTO extends  BaseDTO{
     public void setOperationRecord(GOperation operationRecord) {
         this.operationRecord = operationRecord;
     }
+
+    @Override
+    public String toString() {
+        return "CustomElementActivationResponseDTO{" + "success=" + success + ", customRecordDetail=" + customRecordDetail + ", operationUpdated=" + operationUpdated + ", operationRecord=" + operationRecord + '}';
+    }
+    
     
 }

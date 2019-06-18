@@ -1,4 +1,4 @@
-// LINT_TAG F4FF809E7B07EF9AC4C05AE7CC3BAF49D3228687E37EB9F3DEEEFDAA54EF2632
+// LINT_TAG 63023A9C324642E0C59A02081B41B16C09F6E22BD48B332419170826C6E9A46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -576,7 +576,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
     }
     
-    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) {
+    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) throws SQLException {
         if (request.isIsCreating() && !isNullorEmpty(ipSetup.getSubstPartRev())) {
             String dfltKeyValue = ipSetup.getSubstPartRev();
             if (isNullorEmpty(riCriteria.getPartRevision())) {
@@ -585,6 +585,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         else if (request.isIsCreating() && isNullorEmpty(ipSetup.getSubstPartRev()) && isNullorEmpty(riCriteria.getPartRevision())) {
             riCriteria.setPartRevision("N/A");
+        }
+        if(request.isIsCreating() && !"T".equals(ipSetup.getReqCritApproval())) {
+            riCriteria.setCritStatus("A");
+            riCriteria.setApprovedBy(request.getCritRecord().getWhoModified());
+            riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
         }
     }
     

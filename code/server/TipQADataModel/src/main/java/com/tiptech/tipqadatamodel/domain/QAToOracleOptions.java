@@ -1,4 +1,4 @@
-// LINT_TAG BBC1EBDE7A597F1B4E34FAFBDFBB34516CD4EF0E7F8C82418FD465B98735C2F3
+// LINT_TAG 640D9BBEF12DAC50E54C617F780B5068FBB543F71D406E96402D4872F359734F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
@@ -13,6 +14,7 @@ import java.util.List;
  *
  * @author mob
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class QAToOracleOptions {
     
     //Public properties only; don't generate getter/setters

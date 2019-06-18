@@ -1,4 +1,4 @@
-// LINT_TAG C69D9128048D4F127A8087089BEAEAE6DFCA8E1061F6ADB559FF8AA3DA433D94
+// LINT_TAG D84ABD987A1EE20483AA471C243E8CEEE9E633DAA4C15C9FFC256173A9CC345A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,5 +71,11 @@ public class QField extends DomainBase {
     public void setDbField(String dbField) {
         this.dbField = dbField;
     }
+
+    @Override
+    public String toString() {
+        return "QField{" + "id=" + id + ", displayKey=" + displayKey + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", dbField=" + dbField + '}';
+    }
+    
     
 }

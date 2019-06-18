@@ -1,4 +1,4 @@
-// LINT_TAG 514F6B637477203EE317FBA0FBA7D30072C28B0E666B3AABC0CED75B6FC2AC46
+// LINT_TAG 33D1635A0CF84B9238A0EEA4688CD969ADF6C0CEA3A5E510683C99FFC4BE1ADC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -440,7 +440,7 @@ public class AssetManagementService {
             asset.setStockRoomLocation(gtMaster.getLocation());
         }
         if (isNull(asset.getDueDate())) {
-            Date dueDate = calculateToolDueDate(asset, gtMaster, gtType);
+            Date dueDate = calculateToolDueDate(asset.getBusinessUnit(), gtMaster, gtType);
             asset.setDueDate(dueDate);
         }
         //CheckOut = Insert
@@ -504,19 +504,19 @@ public class AssetManagementService {
 
         if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
             gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
-            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster, gtType));
+            gtMaster.setEscCalibDate(getEscCalibDate(asset.getBusinessUnit(), gtMaster, gtType));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setDueDate(asset.getDueDate());
-            gtMaster.setEscTransDate(getEscTransectionDate(asset, gtMaster, gtType));
+            gtMaster.setEscTransDate(getEscTransectionDate(asset.getBusinessUnit(), gtMaster, gtType));
             gtMaster.setRecalcCalDue("F");
         } else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE) {
             gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
-            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster, gtType));
+            gtMaster.setEscCalibDate(getEscCalibDate(asset.getBusinessUnit(), gtMaster, gtType));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setRecalcCalDue("F");
         } else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
             gtMaster.setLocation(!isNullorEmpty(asset.getStockRoomLocation()) ? asset.getStockRoomLocation() : gtMaster.getLocation());
-            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster, gtType));
+            gtMaster.setEscCalibDate(getEscCalibDate(asset.getBusinessUnit(), gtMaster, gtType));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setLastActivityDate(currentDBDate);
             gtMaster.setToolCriticalityCode(!isNullorEmpty(asset.getToolCriticality()) ? asset.getToolCriticality() : gtMaster.getToolCriticalityCode());
@@ -525,7 +525,7 @@ public class AssetManagementService {
         toolDAO.saveGtMaster(gtMaster);
     }
 
-    private Date getEscCalibDate(AssetSaveRequestDTO asset, GtMaster gtMaster, GtType gtType) {
+    public Date getEscCalibDate(String businessUnit, GtMaster gtMaster, GtType gtType) {
         int escNotifyCalib = 0;
         Date escCalDate = null;
 
@@ -534,7 +534,7 @@ public class AssetManagementService {
             escNotifyCalib = (int)((escNotifyCalibObj != null) ? escNotifyCalibObj : 0);
         }
         if (!isNull(gtMaster.getCalDueDate())) {
-            escCalDate = nextDateInRange.getNextDateInRange(gtMaster.getCalDueDate(), escNotifyCalib, asset.getBusinessUnit());
+            escCalDate = nextDateInRange.getNextDateInRange(gtMaster.getCalDueDate(), escNotifyCalib, businessUnit);
             if (gtMaster.getCalDueDate().compareTo(escCalDate) == 0) {
                 escCalDate = dateUtils.addDay(escCalDate, escNotifyCalib);
             }
@@ -543,7 +543,7 @@ public class AssetManagementService {
         return escCalDate;
     }
     
-    private Date getEscTransectionDate(AssetSaveRequestDTO asset, GtMaster gtMaster, GtType gtType) {
+    public Date getEscTransectionDate(String businessUnit, GtMaster gtMaster, GtType gtType) {
         int escNotifyTran = 0;
         Date escNotifyTransDate = null;
 
@@ -551,7 +551,7 @@ public class AssetManagementService {
             Integer escNotifyTranObj = gtType.getEscNotifyTran();
             escNotifyTran = (int)((escNotifyTranObj != null)? escNotifyTranObj : 0);
         }
-        escNotifyTransDate = nextDateInRange.getNextDateInRange(gtMaster.getDueDate(), escNotifyTran, asset.getBusinessUnit());
+        escNotifyTransDate = nextDateInRange.getNextDateInRange(gtMaster.getDueDate(), escNotifyTran, businessUnit);
         if (gtMaster.getDueDate().compareTo(escNotifyTransDate) == 0) {
             escNotifyTransDate = dateUtils.addDay(escNotifyTransDate, escNotifyTran);
         }
@@ -559,7 +559,7 @@ public class AssetManagementService {
         return escNotifyTransDate;
     }
 
-    private Date calculateToolDueDate(AssetSaveRequestDTO asset, GtMaster gtMaster, GtType gtType) throws SQLException {
+    public Date calculateToolDueDate(String businessUnit, GtMaster gtMaster, GtType gtType) throws SQLException {
         if(gtMaster == null){}
         int defaultNumDays = 0;
         Date dueDate = null;
@@ -568,7 +568,7 @@ public class AssetManagementService {
             Long defaultNumDaysToReturn = gtType.getDfltNumDysCkO();
             defaultNumDays = (int)((defaultNumDaysToReturn != null)? defaultNumDaysToReturn : 0);
         }
-        dueDate = nextDateInRange.getNextDateInRange(currentDate, defaultNumDays, asset.getBusinessUnit());
+        dueDate = nextDateInRange.getNextDateInRange(currentDate, defaultNumDays, businessUnit);
         if (currentDate.compareTo(dueDate) == 0) {
             dueDate = dateUtils.addDay(dueDate, defaultNumDays);
         }

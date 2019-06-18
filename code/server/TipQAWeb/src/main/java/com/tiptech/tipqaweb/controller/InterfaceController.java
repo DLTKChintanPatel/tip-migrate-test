@@ -1,4 +1,4 @@
-// LINT_TAG 87658C1AEBBCB4CB25881A26217F72C08F855F709FAF4AA6F482E458B99681DD
+// LINT_TAG 5B9C8C28914E7C2D5C03914583510991C75A448A9D07B34F721F6A1319175C51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
@@ -216,6 +218,38 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new UpdateAgentStatusViewResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/getAgentOverwriteSettings", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(@RequestBody GetAgentOverwriteSettingsRequestDTO request) {
+        GetAgentOverwriteSettingsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getAgentOverwriteSettings(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAgentOverwriteSettingsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/saveAgentOverwriteSettings", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetAgentOverwriteSettingsResponseDTO saveAgentOverwriteSettings(@RequestBody GetAgentOverwriteSettingsResponseDTO request) {
+        GetAgentOverwriteSettingsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.saveAgentOverwriteSettings(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAgentOverwriteSettingsResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

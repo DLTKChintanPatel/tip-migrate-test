@@ -1,4 +1,4 @@
-// LINT_TAG D0EB455E1A27A3F7AB2317A093792AF5C6207B2A68022E3FB31255A7D27A5D16
+// LINT_TAG 9F57E6E66187EBE49448028F0F1FA0A8D9E24B5EF0D07C89279CBA83ACB8A803
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,5 +83,11 @@ public class QTypeFields extends DomainBase {
     public void setModalName ( String modalName ) {
         this.modalName = modalName;
     }
+
+    @Override
+    public String toString() {
+        return "QTypeFields{" + "qType=" + qType + ", qFieldId=" + qFieldId + ", qOrder=" + qOrder + ", groupingKey=" + groupingKey + ", qOpGroupName=" + qOpGroupName + ", mruName=" + mruName + ", modalName=" + modalName + '}';
+    }
+    
 
 }
