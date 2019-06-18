@@ -1,4 +1,4 @@
-// LINT_TAG 858154DE686F585FC3BE7369F50ADFCB11D3027F6E7B46FCE6B6525B433B6D00
+// LINT_TAG 63023A9C324642E0C59A02081B41B16C09F6E22BD48B332419170826C6E9A46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -576,7 +576,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
     }
     
-    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) {
+    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) throws SQLException {
         if (request.isIsCreating() && !isNullorEmpty(ipSetup.getSubstPartRev())) {
             String dfltKeyValue = ipSetup.getSubstPartRev();
             if (isNullorEmpty(riCriteria.getPartRevision())) {
