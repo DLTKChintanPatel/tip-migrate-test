@@ -1,4 +1,4 @@
-// LINT_TAG 5910BA05814A14920E1B0F5C55550CCC90330E2D71065D830DC0295581DE790E
+// LINT_TAG 8A8CBEC9B45316CA138DD9C85C5B620F4342B8651B659834A49B0253E26D044D
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -526,8 +526,9 @@ class RiSpecificCriteriaController extends ComponentController {
     checkIfInspectionTypesSelected () {
         $log.info( "checkIfInspectionTypesSelected" );
         let result = false;
-        if ("F" == this.critRecord.firstarticle && "F" == this.critRecord.lotByLot &&
-            "F" == this.critRecord.periodicInsp && "F" == this.critRecord.engineering  && "F" == this.critRecord.sourceInsp) {
+        if ("F" == this.domain.modifiedCritRecord.firstarticle && "F" == this.domain.modifiedCritRecord.lotByLot &&
+            "F" == this.domain.modifiedCritRecord.periodicInsp && "F" == this.domain.modifiedCritRecord.engineering  &&
+            "F" == this.domain.modifiedCritRecord.sourceInsp) {
             result = true;
         }
         return result;
