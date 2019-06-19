@@ -5,13 +5,13 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}">{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly>
+                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
                     <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)">{{vm.vari[0].CLEAR}}</button>
@@ -45,13 +45,13 @@
             <fieldset class="scheduler-border">
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-md-8 col-sm-12">
-                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.skillDesc" readonly>
+                    <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.skillDesc" readonly name="none" autocomplete="off">
                 </div>
             </fieldset>
         </div>
@@ -65,7 +65,7 @@
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}">{{vm.vari[0].DURATION_ONLY}}</label>
                             <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}">{{vm.vari[0].TRAINING_METHOD}}</label>
@@ -101,14 +101,14 @@
                         <div class="col-md-8 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_LOCATION}}">{{vm.vari[0].TRAINING_LOCATION}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.record.trainingLocation"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}">{{vm.vari[0].INSTRUCTOR_ID}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.record.instructorId"
-                                ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                             <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -122,12 +122,12 @@
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].START_TIME}}">{{vm.vari[0].START_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.startTime"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIN_ATTENDEES}}">{{vm.vari[0].MIN_ATTENDEES}}</label>
                             <input type="text" maxlength="5" class="form-control" ng-model="vm.record.minAttendees"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()"> 
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off"> 
                         </div>
                     </div>
                     <div class="row">
@@ -138,12 +138,12 @@
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_TIME}}">{{vm.vari[0].END_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.endTime"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MAX_ATTENDEES}}">{{vm.vari[0].MAX_ATTENDEES}}</label>
                             <input type="text" maxlength="5" class="form-control" ng-model="vm.record.maxAttendees"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                     </div>
 
@@ -179,7 +179,7 @@
                             <div class="col-md-3 col-sm-6">
                                 <div class="equal-margin">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}">{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-disabled ="vm.isScreenReadOnly()">
+                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -270,7 +270,7 @@
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.revision" readonly>
+                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -282,7 +282,7 @@
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                                <input type="text" maxlength="8" class="form-control" ng-model="vm.record.whoModified" readonly>
+                                <input type="text" maxlength="8" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                     </fieldset>

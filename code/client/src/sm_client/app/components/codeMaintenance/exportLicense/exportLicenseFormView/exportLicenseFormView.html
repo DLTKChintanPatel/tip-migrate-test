@@ -2,25 +2,25 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
+            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
@@ -59,14 +59,14 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly">
+            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly>
+                readonly name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
@@ -76,17 +76,17 @@
         <div class="equal-margin col-md-3 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.revision"
-                readonly>
+                readonly name="none" autocomplete="off">
         </div>
         <div class="equal-margin col-md-4 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
             <input type="text" class="form-control" ng-model="vm.dateModified"
-                readonly>
+                readonly name="none" autocomplete="off">
         </div>
         <div class="equal-margin col-md-3 col-sm-6 has-feedback">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
-                readonly>
+                readonly name="none" autocomplete="off">
             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
         </div>
     </div>
@@ -114,12 +114,12 @@
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vm.vari[0].REVISION}}</label>
                         <input type="text" class="form-control" ng-model="vm.currentSelecteAuditExportLicenseRecord.revision"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
                         <button class="btn" title="Beginning" ng-disabledd="!vm.allowPrev()" ng-click="vm.firstRecord()"><i

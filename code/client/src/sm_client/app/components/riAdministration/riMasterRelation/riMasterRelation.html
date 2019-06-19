@@ -7,7 +7,7 @@
                     <label >{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partNumberDisabled"><span ng-click="!vm.isRiMasterViewOnly() && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partNumberDisabled" name="none" autocomplete="off"><span ng-click="!vm.isRiMasterViewOnly() && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -15,7 +15,7 @@
                     <label >{{ vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.supplier" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled" ng-blur="(vm.domain.selectedListRow && vm.domain.selectedListRow.riMasterPk == 0) && vm.validateSupplierAndGetSiteCodes(true)"><span ng-click="!vm.isRiMasterViewOnly() && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.domain.selectedListRow.supplier" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled" ng-blur="(vm.domain.selectedListRow && vm.domain.selectedListRow.riMasterPk == 0) && vm.validateSupplierAndGetSiteCodes(true)" name="none" autocomplete="off"><span ng-click="!vm.isRiMasterViewOnly() && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -28,7 +28,7 @@
                     </select> 
                 </div>
                 <div class="col-md-8 col-sm-6" ng-show="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0">
-                    <input type="text" ng-model="vm.domain.selectedListRow.siteCode" class="form-control" ng-disabled="true">
+                    <input type="text" ng-model="vm.domain.selectedListRow.siteCode" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -36,7 +36,7 @@
                     <label >{{ vm.vari[0].PART_FAMILY}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partFamilyDisabled"><span ng-hide="vm.domain.partFamilyDisabled" ng-click="!vm.isRiMasterViewOnly() && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.partFamilyDisabled" name="none" autocomplete="off"><span ng-hide="vm.domain.partFamilyDisabled" ng-click="!vm.isRiMasterViewOnly() && vm.openPartFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -44,7 +44,7 @@
                     <label >{{ vm.vari[0].PART_CRITICALITY_CODE}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partCriticalityCode" class="form-control" ng-disabled="true">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partCriticalityCode" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -68,7 +68,7 @@
                     <label style="float:right">{{ vm.vari[0].MANUFACTURER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" ng-model="vm.domain.selectedListRow.manufacturer" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.manufacturerDisabled"><span ng-click="!vm.isRiMasterViewOnly() && vm.openManufacturerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.domain.selectedListRow.manufacturer" class="form-control" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.manufacturerDisabled" name="none" autocomplete="off"><span ng-click="!vm.isRiMasterViewOnly() && vm.openManufacturerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -76,7 +76,7 @@
                     <label style="float:right">{{ vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.partRevision" class="form-control" ng-disabled="true">
+                    <input type="text" ng-model="vm.domain.selectedListRow.partRevision" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -84,7 +84,7 @@
                     <label style="float:right">{{ vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true">
+                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
             </div>
             

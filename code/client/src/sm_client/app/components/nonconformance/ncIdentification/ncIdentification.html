@@ -2,14 +2,14 @@
     <div id="NCIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-8">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.disSerial" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.disTraceability" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.isStatusViewOnly || vm.disSerial" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.isStatusViewOnly || vm.disTraceability" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig || vm.ncRecord.ncRev != 'A' || !vm.canEditThisStatus || vm.assocWoCount > 1 || vm.assocaitedReceiversGridData.length > 1 " ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
                 <button class="btn btn-sm btn-primary" ng-click="vm.releaseHoldNc()"  ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (vm.ncIsOnHold )">{{vm.vari[0].RELEASE_HOLD}}</button>
                 <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)">{{vm.vari[0].HOLD_NC}}</button>
                 <label ng-attr-title="{{vm.vari[0].ON_HOLD}}">{{vm.vari[0].ON_HOLD}}</label> <input type="checkbox" class="sqm-checkbox" ng-model="vm.ncIsOnHold" ng-disabled="true" />
-                <label ng-attr-title="{{vm.vari[0].HELD_BY}}">{{vm.vari[0].HELD_BY}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.whoModified" ng-disabled="true" />
-                <label ng-attr-title="{{vm.vari[0].DATE_HELD}}">{{vm.vari[0].DATE_HELD}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.dateModified"  ng-disabled="true" />
+                <label ng-attr-title="{{vm.vari[0].HELD_BY}}">{{vm.vari[0].HELD_BY}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.whoModified" ng-disabled="true"  name="none" autocomplete="off"/>
+                <label ng-attr-title="{{vm.vari[0].DATE_HELD}}">{{vm.vari[0].DATE_HELD}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.dateModified"  ng-disabled="true"  name="none" autocomplete="off"/>
             </div>
             <div class="col-sm-4">
                 <div class="pull-right">
@@ -118,21 +118,21 @@
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.operationCode"
-                                    ng-disabled="true" />
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder"
-                                    ng-disabled="true" />
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class=" col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrderSub"
-                                    ng-disabled="true" />
+                                    ng-disabled="true"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -146,21 +146,21 @@
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input id="holdOperationCode" class="no-padding form-control input-sm uppercase" type="text"
-                                    ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly" />
+                                    ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="holdOperationCode" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder"
-                                    ng-disabled="vm.isWorkflowReadOnly" />
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub"
-                                    ng-disabled="vm.isWorkflowReadOnly" />
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -172,21 +172,21 @@
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input id="reworkOperationCode" class="no-padding form-control input-sm uppercase" type="text"
-                                    ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly" />
+                                    ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="reworkOperationCode" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder"
-                                    ng-disabled="vm.isWorkflowReadOnly" />
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub"
-                                    ng-disabled="vm.isWorkflowReadOnly" />
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -237,11 +237,11 @@
                     <div class="row" style="margin-top:10px; margin-left:0px">
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
-                            <input class="form-control" id="checkoutDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut">
+                            <input class="form-control" id="checkoutDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut" name="checkoutDate" autocomplete="off">
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
-                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedOutBy">
+                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedOutBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
                                     class="fa fa-ellipsis-v" /></span>
@@ -251,11 +251,11 @@
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_IN}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="text" ng-disabled="true"
-                                ng-model="vm.currentPhysAccountability.dateCheckedIn">
+                                ng-model="vm.currentPhysAccountability.dateCheckedIn" name="checkinDate" autocomplete="off">
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
-                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy">
+                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
                                     class="fa fa-ellipsis-v" /></span>
@@ -264,11 +264,11 @@
                     <div class="row" style="margin-top:10px; margin-left:0px">
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_RELEASED}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
-                            <input class="form-control" id="releasedDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased">
+                            <input class="form-control" id="releasedDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased" name="releasedDate" autocomplete="off">
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
-                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy">
+                            <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
                                     class="fa fa-ellipsis-v" /></span>
@@ -277,7 +277,7 @@
                     <div class="row" style="margin-top:10px; margin-left:0px">
                         <label class="col-sm-3 col-xs-12">{{vm.vari[0].LOCATION_CODE}}</label>
                         <div class=" col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.ncLocation">
+                            <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.ncLocation" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                 ng-click="vm.openLocationForm()"><i class="fa fa-ellipsis-v" /></span>
                         </div>
@@ -436,7 +436,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true">
+                        <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
                     </div>
@@ -444,7 +444,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true">
+                        <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
                     </div>
@@ -452,7 +452,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
-                        <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true">
+                        <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
                     </div>
@@ -512,7 +512,7 @@
                                 <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly>
+                                <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -520,13 +520,13 @@
                                 <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.ncRecord.ncLotQty">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.ncRecord.ncLotQty" name="none" autocomplete="off">
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -535,7 +535,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -544,7 +544,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -553,7 +553,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
@@ -609,15 +609,15 @@
                 <div class="row margin-betn-divs">
                     <div class="col-xs-12 col-md-4">
                         <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber">
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber" name="ncNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="ncPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" id="ncPartNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn">
+                        <input type="text" class="form-control" id="ncPartNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn" name="ncPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="assocRecNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input type="text" class="form-control" id="assocRecNum" ng-disabled="true" ng-value="vm.currentAssocReceiver.receiverNum">
+                        <input type="text" class="form-control" id="assocRecNum" ng-disabled="true" ng-value="vm.currentAssocReceiver.receiverNum" name="assocRecNum" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -801,7 +801,7 @@
                     <div style="padding-top:10px">
                         <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()"
                             style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm"
-                            type="text" />
+                            type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="red-color" ng-if="vm.hasDestroyedSerial">
@@ -874,15 +874,15 @@
                 <div class="row margin-betn-divs">
                     <div class="col-xs-12 col-md-4">
                         <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber">
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber" name="ncNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" id="partNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn">
+                        <input type="text" class="form-control" id="partNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn" name="partNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" id="workOrder" ng-disabled="true" ng-value="vm.currentAssocWo.workOrder">
+                        <input type="text" class="form-control" id="workOrder" ng-disabled="true" ng-value="vm.currentAssocWo.workOrder" name="workOrder" autocomplete="off">
                     </div>
                 </div>
 

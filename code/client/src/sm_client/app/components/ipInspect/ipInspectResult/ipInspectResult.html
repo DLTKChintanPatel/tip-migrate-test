@@ -410,15 +410,15 @@
                 <div class="row">
                     <div class="col-sm-6 form-group">
                         <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.serialNum" readonly>
+                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.serialNum" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-6 form-group">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.partNumber" readonly>
+                        <input type="text" class="form-control" ng-model="vm.ipResultTransRow.partNumber" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-6 form-group">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.inspectionData.ipRec.workOrder" readonly>
+                        <input type="text" class="form-control" ng-model="vm.inspectionData.ipRec.workOrder" readonly name="none" autocomplete="off">
                     </div>    
                 </div>
                 <div class="row">
@@ -622,7 +622,7 @@
                         <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev">
+                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -722,7 +722,7 @@
                         <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input id="faiSerialNumber" type="text" class="form-control" ng-model="vm.faiSerialNumber" maxlength="40">
+                        <input id="faiSerialNumber" type="text" class="form-control" ng-model="vm.faiSerialNumber" maxlength="40" name="faiSerialNumber" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -731,7 +731,7 @@
                         <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input type="text" class="form-control" ng-model="vm.faiSupplierCode" maxlength="30">
+                        <input type="text" class="form-control" ng-model="vm.faiSupplierCode" maxlength="30" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -740,7 +740,7 @@
                         <label>{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input type="text" class="form-control" ng-model="vm.faiPONumber" maxlength="20">
+                        <input type="text" class="form-control" ng-model="vm.faiPONumber" maxlength="20" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
@@ -749,7 +749,7 @@
                         <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                     </div>
                     <div class="col-sm-8"> 
-                        <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.faiPartialReason" maxlength="30">
+                        <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.faiPartialReason" maxlength="30" name="faiPartialReason" autocomplete="off">
                     </div>
                 </div>
                 <br/>

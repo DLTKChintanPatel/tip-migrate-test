@@ -18,7 +18,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber"><span ng-click="vm.openPartFindForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off"><span ng-click="vm.openPartFindForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -26,7 +26,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partRev">
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partRev" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -34,7 +34,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true"><span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -52,7 +52,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.manufacturer" capitalize="true"><span ng-click="vm.openManufacturerFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.manufacturer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openManufacturerFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -60,7 +60,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_FAMILY}}">{{vm.vari[0].PART_FAMILY}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partFamily" capitalize="true"><span ng-click="vm.openPartFamilyFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partFamily" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFamilyFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -76,7 +76,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partCriticalityCode"><span ng-click="vm.openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control " ng-model="vm.domain.queryObject.partCriticalityCode" name="none" autocomplete="off"><span ng-click="vm.openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -135,7 +135,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSkipLot">
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSkipLot" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -164,7 +164,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL}}">{{vm.vari[0].CURRENT_LEVEL}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevel">
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevel" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -172,7 +172,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PREVISOUS_LEVEL}}">{{vm.vari[0].PREVISOUS_LEVEL}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.previousLevel">
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.previousLevel" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -190,7 +190,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.revisedBy"><span ng-click="vm.openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.revisedBy" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -208,7 +208,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSampling">
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSampling" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -216,7 +216,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL_REVISION}}">{{vm.vari[0].CURRENT_LEVEL_REVISION}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision">
+                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

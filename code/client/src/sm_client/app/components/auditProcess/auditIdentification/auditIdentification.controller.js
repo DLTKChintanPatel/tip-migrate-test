@@ -1,4 +1,4 @@
-// LINT_TAG B681E3EFBB351C8BF1FF07475670FECEBFD0C29152663408EB7942C87014F0EE
+// LINT_TAG 119611D0830B1244353C1160D282B0DE024432BA705B51CBC77D2C9E60C34D86
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -330,11 +330,13 @@ class AuditIdentificationController extends AuditProcessController {
         this.updateFracasIdentifierList();
         this.populateSiteCodes();
         this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
+        this.updateIsAmSchedulingDisabled();
+    }
+
+    updateIsAmSchedulingDisabled () {
         this.isAmSchedulingDisabled = true;
-        if (!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384) {
-            if (this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
-                this.isAmSchedulingDisabled = false;
-            }
+        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
+            this.isAmSchedulingDisabled = false;
         }
     }
 
@@ -722,7 +724,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "elementType":             "date",
                 "displayLabelID":          "DATE_AUDIT_DUE",
                 "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
+                "isReadOnly":              this.setFieldReadOnlyStatus() || this.domain.getAmPwadmin().alwCreateSchedAudit != 'T',
                 "dataSourceName":          "auditIdentificationData.amRecord",
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "scheduledDate",
@@ -1047,9 +1049,7 @@ class AuditIdentificationController extends AuditProcessController {
                         self.bindDataToScreen(data);
                     } else {
                         self.bindDataToScreen(data);
-                        if (!self.domain.isAuditReadOnly) {
-                            self.isAmSchedulingDisabled = false;
-                        }
+                        self.updateIsAmSchedulingDisabled();
                     }
                 });
         } else if ((!auditParams.amsn || auditParams.amsn == 0) && auditParams.auditType) {

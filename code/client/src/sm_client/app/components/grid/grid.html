@@ -10,7 +10,7 @@
                         <div class="col-sm-12">
                             <div>
                                 <label ng-attr-title="{{vm.lang.SAVE_GRID_CONFIG_AS}}" class="wrap-lablel" style="width:95px">{{vm.lang.SAVE_GRID_CONFIG_AS}}:</label>
-                                <input type="text" class="form-control" ng-change="vm.selectedgridlayoutconfig.canEdit = 'true'" ng-model="vm.selectedgridlayoutconfig.configName"/> 
+                                <input type="text" class="form-control" ng-change="vm.selectedgridlayoutconfig.canEdit = 'true'" ng-model="vm.selectedgridlayoutconfig.configName" name="none" autocomplete="off"/> 
                             </div>
                             <div>
                                 <input type="checkbox" ng-model="vm.selectedgridlayoutconfig.isPublic" ng-disabled="(!vm.selectedgridlayoutconfig.canEdit && !vm.selectedgridlayoutconfig.hasSecGroups) || !vm.selectedgridlayoutconfig.canEdit || !vm.selectedgridlayoutconfig.hasSecGroups">

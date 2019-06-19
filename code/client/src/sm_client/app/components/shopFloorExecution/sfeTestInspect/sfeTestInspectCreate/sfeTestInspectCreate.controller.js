@@ -1,4 +1,4 @@
-// LINT_TAG 46F9979FD9B45C6E833E6804471406514D5F50108AE44ED23F60AE60B0230952
+// LINT_TAG D5EC76C8B814EB777A5D24F018ACBE26F7B676E7E4BDEDE439F123BD62254D23
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1098,7 +1098,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.disabledNCCreate = true;
             this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
         } else {
-            this.dataObject.defectQty = this.dataObject.inspQty;
+            this.dataObject.defectQty = 1;  //Defect qty will be 1 for each selected serial number
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
             this.disallowDefectFreeComments = false;
         }

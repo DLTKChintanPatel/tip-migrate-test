@@ -1,4 +1,4 @@
-// LINT_TAG 1675F7A9CD2A74DCAD7F628EFFDA4D65CBEBFA2469F19772EE0DBEE053EF1484
+// LINT_TAG 94239F0334702635BE724AE96C91A18785CAB3D0D6BF4EAD904780E2F216A5A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -100,7 +100,7 @@ class AuditProcessController extends ComponentController {
 
     canDeleteAudit() {
         let disableDelete = true;
-        if (!this.userData.restrictSupplier) {
+        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
             let selectedRow = this.domain.getSelectedListRow();
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
@@ -177,7 +177,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.userData.restrictSupplier) && this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
+        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;

@@ -1,4 +1,4 @@
-// LINT_TAG 46E0D881F8AC56430668E07542EA6B348681F844D9D7DF9EEA535B0FFEE5348F
+// LINT_TAG B72ED2A0B1670EF2525BFEE306E371BDA0ACF42B7116A056082270E09E79EF9B
 'use strict';
 import $log from 'hlog';
 
@@ -16,7 +16,6 @@ class NonconformanceDomain {
         this.isNcSerialized = false;
         this.highestLetter = '';
         this.isStateFromNcUIConfig = false;
-        
         this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
@@ -194,9 +193,9 @@ class NonconformanceDomain {
 
     isCreateCAEnabled () {
         return (
-            (this.getProcessEnabled() && 
-            this.caPwadmin && 
-            this.caPwadmin.allowDocumentCreation == 'T' && 
+            (this.getProcessEnabled() &&
+            this.caPwadmin &&
+            this.caPwadmin.allowDocumentCreation == 'T' &&
             this.ncData && this.ncData.ncTypeObject && this.ncData.ncTypeObject.usingCaTrace == 'T' &&
             this.ncData.nclines && this.ncData.nclines.length > 0) ? true : false);
     }
@@ -206,11 +205,14 @@ class NonconformanceDomain {
     }
 
     getReassignEnabled () {
-        return (this.reassignEnabled && !this.isNCOnHold());
+        return (!this.isNCOnHold() &&
+            this.getNcData() &&
+            this.getNcData().ncRecord &&
+            this.getNcData().ncRecord.ncStatus != 'CLS');
     }
 
     isNCOnHold() {
-        return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T')? true : false);
+        return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T') ? true : false);
     }
 
     setReassignEnabled ( reassignEnabled ) {

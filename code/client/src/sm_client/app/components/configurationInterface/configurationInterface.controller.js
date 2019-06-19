@@ -1,4 +1,4 @@
-// LINT_TAG B9558075005CC26BA59930303E54BFAFA98CB87107C9EAC219D048FE1B066B48
+// LINT_TAG B6747DE8946BB71795344B33934EA4374433D5C55798A6C3528C8D86720E10CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,6 +18,8 @@ class configurationInterfaceController extends ComponentController {
         if ($stateParams) {
             this.domain.originalGridDataFromInterface = $stateParams.listData;
         }
+
+        this.domain.runOnceEnabled = this.name == 'agentLog';
 
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -67,6 +69,10 @@ class configurationInterfaceController extends ComponentController {
 
     saveChanges() {
         this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
+    }
+
+    runOnce() {
+        this.Scope.$broadcast('RUN_ONCE_CONFIGURATION_INTERFACE');
     }
 
     cancelChanges() {

@@ -6,7 +6,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_TYPE}}">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
-                            <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.record.ncRptType" ng-disabled="vm.domain.newRecord != true" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                            <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.record.ncRptType" ng-disabled="vm.domain.newRecord != true" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -87,13 +87,13 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].HEADER}}</label>
-                                    <input type="text" maxlength="225" class="form-control" ng-model="vm.record.ncHeaderMessage" ng-change="vm.domain.recordIsEdited()">
+                                    <input type="text" maxlength="225" class="form-control" ng-model="vm.record.ncHeaderMessage" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].SUBJECT}}</label>
-                                    <input type="text" maxlength="225" class="form-control" ng-model="vm.record.ncHeaderSubject" ng-change="vm.domain.recordIsEdited()">
+                                    <input type="text" maxlength="225" class="form-control" ng-model="vm.record.ncHeaderSubject" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>

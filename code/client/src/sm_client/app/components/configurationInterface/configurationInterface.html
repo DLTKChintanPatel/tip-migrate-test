@@ -92,6 +92,12 @@
                                 {{vm.vari[0].MAINTENANCE}}
                             </a>
                         </li>
+                        <li id="overwritesettings" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="!vm.domain.hostOrganizationMapOpen">
+                            <a ng-attr-title="{{vm.vari[0].OVERWRITE_SETTINGS}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.overwritesettings"
+                                aria-controls="" role="tab">
+                                {{vm.vari[0].OVERWRITE_SETTINGS}}
+                            </a>
+                        </li>
                         <li id="hostmapping" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="vm.domain.hostOrganizationMapOpen">
                             <a ng-attr-title="{{vm.vari[0].HOST_MAPPING}}" class="inner_tab wrap-lablel" ui-sref="app.configurationinterface.hostmapping"
                                 aria-controls="" role="tab">
@@ -106,6 +112,9 @@
         <div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 text-right">
+                    <button class="btn btn-default"
+                        ng-show="vm.domain.runOnceEnabled"
+                        ng-click="vm.runOnce()">{{vm.vari[0].RUN_ONCE}}</button>
                     <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.saveChanges()">{{vm.vari[0].SAVE}}</button>
                     <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>
                 </div>

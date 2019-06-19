@@ -11,14 +11,14 @@
                             ng-change="vm.NcTypeModified(vm.queryData.ncType)" ng-disabled="vm.domain.screenIsViewOnly"></select>
                     </div>
                     <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly />
+                        <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly  name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.ncnumber" ng-disabled="vm.domain.screenIsViewOnly"><span
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.ncnumber" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span
                         ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>

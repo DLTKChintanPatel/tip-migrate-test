@@ -1,4 +1,4 @@
-// LINT_TAG 439233558367D8FA4A6DB050727C29B7633030A3CD872E0C3544A9CE4518EC1
+// LINT_TAG 12781CB67256410B8BEEA81A37F2263C7C872F5E245058BE6D1B813FE16D99EF
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1060,18 +1060,21 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         console.log( "saveCauseAttachments" );
         this.caLineItem.attachGrpCause = attachmentGrp;
         this.caLineItem.isCauseAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveCorrectiveActionAttachments ( attachmentGrp ) {
         console.log( "saveCorrectiveActionAttachments" );
         this.caLineItem.attachGrpCa = attachmentGrp;
         this.caLineItem.isCaAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     savePreventiveActionAttachments ( attachmentGrp ) {
         console.log( "savePreventiveActionAttachments" );
         this.caLineItem.attachGrpPa = attachmentGrp;
         this.caLineItem.isPaAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     setResetRcaDefined () {
@@ -1725,11 +1728,22 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                if (event) {
+                    //Warn user if leaving without saving
+                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();

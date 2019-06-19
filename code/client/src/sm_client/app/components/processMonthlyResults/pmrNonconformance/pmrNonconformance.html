@@ -19,7 +19,7 @@
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
             <div class="col-sm-7">
-                <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.ncRate.activeAbbr">
+                <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.ncRate.activeAbbr" name="activityItem" name="activityItem" autocomplete="off">
             </div>
             <div class="col-sm-12">
                     <div class="col-md-4 col-sm-12">
@@ -27,19 +27,19 @@
                     <div class="col-sm-10"><label>{{vm.vari[0].NONCONFORMANCE}}</label></div>
                         <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES_RATED}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="piecesRated" readonly ng-model="vm.domain.ncRate.ncPcsEval">
+                        <input type="text" size="4" class="form-control input-sm" id="piecesRated" readonly ng-model="vm.domain.ncRate.ncPcsEval" name="piecesRated" name="piecesRated" autocomplete="off">
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].LOTS_RATED}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="lotsRated" readonly ng-model="vm.domain.ncRate.ncLotsEval">
+                        <input type="text" size="4" class="form-control input-sm" id="lotsRated" readonly ng-model="vm.domain.ncRate.ncLotsEval" name="lotsRated" name="lotsRated" autocomplete="off">
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].TRUE_NC_RATING}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="trueNCRating" readonly ng-model="vm.domain.ncRate.trueRating">
+                        <input type="text" size="4" class="form-control input-sm" id="trueNCRating" readonly ng-model="vm.domain.ncRate.trueRating" name="trueNCRating" name="trueNCRating" autocomplete="off">
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="finalNCRating" readonly ng-model="vm.domain.ncRate.finalRating">
+                        <input type="text" size="4" class="form-control input-sm" id="finalNCRating" readonly ng-model="vm.domain.ncRate.finalRating" name="finalNCRating" name="finalNCRating" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
@@ -47,21 +47,21 @@
                     <div class="col-sm-7"><label>{{vm.vari[0].WEIGHT}}</label></div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="weightPieces" readonly ng-model="vm.domain.settings.ncWeightPieces">
+                        <input type="text" size="4" class="form-control input-sm" id="weightPieces" readonly ng-model="vm.domain.settings.ncWeightPieces" name="weightPieces" name="weightPieces" autocomplete="off">
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].LOTS}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="weightLots" readonly ng-model="vm.domain.settings.ncWeightLots">
+                        <input type="text" size="4" class="form-control input-sm" id="weightLots" readonly ng-model="vm.domain.settings.ncWeightLots" name="weightLots" name="weightLots" autocomplete="off">
                     </div>
 <!--
 rjw: Hide this for now, DPMO needs to be redesigned per Jim
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].DPMO_VALUE}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="dpmoValue" readonly ng-model="vm.domain.riQuality.dpmo">
+                        <input type="text" size="4" class="form-control input-sm" id="dpmoValue" readonly ng-model="vm.domain.riQuality.dpmo" name="dpmoValue" name="dpmoValue" autocomplete="off">
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].DPMO_YIELD_PERCENT}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="4" class="form-control input-sm" id="dpmoYeild" readonly ng-model="vm.domain.riQuality.defectPercent">
+                        <input type="text" size="4" class="form-control input-sm" id="dpmoYeild" readonly ng-model="vm.domain.riQuality.defectPercent" name="dpmoYeild" name="dpmoYeild" autocomplete="off">
                     </div>
 -->
                 </div>

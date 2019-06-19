@@ -5,20 +5,20 @@
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].CA_CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.caCategory"
-                    maxlength="5" capitalize="true" ng-change="vm.dataModified();">
+                    maxlength="5" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off">
             </div>
 
 
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.caCategoryDesc" ng-readonly="vm.screenIsViewOnly" maxlength="40"
-                    ng-change="vm.dataModified();">
+                    ng-change="vm.dataModified();" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly>
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>

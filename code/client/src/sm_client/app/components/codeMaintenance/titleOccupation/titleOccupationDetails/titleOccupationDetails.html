@@ -8,7 +8,7 @@
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || !vm.domain.isCreatingNewTitleOccupation || vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit "
                     capitalize="true"
-                >
+                 name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -18,7 +18,7 @@
                     ng-model="vm.titleOccupationRecord.personnelTitleDesc"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || vm.titleOccupationRecord.rstatus == 'I' ||  vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit"
-                >
+                 name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -36,7 +36,7 @@
                     ng-model="vm.titleOccupationRecord.businessUnit"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="true"
-                >
+                 name="none" autocomplete="off">
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 314FF4B7EB30B69D65F575F1C7BD92B5365C0CB657D6115A22FF4F3454E2749C
+// LINT_TAG F2AB46976BD6890F32B97447F51B50A2BD572D54C4445141B942B7D11940EBEE
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import options from './options/options';
 import schedule from './schedule/schedule';
 import maintainence from './maintainence/maintainence';
 import hostMapping from './hostMapping/hostMapping';
+import overwriteSettings from './overwriteSettings/overwriteSettings';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let configurationInterface = angular.module( 'app.configurationInterface', [
@@ -23,6 +24,7 @@ let configurationInterface = angular.module( 'app.configurationInterface', [
     schedule.name,
     maintainence.name,
     hostMapping.name,
+    overwriteSettings.name,
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

@@ -45,10 +45,10 @@
             </div>
 
             <!--             <div class="col-sm-3">
-                <label>{{vm.vari[0].REVISED_BY}}</label><input type="text" class="form-control" ng-model="vm.ncLineItem.loginid" readonly>
+                <label>{{vm.vari[0].REVISED_BY}}</label><input type="text" class="form-control" ng-model="vm.ncLineItem.loginid" readonly name="none" autocomplete="off">
             </div>
             <div class="col-sm-3">
-                <label>{{vm.vari[0].DATE_REVISED}}</label><input type="text" class="form-control" ng-model="vm.ncLineItem.ndate" readonly>
+                <label>{{vm.vari[0].DATE_REVISED}}</label><input type="text" class="form-control" ng-model="vm.ncLineItem.ndate" readonly name="none" autocomplete="off">
             </div> -->
         </div>
         <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
@@ -287,6 +287,27 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAllocateDeallocate()">{{vm.vari[0].SAVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Saving Confirmation-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.contWithoutSave()"
+                    ng-attr-title="{{vm.vari[0].YES}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div>
+                </button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div>
+                </button>
             </div>
         </div>
     </div>

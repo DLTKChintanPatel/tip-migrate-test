@@ -1,4 +1,4 @@
-// LINT_TAG AD139A57936CE817C9412BCD6A5058D4F1CF0CDA1B55D5C5B2A0B5CE642EB026
+// LINT_TAG A8A057FA857E4D98DF85EC019F2A5AB27E1CF72D1ADCB1D290B912DFCAD143F5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1292,11 +1292,22 @@ class CaFollowUpController extends CorrectiveActionController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                if (event) {
+                    //Warn user if leaving without saving
+                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();

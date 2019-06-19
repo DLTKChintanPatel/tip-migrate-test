@@ -8,10 +8,10 @@
                         <label>{{vm.vari[0].FORCE_THE_PROCESS_CODE_FIELD_ON_CA_PROCESS_DISCREPANCY_TAB_TO}}</label>
                     </div>
                     <div class="col-sm-3 has-feedback">
-                        <input type="text" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceProcessDis"><span ng-click="vm.openProcessCodeFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceProcessDis" name="none" autocomplete="off"><span ng-click="vm.openProcessCodeFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.forceProcessDiscription" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.forceProcessDiscription" readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>

@@ -22,7 +22,7 @@
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_DOCUMENT}}">{{vm.vari[0].SECONDARY_DOCUMENT}}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.filenameSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                                 <span ng-click="vm.downloadImage()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
                                     <i class="glyphicon glyphicon-info-sign"></i>
@@ -33,14 +33,14 @@
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_INSERTED}}">{{vm.vari[0].DATE_INSERTED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateCreateSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.whoModifiedSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                                 <span ng-click="vm.drilldownAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
                                     <i class="glyphicon glyphicon-info-sign"></i>
@@ -51,14 +51,14 @@
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateModifiedSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILES_DATE_MODIFIED}}">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateFileModifiedSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">

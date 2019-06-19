@@ -3,12 +3,12 @@
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly>    
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off">    
             </div>
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord" />
+                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord"  name="label" autocomplete="off"/>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
@@ -16,16 +16,16 @@
                 </div>  
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMinValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">    
                 </div>
                 <!-- Don't know what is the use of group name field-->
                 <!-- <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.groupName">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.groupName" name="none" autocomplete="off">    
                 </div> -->
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMaxValue" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.numMaxValue" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'input'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
@@ -33,15 +33,15 @@
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.defaultSelectedOption" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}({{vm.vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'dropdown'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <input type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id != 'timeControlled'">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number'">
@@ -118,7 +118,7 @@
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly>    
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off">    
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -168,7 +168,7 @@
                                 <div ng-show="vm.selectedElementType.id == 'timeControlled'">
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.minDuration">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.minDuration" class="form-control col-md-6" readonly/>
+                                            <input type="text" ng-model="vm.segmentRecord.minDuration" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].MINIMUM_DURATION}}</label>	
@@ -176,7 +176,7 @@
                                     </div>
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.maxDuration">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.maxDuration" class="form-control col-md-6" readonly/>
+                                            <input type="text" ng-model="vm.segmentRecord.maxDuration" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].MAXIMUM_DURATION}}</label>	
@@ -184,7 +184,7 @@
                                     </div>                     
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.oven">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" class="form-control col-md-6" readonly/>
+                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
@@ -200,7 +200,7 @@
                                                         <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
                                                             capitalize = "true"
                                                             class="form-control"
-                                                            ng-keydown="vm.keypressOnInvItemNumber($event)">
+                                                            ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                                         <span
                                                             ng-click="vm.openInventoryItemNumberFindForm()" 
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
@@ -290,7 +290,7 @@
                 <div class="col-sm-6">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                        <input type="text" class="form-control" id="spcUnits2" ng-model="vm.segmentRecord.units2" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                        <input type="text" class="form-control" id="spcUnits2" ng-model="vm.segmentRecord.units2" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" name="spcUnits2" autocomplete="off">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
@@ -300,7 +300,7 @@
                                     class="form-control" ng-options="method for method in vm.methods"></select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true" />
+                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                      </div>

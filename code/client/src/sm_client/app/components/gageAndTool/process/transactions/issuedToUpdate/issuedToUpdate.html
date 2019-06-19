@@ -10,29 +10,29 @@
                             <input id="loginId" type="text" min="0" class="form-control"
                                    ng-model="vm.domain.header.loginId"
                                    ng-blur="vm.getRequestEmployee()"
-                                   ng-change="vm.requestEmployeeChanged()"><span
+                                   ng-change="vm.requestEmployeeChanged()" name="loginId" autocomplete="off"><span
                             ng-click="vm.openLoginIdFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-3"><label class="wrap-lablel">&nbsp;</label>
                             <input type="text" class="form-control" ng-model="vm.domain.header.firstName"
-                                   disabled="disabled">
+                                   disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel">&nbsp;</label>
                             <input type="text" class="form-control" ng-model="vm.domain.header.lastName"
-                                   disabled="disabled">
+                                   disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel">&nbsp;</label>
                             <input type="text" class="form-control" ng-model="vm.domain.header.deptNum"
-                                   disabled="disabled">
+                                   disabled="disabled" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel">&nbsp;</label>
                             <input type="text" class="form-control" ng-model="vm.domain.header.workShift"
-                                   disabled="disabled">
+                                   disabled="disabled" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -40,7 +40,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             <div class="input-group">
                                 <div class="has-feedback">
-                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.toolNum">
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryData.toolNum" name="none" autocomplete="off">
                                     <span 
                                     ng-click="vm.openAssetNumberFindForm()" 
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -65,7 +65,7 @@
                                     <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.locationCode"
                                            
-                                           ><span
+                                            name="locationCodeIssuedToUpdateId" autocomplete="off"><span
                                     ng-click="vm.openLocationFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -73,7 +73,7 @@
                                 <div class="col-md-4">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.factoryCode"><span
+                                           ng-model="vm.domain.queryData.factoryCode" name="none" autocomplete="off"><span
                                     ng-click="vm.openFactoryFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -82,7 +82,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                                     <span class="required">*</span>
                                     <input id="workCenterIssuedToUpdateId" type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.workCenter"><span
+                                           ng-model="vm.domain.queryData.workCenter" name="workCenterIssuedToUpdateId" autocomplete="off"><span
                                     ng-click="vm.openWorkCenterFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -91,7 +91,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                                     <span ng-show="vm.domain.gtSetup.woValidate == 'V'" class="required">*</span>
                                     <input id="workOrderIssuedToUpdateId" type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.workOrder"><span
+                                           ng-model="vm.domain.queryData.workOrder" name="workOrderIssuedToUpdateId" autocomplete="off"><span
                                     ng-click="vm.openWorkOrderFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -99,7 +99,7 @@
                                 <div class="col-md-4">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
-                                           ng-model="vm.domain.queryData.programCode"><span
+                                           ng-model="vm.domain.queryData.programCode" name="none" autocomplete="off"><span
                                     ng-click="vm.openProgramCodeFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -112,7 +112,7 @@
                             <label class="wrap-lablel"
                                    ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
                             <input type="text" class="form-control" capitalize="true"
-                                   ng-model="vm.domain.queryData.custodian" readonly>
+                                   ng-model="vm.domain.queryData.custodian" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -161,7 +161,7 @@
                                 <label for="userId">{{vm.vari[0].USER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly />
+                                <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

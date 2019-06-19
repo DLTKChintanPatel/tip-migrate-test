@@ -11,7 +11,7 @@
                             <input type="text" id="dmTypeCode" capitalize="true"
                                 ng-disabled="(vm.domain.dmType.dmTypePk > 0)" class="form-control"
                                 ng-class="{'required-field': vm.element.drawRedBorder}"
-                                ng-model="vm.domain.dmType.dmTypeCode" />
+                                ng-model="vm.domain.dmType.dmTypeCode" name="dmTypeCode" autocomplete="off"/>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION
@@ -19,14 +19,14 @@
                             <input type="text" class="form-control" ng-model="vm.domain.dmType.typeDesc"
                                 ng-change="vm.domain.setEditedDMType('typeDesc', vm.domain.dmType.typeDesc);"
                                 ng-disabled="vm.isScreenReadOnly"
-                                ng-class="{'required-field': vm.element.drawRedBorder}" />
+                                ng-class="{'required-field': vm.element.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;"
                                 ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT
                                 }}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.dmType.businessUnit"
-                                ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}" />
+                                ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" style="width:160px;"
@@ -129,7 +129,7 @@
                             class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
                             ng-change="vm.domain.setEditedDMType('frequencyNumber', vm.domain.dmType.frequencyNumber);"
                             ng-disabled="vm.isScreenReadOnly || !vm.domain.dmType.frequencyType"
-                            ng-model="vm.domain.dmType.frequencyNumber" />
+                            ng-model="vm.domain.dmType.frequencyNumber"  name="frequencyNumber" autocomplete="off"/>
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
@@ -162,14 +162,14 @@
                         }}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.dmType.revisedBy"
                             ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}"
-                            readonly />
+                            readonly  name="none" autocomplete="off"/>
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION
                         }}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.dmType.revision"
                             ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}"
-                            readonly />
+                            readonly  name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -247,7 +247,7 @@
                                     <input type="text" class="form-control  has-feedback"
                                         ng-model="vm.domain.dmType.autoAssignDocOwner"
                                         ng-disabled="vm.domain.screenIsViewOnly"
-                                        ng-change="vm.domain.setEditedDMType('autoAssignDocOwner', vm.domain.dmType.autoAssignDocOwner);"><span
+                                        ng-change="vm.domain.setEditedDMType('autoAssignDocOwner', vm.domain.dmType.autoAssignDocOwner);" name="none" autocomplete="off"><span
                                         ng-click="vm.lookupAssignedTo()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                         class="form-control-feedback">

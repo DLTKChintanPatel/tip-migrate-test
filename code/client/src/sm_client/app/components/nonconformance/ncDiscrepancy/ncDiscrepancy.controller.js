@@ -1,4 +1,4 @@
-// LINT_TAG F343D44B9BFF539A638D2A346909739C4E093D3876FE300E1127E0E07D2AE507
+// LINT_TAG 5B1A0140AA79A975D22B986D38323F4D37574AB8F0A94558805FCE3627C83E2E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2155,11 +2155,13 @@ class ncDiscrepancyController extends NonconformanceController {
     saveDiscrepancyAttachments ( attachmentGrp ) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.ncLineItem.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveInvestigationAttachments ( attachmentGrp ) {
         this.ncLineItem.attachmentGrpInvestigation = attachmentGrp;
         this.ncLineItem.isInvestAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateDiscrepancyText () {
@@ -2517,7 +2519,10 @@ class ncDiscrepancyController extends NonconformanceController {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0) {
+                            if ( notUpdateViews ) {
+                                self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
+                            }
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
@@ -2749,12 +2754,35 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
-    cleanup ( eventType ) {
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
+            this.domain.isNcCreateInit = false;
+            this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+            this.$state.go(this.goingToStateWithoutSaving, {});
+        }
+    }
+
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
                 case "stateChange":
+                    if (event) {
+                        //warn user if data is not saved
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                            angular.element('#warnOnUnSavedData').modal('show');
+                            break;
+                        }
+                    }
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();

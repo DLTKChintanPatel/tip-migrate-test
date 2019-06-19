@@ -346,7 +346,7 @@
                 <div class="row form-inline">
                     <div class="col-sm-9">
                         <label for="">{{vm.vari[0].NC_LETTER}}</label>
-                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter">
+                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter" name="none" autocomplete="off">
                     </div>   
                     <div class="col-sm-3"> 
                         <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Cancel</button>
@@ -367,7 +367,7 @@
                         <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off">
                     </div>
                 </div>  
                 <br>
@@ -401,7 +401,7 @@
                         <select id="ncLetterSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncLetter.required}" ng-model="vm.ncLetter" ng-change="vm.updateNcLineFromSelect()"  ng-attr-title="{{vm.validations.ncLetter.tooltip}}"> 
                             <option ng-repeat="option in vm.ncLetters" value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;" name="none" autocomplete="off">
                     </div>
                 </div>  
                 <br>
@@ -413,7 +413,7 @@
                             <option value="I">{{vm.vari[0].INSPECTION_ONLY}}</option>
                             <option value="B">{{vm.vari[0].BOTH}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;" name="none" autocomplete="off">
                     </div>
                 </div> 
                 <br>
@@ -536,6 +536,27 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.createChildNc()">{{vm.vari[0].APPLY}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Saving Confirmation-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.contWithoutSave()"
+                    ng-attr-title="{{vm.vari[0].YES}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div>
+                </button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}">
+                    <div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div>
+                </button>
             </div>
         </div>
     </div>

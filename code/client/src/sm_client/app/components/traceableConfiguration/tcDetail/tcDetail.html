@@ -57,79 +57,79 @@
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
                         <label for="user_title">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DATE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].OPERATION}}</label> 
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
@@ -141,13 +141,13 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
@@ -159,7 +159,7 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -274,7 +274,7 @@
                     <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
                 <div>
-                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true"/>
+                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
@@ -355,7 +355,7 @@
 </div>
 
 <div class="modal" id="lowerAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 100px">>
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 100px">
         <div class="modal-content">
             <div class="modal-body">
                 <div class='row'>
@@ -468,7 +468,7 @@
                         <label>{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.userData.loginId" class="form-control" readonly>
+                        <input type="text" ng-model="vm.userData.loginId" class="form-control" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -536,7 +536,7 @@
 
 <!-- upper level audit modal -->
 <div class="modal" id="upperLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 0px">>
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 0px">
         <div class="modal-content">
             <div class="modal-body">
                 
@@ -547,13 +547,13 @@
                            <div class="col-md-6 col-sm-6 col-xs-6">    
                                 <div class="form-group">
                                     <label for="user_title" class="ng-binding">Serial Number</label>
-                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="">
+                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6">    
                                 <div class="form-group">
                                 <label for="user_title" class="ng-binding">Part Number</label>
-                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="">
+                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="" name="none" autocomplete="off">
                             </div>
                         </div>
                         </div>                
@@ -641,7 +641,7 @@
                                 <label>{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control required-field" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>     
                         <div class="row margin-btn-rows">
@@ -649,7 +649,7 @@
                                 <label>{{ vm.vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6">    
-                                <input class="form-control" ng-model="vm.newTcRecord.ulPartRevision" type="text">
+                                <input class="form-control" ng-model="vm.newTcRecord.ulPartRevision" type="text" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -657,7 +657,7 @@
                                 <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" ng-model="vm.newTcRecord.ulOperation" type="text" capitalize="true"> <span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" ng-model="vm.newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off"> <span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>  
                         <div class="row margin-btn-rows">
@@ -672,7 +672,7 @@
                                 <label>{{ vm.vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" ng-model="vm.newTcRecord.ulSerialNumber" ng-change="vm.newTcRecord.workOrder = ''" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" ng-model="vm.newTcRecord.ulSerialNumber" ng-change="vm.newTcRecord.workOrder = ''" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -683,7 +683,7 @@
                                     <label>{{ vm.vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-disabled="vm.userData.businessUnitObj.workOrderAsLotCode == 'T'" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]">
+                                    <input class="form-control" ng-disabled="vm.userData.businessUnitObj.workOrderAsLotCode == 'T'" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
                                     <label>{{ vm.vari[0].QUANTITY}}</label>
@@ -697,7 +697,7 @@
                                     <label>{{ vm.vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]">
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -705,7 +705,7 @@
                                     <label>{{ vm.vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]">
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -713,7 +713,7 @@
                                     <label>{{ vm.vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]">
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -721,7 +721,7 @@
                                     <label>{{ vm.vari[0].WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -729,7 +729,7 @@
                                     <label>{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <hr style="margin-bottom: 2px">
@@ -769,7 +769,7 @@
                         <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-4 col-xs-6">
-                        <input type="text" class="form-control" readonly ng-model="vm.ulPartRevFromServer">
+                        <input type="text" class="form-control" readonly ng-model="vm.ulPartRevFromServer" name="none" autocomplete="off">
                     </div>
                 </div>  
                 <div class="row margin-btn-rows"> 

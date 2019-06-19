@@ -1,4 +1,4 @@
-// LINT_TAG AFDC5C8594ADA7AB0FC029C8793C267A26826F026D7E73D677FFE53A39B30E31
+// LINT_TAG 6E5EBE8853B0D40B88818357D639333F90A1B505AD6E7902FA80086D3B480406
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -36,7 +36,7 @@ import './cavoid/cavoid';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
-import './auditscheduling/auditscheduling';
+// import './auditscheduling/auditscheduling';
 import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
@@ -196,7 +196,7 @@ export default angular.module('app.components', [
     'app.cataskplantemplate',
     'app.traceableelementtransactions',
     'app.auditprocess',
-    'app.auditscheduling',
+    // 'app.auditscheduling',
     'app.operationcode',
     'dashboard',
     'transfer',

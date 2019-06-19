@@ -1,4 +1,4 @@
-// LINT_TAG C41FFC6F0706E3ED550AD985B707FA575A5BC06CB07D36B47A720E390ED341BA
+// LINT_TAG 80078A8312B9890C66C2317F0F20D2DC25EF5EE3D812681E4E872A4A3BA9CA8B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -163,6 +163,8 @@ class DataSegmentDetailController extends DataSegmentController {
     loadData() {
         if (this.domain.currentSelectedDataSegment) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedDataSegment);
+            this.domain.elementType = this.segmentRecord.elementType;
+            this.domain.label = this.segmentRecord.label;
             this.selectedElementType = this.segmentTypeList.find(x => x.id === this.segmentRecord.elementType);
             //Convert String to JSON object
             if (this.segmentRecord.attributes) {
@@ -215,6 +217,8 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     initNew() {
+        this.domain.elementType = "";
+        this.domain.label = "";
         this.segmentRecord = {};
         this.segmentRecord.guiElementsPk = 0;
         this.segmentRecord.radioGroupOptions = "";
@@ -259,6 +263,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 } else {
                     if (data.success) {
                         this.domain.currentSelectedDataSegment = "";
+                        this.domain.elementType = "";
+                        this.domain.label = "";
                         if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
                             for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
                                 if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk) {
@@ -363,6 +369,8 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
                         this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                        this.domain.elementType = this.segmentRecord.elementType;
+                        this.domain.label = this.segmentRecord.label;
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                         this.newRecord = false;
                     }
@@ -506,7 +514,9 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
-                    if (this.newRecord) { 
+                    this.domain.elementType = params.elementType;
+                    this.domain.label = this.segmentRecord.label;
+                    if (this.newRecord) {
                         this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
                         this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );

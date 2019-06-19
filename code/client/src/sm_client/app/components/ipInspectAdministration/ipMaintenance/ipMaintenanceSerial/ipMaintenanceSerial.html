@@ -39,11 +39,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber">{{vm.vari[0].IPSN}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="ipNumber" ng-model="vm.domain.inspectDetails.ipRec.ipsn" ng-readonly="true">
+                        <input type="text" class="form-control " style="width: 250px" id="ipNumber" ng-model="vm.domain.inspectDetails.ipRec.ipsn" ng-readonly="true" name="ipNumber" autocomplete="off">
                     </div>
                     <!-- <div class="col-xs-6">
                         <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true">
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true" name="serialWorkOrder" autocomplete="off">
                     </div> -->
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -77,7 +77,7 @@
                 </div>
                 <div class="row">
                     <div style="padding-top:10px">
-                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                                 <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.partNumber" readonly>
+                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.partNumber" readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row form-group">
@@ -112,13 +112,13 @@
                                 <label ng-attr-title="{{vm.vari[0].LOT_QTY}}">{{vm.vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.lotQty">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.lotQty" name="none" autocomplete="off">
                             </div>
                             <div class="col-md-2 text-right">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-md-3">
-                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.numberOfSn">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.serialNumberParams.numberOfSn" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row form-group">
@@ -127,7 +127,7 @@
                             </div>
                             <div class="col-md-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.serialPattern"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row form-group">
@@ -136,7 +136,7 @@
                             </div>
                             <div class="col-md-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.startSerialNum"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row form-group">
@@ -145,7 +145,7 @@
                             </div>
                             <div class="col-md-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.endSerialNum"
-                                    capitalize="true">
+                                    capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div ng-show="vm.invalidSerialRange" class="alert alert-danger">

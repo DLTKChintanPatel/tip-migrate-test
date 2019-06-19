@@ -1,4 +1,4 @@
-// LINT_TAG F84FF2946D58377F2348691FDF3712AC4A188438F4215095C1DCFC9CFA81494C
+// LINT_TAG DFA24C4D58A3E8B0E424FD9740FCF411D7A60CA70CDD77E039B5A50C2E1DE4D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1028,41 +1028,59 @@ class DataService {
     getGridLayout(user, gridName, configName) {
         let d = $.Deferred();
         let state = {};
-        const params = {
-            "loginId":    user.getLoginId(),
-            "moduleId":   'WEB',
-            "screenName": gridName,
-            "configName": configName
-        };
+        if (gridName) {
+            const params = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName
+            };
 
-        this.doPut('getGridLayout', params, true).then(result => {
-            var data = result.data;
-            if (data && data.ldata) {
-                state = JSON.parse(data.ldata);
-            }
+            this.doPut('getGridLayout', params, true).then(result => {
+                var data = result.data;
+                if (data && data.ldata) {
+                    state = JSON.parse(data.ldata);
+                }
+                d.resolve(state);
+            });
+        } else {
             d.resolve(state);
-        });
+        }
         return d.promise();
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
-        if (gridSetting.selectedRowKeys) {
-            delete gridSetting.selectedRowKeys;
-        }
-        if (gridSetting.filterValue) {
-            delete gridSetting.filterValue;
-        }
-        var settings = JSON.stringify(gridSetting);
+        if (gridName) {
+            let gridSettingDeepCopy = angular.copy(gridSetting);
+            if (gridSettingDeepCopy.selectedRowKeys) {
+                delete gridSettingDeepCopy.selectedRowKeys;
+            }
+            if (gridSettingDeepCopy.filterValue) {
+                delete gridSettingDeepCopy.filterValue;
+            }
+            if (gridSettingDeepCopy.columns) {
+                for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
+                    if (gridSettingDeepCopy.columns[i].filterValue) {
+                        delete gridSettingDeepCopy.columns[i].filterValue;
+                    }
+                }
+            }
+            var settings = JSON.stringify(gridSettingDeepCopy);
 
-        const params = {
-            "loginId":    user.getLoginId(),
-            "moduleId":   'WEB',
-            "screenName": gridName,
-            "configName": configName,
-            "ldata":      settings
-        };
+            const params = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName,
+                "ldata":      settings
+            };
 
-        return this.doPut('setGridLayout', params, true).then(result => result.data);
+            return this.doPut('setGridLayout', params, true).then(result => result.data);
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve({});
+            });
+        }
     }
 
     // Splitter Settings Save Process Begins Here
@@ -7492,12 +7510,28 @@ class DataService {
         return this.doPut("interface/updateHostOrganizationForAgents", params);
     }
 
+    getAgentOverwriteSettings(params) {
+        return this.doPut("interface/getAgentOverwriteSettings", params);
+    }
+
+    saveAgentOverwriteSettings(params) {
+        return this.doPut("interface/saveAgentOverwriteSettings", params);
+    }
+
     uploadIpCriteria(params) {
         return this.doPut("ip/uploadIpCriteria", params);
     }
 
     uploadIpInspection(params) {
         return this.doPut("ip/uploadIpInspection", params);
+    }
+
+    runOnceAgentBackgroundProcessHostToStg(params) {
+        return this.doPut("interface/processAgent", params);
+    }
+
+    runOnceAgentBackgroundProcess(params) {
+        return this.doPut("interface/processAgentToTipQa", params);
     }
 
     static factory($q, $http, restService) {

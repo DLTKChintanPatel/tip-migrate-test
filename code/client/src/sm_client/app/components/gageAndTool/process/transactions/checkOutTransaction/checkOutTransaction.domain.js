@@ -1,4 +1,4 @@
-// LINT_TAG 27607C7358757E7232398A77E740664DE70F7C892E2DB4E3DDECA56E56875BD0
+// LINT_TAG 7C250BE1BDFF44CC9C9031903A045585432A456F9764FE0A1CAA527CB1B8DAAC
 'use strict';
 import $log from 'hlog';
 
@@ -39,7 +39,7 @@ class CheckOutTransactionDomain {
 
     dumpToLog () {
         $log.info( 'checkInTransactionDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CheckOutTransactionDomain();

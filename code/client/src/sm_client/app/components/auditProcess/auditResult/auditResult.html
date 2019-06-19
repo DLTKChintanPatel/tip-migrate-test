@@ -78,49 +78,49 @@
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
                                                             <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
                                                             <label>{{vm.vari[0].TOTAL_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_AVERAGE_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].PERCENT_OF_MAX_WEIGHTED_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.pcntMaxWeighted" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.pcntMaxWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].TOTAL_PASSED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].TOTAL_FAILED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control"/>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                             </div>
@@ -134,7 +134,7 @@
                                                 <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved == 'T'" ng-disabled="!vm.canMarkUnapproved();" ng-click="vm.markUnapproved()">{{vm.vari[0].MARK_AS_UNAPPROVED}}</button>
                                             </div>
                                             <div class="row">{{vm.vari[0].AUDIT_APPROVED}}&nbsp;<input type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.params.auditApproved"></div>
-                                            <div class="row">{{vm.vari[0].APPROVED_BY}}&nbsp;<input type="text" readonly ng-model="vm.params.whoApproved"></div>
+                                            <div class="row">{{vm.vari[0].APPROVED_BY}}&nbsp;<input type="text" readonly ng-model="vm.params.whoApproved" name="none" autocomplete="off"></div>
                                             <div class="row">{{vm.vari[0].DATE_APPROVED}}&nbsp;<input type="datetime" readonly ng-model="vm.params.dateApproved"></div>
                                         </fieldset>
                                     </div>

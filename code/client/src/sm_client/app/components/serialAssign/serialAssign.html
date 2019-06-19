@@ -72,7 +72,7 @@
             <div class="row white-bk">
                 <span>
                     <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
-                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;">
+                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;" name="reassignCnt" autocomplete="off">
                 </span>
                 <span class="pull-right">
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -136,25 +136,25 @@
                         <div>
                             <div class="row">
                                 <label>{{vm.vari[0].PART_NUMBER}}
-                                    <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly>
+                                    <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off">
                                 </label>
                             </div>
                             <div class="row">
                                 <label>{{vm.vari[0].LOT_QTY}}
-                                    <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly>
+                                    <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off">
                                 </label>
                                 <label>{{vm.vari[0].TOTAL_SNS}}
-                                    <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly>
+                                    <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off">
                                 </label>
                             </div>
                             <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern">
+                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern" name="ARM_SnPattern" autocomplete="off">
                             </label>
                             <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart">
+                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off">
                             </label>
                             <label>{{vm.vari[0].ENDING_SN}}
-                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd">
+                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off">
                             </label>
                         </div>
 
@@ -273,7 +273,7 @@
                         <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev">
+                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>

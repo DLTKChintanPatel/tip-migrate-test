@@ -129,10 +129,10 @@
                         <label>{{ vm.vari[0].TEST_SCORE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testScore" readonly>
+                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testScore" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.newTestScore">
+                        <input type="text" class="form-control" ng-model="vm.testModalRecord.newTestScore" name="none" autocomplete="off">
                     </div>
                 </div>                
                 <div class="row margin-btn-rows">
@@ -140,7 +140,7 @@
                         <label>{{ vm.vari[0].TEST_RESULT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly>                    
+                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly name="none" autocomplete="off">                    
                     </div>
                     <div class="col-md-4">
                         <select ng-model="vm.domain.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ></select>
@@ -151,7 +151,7 @@
                         <label>{{ vm.vari[0].DATE_TESTED}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly>
+                        <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
                         <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested">
@@ -179,7 +179,7 @@
                         <label >{{ vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true">
+                        <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -187,10 +187,10 @@
                         <label >{{ vm.vari[0].NAME}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true">
+                        <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true">
+                        <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

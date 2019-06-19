@@ -5,7 +5,7 @@
                      <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ORGANIZATION_CODE}}">{{vm.vari[0].ORGANIZATION_CODE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.OrganizationID">
+                    <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.OrganizationID" name="none" autocomplete="off">
                 </div> -->
             <div ng-if="vm.queryData.agentType == 'ItemMaster'">
                 <div class="row margin-btn-rows">
@@ -13,7 +13,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MASTER_ITEM_ORGANIZATION}}">{{vm.vari[0].MASTER_ITEM_ORGANIZATION}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.MasterItemOrganization">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.MasterItemOrganization" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>  
@@ -23,18 +23,18 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CATEGORY_SET}}">{{vm.vari[0].COMMODITY_CATEGORY_SET}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommCode">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.CommCode" name="none" autocomplete="off">
                     </div>
                 </div>
             </div> 
             <div ng-if="vm.queryData.agentType == 'Contract'">
                 <div class="row margin-btn-rows">       
-                    <div class="col-md-3" style="text-align:right; padding-top:8px">
+                    <!-- <div class="col-md-3" style="text-align:right; padding-top:8px">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT_CATEGORY_SET}}">{{vm.vari[0].PROJECT_CATEGORY_SET}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.Project">
-                    </div>
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.Project" name="none" autocomplete="off">
+                    </div> -->
                 </div>
             </div> 
             <div ng-if="vm.queryData.agentType == 'RepairOrder'"> 
@@ -43,7 +43,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_TYPES}}">{{vm.vari[0].REPAIR_TYPES}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.RepairTypes">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.RepairTypes" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -51,7 +51,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_ORDER_START_DATE}}">{{vm.vari[0].REPAIR_ORDER_START_DATE}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.RepairOrderStartDate">
+                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.RepairOrderStartDate" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>        
@@ -62,7 +62,7 @@
                             ng-attr-title="{{vm.vari[0].RECEIPT_START_DATE}}">{{vm.vari[0].RECEIPT_START_DATE}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.StartDate">
+                        <input type="text" class="form-control" ng-model="vm.interfaceAgentOptionsData.StartDate" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -70,7 +70,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}">{{vm.vari[0].SUBSTITUTE_VALUE_FOR_ITEM_NUMBER}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber">
+                        <input type="text" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber" name="none" autocomplete="off">
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">   
@@ -192,7 +192,7 @@
                                 gridcontainer="vm.gridAgentWipOperationContainer"
                                 gridconfig="vm.gridAgentWipOperationConfig"
                                 results="vm.interfaceAgentOptionsData.SNAssignTransTypeList"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridLogContainer]"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridAgentWipOperationContainer]"
                                 lang="vm.vari[0]"
                                 pagescope="vm">
                             </tipgrid>
@@ -210,7 +210,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_PHONE_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_PHONE_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSitePhoneType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSitePhoneType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -218,7 +218,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_FAX_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_FAX_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteFaxType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteFaxType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -226,7 +226,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_CONTACT_PHONE_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactPhoneType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactPhoneType" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -234,7 +234,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}">{{vm.vari[0].CUSTOMER_SITE_CONTACT_FAX_TYPE}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactFaxType">
+                                    <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-model="vm.interfaceAgentOptionsData.CustSiteContactFaxType" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </fieldset>
@@ -260,25 +260,25 @@
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].CATEGORIES}}">{{vm.vari[0].CATEGORIES}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentCategories" ng-disabled="vm.screenIsViewOnly">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentCategories" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
                                 </div>
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}">{{vm.vari[0].USAGE_TYPE_SEPARATE_WITH_SEMICOLON_STO}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentUsageType" ng-disabled="vm.screenIsViewOnly">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentUsageType" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].TITLE_FILTER}}">{{vm.vari[0].TITLE_FILTER}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentTitleFilter" ng-disabled="vm.screenIsViewOnly">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentTitleFilter" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
                                     <span class="help-block">{{vm.vari[0].EG_QUALITY}}</span>
                                 </div>
                                 <div class="col-md-6">
                                     <label ng-attr-title="{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}">{{vm.vari[0].ATTACHMENT_ORGANIZATION_SEPARATE_WITH_SEMICOLON_V5V7}}</label>
                                     <input type="text" ng-change="vm.valueChanged()" class="form-control"
-                                        ng-model="vm.interfaceAgentOptionsData.AttachmentOrganization" ng-disabled="vm.screenIsViewOnly">
+                                        ng-model="vm.interfaceAgentOptionsData.AttachmentOrganization" ng-disabled="vm.screenIsViewOnly" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </fieldset>

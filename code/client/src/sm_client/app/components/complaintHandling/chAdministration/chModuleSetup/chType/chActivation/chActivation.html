@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].CH_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="2" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.chType" capitalize="true">
+                        <input type="text" maxlength="2" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.chType" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -16,7 +16,7 @@
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-9">
-                        <input type="text" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeDesc">
+                        <input type="text" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -32,7 +32,7 @@
                         <label>{{vm.vari[0].ADMINISTRATOR}}</label>
                     </div>
                     <div class="col-sm-5 has-feedback">
-                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeAdmin" tolowercase="true"><span ng-click="vm.openPersonApprovalGroupModal('typeAdmin')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeAdmin" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupModal('typeAdmin')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -40,7 +40,7 @@
                         <label>{{vm.vari[0].REPORT_TITLE}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeSpecTitle">
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeSpecTitle" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>
@@ -110,10 +110,10 @@
                         <label>{{vm.vari[0].WC_ONLY}}</label>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWc" tolowercase="true"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWc" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWcCc" tolowercase="true"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWcCc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWcCc" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWcCc')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcValue"></div>
@@ -124,10 +124,10 @@
                         <label>{{vm.vari[0].WE}}</label>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWe" tolowercase="true"><span ng-click="vm.openPersonApprovalGroupModal('dfltApprGrpWe')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWe" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupModal('dfltApprGrpWe')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWeCc" tolowercase="true"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWeCc')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWeCc" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWeCc')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWeValue || !vm.domain.currentSelectedRecord.activateWeValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWeValue"></div>
@@ -138,10 +138,10 @@
                         <label>{{vm.vari[0].WCA_APP}}</label>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWca" tolowercase="true"><span ng-click="vm.openPersonApprovalGroupModal('dfltApprGrpWca')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWca" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupModal('dfltApprGrpWca')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWcaCc" tolowercase="true"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWcaCc')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWcaCc" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWcaCc')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue || !vm.domain.currentSelectedRecord.activateWcaValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWcaValue"></div>
@@ -160,10 +160,10 @@
                         <label>{{vm.vari[0].WCL_APP}}</label>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWcl" tolowercase="true"><span ng-click="vm.openPersonApprovalGroupModal('dfltApprGrpWcl')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWcl" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupModal('dfltApprGrpWcl')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
-                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWclCc" capitalize="false" tolowercase="true"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWclCc')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltApprGrpWclCc" capitalize="false" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('dfltApprGrpWclCc')" ng-hide="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || !vm.domain.currentSelectedRecord.activateWclValue" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.autoAssignAuthorWclValue"></div>
@@ -179,7 +179,7 @@
                         <label>{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="2" class="form-control" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.typeRev" readonly>
+                        <input type="text" maxlength="2" class="form-control" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -187,7 +187,7 @@
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="2" class="form-control" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.dateRevisedValue" readonly>
+                        <input type="text" maxlength="2" class="form-control" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.dateRevisedValue" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -195,7 +195,7 @@
                         <label>{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="2" class="form-control" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.whoModified" readonly>
+                        <input type="text" maxlength="2" class="form-control" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>

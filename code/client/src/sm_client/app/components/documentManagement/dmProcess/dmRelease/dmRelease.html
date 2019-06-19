@@ -14,7 +14,7 @@
             </div>
             <div class="col-sm-5">
                 <label>{{ vm.vari[0].DOCUMENT_REVISION}}</label>
-                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="" />
+                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled=""  name="docRev" autocomplete="off"/>
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
@@ -43,13 +43,13 @@
                     <div class="col-md-4">
                         <label for="dateReleased">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control open-assignTo input-sm" ng-model="vm.domain.dmData.dmRecord.whoModified"
-                            readonly><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            readonly name="none" autocomplete="off"><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateModified"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                 </fieldset>
             </div>
@@ -83,19 +83,19 @@
                     <div class="col-md-4">
                         <label for="verifiedBy">{{vm.vari[0].VERIFIED_BY}}</label>
                         <input type="text" class="form-control open-assignTo input-sm" ng-model="vm.domain.dmData.dmRecord.verifiedBy"
-                            readonly><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            readonly name="none" autocomplete="off"><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 
                     </div>
                     <div class="col-md-4">
                         <label for="dateVerified">{{vm.vari[0].DATE_VERIFIED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateVerified"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
                         <label for="dateReleased">{{vm.vari[0].DATE_LAST_RELEASED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateReleased"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
                         <label>

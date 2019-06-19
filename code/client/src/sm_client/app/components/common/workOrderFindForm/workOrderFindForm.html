@@ -33,49 +33,49 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.workOrder" list="woList" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.workOrder" list="woList"  name="none" autocomplete="off"/>
                                 <datalist id="woList">
                                     <option ng-repeat="woData in vm.woMRU" value="{{woData}}">
                                 </datalist>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.partNumber" list="pnList" />
+                                <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.partNumber" list="pnList"  name="none" autocomplete="off"/>
                                 <datalist id="pnList">
                                     <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
                                 </datalist>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PART_REVISION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.partRevision"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.serialnum" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.serialnum"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PROJECT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.project" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.project"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].CONTRACT}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.contract" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.contract"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PRIORITY}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.priority" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.priority"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER_TYPE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.workOrderType" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.workOrderType"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ACCT_CLASS_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.acctClassCode" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.acctClassCode"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -89,14 +89,14 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER_STATUS}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.workOrderStatus" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.workOrderStatus"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PLANNER}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control" ng-model="vm.findForm.planner" />
+                                    <input type="text" class="form-control" ng-model="vm.findForm.planner"  name="none" autocomplete="off"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownFormPlanner()">
                                         <i class="glyphicon glyphicon-info-sign" />
                                     </span>
@@ -104,11 +104,11 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].SUBJOB_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.subjobNum" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.subjobNum"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.customerId" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.customerId"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_SUPERVISOR}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control" ng-model="vm.findForm.workSupervisor" />
+                                    <input type="text" class="form-control" ng-model="vm.findForm.workSupervisor"  name="none" autocomplete="off"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownFormWorkSupervisor()">
                                         <i class="glyphicon glyphicon-info-sign" />
                                     </span>
@@ -133,7 +133,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTE_TEMPLATE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.templateRouteCodeUsed" />
+                                <input type="text" class="form-control" ng-model="vm.findForm.templateRouteCodeUsed"  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>

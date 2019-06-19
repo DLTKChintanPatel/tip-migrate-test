@@ -1,4 +1,4 @@
-// LINT_TAG D7F9258B712B23DA0BBFCF9DC487E6CD43D3C301DB10940C21048889A95D527C
+// LINT_TAG D2DA8BEEA510B30E91AC28C56B08DF459798E124E6B1A4EA6CC9E45C23219430
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,7 +75,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
-        this.setReassignButton();
+        // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
         this.splitLetterContainer = 'splitLetterContainer';
         let self = this;
@@ -137,10 +137,14 @@ class NonconformanceController extends ComponentController {
 
     setReassignButton() {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
-            this.Scope.name.indexOf('nclist') == -1 &&
-            this.domain.getSelectedListRow() &&
-            this.domain.getSelectedListRow().isNcViewOnly == false &&
-            this.domain.getSelectedListRow().ncStatus != 'CLS');
+            this.domain.getNcData() &&
+            this.domain.getNcData().ncRecord &&
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS');
+        // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+        //     this.Scope.name.indexOf('nclist') == -1 &&
+        //     this.domain.getSelectedListRow() &&
+        //     this.domain.getSelectedListRow().isNcViewOnly == false &&
+        //     this.domain.getSelectedListRow().ncStatus != 'CLS');
     }
 
     getPwadmin() {
@@ -555,7 +559,7 @@ class NonconformanceController extends ComponentController {
     setRecord(record, scope) {
         if (record) {
             this.domain.setSelectedListRow(record);
-            this.setReassignButton();
+            // this.setReassignButton();
 
             let request = {
                 "loginId":        this.userData.loginId,
@@ -1183,8 +1187,10 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreateInit = false;
         this.domain.isNcUpdating = false;
         this.domain.ncTypeModified = false;
-        if (this.domain.externalDomain) {
-            this.domain.externalDomain.refreshData = true;
+        if ( this.siState != 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate' ) { //Do not refresh data if coming from T/I
+            if (this.domain.externalDomain) {
+                this.domain.externalDomain.refreshData = true;
+            }
         }
     }
 

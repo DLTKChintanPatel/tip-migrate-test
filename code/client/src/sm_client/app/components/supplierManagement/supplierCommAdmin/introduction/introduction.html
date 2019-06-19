@@ -10,7 +10,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" readonly='true' ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showTodaysDate == 'F'" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}">
+                    <input type="text" size="60" readonly='true' ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showTodaysDate == 'F'" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}" name="todaysDate" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -22,7 +22,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showAttention == 'F'" class="form-control input-sm" id="attenLines" ng-model="vm.introductionService.commAdminData.attention" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showAttention == 'F'" class="form-control input-sm" id="attenLines" ng-model="vm.introductionService.commAdminData.attention" ng-change="vm.updateField()" name="attenLines" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -34,7 +34,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSubjectLine == 'F'" class="form-control input-sm" id="subjectLines" ng-model="vm.introductionService.commAdminData.subjectLine" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSubjectLine == 'F'" class="form-control input-sm" id="subjectLines" ng-model="vm.introductionService.commAdminData.subjectLine" ng-change="vm.updateField()" name="subjectLines" autocomplete="off">
                 </div>
             </div>
     
@@ -47,7 +47,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSalutation == 'F'" class="form-control input-sm" id="salutation" ng-model="vm.introductionService.commAdminData.salutation" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSalutation == 'F'" class="form-control input-sm" id="salutation" ng-model="vm.introductionService.commAdminData.salutation" ng-change="vm.updateField()" name="salutation" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -59,7 +59,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly ||vm.introductionService.commAdminData.showReportTitle == 'F'" class="form-control input-sm" id="reportTitle" ng-model="vm.introductionService.commAdminData.reportTitle" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly ||vm.introductionService.commAdminData.showReportTitle == 'F'" class="form-control input-sm" id="reportTitle" ng-model="vm.introductionService.commAdminData.reportTitle" ng-change="vm.updateField()" name="reportTitle" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -71,7 +71,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showRangeLbl == 'F'" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.introductionService.commAdminData.rangeLbl" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showRangeLbl == 'F'" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.introductionService.commAdminData.rangeLbl" ng-change="vm.updateField()" name="dateRangeLbl" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">

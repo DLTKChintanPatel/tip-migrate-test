@@ -11,7 +11,7 @@
                             ng-disabled="!vm.domain.newRecord" 
                             ng-model="vm.domain.currentSelectedRecord.auditTypeCode" 
                             ng-change="vm.dataChanged()"
-                        />
+                         name="auditType" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -20,7 +20,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" 
-                        />
+                         name="none"/>
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
@@ -38,7 +38,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.drawRedBorder}"
-                        />
+                         name="none" autocomplete="off"/>
                     </div>
                 </div>       
             </div>
@@ -56,7 +56,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}" 
                             readonly
-                        />                
+                         name="none" autocomplete="off"/>                
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
@@ -65,7 +65,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}" 
                             readonly
-                        />                
+                         name="none" autocomplete="off"/>                
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
@@ -74,7 +74,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}"
                             readonly
-                        />                
+                         name="none" autocomplete="off"/>                
                     </div>
                 </div>       
             </div>

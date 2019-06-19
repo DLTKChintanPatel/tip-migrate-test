@@ -28,7 +28,7 @@
                         </div>
                         <div class="col-md-10">
                             <label>{{vm.vari[0].TITLE}}</label>
-                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.reportTitle" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.reportTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
                         </div>
                         <div class="col-md-10">
                             <label>{{vm.vari[0].ATTENTION_LINE}}</label>
-                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.attention" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.attention" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
