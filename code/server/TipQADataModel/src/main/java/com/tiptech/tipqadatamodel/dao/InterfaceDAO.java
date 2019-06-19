@@ -1,4 +1,4 @@
-// LINT_TAG 2E2E402A7F1624E287E6E3E78AF43275FCB1B35916E84940ABEFF5CC360B9B53
+// LINT_TAG 276DB13C817DAC9E0A440B2C5702E11F1A0701E584532E7C558F0ACA31841D19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -438,6 +438,9 @@ public class InterfaceDAO {
             if(className != null) {
                 List<String> columns = utilDAO.getColumnsForEntity(className);
                 for(String column: columns) {
+                    if(ignoreColumnForOverwriteSettings(column)) {
+                        continue;
+                    }
                     GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
                     newRecord.setAgent(interfaceType);
                     newRecord.setAgentObject(agentType);
@@ -522,6 +525,20 @@ public class InterfaceDAO {
             default:
                 return null;
         }
+    }
+    
+    public Boolean ignoreColumnForOverwriteSettings(String columnName) {
+        List<String> ignoredColumns = new ArrayList<>();
+        ignoredColumns.add("BUSINESS_UNIT");
+        ignoredColumns.add("R_STATUS");
+        ignoredColumns.add("TRANS_TYPE");
+        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+        ignoredColumns.add("HOST_MRP_TYPE");
+        ignoredColumns.add("HOST_ORGANIZATION");
+        ignoredColumns.add("ERROR_CODE");
+        ignoredColumns.add("ERROR_MSG");
+        return ignoredColumns.contains(columnName);
     }
 
 }
