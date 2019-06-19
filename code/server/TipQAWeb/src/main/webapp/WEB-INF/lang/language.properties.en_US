@@ -8060,4 +8060,6 @@ ALLOW = Allow
 ALLOW_EXCEPT_NULLS = Allow Except Nulls
 NONE_OF_INSPECTION_TYPES_SELECTED = None of the Inspection Types (First Article, Standard Lot By Lot, Periodic, Engineering, or Source Inspection) have been selected. Do you wish to continue ?
 ALLOW_USER_TO_CREATE_AND_SCHEDULE_AUDITS = Allow User to Create and Schedule Audits
-PLEASE_ENTER_DATE_OF_EXPECTED_RETURN = Please enter a Date of Expected Return
+PLEASE_ENTER_DATE_OF_EXPECTED_RETURN = Please enter a Date of Expected Return 
+DO_NOT_ALLOW = Do Not Allow
+RUN_ONCE = Run Once

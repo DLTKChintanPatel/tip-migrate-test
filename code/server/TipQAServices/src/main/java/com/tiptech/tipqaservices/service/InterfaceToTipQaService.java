@@ -1,4 +1,4 @@
-// LINT_TAG 139C4FE6EC15BD58BF8A185BCF3CB22A4B12F2959F4498088E9F96E09CA9D922
+// LINT_TAG 4FFEE1B426F1385A02AA4C94C6E92A73FF87B0E5F2BC4827B36DD4FAE7BD3C80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_LEVEL;
+import java.io.IOException;
+import java.sql.SQLException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,65 +22,77 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 /**
- *
  * @author mob
  * From INT_* to TIPQA base tables
  */
 @Service(value = "InterfaceToTipQaService")
 @Scope("singleton")
 public class InterfaceToTipQaService extends BaseBackgroundService {
-    
+
+    final static Logger logger = LogManager.getLogger(InterfaceToTipQaService.class);
+    @Autowired
+    InterfaceDAO interfaceDAO;
     @Autowired
     private AgentLog agentLog;
-
     @Autowired
     private InterfaceToTipQaDAO interfaceToTipQaDAO;
 
-    @Autowired
-    InterfaceDAO interfaceDAO;
-    
-    
-    final static Logger logger = LogManager.getLogger(InterfaceToTipQaService.class);
-    
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        
+
         Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(), 
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType());
-        
-        
+
+
         if (!("Active".equals(agentInfo.getAgentStatus()))) {
             response = processAgent(request, agentInfo);
         }
 
         return response;
     }
-    
+
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
-        
+
         Boolean response = false;
-        
+
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-            case 
-                CONTRACT:
-                //response = processAgentContract(businessUnit, agentInfo);
+            case PROJECT:
+                response = processAgentProject(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-            
+            case CUSTOMER:
+                response = processAgentCustomer(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case ITEM_MASTER:
+                response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
+		        break;
+            case VENDOR:
+                response = processAgentVendor(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case WORK_ORDER:
+                response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case ASL:
+                response = processAgentASL(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case PO_LINE:
+                response = processAgentPoLine(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+
             //and so on...add the rest....
-                
+
             default:
                 logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
                 break;
         }
-        
+
         return response;
     }
-    
+
     private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
-        
+
         Boolean response = false;
         long logId = 0L;
         try {
@@ -86,15 +100,145 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface staging to TipQa");
             response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa");
-        }    
-        catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
-        
+
+        return response;
+    }
+private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentItemMaster(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
+
+    private Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        try {
+            /** @TODO put the messages in language file */
+            long logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentWorkOrder(businessUnit, agentInfo, logId);
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface staging to TipQa");
+        }    
+        catch (Exception e) {
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
+    private boolean processAgentASL(
+            String businessUnit,
+            AgentInfoDTO agentInfo
+    ) throws SQLException, IOException {
+        long logId = 0L;
+        try {
+            // @TODO put the messages in language file
+            logId = agentLog.pushAgentLogHeader(
+                    agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Started ASL interface staging to TipQA"
+            );
+            interfaceToTipQaDAO.processAgentASL(businessUnit, agentInfo, logId);
+
+            agentLog.pushAgentLogDetail(
+                    logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Completed ASL interface staging to TipQA");
+
+            return true;
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    String.format("InterfaceToTipQaService.processAgentASL Exception: %s", e.getMessage()));
+            logger.error(e.getMessage());
+            return false;
+        }
+    }
+
+    private Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentVendor(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentVendor Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+
+    }
+
+    private Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentProject(businessUnit, agentInfo, logId);
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentProject Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
         return response;
     }
     
-    
+    private Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Customer staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentCustomer(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentCustomer Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
+    private Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po Line staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentPoLine(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po Line staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentPoLine Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+
 }

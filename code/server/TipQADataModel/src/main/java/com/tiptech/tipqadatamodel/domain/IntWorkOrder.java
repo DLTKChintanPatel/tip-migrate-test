@@ -1,4 +1,4 @@
-// LINT_TAG 2EAB57000CB08E72A327422FC08E239A6100A0A4B1F822B06158874FC36ED485
+// LINT_TAG BCE5205CCEE330AA4778FB82EFCA6919A645416A7D0A147BB938C5550905E106
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -41,6 +41,9 @@ public class IntWorkOrder  extends DomainBase {
      private Clob errorMsg;
      private String workOrderStatus;
      private String warehouse;
+     private Date hostLastImportDate;
+     private String hostMrpType;
+     private String hostOrganization;
 
     public IntWorkOrder() {
     }
@@ -283,9 +286,27 @@ public class IntWorkOrder  extends DomainBase {
         this.warehouse = warehouse;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
 
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
-
-

@@ -37,5 +37,5 @@ public class RiPoLineShipmentDAO {
        List<RiPoLineShipment> siShipments = cr.list();
        return siShipments;
     }
-    
+
 }
