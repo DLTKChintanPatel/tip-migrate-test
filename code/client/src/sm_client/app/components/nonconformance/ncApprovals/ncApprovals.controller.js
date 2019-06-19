@@ -1,4 +1,4 @@
-// LINT_TAG E9D8CBEB55F48CDEEDA8D4D53328882F56333D446AF3A28D554C83702A6F4C0E
+// LINT_TAG BEC21FE3717B2FB4703C5B6815E6494BF682295506A7F78D8336B4B832C05F0F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -375,12 +375,14 @@ class NcApprovalsController extends NonconformanceController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = getGridInstance( this.loginIdContainer );
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                this.setData( e.component.getSelectedRowsData( 0 )[0] );
-            } else {
-                this.setData( e.component.getSelectedRowsData( 0 ) );
+            if ( dataGrid ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                }
             }
         };
         gridConfig.paging = {
