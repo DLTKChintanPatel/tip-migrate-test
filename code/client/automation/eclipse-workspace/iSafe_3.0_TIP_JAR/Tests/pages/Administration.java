@@ -8127,4 +8127,28 @@ public String ClickOnFindFormFirstRow(String headerName) {
 }
 
 
+public void clickonMenuItemAccessDropdownOption2(String headerName,String itemType, String dropdownValue) {
+	String actualResult = null;
+	try {
+		List<WebElement> tableRows = getTableRows(menuItemAccesstable_List, tableRow);
+		if (!tableRows.isEmpty() && !(itemType=="Main Menu")) {
+			actualResult = "Dropdown Value#xpah=//div[@role='option']//div[text()='" + dropdownValue + "']";
+			waitTime(1);
+			if (isElementDisplayed(actualResult)) {
+				clickOn(actualResult);
+				testStepPassed(dropdownValue + " dropdown option is clicked");
+			} else {
+				testStepFailed("The field is already contains some data");
+			}
+		} else {
+			testStepFailed("Row is not present in grid containing table");
+		}
+	} catch (Exception e) {
+		testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+		e.printStackTrace();
+	}
+
+}
+
+
 }

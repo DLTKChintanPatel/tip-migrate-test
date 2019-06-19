@@ -83,6 +83,27 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		accessControl.verifyPartNumberColumnHeaderisPresent(revisedBy, upperPartNumberRelationGridId,upperPartNumberHeaderName);
 		accessControl.verifyPartNumberColumnHeaderisPresent(revisedBy, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
 
+		// WR-V-35484-0430.08
+		testStepInfo("WR-V-35484-0430.08");
+		administration.isInsertMultipleButtonPresentinGridHeader(tabPanel);
+
+		// WR-V-35484-0430.09
+		testStepInfo("WR-V-35484-0430.09");
+		clickOnButton("Insert Multiple");
+		accessControl.verifyTheFindPartNumber(partNumberFindForm);
+		clickOnConfigurationButton("Cancel", "partNumberQuery");
+
+		// WR-V-35484-0430.24 & WR-V-35484-0430.25
+		testStepInfo("WR-V-35484-0430.24 & WR-V-35484-0430.25");
+		clickOnConfigurationButton("New", "elPn");
+		clickOnButton("Query");
+		String upperPartNumber = accessControl.clickOnFindFormFirstRow("Find Part Number");
+		//administration.clickOnExistingRow("Part Number", "TESTING18", "partNumberListGridContainer");
+		clickOnConfigurationButton("Ok","partNumberQuery");
+		accessControl.verifyTheEditPartNumberRelation("Save");
+		accessControl.verifyTheEditPartNumberRelation("Cancel");
+		clickOnConfigurationButton("Save", "pageContent");
+
 
 		/*	// WR-V-35484-0430.10
 		clickOnButton("Query");

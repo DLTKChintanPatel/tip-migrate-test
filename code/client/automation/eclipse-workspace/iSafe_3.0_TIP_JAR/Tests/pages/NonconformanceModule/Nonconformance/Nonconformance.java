@@ -37,6 +37,7 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String addbutton = "NC add button #xpath=//button[@class='btn ng-scope' and @title='New']/i";
 	private static final String PopOkbutton = "Selecting ok button #xpath=//div[@id='NcTypeSelect']//h5[text()='Please Select an NC Type']/parent::div/../div[@class='modal-footer']//button[text()='Ok']";
 	private static final String quantitylot = "Entering the quantity #xpath=//input[@id='ncLotQty']";
+	private static final String nonconfor_qty="Entering the non conformance quqntity #xpath=//input[@id='ncQtyNc']";
 	private static final String NC_save = "Save button #xpath=//div[@id='ncPageContainer']//div[@class='pull-right']//button[@title='Save']";
 	private static final String Nc_confirmation_save = "Saving #xpath=//div[@id='tracebility']//button[@title='Save']";
 	private static final String dis_process = "Id of #xpath=//select[@id='processCode']";
@@ -85,6 +86,7 @@ public class Nonconformance extends ApplicationKeywords {
 	private static final String plusIconin_discrepancytab="Plus Icon above Letter Textbox in discrepancy tab#xpath=//div[@class='col-sm-4']//button//span[@class='glyphicon glyphicon-plus']";
 	private static final String LetterTxt_discrepancytab="Letter Textbox in discrepancy tab#xpath=//input[@id='ncLetter']";
 	private static final String Reference_designatr_txt="Reference Designator field#xpath=//input[@id='referenceDesignator']";
+	private static final String serial_number="serialnumber xpath#=//input[@id='dispPnSn']";
 	private static final String Component_part_information="Subassy/component part information#xpath=//div[@id='panel1']//div//h4//a[text()='Subassy/Component Part Information']";
 	private static final String Process_btn = "Process button#xpath=//button[text()='Process']";
 	private static final String taskplan_checkbox = "details taskpaln checkbox#xpath=//button[@id='detailTaskPlanReq']";
@@ -1325,6 +1327,20 @@ public class Nonconformance extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
+	
+	public void enterNonConformance_QTY(String nonconfqty) {
+		try {
+			if (isElementPresent(nonconfor_qty)) {
+				typeIn(nonconfor_qty, nonconfqty);
+				testStepPassed("Succesfully entered nonconformance qty ");
+			} else {
+				testStepFailed("Failed to  enter nnonconformancfqty ");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
 
 	public void enterDrawingNumber(String Drawingnum) {
 		try {
@@ -1517,8 +1533,26 @@ public class Nonconformance extends ApplicationKeywords {
 	
 	public void ChangeStatus() {
 		try {
-			// validate_Status( Statustitle);
+			 //validate_Status( Statustitle);
 			if (isElementDisplayed(Process_btn)) {
+				clickOn(Process_btn);
+			} else {
+				testStepFailed("Failed to click on proces button");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to select defect code");
+		}
+
+	}
+	
+	public void ChangeStatusToWCA(String Statustitle) {
+		try {
+			String statusValue = "Status value#xpath=//h4[@class='header-contents']//div[text()='" + Statustitle + "']";
+			String Status = getAttributeValue(statusValue, "value");
+			testStepInfo(Status);
+			 //validate_Status( Statustitle);
+			if (isElementDisplayed(Process_btn) && Statustitle.equalsIgnoreCase(Status)) {
 				clickOn(Process_btn);
 			} else {
 				testStepFailed("Failed to click on proces button");
@@ -2903,6 +2937,7 @@ public void filterrevert (String filtername,String username, String password,Str
 		else {
 			testStepFailed("Failed to select process code");
 		}
+		
 		if(isElementDisplayed(Reference_designatr_txt)) {
 			testStepPassed("Reference designator is displayed");
 
@@ -5440,4 +5475,120 @@ public void relaseNumber() {
         			e.printStackTrace();
         		}
         	}
+            
+            
+            public void verifyIdentificationDataNotEdit(String Statustitle, String lotqty,String nonconfqty ) {
+        		try {
+        			String statusValue = "Status value#xpath=//h4[@class='header-contents']//div[text()='" + Statustitle + "']";
+        			String Status = getAttributeValue(statusValue, "value");
+        			testStepInfo(Status);
+        			 //validate_Status( Statustitle);
+        			if (isElementDisplayed(nonconfor_qty) &&isElementDisplayed(quantitylot) && Statustitle.equalsIgnoreCase(Status)) {
+        				typeIn(quantitylot, lotqty);
+        				typeIn(nonconfor_qty, nonconfqty);
+        				testStepPassed("Lotqty and Conformance qty fields are allowed to enter the data ");
+        				
+        			} else {
+        				testStepFailed("Lotqty and Conformance qty fields are allowed to enter the data");
+        			}
+        		} catch (Exception e) {
+        			e.printStackTrace();
+        			testStepFailed("Failed to select defect code");
+        		}
+
+        	}
+            
+            
+            public void verifyDescrepencyDataNotEdit(String Statustitle, String defectcode,String Quantity,String predisposition,String processcode, String referencedesignator) {
+        		try {
+        			String statusValue = "Status value#xpath=//h4[@class='header-contents']//div[text()='" + Statustitle + "']";
+        			String Status = getAttributeValue(statusValue, "value");
+        			testStepInfo(Status);
+        			 //validate_Status( Statustitle);
+        			if (isElementPresent(DefectCode_dropdown) && isElementPresent(Predisposition_dropdown) && Statustitle.equalsIgnoreCase(Status)
+        					&& isElementPresent(Processcode_dropdown) && isElementDisplayed(Reference_designatr_txt)) {
+        				selectFromDropdown(DefectCode_dropdown,defectcode.trim());
+        				typeIn(quantity,Quantity);
+        				selectFromDropdown(Predisposition_dropdown,predisposition.trim());
+        				selectFromDropdown(Processcode_dropdown,processcode.trim());
+        				clickOnSpecialElement(Component_part_information);
+        				waitForElement(Reference_designatr_txt);
+        				typeIn(Reference_designatr_txt,referencedesignator);
+        				
+        				testStepPassed("Desrepency fields are allowed to enter the data ");
+        				
+        				
+        			} else {
+        				testStepFailed("Lotqty and Conformance qty fields are allowed to enter the data");
+        			}
+        		} catch (Exception e) {
+        			e.printStackTrace();
+        			testStepFailed("Failed to select defect code");
+        		}
+
+        	}
+            
+            public void clickOnSelectNCTypeExistingRow(String headerName, String expectedResult, String id) {
+
+        		waitTime(8);
+        		String ColumnField = null;
+        		String actualResult = null;
+        		String table = "Table#xpath=//div[@id='" + id + "']";
+        		try {
+        			int coloumnheaderIndex = getTableColumnIndexs(id, table, tableHeader, headerName);
+        			int rowindex = getTableRowIndexs(id, tableHeader, headerName, expectedResult);
+        			List<WebElement> tableRows = getTableRows(table, tableRow);
+        			if (!tableRows.isEmpty()) {
+        				for (WebElement tableRow : tableRows) {
+        					ColumnField = " Column#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+        							+ rowindex + "]//td[" + coloumnheaderIndex + "]";
+        					actualResult = tableRow
+        							.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+        									+ rowindex + "]//td[" + coloumnheaderIndex + "]"))
+        							.getText();
+        					if (!actualResult.equals("")) {
+        						clickOn(ColumnField);
+        						clickOn(ColumnField);
+
+        						break;
+        					} else {
+        						JavascriptExecutor js = (JavascriptExecutor) driver;
+        						WebElement scrollBar = driver
+        								.findElement(By.xpath("//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]["
+        										+ rowindex + "]//td[" + coloumnheaderIndex + "]"));
+        						js.executeScript("arguments[0].scrollIntoView();", scrollBar);
+        					}
+        				}
+        			} else {
+        				testStepFailed("No row may be present in grid containing table");
+        			}
+        		}
+
+        		catch (Exception e) {
+        			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
+        			e.printStackTrace();
+        		}
+
+        	}
+
+            public void SaveTracebility() {
+        		WebDriverWait wait = new WebDriverWait(driver, 10);
+        		wait.until(ExpectedConditions.visibilityOfElementLocated(
+        				By.xpath("//div[@id='tracebility']//button[@title='Save']//div[text()='Save']")));
+        		clickOnSpecialElement(Nc_confirmation_save);
+        	}
+            
+            
+            public void moveToElement() {
+        		try {
+        			Actions hover = new Actions(driver);
+        			hover.moveToElement(findWebElement(Save_NC_btn)).build().perform();
+
+        		}
+        		catch(Exception e) {
+        			e.printStackTrace();
+        		}
+        	}
+            
+          
 }

@@ -6350,6 +6350,25 @@ public void SQM_35371_0432(Method method) {
 	}
 	
 	@Test(alwaysRun = true)
+	public void SM_REQN_1611(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1611 sM_REQN_1611 = new SM_REQN_1611(obj);
+		sM_REQN_1611.login();
+		for (int i = 0; i < sM_REQN_1611.iterationCount.size(); i++) {
+			
+			sM_REQN_1611.dataRowNo = Integer.parseInt(sM_REQN_1611.iterationCount.get(i).toString());
+			sM_REQN_1611.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQN_1611.sM_REQN_1611();
+			
+		}
+		obj.testFailure = sM_REQN_1611.testFailure;
+		sM_REQN_1611.logout();
+		TestEnd();
+	}
+	
+	@Test(alwaysRun = true)
 	public void TC002_03(Method method) {
 
 		TestStart(method.getName());
@@ -6381,6 +6400,9 @@ public void SQM_35371_0432(Method method) {
 			ag.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
 		}
+		
+		
+		
 
 obj.testFailure = ag.testFailure;
 ag.logout();
