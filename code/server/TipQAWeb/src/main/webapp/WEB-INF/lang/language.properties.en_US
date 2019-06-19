@@ -1,4 +1,3 @@
-#C:/Work/Git/TIPQAWeb/server/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/language.properties_Sorted.en_US
 #Wed Jun 19 12:53:51 CDT 2019
 ASSEMBLY=Assembly
 CERTIFICATE_NUMBER=Certificate Number
@@ -7946,3 +7945,5 @@ ENTER_PART_GROUP=Please enter a Part Group before continuing
 PASSWORD_REQUIREMENTS=Password Requirements
 COUNTRY_CODE_REL=Country Code Relation
 DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT=Do you want to reverse the current document?
+
+############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
