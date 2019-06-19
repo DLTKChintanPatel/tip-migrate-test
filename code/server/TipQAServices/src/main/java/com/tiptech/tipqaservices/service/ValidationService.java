@@ -1,4 +1,4 @@
-// LINT_TAG D5EF91CAF323E9EED08DD0CB735EFAF22ACCFACC13D95D4A95F3D1F090CE61F2
+// LINT_TAG 1899DFD9A61FA962FA92284DF1C623817C74466AE3EF276E2C946ABDC981ECEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1275,6 +1275,82 @@ public class ValidationService {
 
         return sb.toString().trim();
     }
+    
+//    public String validateAssetForWeb(AssetRequestDTO asset, GtMaster tool) throws InstantiationException, IllegalAccessException, SQLException, Exception {
+//        ResultAndMessage resultPair;
+//        StringBuilder sb = new StringBuilder();
+//        List<ResultAndMessage> resultPairs;
+//
+//        String toolType = tool.getGtype();
+//        String stockRoom = tool.getStockRoom();
+//
+//        /** TODO!!! How do we get Master Business Unit? */
+//        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /* asset.getMasetBusinessUnit() */);
+//
+////        resultPair = validateAssetEmployee(asset, gtType, toolType);
+////        if(!resultPair.isSuccessful) {
+////            return resultPair.message;
+////        }
+//
+//        resultPair = checkToolAvailable(asset, asset.getToolNum(), toolType, asset.getTransactionType());
+//        if(!resultPair.isSuccessful) {
+//            sb.append(resultPair.message);
+//        }
+//
+//        if(asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)) {
+//            resultPairs = checkSubToolAvailable(asset, toolType, asset.getTransactionType());
+//            if(!resultPairs.isEmpty()) {
+//                resultPairs.stream().forEach(rp -> sb.append(rp.message));
+//            }
+//
+//            resultPair = validatePreventUsage(asset, toolType, stockRoom);
+//            if(!resultPair.isSuccessful) {
+//                sb.append(resultPair.message);
+//            }
+//
+//            resultPair = validateRecalcDueDate(asset, tool, gtType);
+//            if(!resultPair.isSuccessful) {
+//                sb.append(resultPair.message);
+//            }
+//
+//            //re-using the exising code for skill level / expired skills validation
+//            String skillMsg = validateSkillLevel(
+//                    userDAO.getGSkillsToEmpList(asset.getRequestingEmployee(),
+//                            asset.getBusinessUnit()),
+//                    tool.getSkillLevel());
+//            if(!skillMsg.isEmpty()) {
+//                sb.append(skillMsg);
+//            }
+//
+//            resultPair = validateFailedCalibration(asset, tool, gtType);
+//            if(!resultPair.isSuccessful) {
+//                sb.append(resultPair.message);
+//            }
+//
+//            resultPairs = validateCalibrationCheckOut(asset, tool, gtType);
+//            if(!resultPair.isSuccessful) {
+//                resultPairs.stream().forEach(rp -> sb.append(rp.message));
+//            }
+//
+//            resultPair = validateTestStation(asset, gtType);
+//            if(!resultPair.isSuccessful) {
+//                sb.append(resultPair.message);
+//            }
+//        } else if(asset.getTransactionType().equals(EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)) {
+//            resultPair = validateMaintenanceDetails(asset);
+//            if(!resultPair.isSuccessful) {
+//                sb.append(resultPair.message);
+//            }
+//
+//            resultPairs = validateCalibrationCheckIn(asset, tool, gtType);
+//            if(!resultPairs.isEmpty()) {
+//                resultPairs.stream().forEach(rp -> sb.append(rp.message));
+//            }
+//        }
+//
+//        return sb.toString().trim();
+//    }
+
 
     private List<ResultAndMessage> checkSubToolAvailable(AssetRequestDTO asset, String toolType, ASSET_TRANSACTION_TYPE assetTranType) throws InstantiationException, IllegalAccessException {
         ResultAndMessage resultPair;
@@ -1448,7 +1524,7 @@ public class ValidationService {
             // I thimk we can refactor this portion
             if("M".equals(gtType.getWarnIfToolKitEmployee())) {
                 resultPair.message = String.format(VALIDATE_TST_STATION, asset.getToolNum(), "");
-            } else if("M".equals(gtType.getWarnIfToolKitEmployee())) {
+            } else if("P".equals(gtType.getWarnIfToolKitEmployee())) {
                 //Cannot Check Out or Transfer Out
                 resultPair.message = String.format(VALIDATE_TST_STATION, asset.getToolNum(), "Cannot Check Out or Transfer Out.");
             }

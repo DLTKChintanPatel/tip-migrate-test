@@ -1,4 +1,4 @@
-// LINT_TAG 8A0B15E6302FC8B4C3592848785686ACF3C3A1C669A9AB3AC0A251727311D50D
+// LINT_TAG C37C6FBED7BFA3F4ED2328C87026CC423043533D0EB8D70B99D2D1A6F65E6463
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -10,31 +10,32 @@ package com.tiptech.tipqadatamodel.domain;
 public class AmPwadmin  extends DomainBase {
 
 
-     private long amPwadminPk;
-     private String securityGroup;
-     private String modSpecificHlp;
-     private String modSpecificMotd;
-     private String businessUnit;
-     private String editCompletedAudit;
-     private String alwRvrsRvsCls;
-     private String alwRvrsRvsOther;
-     private String alwDelStatWa;
-     private String alwDelStatAll;
-     private String alwCompleteAudit;
-     private String alwAssignedToEditOnly;
-     private String insertCriteria;
-     private String alwProcessRptPrint;
-     private String alwProcessGridExport;
-     private String allowViewSupplierStatus;
-     private String allowEditSupplierStatus;
-     private String allowAuditApprove;
-     private String allowAuditUnapprove;
-
+    private long amPwadminPk;
+    private String securityGroup;
+    private String modSpecificHlp;
+    private String modSpecificMotd;
+    private String businessUnit;
+    private String editCompletedAudit;
+    private String alwRvrsRvsCls;
+    private String alwRvrsRvsOther;
+    private String alwDelStatWa;
+    private String alwDelStatAll;
+    private String alwCompleteAudit;
+    private String alwAssignedToEditOnly;
+    private String insertCriteria;
+    private String alwProcessRptPrint;
+    private String alwProcessGridExport;
+    private String allowViewSupplierStatus;
+    private String allowEditSupplierStatus;
+    private String allowAuditApprove;
+    private String allowAuditUnapprove;
+    private String alwCreateSchedAudit;
+    
     public AmPwadmin() {
         super();
     }
 
-    public void update(long amPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String editCompletedAudit, String alwRvrsRvsCls, String alwRvrsRvsOther, String alwDelStatWa, String alwDelStatAll, String alwCompleteAudit, String alwAssignedToEditOnly, String insertCriteria, String alwProcessRptPrint, String alwProcessGridExport, String allowViewSupplierStatus, String allowEditSupplierStatus, String allowAuditApprove, String allowAuditUnapprove) {
+    public void update(long amPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String editCompletedAudit, String alwRvrsRvsCls, String alwRvrsRvsOther, String alwDelStatWa, String alwDelStatAll, String alwCompleteAudit, String alwAssignedToEditOnly, String insertCriteria, String alwProcessRptPrint, String alwProcessGridExport, String allowViewSupplierStatus, String allowEditSupplierStatus, String allowAuditApprove, String allowAuditUnapprove, String alwCreateSchedAudit) {
        this.amPwadminPk = amPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -54,6 +55,7 @@ public class AmPwadmin  extends DomainBase {
        this.allowEditSupplierStatus = allowEditSupplierStatus;
        this.allowAuditApprove = allowAuditApprove;
        this.allowAuditUnapprove = allowAuditUnapprove;
+       this.alwCreateSchedAudit = alwCreateSchedAudit;
     }
    
     public long getAmPwadminPk() {
@@ -190,9 +192,17 @@ public class AmPwadmin  extends DomainBase {
         this.allowAuditUnapprove = allowAuditUnapprove;
     }
 
+    public String getAlwCreateSchedAudit() {
+        return alwCreateSchedAudit;
+    }
+
+    public void setAlwCreateSchedAudit(String alwCreateSchedAudit) {
+        this.alwCreateSchedAudit = alwCreateSchedAudit;
+    }
+    
     @Override
     public String toString() {
-        return "AmPwadmin{" + "amPwadminPk=" + amPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit + ", editCompletedAudit=" + editCompletedAudit + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwDelStatWa=" + alwDelStatWa + ", alwDelStatAll=" + alwDelStatAll + ", alwCompleteAudit=" + alwCompleteAudit + ", alwAssignedToEditOnly=" + alwAssignedToEditOnly + ", insertCriteria=" + insertCriteria + ", alwProcessRptPrint=" + alwProcessRptPrint + ", alwProcessGridExport=" + alwProcessGridExport + ", allowViewSupplierStatus=" + allowViewSupplierStatus + ", allowEditSupplierStatus=" + allowEditSupplierStatus + ", allowAuditApprove=" + allowAuditApprove + ", allowAuditUnapprove=" + allowAuditUnapprove + '}';
+        return "AmPwadmin{" + "amPwadminPk=" + amPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", businessUnit=" + businessUnit + ", editCompletedAudit=" + editCompletedAudit + ", alwRvrsRvsCls=" + alwRvrsRvsCls + ", alwRvrsRvsOther=" + alwRvrsRvsOther + ", alwDelStatWa=" + alwDelStatWa + ", alwDelStatAll=" + alwDelStatAll + ", alwCompleteAudit=" + alwCompleteAudit + ", alwAssignedToEditOnly=" + alwAssignedToEditOnly + ", insertCriteria=" + insertCriteria + ", alwProcessRptPrint=" + alwProcessRptPrint + ", alwProcessGridExport=" + alwProcessGridExport + ", allowViewSupplierStatus=" + allowViewSupplierStatus + ", allowEditSupplierStatus=" + allowEditSupplierStatus + ", allowAuditApprove=" + allowAuditApprove + ", allowAuditUnapprove=" + allowAuditUnapprove + ", alwCreateSchedAudit=" + alwCreateSchedAudit + '}';
     }
 
 

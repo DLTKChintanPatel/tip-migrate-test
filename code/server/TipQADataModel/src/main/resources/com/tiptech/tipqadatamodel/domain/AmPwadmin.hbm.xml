@@ -96,5 +96,8 @@
     <property name="allowAuditUnapprove" type="string">
       <column length="1" name="ALLOW_AUDIT_UNAPPROVE" not-null="true"/>
     </property>
+    <property name="alwCreateSchedAudit" type="string">
+      <column length="1" name="ALW_CREATE_SCHED_AUDIT" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

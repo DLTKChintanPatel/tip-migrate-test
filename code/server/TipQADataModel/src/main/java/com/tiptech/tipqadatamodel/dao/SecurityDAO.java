@@ -1,4 +1,4 @@
-// LINT_TAG B5FA70F4D3D91B8EA6051F9C70A7EFC97D2FC3D46335C941E29465963EF23F02
+// LINT_TAG 8F24A2E730405CF70F8F8FCDAA6CE1AACCD3629F8B9159B4F077EBB2F882997F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1030,6 +1030,7 @@ public class SecurityDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcSecurityGroup.class);
         cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("RStatus", ((request.getRStatus() != null && request.getRStatus().length() == 1) ?request.getRStatus() : "A")));
         if (!StringHelper.isNullorEmpty(request.getSecurityGroup())) {
             if (request.getSecurityGroup().contains("%") || request.getSecurityGroup().contains("_")) {
                 cr.add(Restrictions.like("securityGroup", request.getSecurityGroup()));

@@ -1,4 +1,4 @@
-// LINT_TAG 4A454847491AB5E5C3D1D82E92372F547E14A7B64545CF213571DF3189308F5F
+// LINT_TAG EAD7E6D7919B22B73313D91DE96949C4CE40C0657674C30500C1116155590226
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1103,7 +1103,7 @@ public class GageAndToolService {
         return tempMessage.trim();
     }
     
-    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+    public boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
         boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
         return fail;
     }
@@ -1420,7 +1420,7 @@ public class GageAndToolService {
         
     }
     
-        public GtTransactionOutByEmployeeResponseDTO checkInTransactionOutByEmployee(SaveGtTransactionOutByEmployeeRequestDTO request, String remoteHost) throws Exception{
+    public GtTransactionOutByEmployeeResponseDTO checkOutTransactionByEmployee(SaveGtTransactionOutByEmployeeRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutByEmployeeResponseDTO response = new GtTransactionOutByEmployeeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 //        Map<String, String> failsList = new HashMap();
@@ -1443,7 +1443,7 @@ public class GageAndToolService {
                 String stockRoom = gtMaster.getStockRoom();
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
                 GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
-                Date newDueDate = assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
+                Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
                 this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster);
                 this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster);
             }
@@ -1482,15 +1482,16 @@ public class GageAndToolService {
         gtToolUse.setGtype(gtMaster.getGtype());
         gtToolUse.setBusinessUnit(gtMaster.getBusinessUnit());
         gtToolUse.setToolNum(gtMaster.getToolNum());
+//        gtToolUse.setParentToolNum(gtMaster.getp);
         
         //Maybe, need to check reqs
-//                GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
-//                        request.getStockRoom(), "A", businessUnitList);
-//                if(gtLocation != null) {
-//                    gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
-//                    gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
-//                    gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
-//                }
+//        GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+//                request.getStockRoom(), "A", businessUnitList);
+//        if(gtLocation != null) {
+//            gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+//            gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+//            gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+//        }
         toolDAO.saveGtToolUse(gtToolUse);
     }
     
@@ -1506,6 +1507,11 @@ public class GageAndToolService {
         gtMaster.setDueDate(newDueDate);
         gtMaster.setEscTransDate(null);
         gtMaster.setEscTransLoginid(null);
+//        gtMaster.setPriority();
+//        if( "Uses".equals(gtMaster.getFrequencyType()) && ("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))){
+//            gtMaster.setTotalNumUses(!isNull(gtMaster.getTotalNumUses()) ? gtMaster.getTotalNumUses() +1 : 1);
+//            gtMaster.setCalUses(!isNull(gtMaster.getCalUses()) ? gtMaster.getCalUses() +1 : 1);
+//        }
         // Check out by emp
         gtMaster.setLocationCode(!isNullorEmpty(request.getEmployeeScreenInfo().getLocationCode()) ? request.getEmployeeScreenInfo().getLocationCode() : gtMaster.getLocationCode());
         gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
