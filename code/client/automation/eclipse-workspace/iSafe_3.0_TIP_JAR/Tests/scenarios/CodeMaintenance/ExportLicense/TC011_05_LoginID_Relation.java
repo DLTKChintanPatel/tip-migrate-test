@@ -44,6 +44,7 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		administration.doubleClickOnElement("Export License",exportLicense);
 		clickOnTab("Login ID Relation");
 		administration.deleteExistingRowFromGrid("Login ID", "print-view-container", "Delete","Do you want to Delete the Record?", "Yes");
+		
 
 		
 		//WR-V-35484-0440.01
@@ -154,7 +155,7 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		clickOnConfigurationButton("Save","pageContent");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		clickOnButton("Query");
-		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
+		administration.selectMultipleFindFormdata("loginIdListGridContainer","Login Id","admin,indium","findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","pageContent");
 		
@@ -166,6 +167,8 @@ public class TC011_05_LoginID_Relation extends ApplicationKeywords{
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", exportLoginId);
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
+		
+		
 	
 	if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

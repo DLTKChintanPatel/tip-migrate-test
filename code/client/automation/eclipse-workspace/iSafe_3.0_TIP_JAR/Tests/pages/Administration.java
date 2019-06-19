@@ -3059,7 +3059,7 @@ return actualResult;
 			for (String cells : loginID) {
 				int columnIndex = getTableColumnIndex(table_LoginId, tableHeader, columnHeader);
 
-				// int rowIndex = getTableRowIndexs(divId, tableHeader, columnHeader, cells);
+				//int rowIndex = getTableRowIndexs(divId, tableHeader, columnHeader, cells);
 				List<WebElement> tableRows = getTableRows(table_LoginId, findFormTableRow);
 				if (!tableRows.isEmpty()) {
 					for (WebElement tableRow : tableRows) {
@@ -8085,7 +8085,7 @@ public void deleteExistingRowFromGrid(String headerName,String gridID, String de
 				String uniqueText = findWebElement(row).getText().trim();
 				gridRow.add(uniqueText);
 				scrolltoGivenData(row);
-				tableRows = table.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
+				//tableRows = table.findElements(By.xpath("//tr[contains(@class,'dx-data-row')]"));
 			}
 			String firstrow = "Table Row#xpath=//div[@id='" + tableId + "']//tr[contains(@class,'dx-data-row')][1]/td[1]";
 			scrolltoGivenData(firstrow);

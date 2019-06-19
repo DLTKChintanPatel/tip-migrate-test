@@ -63,20 +63,39 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		accessControl.verifyPartNumberColumnHeaderisPresent(upperPartNumberHeaderName, upperPartNumberRelationGridId,upperPartNumberHeaderName);
 		accessControl.verifyPartNumberColumnHeaderisPresent(lowerPartNumberHeaderName, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
 
-		
-	
+		// WR-V-35484-0430.04
+		testStepInfo("WR-V-35484-0430.04");
+		accessControl.verifyPartNumberColumnHeaderisPresent(partDescription, upperPartNumberRelationGridId,upperPartNumberHeaderName);
+		accessControl.verifyPartNumberColumnHeaderisPresent(partDescription, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
+
+		// WR-V-35484-0430.05
+		testStepInfo("WR-V-35484-0430.05");
+		accessControl.verifyPartNumberColumnHeaderisPresent(revision, upperPartNumberRelationGridId,upperPartNumberHeaderName);
+		accessControl.verifyPartNumberColumnHeaderisPresent(revision, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
+
+		// WR-V-35484-0430.06
+		testStepInfo("WR-V-35484-0430.06");
+		accessControl.verifyPartNumberColumnHeaderisPresent(dateRevised, upperPartNumberRelationGridId,upperPartNumberHeaderName);
+		accessControl.verifyPartNumberColumnHeaderisPresent(dateRevised, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
+
+		// WR-V-35484-0430.07
+		testStepInfo("WR-V-35484-0430.07");
+		accessControl.verifyPartNumberColumnHeaderisPresent(revisedBy, upperPartNumberRelationGridId,upperPartNumberHeaderName);
+		accessControl.verifyPartNumberColumnHeaderisPresent(revisedBy, lowerPartNumberRelationGridId,lowerPartNumberHeaderName);
+
+
 		/*	// WR-V-35484-0430.10
 		clickOnButton("Query");
 		administration.verifyTableContains("Business Unit", mbu, findPartNumberGridId);
 		administration.verifyTableContains("Business Unit", cbu, findPartNumberGridId);
-*/
-		
+		 */
 
-	
 
-		
 
-	
+
+
+
+
 		// TODO: WR-V-35484-0430.15 - Note: Clicking the + button does not open a find
 		// form like the requirement mentions. On Hold for now.
 		// TODO: WR-V-35484-0430.16
@@ -88,7 +107,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		// TODO: WR-V-35484-0430.22
 
 		// WR-V-35484-0430.12
-	/*	testStepInfo("WR-V-35484-0430.12");
+		/*	testStepInfo("WR-V-35484-0430.12");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
@@ -113,8 +132,8 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		accessControl.partNumberInsert("test32");
 		clickOnTab("Part Number Relation");
 		accessControl.actionButtons("Save");
-		
-		
+
+
 		//WR-V-35484-0430.13
 		testStepInfo("WR-V-35484-0430.13");
 		clickOnSideTab("Access Control");
@@ -131,7 +150,7 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		accessControl.partNumberInsert("autotest30");
 		clickOnTab("Part Number Relation");
 		accessControl.actionButtons("Save");
-		
+
 		//WR-V-35484-0430.14
 		testStepInfo("WR-V-35484-0430.14");
 		clickOnSideTab("Access Control");
@@ -148,12 +167,12 @@ public class TC011_04_PartNumber_Relation extends ApplicationKeywords {
 		accessControl.partNumberInsert("autotest29");
 		clickOnTab("Part Number Relation");
 		accessControl.actionButtons("Save");
-*/		
+		 */		
 
-		
-		
 
-		
+
+
+
 
 		if (accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
