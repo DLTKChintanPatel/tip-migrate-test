@@ -1,4 +1,4 @@
-// LINT_TAG 528E53F701E7F7C81FF006894087EE6FFCE023217CD0B78636A3B7EF2F69B84C
+// LINT_TAG 4E10BB56EA5C6D784F795450970BDBB3C0B3FF9AACC565994D5D9F81E2754BCF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -488,7 +488,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
+            if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                 // e.editorOptions.disabled = true;
                 e.cancel = true;
             } else {
