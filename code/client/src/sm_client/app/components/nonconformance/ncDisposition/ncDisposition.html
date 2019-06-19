@@ -346,7 +346,7 @@
                 <div class="row form-inline">
                     <div class="col-sm-9">
                         <label for="">{{vm.vari[0].NC_LETTER}}</label>
-                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter" name="none" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter" name="none" autocomplete="off">
                     </div>   
                     <div class="col-sm-3"> 
                         <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Cancel</button>
@@ -367,7 +367,7 @@
                         <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;" name="none" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off">
                     </div>
                 </div>  
                 <br>
@@ -401,7 +401,7 @@
                         <select id="ncLetterSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncLetter.required}" ng-model="vm.ncLetter" ng-change="vm.updateNcLineFromSelect()"  ng-attr-title="{{vm.validations.ncLetter.tooltip}}"> 
                             <option ng-repeat="option in vm.ncLetters" value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;" name="none" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;" name="none" autocomplete="off">
                     </div>
                 </div>  
                 <br>
@@ -413,7 +413,7 @@
                             <option value="I">{{vm.vari[0].INSPECTION_ONLY}}</option>
                             <option value="B">{{vm.vari[0].BOTH}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;" name="none" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;" name="none" autocomplete="off">
                     </div>
                 </div> 
                 <br>

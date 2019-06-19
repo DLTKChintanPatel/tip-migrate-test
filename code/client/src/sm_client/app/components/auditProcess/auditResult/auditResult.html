@@ -134,7 +134,7 @@
                                                 <button class="btn btn-primary btn-md" type="button"ng-if="vm.params.auditApproved == 'T'" ng-disabled="!vm.canMarkUnapproved();" ng-click="vm.markUnapproved()">{{vm.vari[0].MARK_AS_UNAPPROVED}}</button>
                                             </div>
                                             <div class="row">{{vm.vari[0].AUDIT_APPROVED}}&nbsp;<input type="checkbox" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.params.auditApproved"></div>
-                                            <div class="row">{{vm.vari[0].APPROVED_BY}}&nbsp;<input type="text" readonly ng-model="vm.params.whoApproved" name="none" name="none" autocomplete="off"></div>
+                                            <div class="row">{{vm.vari[0].APPROVED_BY}}&nbsp;<input type="text" readonly ng-model="vm.params.whoApproved" name="none" autocomplete="off"></div>
                                             <div class="row">{{vm.vari[0].DATE_APPROVED}}&nbsp;<input type="datetime" readonly ng-model="vm.params.dateApproved"></div>
                                         </fieldset>
                                     </div>

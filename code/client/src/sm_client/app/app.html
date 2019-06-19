@@ -454,6 +454,8 @@
         <div class="inner-scroll target-scroll">
             <div class="page-break page-content-wrapper">
                 <div id="pageContent" class="page-content gray">
+                    <!-- Added in attempt to fix chrome autofill -->
+                    <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
                     <div ui-view></div>
                     <!-- END ACTUAL CONTENT -->

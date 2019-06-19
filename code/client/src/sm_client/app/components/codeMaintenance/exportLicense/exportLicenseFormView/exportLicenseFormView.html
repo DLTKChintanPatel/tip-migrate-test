@@ -66,7 +66,7 @@
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly name="none" name="none" autocomplete="off">
+                readonly name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
@@ -76,17 +76,17 @@
         <div class="equal-margin col-md-3 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.revision"
-                readonly name="none" name="none" autocomplete="off">
+                readonly name="none" autocomplete="off">
         </div>
         <div class="equal-margin col-md-4 col-sm-6">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
             <input type="text" class="form-control" ng-model="vm.dateModified"
-                readonly name="none" name="none" autocomplete="off">
+                readonly name="none" autocomplete="off">
         </div>
         <div class="equal-margin col-md-3 col-sm-6 has-feedback">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
-                readonly name="none" name="none" autocomplete="off">
+                readonly name="none" autocomplete="off">
             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
         </div>
     </div>
@@ -114,12 +114,12 @@
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
-                            readonly name="none" name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <label>{{ vm.vari[0].REVISION}}</label>
                         <input type="text" class="form-control" ng-model="vm.currentSelecteAuditExportLicenseRecord.revision"
-                            readonly name="none" name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
                         <button class="btn" title="Beginning" ng-disabledd="!vm.allowPrev()" ng-click="vm.firstRecord()"><i

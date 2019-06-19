@@ -82,7 +82,7 @@
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess" name="none" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess" name="none" autocomplete="off"/>
                         <select ng-model="vm.domain.headerData.siteCode" class="form-control" ng-options="x for x in vm.domain.siteCodeList" style="width:auto;" ng-if="vm.domain.recordCreationInProcess"></select>
                     </div>
                     <div class="col-sm-2 form-group has-feedback">

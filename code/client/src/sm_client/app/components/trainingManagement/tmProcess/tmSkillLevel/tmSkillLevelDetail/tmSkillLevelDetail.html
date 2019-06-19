@@ -6,7 +6,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" max-length="10" ng-model="vm.domain.selectedListRow.skillLevel" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly() || vm.domain.selectedListRow.ginspSkillLevelPk  name="none" name="none" autocomplete="off"> 0" capitalize="true">
+                    <input type="text" class="form-control" max-length="10" ng-model="vm.domain.selectedListRow.skillLevel" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly() || vm.domain.selectedListRow.ginspSkillLevelPk > 0" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -22,7 +22,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.businessUnit" capitalize="true" readonly name="none" name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.businessUnit" capitalize="true" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -128,13 +128,13 @@
                         <label >{{vm.vari[0].REVISED_BY}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.whoModified" readonly name="none" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.whoModified" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <label>{{vm.vari[0].DATE_REVISED}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>
