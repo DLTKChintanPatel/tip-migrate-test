@@ -1,4 +1,4 @@
-// LINT_TAG 1806307300CF0A385C595519CEE81AAF9AE25737631211E3DC18E1823A3D7524
+// LINT_TAG 801039E46305E61BC8B74746EF6F024650F3A97C109B43C75E42BAE18FAE3899
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -39,9 +39,28 @@ class NcIdentificationController extends NonconformanceController {
         let url = new URL(window.location.href);
         if (url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
-            if (ncsn) {
+            if (ncsn && !this.domain.ignoreUrl) {
                 this.ncsn = ncsn;
                 //need to clear the ncsn from URL
+                this.domain.ignoreUrl = true;
+
+                //None of the approch worked for me. Keeping all code commented for future reference
+                // this.location.search('state', null);
+                // this.location.search('ncsn', null);
+                // this.location.search('businessUnit', null);
+
+                // if ($location.$$search.ncsn) {
+                //     delete $location.$$search.ncsn;
+                //     $location.$$compose();
+                // }
+                // url.searchParams.delete("ncsn");
+                // url.searchParams.delete("state");
+                // url.searchParams.delete("businessUnit");
+                // window.location.href = url;
+                
+                // $location.url($location.path());
+
+                // $location.search({});
             }
         } else {
             this.ncsn = $stateParams.ncsn;
