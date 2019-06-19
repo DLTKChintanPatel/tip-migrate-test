@@ -339,6 +339,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSubtiers.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSurvey.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWarehouse.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GWarehouseToItemRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkCenter.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkDays.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderOperationSteps.hbm.xml"/>
@@ -633,7 +634,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventory.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventoryHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmTransaction.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/TCMWORelation.hbm.xml"></mapping>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TCMWORelation.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventoryRequalification.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormatEmailRecipient.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordExt.hbm.xml"/>
@@ -654,9 +655,23 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ServiceRegistry.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/MessageJob.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCommCode.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgItemMaster.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTableDates.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogHeader.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogDetail.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentOverwriteSettings.hbm.xml"/>
-  </session-factory>
+<!--        <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrder.hbm.xml"/>-->
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgVendor.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgVendorSites.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GContract.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgAsl.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgAslStatus.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSiteContacts.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSites.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomer.hbm.xml"/>
+<!--        <mapping resource="com/tiptech/tipqadatamodel/domain/StgProject.hbm.xml"/>-->
+<!--        <mapping resource="com/tiptech/tipqadatamodel/domain/StgPoLineItem.hbm.xml"/>-->
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GProject.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectTask.hbm.xml"/>
+    </session-factory>
 </hibernate-configuration>
