@@ -1,4 +1,4 @@
-// LINT_TAG 1D4AE3E9AA3480F461F9DFDEA250A66AE3E4F4BA7457080B23ACD04505CBC3FE
+// LINT_TAG 4A4BD9C3DAF405CDEC2AC63894F02C9A0C548FA7CC0F406325F68300BF2F70CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -15,7 +15,7 @@ class SpcParametersController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcparameters")){
+        if (!this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcparameters")) {
             this.domain.clear();
         }
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcSetup481 || this.userData.menuAccessMap.SPCfrmSpcSetup481.accessType !== 'E';
@@ -78,55 +78,56 @@ class SpcParametersController extends ComponentController {
 
     createNewSpcParameters() {
         this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
-        if(this.domain.gridData.length < 1) {
+        if (this.domain.gridData.length < 1) {
             this.domain.currentSelectedRecord = {
-                skipToNext: "F",
-                wdsBarCode: "F",
-                skipObviousOutValue: false,
-                varContrlLimits: "F",
-                machValidate: "N",
-                maxMinFactor: null,
-                defaultSubgroups: 25,
-                recordIpMeasure: "F",
-                recordRiMeasure: "F",
-                operationValidate: "O",
-                dfltKeyValue: "N/A",
-                businessUnit: this.userData.businessUnit,
-                commentsMtsn: null,
-                attachmentGrp: 0,
-                removeRsltForFromri: "N",
-                removeRsltForFromip: "N",
-                activateControlRulesValue: false,
-                weco1OutsideZoneAValue: false,
-                weco2Of3SuccInZoneAValue: false,
-                weco4Of5SuccInZoneBValue: false,
-                weco8SuccInZoneCValue: false,
-                weco6ConsTrendValue: false,
-                weco14ConsAltValue: false,
-                weco8ConsNotInZoneCValue: false,
-                weco15ConsInZoneCValue: false,
-                sendRiViolationEmailValue: false,
-                sendIpViolationEmailValue: false,
-                sendShopViolationEmailValue: false,
-                riEmailRecipient: null,
-                ipEmailRecipient: null,
-                shopEmailRecipient: null,
-                commentsText: null,
-                commentsUpdated: false
-            }
+                "skipToNext":                  "F",
+                "wdsBarCode":                  "F",
+                "skipObviousOutValue":         false,
+                "varContrlLimits":             "F",
+                "machValidate":                "N",
+                "maxMinFactor":                null,
+                "defaultSubgroups":            25,
+                "recordIpMeasure":             "F",
+                "recordRiMeasure":             "F",
+                "operationValidate":           "O",
+                "dfltKeyValue":                "N/A",
+                "businessUnit":                this.userData.businessUnit,
+                "commentsMtsn":                null,
+                "attachmentGrp":               0,
+                "removeRsltForFromri":         "N",
+                "removeRsltForFromip":         "N",
+                "activateControlRulesValue":   false,
+                "weco1OutsideZoneAValue":      false,
+                "weco2Of3SuccInZoneAValue":    false,
+                "weco4Of5SuccInZoneBValue":    false,
+                "weco8SuccInZoneCValue":       false,
+                "weco9SuccInZoneCValue":       false,
+                "weco6ConsTrendValue":         false,
+                "weco14ConsAltValue":          false,
+                "weco8ConsNotInZoneCValue":    false,
+                "weco15ConsInZoneCValue":      false,
+                "sendRiViolationEmailValue":   false,
+                "sendIpViolationEmailValue":   false,
+                "sendShopViolationEmailValue": false,
+                "riEmailRecipient":            null,
+                "ipEmailRecipient":            null,
+                "shopEmailRecipient":          null,
+                "commentsText":                null,
+                "commentsUpdated":             false
+            };
             this.domain.creatingNewRecord = true;
         } else {
-            if(this.domain.gridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
+            if (this.domain.gridData.some(item => item.spcsetupSn > this.domain.currentSelectedRecord.spcsetupSn)) {
                 let warningMessage = this.vari[0].SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedOriginalRecord);
-                        this.domain.currentSelectedRecord.spcsetupSn = Math.max(...this.domain.gridData.map(item => item.spcsetupSn)) + 1;         
+                        this.domain.currentSelectedRecord.spcsetupSn = Math.max(...this.domain.gridData.map(item => item.spcsetupSn)) + 1;
                         this.domain.creatingNewRecord = true;
                         this.domain.currentSelectedRecord.revisionDate = null;
                         this.domain.currentSelectedRecord.revisedBy = this.userData.loginId;
                     }
-                })
+                });
             } else {
                 this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedOriginalRecord);
                 this.domain.currentSelectedRecord.revisionDate = null;
@@ -152,16 +153,16 @@ class SpcParametersController extends ComponentController {
     saveChanges() {
         this.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            spcSetup: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "spcSetup":     this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.spcParametersService.saveSpcSetup(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.spcSetup != null) {
+                if (data.spcSetup != null) {
                     this.domain.currentSelectedRecord = data.spcSetup;
                     this.convertDataForUI(this.domain.currentSelectedRecord);
                     this.domain.currentSelectedOriginalRecord = this.domain.currentSelectedRecord;
@@ -170,7 +171,7 @@ class SpcParametersController extends ComponentController {
                     this.domain.creatingNewRecord = false;
                 }
             }
-        })
+        });
 
         this.Scope.$broadcast('SPC_PARAMETERS_RECORD_CHANGED');
     }
@@ -183,6 +184,7 @@ class SpcParametersController extends ComponentController {
         item.weco2Of3SuccInZoneAValue = item.weco2Of3SuccInZoneA == 'T' ? true : false;
         item.weco4Of5SuccInZoneBValue = item.weco4Of5SuccInZoneB == 'T' ? true : false;
         item.weco8SuccInZoneCValue = item.weco8SuccInZoneC == 'T' ? true : false;
+        item.weco9SuccInZoneCValue = item.weco9SuccInZoneC == 'T' ? true : false;
         item.weco6ConsTrendValue = item.weco6ConsTrend == 'T' ? true : false;
         item.weco14ConsAltValue = item.weco14ConsAlt == 'T' ? true : false;
         item.weco8ConsNotInZoneCValue = item.weco8ConsNotInZoneC == 'T' ? true : false;
@@ -200,6 +202,7 @@ class SpcParametersController extends ComponentController {
         item.weco2Of3SuccInZoneA = item.weco2Of3SuccInZoneAValue == true ? 'T' : 'F';
         item.weco4Of5SuccInZoneB = item.weco4Of5SuccInZoneBValue == true ? 'T' : 'F';
         item.weco8SuccInZoneC = item.weco8SuccInZoneCValue == true ? 'T' : 'F';
+        item.weco9SuccInZoneC = item.weco9SuccInZoneCValue == true ? 'T' : 'F';
         item.weco6ConsTrend = item.weco6ConsTrendValue == true ? 'T' : 'F';
         item.weco14ConsAlt = item.weco14ConsAltValue == true ? 'T' : 'F';
         item.weco8ConsNotInZoneC = item.weco8ConsNotInZoneCValue == true ? 'T' : 'F';
@@ -212,10 +215,10 @@ class SpcParametersController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        let allowedTab = ['spcParametersGeneral', 'spcParametersControl', 'spcParametersComments'];
-        let allowedPath = ['app.statisticalprocesscontrol.spcparameters.spcparametersgeneral', 'app.statisticalprocesscontrol.spcparameters.spcparameterscontrol', 'app.statisticalprocesscontrol.spcparameters.spcparameterscomments'];
-        if(allowedTab.indexOf(this.name) != -1) {
-            if(!allowedPath.some(item => item == goingToState)) {
+        let allowedTab = [ 'spcParametersGeneral', 'spcParametersControl', 'spcParametersComments' ];
+        let allowedPath = [ 'app.statisticalprocesscontrol.spcparameters.spcparametersgeneral', 'app.statisticalprocesscontrol.spcparameters.spcparameterscontrol', 'app.statisticalprocesscontrol.spcparameters.spcparameterscomments' ];
+        if (allowedTab.indexOf(this.name) != -1) {
+            if (!allowedPath.some(item => item == goingToState)) {
                 shouldPreventStateChange = this.domain.creatingNewRecord;
             }
         }
@@ -226,7 +229,7 @@ class SpcParametersController extends ComponentController {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -237,6 +240,7 @@ class SpcParametersController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

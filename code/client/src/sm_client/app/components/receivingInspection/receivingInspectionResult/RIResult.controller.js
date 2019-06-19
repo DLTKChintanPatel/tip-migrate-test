@@ -1,4 +1,4 @@
-// LINT_TAG 9BD7E0AD9A0B72F715EBB02F6571BF97F589E41741006F24D1587A94A7A37A8
+// LINT_TAG E27512EAAC957E0ED4515F9BEDE0FC8D67AE823BEC0DB3EE9155F579CE2519EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -370,6 +370,9 @@ class RIResultController extends ReceivingInspectionController {
                             }
                             if (data.wecoResult.xbar8SuccInZoneC === 'T' || data.wecoResult.range8SuccInZoneC === 'T') {
                                 rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                            }
+                            if (data.wecoResult.xbar9SuccInZoneC === 'T' || data.wecoResult.range9SuccInZoneC === 'T') {
+                                rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
                             }
                             if (data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
                                 rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);

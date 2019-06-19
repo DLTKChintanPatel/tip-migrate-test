@@ -1,4 +1,4 @@
-// LINT_TAG E515197C542B3C1C581A080FC1E015AD5B3ED060A1E5BCD337EFFF0DEF61FEFD
+// LINT_TAG 19FEC4BC7040A734BB87EDF8EE45F6E448C53815C7BC37FD22BF969A2630457D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1100,6 +1100,9 @@ class IpInspectResultController extends IpInspectController {
                             }
                             if (data.wecoResult.xbar8SuccInZoneC === 'T' || data.wecoResult.range8SuccInZoneC === 'T') {
                                 rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                            }
+                            if (data.wecoResult.xbar9SuccInZoneC === 'T' || data.wecoResult.range9SuccInZoneC === 'T') {
+                                rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
                             }
                             if (data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
                                 rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
