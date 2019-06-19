@@ -1,4 +1,4 @@
-// LINT_TAG B7BD91707785A5AE189D95C8DC2F8531BA27E2B5937256F290CBFA4A22F7721B
+// LINT_TAG 9C47418F10B4C8F98C02D995B5770D6FEBC0D567C358603AA7DF6EBCA2F18FAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -146,7 +146,7 @@ class SourceInspectionController extends ComponentController {
                     this.domain.setRiPwadmin(data.data.riPwAdmin);
                     this.domain.setPsPwadmin(data.data.psPwAdmin);
                     this.canCreate = false;
-                    if (this.domain.getPsPwadmin().allowCreateSi == 'T') {
+                    if (this.domain.getPsPwadmin() && this.domain.getPsPwadmin().allowCreateSi == 'T') {
                         this.canCreate = true;
                     }
                 }

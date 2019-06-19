@@ -1,4 +1,4 @@
-// LINT_TAG BEC21FE3717B2FB4703C5B6815E6494BF682295506A7F78D8336B4B832C05F0F
+// LINT_TAG F3E9084E47BB372032955CCCF7027DC8183229B4C029F41A23404E13B17D34CB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -603,7 +603,7 @@ class NcApprovalsController extends NonconformanceController {
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp
-                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -667,7 +667,7 @@ class NcApprovalsController extends NonconformanceController {
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -802,7 +802,7 @@ class NcApprovalsController extends NonconformanceController {
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp,
-                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {

@@ -19,6 +19,8 @@ class configurationInterfaceController extends ComponentController {
             this.domain.originalGridDataFromInterface = $stateParams.listData;
         }
 
+        this.domain.runOnceEnabled = this.name == 'agentLog';
+
         this.messageDialogBoxService = messageDialogBoxService;
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -67,6 +69,10 @@ class configurationInterfaceController extends ComponentController {
 
     saveChanges() {
         this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
+    }
+
+    runOnce() {
+        this.Scope.$broadcast('RUN_ONCE_CONFIGURATION_INTERFACE');
     }
 
     cancelChanges() {
