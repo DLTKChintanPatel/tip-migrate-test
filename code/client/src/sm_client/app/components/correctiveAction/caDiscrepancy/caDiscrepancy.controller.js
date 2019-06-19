@@ -1,4 +1,4 @@
-// LINT_TAG C8656A0F8ED5ACD4ECC6F656EAD5D0DBAB0BB7057BB9A2F6902EF184E8B95F14
+// LINT_TAG 5093005E56675BDDC88595664EE030D98ECEF8F5808A139151E78382DEC3E9EB
 
 'use strict';
 import $log from 'hlog';
@@ -1227,21 +1227,25 @@ class caDiscrepancyController extends CorrectiveActionController {
     saveDiscrepancyAttachments ( attachmentGrp ) {
         this.caLineItem.attachmentGrp = attachmentGrp;
         this.caLineItem.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveEraAttachments ( attachmentGrp ) {
         this.caLineItem.eraAttachmentGrp = attachmentGrp;
         this.caLineItem.isEraAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveContainmentAttachments ( attachmentGrp ) {
         this.caLineItem.containAttachmentGrp = attachmentGrp;
         this.caLineItem.isContainAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveRiskAssessmentAttachments ( attachmentGrp ) {
         this.caLineItem.riskAttachmentGrp = attachmentGrp;
         this.caLineItem.isRiskAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     setResetEra () {
@@ -1864,11 +1868,22 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a CA
+                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
