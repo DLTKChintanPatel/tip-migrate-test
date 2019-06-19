@@ -1,4 +1,4 @@
-// LINT_TAG F343D44B9BFF539A638D2A346909739C4E093D3876FE300E1127E0E07D2AE507
+// LINT_TAG C936AADEFB9CEB53457DA21623280B3AEA2714C2CAF1A9FB46E193004208BB21
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2517,7 +2517,10 @@ class ncDiscrepancyController extends NonconformanceController {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0) {
+                            if ( notUpdateViews ) {
+                                self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
+                            }
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;

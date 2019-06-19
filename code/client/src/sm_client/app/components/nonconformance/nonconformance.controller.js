@@ -1,4 +1,4 @@
-// LINT_TAG 4648CDD849D7770503528347776C81E7DCDF06DA90F6623F58D94233965CD523
+// LINT_TAG C60CB3D78071493C8C430BEB5C04EE2C2BB653B7D5F9B1834858B86A21C32B85
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,7 +75,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
-        this.setReassignButton();
+        // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
         this.splitLetterContainer = 'splitLetterContainer';
         let self = this;
@@ -137,10 +137,14 @@ class NonconformanceController extends ComponentController {
 
     setReassignButton() {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
-            this.Scope.name.indexOf('nclist') == -1 &&
-            this.domain.getSelectedListRow() &&
-            this.domain.getSelectedListRow().isNcViewOnly == false &&
-            this.domain.getSelectedListRow().ncStatus != 'CLS');
+            this.domain.getNcData() &&
+            this.domain.getNcData().ncRecord &&
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS');
+        // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+        //     this.Scope.name.indexOf('nclist') == -1 &&
+        //     this.domain.getSelectedListRow() &&
+        //     this.domain.getSelectedListRow().isNcViewOnly == false &&
+        //     this.domain.getSelectedListRow().ncStatus != 'CLS');
     }
 
     getPwadmin() {
@@ -555,7 +559,7 @@ class NonconformanceController extends ComponentController {
     setRecord(record, scope) {
         if (record) {
             this.domain.setSelectedListRow(record);
-            this.setReassignButton();
+            // this.setReassignButton();
 
             let request = {
                 "loginId":        this.userData.loginId,

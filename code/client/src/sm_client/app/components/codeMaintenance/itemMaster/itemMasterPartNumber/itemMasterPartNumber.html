@@ -3,7 +3,7 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12">
-                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" id="partNumber" ng-blur="vm.validatePnWhenCreation()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk  name="partNumber" name="partNumber" autocomplete="off"> 0" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true"/></span>
+                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" id="partNumber" ng-blur="vm.validatePnWhenCreation()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.gitemMasterPk > 0" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true" name="partNumber" autocomplete="off"/></span>
                 </div>  
             </div>
             <div class="row margin-btn-rows">

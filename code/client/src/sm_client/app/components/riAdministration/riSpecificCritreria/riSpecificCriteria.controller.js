@@ -1,4 +1,4 @@
-// LINT_TAG 8A8CBEC9B45316CA138DD9C85C5B620F4342B8651B659834A49B0253E26D044D
+// LINT_TAG 6CF46585898CEE6A960FC4D8A7A0CBD4B66A6712FDE0B71D36FBDA9C5745CEDE
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -391,6 +391,7 @@ class RiSpecificCriteriaController extends ComponentController {
     softWarningMessageClickYes () {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
@@ -418,6 +419,7 @@ class RiSpecificCriteriaController extends ComponentController {
     softWarningMessageClickNo () {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
                 break;
