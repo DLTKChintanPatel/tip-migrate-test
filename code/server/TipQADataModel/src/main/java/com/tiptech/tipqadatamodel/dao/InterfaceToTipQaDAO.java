@@ -1,4 +1,4 @@
-// LINT_TAG 55E5C0971A17C0B43F8578EB8A7660D34238040F3828A07CABA7E6035656E772
+// LINT_TAG 92640A458C23120FE792898F0839065B991CD946BD56F9C601581A23750701A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -628,6 +628,8 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
         Boolean response = false;
+        String[] propertiesToSkip = null;
+        
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             List<StgCustomer> stgCustomers = stgCustomerDAO.getCustomers(businessUnit);
@@ -645,11 +647,18 @@ public class InterfaceToTipQaDAO {
                     if ("D".equals(stgCustomer.getTransType()) && !newRecord) {
                         gCustomer.setRStatus("I");
                     }
+                    
+                    String[] nullPropertyNames = getNullPropertyNames(stgCustomer);
+                    if (newRecord) {
+                        gCustomer.setAppliesToFracas("F");
+                    }
+                    else{
+                        String[] defaultProperties = {"appliesToFracas"};
+                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                .toArray(String[]::new);
+                    }
 
-                    gCustomer.setHostLastImportDate(stgCustomer.getHostLastImportDate());
-                    gCustomer.setHostMrpType(stgCustomer.getHostMrpType());
-                    gCustomer.setHostOrganization(stgCustomer.getHostOrganization());
-                    copyProperties(stgCustomer, gCustomer, getNullPropertyNames(stgCustomer));
+                    copyProperties(stgCustomer, gCustomer, propertiesToSkip);
 
                     Boolean saveResult = true;
                     try {
@@ -673,11 +682,17 @@ public class InterfaceToTipQaDAO {
                         gCustomerSites.setRStatus("I");
                     }
 
-//                    gCustomerSites.setHostLastImportDate(stgSites.getHostLastImportDate());
-//                    gCustomerSites.setHostMrpType(stgSites.getHostMrpType());
-//                    gCustomerSites.setHostOrganization(stgSites.getHostOrganization());
+                    String[] nullPropertyNames = getNullPropertyNames(stgSites);
+                    if (newRecord) {
+                        gCustomerSites.setSiteId(1L);
+                    }
+                    else{
+                        String[] defaultProperties = {"siteId"};
+                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                .toArray(String[]::new);
+                    }
 
-                    copyProperties(stgSites, gCustomerSites, getNullPropertyNames(stgSites));
+                    copyProperties(stgSites, gCustomerSites, propertiesToSkip);
 
                     Boolean saveResult = true;
                     try {
@@ -700,11 +715,18 @@ public class InterfaceToTipQaDAO {
                         gCustomerSiteContacts.setRStatus("I");
                     }
 
-//                    gCustomerSiteContacts.setHostLastImportDate(stgSiteContacts.getHostLastImportDate());
-//                    gCustomerSiteContacts.setHostMrpType(stgSiteContacts.getHostMrpType());
-//                    gCustomerSiteContacts.setHostOrganization(stgSiteContacts.getHostOrganization());
+                    String[] nullPropertyNames = getNullPropertyNames(stgSiteContacts);
+                    if (newRecord) {
+                        gCustomerSiteContacts.setContactId(1L);
+                        gCustomerSiteContacts.setSiteId(1L);
+                    }
+                    else{
+                        String[] defaultProperties = {"contactId", "siteId"};
+                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                .toArray(String[]::new);
+                    }
 
-                    copyProperties(stgSiteContacts, gCustomerSiteContacts, getNullPropertyNames(stgSiteContacts));
+                    copyProperties(stgSiteContacts, gCustomerSiteContacts, propertiesToSkip);
 
                     Boolean saveResult = true;
                     try {

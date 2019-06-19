@@ -1,4 +1,4 @@
-// LINT_TAG 18A4EA12A5F797F817F430DAAB08363A6F2E69AAA2D1193B69E4EF02FA101C2F
+// LINT_TAG 54F6991DCEA6D2CA7FC06EE7CAF03442104C405680D8E98398BE4C290F3F42DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,6 @@ import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
@@ -805,7 +804,6 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
-           OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
             Date lastRan = null;
@@ -888,22 +886,22 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            if (agentOptions.custSitePhoneType.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer filter 'Customer Site Phone Type' is empty");
-                return false;
-            }
-            if (agentOptions.custSiteFaxType.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Sites filter 'Customer Site Fax Type' is empty");
-                return false;
-            }
-            if (agentOptions.custSiteContactPhoneType.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts Phone Type' is empty");
-                return false;
-            }
-            if (agentOptions.custSiteContactFaxType.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts Fax Type' is empty");
-                return false;
-            }
+//            if (agentOptions.custSitePhoneType.isEmpty()) {
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer filter 'Customer Site Phone Type' is empty");
+//                return false;
+//            }
+//            if (agentOptions.custSiteFaxType.isEmpty()) {
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Sites filter 'Customer Site Fax Type' is empty");
+//                return false;
+//            }
+//            if (agentOptions.custSiteContactPhoneType.isEmpty()) {
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts Phone Type' is empty");
+//                return false;
+//            }
+//            if (agentOptions.custSiteContactFaxType.isEmpty()) {
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer Site Contacts filter 'Customer Site Contacts Fax Type' is empty");
+//                return false;
+//            }
 
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "CUSTOMER");
@@ -911,14 +909,13 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CUSTOMER_V ");
-
+            sql.append("where 1=1 ");
             //TODO Set filter
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
-            //Date hostRecordDateSets = null;
             Date currentDate = null;
 
             if (!isNull(sessionFactoryORA)) {
@@ -938,7 +935,8 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     List<Object[]> hostCustomer = query.list();
                     for (Object[] queryResult : hostCustomer) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer record: " + queryResult[1]);
-
+                        hostRecordDate = (Date) queryResult[6];
+                        
                         StgCustomer stgCustomer = new StgCustomer();
                         stgCustomer.setTransType("A");
                         stgCustomer.setrStatus("A");
@@ -946,11 +944,11 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgCustomer.setHostLastModifiedDate(hostRecordDate);
                         stgCustomer.setHostLastImportDate(dateUtils.getDateTime());
                         stgCustomer.setHostMrpType(agentInfo.getMrpType());
-                        stgCustomer.setHostOrganization((String) queryResult[0]);
+                        stgCustomer.setHostOrganization( (queryResult[0] != null)? queryResult[0].toString() : "");
 
                         stgCustomer.setCustomerNumber((String) queryResult[1]);
-                        stgCustomer.setHostCustomerId((String) queryResult[2]);
-                        stgCustomer.setCustomerName((String) queryResult[2]);
+                        stgCustomer.setHostCustomerId( (queryResult[2] != null)? queryResult[2].toString() : "");
+                        stgCustomer.setCustomerName( (String) queryResult[3] );
 
                         response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
@@ -971,7 +969,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CUSTOMER_SITES_V ");
-            //TODO SET FILTER
+            sql.append("where 1=1 ");
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -993,13 +991,17 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     List<Object[]> hostCustomerSites = query.list();
                     for (Object[] queryResult : hostCustomerSites) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2]);
+                        
+                        hostRecordDate = (Date) queryResult[20];
+                        
                         StgCustomerSites stgCustomerSites = new StgCustomerSites();
                         stgCustomerSites.setTransType("A");
                         stgCustomerSites.setrStatus("A");
                         stgCustomerSites.setBusinessUnit(businessUnit);
+                        stgCustomerSites.setUseForComplaintReport("F");
 
-                        stgCustomerSites.setCustomerNumber((String) queryResult[2]);
-                        stgCustomerSites.setHostAddressId((String) queryResult[3]);
+                        stgCustomerSites.setCustomerNumber( (queryResult[2] != null)? (String) queryResult[2] : "" );
+                        stgCustomerSites.setHostAddressId( (queryResult[3] != null)? queryResult[3].toString() : "");
                         stgCustomerSites.setAddress1((String) queryResult[4]);
                         stgCustomerSites.setAddress2((String) queryResult[5]);
                         stgCustomerSites.setAddress3((String) queryResult[6]);
@@ -1035,9 +1037,14 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CUSTOMER_SITE_CONTACTS_V ");
-            sql.append("where PHONE_TYPE IN (:agentCustSiteContactPhoneType, :agentCustSiteContactFaxType) ");
+            if (!agentOptions.custSiteContactPhoneType.isEmpty() || !agentOptions.custSiteContactFaxType.isEmpty()) {
+                sql.append("where PHONE_TYPE IN (:agentCustSiteContactPhoneType, :agentCustSiteContactFaxType) ");
+            } else {
+                sql.append("where 1=1 ");
+            }
+            
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("and (CONTACT_LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             hostRecordDate = null;
@@ -1058,7 +1065,8 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     List<Object[]> hostCustomerSiteContacts = query.list();
                     for (Object[] queryResult : hostCustomerSiteContacts) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Site Contacts record: " + queryResult[5]);
-
+                        
+                        hostRecordDate = (Date) queryResult[0];
                         String viewPhoneType = (String) queryResult[12];
 
                         StgCustomerSiteContacts stgCustomerSiteContacts = new StgCustomerSiteContacts();
@@ -1066,9 +1074,9 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgCustomerSiteContacts.setrStatus("A");
                         stgCustomerSiteContacts.setBusinessUnit(businessUnit);
 
-                        stgCustomerSiteContacts.setHostContactId((String) queryResult[3]);
-                        stgCustomerSiteContacts.setCustomerNumber((String) queryResult[5]);
-                        stgCustomerSiteContacts.setHostAddressId((String) queryResult[6]);
+                        stgCustomerSiteContacts.setHostContactId( (queryResult[3] != null)? queryResult[3].toString() : "");
+                        stgCustomerSiteContacts.setCustomerNumber( (String) queryResult[5]);
+                        stgCustomerSiteContacts.setHostAddressId( (queryResult[6] != null)? queryResult[6].toString() : "");
                         stgCustomerSiteContacts.setLastName((String) queryResult[8]);
                         stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                         stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
@@ -1201,7 +1209,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             sql.append("select * from TIPQA_PO_LINE_ITEM_V ");
 
             sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in :orgIds" );
-            if (!Objects.isNull(lastRan)) {
+            if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
             hostRecordDate = null;
@@ -1214,7 +1222,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     organizationIds = getOrganizationIds(agentOptions.organizationID.split(";"));
                     query.setParameter("orgIds", organizationIds);
-                    if (!Objects.isNull(lastRan)) {
+                    if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     }
                     else {
@@ -1278,10 +1286,10 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                             String purchaseText = "";
                             for(Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
-                                if(poLevel.equals("PO_HEAD") || poLevel.equals("PO_HEADERS") || poLevel.equals("PO_VENDORS")) {
+                                if("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
                                     headerText = headerText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
                                 }
-                                else if(poLevel.equals("PO_LINES") || poLevel.equals("MTL_SYSTEM_ITEMS")) {
+                                else if("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
                                     purchaseText = purchaseText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
                                 }
                             }
