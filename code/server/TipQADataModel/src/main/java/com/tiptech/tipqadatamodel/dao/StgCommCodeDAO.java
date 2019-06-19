@@ -101,6 +101,7 @@ public class StgCommCodeDAO {
             }
             session.close();
             throw e;
+
         }
         
         return response;

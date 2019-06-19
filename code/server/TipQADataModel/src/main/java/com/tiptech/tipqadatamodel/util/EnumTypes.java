@@ -328,6 +328,7 @@ public final class EnumTypes {
         BOM ("BOM"),
         COMMODITY ("Commodity"),
         CONTRACT ("Contract"),
+        PROJECT ("Project"),
         CUSTOMER ("Customer"),
         ITEM_MASTER ("ItemMaster"),
         PO_LINE ("POLine"),
@@ -452,6 +453,18 @@ public final class EnumTypes {
             return value;
         }
     };
-    
+
+    public static enum LOG_MESSAGE {
+        SYSTEM ("system");
+
+        private final String value;
+        private LOG_MESSAGE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
     
 }
