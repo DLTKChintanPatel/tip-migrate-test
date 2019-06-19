@@ -15,10 +15,10 @@
                             class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
                         ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
+                    <!-- <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
                         ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()"
-                        ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
                 </div>
                 <!-- <div style="margin-top: 5px">
                     <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}"
@@ -52,7 +52,7 @@
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="">
+                        <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="">
                         <span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -63,7 +63,7 @@
                         <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="">
                         <span ng-click="vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -74,7 +74,7 @@
                         <label>{{vm.vari[0].WORK_CENTER}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="">
                         <span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -85,8 +85,8 @@
                         <label>{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="">
-                        <span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" ng-disabled="vm.domain.gtSetup.editProject == 'F'">
+                        <span ng-click="vm.domain.gtSetup.editProject == 'T' && vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -96,8 +96,8 @@
                         <label>{{vm.vari[0].CONTRACT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="">
-                        <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                        <span ng-click="vm.domain.gtSetup.editContract == 'T' && vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -109,7 +109,7 @@
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="">
                         <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -118,14 +118,16 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label>{{vm.vari[0].DATE_TAKEN}}</label>
+                        <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTaken" ng-change="">
+                        <input type="date" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTaken" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="date" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturn" ng-change="">
@@ -136,7 +138,7 @@
                         <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="">
+                        <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="">
                         <span ng-click="vm.openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -148,7 +150,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
-            <div id="checkInEmployeeComments" contenteditable="false" ng-model="vm.domain.outByEmployeeInfo.commentsText" style="height:300px"></div>
+            <div id="checkOutEmployeeComments" class="form-control" contenteditable="false" ng-model="vm.domain.outByEmployeeInfo.commentsText" style="height:300px"></div>
         </fieldset>
     </div>
 

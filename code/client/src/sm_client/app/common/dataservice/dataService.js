@@ -1,4 +1,4 @@
-// LINT_TAG 4B134E5B5468685B5F7F957D72E559A36E7A133B0B4A47BEE607260CD6B38454
+// LINT_TAG F84FF2946D58377F2348691FDF3712AC4A188438F4215095C1DCFC9CFA81494C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7190,6 +7190,10 @@ class DataService {
     }
     getGtCalResultList(params) {
         return this.doPut('gt/getGtCalResultList', params);
+    }
+
+    checkOutTransactionOutByEmployee(params) {
+        return this.doPut('gt/checkOutTransactionOutByEmployee', params);
     }
 
     getRiTransactHistList(params) {

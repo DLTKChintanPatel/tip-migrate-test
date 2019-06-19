@@ -1,4 +1,4 @@
-// LINT_TAG A111F02958F305AEA1523842F0C9EA130748405D7F289DC4DCE20946A98D988D
+// LINT_TAG A1F03687A36F0FF6A16EF428FA0523F924944C970C5DE086E125415F0DF35268
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -176,135 +176,136 @@ class CheckOutTransactionController extends ComponentController {
         });
     }
 
-    // getRequestEmployee() {
-    //     if (this.domain.stateChanging) {
-    //         return;
-    //     } else if (this.domain.header.loginId == null || this.domain.header.loginId == "") {
-    //         this.domain.requestingEmployee = {};
-    //         this.validateEmployee();
-    //     } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
-    //         this.domain.header = {
-    //             ...this.domain.requestingEmployee
-    //         };
-    //         if(this.domain.invalidPassword) {
-    //             this.promptForPassword();
-    //         }
-    //     } else {
-    //         let params = {
-    //             loginId: this.domain.header.loginId,
-    //             businessUnit: this.userData.businessUnit
-    //         };
-    //         this.checkOutTransactionService.getLoginIdList(params).then(data => {
-    //             if (data.message) {
-    //                 this.showWarningMessage(data.message);
-    //             } else if (!data.loginIdList || data.loginIdList.length == 0) {
-    //                 this.domain.requestingEmployee = {};
-    //                 this.validateEmployee();
-    //             } else {
-    //                 this.domain.requestingEmployee = data.loginIdList[0];
-    //                 this.domain.header = {
-    //                     ...this.domain.requestingEmployee
-    //                 };
-    //                 this.validateEmployee();
+    getRequestEmployee($event) {
+        console.log($event);
+        if (this.domain.stateChanging) {
+            return;
+        } else if (this.domain.header.loginId == null || this.domain.header.loginId == "") {
+            this.domain.requestingEmployee = {};
+            this.validateEmployee();
+        } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
+            this.domain.header = {
+                ...this.domain.requestingEmployee
+            };
+            if (this.domain.invalidPassword) {
+                this.promptForPassword();
+            }
+        } else {
+            let params = {
+                "loginId":      this.domain.header.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.checkOutTransactionService.getLoginIdList(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (!data.loginIdList || data.loginIdList.length == 0) {
+                    this.domain.requestingEmployee = {};
+                    this.validateEmployee();
+                } else {
+                    this.domain.requestingEmployee = data.loginIdList[0];
+                    this.domain.header = {
+                        ...this.domain.requestingEmployee
+                    };
+                    this.validateEmployee();
 
-    //                 if(this.domain.requestingEmployee.loginId) {
-    //                     this.promptForPassword()
-    //                 }
-    //             }
-    //         });
-    //     }
-    // }
+                    if (this.domain.requestingEmployee.loginId) {
+                        this.promptForPassword();
+                    }
+                }
+            });
+        }
+    }
 
-    // requestEmployeeChanged() {
-    //     this.domain.requestingEmployee = {};
-    //     this.domain.invalidPassword = true;
-    //     this.domain.header = {
-    //         ...this.domain.header,
-    //         firstName: '',
-    //         lastName: '',
-    //         deptNum: '',
-    //         workShift: ''
-    //     };
-    // }
+    requestEmployeeChanged() {
+        this.domain.requestingEmployee = {};
+        this.domain.invalidPassword = true;
+        this.domain.header = {
+            ...this.domain.header,
+            "firstName": '',
+            "lastName":  '',
+            "deptNum":   '',
+            "workShift": ''
+        };
+    }
 
-    // invalidHeader() {
-    //     this.domain.invalidHeader = true;
-    //     this.domain.header = {};
-    //     this.domain.requestingEmployee = {};
-    //     angular.element('#checkOutTransactionRequestEmployee').focus();
-    // }
+    invalidHeader() {
+        this.domain.invalidHeader = true;
+        this.domain.header = {};
+        this.domain.requestingEmployee = {};
+        angular.element('#checkOutTransactionRequestEmployee').focus();
+    }
 
-    // validateEmployee() {
-    //     if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.objectIsEmpty(this.domain.requestingEmployee)) {
-    //         this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
-    //             this.invalidHeader();
-    //         }).catch(err => {
-    //             this.invalidHeader();
-    //         });
-    //     } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.OFF) {
-    //         this.domain.invalidHeader = false;
-    //     } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && (this.domain.header.loginId == null || this.domain.header.loginId == '')) {
-    //         this.domain.invalidHeader = false;
-    //     } else {
-    //         if (this.objectIsEmpty(this.domain.requestingEmployee)) {
-    //             if (this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.LOOKUP) {
-    //                 this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
-    //                     this.invalidHeader();
-    //                 }).catch(err => {
-    //                     this.invalidHeader();
-    //                 });
-    //             } else {
-    //                 this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE',
-    //                     this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-    //                         if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //                             this.domain.invalidHeader = false;
-    //                         } else {
-    //                             this.invalidHeader();
-    //                         }
-    //                     }).catch(err => {
-    //                         this.invalidHeader();
-    //                     });
-    //             }
-    //         }
-    //     }
-    // }
+    validateEmployee() {
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.objectIsEmpty(this.domain.requestingEmployee)) {
+            this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                this.invalidHeader();
+            }).catch(err => {
+                this.invalidHeader();
+            });
+        } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.OFF) {
+            this.domain.invalidHeader = false;
+        } else if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.NULL_ALLOW && (this.domain.header.loginId == null || this.domain.header.loginId == '')) {
+            this.domain.invalidHeader = false;
+        } else {
+            if (this.objectIsEmpty(this.domain.requestingEmployee)) {
+                if (this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.VALIDATION) {
+                    this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                        this.invalidHeader();
+                    }).catch(err => {
+                        this.invalidHeader();
+                    });
+                } else {
+                    this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE',
+                        this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.domain.invalidHeader = false;
+                        } else {
+                            this.invalidHeader();
+                        }
+                    }).catch(err => {
+                        this.invalidHeader();
+                    });
+                }
+            }
+        }
+    }
 
-    // promptForPassword() {
-    //     if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
-    //         angular.element("#authenticationModal").modal("show");
-    //     }
-    // }
+    promptForPassword() {
+        if (this.domain.gtSetup.employeeValidateTrans == 'T' && this.domain.gtSetup.promptPasswd == 'T' && this.userData.loginId != this.domain.requestingEmployee.loginId) {
+            angular.element("#authenticationModal").modal("show");
+        }
+    }
 
-    // validatePassword() {
-    //     let params = {
-    //         loginId: this.domain.requestingEmployee.loginId,
-    //         password: this.domain.requestingEmployee.password
-    //     }
+    validatePassword() {
+        let params = {
+            "loginId":  this.domain.requestingEmployee.loginId,
+            "password": this.domain.requestingEmployee.password
+        };
 
-    //     this.checkOutTransactionService.validatePassword(params).then(data => {
-    //         angular.element("#authenticationModal").modal("hide");
-    //         let warningMessage = null;
-    //         if(data.message) {
-    //             warningMessage = this.getVariMessage(data.message);
-    //         } else if(!data.isValid) {
-    //             warningMessage = this.getVariMessage("PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION");
-    //         } else {
-    //             this.domain.invalidPassword = false;
-    //         }
+        this.checkOutTransactionService.validatePassword(params).then(data => {
+            angular.element("#authenticationModal").modal("hide");
+            let warningMessage = null;
+            if (data.message) {
+                warningMessage = this.getVariMessage(data.message);
+            } else if (!data.isValid) {
+                warningMessage = this.getVariMessage("PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION");
+            } else {
+                this.domain.invalidPassword = false;
+            }
 
-    //         if(warningMessage) {
-    //             this.domain.requestingEmployee.password = null;
-    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-    //                 angular.element('#checkOutTransactionRequestEmployee').focus();
-    //             })
-    //         }
-    //     })
-    // }
+            if (warningMessage) {
+                this.domain.requestingEmployee.password = null;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    angular.element('#checkOutTransactionRequestEmployee').focus();
+                });
+            }
+        });
+    }
 
-    // closePasswordValidationModal() {
-    //     angular.element("#authenticationModal").modal("hide");
-    //     angular.element('#checkOutTransactionRequestEmployee').focus();
-    // }
+    closePasswordValidationModal() {
+        angular.element("#authenticationModal").modal("hide");
+        angular.element('#checkOutTransactionRequestEmployee').focus();
+    }
 
     // // common tree list functions
 
@@ -441,93 +442,93 @@ class CheckOutTransactionController extends ComponentController {
         return selectedList;
     }
 
-    // navigateGrid(index) {
-    //     let treeList = getTreeListInstance(this.domain.treeListContainer);
-    //     treeList.selectRowsByIndexes(index);
-    //     this.currentSelectedKey = treeList.getKeyByRowIndex(index);
-    //     this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
-    // }
+    navigateGrid(index) {
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
+        treeList.selectRowsByIndexes(index);
+        this.currentSelectedKey = treeList.getKeyByRowIndex(index);
+        this.currentSelectedRecord = angular.copy(treeList.getNodeByKey(this.currentSelectedKey).data);
+    }
 
-    // firstRecord() {
-    //     this.navigateGrid(0);
-    // }
+    firstRecord() {
+        this.navigateGrid(0);
+    }
 
-    // lastRecord() {
-    //     let treeList = getTreeListInstance(this.domain.treeListContainer);
-    //     let index = treeList.totalCount() - 1;
-    //     this.navigateGrid(index);
-    // }
+    lastRecord() {
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
+        let index = treeList.totalCount() - 1;
+        this.navigateGrid(index);
+    }
 
-    // nextRecord() {
-    //     let treeList = getTreeListInstance(this.domain.treeListContainer);
-    //     let index = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
-    //     this.navigateGrid(index);
-    // }
+    nextRecord() {
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
+        let index = treeList.getRowIndexByKey(this.currentSelectedKey) + 1;
+        this.navigateGrid(index);
+    }
 
-    // prevRecord() {
-    //     let treeList = getTreeListInstance(this.domain.treeListContainer);
-    //     let index = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
-    //     this.navigateGrid(index);
-    // }
+    prevRecord() {
+        let treeList = getTreeListInstance(this.domain.treeListContainer);
+        let index = treeList.getRowIndexByKey(this.currentSelectedKey) - 1;
+        this.navigateGrid(index);
+    }
 
-    // allowSaveOrCancel() {
-    //     return this.domain.recordEdited;
-    // }
+    allowSaveOrCancel() {
+        return this.domain.recordEdited;
+    }
 
-    // allowNext() {
-    //     if(this.domain.recordEdited){
-    //         return false;
-    //     } else if (this.currentSelectedKey) {
-    //         let treeList = getTreeListInstance(this.domain.treeListContainer);
-    //         let index = treeList.getRowIndexByKey(this.currentSelectedKey);
-    //         if (index == -1) {
-    //             return false;
-    //         } else if (treeList.totalCount() == (index + 1)) {
-    //             return false;
-    //         } else {
-    //             return true;
-    //         }
-    //     } else {
-    //         return false;
-    //     }
-    // }
+    allowNext() {
+        if (this.domain.recordEdited) {
+            return false;
+        } else if (this.currentSelectedKey) {
+            let treeList = getTreeListInstance(this.domain.treeListContainer);
+            let index = treeList.getRowIndexByKey(this.currentSelectedKey);
+            if (index == -1) {
+                return false;
+            } else if (treeList.totalCount() == (index + 1)) {
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return false;
+        }
+    }
 
-    // allowPrev() {
-    //     if(this.domain.recordEdited){
-    //         return false;
-    //     } else if (this.currentSelectedKey) {
-    //         let treeList = getTreeListInstance(this.domain.treeListContainer);
-    //         let index = treeList.getRowIndexByKey(this.currentSelectedKey);
-    //         if (index == -1) {
-    //             return false;
-    //         } else if (index == 0) {
-    //             return false;
-    //         } else {
-    //             return true;
-    //         }
-    //     } else {
-    //         return false;
-    //     }
-    // }
+    allowPrev() {
+        if (this.domain.recordEdited) {
+            return false;
+        } else if (this.currentSelectedKey) {
+            let treeList = getTreeListInstance(this.domain.treeListContainer);
+            let index = treeList.getRowIndexByKey(this.currentSelectedKey);
+            if (index == -1) {
+                return false;
+            } else if (index == 0) {
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return false;
+        }
+    }
 
-    // canDeleteTransaction() {
-    //     if (this.domain.recordEdited) {
-    //         return false;
-    //     } else if (this.domain.selectedRows.length == 0) {
-    //         return false;
-    //     } else if (this.canCheckInPartialTransaction()) {
-    //         return true;
-    //     } else {
-    //         let toolList = this.domain.selectedRows.map(row => row.toolNum);
-    //         let flag = true;
-    //         this.domain.selectedRows.forEach(row => {
-    //             if (!!row.parentIdExpr) {
-    //                 flag = flag & toolList.includes(row.parentIdExpr);
-    //             }
-    //         });
-    //         return flag;
-    //     }
-    // }
+    canDeleteTransaction() {
+        if (this.domain.recordEdited) {
+            return false;
+        } else if (this.domain.selectedRows.length == 0) {
+            return false;
+        } else if (this.canCheckInPartialTransaction()) {
+            return true;
+        } else {
+            let toolList = this.domain.selectedRows.map(row => row.toolNum);
+            let flag = true;
+            this.domain.selectedRows.forEach(row => {
+                if (row.parentIdExpr) {
+                    flag = flag & toolList.includes(row.parentIdExpr);
+                }
+            });
+            return flag;
+        }
+    }
 
     canCheckInPartialTransaction() {
         return !this.objectIsEmpty(this.domain.gtPwAdmin) && this.domain.gtPwAdmin.allowSubToolDeletion == 'T';
@@ -549,85 +550,85 @@ class CheckOutTransactionController extends ComponentController {
         this.generateTree();
     }
 
-    // showLoginIdFindForm(){
-    //     angular.element("#loginIdQuery").modal('show');
-    //     openLoginIdFindForm(this, false);
-    // }
+    showLoginIdFindForm() {
+        angular.element("#loginIdQuery").modal('show');
+        openLoginIdFindForm(this, false);
+    }
 
-    // loginIdFindFormGridClickOK(selectedRows){
-    //     this.domain.header = {
-    //         ...selectedRows[0]
-    //     }
-    //     angular.element("#loginIdQuery").modal('hide');
-    //     this.getRequestEmployee();
-    // }
+    loginIdFindFormGridClickOK(selectedRows) {
+        this.domain.header = {
+            ...selectedRows[0]
+        };
+        angular.element("#loginIdQuery").modal('hide');
+        this.getRequestEmployee();
+    }
 
-    // recordIsEdited() {
-    //     this.domain.recordEdited = true;
-    // }
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+    }
 
-    // checkNavigationValidity() {
-    //     if (this.domain.originalTreeListData.length) {
-    //         this.openSaveCancelWarningModal();
-    //         return true;
-    //     }
-    //     return false;
-    // }
+    checkNavigationValidity() {
+        if (this.domain.originalTreeListData.length) {
+            this.openSaveCancelWarningModal();
+            return true;
+        }
+        return false;
+    }
 
-    // showWarningMessage(message) {
-    //     return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    // }
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
 
-    // openSaveCancelWarningModal() {
-    //     if (this.name != 'checkOutTransaction') {
-    //         this.showWarningMessage('SAVE_DATA_WARNING');
-    //     }
-    // }
+    openSaveCancelWarningModal() {
+        if (this.name != 'checkOutTransaction') {
+            this.showWarningMessage('SAVE_DATA_WARNING');
+        }
+    }
 
-    // fieldReadOnly() {
-    //     return this.objectIsEmpty(this.currentSelectedRecord);
-    // }
+    fieldReadOnly() {
+        return this.objectIsEmpty(this.currentSelectedRecord);
+    }
 
-    // showModal(id) {
-    //     if (!id) return;
-    //     if (!id.includes('#')) {
-    //         id = '#' + id;
-    //     }
-    //     angular.element(id).modal('show');
-    // }
+    showModal(id) {
+        if (!id) return;
+        if (!id.includes('#')) {
+            id = '#' + id;
+        }
+        angular.element(id).modal('show');
+    }
 
-    // hideModal(id) {
-    //     if (!id) return;
-    //     if (!id.includes('#')) {
-    //         id = '#' + id;
-    //     }
-    //     angular.element(id).modal('hide');
-    // }
+    hideModal(id) {
+        if (!id) return;
+        if (!id.includes('#')) {
+            id = '#' + id;
+        }
+        angular.element(id).modal('hide');
+    }
 
-    // cleanup(eventType, event) {
-    //     $log.info("cleanup eventType =" + eventType);
-    //     var doLogout = true;
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             $log.info("goingtostate=", super.getGoingToState());
-    //             if (this.checkNavigationValidity()) {
-    //                 event.preventDefault();
-    //             } else {
-    //                 this.domain.stateChanging = true;
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         default:
-    //             super.cleanup();
-    //     }
-    //     return doLogout;
-    // }
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                $log.info("goingtostate=", super.getGoingToState());
+                if (this.checkNavigationValidity()) {
+                    event.preventDefault();
+                } else {
+                    this.domain.stateChanging = true;
+                }
+                doLogout = false;
+                break;
+            default:
+                super.cleanup();
+        }
+        return doLogout;
+    }
 
-    // focusId(id) {
-    //     this.$timeout(() => {
-    //         angular.element('#' + id).focus();
-    //     }, 0);
-    // }
+    focusId(id) {
+        this.$timeout(() => {
+            angular.element('#' + id).focus();
+        }, 0);
+    }
 
     createRecord() {
         if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
@@ -671,19 +672,21 @@ class CheckOutTransactionController extends ComponentController {
 
     updateCommentsWithHtml() {
         let commentsText = "";
-        if (this.domain.screenName == "FromSupplier") {
-            // TODO
+        if (this.domain.screenName == "OutToSupplier") {
+            commentsText = $("#checkOutSupplierComments").html();
+            this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
         } else if (this.domain.screenName == "TransferIn") {
             // TODO
         } else if (this.domain.screenName == "OutByEmployee") {
-            commentsText = $("#checkInEmployeeComments").html();
+            commentsText = $("#checkOutEmployeeComments").html();
             this.domain.outByEmployeeInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-        } else if (this.domain.screenName == "FromCustomer") {
-            // TODO
+        } else if (this.domain.screenName == "OutToCustomer") {
+            commentsText = $("#checkOutCustomerComments").html();
+            this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
         }
     }
 
-    checkInTransactionData(warningAccepted = []) {
+    checkOutTransactionData(warningAccepted = []) {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         // let commentsText = $('#checkInTransactionMemo2').html();
         // this.domain.selectedRows = this.domain.selectedRows.map(item => {
@@ -691,77 +694,118 @@ class CheckOutTransactionController extends ComponentController {
         //     item.inDate = this.transactionDate;
         //     return item;
         // })
-        this.updateCommentsWithHtml();
-        let params = {
-            "transactionToolList": this.domain.selectedRows.map(row => row.toolNum),
-            "gtType":              this.userData.gtData.gtype,
-            "stockRoom":           this.userData.gtData.stockRoom,
-            "employee":            this.domain.header.loginId,
-            "warningAccepted":     warningAccepted,
-            "businessUnit":        this.userData.businessUnit,
-            "employeeScreenInfo":  this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
-            // "customerScreenInfo": this.domain.screenName == "OutByEmployee" ? this.domain.outToCustomerInfo : null,
-            // "supplierScreenInfo": this.domain.screenName == "OutByEmployee" ? this.domain.outToSupplierInfo : null,
-            // "transferScreenInfo": this.domain.screenName == "OutByEmployee" ? this.domain.outToTransferInfo : null,
-        };
+        if (this.isScreenDataValid()) {
+            this.updateCommentsWithHtml();
+            let params = {
+                "transactionToolList": this.domain.selectedRows.map(row => row.toolNum),
+                "gtType":              this.userData.gtData.gtype,
+                "stockRoom":           this.userData.gtData.stockRoom,
+                "employee":            this.domain.header.loginId,
+                "warningAccepted":     warningAccepted,
+                "businessUnit":        this.userData.businessUnit,
+                "employeeScreenInfo":  this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
+                "supplierScreenInfo":  this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
+                "customerScreenInfo":  this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
+                // "transferScreenInfo": this.domain.screenName == "OutByEmployee" ? this.domain.outToTransferInfo : null,
+            };
 
-        let response = this.checkOutTransactionDataResponse(params);
-        if (response) {
-            response.then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (!this.objectIsEmpty(data.failsList)) {
-                    this.validateCheckOutServerSide(data.failsList);
-                } else {
-                    this.removeTransactionFromCheckOut();
-                }
-            });
+            let response = this.checkOutTransactionDataResponse(params);
+            if (response) {
+                response.then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (!this.objectIsEmpty(data.failsList)) {
+                        this.validateCheckOutServerSide(data.failsList);
+                    } else {
+                        this.removeTransactionFromCheckOut();
+                    }
+                });
+            }
         }
     }
 
-    validateCheckOutServerSide(failsList) {
-        let mapFieldToTools = {};
+    isScreenDataValid() {
+        let isValid = true;
+        if (this.domain.screenName == "OutByEmployee") {
+            isValid = this.validateEmployeeScreenInfo();
+        } else if (this.domain.screenName == "OutToSupplier") {
+            isValid = this.validateSupplierScreenInfo();
+        }
+        return isValid;
+    }
+
+    validateEmployeeScreenInfo() {
+        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturn) {
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
+            return false;
+        }
+        this.domain.outByEmployeeInfo.dateTaken = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateTaken);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateOfExpectedReturn);
+        return true;
+    }
+
+    validateSupplierScreenInfo() {
+        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outToSupplierInfo.dateOfExpectedReturn) {
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
+            return false;
+        } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
+            return false;
+        } else if (this.domain.gtSetup.poValidate == 'V' && (!this.domain.outToSupplierInfo.poNumber || !this.domain.outToSupplierInfo.poLineNumber)) {
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_VALID_PO_NUMBER_AND_PO_LINE_NUMBER_COMBINATION);
+            return false;
+        }
+        this.domain.outToSupplierInfo.dateTaken = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateTaken);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfExpectedReturn);
+        return true;
+    }
+
+    validateCheckOutServerSide(fails) {
+        let mapFieldToTools = [];
         let preventList = [];
         let preventToolList = [];
         this.fieldLabels = {
-            // "location":       this.vari[0].STOCK_ROOM_LOCATION,
-            // "calDueDate":     this.vari[0].DATE_NEXT_CALIBRATION_DUE,
-            // "certificateNum": this.vari[0].CERTIFICATE_NUMBER,
-            // "customerNumber": this.vari[0].CUSTOMER,
-            // "owningContract": this.vari[0].CONTRACT,
+            "locationCode":        this.vari[0].LOCATION_CODE,
+            "workOrder":           this.vari[0].WORK_ORDER,
+            "project":             this.vari[0].PROJECT,
+            "contract":            this.vari[0].CONTRACT,
+            "programCode":         this.vari[0].PROGRAM_CODE,
+            "supplier":            this.vari[0].SUPPLIER,
+            "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
+            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_COMBINATION
         };
-        for (let tool in failsList) {
-            let fails = failsList[tool];
-            for (let field in fails) {
-                if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
-                    if (!preventList.includes(field)) {
-                        preventList.push(field);
-                    }
-                    if (!preventToolList.includes(tool)) {
-                        preventToolList.push(tool);
-                    }
-                    continue;
+        // for (let tool in failsList) {
+        //     let fails = failsList[tool];
+        for (let field in fails) {
+            if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
+                if (!preventList.includes(field)) {
+                    preventList.push(field);
                 }
-                if (!mapFieldToTools[field]) {
-                    mapFieldToTools[field] = [];
-                }
-                mapFieldToTools[field].push(tool);
+                // if (!preventToolList.includes(tool)) {
+                //     preventToolList.push(tool);
+                // }
+                continue;
             }
+            // if (!mapFieldToTools[field]) {
+            //     mapFieldToTools[field] = [];
+            // }
+            mapFieldToTools.push(field);
         }
+        // }
         if (preventList.length) {
             let message = this.getVariMessage('ENTER_VALID_VARIABLE');
             message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
             this.showWarningMessage(message);
-            this.deSelectRowsByKeys(preventToolList);
-        } else if (Object.keys(mapFieldToTools).length) {
-            let failList = Object.keys(mapFieldToTools);
-            this.showNextWarningMessage(0, failList, mapFieldToTools);
+            // this.deSelectRowsByKeys(preventToolList);
+        } else if (mapFieldToTools.length) {
+            let failList = mapFieldToTools;
+            this.showNextWarningMessage(0, failList);
         }
     }
 
-    showNextWarningMessage(index, failList, mapFieldToTools, acceptedWarnings = []) {
+    showNextWarningMessage(index, failList, acceptedWarnings = []) {
         if (index == failList.length) {
-            this.checkInTransactionData(acceptedWarnings);
+            this.checkOutTransactionData(acceptedWarnings);
             return;
         }
         let field = failList[index];
@@ -770,9 +814,9 @@ class CheckOutTransactionController extends ComponentController {
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 acceptedWarnings.push(field);
-                this.showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
+                this.showNextWarningMessage(index + 1, failList,  acceptedWarnings);
             }
-            this.deSelectRowsByKeys(mapFieldToTools[field]);
+            // this.deSelectRowsByKeys(mapFieldToTools[field]);
         });
     }
 
@@ -782,14 +826,14 @@ class CheckOutTransactionController extends ComponentController {
     }
 
     checkOutTransactionDataResponse(params) {
-        if (this.domain.screenName == "FromSupplier") {
-            return this.checkOutTransactionService.saveGtTransactionInFromSupplier(params);
+        if (this.domain.screenName == "OutToSupplier") {
+            return this.checkOutTransactionService.checkOutTransactionToSupplier(params);
         } else if (this.domain.screenName == "TransferIn") {
             return this.checkOutTransactionService.saveGtTransactionInTransferIn(params);
         } else if (this.domain.screenName == "OutByEmployee") {
             return this.checkOutTransactionService.checkOutTransactionOutByEmployee(params);
-        } else if (this.domain.screenName == "FromCustomer") {
-            return this.checkOutTransactionService.saveGtTransactionInFromCustomer(params);
+        } else if (this.domain.screenName == "OutToCustomer") {
+            return this.checkOutTransactionService.checkOutTransactionToCustomer(params);
         }
         return null;
     }
@@ -855,24 +899,45 @@ class CheckOutTransactionController extends ComponentController {
             this.domain.transactionTreeData = dataList ? dataList : [];
             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
+        this.setCheckOutCommentsAccessByScreen(true);
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    setCheckOutCommentsAccessByScreen(accessType) {
+        if (this.domain.screenName == 'OutToSupplier') {
+            this.setCheckOutCommentDivAccess("checkOutSupplierComments", accessType);
+        } else if (this.domain.screenName == 'OutByEmployee') {
+            this.setCheckOutCommentDivAccess("checkOutEmployeeComments", accessType);
+        } else if (this.domain.screenName == 'OutToCustomer') {
+            this.setCheckOutCommentDivAccess("checkOutCustomerComments", accessType);
+        }
+    }
+
+    setCheckOutCommentDivAccess(id, accessType) {
+        $("#" + id).attr('contenteditable', accessType);
     }
 
     allowCreate() {
         return this.domain.header.toolNum && this.domain.header.toolNum.length;
     }
 
-    // allowCheckIn() {
-    //     return !this.domain.recordEdited && this.domain.selectedRows.length;
-    // }
+    allowCheckOut() {
+        return !this.domain.recordEdited && this.domain.selectedRows.length;
+    }
 
-    // allowCancelCheckIn() {
-    //     return !this.domain.recordEdited && this.domain.originalTreeListData.length;
-    // }
+    allowCancelCheckOut() {
+        return !this.domain.recordEdited && this.domain.originalTreeListData.length;
+    }
 
-    // cancelCheckInTransaction() {
-    //     this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_IN');
-    // }
+    cancelCheckOutTransaction() {
+        this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_IN');
+        $("#checkOutEmployeeComments").attr('contenteditable', false);
+        $("#checkOutSupplierComments").attr('contenteditable', false);
+        $("#checkOutCustomerComments").attr('contenteditable', false);
+        this.domain.outByEmployeeInfo.commentsText = "";
+        this.domain.outToSupplierInfo.commentsText = "";
+        this.domain.outByCustomerInfo.commentsText = "";
+    }
 
     // allowMaintenanceDetails() {
     //     return this.currentSelectedRecord && this.currentSelectedRecord.toolNum && this.currentSelectedRecord.intervalCount;

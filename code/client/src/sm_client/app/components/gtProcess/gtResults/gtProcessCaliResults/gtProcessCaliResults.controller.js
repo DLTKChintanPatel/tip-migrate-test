@@ -1,4 +1,4 @@
-// LINT_TAG 3E713C1A6FAA00F0E0284E138292F5E413E137BFDD577E1745679479A49D4493
+// LINT_TAG 8577EE2F0694496CEAE400091E4D7DCD64E381BDA07714CA93F1EA77A953F03A
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -37,7 +37,7 @@ class GtProcessCaliResultsController extends GtResultController {
         this.historyList = [];
 
         let self = this;
-
+        this.userData =  this.dataService.getUser().getUserData();
         // this.getAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
@@ -751,16 +751,26 @@ class GtProcessCaliResultsController extends GtResultController {
     handleFailedToolValidation(message) {
         this.critCodeString = message.split("=")[1];
         let errorMessage = "";
-        if (this.domain.gtType.toolNumbersEntered == 'P') {
-            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+        if (message.includes("TOOL_VALID_FAILED=")) {
+            if (this.domain.gtType.toolNumbersEntered == 'P') {
+                errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+                errorMessage = errorMessage.replace("%1%", this.critCodeString);
+                this.warningMessage = errorMessage;
+                angular.element("#gtCalibResultsWarningModal").modal("show");
+            } else if (this.domain.gtType.toolNumbersEntered == 'M') {
+                errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
+                errorMessage = errorMessage.replace("%1%", this.critCodeString);
+                this.warningYesNoMessage = errorMessage;
+                angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
+            }
+        } else if (message.includes("CRIT_STATUS_VALID_FAILED=")) {
+            errorMessage = this.vari[0].CRIT_STATUS_VALID_FAILED;
             errorMessage = errorMessage.replace("%1%", this.critCodeString);
             this.warningMessage = errorMessage;
             angular.element("#gtCalibResultsWarningModal").modal("show");
-        } else if (this.domain.gtType.toolNumbersEntered == 'M') {
-            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
-            errorMessage = errorMessage.replace("%1%", this.critCodeString);
-            this.warningYesNoMessage = errorMessage;
-            angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
+        } else {
+            this.warningMessage = message;
+            angular.element("#gtCalibResultsWarningModal").modal("show");
         }
     }
 

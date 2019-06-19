@@ -1,0 +1,156 @@
+<div class=" white-bk" style="padding:20px">
+
+        <div class="row" style="margin-bottom: 5px">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
+                <div class="col-md-4">
+                    <div>
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                                class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                                class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                                class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                                class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
+                            ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <!-- <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
+                            ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()"
+                            ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                    </div>
+                    <!-- <div style="margin-top: 5px">
+                        <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}"
+                            ng-disabled="!vm.allowMaintenanceDetails()"
+                            ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+                    </div> -->
+                </div>
+                <div class="col-md-8">
+                    <div class="col-sm-6 has-feedback">
+                        <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                        <input ng-change="vm.valueChanged()" class="form-control" type="date"
+                            id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
+                            ng-disabled="true" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
+                <tiptreelist treelistcontainer="vm.domain.treeListContainer" treelistconfig="vm.treeListConfig"
+                    results="vm.domain.originalTreeListData">
+                </tiptreelist>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <fieldset class="scheduler-border">
+                <div class="col-sm-5">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12"></div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label>{{vm.vari[0].CUSTOMER}}</label>
+                        </div>
+                        <div class="col-sm-8 has-feedback">
+                            <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outToCustomerInfo.customer" ng-change="">
+                            <span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label>{{vm.vari[0].PROGRAM_CODE}}</label>
+                        </div>
+                        <div class="col-sm-6 has-feedback">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.programCode" ng-change="">
+                            <span ng-click="vm.openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4">
+                            <label>{{vm.vari[0].OWNING_CONTRACT}}</label>
+                        </div>
+                        <div class="col-sm-6 has-feedback">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.workCenter" ng-change="">
+                            <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-7">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-4 col-sm-4">
+                            <label>DD 250</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label>DD 1149</label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].PACKING_SLIP_MS_NUMBERS}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD250" ng-change="" >
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD1149" ng-change="" >
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SHIPPING_DOCUMENTS}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.shippingDocuments" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENTS}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="date" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocuments" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SHIPPER_AUTH_DOC}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.shipperAuthDoc" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].DATE_SENT}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="date" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.dateSent" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SHIPPER_AUTH_DATE}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="date" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.shipperAuthDate" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="row margin-btn-rows">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
+                <div id="checkOutCustomerComments" class="form-control" contenteditable="false" ng-model="vm.domain.outToCustomerInfo.commentsText" style="height:300px"></div>
+            </fieldset>
+        </div>
+    
+    </div>
+    
+    <tipcustomerfindform pagescope="vm" lang="vm.vari[0]"></tipcustomerfindform>
+    <tipcontractfindform pagescope="vm" lang="vm.vari[0]"></tipcontractfindform>
+    <tipprogramfindform pagescope="vm" lang="vm.vari[0]"></tipprogramfindform>

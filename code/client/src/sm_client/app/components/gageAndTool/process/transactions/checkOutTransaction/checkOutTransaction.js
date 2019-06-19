@@ -1,4 +1,4 @@
-// LINT_TAG 531069C806D10BDA4917A6334B44C5997E2D4C54B818AEE2961D7DE64E8529CD
+// LINT_TAG C392650B00797730372CD642025FFB48A2F931D91A0EF126413821F2B154AD41
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,8 +8,8 @@ import 'angular-sanitize';
 import checkOutTransactionService from './checkOutTransaction.svc';
 import checkOutTransactionDomain from './checkOutTransaction.domain';
 import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
-// import fromCustomer from "./fromCustomer/fromCustomer";
-// import fromSupplier from "./fromSupplier/fromSupplier";
+import outToCustomer from "./outToCustomer/outToCustomer";
+import outToSupplier from "./outToSupplier/outToSupplier";
 import outByEmployee from "./outByEmployee/outByEmployee";
 // import transferIn from "./transferIn/transferIn";
 import treeList from "../../../../treeList/treeList";
@@ -23,8 +23,8 @@ let checkOutTransaction = angular.module('gtcheckouttransaction', [
     'ui.bootstrap',
     messageDialogBox.name,
     treeList.name,
-    // fromCustomer.name,
-    // fromSupplier.name,
+    outToCustomer.name,
+    outToSupplier.name,
     outByEmployee.name,
     // transferIn.name,
     loginIdFindForm.name,
@@ -36,7 +36,7 @@ let checkOutTransaction = angular.module('gtcheckouttransaction', [
 
         $stateProvider
             .state('app.gtcheckouttransaction', {
-                "abstract":   false,
+                "abstract": false,
                 "url":      '/gtcheckouttransaction',
                 "template": '<gtcheckouttransaction></gtcheckouttransaction>'
             });

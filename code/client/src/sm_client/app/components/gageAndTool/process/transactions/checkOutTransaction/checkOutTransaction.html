@@ -4,7 +4,7 @@
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
             <input id="checkOutTransactionRequestEmployee" type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
-                ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()">
+                ng-blur="vm.getRequestEmployee($event)" ng-change="vm.requestEmployeeChanged()">
             <span ng-click="vm.showLoginIdFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -57,7 +57,7 @@
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" ui-sref-active="active" ng-hide="vm.customerTabIsDisabled">
                 <a id="nav_tab_checkouttransaction_1" ng-attr-title="{{vm.vari[0].OUT_TO_CUSTOMER}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtocustomer"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].OUT_TO_CUSTOMER}}
                 </a>
@@ -71,13 +71,13 @@
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.supplierTabIsDisabled">
                 <a id="nav_tab_checkouttransaction_3" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromsupplier"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtosupplier"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].OUT_TO_SUPPLIER}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.transferTabIsDisabled">
-                <a id="nav_tab_checkouttransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_OUT}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transactionintransferin" aria-controls="tab_disposition"
+                <a id="nav_tab_checkouttransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_OUT}}" class="inner_tab wrap-lablel" ui-sref="" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].TRANSFER_OUT}}
                 </a>
@@ -88,24 +88,27 @@
 </div>
 
 <div class="white-bk">
-    <div class="row margin-btn-rows">
+    <!-- <div class="row margin-btn-rows">
         <div class="col-md-offset-4 col-md-2 text-center">
             <label ng-attr-title="{{vm.vari[0].TRANSACTION_DATE}}">{{vm.vari[0].TRANSACTION_DATE}}</label>
         </div>
         <div class="col-md-2 text-center">
             <input class="form-control" ng-model="vm.transactionDate" type="date">
         </div>
-    </div>
+    </div> -->
     <div class="row margin-btn-rows">
         <div class="col-md-6">
             <label
                 >{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
-        <div class="col-md-6">
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkInTransactionData()" ng-disabled="!vm.allowCheckIn()">
-                <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.vari[0].CHECK_IN}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.cancelCheckInTransaction()" ng-disabled="!vm.allowCancelCheckIn()">
-                <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.vari[0].CANCEL_CHECK_IN}}</button>
+        <div class="col-md-3">
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkOutTransactionData()" ng-disabled="!vm.allowCheckOut()">
+                <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.vari[0].CHECK_OUT}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.cancelCheckOutTransaction()" ng-disabled="!vm.allowCancelCheckOut()">
+                <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.vari[0].CANCEL_CHECK_OUT}}</button>
+        </div>
+        <div class="col-md-3">
+            <label>{{SEND_NOTIFICATION_TO_PROGRAM}}</label><input type="checkbox" ng-model="vm.domain.outToCustomerInfo.sendNotifToProgram">
         </div>
     </div>
 </div>
