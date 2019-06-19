@@ -1,4 +1,4 @@
-// LINT_TAG A6B2F196EC3647236D7E3B795EDB8D894CDAB101E149FBD73F01E9684B3F2B73
+// LINT_TAG DC1D6316A7CB91E4D40C799604643968ABA464C93BFEE43E9DC1B5FC4177A9DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.util.AgentUtil;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -50,24 +49,22 @@ public class ProcessTipQaAgentSchedule {
     @Autowired
     public ProcessTipQaAgentSchedule(InterfaceToTipQaService interfaceToTipQaService, InterfaceDAO interfaceDAO) {
 
-            String serverName = null;
-            try {
-                serverName = InetAddress.getLocalHost().getHostName();
-            } catch (UnknownHostException ex) {
-                logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
-            }
-        
-            List<AgentInfoDTO> localAgentsInfo = new ArrayList();
-            try {
-                if (!StringHelper.isNullorEmpty(serverName)) {
-                    localAgentsInfo = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.ORACLE.getValue(), serverName);
-                }
-
-            }
-        catch (SQLException ex) {
+        String serverName = null;
+        try {
+            serverName = InetAddress.getLocalHost().getHostName();
+        } catch (UnknownHostException ex) {
             logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
         }
-        catch (IOException ex) {
+
+        List<AgentInfoDTO> localAgentsInfo = new ArrayList();
+        try {
+            if (!StringHelper.isNullorEmpty(serverName)) {
+                localAgentsInfo = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.ORACLE, serverName);
+            }
+
+        } catch (SQLException ex) {
+            logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
+        } catch (IOException ex) {
             logger.error(ProcessTipQaAgentSchedule.class.getName() + ": " + ex);
         }
             
@@ -83,13 +80,15 @@ public class ProcessTipQaAgentSchedule {
                         ScheduledExecutorService scheduler = scheduledTaskExecutorService.getInstance();
                         ProcessTipQaAgentThreadSchedule processAgent = new ProcessTipQaAgentThreadSchedule(interfaceToTipQaService, agentInfo, agentRequest);
 
-                        String sInterval = (StringHelper.isNullorEmpty(agentOptions.scheduleInterval) ? "1" : agentOptions.scheduleInterval);
-                        int scheduleInterval = Integer.parseInt(sInterval);
-                        String sType = (StringHelper.isNullorEmpty(agentOptions.scheduleType) ? "Minutes" : agentOptions.scheduleType);
-                        TimeUnit scheduleType = AgentUtil.convertScheduleType(sType);
+                        /** @TODO: Convert schedule interval / type
+                            String sInterval = (StringHelper.isNullorEmpty(agentOptions.scheduleInterval) ? "1" : agentOptions.scheduleInterval);
+                            int scheduleInterval = Integer.parseInt(sInterval);
+                            String sType = (StringHelper.isNullorEmpty(agentOptions.scheduleType) ? "Minutes" : agentOptions.scheduleType);
+                            TimeUnit scheduleType = AgentUtil.convertScheduleType(sType);
+                         */
+                        int scheduleInterval = 1;
+                        TimeUnit scheduleType = TimeUnit.MINUTES;
 
-                        //int scheduleInterval = 5;
-                        //TimeUnit scheduleType = TimeUnit.MILLISECONDS;
                         if (!Objects.isNull(scheduler) && !futuresToTipQa.containsKey(agentKey)) {
                             futuresToTipQa.putIfAbsent(agentKey, (Future<Boolean>) scheduler.scheduleWithFixedDelay(processAgent, 0, scheduleInterval, scheduleType));
                         }

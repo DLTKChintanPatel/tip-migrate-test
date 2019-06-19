@@ -16,6 +16,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -81,5 +82,34 @@ public class RiPoLineItemDAO {
             return null;
         }
         return list.get(0);
+    }
+
+    public Boolean updateSavePoLine(RiPoLineItem poLineItem, Boolean isNewRecord) throws Exception {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                poLineItem.setRStatus("A");
+                session.save(poLineItem);
+            }
+            else{
+                session.update(poLineItem);
+            }
+            tx.commit();
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return response;
     }
 }

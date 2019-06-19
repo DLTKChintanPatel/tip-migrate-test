@@ -1,4 +1,4 @@
-// LINT_TAG 72592F33102FB39DD2D8A86CF666CCB5ADAA0C5F0034D51FBCE3FA9321F6BCCD
+// LINT_TAG EB7E41DB125422A8E26D4531F73EEEE45FE6BF22D413E9068F609D8FF532B3BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,14 @@ import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -62,6 +70,9 @@ public class InterfaceDAO {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private UtilDAO utilDAO;
     
     public GInterfaceProfile getInterfaceProfile(String profileName) {
         Session session = sessionFactory.getCurrentSession();
@@ -156,6 +167,32 @@ public class InterfaceDAO {
 //
 //        return interfaceProfileList;
 //    }
+    
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
+        List<InterfaceProfileToBuDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select PB.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB, G_BUSINESS_UNIT B ");
+		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+		sql.append("  and PB.BUSINESS_UNIT = B.BUSINESS_UNIT");
+		sql.append("  and P.MRP_VERSION = B.MRP_VERSION");
+		sql.append("  and P.MRP_TYPE = :mrpType");
+		sql.append("  and B.R_STATUS = :rStatus");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("mrpType", mrpType.getValue());
+        query.setParameter("rStatus", "A");
+
+        List<Object[]> profiles = query.list();
+        for (Object[] queryResult : profiles) {
+            InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
     
     public List<GInterfaceProfile> getInterfaceProfiles() {
         Session session = sessionFactory.getCurrentSession();
@@ -271,20 +308,20 @@ public class InterfaceDAO {
         return response;
     }
 
-    public List<AgentInfoDTO> getAgentsInfoByServer(String serviceType, String agentServer) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select * ");
 		sql.append("from G_AGENT_STATUS_V ");
-		sql.append("where SERVICE_TYPE = :serviceType ");
+		sql.append("where SERVICE_TYPE = :mrpType ");
 		sql.append("  and AGENT_SERVER = :agentServer ");
 		sql.append("  and AGENT_STATUS = :agentStatus ");
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("serviceType", serviceType);
+        query.setParameter("mrpType", mrpType.getValue());
         query.setParameter("agentServer", agentServer);
         query.setParameter("agentStatus", "Active");
 
@@ -420,7 +457,29 @@ public class InterfaceDAO {
         predicates.add(builder.in(root.get("agentObject")).value(agentType));
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        return session.createQuery(criteria).list();
+        List<GAgentOverwriteSettings> response = session.createQuery(criteria).list();
+        if(response == null || response.isEmpty()) {
+            response = new ArrayList<>();
+            Class className = getStagingDomainClassForAgent(agentType);
+            if(className != null) {
+                List<String> columns = utilDAO.getColumnsForEntity(className);
+                for(String column: columns) {
+                    if(ignoreColumnForOverwriteSettings(column)) {
+                        continue;
+                    }
+                    GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
+                    newRecord.setAgent(interfaceType);
+                    newRecord.setAgentObject(agentType);
+                    newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
+                    newRecord.setKeyValue("<ALL>");
+                    newRecord.setOverwriteField(column);
+                    newRecord.setOverwriteSetting(0);
+                    newRecord.setBusinessUnit(businessUnit);
+                    response.add(newRecord);
+                }
+            }
+        }
+        return response;
     }
     
     
@@ -446,6 +505,66 @@ public class InterfaceDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    public Class getStagingDomainClassForAgent(String agent) {
+        switch(agent){
+            case "ASL":
+                return StgAsl.class;
+            case "Commodity":
+                return StgCommCode.class;
+            case "Customer":
+                return StgCustomer.class;
+            case "Contract":
+                return StgProject.class;
+            case "ItemMaster":
+                return StgItemMaster.class;
+            case "POLine":
+                return StgPoLineItem.class;
+            case "Vendor":
+                return StgVendor.class;
+            case "WorkOrder":
+                return StgWorkOrder.class;
+            default:
+                return null;
+        }
+    }
+    
+    public String getStagingKeyFieldForAgent(String agent) {
+        switch(agent){
+            case "ASL":
+                return "VENDOR_NUMBER";
+            case "Commodity":
+                return "COMM_REF_NUM";
+            case "Customer":
+                return "CUSTOMER_NUMBER";
+            case "Contract":
+                return "PROJECT";
+            case "ItemMaster":
+                return "PART_NUMBER";
+            case "POLine":
+                return "PO_NUMBER";
+            case "Vendor":
+                return "V_NUMBER";
+            case "WorkOrder":
+                return "WORK_ORDER";
+            default:
+                return null;
+        }
+    }
+    
+    public Boolean ignoreColumnForOverwriteSettings(String columnName) {
+        List<String> ignoredColumns = new ArrayList<>();
+        ignoredColumns.add("BUSINESS_UNIT");
+        ignoredColumns.add("R_STATUS");
+        ignoredColumns.add("TRANS_TYPE");
+        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+        ignoredColumns.add("HOST_MRP_TYPE");
+        ignoredColumns.add("HOST_ORGANIZATION");
+        ignoredColumns.add("ERROR_CODE");
+        ignoredColumns.add("ERROR_MSG");
+        return ignoredColumns.contains(columnName);
     }
 
 }

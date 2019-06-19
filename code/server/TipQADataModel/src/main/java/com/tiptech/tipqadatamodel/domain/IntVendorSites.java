@@ -1,4 +1,4 @@
-// LINT_TAG D0638E11129C65EF10AA19D668702B313110EBA6BD39E0C0765FA72D9AAF4175
+// LINT_TAG DDF6CA0F01E78D256EF18D3477AD75A89827F9DD9EFB6CCD0CFCD85E542BD2F0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -43,6 +43,7 @@ public class IntVendorSites  extends DomainBase {
      private String VName2;
      private Boolean errorCode;
      private Clob errorMsg;
+
 
     public IntVendorSites() {
     }
@@ -317,8 +318,6 @@ public class IntVendorSites  extends DomainBase {
     public void setErrorMsg(Clob errorMsg) {
         this.errorMsg = errorMsg;
     }
-
-
 
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 33D1635A0CF84B9238A0EEA4688CD969ADF6C0CEA3A5E510683C99FFC4BE1ADC
+// LINT_TAG 17A78103375FF015DD61454B91CB664C236A26A282937957B31BB64CC32C0A7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,9 +56,7 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
-import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
-import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.net.InetAddress;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -115,10 +113,6 @@ public class AssetManagementService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
-    @Autowired
-    private GageAndToolService gageAndToolService;
-
-
     /**
      *
      * @param req AssetRequestDTO

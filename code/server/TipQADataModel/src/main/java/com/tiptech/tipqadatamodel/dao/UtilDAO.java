@@ -1,13 +1,17 @@
-// LINT_TAG C8E588DC133B3332D5445E947FF154E2315255D82D71F725658A9CB88D9774AB
+// LINT_TAG BC1ADE81D8D199D487A090E6426387AE9D5FBB78B1824C77EEF2D360E2F3714C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.metamodel.spi.MetamodelImplementor;
+import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -74,6 +78,20 @@ public class UtilDAO extends BaseDAO {
             currentDate = new Date(ts.getTime());
         }
         return currentDate;
+    }
+    
+    public <T> List<String> getColumnsForEntity(Class<T> domain) {
+        MetamodelImplementor metamodel = (MetamodelImplementor) sessionFactory.getMetamodel();
+        AbstractEntityPersister aep = ((AbstractEntityPersister) metamodel.entityPersister(domain));
+        String[] properties = aep.getPropertyNames();
+        List<String> columnList = new ArrayList<>();
+        for (int nameIndex = 0; nameIndex != properties.length; nameIndex++) {
+            String[] columns = aep.getPropertyColumnNames(nameIndex);
+            if (columns != null && columns.length > 0) {
+                columnList.add(columns[0]);
+            }
+        }
+        return columnList;
     }
    
 }

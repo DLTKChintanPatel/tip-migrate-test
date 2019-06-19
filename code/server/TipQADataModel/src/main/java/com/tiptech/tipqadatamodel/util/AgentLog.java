@@ -1,4 +1,4 @@
-// LINT_TAG 33036D785AF10BF7EA1A5F029960E6637B903574E9215433493D5CB571BE5A96
+// LINT_TAG F2F78131867F20DBB3F3EF5913F8B9636A37431D03D36A584469AB21909BED0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,7 @@ public class AgentLog {
         
         //Ignore the incoming log trace if higher than asked by agent
         //Push the header log only if incoming log level is less than or equal to Agent Option's log setting 
-        if (((logLevel.getValue() >= 0) && (logOption.getIntValue() >= 0)) && (logLevel.getValue() <= logOption.getIntValue())) {
+        if (logOption != null && ((logLevel.getValue() >= 0) && (logOption.getIntValue() >= 0)) && (logLevel.getValue() <= logOption.getIntValue())) {
             
             AgentLogDTO agentLogDTO = new AgentLogDTO(agentInfo.getMrpType(), 
                     agentInfo.getInterfaceType(), agentInfo.getAgentType(), 

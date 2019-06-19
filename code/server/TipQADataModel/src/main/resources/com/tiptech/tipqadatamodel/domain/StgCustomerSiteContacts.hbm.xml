@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts" optimistic-lock="version" table="STG_CUSTOMER_SITE_CONTACTS">
+        <comment></comment>
+        <id name="customerSiteContactsId" type="long">
+            <column name="CUSTOMER_SITE_CONTACTS_ID" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">STG_CUSTOMER_SITE_CONTACTS_SEQ</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="customerNumber" type="string">
+            <column name="CUSTOMER_NUMBER" length="30" not-null="true"/>
+        </property>
+        <property name="hostAddressId" type="string">
+            <column name="HOST_ADDRESS_ID" length="20" not-null="true"/>
+        </property>
+        <property name="hostContactId" type="string">
+            <column name="HOST_CONTACT_ID" length="20" not-null="true"/>
+        </property>
+        <property name="lastName" type="string">
+            <column name="LAST_NAME" length="50" not-null="true"/>
+        </property>
+        <property name="firstName" type="string">
+            <column name="FIRST_NAME" length="40"/>
+        </property>
+        <property name="phoneNumber" type="string">
+            <column name="PHONE_NUMBER" length="25"/>
+        </property>
+        <property name="faxNumber" type="string">
+            <column name="FAX_NUMBER" length="25"/>
+        </property>
+        <property name="emailAddress" type="string">
+            <column name="EMAIL_ADDRESS" length="240"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true"/>
+        </property>
+        <property name="errorCode" type="java.lang.Boolean">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsg" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+    </class>
+</hibernate-mapping>
