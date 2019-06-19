@@ -1,4 +1,4 @@
-// LINT_TAG 8036F1A3A873083DD684BE61CCE5019950F310B11E1FB6F74298DD6AD38E8781
+// LINT_TAG 1BE4918C04DCD70F56F4C2B73225D01C9FAF8ADFA899845026E05030FDE67AEE
 'use strict';
 import template from './checkOutTransaction.html!text';
 import controller from './checkOutTransactionState.controller';

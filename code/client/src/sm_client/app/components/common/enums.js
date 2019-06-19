@@ -1,4 +1,4 @@
-// LINT_TAG 711498B1EB5A5C669DBCCD972B4C508BDEE0529273F74748EC1F9DA9FE1656E6
+// LINT_TAG 27644EE9566A05367A242B464A2FB44769B217916DE7BBE6975D2F357D450F16
 'use strict';
 
 class Enums {
@@ -979,6 +979,8 @@ class Enums {
         this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
         this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
         this.GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtOutByEmployeeTreeListContainer";
+        this.GT_OUT_TO_SUPPLIER_TREE_LIST_CONTAINER = "gtOutToSupplierTreeListContainer";
+        this.GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer";
 
         this.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer";
         this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer";
