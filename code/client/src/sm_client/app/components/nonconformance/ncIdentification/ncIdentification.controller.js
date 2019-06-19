@@ -1,4 +1,4 @@
-// LINT_TAG D0D94EA624B314E973E865350B8AFB7792FBE3D679BD18B04F3A86A702FFAC0D
+// LINT_TAG 1806307300CF0A385C595519CEE81AAF9AE25737631211E3DC18E1823A3D7524
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1052,6 +1052,8 @@ class NcIdentificationController extends NonconformanceController {
             this.unassigned = [];
             this.twoPaneDone();
         } else {
+            this.assignedTemp = angular.copy(this.assigned);
+            this.unassignedTemp = angular.copy(this.unassigned);
             let lrparams = {
                 "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
                 "itemOneTitle":        this.vari[0].PART_NUMBER,
@@ -1059,9 +1061,9 @@ class NcIdentificationController extends NonconformanceController {
                 "itemTwoTitle":        this.vari[0].WORK_ORDER,
                 "itemTwo":             this.ncRecord.workOrder,
                 "leftTitle":           this.vari[0].UNASSIGNED,
-                "leftItems":           this.unassigned,
+                "leftItems":           this.unassignedTemp,
                 "rightTitle":          this.vari[0].ASSIGNED,
-                "rightItems":          this.assigned,
+                "rightItems":          this.assignedTemp,
                 "minLeft":             minLeft,
                 "minRight":            minRight,
                 "scrapStatusBySerial": scrapStatusBySerial
@@ -1141,10 +1143,11 @@ class NcIdentificationController extends NonconformanceController {
                         this.loadTraceByLotGrid();
                     }
                 } else if (this.isSerialUpdating) {
-                    if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
-                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
-                        angular.element('#warningMessNcIdent').modal('show');
-                    } else if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
+                    // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
+                    //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                    //     angular.element('#warningMessNcIdent').modal('show');
+                    // } else 
+                    if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
                         this.assignSerial();
                     } else {
                         this.createSerial();
@@ -1177,6 +1180,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.createSerial();
             }
         } else if (this.isTraceBySerial == false && this.isTraceByLotDateHeat == false) {
+            this.serialMasterList = [];
             this.saveNcDataToDb();
         }
     }
@@ -1221,6 +1225,25 @@ class NcIdentificationController extends NonconformanceController {
 
     twoPaneDone() {
         $log.info("twoPaneDone");
+        let transactSnBySerial = {};
+        let serialByTransactSn = {};
+        if (this.ncSerialMasterList && this.ncSerialMasterList.length > 0) {
+            for ( let i = 0; i < this.ncSerialMasterList.length; i++ ) {
+                serialByTransactSn[this.ncSerialMasterList[i].ncTransactSn] = this.ncSerialMasterList[i].sn;
+                transactSnBySerial[this.ncSerialMasterList[i].sn] = this.ncSerialMasterList[i].ncTransactSn;
+            }
+        }
+        if (this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
+            for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
+                if ( this.unassignedTemp.includes(serialByTransactSn[this.ncSerialCreateList[k].ncTransactSn])) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                    angular.element('#warningMessNcIdent').modal('show');
+                    return;
+                }
+            }
+        }
+        this.assigned = angular.copy(this.assignedTemp);
+        this.unassigned = angular.copy(this.unassignedTemp);
         if (this.assigned.length > this.ncRecord.ncLotQty) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
             angular.element('#warningMessForSerial').modal('show');
@@ -1228,7 +1251,8 @@ class NcIdentificationController extends NonconformanceController {
             this.traceBySerialGridData = [];
             for (let i = 0; i < this.assigned.length; i++) {
                 let obj = {
-                    "serialNumber": this.assigned[i]
+                    "serialNumber": this.assigned[i],
+                    "transactSn":   transactSnBySerial[this.assigned[i]]
                 };
                 this.traceBySerialGridData.push(obj);
             }
@@ -1326,6 +1350,15 @@ class NcIdentificationController extends NonconformanceController {
 
     removeSerialNum() {
         if (this.traceBySerialGridSelectedData) {
+            if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0 && this.traceBySerialGridSelectedDataByTransSn && this.traceBySerialGridSelectedDataByTransSn.length > 0) {
+                for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
+                    if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.ncSerialCreateList[k].ncTransactSn)) {
+                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                        angular.element('#warningMessNcIdent').modal('show');
+                        return;
+                    }
+                }
+            }
             this.traceBySerialGridData = this.traceBySerialGridData.filter(element => !this.traceBySerialGridSelectedData.includes(element.serialNumber));
             if (this.traceBySerialGridData.length == 0) {
                 this.disOkRemoveSerialBtn = true;
@@ -1366,7 +1399,7 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element('#warningMessForLot').modal('show');
                 return false;
             }
-            if (this.partInfo.isValid) {
+            if (this.partInfo && this.partInfo.isValid) {
                 for (let i = 0; i < this.traceByLotGridData.length; i++) {
                     if (this.partInfo.traceByLotCode == 'T' && !this.traceByLotGridData[i].lotCode) {
                         this.warningMessForLot = this.vari[0].LOT_CODE_BLANK_WARN;
@@ -3528,13 +3561,17 @@ class NcIdentificationController extends NonconformanceController {
 
     loadTraceBySerialGridData() {
         if (this.workOrder) {
-            this.traceBySerialGridData = this.workOrderSerials;
+            this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : this.workOrderSerials;
             this.numberOfSn = this.traceBySerialGridData.length;
         } else if (this.domain.ncData.serialMaster) {
             this.traceBySerialGridData = this.domain.ncData.serialMaster;
-            this.disOkRemoveSerialBtn = false;
         } else {
-            this.traceBySerialGridData = [];
+            this.traceBySerialGridData = this.traceBySerialGridData ? this.traceBySerialGridData : [];
+        }
+        if (this.traceBySerialGridData.length == 0) {
+            this.disOkRemoveSerialBtn = true;
+        } else {
+            this.disOkRemoveSerialBtn = false;
         }
     }
 
@@ -3572,6 +3609,9 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 this.traceBySerialGridSelectedData = e.selectedRowsData ? e.selectedRowsData.map(function(snElement) {
                     return snElement.serialNumber;
+                }) : [];
+                this.traceBySerialGridSelectedDataByTransSn = e.selectedRowsData ? e.selectedRowsData.map(function(snElement) {
+                    return snElement.transactSn;
                 }) : [];
             }
             // if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
