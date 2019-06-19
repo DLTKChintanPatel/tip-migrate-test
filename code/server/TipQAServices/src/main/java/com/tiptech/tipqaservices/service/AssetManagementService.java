@@ -1,4 +1,4 @@
-// LINT_TAG 33D1635A0CF84B9238A0EEA4688CD969ADF6C0CEA3A5E510683C99FFC4BE1ADC
+// LINT_TAG 17A78103375FF015DD61454B91CB664C236A26A282937957B31BB64CC32C0A7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,7 +112,7 @@ public class AssetManagementService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
-
+    
     /**
      *
      * @param req AssetRequestDTO
@@ -166,6 +166,58 @@ public class AssetManagementService {
 
         return resp;
     }
+    
+//    public Map<String, String> getAssetForWebGtCheckout(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
+//        AssetResponseDTO resp = new AssetResponseDTO();
+//        Map<String, String> fails = new HashMap();
+//        ResultAndMessage resultPair;
+//        ValidationType validation;
+//        String validationResult;
+//        boolean doContinue = true;
+//        GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+//        Date currentDate = new Date();
+//        if (isNull(tool)) {
+//            validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
+//            doContinue = false;
+//            validation = ValidationType.fromString("V");
+//            resultPair = new ResultAndMessage();
+//            resultPair.isSuccessful = false;
+//            if (gageAndToolService.addThisFailure(resultPair, validation, false)) {
+//                fails.put(validationResult, validation.getText());
+//            }
+//        } else {
+//            if (tool.getCalDueDate() != null && currentDate.after(tool.getCalDueDate())) {
+//                validationResult = String.format("Calibration on tool %s is due. Cannot Check Out/Record Tool Usage.", req.getToolNum());
+//            }
+//            if (isNullorEmpty(validationResult)) {
+//                validationResult = validationService.validateAsset(req, tool);
+//                if(!isNullorEmpty(validationResult)){
+//                    doContinue = false;
+//                }  
+//            }
+//            if (doContinue) {
+//                resp.setToolNum(tool.getToolNum());
+//                resp.setToolNumDesc(tool.getToolNumDesc());
+//                resp.setCalDueDate(tool.getCalDueDate());
+//                resp.setGtStatusCode(tool.getGtStatusCode());
+//                resp.setGtype(tool.getGtype());
+//                resp.setStockRoom(tool.getStockRoom());
+//                resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+//                resp.setPriority(tool.getPriority());
+//                resp.setStockRoomLocation(tool.getLocation());
+//                resp.setLocationCode(tool.getLocationCode());
+//            }
+//        }
+//
+//        if (!validationResult.isEmpty()) {
+//            if(doContinue){
+//                resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
+//            resp.setMessage(validationResult);
+//        }
+//
+//        return resp;
+//    }
 
     /**
      * for each asset in the AssetSaveRequestListDTO, call updateAsset
