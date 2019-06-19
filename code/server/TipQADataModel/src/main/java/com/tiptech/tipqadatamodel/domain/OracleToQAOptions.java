@@ -1,4 +1,4 @@
-// LINT_TAG C53B0148D6464DF18CE75EE584E399235B247904F698222E20DB08997C4DA082
+// LINT_TAG 86E24811DB5235ED25A21FE884870985B40F54890658AD9C5FD6BCEF4FD8B214
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import java.util.List;
 public class OracleToQAOptions {
     
     //Public properties only; don't generate getter/setters
+    @JsonProperty("Contract")
+    public  String contract;
 
     @JsonProperty("Project")
     public String project;

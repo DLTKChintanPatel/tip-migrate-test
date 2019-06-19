@@ -1,7 +1,15 @@
+// LINT_TAG E9F5F6D65CF44CDA29E240706F38EDB370F1F04A5CD8B3D46974E66F7DBEE0CA
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
-
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
+import com.tiptech.tipqadatamodel.domain.StgClauseCode;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgPoLineShipment;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -16,8 +24,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.IOException;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 
@@ -121,7 +127,7 @@ public class StgPoLineDAO {
         Session session = sessionFactory.openSession();
 
         try {
-            validatePoLineShipment(poLineShipment, logId, agentInfo);
+           // validatePoLineShipment(poLineShipment, logId, agentInfo);
             if (poLineShipment.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -244,16 +250,72 @@ public class StgPoLineDAO {
         return  response;
     }
 
+    public List<StgClauseCode> getClauseCodes(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgClauseCode.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgClauseCode> response = (List<StgClauseCode>) cr.list();
+        return response;
+    }
 
+    public GClauseCode getClauseCode(String businessUnit, String clauseCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr  = session.createCriteria(GCauseCodes.class);
+        cr.add(Restrictions.eq("businessUnit",businessUnit));
+        cr.add(Restrictions.eq("clauseCode",clauseCode));
 
-
-
-    private void validatePoLine(StgPoLineItem poLine, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
-        //@TODO implement validate logic
+        GClauseCode gClauseCode = (GClauseCode) cr.uniqueResult();
+        if(Objects.isNull(gClauseCode)) {
+            gClauseCode = new GClauseCode();
+            gClauseCode.setRStatus("A");
+            gClauseCode.setClauseCode(clauseCode);
+            gClauseCode.setBusinessUnit(businessUnit);
+        }
+        return gClauseCode;
     }
 
 
-    private void validatePoLineShipment(StgPoLineShipment poLineShipment, long logId,AgentInfoDTO agentInfo) throws SQLException, IOException {
-        //@TODO implement validate logic
+    public List<StgPoLineItemClause> getPolineItemClauses(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgPoLineItemClause.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgPoLineItemClause> response = (List<StgPoLineItemClause>) cr.list();
+        return response;
     }
+
+    RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, String clauseCode ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr  = session.createCriteria(GCauseCodes.class);
+        cr.add(Restrictions.eq("businessUnit",businessUnit));
+        cr.add(Restrictions.eq("clauseCode",clauseCode));
+        cr.add(Restrictions.eq("poNumber",poNumber));
+
+        RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
+        if(Objects.isNull(riPoLineItemClause)) {
+            riPoLineItemClause = new RiPoLineItemClause();
+           // riPoLineItemClause.setR("A");
+            riPoLineItemClause.setClauseCode(clauseCode);
+            riPoLineItemClause.setBusinessUnit(businessUnit);
+            riPoLineItemClause.setPoNumber(poNumber);
+        }
+        return riPoLineItemClause;
+    }
+
+
+
+
+//    private void validatePoLine(StgPoLineItem poLine, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+//        //@TODO implement validate logic
+//    }
+//
+//
+//    private void validatePoLineShipment(StgPoLineShipment poLineShipment, long logId,AgentInfoDTO agentInfo) throws SQLException, IOException {
+//        //@TODO implement validate logic
+//    }
 }

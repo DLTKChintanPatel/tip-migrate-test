@@ -1,5 +1,8 @@
+// LINT_TAG 9D7DB68E4001A513B3553AE641EBB5997E5799504FCA24A5313D76076467613D
 
 package com.tiptech.tipqadatamodel.domain;
+
+
 
 
 public class StgClauseCode extends StgMasterBase {
@@ -8,6 +11,7 @@ public class StgClauseCode extends StgMasterBase {
     private String clauseDesc;
     private String attachmentFileName;
     private String fileAttachment;
+
 
     public long getClauseCodeId() {
       return clauseCodeId;

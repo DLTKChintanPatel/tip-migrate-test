@@ -659,7 +659,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             throws Exception {
         Boolean response = false;
 
-        this.getOracleEBSConnection();
+
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
@@ -1187,7 +1187,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgClauseCode.setBusinessUnit(businessUnit);
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
                         stgClauseCode.setHostLastModifiedDate((Date)queryResult[0]);  //or hostRecordDateSets
-                        stgClauseCode.setHostOrganization((String) queryResult[16]);
+                        stgClauseCode.setHostOrganization( queryResult[16].toString());
 
                         response = stgPoLineDAO.saveClauseCode(stgClauseCode, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
@@ -1216,7 +1216,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 //            //Date hostRecordDateSets = null;
             currentDate = null;
 //
-            if(!Objects.nonNull(sessionFactoryORA)) {
+            if(!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try{
                     SQLQuery query = session.createSQLQuery(sql.toString());
@@ -1245,10 +1245,6 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         else{
                             stgPoLineItem.setrStatus("A");
                         }
-                        if(agentOptions.activateAttachments) {
-
-                        }
-
                         if(agentOptions.activateAttachments) {
                             StringBuilder sqlQuery = new StringBuilder(1204);
                             sqlQuery.append("select * from TIPQA_PO_ATTACHMENTS_V ");
@@ -1293,9 +1289,11 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                                     purchaseText = purchaseText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
                                 }
                             }
-                            //Clob text = clob.setString(1, headerText);
 
-                            //stgPoLineItem.setPurchaseHeaderText();
+                            Clob text = new javax.sql.rowset.serial.SerialClob(headerText.toCharArray());
+                            stgPoLineItem.setPurchaseHeaderText(text);
+                            text = new javax.sql.rowset.serial.SerialClob(purchaseText.toCharArray());
+                            stgPoLineItem.setPurchaseHeaderText(text);
 
                         }
 
@@ -1405,13 +1403,17 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
                     for(Object[] queryResults : hostQualityClause) {
                         String clauseCode = (String) queryResults[10];
+                        if(isNull(clauseCode)) {
+                            //@TODO log
+                            continue;
+                        }
                         String clauseDes =  (String)queryResults[23] + (String)queryResults[22];
                         String transType = (String) queryResults[1];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line Item Clause record: " + clauseCode);
 
                         StgPoLineItemClause  stgPoLineItemClause= new StgPoLineItemClause();
                         if("I".equals(transType)) {
-                            stgPoLineItemClause.setTransType("I");
+                            stgPoLineItemClause.setrStatus("I");
                         }
 
                         stgPoLineItemClause.setBusinessUnit(businessUnit);
