@@ -7521,6 +7521,14 @@ class DataService {
         return this.doPut("ip/uploadIpInspection", params);
     }
 
+    runOnceAgentBackgroundProcessHostToStg(params) {
+        return this.doPut("interface/processAgent", params);
+    }
+
+    runOnceAgentBackgroundProcess(params) {
+        return this.doPut("interface/processAgentToTipQa", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
