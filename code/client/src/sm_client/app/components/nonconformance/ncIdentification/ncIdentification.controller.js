@@ -1,4 +1,4 @@
-// LINT_TAG 801039E46305E61BC8B74746EF6F024650F3A97C109B43C75E42BAE18FAE3899
+// LINT_TAG 18BE27C89B1B60B90F880E366F8BC900B16166B3D6F813B3B09BE57D5C6E5CD5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3802,6 +3802,7 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.$state.go(this.goingToStateWithoutSaving, {});
+            this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         }
     }
 
@@ -3813,7 +3814,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && this.ncRecord.ncsn == null && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.ncRecord.ncsn == null || this.domain.isNcUpdating) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;

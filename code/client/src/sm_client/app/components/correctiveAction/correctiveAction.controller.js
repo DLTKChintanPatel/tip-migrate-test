@@ -1,4 +1,4 @@
-// LINT_TAG F844D7BC8EBA7ACE7FC1B828F548D8432B4AD98BDE928BDD2980587D144CB44F
+// LINT_TAG C997F8E621A8C5AC5642C487E50C6227CDD54209AEFD1CB996F014C9716E8C6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2022,16 +2022,6 @@ class CorrectiveActionController extends ComponentController {
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
         console.log("parent", this.assignToTemp);
         this.scope.$broadcast( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
-    }
-
-    changeState() {
-        this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
-        if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4B79E3E0237BF47AD675E5968196EC977E6B9D98C02E1F62C92DED5D4F27BAF6
+// LINT_TAG 68047B6133F5012A7CB94296874ADA666AED3D056F50089582EC9D1E97AEE7E2
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2146,6 +2146,17 @@ class CaIdentificationController extends CorrectiveActionController {
         });
     }
 
+    changeState() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+        }
+    }
+
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -2153,7 +2164,7 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if (!this.isFromCaUIConfig && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                    if (!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;

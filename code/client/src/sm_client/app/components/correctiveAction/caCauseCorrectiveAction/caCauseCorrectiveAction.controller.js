@@ -1,4 +1,4 @@
-// LINT_TAG 8F25BED7F22164DE8E17C829D5D38E72A21D9F8435B3311A3318947B52FBB77A
+// LINT_TAG 97EF1CC5EE54AAE909E24FEC24FAF78D6F15DEFABFEDE4971011C848BCD00195
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1725,6 +1725,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result.data;
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );
+        }
+    }
+
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caLineItem = this.caData.calineCaCo[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         }
     }
 

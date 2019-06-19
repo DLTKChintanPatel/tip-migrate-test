@@ -1,4 +1,4 @@
-// LINT_TAG 5093005E56675BDDC88595664EE030D98ECEF8F5808A139151E78382DEC3E9EB
+// LINT_TAG 8BC37F974FA2E772D75D3064BCECA66E5931F7AF4F63B4A1EEFC074D6B03CEEB
 
 'use strict';
 import $log from 'hlog';
@@ -1865,6 +1865,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                     }
                 }
             } );
+        }
+    }
+
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         }
     }
 
