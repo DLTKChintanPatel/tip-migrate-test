@@ -1,4 +1,4 @@
-// LINT_TAG 54F6991DCEA6D2CA7FC06EE7CAF03442104C405680D8E98398BE4C290F3F42DF
+// LINT_TAG B0F5ADC32344C3B49EB44B56C677443899626D831292E33B848EBDDB3F173BB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
@@ -24,10 +23,10 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_ORACLE_VERSION;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
@@ -48,8 +47,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 
-import static com.tiptech.tipqadatamodel.util.HostConnectionUtils.sessionFactoryORA;
 import static java.util.Objects.isNull;
+import org.hibernate.SessionFactory;
 
 /**
  * @author mob
@@ -105,21 +104,16 @@ public class InterfaceOracleToTipQaDAO {
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
 
-        /** @TODO: Remove hard coded inputs. Need to get the business unit before fetching InterfaceProfile and generating ConnectionFactory */
-        //GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(businessUnit?);
+        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(MRP_TYPE.ORACLE);
 
-        /** @TODO uncomment to activate host connections */
-
-        GInterfaceProfile profile = interfaceDAO.getInterfaceProfileByMrp("PRD", MRP_TYPE.ORACLE, MRP_ORACLE_VERSION.R12);
-        if (!isNull(profile)
-                && !HostConnectionUtils.generateConnectionFactory(profile.getDbConnUrl(), profile.getSchemaName(), profile.getSchemaPassword())) {
-            logger.error("Error generating connection factory for " + profile.getSchemaName());
+        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
+            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile)) {
+                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
+            }
         }
-
-        //hostConnectionUtils.HostConnectionUtils("jdbc:oracle:thin:@erpr12:1521:vis", "TIPQA710", "TipqaAdmin1");
     }
 
-    public List<String> getOrganizationIds(String[] orgCodes) {
+    public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
         if (!isNull(organizationIds)) {
             return organizationIds;
         }
@@ -142,7 +136,7 @@ public class InterfaceOracleToTipQaDAO {
         return organizationIds;
     }
 
-    public List<String> getOperatingUnits(String[] orgCodes) {
+    public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
         if (!isNull(operatingUnits)) {
             return operatingUnits;
         }
@@ -167,10 +161,10 @@ public class InterfaceOracleToTipQaDAO {
 
     @PreDestroy
     public void destroy() {
-        HostConnectionUtils.destroyConnectionFactory();
+        HostConnectionUtils.destroyConnectionFactories();
     }
 
-    public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentCommodity(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
@@ -185,26 +179,27 @@ public class InterfaceOracleToTipQaDAO {
 
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "COMMODITY");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "COMMODITY");
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CATEGORIES_V ");
             sql.append("where upper(CATEGORY_SET_NAME) = :categorySetName ");
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("and (LAST_UPDATE_DATE > :lastRan)");
             }
 
             Date hostRecordDate = null;
-            //Date hostRecordDateSets = null;
             Date currentDate = null;
 
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+
             if (!isNull(sessionFactoryORA)) {
-                //Session session = HostConnectionUtils.getHostSession();
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    query.setParameter("categorySetName", agentOptions.commCode);  //"PURCHASING"
+                    query.setParameter("categorySetName", agentOptions.commCode);  //eg. "PURCHASING"
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -219,29 +214,22 @@ public class InterfaceOracleToTipQaDAO {
                         hostRecordDate = (Date) queryResult[0];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum);
 
-                        //hostRecordDateSets = (Date)queryResult[2];
                         StgCommCode stgCommodity = new StgCommCode();
                         stgCommodity.setTransType("A");
                         stgCommodity.setrStatus("A");
                         stgCommodity.setCommRefNum(commRefNum);
-                        stgCommodity.setBusinessUnit(businessUnit);
+                        stgCommodity.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgCommodity.setHostLastImportDate(dateUtils.getDateTime());
                         stgCommodity.setHostMrpType(agentInfo.getMrpType());
 
-                        stgCommodity.setHostLastModifiedDate(hostRecordDate);  //or hostRecordDateSets
+                        stgCommodity.setHostLastModifiedDate(hostRecordDate);
                         stgCommodity.setCommDesc((String) queryResult[4]);
                         stgCommodity.setHostOrganization((String) queryResult[8]);
-
-                        //long intSn = intCommCodeDAO.getNextId(businessUnit);
-                        //stgCommodity.setIntCommodityCodeSn(intSn);
 
                         response = stgCommCodeDAO.saveCommodityCode(stgCommodity, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        //if (hostRecordDateSets.after(currentDate)) {
-                        //    currentDate = hostRecordDateSets;
-                        //}
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -257,7 +245,7 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentItemMaster(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
@@ -270,7 +258,7 @@ public class InterfaceOracleToTipQaDAO {
 
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "ITEM_MASTER");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "ITEM_MASTER");
             lastRan = hostDateObj.getDateModified();
 
 
@@ -291,8 +279,10 @@ public class InterfaceOracleToTipQaDAO {
             //Date hostRecordDateSets = null;
             Date currentDate = null;
 
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+
             if (!isNull(sessionFactoryORA)) {
-                //Session session = HostConnectionUtils.getHostSession();
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
@@ -382,7 +372,7 @@ public class InterfaceOracleToTipQaDAO {
                         stgItemMaster.setMslLevel("1");
                         stgItemMaster.setCotsItem("F");
                         stgItemMaster.setExternallyManaged("F");
-                        stgItemMaster.setBusinessUnit(businessUnit);
+                        stgItemMaster.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgItemMaster.setHostLastImportDate(dateUtils.getDateTime());
                         stgItemMaster.setHostMrpType(agentInfo.getMrpType());
 
@@ -408,7 +398,7 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentWorkOrder(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
@@ -416,7 +406,7 @@ public class InterfaceOracleToTipQaDAO {
 
 
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "WORK_ORDER");
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "WORK_ORDER");
         lastRan = hostDateObj.getDateModified();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -431,6 +421,9 @@ public class InterfaceOracleToTipQaDAO {
 
         Date hostRecordDate = null;
         Date currentDate = null;
+
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
 
         if (!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
@@ -449,7 +442,7 @@ public class InterfaceOracleToTipQaDAO {
                 for (Object[] queryResult : hostWorkOrders) {
                     hostRecordDate = (Date) queryResult[0];
                     StgWorkOrder stgWorkOrder = new StgWorkOrder();
-                    stgWorkOrder.setBusinessUnit(businessUnit);
+                    stgWorkOrder.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                     stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
                     stgWorkOrder.setHostMrpType(agentInfo.getMrpType());
                     stgWorkOrder.setHostOrganization((String) queryResult[1]);
@@ -478,7 +471,7 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentASL(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isHostASLEnabled;
         boolean isSuccessful;
 
@@ -496,7 +489,7 @@ public class InterfaceOracleToTipQaDAO {
                 "Started ASL");
 
         isHostASLEnabled = "E".equals(
-                businessUnitDAO.getGBusinessUnit(businessUnit).getHostOrganizationAslEnabled());
+                businessUnitDAO.getGBusinessUnit(gBusinessUnit.getBusinessUnit()).getHostOrganizationAslEnabled());
         isSuccessful = false;
 
         StringJoiner b = new StringJoiner(" ");
@@ -515,7 +508,7 @@ public class InterfaceOracleToTipQaDAO {
                     .add("OR (USING_ORGANIZATION_ID IN :orgIds)))");
         }
 
-        hostDate = interfaceDAO.getAgentHostTableDate(businessUnit, "ASL");
+        hostDate = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "ASL");
         lastRan = hostDate.getDateModified();
         if (!isNull(lastRan)) {
             // lastRan
@@ -524,11 +517,14 @@ public class InterfaceOracleToTipQaDAO {
 
         b.add("ORDER BY USING_ORGANIZATION_ID DESC");
 
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+            
         agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-        orgIds = getOrganizationIds(agentOptions.organizationID.split(";"));
-        opUnits = getOperatingUnits(agentOptions.organizationID.split(";"));
+        orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+        opUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
 
-        businessUnit1 = businessUnitDAO.getMaxRevBusinessUnit(businessUnit);
+        businessUnit1 = businessUnitDAO.getMaxRevBusinessUnit(gBusinessUnit.getBusinessUnit());
 
         if (!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
@@ -625,7 +621,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     StgAsl asl = new StgAsl();
                     asl.setId(Long.parseLong((String) queryResult[0]));
                     asl.setHostOrganization(targetOrgId);
-                    asl.setBusinessUnit(businessUnit);
+                    asl.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                     asl.setHostImportedAt(dateUtils.getDateTime());
                     asl.setHostMrpType(agentInfo.getMrpType());
 
@@ -655,16 +651,16 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
     }
 
-    public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentVendor(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
-        this.getOracleEBSConnection();
+        //this.getOracleEBSConnection();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "VENDOR");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "VENDOR");
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
@@ -677,8 +673,10 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             //Date hostRecordDateSets = null;
             Date currentDate = null;
 
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+
             if (!isNull(sessionFactoryORA)) {
-                //Session session = HostConnectionUtils.getHostSession();
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
@@ -701,7 +699,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgVendor.setTransType("A");
                         stgVendor.setrStatus("A");
                         stgVendor.setvNumber(vNumber);
-                        stgVendor.setBusinessUnit(businessUnit);
+                        stgVendor.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgVendor.setvName(vName);
                         stgVendor.setvType(vType);
                         stgVendor.setSubtierType("P");
@@ -730,7 +728,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
 
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "VENDOR_SITES");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "VENDOR_SITES");
             lastRan = hostDateObj.getDateModified();
 
             sql = new StringBuilder(1024);
@@ -774,7 +772,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         vendorSites.setWww((String) queryResult[18]);
                         vendorSites.setUseForReports("F");
 
-                        vendorSites.setBusinessUnit(businessUnit);
+                        vendorSites.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         vendorSites.setTransType("A");
                         vendorSites.setrStatus("A");
 
@@ -798,7 +796,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
         return response;
     }
 
-    public Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentProject(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
 
@@ -807,7 +805,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "PROJECT");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "PROJECT");
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
@@ -821,8 +819,10 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             //Date hostRecordDateSets = null;
             Date currentDate = null;
 
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+            
             if (!isNull(sessionFactoryORA)) {
-                //Session session = HostConnectionUtils.getHostSession();
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
@@ -844,7 +844,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
-                        stgProject.setBusinessUnit(businessUnit);
+                        stgProject.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgProject.setHostOrganization((String)queryResult[1]);
                         stgProject.setProjectId((int)queryResult[2]);
                         stgProject.setProject((String)queryResult[3]);
@@ -880,7 +880,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
     }
 
 
-    public Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentCustomer(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws  Exception {
         Boolean response = false;
         try {
@@ -904,7 +904,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 //            }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "CUSTOMER");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "CUSTOMER");
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
@@ -918,8 +918,10 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             Date hostRecordDate = null;
             Date currentDate = null;
 
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+            
             if (!isNull(sessionFactoryORA)) {
-                //Session session = HostConnectionUtils.getHostSession();
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
@@ -940,7 +942,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         StgCustomer stgCustomer = new StgCustomer();
                         stgCustomer.setTransType("A");
                         stgCustomer.setrStatus("A");
-                        stgCustomer.setBusinessUnit(businessUnit);
+                        stgCustomer.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgCustomer.setHostLastModifiedDate(hostRecordDate);
                         stgCustomer.setHostLastImportDate(dateUtils.getDateTime());
                         stgCustomer.setHostMrpType(agentInfo.getMrpType());
@@ -964,7 +966,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             // CUSTOMER SITES
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "CUSTOMER_SITE");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "CUSTOMER_SITE");
             lastRan = hostDateObj.getDateModified();
 
             sql = new StringBuilder(1024);
@@ -997,7 +999,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         StgCustomerSites stgCustomerSites = new StgCustomerSites();
                         stgCustomerSites.setTransType("A");
                         stgCustomerSites.setrStatus("A");
-                        stgCustomerSites.setBusinessUnit(businessUnit);
+                        stgCustomerSites.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgCustomerSites.setUseForComplaintReport("F");
 
                         stgCustomerSites.setCustomerNumber( (queryResult[2] != null)? (String) queryResult[2] : "" );
@@ -1032,7 +1034,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             // CUSTOMER SITE CONTACTS
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "CUSTOMER_SITE_CONTACT");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "CUSTOMER_SITE_CONTACT");
             lastRan = hostDateObj.getDateModified();
 
             sql = new StringBuilder(1024);
@@ -1072,7 +1074,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         StgCustomerSiteContacts stgCustomerSiteContacts = new StgCustomerSiteContacts();
                         stgCustomerSiteContacts.setTransType("A");
                         stgCustomerSiteContacts.setrStatus("A");
-                        stgCustomerSiteContacts.setBusinessUnit(businessUnit);
+                        stgCustomerSiteContacts.setBusinessUnit(gBusinessUnit.getBusinessUnit());
 
                         stgCustomerSiteContacts.setHostContactId( (queryResult[3] != null)? queryResult[3].toString() : "");
                         stgCustomerSiteContacts.setCustomerNumber( (String) queryResult[5]);
@@ -1105,7 +1107,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
         return response;
     }
 
-    public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
 
         Boolean response = false;
@@ -1119,7 +1121,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "QUALITY_CLAUSE");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "QUALITY_CLAUSE");
             lastRan = hostDateObj.getDateModified();
             StringBuilder sql = new StringBuilder(1204);
             sql.append("select * from TIPQA_QUALITY_CLAUSE_V ");
@@ -1138,6 +1140,9 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             Date hostRecordDate = null;
             Date currentDate = null;
 
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+            
             if(!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try{
@@ -1149,12 +1154,12 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         query.setParameter("categorySetName","('S')");
                     }
                     if(!agentOptions.attachmentOrganization.isEmpty()) {
-                        organizationIds = getOrganizationIds(agentOptions.attachmentOrganization.split((";")));
-                        operatingUnits = getOperatingUnits(agentOptions.attachmentOrganization.split(";"));
+                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
+                        operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
                     }
                     else{
-                        organizationIds = getOrganizationIds(agentOptions.organizationID.split(";"));
-                        operatingUnits = getOperatingUnits(agentOptions.organizationID.split(";"));
+                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                        operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
                     query.setParameter("orgIds", organizationIds);
                     query.setParameter("operatingUnits", operatingUnits);
@@ -1184,7 +1189,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgClauseCode.setFileAttachment((String) queryResult[9]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
-                        stgClauseCode.setBusinessUnit(businessUnit);
+                        stgClauseCode.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
                         stgClauseCode.setHostLastModifiedDate((Date)queryResult[0]);  //or hostRecordDateSets
                         stgClauseCode.setHostOrganization((String) queryResult[16]);
@@ -1201,7 +1206,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             }
 
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "PURCHASE_ORDER");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "PURCHASE_ORDER");
             lastRan = hostDateObj.getDateModified();
 
 
@@ -1220,7 +1225,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                 Session session = sessionFactoryORA.openSession();
                 try{
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    organizationIds = getOrganizationIds(agentOptions.organizationID.split(";"));
+                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     query.setParameter("orgIds", organizationIds);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -1320,7 +1325,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgPoLineItem.setPurchaseType((String) queryResult[21]);
                         stgPoLineItem.setTransType("A");
 
-                        stgPoLineItem.setBusinessUnit(businessUnit);
+                        stgPoLineItem.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgPoLineItem.setHostLastImportDate(dateUtils.getDateTime());
                         stgPoLineItem.setHostMrpType(agentInfo.getMrpType());
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo);
@@ -1336,7 +1341,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             }
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(businessUnit, "PO_LINE_CLAUSE");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "PO_LINE_CLAUSE");
             lastRan = hostDateObj.getDateModified();
 
             sql = new StringBuilder(1024);
@@ -1377,12 +1382,12 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         query.setParameter("categorySetName","('S')");
                     }
                     if(!agentOptions.attachmentOrganization.isEmpty()) {
-                        organizationIds = getOrganizationIds(agentOptions.attachmentOrganization.split((";")));
-                        operatingUnits = getOperatingUnits(agentOptions.attachmentOrganization.split(";"));
+                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
+                        operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
                     }
                     else{
-                        organizationIds = getOrganizationIds(agentOptions.organizationID.split(";"));
-                        operatingUnits = getOperatingUnits(agentOptions.organizationID.split(";"));
+                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                        operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
                     query.setParameter("orgIds", organizationIds);
                     query.setParameter("operatingUnits", operatingUnits);
@@ -1414,7 +1419,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                             stgPoLineItemClause.setTransType("I");
                         }
 
-                        stgPoLineItemClause.setBusinessUnit(businessUnit);
+                        stgPoLineItemClause.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgPoLineItemClause.setPoNumber((String) queryResults[3]);
                         stgPoLineItemClause.setPoLine((long) queryResults[7]);
                         stgPoLineItemClause.setClauseCode(clauseCode);
