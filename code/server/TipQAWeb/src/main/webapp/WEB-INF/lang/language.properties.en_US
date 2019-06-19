@@ -5617,6 +5617,7 @@ COMBINE_RECEIVERS=Combine Receivers
 SHOW_FOOTER=Show Footer
 DATA_SOURCE=Data Source
 TRACEABILITY_ALLOCATED_LETTER=Traceability has been allocated to one or more NC letters and cannot be modified
+TRACEABILITY_ALLOCATED_TO_SERIAL=One or more selected Serial Number is assigned to NC letters and cannot be modified.
 PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF=Prevent Associated Workorder from being Closed if
 DONE=Done
 SLD_WCA_CAUSECODE=WCA - Cause Code
