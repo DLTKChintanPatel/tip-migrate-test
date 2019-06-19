@@ -1,4 +1,4 @@
-// LINT_TAG 7069BBC8C0121C049CFF7E2070492258EEEBA5BBCE54BE13333C9F2C658836EC
+// LINT_TAG A0647F89CDE0ECED9DD97BC4246517B52E5BC88BA75E9015992D1A9E8FD307D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     ProcessAgentService processAgentService;
     
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        
+        interfaceOracleToTipQaDAO.getOracleEBSConnection();
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(), 
                 request.getMrpType(), request.getAgentType());
@@ -55,9 +55,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             //processAgentService.processAgentSchedule(request, agentInfo);
             //response = true;
 
-            response = processAgentService.processAgentRunOnce(request, agentInfo);
+//            response = processAgentService.processAgentRunOnce(request, agentInfo);
 
-            //response = processAgent(request, agentInfo);
+            response = processAgent(request, agentInfo);
         }
 
         return response;
@@ -67,7 +67,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
-        
+        interfaceOracleToTipQaDAO.getOracleEBSConnection();
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
