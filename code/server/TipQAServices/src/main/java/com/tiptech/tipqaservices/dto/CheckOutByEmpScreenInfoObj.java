@@ -1,4 +1,4 @@
-// LINT_TAG 4599B7655B80EEEC22F0B339587381EF57067E27B8AE88C0605524BF9947484B
+// LINT_TAG A4F77D375E9463FFA14DB85E4ACCE2FBC62A590F2109EAA530D0AFB3037D02D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,7 +23,11 @@ public class CheckOutByEmpScreenInfoObj {
     private String project;
     private String contract;
     private String workOrder;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateTaken;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfExpectedReturn;
     private String programCode;
     private String commentsText;

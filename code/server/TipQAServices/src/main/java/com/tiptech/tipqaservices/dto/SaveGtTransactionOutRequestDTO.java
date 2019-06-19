@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class SaveGtTransactionOutByEmployeeRequestDTO extends BaseRequestDTO{
+public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
     private List<String> transactionToolList;
     private String gtType;
     private String stockRoom;
@@ -21,6 +21,7 @@ public class SaveGtTransactionOutByEmployeeRequestDTO extends BaseRequestDTO{
     private List<String> warningAccepted;
 //    private String businessUnit;
     private CheckOutByEmpScreenInfoObj employeeScreenInfo;
+    private CheckOutToSupScreenInfoObj supplierScreenInfo;
 
     public List<String> getTransactionToolList() {
         return transactionToolList;
@@ -76,6 +77,14 @@ public class SaveGtTransactionOutByEmployeeRequestDTO extends BaseRequestDTO{
 
     public void setEmployeeScreenInfo(CheckOutByEmpScreenInfoObj employeeScreenInfo) {
         this.employeeScreenInfo = employeeScreenInfo;
+    }
+
+    public CheckOutToSupScreenInfoObj getSupplierScreenInfo() {
+        return supplierScreenInfo;
+    }
+
+    public void setSupplierScreenInfo(CheckOutToSupScreenInfoObj supplierScreenInfo) {
+        this.supplierScreenInfo = supplierScreenInfo;
     }
     
     
