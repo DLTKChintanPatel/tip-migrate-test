@@ -1,4 +1,4 @@
-// LINT_TAG DA255A30DD666D02039E561F52D9096FDD125CEDAE65E415B5103E16BE740EBF
+// LINT_TAG F6E61F4F120282B70E89A38C46C744BFD18759FC0B646F99911E68EDF7997BC4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1051,20 +1051,21 @@ class DataService {
 
     setGridLayout(user, gridName, configName, gridSetting) {
         if (gridName) {
-            if (gridSetting.selectedRowKeys) {
-                delete gridSetting.selectedRowKeys;
+            let gridSettingDeepCopy = angular.copy(gridSetting);
+            if (gridSettingDeepCopy.selectedRowKeys) {
+                delete gridSettingDeepCopy.selectedRowKeys;
             }
-            if (gridSetting.filterValue) {
-                delete gridSetting.filterValue;
+            if (gridSettingDeepCopy.filterValue) {
+                delete gridSettingDeepCopy.filterValue;
             }
-            if (gridSetting.columns) {
-                for (var i = 0; i < gridSetting.columns.length; i++) {
-                    if (gridSetting.columns[i].filterValue) {
-                        delete gridSetting.columns[i].filterValue;
+            if (gridSettingDeepCopy.columns) {
+                for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
+                    if (gridSettingDeepCopy.columns[i].filterValue) {
+                        delete gridSettingDeepCopy.columns[i].filterValue;
                     }
                 }
             }
-            var settings = JSON.stringify(gridSetting);
+            var settings = JSON.stringify(gridSettingDeepCopy);
 
             const params = {
                 "loginId":    user.getLoginId(),
