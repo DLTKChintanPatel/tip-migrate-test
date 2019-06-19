@@ -109,5 +109,15 @@
         <comment>Serial number of corresponding SPC_CRITERIA row</comment>
       </column>
     </property>
+    <property name="xbar9SuccInZoneC" type="string">
+       <column length="1" name="XBAR_9_SUCC_IN_ZONE_C">
+         <comment>Flagged 9 successive X bar subgroups on one side of Zone C or beyond</comment>
+       </column>
+    </property>
+    <property name="range9SuccInZoneC" type="string">
+       <column length="1" name="RANGE_9_SUCC_IN_ZONE_C">
+         <comment>Flagged 9 successive range subgroups on one side of Zone C or beyond</comment>
+       </column>
+    </property>
   </class>
 </hibernate-mapping>

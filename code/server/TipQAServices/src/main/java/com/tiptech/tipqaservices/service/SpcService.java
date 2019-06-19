@@ -1,4 +1,4 @@
-// LINT_TAG 2A00B6E216102D9EF846EA4F5653CF9DB019A3D4DA351A92B4558AC5B114E2E
+// LINT_TAG 1218F791266B456184BBBB32F10B0E85BFBA0999DE833BCAE2D71C83822588B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -453,6 +453,7 @@ public class SpcService {
         wecoResult.setXbar2Of3SuccInZoneA("F");
         wecoResult.setXbar4Of5SuccInZoneB("F");
         wecoResult.setXbar8SuccInZoneC("F");
+        wecoResult.setXbar9SuccInZoneC("F");
         wecoResult.setXbar6ConsTrend("F");
         wecoResult.setXbar14ConsAlt("F");
         wecoResult.setXbar8ConsNotInZoneC("F");
@@ -461,6 +462,7 @@ public class SpcService {
         wecoResult.setRange2Of3SuccInZoneA("F");
         wecoResult.setRange4Of5SuccInZoneB("F");
         wecoResult.setRange8SuccInZoneC("F");
+        wecoResult.setRange9SuccInZoneC("F");
         wecoResult.setRange6ConsTrend("F");
         wecoResult.setRange14ConsAlt("F");
         wecoResult.setRange8ConsNotInZoneC("F");
@@ -491,6 +493,9 @@ public class SpcService {
         if ("T".equals(lastWecoResult.getXbar8SuccInZoneC())) {
             events.add("XBAR_WECO_8_SUCC_IN_ZONE_C");
         }
+        if ("T".equals(lastWecoResult.getXbar9SuccInZoneC())) {
+            events.add("XBAR_WECO_9_SUCC_IN_ZONE_C");
+        }
         if ("T".equals(lastWecoResult.getXbar6ConsTrend())) {
             events.add("XBAR_WECO_6_CONS_TREND");
         }
@@ -517,6 +522,9 @@ public class SpcService {
         }
         if ("T".equals(lastWecoResult.getRange8SuccInZoneC())) {
             events.add("RANGE_WECO_8_SUCC_IN_ZONE_C");
+        }
+        if ("T".equals(lastWecoResult.getRange9SuccInZoneC())) {
+            events.add("RANGE_WECO_9_SUCC_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange6ConsTrend())) {
             events.add("RANGE_WECO_6_CONS_TREND");
@@ -555,6 +563,8 @@ public class SpcService {
             testWeco4Of5SuccInZoneB(subgroups, mean, sigma, wecoResults, forRange);
         } else if ("T".equals(setup.getWeco8SuccInZoneC())) {
             testWeco8SuccInZoneC(subgroups, mean, wecoResults, forRange);
+        } else if ("T".equals(setup.getWeco9SuccInZoneC())) {
+            testWeco9SuccInZoneC(subgroups, mean, wecoResults, forRange);
         } else if ("T".equals(setup.getWeco6ConsTrend())) {
             testWeco6ConsTrend(subgroups, wecoResults, forRange);
         } else if ("T".equals(setup.getWeco14ConsAlt())) {
@@ -670,6 +680,27 @@ public class SpcService {
             }
         }
     }
+    
+    private void testWeco9SuccInZoneC(List<BigDecimal> subgroups, BigDecimal mean, List<SpcWecoResult> wecoResults, boolean forRange) {
+        if (subgroups.size() < 9) {
+            return;
+        }
+        int countBelow = 0;
+        int countAbove = 0;
+        for (int i = -9; i < 0; i++) {
+            BigDecimal point = subgroups.get(subgroups.size() + i);
+            if (point.compareTo(mean) < 0) {
+                countBelow++;
+            } else if (point.compareTo(mean) > 0) {
+                countAbove++;
+            }
+        }
+        if ((countBelow == 9) || (countAbove == 9)) {
+            for (int i = -9; i < 0; i++) {
+                setTestWeco9SuccInZoneCFail(i, wecoResults, forRange);
+            }
+        }
+    }
 
     private void setTestWeco8SuccInZoneCFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
         SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
@@ -677,6 +708,16 @@ public class SpcService {
             wecoResult.setRange8SuccInZoneC("T");
         } else {
             wecoResult.setXbar8SuccInZoneC("T");
+        }
+        spcDAO.updateSaveWecoResult(wecoResult);
+    }
+    
+    private void setTestWeco9SuccInZoneCFail(int offset, List<SpcWecoResult> wecoResults, boolean forRange) {
+        SpcWecoResult wecoResult = wecoResults.get(wecoResults.size() + offset);
+        if (forRange) {
+            wecoResult.setRange9SuccInZoneC("T");
+        } else {
+            wecoResult.setXbar9SuccInZoneC("T");
         }
         spcDAO.updateSaveWecoResult(wecoResult);
     }

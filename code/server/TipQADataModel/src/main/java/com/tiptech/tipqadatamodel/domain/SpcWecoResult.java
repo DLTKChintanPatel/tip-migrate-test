@@ -1,4 +1,4 @@
-// LINT_TAG 3BB7FE9793E3349E70E8D3F67B94D885546A029D7A1069F336536BB2EC06FE5C
+// LINT_TAG C42350A73BE21F1607990BFB076755C36D277EED4619B995C4282B7C5437ED42
 package com.tiptech.tipqadatamodel.domain;
 
 public class SpcWecoResult extends DomainBase {
@@ -11,6 +11,7 @@ public class SpcWecoResult extends DomainBase {
     private String xbar2Of3SuccInZoneA;
     private String xbar4Of5SuccInZoneB;
     private String xbar8SuccInZoneC;
+    private String xbar9SuccInZoneC;
     private String xbar6ConsTrend;
     private String xbar14ConsAlt;
     private String xbar8ConsNotInZoneC;
@@ -19,6 +20,7 @@ public class SpcWecoResult extends DomainBase {
     private String range2Of3SuccInZoneA;
     private String range4Of5SuccInZoneB;
     private String range8SuccInZoneC;
+    private String range9SuccInZoneC;
     private String range6ConsTrend;
     private String range14ConsAlt;
     private String range8ConsNotInZoneC;
@@ -28,7 +30,7 @@ public class SpcWecoResult extends DomainBase {
     public SpcWecoResult() {
     }
 
-    public SpcWecoResult(long spcWecoResultPk, long sessionSn, long critSn, String businessUnit, String xbar1OutsideZoneA, String xbar2Of3SuccInZoneA, String xbar4Of5SuccInZoneB, String xbar8SuccInZoneC, String xbar6ConsTrend, String xbar14ConsAlt, String xbar8ConsNotInZoneC, String xbar15ConsInZoneC, String range1OutsideZoneA, String range2Of3SuccInZoneA, String range4Of5SuccInZoneB, String range8SuccInZoneC, String range6ConsTrend, String range14ConsAlt, String range8ConsNotInZoneC, String range15ConsInZoneC, Long resultId) {
+    public SpcWecoResult(long spcWecoResultPk, long sessionSn, long critSn, String businessUnit, String xbar1OutsideZoneA, String xbar2Of3SuccInZoneA, String xbar4Of5SuccInZoneB, String xbar8SuccInZoneC, String xbar9SuccInZoneC, String xbar6ConsTrend, String xbar14ConsAlt, String xbar8ConsNotInZoneC, String xbar15ConsInZoneC, String range1OutsideZoneA, String range2Of3SuccInZoneA, String range4Of5SuccInZoneB, String range8SuccInZoneC, String range9SuccInZoneC, String range6ConsTrend, String range14ConsAlt, String range8ConsNotInZoneC, String range15ConsInZoneC, Long resultId) {
         this.spcWecoResultPk = spcWecoResultPk;
         this.sessionSn = sessionSn;
         this.critSn = critSn;
@@ -37,6 +39,7 @@ public class SpcWecoResult extends DomainBase {
         this.xbar2Of3SuccInZoneA = xbar2Of3SuccInZoneA;
         this.xbar4Of5SuccInZoneB = xbar4Of5SuccInZoneB;
         this.xbar8SuccInZoneC = xbar8SuccInZoneC;
+        this.xbar9SuccInZoneC = xbar9SuccInZoneC;
         this.xbar6ConsTrend = xbar6ConsTrend;
         this.xbar14ConsAlt = xbar14ConsAlt;
         this.xbar8ConsNotInZoneC = xbar8ConsNotInZoneC;
@@ -45,11 +48,28 @@ public class SpcWecoResult extends DomainBase {
         this.range2Of3SuccInZoneA = range2Of3SuccInZoneA;
         this.range4Of5SuccInZoneB = range4Of5SuccInZoneB;
         this.range8SuccInZoneC = range8SuccInZoneC;
+        this.range9SuccInZoneC = range9SuccInZoneC;
         this.range6ConsTrend = range6ConsTrend;
         this.range14ConsAlt = range14ConsAlt;
         this.range8ConsNotInZoneC = range8ConsNotInZoneC;
         this.range15ConsInZoneC = range15ConsInZoneC;
         this.resultId = resultId;
+    }
+
+    public String getXbar9SuccInZoneC() {
+        return xbar9SuccInZoneC;
+    }
+
+    public void setXbar9SuccInZoneC(String xbar9SuccInZoneC) {
+        this.xbar9SuccInZoneC = xbar9SuccInZoneC;
+    }
+
+    public String getRange9SuccInZoneC() {
+        return range9SuccInZoneC;
+    }
+
+    public void setRange9SuccInZoneC(String range9SuccInZoneC) {
+        this.range9SuccInZoneC = range9SuccInZoneC;
     }
 
     public long getSpcWecoResultPk() {
@@ -220,5 +240,3 @@ public class SpcWecoResult extends DomainBase {
         this.resultId = resultId;
     }
 }
-
-

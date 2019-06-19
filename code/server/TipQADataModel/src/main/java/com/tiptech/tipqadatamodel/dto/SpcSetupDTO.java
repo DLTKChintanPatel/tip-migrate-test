@@ -1,4 +1,4 @@
-// LINT_TAG 14B543CEE5D317AF3CC3E9232CA3DCD195FB90E15460741832764DB366B7E5C7
+// LINT_TAG B9FE89EBF3F45617F92725DC429B398815F949DC7BA5DCDBBCF299AEB7FF4F5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ public class SpcSetupDTO {
     private String weco2Of3SuccInZoneA;
     private String weco4Of5SuccInZoneB;
     private String weco8SuccInZoneC;
+    private String weco9SuccInZoneC;
     private String weco6ConsTrend;
     private String weco14ConsAlt;
     private String weco8ConsNotInZoneC;
@@ -53,6 +54,14 @@ public class SpcSetupDTO {
     private String shopEmailRecipient;
     private String commentsText;
     private boolean commentsUpdated;
+
+    public String getWeco9SuccInZoneC() {
+        return weco9SuccInZoneC;
+    }
+
+    public void setWeco9SuccInZoneC(String weco9SuccInZoneC) {
+        this.weco9SuccInZoneC = weco9SuccInZoneC;
+    }
 
     public long getSpcSetupPk() {
         return spcSetupPk;

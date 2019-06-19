@@ -105,5 +105,6 @@
                 <comment>Shop email recipient</comment>
             </column>
         </property>
+        <one-to-one name="spcWecoSetupExt" class="com.tiptech.tipqadatamodel.domain.SpcWecoSetupExt" cascade="all" />
     </class>
 </hibernate-mapping>

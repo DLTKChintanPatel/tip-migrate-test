@@ -1,4 +1,4 @@
-// LINT_TAG 90B2237802BB7C4FA606BD3E0A38E4D73BD76567773CFCE82777FF4B64CA28A2
+// LINT_TAG 7E2BA10C8A1F91901DD42F982D76767EBE7DC761898A9460BF083EF217A6DA67
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -46,6 +46,7 @@ public class SpcSubgroupDTO {
     private String xbar2Of3SuccInZoneA;
     private String xbar4Of5SuccInZoneB;
     private String xbar8SuccInZoneC;
+    private String xbar9SuccInZoneC;
     private String xbar6ConsTrend;
     private String xbar14ConsAlt;
     private String xbar8ConsNotInZoneC;
@@ -54,6 +55,7 @@ public class SpcSubgroupDTO {
     private String range2Of3SuccInZoneA;
     private String range4Of5SuccInZoneB;
     private String range8SuccInZoneC;
+    private String range9SuccInZoneC;
     private String range6ConsTrend;
     private String range14ConsAlt;
     private String range8ConsNotInZoneC;
@@ -90,6 +92,22 @@ public class SpcSubgroupDTO {
     private String pchartPlotLcl;
     private String chartSubtype;
     private Long attachmentGrp;
+
+    public String getXbar9SuccInZoneC() {
+        return xbar9SuccInZoneC;
+    }
+
+    public void setXbar9SuccInZoneC(String xbar9SuccInZoneC) {
+        this.xbar9SuccInZoneC = xbar9SuccInZoneC;
+    }
+
+    public String getRange9SuccInZoneC() {
+        return range9SuccInZoneC;
+    }
+
+    public void setRange9SuccInZoneC(String range9SuccInZoneC) {
+        this.range9SuccInZoneC = range9SuccInZoneC;
+    }
     
     public long getSessionSn() {
         return sessionSn;

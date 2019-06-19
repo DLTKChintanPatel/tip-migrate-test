@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.SpcWecoSetupExt" optimistic-lock="version" table="SPC_WECO_SETUP_EXT">
+        <id name="spcWecoSetupPk" type="long">
+            <column name="SPC_WECO_SETUP_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">spcWecoSetup</param>
+            </generator>
+        </id>
+        <one-to-one name="spcWecoSetup" class="com.tiptech.tipqadatamodel.domain.SpcWecoSetup" constrained="true"/>
+        <property name="weco9SuccInZoneC" type="string">
+            <column length="1" name="WECO_9_SUCC_IN_ZONE_C" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>

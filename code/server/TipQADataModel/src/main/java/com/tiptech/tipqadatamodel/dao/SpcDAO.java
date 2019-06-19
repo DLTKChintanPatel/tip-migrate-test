@@ -1,4 +1,4 @@
-// LINT_TAG EFFED5691E02318C951D0C7172850B6EB68F5C9BF4CC4279D08A80D9EB61316E
+// LINT_TAG 73E034C98C26832DFEA5578DAB52A316A2A64541895D702E8FD75CA85BCBF64E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -842,7 +842,9 @@ public class SpcDAO extends BaseDAO {
         sb.append("       " + eitherOr + "(C.PCHART_FRAC_DEF, CC.PCHART_FRAC_DEF) AS PCHART_FRAC_DEF,\n");
         sb.append("       " + eitherOr + "(C.PCHART_PLOT_LCL, CC.PCHART_PLOT_LCL) AS PCHART_PLOT_LCL,\n");
         sb.append("       " + eitherOr + "(C.CHART_SUBTYPE, CC.CHART_SUBTYPE) AS CHART_SUBTYPE,\n");
-        sb.append("       " + eitherOr + "(C.ATTACHMENT_GRP, CC.ATTACHMENT_GRP) AS ATTACHMENT_GRP\n");
+        sb.append("       " + eitherOr + "(C.ATTACHMENT_GRP, CC.ATTACHMENT_GRP) AS ATTACHMENT_GRP, \n");
+        sb.append("       WR.XBAR_9_SUCC_IN_ZONE_C AS XBAR_9_SUCC_IN_ZONE_C, \n");
+        sb.append("       WR.RANGE_9_SUCC_IN_ZONE_C AS RANGE_9_SUCC_IN_ZONE_C \n");
         sb.append("FROM SPC_SESSION S LEFT JOIN SPC_RESULT R ON\n");
         sb.append("         S.BUSINESS_UNIT = R.BUSINESS_UNIT\n");
         sb.append("     AND S.SESSION_SN = R.SESSION_SN\n");
@@ -1059,6 +1061,8 @@ public class SpcDAO extends BaseDAO {
                 dto.setPchartPlotLcl((String) result[70]);
                 dto.setChartSubtype((String) result[71]);
                 dto.setAttachmentGrp(!isNull(result[72]) ? Long.parseLong(((Number) result[72]).toString()) : null);
+                dto.setXbar9SuccInZoneC((String) result[73]);
+                dto.setRange9SuccInZoneC((String) result[74]);
                 response.add(dto);
             }
             return response;
