@@ -1,4 +1,4 @@
-// LINT_TAG B0F5ADC32344C3B49EB44B56C677443899626D831292E33B848EBDDB3F173BB6
+// LINT_TAG F94F258FE8300BF70F8C292EB491D3981DB717AF6649A986451045C2F7DE9612
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,9 +16,11 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
@@ -101,6 +103,12 @@ public class InterfaceOracleToTipQaDAO {
 
     @Autowired
     private StgPoLineDAO stgPoLineDAO;
+    
+    @Autowired
+    private StgRoutingDAO stgRoutingDAO;
+    
+    @Autowired
+    private StgOperationDAO stgOperationDAO;
 
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -827,7 +835,6 @@ public class InterfaceOracleToTipQaDAO {
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
-            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
             Date lastRan = null;
@@ -1468,6 +1475,173 @@ public class InterfaceOracleToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
+        }
+        return response;
+    }
+    
+    public Boolean processAgentRouting(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
+            throws  Exception {
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            
+            if (agentOptions.organizationID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'Organization ID' is empty");
+                return false;
+            }
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "ROUTING");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_ROUTING_V ");
+            sql.append("where upper(ORGANIZATION_ID) in :orgIds or upper(ORGANIZATION_ID) in :operatingUnits ");
+            if (!isNull(lastRan)) {
+                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
+                    gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
+
+            if (!isNull(sessionFactoryORA)) {
+                //Session session = HostConnectionUtils.getHostSession();
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    StringBuilder deletionCheckSql = new StringBuilder(1024);
+                    deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = TIPQA_ROUTING_DV");
+                    SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
+                    long totalViews = (long) deletionCheckQuery.uniqueResult();
+
+                    if(totalViews > 0) {
+                        sql.append(" union select * from TIPQA_ROUTING_DV");
+                    }
+                    
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    
+                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
+
+                    query.setParameter("orgIds", organizationIds);
+                    query.setParameter("operatingUnits", operatingUnits);
+                    
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostRouting = query.list();
+                    for (Object[] queryResult : hostRouting) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + queryResult[1]);
+                        
+                        hostRecordDate = (Date) queryResult[0];
+                        
+                        StgRouting stgRouting = new StgRouting();
+                        stgRouting.setTransType("A");
+                        if ("I".equals((String)queryResult[2])) {
+                            stgRouting.setrStatus("I");
+                        } else {
+                            stgRouting.setrStatus("A");
+                        }
+                        stgRouting.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+                        stgRouting.setHostLastModifiedDate(hostRecordDate);
+                        stgRouting.setHostLastImportDate(dateUtils.getDateTime());
+                        stgRouting.setHostMrpType(agentInfo.getMrpType());
+                        stgRouting.setHostOrganization( (queryResult[3] != null)? queryResult[3].toString() : "");
+
+                        stgRouting.setTypeRecord((String) queryResult[2]);
+                        stgRouting.setRouteCode((String) queryResult[4]);
+                        stgRouting.setRouteDesc((String) queryResult[5]);
+                        stgRouting.setMrpRouteRev((String) queryResult[6]);
+                        stgRouting.setStepOrder((queryResult[7] != null)? ((BigDecimal)queryResult[7]).longValue() : 0L); // default not given
+                        stgRouting.setOperationCode((String) queryResult[8]);
+                        stgRouting.setStepOrderDesc((String) queryResult[9]);
+                        stgRouting.setDeptCode((queryResult[10] != null)? queryResult[10].toString() : "");
+                        stgRouting.setRoutingSequenceId((queryResult[11] != null)? ((BigDecimal)queryResult[11]).longValue() : 1L);
+                        stgRouting.setAlternate((String) queryResult[13]);
+
+                        response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
+
+            // OPERATION
+            lastRan = null;
+            hostDateObj = interfaceDAO.getAgentHostTableDate(gBusinessUnit.getBusinessUnit(), "OPERATION");
+            lastRan = hostDateObj.getDateModified();
+
+            sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_OPERATION_V ");
+            sql.append("where upper(ORGANIZATION_ID) in :orgIds or upper(ORGANIZATION_ID) in :operatingUnits ");
+            if (!isNull(lastRan)) {
+                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            hostRecordDate = null;
+            currentDate = null;
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    query.setParameter("orgIds", organizationIds);
+                    query.setParameter("operatingUnits", operatingUnits);
+                    
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+                    List<Object[]> hostOperations = query.list();
+                    for (Object[] queryResult : hostOperations) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + queryResult[2]);
+                        
+                        hostRecordDate = (Date) queryResult[0];
+                        
+                        StgOperation stgOperation = new StgOperation();
+                        stgOperation.setTransType("A");
+                        stgOperation.setrStatus("A");
+                        stgOperation.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+
+                        stgOperation.setOrganizationId((queryResult[1] != null)? ((BigDecimal)queryResult[1]).longValue() : 0L );  // default not given
+                        stgOperation.setOperationCode((String) queryResult[2]);
+                        stgOperation.setOperationDesc((queryResult[3] != null)? queryResult[3].toString(): "");
+                        stgOperation.setDepartmentCode((String) queryResult[4]);
+                        stgOperation.setDepartmentId((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue() : 0L );  // default not given
+                        stgOperation.setStandardOperationId((queryResult[6] != null)? ((BigDecimal)queryResult[6]).longValue() : 0L );
+                        
+                        response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation");
+
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
         }
         return response;
     }

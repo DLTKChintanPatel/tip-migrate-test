@@ -1,4 +1,4 @@
-// LINT_TAG 1DFDE897C2C4A75F9ACB0EB17C2FA94A2F8A8BA769D43ABBBCB2B88B472BB9CE
+// LINT_TAG 70BF604C52ABFBCB47287962EEEC81ACD175516E8B892EEE89FFE839C6D9875F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case ITEM_MASTER:
                 response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
 		        break;
+            case ROUTING:
+                response = processAgentRouting(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             case VENDOR:
                 response = processAgentVendor(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
@@ -236,6 +239,23 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentPoLine Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+    }
+    
+    private Boolean processAgentRouting(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Routing staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentRouting(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentRouting Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 780E24A9202612DB33A1448510650EC95296DB37E6E8C94DE85750F105DB743F
+// LINT_TAG FE91D7CDBE617CFC1684FEFF1C6C8BF7C5E3C0DB32E38B66AC7DF0CD4D79DB6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(gBusinessUnit, agentInfo);
+            	break;
+            case ROUTING:
+                response = processAgentRouting(gBusinessUnit, agentInfo);
             	break;
             case VENDOR:
                 response = processAgentVendor(gBusinessUnit, agentInfo);
@@ -237,6 +240,23 @@ private Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO age
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgent Po line Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
+    private Boolean processAgentRouting(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Routing interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentRouting(gBusinessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentRouting Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 
