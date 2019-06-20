@@ -80,8 +80,6 @@ public class GGrpToAttach  extends DomainBase implements GrpToAttach {
     }
 
 
-
-
 }
 
 

@@ -6,7 +6,22 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgClauseCode;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -27,6 +42,7 @@ import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
@@ -1118,7 +1134,7 @@ public class InterfaceOracleToTipQaDAO {
 
     public Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
-
+        this.getOracleEBSConnection();
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
@@ -1135,7 +1151,7 @@ public class InterfaceOracleToTipQaDAO {
             StringBuilder sql = new StringBuilder(1204);
             sql.append("select * from TIPQA_QUALITY_CLAUSE_V ");
             sql.append("where upper(USAGE_TYPE) in :categorySetName ");
-            sql.append("and upper(ORGANIZATION_ID) in :orgIds or upper(ORGANIZATION_ID) in :operatingUnits ");
+            sql.append("and ( upper(ORGANIZATION_ID) in :orgIds or upper(ORGANIZATION_ID) in :operatingUnits ) ");
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -1156,15 +1172,16 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    if (agentOptions.activateAttachments && !agentOptions.attachmentUsageType.isEmpty()) {
+                    if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameter("categorySetName", agentOptions.attachmentUsageType);
                     } else {
                         query.setParameter("categorySetName", "('S')");
                     }
-                    if (!agentOptions.attachmentOrganization.isEmpty()) {
-                        organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
+                    if(!isNull(agentOptions.attachmentOrganization)) {
+                        organizationIds = getOrganizationIds(sessionFactoryORA,agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
-                    } else {
+                    }
+                    else{
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
@@ -1180,7 +1197,7 @@ public class InterfaceOracleToTipQaDAO {
                     if (!agentOptions.attachmentCategories.isEmpty()) {
                         query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
                     }
-                    if (!agentOptions.attachmentTitleFilter.isEmpty()) {
+                    if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
                         query.setParameter("attachmentTitle", agentOptions.attachmentTitleFilter);
                     }
                     currentDate = lastRan;
@@ -1193,7 +1210,7 @@ public class InterfaceOracleToTipQaDAO {
                         String clauseCodeDes = (String) queryResult[6] + (String) queryResult[7];
                         stgClauseCode.setClauseDesc(clauseCodeDes);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
-                        stgClauseCode.setFileAttachment((String) queryResult[9]);
+                        stgClauseCode.setFileAttachment((Blob) queryResult[9]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
                         stgClauseCode.setBusinessUnit(gBusinessUnit.getBusinessUnit());
