@@ -1,4 +1,4 @@
-// LINT_TAG A5E1767FF6F407BDA5AF0700AA474E1D5047DDF38F131598FC5C5670C6AFE0FF
+// LINT_TAG 890D2C5FD5D5E7BEAA23EE1FBA8366CE90586B438199D6E37BC3B7764D9BE99
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -100,7 +100,7 @@ class AuditProcessController extends ComponentController {
 
     canDeleteAudit() {
         let disableDelete = true;
-        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
             let selectedRow = this.domain.getSelectedListRow();
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
@@ -177,7 +177,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -555,6 +555,27 @@ class AuditProcessController extends ComponentController {
 
     clickOfflineAudit() {
         this.scope.$broadcast('AM_OFFLINE_AUDIT');
+    }
+
+    viewCompleteButton() {
+        let canView = false;
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    isCompleteEnabled () {
+        // $log.info('alwCompleteAudit', this.domain.getAmPwadmin().alwCompleteAudit);
+        // $log.info('amRecord', this.domain.amRecord);
+        // if (this.domain.amRecord) {
+        //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
+        // }
+        return this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' && this.domain.amRecord && this.domain.amRecord.auditStatus == 'S';
+    }
+
+    clickComplete () {
+        this.scope.$broadcast('AM_COMPLETE');
     }
 
     //reverse Function

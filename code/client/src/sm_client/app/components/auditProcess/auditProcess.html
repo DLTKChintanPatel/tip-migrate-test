@@ -60,6 +60,9 @@
                 <i class="fa fa-dashboard"></i>
             </button>
         </div>
+        <div class="div-display-inline" ng-show="vm.viewCompleteButton()">
+            <button id="complete" ng-click="vm.clickComplete()" ng-disabled="!vm.isCompleteEnabled()" class="btn btn-primary btn-md" name="button">{{vm.vari[0].COMPLETE}}</button>
+        </div>
     </div>
 </h4>
 <div style="clear:both;">
