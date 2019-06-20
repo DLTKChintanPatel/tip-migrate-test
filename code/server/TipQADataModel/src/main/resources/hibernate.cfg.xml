@@ -669,7 +669,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSiteContacts.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSites.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomer.hbm.xml"/>
-<!--        <mapping resource="com/tiptech/tipqadatamodel/domain/StgProject.hbm.xml"/>-->
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgProject.hbm.xml"/>
 <!--        <mapping resource="com/tiptech/tipqadatamodel/domain/StgPoLineItem.hbm.xml"/>-->
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProject.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectTask.hbm.xml"/>

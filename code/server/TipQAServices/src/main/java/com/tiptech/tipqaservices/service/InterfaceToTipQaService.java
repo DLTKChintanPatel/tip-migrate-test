@@ -1,4 +1,4 @@
-// LINT_TAG 70BF604C52ABFBCB47287962EEEC81ACD175516E8B892EEE89FFE839C6D9875F
+// LINT_TAG 30196B5D78502DC4F5ECD586528A95017C5700CBD4D2D918E93FFEC3CCFCD2A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -197,9 +197,9 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
-            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
+//            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
             response = interfaceToTipQaDAO.processAgentProject(businessUnit, agentInfo, logId);
-            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
+//            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

@@ -1,4 +1,4 @@
-// LINT_TAG 1C65029F272BC58F7389B732E8AB268023657D91A41BEF0CB0778567F2B6F899
+// LINT_TAG 6FDE7EFB23550345AD099A1BBAC7F9ABD9A933702DD8F6AA1BD74458E83116FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,6 +300,8 @@ public class InterfaceToTipQaDAO {
                     project.setHostLastImportDate(stgProject.getHostLastImportDate());
                     project.setHostMrpType(stgProject.getHostMrpType());
                     project.setHostOrganization(stgProject.getHostOrganization());
+                    project.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    project.setDateModified(dateUtils.getDateTime());
 
                     project.setAppliesToFracas("F");
                     project.setContractType(null);
@@ -324,10 +326,12 @@ public class InterfaceToTipQaDAO {
                     projectTask.setHostLastImportDate(stgProject.getHostLastImportDate());
                     projectTask.setHostMrpType(stgProject.getHostMrpType());
                     projectTask.setHostOrganization(stgProject.getHostOrganization());
+                    projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    projectTask.setDateModified(dateUtils.getDateTime());
 
                     copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
 
-                    Boolean saveResult = projectDAO.updateSaveProject(projectTask, newRecord);
+                    Boolean saveResult = projectDAO.updateSaveProjectTask(projectTask, newRecord);
 
                     stgProject.setrStatus(saveResult ? "C" : "E");
                     stgProjectDAO.saveProject(stgProject, false, logId, agentInfo);

@@ -1,4 +1,4 @@
-// LINT_TAG F94F258FE8300BF70F8C292EB491D3981DB717AF6649A986451045C2F7DE9612
+// LINT_TAG 48F0CDCD8FC4F60DD675E29F46636330508F66D3C25D93927FBFCFF50FE7C7B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,8 +50,8 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.StringJoiner;
-
 import static java.util.Objects.isNull;
+
 
 /**
  * @author mob
@@ -869,25 +869,25 @@ public class InterfaceOracleToTipQaDAO {
 
                     currentDate = lastRan;
 
-                    List<Object[]> hostContracts = query.list();
-                    for (Object[] queryResult : hostContracts) {
-                        hostRecordDate = (Date) queryResult[6];
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Contract record: ");
-
+                    List<Object[]> hostProjects = query.list();
+                     for (Object[] queryResult : hostProjects) {
+                        hostRecordDate = (Date) queryResult[0];
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project record: ");
+ 
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-                        stgProject.setHostOrganization((String) queryResult[1]);
-                        stgProject.setProjectId((int) queryResult[2]);
-                        stgProject.setProject((String) queryResult[3]);
-                        stgProject.setProjectDesc((String) queryResult[4]);
-                        stgProject.setTaskId((int) queryResult[5]);
-                        stgProject.setTaskNumber((String) queryResult[6]);
-                        stgProject.setTaskName((String) queryResult[7]);
-                        stgProject.setContract((String) queryResult[8]);
-                        stgProject.setPriorityRating((String) queryResult[9]);
-                        stgProject.setUseProjMrbAppr((String) queryResult[10]);
+                        stgProject.setHostOrganization(queryResult[1].toString());
+                        stgProject.setHostProjectId(((BigDecimal)queryResult[2]).longValue());
+                        stgProject.setProject((String)queryResult[3]);
+                        stgProject.setProjectDesc((String)queryResult[4]);
+                        stgProject.setTaskId(((BigDecimal)queryResult[5]).longValue());
+                        stgProject.setTaskNumber((String)queryResult[6]);
+                        stgProject.setTaskName((String)queryResult[7]);            
+                        stgProject.setContract((String)queryResult[8]);
+                        stgProject.setPriorityRating((String)queryResult[9]);
+                        stgProject.setUseProjMrbAppr(String.valueOf(queryResult[10]));
                         stgProject.setHostLastImportDate(dateUtils.getDateTime());
                         stgProject.setHostMrpType(agentInfo.getMrpType());
                         stgProject.setHostLastModifiedDate(hostRecordDate);
@@ -904,8 +904,9 @@ public class InterfaceOracleToTipQaDAO {
                 }
             }
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
                     "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
         }
         return response;
@@ -1141,7 +1142,7 @@ public class InterfaceOracleToTipQaDAO {
 
     public Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
-        this.getOracleEBSConnection();
+
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
