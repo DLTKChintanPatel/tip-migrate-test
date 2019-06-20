@@ -13,6 +13,9 @@
 <property name="project" type="string">
   <column name="PROJECT" length="50" not-null="true"/>
 </property>
+<property name="hostProjectId" type="long">
+  <column name="HOST_PROJECT_ID" precision="10" scale="0" not-null="true"/>
+</property>
 <property name="projectDesc" type="string">
   <column name="PROJECT_DESC" length="60"/>
 </property>
@@ -57,6 +60,9 @@
 </property>
 <property name="hostOrganization" type="string">
   <column name="HOST_ORGANIZATION" length="10"/>
+</property>
+<property name="hostLastModifiedDate" type="timestamp">
+  <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
 </property>
     </class>
 </hibernate-mapping>

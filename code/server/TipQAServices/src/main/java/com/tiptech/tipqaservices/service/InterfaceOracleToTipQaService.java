@@ -1,4 +1,4 @@
-// LINT_TAG 780E24A9202612DB33A1448510650EC95296DB37E6E8C94DE85750F105DB743F
+// LINT_TAG 559CB15783799B67F421B47BB860FB9C5E2775E04B683D98000DF5C24BE19865
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,7 @@ import org.springframework.stereotype.Service;
 public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaService.class);
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -45,7 +45,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         interfaceOracleToTipQaDAO.getOracleEBSConnection();
         Boolean response = false;
@@ -69,10 +69,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
-
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentProcessRequest.getBusinessUnit());
-        
-        //interfaceOracleToTipQaDAO.getOracleEBSConnection();
+
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
             case COMMODITY:
                 response = processAgentCommodity(gBusinessUnit, agentInfo);
@@ -86,6 +84,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
             case ITEM_MASTER:
                 response = processAgentItemMaster(gBusinessUnit, agentInfo);
+            	break;
+            case ROUTING:
+                response = processAgentRouting(gBusinessUnit, agentInfo);
             	break;
             case VENDOR:
                 response = processAgentVendor(gBusinessUnit, agentInfo);
@@ -237,6 +238,23 @@ private Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO age
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgent Po line Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
+    private Boolean processAgentRouting(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Routing interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentRouting(gBusinessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing interface to staging");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentRouting Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

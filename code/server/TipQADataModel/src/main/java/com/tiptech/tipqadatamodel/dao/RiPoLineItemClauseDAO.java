@@ -5,11 +5,13 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -35,6 +37,32 @@ public class RiPoLineItemClauseDAO {
        cr.add(Restrictions.eq("releaseNum", releaseNum));
        List<RiPoLineItemClause> clauseCodeList =  cr.list();
        return clauseCodeList;
+    }
+
+    public Boolean updateSavePoLineItemClause(RiPoLineItemClause riPoLineItemClause, Boolean isNewRecord ) throws Exception {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNewRecord) {
+                session.save(riPoLineItemClause);
+            } else  {
+                session.update(riPoLineItemClause);
+            }
+            tx.commit();
+            session.close();
+            response = true;
+        }
+        catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return  response;
     }
     
 }

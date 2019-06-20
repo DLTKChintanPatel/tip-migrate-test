@@ -45,12 +45,12 @@ public class SrPartNumberStatusDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(object);
 
-            SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
-            BeanUtils.copyProperties(object, audit);
-            audit.setWhoModified("SYSTEM");
-            audit.setDateModified(new Date());
-
-            session.save(audit);
+//            SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
+//            BeanUtils.copyProperties(object, audit);
+//            audit.setWhoModified("SYSTEM");
+//            audit.setDateModified(new Date());
+//
+//            session.save(audit);
 
             tx.commit();
             isSuccess = true;
@@ -76,12 +76,12 @@ public class SrPartNumberStatusDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.save(object);
 
-            SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
-            BeanUtils.copyProperties(object, audit);
-            audit.setWhoModified("SYSTEM");
-            audit.setDateModified(new Date());
-
-            session.save(audit);
+//            SrPartNumberStatusAudit audit = new SrPartNumberStatusAudit();
+//            BeanUtils.copyProperties(object, audit);
+//            audit.setWhoModified("SYSTEM");
+//            audit.setDateModified(new Date());
+//
+//            session.save(audit);
 
 
             tx.commit();

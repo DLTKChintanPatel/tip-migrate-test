@@ -1,4 +1,4 @@
-// LINT_TAG D20221EAF96A1069E4BA382715DC8E9DBA04C2285B2D588B806966D63C2760C4
+// LINT_TAG FC9E514A3D0D6A4F47DD5D6E768A931A725EBA633F37BC118EF0881BF82E0CCB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,7 +171,7 @@ public class InterfaceService {
     
     public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
+//        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
         return response;
     }
     

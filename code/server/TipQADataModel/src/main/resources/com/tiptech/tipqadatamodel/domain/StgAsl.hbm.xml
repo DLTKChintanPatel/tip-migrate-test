@@ -4,14 +4,14 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgAsl" optimistic-lock="version" table="STG_ASL">
         <id name="id" type="long">
-            <column name="STG_ASL_ID" precision="10" scale="0"/>
+            <column name="STG_ASL_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">STG_ASL_SEQ</param>
             </generator>
         </id>
         <!--vendorNumber-->
         <property name="supplierNumber" type="string">
-            <column length="30" name="SUPPLIER_NUMBER" not-null="true">
+            <column length="30" name="VENDOR_NUMBER">
                 <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
             </column>
         </property>
@@ -23,15 +23,10 @@
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER" not-null="true"/>
         </property>
-        <!--status-->
-        <property name="supplierStatus" type="string">
-            <column length="20" name="SUPPLIER_STATUS" not-null="true"/>
-        </property>
-
         <!--common-->
         <!--transactionType-->
         <property name="transactionType" type="string">
-            <column length="1" name="TRANS_TYPE" not-null="true">
+            <column length="1" name="TRANS_TYPE">
                 <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
             </column>
         </property>
@@ -69,5 +64,6 @@
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>
         </property>
+
     </class>
 </hibernate-mapping>
