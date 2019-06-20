@@ -17,7 +17,7 @@ public class OracleToQAOptions {
     
     //Public properties only; don't generate getter/setters
     @JsonProperty("Contract")
-    public  String contract;
+    public String contract;
 
     @JsonProperty("Project")
     public String project;

@@ -6,22 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgClauseCode;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -33,6 +18,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,14 +27,13 @@ import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
-import org.hibernate.SessionFactory;
 
 /**
  * @author mob
@@ -73,10 +58,10 @@ public class InterfaceOracleToTipQaDAO {
 
     @Autowired
     private StgProjectDAO stgProjectDAO;
-    
+
 //    @Autowired
 //    private GProjectTaskDAO gProjectTaskDAO;
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -120,11 +105,16 @@ public class InterfaceOracleToTipQaDAO {
 
         Session s;
         SQLQuery q;
-        if (isNull(sessionFactoryORA)) {
-            s = sessionFactoryORA.getCurrentSession();
-        } else {
-            s = sessionFactoryORA.openSession();
+
+        try {
+            getOracleEBSConnection();
+        } catch (SQLException e) {
         }
+//        if (isNull(sessionFactoryORA)) {
+//            s = sessionFactoryORA.getCurrentSession();
+//        } else {
+        s = sessionFactoryORA.openSession();
+//        }
 
         StringJoiner b = new StringJoiner(" ");
 
@@ -484,12 +474,16 @@ public class InterfaceOracleToTipQaDAO {
         OracleToQAOptions agentOptions;
         GHostTableDates hostDate;
         GBusinessUnit businessUnit1;
-        // 1
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Started ASL");
 
-        isHostASLEnabled = "E".equals(
-                businessUnitDAO.getGBusinessUnit(gBusinessUnit.getBusinessUnit()).getHostOrganizationAslEnabled());
+//        getOracleEBSConnection();
+        // 1
+//        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+//                "Started ASL");
+
+        isHostASLEnabled = "T".equals(
+                businessUnitDAO.getGBusinessUnit(gBusinessUnit.getBusinessUnit()).
+                        getHostOrganizationAslEnabled()
+        );
         isSuccessful = false;
 
         StringJoiner b = new StringJoiner(" ");
@@ -512,14 +506,15 @@ public class InterfaceOracleToTipQaDAO {
         lastRan = hostDate.getDateModified();
         if (!isNull(lastRan)) {
             // lastRan
-            b.add("AND (LAST_UPDATE_DATE > :lastRan OR LAST_UPDATE_DATE_SETS > :lastRan)");
+
+            b.add("AND (LAST_UPDATE_DATE > :lastRan)");
         }
 
         b.add("ORDER BY USING_ORGANIZATION_ID DESC");
 
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
                 gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
-            
+
         agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
         orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
         opUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -527,7 +522,9 @@ public class InterfaceOracleToTipQaDAO {
         businessUnit1 = businessUnitDAO.getMaxRevBusinessUnit(gBusinessUnit.getBusinessUnit());
 
         if (!isNull(sessionFactoryORA)) {
+
             Session session = sessionFactoryORA.openSession();
+//            Session session1 = sessionFactory.openSession();
             try {
                 SQLQuery q = session.createSQLQuery(b.toString());
 
@@ -548,100 +545,112 @@ public class InterfaceOracleToTipQaDAO {
 
                 currentDate = lastRan;
 
+
                 List<Object[]> host = q.list();
-                /*
-TIPQA_APPROVED_SUPPLIER_LIST_V
--------------------------------------------------------
- ASL.ASL_ID,                                        --0
-    (SELECT OU.OPERATING_UNIT
-    FROM APPS.ORG_ORGANIZATION_DEFINITIONS OU
-    WHERE ASL.OWNING_ORGANIZATION_ID = OU.ORGANIZATION_ID
-    ) AS OPERATING_UNIT,                            --1
-    ASL.OWNING_ORGANIZATION_ID,                     --2
-    ASL.USING_ORGANIZATION_ID,                      --3
-    ASL.LAST_UPDATE_DATE,                           --4
-    ASL.VENDOR_ID,                                  --5
-    ASL.VENDOR_SITE_ID,                             --6
-    ASL.CATEGORY_ID,                                --7
-    ASL.ITEM_ID,                                    --8
-    ASL.ASL_STATUS_ID,                              --9
-    (SELECT STAT.STATUS
-    FROM PO.PO_ASL_STATUSES STAT
-    WHERE ASL.ASL_STATUS_ID = STAT.STATUS_ID
-    ) AS STATUS,                                    --0
-    (SELECT DISTINCT VEND.V_NUMBER
-    FROM .TIPQA_VENDOR_V VEND
-    WHERE ASL.VENDOR_ID = VEND.VENDOR_ID
-    ) AS VENDOR_NUMBER,                             --1
-    (SELECT DISTINCT SITES.SITE_CODE
-    FROM .TIPQA_VENDOR_SITES_V SITES
-    WHERE ASL.VENDOR_ID    = SITES.VENDOR_ID
-    AND ASL.VENDOR_SITE_ID = SITES.VENDOR_SITE_ID
-    )                    AS SITE_CODE,              --2
-    UPPER(ITEM.SEGMENT1)        AS PART_NUMBER,     --3
-    ITEM.ORGANIZATION_ID AS ITEM_ORGANIZATION_ID,   --4
-*/
-                for (Object[] queryResult : host) {
-                    StringJoiner b1 = new StringJoiner(" ");
-                    b1.add("SELECT CATEGORY FROM TIPQA_CATEGORIES_V")
-                            .add("WHERE CATEGORY_ID = :aslCategoryId")
-                            .add("AND")
-                            .add("UPPER(CATEGORY_SET_NAME) = :categorySetName");
+//                session.close();
 
-                    SQLQuery q1 = session.createSQLQuery(b1.toString());
+                try {
 
-                    q1.setParameter("aslCategoryId", queryResult[7]);
-                    q1.setParameter("categorySetName", agentOptions.asl);
+//                    Transaction transaction =
+//                            session1.beginTransaction();
 
-                    String category = (String) q1.uniqueResult();
+                    if(host.size() < 1){
+                        session.close();
+                        return true;
+                    }
+                    for (Object[] queryResult : host) {
+                        StringJoiner b1 = new StringJoiner(" ");
+                        // CATEGORY_ID
+                        if (isNull(queryResult[7])) {
+                            continue;
+                        }
 
-                    String targetOrgId = null;
-                    //if BusinessUnitSettings.HostOrgASLEnabled
-                    //			TargetOrgId = OWNING_ORGANIZATION_ID
-                    if ("T".equals(businessUnit1.getHostOrganizationAslEnabled())) {
-                        targetOrgId = (String) queryResult[2];
-                    } else {
-                        //if PART_NUMBER is not null
-                        //				TargetOrgId = OWNING_ORGANIZATION_ID
-                        if (!isNull(queryResult[13])) {
+                        b1.add("SELECT CATEGORY FROM TIPQA_CATEGORIES_V")
+                                .add("WHERE CATEGORY_ID = :aslCategoryId")
+                                .add("AND")
+                                .add("UPPER(CATEGORY_SET_NAME) = :categorySetName");
+
+                        SQLQuery q1 = session.createSQLQuery(b1.toString());
+                        q1.setParameter("aslCategoryId", queryResult[7]);
+                        q1.setParameter("categorySetName", agentOptions.asl);
+                        String category = (String) q1.uniqueResult();
+                        System.out.println(category);
+
+                        String targetOrgId = null;
+                        //if BusinessUnitSettings.HostOrgASLEnabled
+                        //			TargetOrgId = OWNING_ORGANIZATION_ID
+                        if ("T".equals(businessUnit1.getHostOrganizationAslEnabled())) {
+//                            OWNING_ORGANIZATION_ID
                             targetOrgId = (String) queryResult[2];
                         } else {
-                            //else if COMM_REF_NUM is not null
-                            //				TargetOrgId = OPERATING_UNIT
+                            //if PART_NUMBER is not null
+                            //				TargetOrgId = OWNING_ORGANIZATION_ID
+                            if (!isNull(queryResult[13])) {
+//                                OWNING_ORGANIZATION_ID
+                                targetOrgId = String.valueOf(queryResult[2]);
+                            } else {
+                                //else if COMM_REF_NUM is not null
+                                //				TargetOrgId = OPERATING_UNIT
 
 //                            Get the COMMODITY = CATEGORY from the view below:
-                            if (!isNull(category)) {
-                                targetOrgId = (String) queryResult[1];
+                                if (!isNull(category)) {
+//                                    OPERATING_UNIT
+                                    targetOrgId = String.valueOf(queryResult[1]);
+                                }
                             }
                         }
-                    }
 
-                    hostRecordDate = (Date) queryResult[0];
+//                        LAST_UPDATE_DATE
 
-                    StgAsl asl = new StgAsl();
-                    asl.setId(Long.parseLong((String) queryResult[0]));
-                    asl.setHostOrganization(targetOrgId);
-                    asl.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-                    asl.setHostImportedAt(dateUtils.getDateTime());
-                    asl.setHostMrpType(agentInfo.getMrpType());
+                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
 
-                    asl.setSupplierStatus((String) queryResult[10]);
-                    asl.setSupplierNumber((String) queryResult[11]);
-                    asl.setSiteCode((String) queryResult[12]);
-                    asl.setPartNumber((String) queryResult[13]);
+                        StgAsl asl = new StgAsl();
+                        asl.setId(Long.parseLong(String.valueOf(queryResult[0])));
+                        asl.setHostOrganization(targetOrgId);
+                        asl.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+                        asl.setHostImportedAt(new Date());
+                        asl.setHostMrpType(agentInfo.getMrpType());
+                        asl.setrStatus("A");
+                        asl.setTransactionType("A");
+//                        asl.setSupplierStatus((String) queryResult[10]);
+//                        VENDOR_NUMBER
+                        asl.setSupplierNumber(String.valueOf(queryResult[11]));
+//                        SITE_CODE
+                        asl.setSiteCode(String.valueOf(queryResult[12]));
+//                        PART_NUMBER
+                        asl.setPartNumber((String.valueOf(queryResult[13])));
 //                    Get the COMMODITY = CATEGORY from the view below:
-                    asl.setCommodityCode(category);
+                        asl.setCommodityCode(category);
 
-                    isSuccessful = stgAslDAO.saveASL(asl, true, logId, agentInfo);
+                        isSuccessful = stgAslDAO.saveASL(asl, true, logId, agentInfo);
 
-                    if (hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+
+//                        i++;
+//                        if (0 == i % 5) {
+//                            session1.flush();
+//                            session1.clear();
+//                        }
                     }
+
+                    //transaction.commit();
+
+
+
+                } catch (Exception e) {
+                    logger.error(e);
                 }
+            } catch (Exception e) {
+                logger.error(e);
             } finally {
+
                 interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
-                session.close();
+
             }
+            session.close();
+//            session1.close();
 
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL STATUS");
 
@@ -690,7 +699,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
                     List<Object[]> hostVendor = query.list();
                     for (Object[] queryResult : hostVendor) {
-                        hostRecordDate = (Date)queryResult[2];
+                        hostRecordDate = (Date) queryResult[2];
                         String vNumber = (String) queryResult[4];
                         String vType = (String) queryResult[6];
                         String vName = (String) queryResult[5];
@@ -708,7 +717,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgVendor.setHostLastModifiedDate(hostRecordDate);
                         stgVendor.setHostLastImportDate(dateUtils.getDateTime());
                         stgVendor.setHostMrpType(agentInfo.getMrpType());
-                        stgVendor.setHostOrganization( queryResult[0].toString());
+                        stgVendor.setHostOrganization(queryResult[0].toString());
 
 
                         response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo);
@@ -802,6 +811,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
             Date lastRan = null;
@@ -821,7 +831,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
                     gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
-            
+
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
@@ -840,21 +850,21 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     for (Object[] queryResult : hostContracts) {
                         hostRecordDate = (Date) queryResult[6];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Contract record: ");
- 
+
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-                        stgProject.setHostOrganization((String)queryResult[1]);
-                        stgProject.setProjectId((int)queryResult[2]);
-                        stgProject.setProject((String)queryResult[3]);
-                        stgProject.setProjectDesc((String)queryResult[4]);
-                        stgProject.setTaskId((int)queryResult[5]);
-                        stgProject.setTaskNumber((String)queryResult[6]);
-                        stgProject.setTaskName((String)queryResult[7]);            
-                        stgProject.setContract((String)queryResult[8]);
-                        stgProject.setPriorityRating((String)queryResult[9]);
-                        stgProject.setUseProjMrbAppr((String)queryResult[10]);
+                        stgProject.setHostOrganization((String) queryResult[1]);
+                        stgProject.setProjectId((int) queryResult[2]);
+                        stgProject.setProject((String) queryResult[3]);
+                        stgProject.setProjectDesc((String) queryResult[4]);
+                        stgProject.setTaskId((int) queryResult[5]);
+                        stgProject.setTaskNumber((String) queryResult[6]);
+                        stgProject.setTaskName((String) queryResult[7]);
+                        stgProject.setContract((String) queryResult[8]);
+                        stgProject.setPriorityRating((String) queryResult[9]);
+                        stgProject.setUseProjMrbAppr((String) queryResult[10]);
                         stgProject.setHostLastImportDate(dateUtils.getDateTime());
                         stgProject.setHostMrpType(agentInfo.getMrpType());
                         stgProject.setHostLastModifiedDate(hostRecordDate);
@@ -871,9 +881,8 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                 }
             }
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
-        }
-        catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
         }
         return response;
@@ -881,7 +890,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
 
     public Boolean processAgentCustomer(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo, long logId)
-            throws  Exception {
+            throws Exception {
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
@@ -920,7 +929,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
                     gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
-            
+
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
@@ -938,7 +947,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     for (Object[] queryResult : hostCustomer) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer record: " + queryResult[1]);
                         hostRecordDate = (Date) queryResult[6];
-                        
+
                         StgCustomer stgCustomer = new StgCustomer();
                         stgCustomer.setTransType("A");
                         stgCustomer.setrStatus("A");
@@ -993,9 +1002,9 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     List<Object[]> hostCustomerSites = query.list();
                     for (Object[] queryResult : hostCustomerSites) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2]);
-                        
+
                         hostRecordDate = (Date) queryResult[20];
-                        
+
                         StgCustomerSites stgCustomerSites = new StgCustomerSites();
                         stgCustomerSites.setTransType("A");
                         stgCustomerSites.setrStatus("A");
@@ -1044,7 +1053,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             } else {
                 sql.append("where 1=1 ");
             }
-            
+
             if (!isNull(lastRan)) {
                 sql.append("and (CONTACT_LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -1067,7 +1076,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                     List<Object[]> hostCustomerSiteContacts = query.list();
                     for (Object[] queryResult : hostCustomerSiteContacts) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Site Contacts record: " + queryResult[5]);
-                        
+
                         hostRecordDate = (Date) queryResult[0];
                         String viewPhoneType = (String) queryResult[12];
 
@@ -1130,10 +1139,10 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
-            if(!agentOptions.attachmentCategories.isEmpty()) {
+            if (!agentOptions.attachmentCategories.isEmpty()) {
                 sql.append("and upper(ATTACHMENT_CATEGORY) in :attachmentCategory: ");
             }
-            if(!agentOptions.attachmentTitleFilter.isEmpty()) {
+            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                 sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle%");
             }
 
@@ -1142,22 +1151,20 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(
                     gBusinessUnit.getBusinessUnit(), gBusinessUnit.getInterfaceType(), gBusinessUnit.getMrpVersion());
-            
-            if(!isNull(sessionFactoryORA)) {
+
+            if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
-                try{
+                try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    if(agentOptions.activateAttachments && !agentOptions.attachmentUsageType.isEmpty()) {
+                    if (agentOptions.activateAttachments && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameter("categorySetName", agentOptions.attachmentUsageType);
+                    } else {
+                        query.setParameter("categorySetName", "('S')");
                     }
-                    else{
-                        query.setParameter("categorySetName","('S')");
-                    }
-                    if(!agentOptions.attachmentOrganization.isEmpty()) {
+                    if (!agentOptions.attachmentOrganization.isEmpty()) {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
-                    }
-                    else{
+                    } else {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
@@ -1170,20 +1177,20 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
 
-                    if(!agentOptions.attachmentCategories.isEmpty()) {
+                    if (!agentOptions.attachmentCategories.isEmpty()) {
                         query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
                     }
-                    if(!agentOptions.attachmentTitleFilter.isEmpty()) {
+                    if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                         query.setParameter("attachmentTitle", agentOptions.attachmentTitleFilter);
                     }
                     currentDate = lastRan;
 
                     List<Object[]> hostQualityClause = query.list();
-                    for(Object[] queryResult : hostQualityClause) {
+                    for (Object[] queryResult : hostQualityClause) {
                         StgClauseCode stgClauseCode = new StgClauseCode();
                         stgClauseCode.setClauseCode((String) queryResult[1]);
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Clause Code record: " + stgClauseCode.getClauseCode());
-                        String clauseCodeDes = (String)queryResult[6] + (String)queryResult[7];
+                        String clauseCodeDes = (String) queryResult[6] + (String) queryResult[7];
                         stgClauseCode.setClauseDesc(clauseCodeDes);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
                         stgClauseCode.setFileAttachment((String) queryResult[9]);
@@ -1191,7 +1198,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgClauseCode.setrStatus("A");
                         stgClauseCode.setBusinessUnit(gBusinessUnit.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
-                        stgClauseCode.setHostLastModifiedDate((Date)queryResult[0]);  //or hostRecordDateSets
+                        stgClauseCode.setHostLastModifiedDate((Date) queryResult[0]);  //or hostRecordDateSets
                         stgClauseCode.setHostOrganization( queryResult[16].toString());
 
                         response = stgPoLineDAO.saveClauseCode(stgClauseCode, true, logId, agentInfo);
@@ -1199,7 +1206,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                             currentDate = hostRecordDate;
                         }
                     }
-                }finally {
+                } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
@@ -1213,7 +1220,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_PO_LINE_ITEM_V ");
 
-            sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in :orgIds" );
+            sql.append("where upper(SHIP_TO_ORGANIZATION_ID) in :orgIds");
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
@@ -1221,22 +1228,21 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 //            //Date hostRecordDateSets = null;
             currentDate = null;
 //
-            if(!isNull(sessionFactoryORA)) {
+            if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
-                try{
+                try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     query.setParameter("orgIds", organizationIds);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
-                    }
-                    else {
+                    } else {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
                     currentDate = lastRan;
 
                     List<Object[]> poLines = query.list();
-                    for(Object[] queryResult : poLines) {
+                    for (Object[] queryResult : poLines) {
                         String poNumber = (String) queryResult[3];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line Item record: " + poNumber);
                         StgPoLineItem stgPoLineItem = new StgPoLineItem();
@@ -1244,10 +1250,9 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         String orgId = (String) queryResult[1];
                         long poLine = (long) queryResult[5];
 
-                        if("V".equals(poLineStatus)) {
+                        if ("V".equals(poLineStatus)) {
                             stgPoLineItem.setrStatus("I");
-                        }
-                        else{
+                        } else {
                             stgPoLineItem.setrStatus("A");
                         }
                         if(agentOptions.activateAttachments) {
@@ -1257,14 +1262,14 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                             sqlQuery.append("and DATA_TYPE_DEF <> 'FILE') ");
                             sqlQuery.append("and ((PO_LEVEL in ('PO_HEADERS','PO_HEAD') and PO_NUMBER = :PO_NUMBER) ");
                             sqlQuery.append("or (PO_LEVEL in ('PO_LINES', 'MTL_SYSTEM_ITEMS') and PO_NUMBER = :PO_NUMBER and PO_LINE = :PO_LINE)) ");
-                            if(!agentOptions.attachmentCategories.isEmpty()) {
+                            if (!agentOptions.attachmentCategories.isEmpty()) {
                                 sqlQuery.append("and (ATTACHMENT_CATEGORY in :agentCategories) ");
                             }
-                            if(!agentOptions.attachmentTitleFilter.isEmpty()) {
+                            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                                 sqlQuery.append("and (ATTACHMENT_TITLE like %:agentFilter%) ");
                             }
 
-                            if(!agentOptions.attachmentUsageType.isEmpty()) {
+                            if (!agentOptions.attachmentUsageType.isEmpty()) {
                                 sqlQuery.append("and (USAGE_TYPE in :attachmentUsageType) ");
                             }
 
@@ -1272,26 +1277,25 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                             subQuery.setParameter("ORG_ID", orgId);
                             subQuery.setParameter(":PO_NUMBER", poNumber);
                             subQuery.setParameter("PO_LINE", poLine);
-                            if(!agentOptions.attachmentCategories.isEmpty()) {
+                            if (!agentOptions.attachmentCategories.isEmpty()) {
                                 subQuery.setParameter("agentCategories", agentOptions.attachmentCategories);
                             }
-                            if(!agentOptions.attachmentTitleFilter.isEmpty()) {
+                            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                                 subQuery.setParameter("agentFilter", agentOptions.attachmentTitleFilter);
                             }
-                            if(!agentOptions.attachmentUsageType.isEmpty()) {
+                            if (!agentOptions.attachmentUsageType.isEmpty()) {
                                 subQuery.setParameter("attachmentUsageType", agentOptions.attachmentUsageType);
                             }
 
                             List<Object[]> queries = query.list();
-                            String headerText ="";
+                            String headerText = "";
                             String purchaseText = "";
-                            for(Object[] QR : queries) {
+                            for (Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
-                                if("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
-                                    headerText = headerText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
-                                }
-                                else if("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
-                                    purchaseText = purchaseText +  (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
+                                if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
+                                    headerText = headerText + (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
+                                } else if ("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
+                                    purchaseText = purchaseText + (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
                                 }
                             }
 
@@ -1302,7 +1306,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
 
                         }
 
-                        stgPoLineItem.setHostLastModifiedDate((Date)queryResult[0]);
+                        stgPoLineItem.setHostLastModifiedDate((Date) queryResult[0]);
                         stgPoLineItem.setHostOrganization(orgId);
 
                         stgPoLineItem.setPoNumber(poNumber);
@@ -1310,13 +1314,13 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgPoLineItem.setPoLine(poLine);
                         stgPoLineItem.setShipmentNum((long) queryResult[6]);
                         stgPoLineItem.setShipmentQty((long) queryResult[7]);
-                        stgPoLineItem.setScheduleDate((Date)queryResult[8]);
-                        stgPoLineItem.setDateMrpNeeded((Date)queryResult[9]);
-                        stgPoLineItem.setDateOrgPromised((Date)queryResult[10]);
+                        stgPoLineItem.setScheduleDate((Date) queryResult[8]);
+                        stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
+                        stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
                         stgPoLineItem.setPartNumber((String) queryResult[11]);
                         stgPoLineItem.setPartRevision((String) queryResult[12]);
-                        stgPoLineItem.setSupplier((String)queryResult[14]);
-                        stgPoLineItem.setSiteCode((String)queryResult[15]);
+                        stgPoLineItem.setSupplier((String) queryResult[14]);
+                        stgPoLineItem.setSiteCode((String) queryResult[15]);
                         stgPoLineItem.setSupplierPartNumber((String) queryResult[16]);
                         stgPoLineItem.setPoLineStatus(poLineStatus);
                         stgPoLineItem.setInspRequired((String) queryResult[19]);
@@ -1331,8 +1335,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                             currentDate = hostRecordDate;
                         }
                     }
-                }
-                finally {
+                } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
@@ -1349,41 +1352,39 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
-            if(!agentOptions.attachmentCategories.isEmpty()) {
+            if (!agentOptions.attachmentCategories.isEmpty()) {
                 sql.append("and upper(ATTACHMENT_CATEGORY) in :attachmentCategory: ");
             }
-            if(!agentOptions.attachmentTitleFilter.isEmpty()) {
+            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                 sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle% ");
             }
 
             hostRecordDate = null;
             currentDate = null;
 
-            if(!isNull(sessionFactoryORA)) {
+            if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
-                try{
+                try {
                     StringBuilder deletionCheckSql = new StringBuilder(1024);
                     deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = TIPQA_PO_ATTACHMENTS_DV");
                     SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
                     long totalViews = (long) deletionCheckQuery.uniqueResult();
 
-                    if(totalViews > 0) {
+                    if (totalViews > 0) {
                         sql.append(" union select * from TIPQA_PO_ATTACHMENTS_DV");
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
-                    if(agentOptions.activateAttachments && !agentOptions.attachmentUsageType.isEmpty()) {
+                    if (agentOptions.activateAttachments && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameter("categorySetName", agentOptions.attachmentUsageType);
+                    } else {
+                        query.setParameter("categorySetName", "('S')");
                     }
-                    else{
-                        query.setParameter("categorySetName","('S')");
-                    }
-                    if(!agentOptions.attachmentOrganization.isEmpty()) {
+                    if (!agentOptions.attachmentOrganization.isEmpty()) {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
-                    }
-                    else{
+                    } else {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
@@ -1396,28 +1397,28 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
 
-                    if(!agentOptions.attachmentCategories.isEmpty()) {
+                    if (!agentOptions.attachmentCategories.isEmpty()) {
                         query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
                     }
-                    if(!agentOptions.attachmentTitleFilter.isEmpty()) {
+                    if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                         query.setParameter("attachmentTitle", agentOptions.attachmentTitleFilter);
                     }
                     currentDate = lastRan;
 
                     List<Object[]> hostQualityClause = query.list();
 
-                    for(Object[] queryResults : hostQualityClause) {
+                    for (Object[] queryResults : hostQualityClause) {
                         String clauseCode = (String) queryResults[10];
                         if(isNull(clauseCode)) {
                             //@TODO log
                             continue;
                         }
-                        String clauseDes =  (String)queryResults[23] + (String)queryResults[22];
+                        String clauseDes = (String) queryResults[23] + (String) queryResults[22];
                         String transType = (String) queryResults[1];
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line Item Clause record: " + clauseCode);
 
-                        StgPoLineItemClause  stgPoLineItemClause= new StgPoLineItemClause();
-                        if("I".equals(transType)) {
+                        StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
+                        if ("I".equals(transType)) {
                             stgPoLineItemClause.setrStatus("I");
                         }
 
@@ -1428,7 +1429,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
                         stgPoLineItemClause.setClauseDesc(clauseDes);
                         stgPoLineItemClause.setTransType(transType);
                         stgPoLineItemClause.setReleaseNum((long) queryResults[6]);
-                        stgPoLineItemClause.setShipmentNum((long)queryResults[8]);
+                        stgPoLineItemClause.setShipmentNum((long) queryResults[8]);
                         stgPoLineItemClause.setHostLastImportDate(dateUtils.getDateTime());
                         stgPoLineItemClause.setHostMrpType(agentInfo.getMrpType());
                         stgPoLineItemClause.setHostLastModifiedDate((Date) queryResults[0]);
@@ -1451,7 +1452,7 @@ TIPQA_APPROVED_SUPPLIER_LIST_V
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
         }
-        return  response;
+        return response;
     }
 
 }

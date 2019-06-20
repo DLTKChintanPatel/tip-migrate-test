@@ -30,7 +30,7 @@ import org.springframework.stereotype.Service;
 public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaService.class);
-    
+
     @Autowired
     private AgentLog agentLog;
 
@@ -45,7 +45,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         interfaceOracleToTipQaDAO.getOracleEBSConnection();
         Boolean response = false;
@@ -71,7 +71,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         Boolean response = false;
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentProcessRequest.getBusinessUnit());
-        
+
         //interfaceOracleToTipQaDAO.getOracleEBSConnection();
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
             case COMMODITY:

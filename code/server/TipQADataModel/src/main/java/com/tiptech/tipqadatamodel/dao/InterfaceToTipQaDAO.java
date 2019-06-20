@@ -52,6 +52,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -597,15 +598,15 @@ public class InterfaceToTipQaDAO {
     }
 
     public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Started ASL");
+//        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+//                "Started ASL");
         List<StgAsl> stgASL = stgAslDAO.getList(businessUnit);
 
 
         try {
             for (StgAsl asl : stgASL) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer " +
-                        "record: " + asl.getId());
+//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer " +
+//                        "record: " + asl.getId());
 
 
                 if (!Objects.isNull(asl.getCommodityCode())) {
@@ -614,23 +615,28 @@ public class InterfaceToTipQaDAO {
 //                key field name = COMM_REF_NUM
                     SrCommodityStatus b = srCommodityStatusDAO.getCommodityStatus(asl.getCommodityCode());
 
-                    agentLog.pushAgentLogDetail(
-                            logId, agentInfo,
-                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            String.format("%s record %d", agentInfo, asl.getId())
-                    );
+//                    agentLog.pushAgentLogDetail(
+//                            logId, agentInfo,
+//                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//                            String.format("%s record %d", agentInfo, asl.getId())
+//                    );
 
                     SrCommodityStatus b1 = new SrCommodityStatus();
                     if (null == b) {
                         // new
                         copyProperties(asl, b1);
                         b1.setCommRefNum(asl.getCommodityCode());
-
+                        b1.setSupplierStatus("A");
+                        b1.setWhoModified("SYSTEM");
+                        b1.setDateModified(new Date());
                         srCommodityStatusDAO.saveObject(b1);
                     } else {
                         //old
                         copyProperties(asl, b);
                         b1.setCommRefNum(asl.getCommodityCode());
+                        b1.setSupplierStatus("U");
+                        b1.setWhoModified("SYSTEM");
+                        b1.setDateModified(new Date());
 
                         srCommodityStatusDAO.saveOrUpdate(b1);
                     }
@@ -644,11 +650,16 @@ public class InterfaceToTipQaDAO {
                     if (null == b) {
                         // new
                         copyProperties(asl, b1);
-
+                        b1.setSupplierStatus("A");
+                        b1.setWhoModified("SYSTEM");
+                        b1.setDateModified(new Date());
                         srPartNumberStatusDAO.saveObject(b1);
                     } else {
                         //old
                         copyProperties(asl, b);
+                        b1.setSupplierStatus("U");
+                        b1.setWhoModified("SYSTEM");
+                        b1.setDateModified(new Date());
                         srPartNumberStatusDAO.saveOrUpdate(b1);
                     }
                 }
@@ -681,7 +692,7 @@ public class InterfaceToTipQaDAO {
             throws SQLException, IOException, Exception {
         Boolean response = false;
         String[] propertiesToSkip = null;
-        
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             List<StgCustomer> stgCustomers = stgCustomerDAO.getCustomers(businessUnit);
@@ -699,7 +710,7 @@ public class InterfaceToTipQaDAO {
                     if ("D".equals(stgCustomer.getTransType()) && !newRecord) {
                         gCustomer.setRStatus("I");
                     }
-                    
+
                     String[] nullPropertyNames = getNullPropertyNames(stgCustomer);
                     if (newRecord) {
                         gCustomer.setAppliesToFracas("F");
