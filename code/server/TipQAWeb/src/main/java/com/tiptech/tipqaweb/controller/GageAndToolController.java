@@ -1,4 +1,4 @@
-// LINT_TAG 7834F75E45E547BA37760E74FBE3A20D91CF2F88F146FEF083E14EA3ED66F2A
+// LINT_TAG D2D60974E512891257F9FC4A79183E2637C47333F83078817D188699B6B6B37E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionOutByEmployeeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -680,7 +680,7 @@ public class GageAndToolController {
     }
     
     @RequestMapping(value = "/gt/checkOutTransactionOutByEmployee", method = RequestMethod.PUT)
-    public GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(@RequestBody SaveGtTransactionOutByEmployeeRequestDTO request, HttpServletRequest req){
+    public GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
         GtTransactionOutByEmployeeResponseDTO response = null;
         try{
             if (request != null && request.validate()) {

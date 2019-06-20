@@ -1,4 +1,4 @@
-// LINT_TAG 276DB13C817DAC9E0A440B2C5702E11F1A0701E584532E7C558F0ACA31841D19
+// LINT_TAG EB7E41DB125422A8E26D4531F73EEEE45FE6BF22D413E9068F609D8FF532B3BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,6 +168,32 @@ public class InterfaceDAO {
 //        return interfaceProfileList;
 //    }
     
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
+        List<InterfaceProfileToBuDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select PB.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB, G_BUSINESS_UNIT B ");
+		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+		sql.append("  and PB.BUSINESS_UNIT = B.BUSINESS_UNIT");
+		sql.append("  and P.MRP_VERSION = B.MRP_VERSION");
+		sql.append("  and P.MRP_TYPE = :mrpType");
+		sql.append("  and B.R_STATUS = :rStatus");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("mrpType", mrpType.getValue());
+        query.setParameter("rStatus", "A");
+
+        List<Object[]> profiles = query.list();
+        for (Object[] queryResult : profiles) {
+            InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            response.add(dto);
+        }    
+
+        return response;
+    }
+    
     public List<GInterfaceProfile> getInterfaceProfiles() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
@@ -282,20 +308,20 @@ public class InterfaceDAO {
         return response;
     }
 
-    public List<AgentInfoDTO> getAgentsInfoByServer(String serviceType, String agentServer) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select * ");
 		sql.append("from G_AGENT_STATUS_V ");
-		sql.append("where SERVICE_TYPE = :serviceType ");
+		sql.append("where SERVICE_TYPE = :mrpType ");
 		sql.append("  and AGENT_SERVER = :agentServer ");
 		sql.append("  and AGENT_STATUS = :agentStatus ");
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("serviceType", serviceType);
+        query.setParameter("mrpType", mrpType.getValue());
         query.setParameter("agentServer", agentServer);
         query.setParameter("agentStatus", "Active");
 

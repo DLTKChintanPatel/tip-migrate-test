@@ -1,4 +1,4 @@
-// LINT_TAG EFFED5691E02318C951D0C7172850B6EB68F5C9BF4CC4279D08A80D9EB61316E
+// LINT_TAG B467AAC7ADEBCD0D47FDC27163774792E7BDABB45B68A3634C7C7562989A119E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -552,7 +552,7 @@ public class SpcDAO extends BaseDAO {
         sb.append("       S.MOD_LINK_FROM AS MOD_LINK_FROM,\n");
         sb.append("       X.STEP_ORDER AS STEP_ORDER,\n");
         sb.append("       X.STEP_ORDER_SUB AS STEP_ORDER_SUB,\n");
-        sb.append("       " + eitherOr + "(C.CRIT_CODE, CC.CRIT_CODE) AS CRIT_CODE,\n");
+        sb.append("       C.CRIT_CODE AS CRIT_CODE1,\n");
         sb.append("       " + eitherOr + "(C.CRIT_DESC, CC.CRIT_DESC) AS CRIT_DESC,\n");
         sb.append("       I.PART_DESC AS PART_DESC,\n");
         sb.append("       RI.RECEIVER_NUM AS RECEIVER_NUM,\n");
@@ -577,7 +577,8 @@ public class SpcDAO extends BaseDAO {
         sb.append("       " + eitherOr + "(C.ATTACHMENT_GRP, CC.ATTACHMENT_GRP) AS ATTACHMENT_GRP,\n");
         sb.append("       N.MEASURE AS MEASURE,\n");
         sb.append("       N.DATE_MODIFIED AS DATE_MODIFIED,\n");
-        sb.append("       N.RESULT_COUNTER AS RESULT_COUNTER\n");
+        sb.append("       N.RESULT_COUNTER AS RESULT_COUNTER,\n");
+        sb.append("       CC.CRIT_CODE AS CRIT_CODE2\n");
         sb.append("FROM SPC_NUM_RESULT N LEFT JOIN SPC_SESSION S ON N.SESSION_SN = S.SESSION_SN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA C ON N.CRIT_SN = C.CRIT_SN AND N.BUSINESS_UNIT = C.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA CC ON N.CRIT_SN = CC.CRIT_SN AND N.BUSINESS_UNIT = CC.BUSINESS_UNIT\n");
@@ -652,9 +653,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getCritCode())) {
             if (request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
-                sb.append("      AND CRIT_CODE LIKE :critCode\n");
+                sb.append("      AND C.CRIT_CODE LIKE :critCode OR CC.CRIT_CODE LIKE :critCode\n");
             } else {
-                sb.append("      AND CRIT_CODE = :critCode\n");
+                sb.append("      AND C.CRIT_CODE = :critCode OR CC.CRIT_CODE = :critCode\n");
             }
         }
         sb.append("ORDER BY S.SPC_SESSION_PK ASC, N.RESULT_COUNTER ASC, N.SPC_NUM_RESULT_PK ASC\n");
@@ -752,6 +753,9 @@ public class SpcDAO extends BaseDAO {
                 dto.setMeasure(!isNull(result[38]) ? new BigDecimal(((Number) result[38]).toString()) : null);
                 dto.setDateModified((Date) result[39]);
                 dto.setResultCounter(!isNull(result[40]) ? Long.parseLong(((Number) result[40]).toString()) : null);
+                if(isNull(dto.getCritCode())) {
+                    dto.setCritCode((String) result[41]);
+                }
                 response.add(dto);
             }
             return response;
@@ -820,7 +824,7 @@ public class SpcDAO extends BaseDAO {
         sb.append("       S.MOD_LINK_FROM AS MOD_LINK_FROM,\n");
         sb.append("       X.STEP_ORDER AS STEP_ORDER,\n");
         sb.append("       X.STEP_ORDER_SUB AS STEP_ORDER_SUB,\n");
-        sb.append("       " + eitherOr + "(C.CRIT_CODE, CC.CRIT_CODE) AS CRIT_CODE,\n");
+        sb.append("       C.CRIT_CODE AS CRIT_CODE1,\n");
         sb.append("       " + eitherOr + "(C.CRIT_DESC, CC.CRIT_DESC) AS CRIT_DESC,\n");
         sb.append("       I.PART_DESC AS PART_DESC,\n");
         sb.append("       RI.RECEIVER_NUM AS RECEIVER_NUM,\n");
@@ -842,7 +846,8 @@ public class SpcDAO extends BaseDAO {
         sb.append("       " + eitherOr + "(C.PCHART_FRAC_DEF, CC.PCHART_FRAC_DEF) AS PCHART_FRAC_DEF,\n");
         sb.append("       " + eitherOr + "(C.PCHART_PLOT_LCL, CC.PCHART_PLOT_LCL) AS PCHART_PLOT_LCL,\n");
         sb.append("       " + eitherOr + "(C.CHART_SUBTYPE, CC.CHART_SUBTYPE) AS CHART_SUBTYPE,\n");
-        sb.append("       " + eitherOr + "(C.ATTACHMENT_GRP, CC.ATTACHMENT_GRP) AS ATTACHMENT_GRP\n");
+        sb.append("       " + eitherOr + "(C.ATTACHMENT_GRP, CC.ATTACHMENT_GRP) AS ATTACHMENT_GRP,\n");
+        sb.append("       CC.CRIT_CODE AS CRIT_CODE2\n");
         sb.append("FROM SPC_SESSION S LEFT JOIN SPC_RESULT R ON\n");
         sb.append("         S.BUSINESS_UNIT = R.BUSINESS_UNIT\n");
         sb.append("     AND S.SESSION_SN = R.SESSION_SN\n");
@@ -924,9 +929,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getCritCode())) {
             if (request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
-                sb.append("      AND CRIT_CODE LIKE :critCode\n");
+                sb.append("      AND C.CRIT_CODE LIKE :critCode OR CC.CRIT_CODE LIKE :critCode\n");
             } else {
-                sb.append("      AND CRIT_CODE = :critCode\n");
+                sb.append("      AND C.CRIT_CODE = :critCode OR CC.CRIT_CODE = :critCode\n");
             }
         }
         sb.append("ORDER BY R.RESULT_ID\n");
@@ -1059,6 +1064,9 @@ public class SpcDAO extends BaseDAO {
                 dto.setPchartPlotLcl((String) result[70]);
                 dto.setChartSubtype((String) result[71]);
                 dto.setAttachmentGrp(!isNull(result[72]) ? Long.parseLong(((Number) result[72]).toString()) : null);
+                if(isNull(dto.getCritCode())) {
+                    dto.setCritCode((String) result[73]);
+                }
                 response.add(dto);
             }
             return response;

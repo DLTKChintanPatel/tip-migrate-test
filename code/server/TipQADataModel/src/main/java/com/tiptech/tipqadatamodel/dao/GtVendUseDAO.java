@@ -1,4 +1,4 @@
-// LINT_TAG 72C6643B65B40280CF720FC37506FB93639DD97B7D08FB5D230FB9EE9D5DEE7B
+// LINT_TAG F087B5EDF97877A916EE1F7A82E3868458C3801EC18DF80764771B9FAB12E5BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
@@ -196,7 +197,12 @@ public class GtVendUseDAO extends BaseDAO{
     }
      
      public void saveOrUpdateVendUse(GtVendUse gtVendUse, boolean isNewRecord) throws Exception {
-           Transaction tx = null;
+        ZNextId zNextId = null;
+        if (gtVendUse.getVendUseSn()== 0) {
+            zNextId = getNext("GT_VEND_USE", gtVendUse.getBusinessUnit(), "VEND_USE_SN");
+            gtVendUse.setVendUseSn(zNextId.getNextId());
+        }  
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

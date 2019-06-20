@@ -1,4 +1,4 @@
-// LINT_TAG EAD7E6D7919B22B73313D91DE96949C4CE40C0657674C30500C1116155590226
+// LINT_TAG C3C6BD577A4716E3C09AE077454C7AA4A31BB2E7A2BC118A62B6B8B238C20226
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CheckOutByEmpScreenInfoObj;
+import com.tiptech.tipqaservices.dto.CheckOutToSupScreenInfoObj;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
@@ -138,6 +139,7 @@ import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
@@ -151,7 +153,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionOutByEmployeeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -1130,7 +1132,7 @@ public class GageAndToolService {
         ResultAndMessage resultPair;
         ValidationType validation;
         if (warningAccepted.contains("locationCode") == false) {
-            validation = ValidationType.fromString(gtType.getLocValidate());
+            validation = ValidationType.fromString(gtType.getIssuedToValidate());
             resultPair = validationService.validateLocation(commonData.getLocationCode(), businessUnit, validation, EnumTypes.MODULE_NAME.GT, "F", "");
             if (addThisFailure(resultPair, validation, false)) {
                 fails.put("locationCode", validation.getText());
@@ -1170,6 +1172,38 @@ public class GageAndToolService {
 //        }
         return fails;
     }
+    
+    private Map<String, String> validateTransactionOutToSupplier(GtType gtType, List<String> warningAccepted, CheckOutToSupScreenInfoObj commonData, String businessUnit) {
+        Map<String, String> fails = new HashMap();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        if (warningAccepted.contains("supplier") == false) {
+            validation = ValidationType.fromString("V");
+            resultPair = validationService.validateSupplier(commonData.getSupplier(), businessUnit, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("supplier", validation.getText());
+            }
+        }
+        
+        if (warningAccepted.contains("supplierAndSiteCode") == false) {
+            validation = ValidationType.fromString("V");
+            resultPair = validationService.validateSupplierSite(commonData.getSiteCode(), businessUnit, validation, commonData.getSupplier());
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("supplierAndSiteCode", validation.getText());
+            }
+        }
+        
+        if (warningAccepted.contains("supplierAndPoNum") == false) {
+            validation = ValidationType.fromString(gtType.getPoValidate());
+            resultPair = validationService.validatePoNumberSupplierCombination(commonData.getPoNumber(), commonData.getPoLineNumber(), commonData.getSupplier(), businessUnit, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("supplierAndPoNum", validation.getText());
+            }
+        }
+        
+        return fails;
+    }
+
 
     private Map<String, String> validateTransactionInFromSupplier(GtType gtType, List<String> warningAccepted,
             List<String> businessUnitList, GtTransactionInFromSupplierDTO itemSepecificData) {
@@ -1420,23 +1454,17 @@ public class GageAndToolService {
         
     }
     
-    public GtTransactionOutByEmployeeResponseDTO checkOutTransactionByEmployee(SaveGtTransactionOutByEmployeeRequestDTO request, String remoteHost) throws Exception{
+    public GtTransactionOutByEmployeeResponseDTO checkOutTransactionByEmployee(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutByEmployeeResponseDTO response = new GtTransactionOutByEmployeeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-//        Map<String, String> failsList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
         
-//        for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
-//            GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
-//            BeanUtils.copyProperties(transaction, commonData);
-            Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit());
-//        }
-        
+         Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit());
+       
         if(fails.isEmpty()){
             for(String transactionTool : transactionToolList){
-                
                 // TODO: Validate Tools
                 //Insert Tool Usage and Update Gt master
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
@@ -1444,8 +1472,8 @@ public class GageAndToolService {
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
                 GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                 Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
-                this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster);
-                this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster);
+                this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
+                this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
             }
             // Perfomed cause Handheld does this. Need to check req if we need this
             this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost);
@@ -1455,12 +1483,22 @@ public class GageAndToolService {
         
     }
         
-    private void insertGtToolUsageRecordForCheckOut( /* Change this DTO common for other screens*/SaveGtTransactionOutByEmployeeRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception{
-        GtToolUse gtToolUse = gtToolUse = new GtToolUse(); //new GtToolUse();
+    private void insertGtToolUsageRecordForCheckOut( SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster, Enum trasnactionType) throws Exception{
+        if(ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE.equals(trasnactionType)){
+            this.insertGtToolUsageForCheckOutByEmp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+        }
+        else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER.equals(trasnactionType)){
+           this.insertGtVendUsageForCheckOutBySupp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+        }  
+    }
+    
+    private void insertGtToolUsageForCheckOutByEmp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception, Exception{
+        GtToolUse gtToolUse = new GtToolUse(); //new GtToolUse();
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
         gtToolUse.setToolNumStatus("O");
         gtToolUse.setOutEmployee(request.getEmployee());
-        gtToolUse.setOutDate(currentDbDate);
+        gtToolUse.setOutDate(request.getEmployeeScreenInfo().getDateTaken() == null ? currentDbDate : request.getEmployeeScreenInfo().getDateTaken());
+        gtToolUse.setBusinessUnit(gtMaster.getBusinessUnit());
         gtToolUse.setOutLocation(gtMaster.getLocation());
         gtToolUse.setOutStockRoom(stockRoom);
         gtToolUse.setDueDate(newDueDate);
@@ -1482,24 +1520,60 @@ public class GageAndToolService {
         gtToolUse.setGtype(gtMaster.getGtype());
         gtToolUse.setBusinessUnit(gtMaster.getBusinessUnit());
         gtToolUse.setToolNum(gtMaster.getToolNum());
-//        gtToolUse.setParentToolNum(gtMaster.getp);
-        
-        //Maybe, need to check reqs
-//        GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
-//                request.getStockRoom(), "A", businessUnitList);
-//        if(gtLocation != null) {
-//            gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
-//            gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
-//            gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
-//        }
+        //        gtToolUse.setParentToolNum(gtMaster.getp);
+
+                //Maybe, need to check reqs
+        //        GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
+        //                request.getStockRoom(), "A", businessUnitList);
+        //        if(gtLocation != null) {
+        //            gtToolUse.setInPrimaryGtLocContact(gtLocation.getPrimaryGtLocationContact());
+        //            gtToolUse.setInSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
+        //            gtToolUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
+        //        }
         toolDAO.saveGtToolUse(gtToolUse);
     }
     
-    private void updateGtMasterForCheckOut( /* Change this DTO common for other screens*/SaveGtTransactionOutByEmployeeRequestDTO request, Date currentDbDate, Date newDueDate, GtType gtType, GtMaster gtMaster) throws Exception{
+    private void insertGtVendUsageForCheckOutBySupp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception, Exception{
+        GtVendUse gtVendUse =  new GtVendUse();
+        gtVendUse.setVendUseSn(0);
+        gtVendUse.setBusinessUnit(gtMaster.getBusinessUnit());
+        gtVendUse.setToolNum(gtMaster.getToolNum());
+        gtVendUse.setGtype(gtMaster.getGtype());
+        gtVendUse.setToolNumStatus("O");
+        gtVendUse.setVNumber(request.getSupplierScreenInfo().getSupplier());
+        gtVendUse.setPoNumber(request.getSupplierScreenInfo().getPoNumber());
+        gtVendUse.setLineNumber(request.getSupplierScreenInfo().getPoLineNumber());
+        gtVendUse.setOutEmployee(request.getEmployee());
+        gtVendUse.setOutDate(request.getSupplierScreenInfo().getDateSent() == null ? currentDbDate : request.getSupplierScreenInfo().getDateSent());
+        //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
+        gtVendUse.setOutStockRoom(stockRoom); //Need to ask
+        gtVendUse.setDueDate(newDueDate);
+        if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
+            gtVendUse.setVendUseMtsn(memoService.saveMemo("GT", gtVendUse.getBusinessUnit(), request.getSupplierScreenInfo().getCommentsText(), gtVendUse.getVendUseMtsn()));
+        }
+        else{
+            gtVendUse.setVendUseMtsn(0L);
+        }
+        gtVendUse.setShipperNumber(request.getSupplierScreenInfo().getShipperNumber());
+        gtVendUse.setShipperDate(request.getSupplierScreenInfo().getDateOfShipperDocument());
+        //            gtVendUse.setParentToolNum(gtMaster.get);
+        gtVendUse.setSiteCode(request.getSupplierScreenInfo().getSiteCode());
+        gtVendUse.setGtStatusCode("OS");
+        gtVendUseDAO.saveOrUpdateVendUse(gtVendUse, true);
+    }
+   
+    private void updateGtMasterForCheckOut(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, GtType gtType, GtMaster gtMaster, Enum trasnactionType) throws Exception{
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
-        long rev = !isNull(gtMaster.getToolNumRev()) ? gtMaster.getToolNumRev() : 0L;
+        Long rev = !isNull(gtMaster.getToolNumRev()) ? gtMaster.getToolNumRev() : 0L;
         gtMaster.setToolNumRev(rev + 1L);
-        gtMaster.setGtStatusCode("OE");  //OE
+        if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE)){
+            gtMaster.setGtStatusCode("OE");  //OE
+            gtMaster.setLocationCode(!isNullorEmpty(request.getEmployeeScreenInfo().getLocationCode()) ? request.getEmployeeScreenInfo().getLocationCode() : gtMaster.getLocationCode());
+        }
+        else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)){
+            gtMaster.setGtStatusCode("OS");  //OE
+        }
+        
         gtMaster.setStatusCodeDate(currentDbDate);
         gtMaster.setDateModified(currentDbDate);
         gtMaster.setWhoModified(request.getEmployee());
@@ -1512,8 +1586,7 @@ public class GageAndToolService {
 //            gtMaster.setTotalNumUses(!isNull(gtMaster.getTotalNumUses()) ? gtMaster.getTotalNumUses() +1 : 1);
 //            gtMaster.setCalUses(!isNull(gtMaster.getCalUses()) ? gtMaster.getCalUses() +1 : 1);
 //        }
-        // Check out by emp
-        gtMaster.setLocationCode(!isNullorEmpty(request.getEmployeeScreenInfo().getLocationCode()) ? request.getEmployeeScreenInfo().getLocationCode() : gtMaster.getLocationCode());
+
         gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
         gtMaster.setEscCalibLoginid(null);
         gtMaster.setEscTransDate(assetManagementService.getEscTransectionDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
@@ -1532,6 +1605,33 @@ public class GageAndToolService {
         gTransactionAuditObj.setMachine(remoteHost);
         gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
         gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+    }
+    
+    public GtTransactionOutToSupResponseDTO checkOutTransactionToSupplier(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
+        GtTransactionOutToSupResponseDTO response = new GtTransactionOutToSupResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Date currentDbDate = dateUtils.getCurrentDBDate();
+        List<String> transactionToolList = request.getTransactionToolList();
+        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        Map<String, String> fails = validateTransactionOutToSupplier(gtTypeMain, request.getWarningAccepted(), request.getSupplierScreenInfo(), request.getBusinessUnit());
+
+        if(fails.isEmpty()){
+            for(String transactionTool : transactionToolList){       
+                // TODO: Validate Tools
+                //Insert Tool Usage and Update Gt master
+                GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
+                String stockRoom = gtMaster.getStockRoom();
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+                GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+                Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
+                this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
+                this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
+            }
+            // Perfomed cause Handheld does this. Need to check req if we need this
+            this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost);
+        }
+        response.setFailsList(fails);
+        return response;
     }
     
     

@@ -1,4 +1,4 @@
-// LINT_TAG 57C1123CE8F28D6EC8642600FBCB38A74D510EE4144C5A996D473DC3541DD4DB
+// LINT_TAG 3870E872CF47B1E1B8BC0C7C514D446371E386D64E5F038C39B1EF3941A700A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4842,19 +4842,21 @@ public class NonconformanceService {
         
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
-            if (!isNullorEmpty(req.getApprGroup())) {
+            if (isNullorEmpty(req.getApprGroup())) {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, nonconform.getNcWhoResp());
                 if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
                     response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    // return response;
-                }
+                    response.setNcRecord(nonconform);
+                    return response;
+                }  
+                nonconformanceDAO.saveNcAppr(ncAppr);
+                //nonconform.setNcWhoResp(req.getApprGroup());
+                this.updateNc(nonconform, "", true);
+            }else if(!isNullorEmpty(req.getApprGroup())) {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true);
-            } else if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
-                nonconformanceDAO.saveNcAppr(ncAppr);
                 this.updateNc(nonconform, "", true);
             }
         }
@@ -4903,7 +4905,7 @@ public class NonconformanceService {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
         NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
         for(NcAppr apprList : approvalGroups){
-            if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && appr.getNcApprPk() != apprList.getNcApprPk()){
+            if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && (appr.getNcApprPk() != apprList.getNcApprPk() || "REJ".equals(request.getApprovalStatus()))){
                 reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp(), null);
                 break;
             }
