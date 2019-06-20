@@ -1,4 +1,4 @@
-// LINT_TAG A73C57D57DDB3022DFA06390F3F79EB1CD5ED46CF949F226AF3E54DE684E78F1
+// LINT_TAG F71760C9EC62AFC95F318E9D612578D3F3B13E9B45DCBC275F7CD2DD1F615F4B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -2134,6 +2135,7 @@ public class TraceableConfigurationListService {
         boolean isSuccessful = true;
         for(int i = 0; i < bomLowerList.size(); i++) {
             GItemMaster item = itemDAO.getItemMaster(bomLowerList.get(i).getLlPartNumber(), buList);
+            GItemMasterExt itemExt = itemDAO.getItemMasterExt(bomLowerList.get(i).getLlPartNumber(), buList);
             //check part number validations
             if("V".equals(snSetup.getPnValidate()) && item == null) {
                 isSuccessful = false;
@@ -2193,6 +2195,7 @@ public class TraceableConfigurationListService {
                 bomLowerList.get(i).setCustomerReportable(item.getCustomerReportable());
                 bomLowerList.get(i).setTraceByHeatCode(item.getTraceByHeatCode());
                 bomLowerList.get(i).setItemType(item.getItemType());
+                bomLowerList.get(i).getSnBomLowerExt().setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
             }
         }
         return isSuccessful;

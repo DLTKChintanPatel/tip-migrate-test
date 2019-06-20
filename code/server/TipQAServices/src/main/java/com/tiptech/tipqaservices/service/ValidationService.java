@@ -1,4 +1,4 @@
-// LINT_TAG D5EF91CAF323E9EED08DD0CB735EFAF22ACCFACC13D95D4A95F3D1F090CE61F2
+// LINT_TAG EABD3F27D27F6AD625C5980941B02EC5D2CD75FEC6D4B1C89B219A8C9CB45022
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1973,7 +1973,7 @@ public class ValidationService {
             ResultAndMessage inResultAndMessage = validateInventoryItemNumber(inventoryItemNumber, businessUnit, inventoryValidationType);
             isInventoryValid = inResultAndMessage.isIsSuccessful();
             if(!isInventoryValid) {
-                if(inResultAndMessage.getMessage().equals("NOT_VALID_VALUE")) {
+                if(inResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")) {
                     setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", invalidFieldResultMap, requestDTO.getId());
                 } else {
                     setValueinInvalidAndNotFoundFieldHashMaps("INVENTORY_ITEM_NUMBER", notFoundFieldResultMap, requestDTO.getId());
@@ -2121,7 +2121,7 @@ public class ValidationService {
             responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO.setIsValid(isPartNumberValid && isSerialNumberValid && isHeatCodeValid && isTraceCodeValid 
                     && isLotCodeValid && isDateCodeValid && isWorkOrderValid && isReceiverNumberValid && isShelfLifeExpirValid 
-                    && isShelfLifeWipExpirValid);
+                    && isShelfLifeWipExpirValid && isInventoryValid);
 //            responseDTO.setMessage(warningMessage.toString());
             if(invalidFieldResultMap.size() > 0) {
                 responseDTO.setInvalidFieldMessage(new ObjectMapper().writeValueAsString(invalidFieldResultMap));
