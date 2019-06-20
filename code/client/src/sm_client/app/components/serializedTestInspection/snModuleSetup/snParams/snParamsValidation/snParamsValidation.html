@@ -270,7 +270,7 @@
                                     <label>{{ vm.vari[0].INVENTORY_ITEM_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-disabled="!vm.domain.setScreenAccess()">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.inventoryItemNumberValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>

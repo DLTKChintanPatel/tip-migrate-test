@@ -1,4 +1,4 @@
-// LINT_TAG 84639DA865A4515C729A0687500F80556ADBDB93B2785295C026B7AC8B14C5A1
+// LINT_TAG 666FD578E734061D66C35CFC275FAB3CF9F16D32C574ED225A22202C5EDD7601
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -110,6 +110,12 @@ class TraceableBOMLowerRelService {
                 "allowEditing": false
             },
             {
+                "alignment":    'center',
+                "dataField":    'traceByInventoryItemNumber',
+                "caption":      lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "allowEditing": false,
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'llComponentFindNumber',
                 "caption":   lang.COMPONENT_FIND_NUMBER
@@ -135,19 +141,6 @@ class TraceableBOMLowerRelService {
                 "setCellValue": function ( rowData, value ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue );
-                }
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'traceByInventoryItemNumber',
-                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true) ? true : false;
-                    return cellvalue;
-                },
-                "setCellValue": function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {

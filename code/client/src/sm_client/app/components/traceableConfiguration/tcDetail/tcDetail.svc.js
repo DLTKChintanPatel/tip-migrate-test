@@ -1,4 +1,4 @@
-// LINT_TAG 2317F942CE6A990E96EF556BBD1A552CC9E6255DA573FB05E8E5E3E70211E9C
+// LINT_TAG F853F9625DF5D911E9D887D89739F6416260E8F895EC7E9976890F70931F2A8A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -392,6 +392,21 @@ class tcDetailService {
                 }
             },
             {
+                "alignment":          'center',
+                "dataField":          'traceByInventoryItemNumber',
+                "dataType":           'boolean',
+                "allowEditing":       userCanEdit,
+                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = (value == true || value == 'T') ? 'T' : 'F';
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'llUlsn',
                 "allowEditing": false,
@@ -776,21 +791,6 @@ class tcDetailService {
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.INVENTORY_ITEM_NUMBER
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'traceByInventoryItemNumber',
-                "dataType":           'boolean',
-                "allowEditing":       userCanEdit,
-                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
-                    return cellvalue;
-                },
-                "setCellValue": function ( rowData, value ) {
-                    var newValue = (value == true || value == 'T') ? 'T' : 'F';
-                    this.defaultSetCellValue( rowData, newValue );
-                }
             }
         ];
         return columns;
@@ -2278,6 +2278,7 @@ class tcDetailService {
         fieldMap.set( "WO", "workOrder" );
         fieldMap.set( "PN", "llPartNumber" );
         fieldMap.set( "SERIAL_NUMBER", "llSerialNumber" );
+        fieldMap.set( "INVENTORY_ITEM_NUMBER", "inventoryItemNumber" );
         return fieldMap;
     }
 
