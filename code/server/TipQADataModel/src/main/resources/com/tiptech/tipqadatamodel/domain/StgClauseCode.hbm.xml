@@ -28,8 +28,8 @@
     <property name="attachmentFileName" type="string">
       <column name="ATTACHMENT_FILE_NAME" length="100"/>
     </property>
-    <property name="fileAttachment" type="string">
-      <column name="FILE_ATTACHMENT" length="100"/>
+    <property name="fileAttachment" type="blob">
+      <column name="FILE_ATTACHMENT"/>
     </property>
     <property name="hostMrpType" type="string">
       <column name="HOST_MRP_TYPE" length="12"/>

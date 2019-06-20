@@ -10,6 +10,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -38,4 +39,31 @@ public class RiPoLineShipmentDAO {
        return siShipments;
     }
 
+    public Boolean updateSavePoLineShipment(RiPoLineShipment poLineShipment, Boolean isNewRecord) throws Exception {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(poLineShipment);
+            }
+            else{
+                session.update(poLineShipment);
+            }
+            tx.commit();
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return response;
+    }
 }

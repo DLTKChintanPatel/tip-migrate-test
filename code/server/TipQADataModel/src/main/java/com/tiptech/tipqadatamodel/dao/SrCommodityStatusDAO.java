@@ -53,12 +53,12 @@ public class SrCommodityStatusDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(object);
 
-            SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
-            BeanUtils.copyProperties(object, audit);
-            audit.setWhoModified("SYSTEM");
-            audit.setDateModified(new Date());
-
-            session.save(audit);
+//            SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
+//            BeanUtils.copyProperties(object, audit);
+//            audit.setWhoModified("SYSTEM");
+//            audit.setDateModified(new Date());
+//
+//            session.save(audit);
             tx.commit();
             isSuccess = true;
         } catch (Exception e) {
@@ -82,12 +82,12 @@ public class SrCommodityStatusDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.save(object);
-            SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
-            BeanUtils.copyProperties(object, audit);
-            audit.setWhoModified("SYSTEM");
-            audit.setDateModified(new Date());
-
-            session.save(audit);
+//            SrCommodityStatusAudit audit = new SrCommodityStatusAudit();
+//            BeanUtils.copyProperties(object, audit);
+//            audit.setWhoModified("SYSTEM");
+//            audit.setDateModified(new Date());
+//
+//            session.save(audit);
             tx.commit();
             isSuccess = true;
         } catch (Exception e) {

@@ -1,4 +1,4 @@
-// LINT_TAG A3EF00FBB16D107BA5EC8CFBE8AB557A1CCEB53F5F3A8E7F582BB6A1F1121792
+// LINT_TAG C26E0AACC484AE1A55E1EA707E6C5883FFD007E959EEB9E23C8B21E7EEFC3622
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,11 +22,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -77,7 +73,7 @@ public class StgProjectDAO {
     
     public GProjectTask getProjectTask(String businessUnit, String projectName){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GProject.class);
+        Criteria cr = session.createCriteria(GProjectTask.class);
         cr.add(Restrictions.eq("project", projectName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GProjectTask project = (GProjectTask) cr.uniqueResult();   
@@ -94,18 +90,18 @@ public class StgProjectDAO {
     
     
     private void validateProject(StgProject project, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {                     
-    
+        
         project.setrStatus(project.validate("R_STATUS", project.getrStatus(), 1, false, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("CONTRACT", project.getContract(), 130, false, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("PRIORITY_RATING", project.getPriorityRating(), 30, false, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("BUSINESS_UNIT", project.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("TRANS_TYPE", project.getTransType(), 1, true, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("HOST_MRP_TYPE", project.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, true, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("PROJECT_DESC", project.getProjectDesc(), 60, false, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("TASK_NUMBER", project.getTaskNumber(), 30, true, logId, agentInfo, agentLog));
-        project.setrStatus(project.validate("TASK_NAME", project.getTaskName(), 60, true, logId, agentInfo, agentLog));
+        project.setContract(project.validate("CONTRACT", project.getContract(), 130, false, logId, agentInfo, agentLog));
+        project.setPriorityRating(project.validate("PRIORITY_RATING", project.getPriorityRating(), 30, false, logId, agentInfo, agentLog));
+        project.setBusinessUnit(project.validate("BUSINESS_UNIT", project.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        project.setTransType(project.validate("TRANS_TYPE", project.getTransType(), 1, true, logId, agentInfo, agentLog));
+        project.setHostMrpType(project.validate("HOST_MRP_TYPE", project.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+        project.setHostOrganization(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, true, logId, agentInfo, agentLog));
+        project.setProject(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog));
+        project.setProjectDesc(project.validate("PROJECT_DESC", project.getProjectDesc(), 60, false, logId, agentInfo, agentLog));
+        project.setTaskNumber(project.validate("TASK_NUMBER", project.getTaskNumber(), 30, true, logId, agentInfo, agentLog));
+        project.setTaskName(project.validate("TASK_NAME", project.getTaskName(), 60, true, logId, agentInfo, agentLog));
  
     }
 

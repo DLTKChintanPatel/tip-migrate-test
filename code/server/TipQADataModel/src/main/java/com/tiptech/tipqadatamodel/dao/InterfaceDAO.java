@@ -170,7 +170,7 @@ public class InterfaceDAO {
     
     public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
-        
+
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select PB.BUSINESS_UNIT, P.* ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB, G_BUSINESS_UNIT B ");
@@ -179,7 +179,7 @@ public class InterfaceDAO {
 		sql.append("  and P.MRP_VERSION = B.MRP_VERSION");
 		sql.append("  and P.MRP_TYPE = :mrpType");
 		sql.append("  and B.R_STATUS = :rStatus");
-		
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
@@ -189,11 +189,11 @@ public class InterfaceDAO {
         for (Object[] queryResult : profiles) {
             InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
             response.add(dto);
-        }    
+        }
 
         return response;
     }
-    
+
     public List<GInterfaceProfile> getInterfaceProfiles() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
@@ -434,7 +434,7 @@ public class InterfaceDAO {
         return true;
     }
     
-    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus) {
+    public boolean updateAgentStpratusForAgent(long agentStatusPk, String agentStatus) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" UPDATE G_AGENT_STATUS "
                 + " SET AGENT_STATUS = :agentStatus ");
