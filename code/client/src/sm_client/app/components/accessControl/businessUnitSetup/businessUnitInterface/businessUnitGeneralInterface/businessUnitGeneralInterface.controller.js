@@ -1,4 +1,4 @@
-// LINT_TAG 11086277054C0C50C38892988D93B13C15DB2A5178BBACCF3A3DD4094C65C5F1
+// LINT_TAG 10BEE22000F38ADECA7DAA25006A6F5F064C632B1A8B19C477B84DC49B332F36
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -33,6 +33,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 angular.element("#interfaceProfileWarningModal").modal("show");
             } else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
+                if (this.interfaceProfiles) {
+                    this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == 'ORACLE').length;
+                }
             }
         });
     }
