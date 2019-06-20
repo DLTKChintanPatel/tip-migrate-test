@@ -1,4 +1,4 @@
-// LINT_TAG 2A5169BA12733BD8E2F2F4258F16C60EA09356CF12ABAE7E3BA517B7E356C378
+// LINT_TAG 7E8F8BF4E4D6D68C60F87BE95028A3408044FEFE1618734912B0507A53CF4B6A
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -17,19 +17,16 @@ class agentLogController extends configurationInterface {
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         this.gridAgentLogConfig = this.getGridConfigs(this);
-        this.getAgentLog();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
+            this.domain.runOnceButtonEnabled = this.queryData && this.queryData.agentStatus != 'Active';
             // this.domain.originalGridDataFromInterface = $stateParams.listData;
             //console.log(JSON.stringify(this.stateList));
         }
+        this.getAgentLog();
         $scope.$on('RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
-    }
-
-    clearQuery() {
-        this.queryData = {};
     }
 
     getGridConfigs(self) {
@@ -43,48 +40,6 @@ class agentLogController extends configurationInterface {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.gridAgentLogContainer);
-
-            if (this.agentLogList.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = self.domain.currentSelectedRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
-                    if (rowData) {
-                        this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = rowData;
-                        this.domain.orignalSelectedData = angular.copy(this.domain.currentSelectedRecord);
-                    }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
-
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
-
-                self.domain.originalGridData = self.mapSource.store()._array;
-
-                let self_ = this;
-                if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.originalGridData = items;
-                            if (!self_.domain.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                            } else {
-                                self_.domain.firstLoad = false;
-                            }
-                        });
-                }
-            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -104,14 +59,10 @@ class agentLogController extends configurationInterface {
 
     getAgentLog() {
         let params = {
-            // businessUnit: this.userData.businessUnit,
-            // serviceType: this.queryData.serviceType,
-            // processType: this.queryData.processType,
-            // agentType: this.queryData.agentType
-            "businessUnit": "PRD",
-            "serviceType":  "ORACLE",
-            "processType":  "ORACLETOQA",
-            "agentType":    "Contract"
+            "businessUnit": this.userData.businessUnit,
+            "serviceType":  this.queryData.mrpType,
+            "processType":  this.queryData.interfaceType,
+            "agentType":    this.queryData.agentType
         };
         this.agentLogService.getAgentLog(params).then(data => {
             if (data.agentLogList) {
@@ -125,7 +76,6 @@ class agentLogController extends configurationInterface {
             });
             this.domain.currentRecordIndex = null;
             this.domain.currentSelectedRecord = null;
-            this.$state.go("app.configurationinterface.agentLog");
         });
     }
 
@@ -141,30 +91,6 @@ class agentLogController extends configurationInterface {
         } else {
             return null;
         }
-    }
-
-    getResults() {
-        let params = {
-            "agentServer":  "BUILDER-V710",
-            "businessUnit": "PRD",
-            "mrpType":      "ORACLE"
-        };
-
-        this.dataService.getAgentsInfo(params).then(data => {
-            // if (data.agentInfoList) {
-            //     this.domain.securityGroupList = data.agentInfoList;
-            // } else {
-            //     this.domain.securityGroupList = [];
-            // }
-            // this.mapSource = new DevExpress.data.DataSource({
-            //     store: this.domain.securityGroupList,
-            //     paginate: false
-            // });
-            // this.domain.currentRecordIndex = null;
-            // this.domain.currentSelectedRecord = null;
-            // this.$state.go("app.accesscontrol.log.loglist");
-            console.log(JSON.stringify(data.agentInfoList));
-        });
     }
 
     triggerRunOnce() {
@@ -185,6 +111,7 @@ class agentLogController extends configurationInterface {
                             } else {
                                 // TODO: update log
                             }
+                            this.getAgentLog();
                         });
                 });
         }

@@ -1,9 +1,13 @@
-// LINT_TAG E02F66C6F0CEE5B2057347E88B8C3D8A9F8B9FD829C0DB43664A911C8D50573E
+// LINT_TAG 8C17EA76C4A5CB2D2AD1F156C924F25321B40B9DE5350F82CAE19A2FAAFD45AF
 'use strict';
 const AP = new WeakMap();
 class configurationInterfaceDomain {
     constructor() {
         AP.set( this, {} );
+        this.clear();
+    }
+
+    clear() {
         this.active = true;
         this.queryData = {};
         this.securityGroupList = [];

@@ -1,0 +1,91 @@
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORACLE_INBOUND_INTERFACE}}">{{vm.vari[0].ORACLE_INBOUND_INTERFACE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY}}
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.domain.currentBuRecord.oraVendorSupplierOnly" ng-change="vm.dataModified()"
+                                ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY}}
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.domain.currentBuRecord.oraPurchaseSupplierOnly" ng-change="vm.dataModified()"
+                                ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED}}
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                ng-model="vm.domain.currentBuRecord.oraDeleteSupplier" ng-change="vm.dataModified()"
+                                ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ORACLE_OUTBOUND_INTERFACE}}">{{vm.vari[0].ORACLE_OUTBOUND_INTERFACE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox"
+                                ng-disabled="vm.screenIsViewOnly"
+                                ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentBuRecord.oraMaterialLotTransaction"
+                                ng-true-value="'T'"
+                                ng-false-value="'F'">
+                            {{vm.vari[0].SEND_MATERIAL_LOT_TRANSACTIONS_TO_ORACLE}}
+                        </label>                                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-1"></div>
+                    <div class="col-sm-11">
+                        <label>
+                            <input type="checkbox"
+                                ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.oraMaterialLotTransaction != 'T'"
+                                ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentBuRecord.receiverAsLotCode" 
+                                ng-true-value="'T'"
+                                ng-false-value="'F'">
+                            {{vm.vari[0].SEND_RECEIVER_NUMBER_AS_LOT_CODE}}
+                        </label>                                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'"
+                                ng-false-value="'F'">
+                            {{vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentBuRecord.oraRiSerialTrans" ng-true-value="'T'"
+                                ng-false-value="'F'">
+                            {{vm.vari[0].SEND_RECEIPT_SERIAL_NUMBERS_TO_ORACLE}}
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 84F8BA8F8A585B0393702020FCAC4DD6C6BA5822C388FEB665C61503D25F399F
+// LINT_TAG FB6D19625890A051C1A0C9AC4333EC95B03CA7C1F7F6B805DE8C782B3204DE17
 'use strict';
 import $log from 'hlog';
 
@@ -10,35 +10,36 @@ class agentLogService {
     getAgentLogGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'logDate',
-                caption: lang.LOG_DATE,
-                "dataType" : 'date'
+                "alignment": 'center',
+                "dataField": 'logDate',
+                "caption":   lang.LOG_DATE,
+                "dataType":  'datetime',
+                "sortOrder": "desc"
             },
             {
-                alignment: 'center',
-                dataField: 'serviceType',
-                caption: lang.SERVICE_TYPE
+                "alignment": 'center',
+                "dataField": 'serviceType',
+                "caption":   lang.SERVICE_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'processType',
-                caption: lang.PROCESS_TYPE
+                "alignment": 'center',
+                "dataField": 'processType',
+                "caption":   lang.PROCESS_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'agentType',
-                caption: lang.AGENT_TYPE
+                "alignment": 'center',
+                "dataField": 'agentType',
+                "caption":   lang.AGENT_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'logTrace',
-                caption: lang.LOG_TRACE
+                "alignment": 'center',
+                "dataField": 'logTrace',
+                "caption":   lang.LOG_TRACE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -53,5 +54,5 @@ class agentLogService {
     }
 }
 
-agentLogService.factory.$inject = ['dataService'];
+agentLogService.factory.$inject = [ 'dataService' ];
 export default agentLogService;
