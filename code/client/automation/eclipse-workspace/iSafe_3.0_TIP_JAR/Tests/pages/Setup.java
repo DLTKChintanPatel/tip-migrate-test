@@ -2023,6 +2023,18 @@ public class Setup extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
+	
+	
+	public void enterTextPasswordReqForcePasswordChange(String fieldName, String inputData) {
+
+		try {
+			String fieldXpath = "//label[@title='" +fieldName +"']/../following-sibling::div/input";
+			typeIn(fieldXpath, inputData);
+		} catch (Exception e) {
+			testStepFailed("Entering data in field name [" + fieldName + "] failed.ERROR :" + e.getMessage());
+			e.printStackTrace();
+		}
+	}
 
 	public void globalProductParametersButtonIsEnabledI1(String buttonName) {
 		try {

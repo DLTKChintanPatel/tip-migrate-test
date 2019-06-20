@@ -286,6 +286,14 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 				administration.clickOnconformationButton("Failed to change Password. Password is shorter than required length","Ok");
 				clickOnConfigurationButton("Save", "pageContent"); 	
 				
+				
+				//WR-V-35484-0540.13
+				testStepInfo("WR-V-35484-0540.13");
+				setup.enterTextPasswordReqForcePasswordChange("Force Password Change Every(days", "1");
+				clickOnConfigurationButton("Save", "pageContent");
+				
+				
+				
 				//Following requirements are complex and a lot of them require page objects for changing the user password and a known history of the users passwords to automate:
 				//TODO: WR-V-35484-0540.20
 				//TODO: WR-V-35484-0540.21

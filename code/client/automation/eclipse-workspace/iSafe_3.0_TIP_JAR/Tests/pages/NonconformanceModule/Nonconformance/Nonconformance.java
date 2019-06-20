@@ -5477,55 +5477,61 @@ public void relaseNumber() {
         	}
             
             
-            public void verifyIdentificationDataNotEdit(String Statustitle, String lotqty,String nonconfqty ) {
+           
+            public void verifyIdentificationTextFieldsDisabled(String nclotqy, String lotqy) {
         		try {
-        			String statusValue = "Status value#xpath=//h4[@class='header-contents']//div[text()='" + Statustitle + "']";
-        			String Status = getAttributeValue(statusValue, "value");
-        			testStepInfo(Status);
-        			 //validate_Status( Statustitle);
-        			if (isElementDisplayed(nonconfor_qty) &&isElementDisplayed(quantitylot) && Statustitle.equalsIgnoreCase(Status)) {
-        				typeIn(quantitylot, lotqty);
-        				typeIn(nonconfor_qty, nonconfqty);
-        				testStepPassed("Lotqty and Conformance qty fields are allowed to enter the data ");
-        				
-        			} else {
-        				testStepFailed("Lotqty and Conformance qty fields are allowed to enter the data");
-        			}
-        		} catch (Exception e) {
-        			e.printStackTrace();
-        			testStepFailed("Failed to select defect code");
-        		}
+        			String nclotfieldXpath = "Field#xpath=//input[@id='" + nclotqy +"']";
+        			String getAttributeField = getAttributeValue(nclotfieldXpath, "readonly");
+        			testStepInfo(getAttributeField);
+        			String lotqtyfieldXpath = "Field#xpath=//input[@id='" + lotqy +"']";
+        			String getAttributeField1 = getAttributeValue(lotqtyfieldXpath, "readonly");
+        			testStepInfo(getAttributeField);
 
+        			if (getAttributeField.equals("true") || getAttributeField.equals("readonly")) {
+        				testStepPassed("The field is disabled");
+        			} else
+        				testStepFailed("The field is not disabled");
+        			
+        			if (getAttributeField1.equals("true") || getAttributeField1.equals("readonly")) {
+        				testStepPassed("The field is disabled");
+        			} else
+        				testStepFailed("The field is not disabled");
+
+        		} catch (Exception e) {
+        			testStepFailed(e.getMessage());
+        		}
         	}
-            
-            
-            public void verifyDescrepencyDataNotEdit(String Statustitle, String defectcode,String Quantity,String predisposition,String processcode, String referencedesignator) {
-        		try {
-        			String statusValue = "Status value#xpath=//h4[@class='header-contents']//div[text()='" + Statustitle + "']";
-        			String Status = getAttributeValue(statusValue, "value");
-        			testStepInfo(Status);
-        			 //validate_Status( Statustitle);
-        			if (isElementPresent(DefectCode_dropdown) && isElementPresent(Predisposition_dropdown) && Statustitle.equalsIgnoreCase(Status)
-        					&& isElementPresent(Processcode_dropdown) && isElementDisplayed(Reference_designatr_txt)) {
-        				selectFromDropdown(DefectCode_dropdown,defectcode.trim());
-        				typeIn(quantity,Quantity);
-        				selectFromDropdown(Predisposition_dropdown,predisposition.trim());
-        				selectFromDropdown(Processcode_dropdown,processcode.trim());
-        				clickOnSpecialElement(Component_part_information);
-        				waitForElement(Reference_designatr_txt);
-        				typeIn(Reference_designatr_txt,referencedesignator);
-        				
-        				testStepPassed("Desrepency fields are allowed to enter the data ");
-        				
-        				
-        			} else {
-        				testStepFailed("Lotqty and Conformance qty fields are allowed to enter the data");
-        			}
-        		} catch (Exception e) {
-        			e.printStackTrace();
-        			testStepFailed("Failed to select defect code");
-        		}
 
+
+
+            
+            
+           
+            
+            public void verifyDescrepencyTextFieldsDisabled(String desqty, String referencdesignator) {
+        		try {
+        			String descrqtyfieldXpath = "Field#xpath=//input[@id='" + desqty +"']";
+        			String getAttributeField = getAttributeValue(descrqtyfieldXpath, "readonly");
+        			testStepInfo(getAttributeField);
+        			clickOnSpecialElement(Component_part_information);
+    				waitForElement(Reference_designatr_txt);
+        			String refdesfieldXpath = "Field#xpath=//input[@id='" + referencdesignator +"']";
+        			String getAttributeField1 = getAttributeValue(refdesfieldXpath, "readonly");
+        			testStepInfo(getAttributeField);
+
+        			if (getAttributeField.equals("true") || getAttributeField.equals("readonly")) {
+        				testStepPassed("The field is disabled");
+        			} else
+        				testStepFailed("The field is not disabled");
+        			
+        			if (getAttributeField1.equals("true") || getAttributeField1.equals("readonly")) {
+        				testStepPassed("The field is disabled");
+        			} else
+        				testStepFailed("The field is not disabled");
+
+        		} catch (Exception e) {
+        			testStepFailed(e.getMessage());
+        		}
         	}
             
             public void clickOnSelectNCTypeExistingRow(String headerName, String expectedResult, String id) {
@@ -5590,5 +5596,5 @@ public void relaseNumber() {
         		}
         	}
             
-          
+            
 }
