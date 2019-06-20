@@ -1,4 +1,4 @@
-// LINT_TAG ED74413A7C09F4FB018E33F83D9DC14F5FCAB8C972AF19BCCCA07AF549649892
+// LINT_TAG 6CF8A836692547014AF958E95241B51032203A576DA6EFD8E4D695D7BEAA91E2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import businessUnitActivation from './businessUnitActivation/businessUnitActivat
 import businessUnitAutomationInterface from './businessUnitInterface/businessUnitAutomationInterface/businessUnitAutomationInterface';
 import businessUnitGeneralInterface from './businessUnitInterface/businessUnitGeneralInterface/businessUnitGeneralInterface';
 import businessUnitOutboundInterface from './businessUnitInterface/businessUnitOutboundInterface/businessUnitOutboundInterface';
+import businessUnitOracleInterface from './businessUnitInterface/businessUnitOracleInterface/businessUnitOracleInterface';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -22,25 +23,26 @@ import 'angular-ui-sortable';
 // import Grid from '../../grid/grid';
 
 let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
-        'ui.router',
-        'ui.bootstrap',
-        businessUnitList.name,
-        businessUnitSetupDetails.name,
-		businessUnitActivation.name,
-        businessUnitIntegration.name,
-        businessUnitInterface.name,
-        businessUnitGeneralInterface.name,
-        businessUnitAutomationInterface.name,
-        businessUnitOutboundInterface.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    businessUnitList.name,
+    businessUnitSetupDetails.name,
+    businessUnitActivation.name,
+    businessUnitIntegration.name,
+    businessUnitInterface.name,
+    businessUnitGeneralInterface.name,
+    businessUnitAutomationInterface.name,
+    businessUnitOracleInterface.name,
+    businessUnitOutboundInterface.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.accesscontrol.businessunitsetup', {
-                url: '/businessunitsetup',
-                abstract: false,
-                template: '<businessunitsetup></businessunitsetup>'
+                "url":      '/businessunitsetup',
+                "abstract": false,
+                "template": '<businessunitsetup></businessunitsetup>'
             });
     })
     .directive('businessunitsetup', businessUnitSetupComponent)

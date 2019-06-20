@@ -1,4 +1,4 @@
-// LINT_TAG B9558075005CC26BA59930303E54BFAFA98CB87107C9EAC219D048FE1B066B48
+// LINT_TAG 335A8DAA15C5FFDD143B8CD6784C9F26A3607CA268144C704EDA2465A3FCB46B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,9 +15,14 @@ class configurationInterfaceController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         let self = this;
         this.activate();
+        if (!this.$state.previousState.name.includes("app.configurationinterface")) {
+            this.domain.clear();
+        }
         if ($stateParams) {
             this.domain.originalGridDataFromInterface = $stateParams.listData;
         }
+
+        this.domain.runOnceEnabled = this.name == 'agentLog';
 
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -40,7 +45,7 @@ class configurationInterfaceController extends ComponentController {
     }
 
     activate() {
-        if (this.isNullOrEmpty(this.domain.originalGridData) || this.name == 'configurationInterfaceController') {
+        if (this.isNullOrEmpty(this.domain.originalGridData)) {
             this.getResults();
         }
     }
@@ -69,6 +74,10 @@ class configurationInterfaceController extends ComponentController {
         this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
     }
 
+    runOnce() {
+        this.Scope.$broadcast('RUN_ONCE_CONFIGURATION_INTERFACE');
+    }
+
     cancelChanges() {
         this.domain.recordEdited = false;
         this.Scope.$broadcast('CANCEL_CONFIGURATION_INTERFACE_CHANGES');
@@ -80,6 +89,7 @@ class configurationInterfaceController extends ComponentController {
 
     redirectToSchedule(agent) {
         let params = agent;
+        this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
         //    let base_url = location.href;
         //     console.log(base_url);
         //     console.log(typeof base_url);
@@ -106,6 +116,9 @@ class configurationInterfaceController extends ComponentController {
             "status":        agent.agentStatus,
             "businessUnit":  this.userData.businessUnit
         };
+        if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
+            this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
+        }
         this.dataService.changeAgentStatus(params)
             .then(result => result.data)
             .then(data => {

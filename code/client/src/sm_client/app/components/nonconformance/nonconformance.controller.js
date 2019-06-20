@@ -1,4 +1,4 @@
-// LINT_TAG 4648CDD849D7770503528347776C81E7DCDF06DA90F6623F58D94233965CD523
+// LINT_TAG A7E299D1DFC4339047D81E92BFA6A7558F535A41B1B3A2A38079C730CEAF1A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,7 +75,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
-        this.setReassignButton();
+        // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
         this.splitLetterContainer = 'splitLetterContainer';
         let self = this;
@@ -137,10 +137,14 @@ class NonconformanceController extends ComponentController {
 
     setReassignButton() {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
-            this.Scope.name.indexOf('nclist') == -1 &&
-            this.domain.getSelectedListRow() &&
-            this.domain.getSelectedListRow().isNcViewOnly == false &&
-            this.domain.getSelectedListRow().ncStatus != 'CLS');
+            this.domain.getNcData() &&
+            this.domain.getNcData().ncRecord &&
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS');
+        // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+        //     this.Scope.name.indexOf('nclist') == -1 &&
+        //     this.domain.getSelectedListRow() &&
+        //     this.domain.getSelectedListRow().isNcViewOnly == false &&
+        //     this.domain.getSelectedListRow().ncStatus != 'CLS');
     }
 
     getPwadmin() {
@@ -555,7 +559,7 @@ class NonconformanceController extends ComponentController {
     setRecord(record, scope) {
         if (record) {
             this.domain.setSelectedListRow(record);
-            this.setReassignButton();
+            // this.setReassignButton();
 
             let request = {
                 "loginId":        this.userData.loginId,
@@ -2182,6 +2186,7 @@ class NonconformanceController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

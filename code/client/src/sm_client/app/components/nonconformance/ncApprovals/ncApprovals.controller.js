@@ -1,4 +1,4 @@
-// LINT_TAG E9D8CBEB55F48CDEEDA8D4D53328882F56333D446AF3A28D554C83702A6F4C0E
+// LINT_TAG 595E69308C82D7213BCE5FE7FE941075F19C647AD6B8A7E6B80A63A3B7BD3BBD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -375,12 +375,14 @@ class NcApprovalsController extends NonconformanceController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = getGridInstance( this.loginIdContainer );
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                this.setData( e.component.getSelectedRowsData( 0 )[0] );
-            } else {
-                this.setData( e.component.getSelectedRowsData( 0 ) );
+            if ( dataGrid ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                }
             }
         };
         gridConfig.paging = {
@@ -601,7 +603,7 @@ class NcApprovalsController extends NonconformanceController {
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp
-                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -665,7 +667,7 @@ class NcApprovalsController extends NonconformanceController {
                 "asmntOrder":     this.selectedRowData.asmntOrder,
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {
@@ -800,7 +802,7 @@ class NcApprovalsController extends NonconformanceController {
                 "revision":       this.selectedRowData.revision,
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp,
-                "apprGroup":      approvalGroup ? approvalGroup : this.selectedRowData.presp ? this.selectedRowData.presp : "",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
             };
             this.createOrUpdateNcApproval = this.ncApprovalsService.createOrUpdateNcApproval( params )
                 .then( data => {

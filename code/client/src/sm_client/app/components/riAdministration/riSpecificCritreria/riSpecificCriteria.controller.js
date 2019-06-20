@@ -1,4 +1,4 @@
-// LINT_TAG 6CF46585898CEE6A960FC4D8A7A0CBD4B66A6712FDE0B71D36FBDA9C5745CEDE
+// LINT_TAG 3F437B2702AAAD98EA39AAFA678BD6BDB4599E637ECE8187FDE2111B1B70975F
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -392,7 +392,6 @@ class RiSpecificCriteriaController extends ComponentController {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
             case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
-                this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();

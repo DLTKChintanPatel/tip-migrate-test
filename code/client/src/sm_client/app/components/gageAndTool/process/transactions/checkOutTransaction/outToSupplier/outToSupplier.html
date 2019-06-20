@@ -1,0 +1,144 @@
+<div class=" white-bk" style="padding:20px">
+
+    <div class="row" style="margin-bottom: 5px">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vm.vari[0].ITEM_SPECIFIC}} </legend>
+            <div class="col-md-4">
+                <div>
+                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                            class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                            class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.canDeleteTransaction()"
+                        ng-click="vm.removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <!-- <button class="btn" title="Save" ng-disabled="!vm.allowSaveOrCancel()"
+                        ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.allowSaveOrCancel()"
+                        ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                </div>
+                <!-- <div style="margin-top: 5px">
+                    <button class="btn btn-primary" title="{{vm.vari[0].MAINTENANCE_DETAILS}}"
+                        ng-disabled="!vm.allowMaintenanceDetails()"
+                        ng-click="vm.maintenanceDetails()">{{vm.vari[0].MAINTENANCE_DETAILS}}</button>
+                </div> -->
+            </div>
+            <div class="col-md-8">
+                <div class="col-sm-6 has-feedback">
+                    <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <input ng-change="vm.valueChanged()" class="form-control" type="date"
+                        id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
+                        ng-disabled="true" />
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 gt-transaction-in hide-options-checkbox-in-multiple-mode-tree-list ">
+            <tiptreelist treelistcontainer="vm.domain.treeListContainer" treelistconfig="vm.treeListConfig"
+                results="vm.domain.originalTreeListData">
+            </tiptreelist>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <div class="col-sm-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].SUPPLIER}}</label>
+                        <span class="required">*</span>
+                    </div>
+                    <div class="col-sm-8 has-feedback">
+                        <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outToSupplierInfo.supplier" ng-blur="vm.updateSiteCode()">
+                        <span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].SITE_CODE}}</label>
+                        <span class="required" ng-show="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'">*</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <select ng-options="item for item in vm.siteCodeList" class="form-control" ng-model="vm.domain.outToSupplierInfo.siteCode"></select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].PO_NUMBER}}</label>
+                        <span class="required" ng-show="vm.domain.gtSetup.poValidate == 'V'">*</span>
+                    </div>
+                    <div class="col-sm-6 has-feedback">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-change="">
+                        <span ng-click="vm.openPoNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-8 ">
+                        <input type="number" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled="">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].SHIPPER_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-8 ">
+                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.shipperNumber" ng-change="">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <input type="text" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateOfShipperDocument" ng-change="" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].DATE_SENT}}</label>
+                        <span class="required">*</span>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <input type="date" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateSent" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
+                    </div>
+                    <div class="col-sm-6 ">
+                        <input type="date" class="form-control"  ng-model="vm.domain.outToSupplierInfo.dateOfExpectedReturn" ng-change="">
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
+            <div id="checkOutSupplierComments" class="form-control" contenteditable="false" ng-model="vm.domain.outToSupplierInfo.commentsText" style="height:300px"></div>
+        </fieldset>
+    </div>
+
+</div>
+
+<tipsupplierfindform pagescope="vm" lang="vm.vari[0]"></tipsupplierfindform>
+<tipponumberfindform pagescope="vm" lang="vm.vari[0]"></tipponumberfindform>
+<!-- <tipprojectfindform pagescope="vm" lang="vm.vari[0]"></tipprojectfindform>
+<tipcontractfindform pagescope="vm" lang="vm.vari[0]"></tipcontractfindform>
+<tipworkorderfindform pagescope="vm" lang="vm.vari[0]"></tipworkorderfindform>
+<tipprogramfindform pagescope="vm" lang="vm.vari[0]"></tipprogramfindform>
+<tipworkcenterfind pagescope="vm" lang="vm.vari[0]"></tipworkcenterfind> -->

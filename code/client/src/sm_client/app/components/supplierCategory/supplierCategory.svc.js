@@ -1,4 +1,4 @@
-// LINT_TAG 620FBCD3513132190C8D832AE71132CABAB8182A58324EEFFDBA7CEA72BFD3EB
+// LINT_TAG B792F4AC5EF6AF35CCE876C7AE11BCC1FED03BD9ECB0FC979391B80D89A04034
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -864,7 +864,7 @@ class SupplierCategoryService {
                 "allowEditing":    false,
                 "alignment":       'center',
                 "dataField":       'qicCode',
-                "caption":         lang.Qualitative_Indicator_Code,
+                "caption":         lang.QUALITATIVE_INDICATOR_CODE,
                 "validationRules": [ {
                     "type": 'required'
                 },
