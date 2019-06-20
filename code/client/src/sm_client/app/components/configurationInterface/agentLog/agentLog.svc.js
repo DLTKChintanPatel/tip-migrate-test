@@ -1,4 +1,4 @@
-// LINT_TAG FB6D19625890A051C1A0C9AC4333EC95B03CA7C1F7F6B805DE8C782B3204DE17
+// LINT_TAG D94062036C0BD5D1D2206A94E417B78DF65ED73E2A296E668D534967F772461D
 'use strict';
 import $log from 'hlog';
 
@@ -10,37 +10,38 @@ class agentLogService {
     getAgentLogGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
+                "alignment": 'left',
                 "dataField": 'logDate',
                 "caption":   lang.LOG_DATE,
                 "dataType":  'datetime',
+                "width":     100,
                 "sortOrder": "desc"
             },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'serviceType',
+            //     "caption":   lang.SERVICE_TYPE
+            // },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'processType',
+            //     "caption":   lang.PROCESS_TYPE
+            // },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'agentType',
+            //     "caption":   lang.AGENT_TYPE
+            // },
             {
-                "alignment": 'center',
-                "dataField": 'serviceType',
-                "caption":   lang.SERVICE_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'processType',
-                "caption":   lang.PROCESS_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'agentType',
-                "caption":   lang.AGENT_TYPE
-            },
-            {
-                "alignment": 'center',
+                "alignment": 'left',
                 "dataField": 'logTrace',
                 "caption":   lang.LOG_TRACE
             },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'businessUnit',
+            //     "caption":   lang.BUSINESS_UNIT
+            // }
         ];
         return columns;
     }
