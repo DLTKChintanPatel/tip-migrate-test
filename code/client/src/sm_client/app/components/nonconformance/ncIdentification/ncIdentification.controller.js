@@ -1,4 +1,4 @@
-// LINT_TAG B93D86CE35B7DDF5A17DEC964CE4908F9DECFFD6AA6929401E03C62692ECA0C2
+// LINT_TAG 7B71EE1F0E3F5C891F70CC01D1224CD2742ABDBF1260201FEE0AE6E8D1A92DD5
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1070,7 +1070,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
             this.unassigned = [];
-            this.twoPaneDone();
+            this.twoPaneDone(true);
         } else {
             this.assignedTemp = angular.copy(this.assigned);
             this.unassignedTemp = angular.copy(this.unassigned);
@@ -1243,7 +1243,7 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    twoPaneDone() {
+    twoPaneDone(autoAssign) {
         $log.info("twoPaneDone");
         let transactSnBySerial = {};
         let serialByTransactSn = {};
@@ -1262,8 +1262,10 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
         }
-        this.assigned = angular.copy(this.assignedTemp);
-        this.unassigned = angular.copy(this.unassignedTemp);
+        if (!autoAssign) { //If autoAssign then we already have updated assigned and unassigned list
+            this.assigned = angular.copy(this.assignedTemp);
+            this.unassigned = angular.copy(this.unassignedTemp);
+        }
         if (this.assigned.length > this.ncRecord.ncLotQty) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
             angular.element('#warningMessForSerial').modal('show');
