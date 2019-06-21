@@ -8448,5 +8448,12 @@ SEND_MATERIAL_LOT_TRANSACTIONS_TO_ORACLE = Send Material Lot Transactions to Ora
 SEND_RECEIVER_NUMBER_AS_LOT_CODE = Send Receiver Number as Lot Code
 ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION = Only Send Receiving Disposition Transactions For Completed Inspection
 SEND_RECEIPT_SERIAL_NUMBERS_TO_ORACLE = Send Receipt Serial Numbers to Oracle
-ORACLE_INTERFACE = Oracle InterfaceSUPPLIER_SITE_COMBINATION = Supplier / Site Code combination
+ORACLE_INTERFACE = Oracle Interface
+SUPPLIER_SITE_COMBINATION = Supplier / Site Code combination
 SUPPLIER_PO_NUM_COMBINATION = Supplier, PO Number and PO Line Number combination
+SEND_NOTIFICATION_TO_PROGRAM = Send Notification to Program
+SUPPLIER_LIMITED_TO_TOOL_MANF = Supplier that is limited to Tool Manufacturing only
+PACKING_SLIP_MS_NUMBERS = Packaging slip / MS Numbers
+SHIPPER_AUTH_DOC = Shipper Auth Doc
+SHIPPER_AUTH_DATE =Shipper Auth Date
+TRANSFER_FROM = Transfer From

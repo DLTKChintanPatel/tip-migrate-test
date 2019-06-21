@@ -1,4 +1,4 @@
-// LINT_TAG D2D60974E512891257F9FC4A79183E2637C47333F83078817D188699B6B6B37E
+// LINT_TAG 7B71FF3B9D16A015D92C9749FA6BDFB24C8B24A758D0E24CFCF7F28183923279
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,8 @@ import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -689,6 +691,38 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutByEmployeeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutToSupplier", method = RequestMethod.PUT)
+    public GtTransactionOutToSupResponseDTO checkOutToSupplier(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutToSupResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionToSupplier(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutToSupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutToCustomer", method = RequestMethod.PUT)
+    public GtTransactionOutToCustResponseDTO checkOutToCustomer(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutToCustResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionToCustomer(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutToCustResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
