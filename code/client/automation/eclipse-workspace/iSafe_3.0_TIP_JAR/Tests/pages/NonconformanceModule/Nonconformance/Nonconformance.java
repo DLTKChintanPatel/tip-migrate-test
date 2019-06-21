@@ -5553,7 +5553,7 @@ public void relaseNumber() {
         									+ rowindex + "]//td[" + coloumnheaderIndex + "]"))
         							.getText();
         					if (!actualResult.equals("")) {
-        						clickOn(ColumnField);
+        						//clickOn(ColumnField);
         						clickOn(ColumnField);
 
         						break;
@@ -5596,5 +5596,93 @@ public void relaseNumber() {
         		}
         	}
             
+            public void verifyGeneralActivationCheckboxIsNotSelected(String checkboxname ) {
+            	boolean flag = false;
+            	
+            	int index=1;
+            	  try {
+            			
+          			String [] expectedValues = checkboxname.split(",");
+          			for(String data : expectedValues) {
+          		   String ele ="Checkbox in nctype#xpath=//label[normalize-space()='" +data+ "']/..//input[@type='checkbox']";
+          		   	WebElement checkbox = findWebElement(ele);
+            		  if(checkbox.isSelected()) {
+            			  clickOn(ele);
+            			  clickOnSpecialButton("Save");
+            			  testStepPassed("Check box is selected so i am checking");  
+            			  flag=true;          			 
+            			  index++;
+            			
+            		  }
+            		  else {
+            			  testStepPassed("check box is not selected");
+            		  }
+            		  
+            		  if(flag = false) {         				
+            				testStepFailed(" Any Check box is not there "+data+"  ");
+            				
+            					}
+            				
+          			}	              		  
+                      }catch (Exception e) {
+                      testStepFailed("Any Check box is not there  ");
+                      }
+            	
+            }
+          
             
+            public void verifyDateCreatedisNotEditable(String id, String field,String actualDate) {
+        		try {
+        			WebElement e = driver.findElement(By.xpath("//input[@id='" + id + "']"));
+        			if (e.getAttribute("readonly").contains("true") || e.getAttribute("readonly") == null) {
+        				testStepPassed(field + " field is not editable  ");
+        				String expectedDate=e.getAttribute("value");
+        				if (actualDate.equalsIgnoreCase(expectedDate)) {
+        					testStepPassed(expectedDate + " Is Todays date  ");
+						} else {
+							testStepFailed(expectedDate + " Is Not Todays date  ");
+
+						}
+        			}
+        			else {
+        				testStepFailed(field + " field is editable  ");
+        			}
+        		} catch (Exception e) {
+
+        			testStepFailed(field +" field in not present");
+        		}	
+        	}
+            
+            
+            public void FillMandatoryFieldsInDiscrepancyTabPortalUser(String Quantity,String predisposition,String processcode,String referencedesignator) {
+
+        		
+            	waitForElement(quantity);
+        		typeIn(quantity,Quantity);	
+        		if(isElementPresent(Predisposition_dropdown)) {
+        			selectFromDropdown(Predisposition_dropdown,predisposition.trim());
+        			testStepPassed("Succesfully selected Predisposition");
+        		}
+        		else {
+        			testStepFailed("Failed to select predisposition");
+        		}
+        		if(isElementPresent(Processcode_dropdown)) {
+        			selectFromDropdown(Processcode_dropdown,processcode.trim());
+        			testStepPassed("Succesfully selected processcode ");
+        		}
+        		else {
+        			testStepFailed("Failed to select process code");
+        		}
+        		
+        		if(isElementDisplayed(Reference_designatr_txt)) {
+        			testStepPassed("Reference designator is displayed");
+
+        		}
+        		else {
+        			clickOnSpecialElement(Component_part_information);
+        		}
+        		waitForElement(Reference_designatr_txt);
+        		typeIn(Reference_designatr_txt,referencedesignator);
+
+        	}
 }

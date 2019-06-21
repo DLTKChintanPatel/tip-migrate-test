@@ -70,7 +70,7 @@
         <exclude name="TC011_01_Query"/>
         <exclude name="TC011_02_List"/>
         <exclude name="TC011_03_ExportLicense"/>
-        <include name="TC011_04_PartNumber_Relation"/>
+        <exclude name="TC011_04_PartNumber_Relation"/>
         <exclude name="TC011_05_LoginID_Relation"/>
         <exclude name="TC011_06_CountryCode_Relation"/>
         <exclude name="TC012_01_BusinessUnitList"/>
@@ -252,6 +252,7 @@
         <exclude name="SM_REQ_855"/>
         <exclude name="SM_REQN_1611"/>
         <exclude name="SM-TSTN-1624"/>
+        <include name="SM_REQN_1606"/>
       </methods>
     </classes>
   </test>

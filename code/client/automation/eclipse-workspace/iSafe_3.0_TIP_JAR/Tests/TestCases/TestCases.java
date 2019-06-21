@@ -6386,6 +6386,26 @@ public void SQM_35371_0432(Method method) {
 		fillAndValidateQueryDetails.logout();
 		TestEnd();
 	}
+	
+	
+	@Test(alwaysRun = true)
+	public void SM_REQN_1606(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1606 sM_REQN_1606 = new SM_REQN_1606(obj);
+		for (int i = 0; i < sM_REQN_1606.iterationCount.size(); i++) {
+			
+			sM_REQN_1606.dataRowNo = Integer.parseInt(sM_REQN_1606.iterationCount.get(i).toString());
+			sM_REQN_1606.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQN_1606.sM_REQN_1606();
+			
+		}
+		obj.testFailure = sM_REQN_1606.testFailure;
+		TestEnd();
+	}
+	
+	
 	@Test(alwaysRun = true)
 	public void autoLogin_generation(Method method) throws IOException {
 		Properties properties = new Properties();
