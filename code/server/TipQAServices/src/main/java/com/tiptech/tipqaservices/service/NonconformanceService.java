@@ -1,4 +1,4 @@
-// LINT_TAG 3870E872CF47B1E1B8BC0C7C514D446371E386D64E5F038C39B1EF3941A700A6
+// LINT_TAG D3915A84A62B09D8686B46A7D58469C0DA5A989C379EB50F5A5DD56274DDF36
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -223,6 +225,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import static java.util.Objects.isNull;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -382,6 +385,9 @@ public class NonconformanceService {
     @Autowired
     private NonconformanceLineDao nonconformanceLineDAO;
     
+    @Autowired
+    private ProgramDAO programDAO;
+        
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -3631,9 +3637,21 @@ public class NonconformanceService {
     private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, List<NcApprovals> approvalGroups, NcProcessToNextStatusRequestDTO req) throws Exception {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
-            List<NcProgramToLogin> programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode());
-            List<NcProLog> projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject());
-
+            List<NcProgramToLogin> programLogins = new ArrayList<>();
+            List<NcProLog> projectLogins = new ArrayList<>();
+            if(!isNullorEmpty(aNonconformance.getNcProgramcode())){
+              GProgramCode programCode = programDAO.getProgramRecord(aNonconformance.getNcProgramcode(), businessUnitList);
+              if(programCode != null && "T".equals(programCode.getUseProgramMrbAppr())){
+                  programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode());
+              }
+            }
+            if(!isNullorEmpty(aNonconformance.getNcProject())){
+                GContract project = contractDAO.getProject(aNonconformance.getNcProject(), businessUnitList);
+                if(project != null && "T".equals(project.getUseProjMrbAppr())){
+                   projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject()); 
+                }
+            }
+            
             if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty())
                     && programLogins.isEmpty() && projectLogins.isEmpty()) {
                 processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
@@ -3641,6 +3659,7 @@ public class NonconformanceService {
                 aNonconformance.setNcStatus("WA");
 
                 if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty() || !isNullorEmpty(req.getNcWhoResp())) {
+                    HashMap<String, NcAppr> ncApprList = new HashMap<>();
                     boolean found = false;
                     long lastAsmntOrder = 1;
                     if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
@@ -3663,8 +3682,7 @@ public class NonconformanceService {
                         ncAppr.setPresp(req.getGroupId());
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
-                        nonconformanceDAO.saveNcAppr(ncAppr);
+                        ncApprList.put(req.getGroupId(),ncAppr);
                     }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
@@ -3686,8 +3704,7 @@ public class NonconformanceService {
                             if(!isNull(approvalGroups.get(i).getAsmntOrder()) && approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder){
                                 lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
                             }
-
-                            nonconformanceDAO.saveNcAppr(ncAppr);
+                            ncApprList.put(approvalGroups.get(i).getApprovalGroup(),ncAppr);
                         }
                     }
                     for (NcProgramToLogin relation : programLogins) {
@@ -3700,8 +3717,7 @@ public class NonconformanceService {
                         ncAppr.setPresp(relation.getLoginid());
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
-                        nonconformanceDAO.saveNcAppr(ncAppr);
+                        ncApprList.put(relation.getLoginid(),ncAppr);
                     }
                     for (NcProLog relation : projectLogins) {
                         if (!found) {
@@ -3713,9 +3729,19 @@ public class NonconformanceService {
                         ncAppr.setPresp(relation.getLoginid());
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
-                        nonconformanceDAO.saveNcAppr(ncAppr);
+                        ncApprList.put(relation.getLoginid(),ncAppr);
                     }
+                    
+                    Iterator it = ncApprList.entrySet().iterator();
+                    while (it.hasNext()) {
+                        Map.Entry pair = (Map.Entry)it.next();
+                        NcAppr appr = (NcAppr) pair.getValue();
+                        if(appr.getAsmntOrder() == null){
+                            appr.setAsmntOrder(++lastAsmntOrder);
+                        }
+                        nonconformanceDAO.saveNcAppr(appr);
+                        it.remove(); 
+                    }      
                 } else {
                     if (isNull(approvalGroups) || approvalGroups.isEmpty()) {
                         NcAppr ncAppr = new NcAppr();
