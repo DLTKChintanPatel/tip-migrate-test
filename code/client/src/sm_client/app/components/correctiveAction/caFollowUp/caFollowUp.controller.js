@@ -1,4 +1,4 @@
-// LINT_TAG A8A057FA857E4D98DF85EC019F2A5AB27E1CF72D1ADCB1D290B912DFCAD143F5
+// LINT_TAG D41041ECDC392169D5924322FD7BA3211D286C370316F2CE81FA9ED36DC0B9C7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1058,11 +1058,13 @@ class CaFollowUpController extends CorrectiveActionController {
     saveFollowupAttachments ( attachmentGrp ) {
         this.caRecord.attachGrpFlw = attachmentGrp;
         this.caRecord.isFollowupAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveEffectivenessAttachments ( attachmentGrp ) {
         this.caRecord.effectAttachmentGrp = attachmentGrp;
         this.caRecord.isEffectAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     setResetVerified () {
@@ -1289,6 +1291,17 @@ class CaFollowUpController extends CorrectiveActionController {
                     this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result.data;
                     this.caRecord.isFollowupAttachmentRevised = 'T';
                 } );
+        }
+    }
+
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
         }
     }
 

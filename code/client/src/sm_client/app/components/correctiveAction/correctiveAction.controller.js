@@ -1,4 +1,4 @@
-// LINT_TAG DCED55496D8433DDF2BFF6141DD131FB2ACE49306339F40D5E37DD1FC9483B6F
+// LINT_TAG 4B84709614916ABCF9678329850EF7429AEAA45DE9D5ADC54ECCC008A40F1609
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1013,6 +1013,7 @@ class CorrectiveActionController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -2022,16 +2023,6 @@ class CorrectiveActionController extends ComponentController {
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
         console.log("parent", this.assignToTemp);
         this.scope.$broadcast( 'CA_RECORD_PROCESS', { "assignTo": this.assignToTemp } );
-    }
-
-    changeState() {
-        this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
-        if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
-        }
     }
 }
 

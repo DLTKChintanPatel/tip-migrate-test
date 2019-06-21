@@ -1,4 +1,4 @@
-// LINT_TAG D2DA8BEEA510B30E91AC28C56B08DF459798E124E6B1A4EA6CC9E45C23219430
+// LINT_TAG A7E299D1DFC4339047D81E92BFA6A7558F535A41B1B3A2A38079C730CEAF1A8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2186,6 +2186,7 @@ class NonconformanceController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

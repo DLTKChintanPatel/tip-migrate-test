@@ -1,4 +1,4 @@
-// LINT_TAG 561671DD40F14E3C77FF8CC1DAB54F13C05101546B11CCC8B8B3A56AD1552BA3
+// LINT_TAG B93D86CE35B7DDF5A17DEC964CE4908F9DECFFD6AA6929401E03C62692ECA0C2
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -790,6 +790,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.paUpdatedComments = null;
                     } else {
                         // this.domain.setNcType({});
+                        super.ncDataWasSaved();
                         super.navigateToPage('ncdiscrepancy');
                     }
                     if (this.userData.restrictSupplier) {
@@ -3797,11 +3798,14 @@ class NcIdentificationController extends NonconformanceController {
         this.continueWithoutSaving = true;
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
-            this.domain.clear();
+            if (this.ncRecord.ncsn == null) {
+                this.domain.clear();
+            }
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.$state.go(this.goingToStateWithoutSaving, {});
+            this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         }
     }
 
@@ -3813,7 +3817,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && this.ncRecord.ncsn == null && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.ncRecord.ncsn == null || this.domain.isNcUpdating) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;

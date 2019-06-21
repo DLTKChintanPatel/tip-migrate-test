@@ -1,4 +1,4 @@
-// LINT_TAG F7C2B81D1A1831B18E2DC15E12E1DA5617325A7F0C488E04B258B35C8DC4E9F9
+// LINT_TAG FE20DD8EC5184D8653148B775D6F14ADA871B8FD73C52B710095BBB3FC93513B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -804,6 +804,17 @@ class CaClosureController extends CorrectiveActionController {
     //     this.caRecord.correctPk = caRecord.correctPk;
     //     super.setHeaderInfo( this.caRecord, this.parentScope );
     // }
+
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        }
+    }
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
