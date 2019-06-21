@@ -1,4 +1,4 @@
-// LINT_TAG 35420CE3B51F03207155B54D64CA35803074398E44E33D9BCE2CDAF3603ED3A9
+// LINT_TAG F3D997AEA31A0F24730A3F1F14DF7FFC2E4627454492351F0B2E2AEC0700CF5B
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -28,6 +28,7 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
         this.domain.outToSupplierInfo = {};
+        this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
         this.loadTreeList();
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
@@ -70,7 +71,10 @@ class OutToSupplierController extends CheckOutTransactionController {
 
     openSupplierFindFormModal() {
         angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
+        let params = {
+            "mfgOnly": (this.domain.gtSetup && this.domain.gtSetup.toolMfgOnly == 'T') ? true : false
+        };
+        openSupplierFindForm(this, params);
     }
 
     supplierFindFormGridClickOK(selectedRow) {

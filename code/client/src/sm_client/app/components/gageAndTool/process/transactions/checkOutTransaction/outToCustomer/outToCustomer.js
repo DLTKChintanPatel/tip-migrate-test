@@ -1,4 +1,4 @@
-// LINT_TAG 76BA1D640AB1C4A2B177DD9A85BBBB7BBC87C98AD2CFC8C48F859F7EC22B5CEF
+// LINT_TAG 687234216A107B12374A936EE1EC4A9790B3D4334052B5388CBD0C5F64147267
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -25,6 +25,6 @@ let outToCustomer = angular.module('outtocustomer', [
             });
     })
     .directive('outtocustomer', outToCustomerComponent)
-    .factory('gtOutByEmployeeService', outToCustomerService.factory);
+    .factory('gtOutToCustomerService', outToCustomerService.factory);
 
 export default outToCustomer;

@@ -77,7 +77,7 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.transferTabIsDisabled">
-                <a id="nav_tab_checkouttransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_OUT}}" class="inner_tab wrap-lablel" ui-sref="" aria-controls="tab_disposition"
+                <a id="nav_tab_checkouttransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_OUT}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtotransfer" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].TRANSFER_OUT}}
                 </a>
@@ -97,17 +97,17 @@
         </div>
     </div> -->
     <div class="row margin-btn-rows">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <label
                 >{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkOutTransactionData()" ng-disabled="!vm.allowCheckOut()">
-                <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.vari[0].CHECK_OUT}}</button>
+                <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].TRANSFER_OUT : vm.vari[0].CHECK_OUT}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-click="vm.cancelCheckOutTransaction()" ng-disabled="!vm.allowCancelCheckOut()">
-                <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.vari[0].CANCEL_CHECK_OUT}}</button>
+                <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].CANCEL_TRANSACTION : vm.vari[0].CANCEL_CHECK_OUT}}</button>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-3" ng-if="vm.domain.screenName == 'OutToCustomer'">
             <label>{{SEND_NOTIFICATION_TO_PROGRAM}}</label><input type="checkbox" ng-model="vm.domain.outToCustomerInfo.sendNotifToProgram">
         </div>
     </div>
