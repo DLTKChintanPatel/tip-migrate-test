@@ -1,4 +1,4 @@
-// LINT_TAG 9974F2ACF2ACCC0F91F3DC8C1B576F1FDEF335B9795C2CB950D4CF93381D4BE8
+// LINT_TAG 6DB9005F497DB570AC356B196336F9766C8D433FC74F9FEF52370B39C0490BB4
 'use strict';
 
 class CheckOutTransactionService {
@@ -30,12 +30,12 @@ class CheckOutTransactionService {
         return this.dataService.getTransactionInFromCustomerList(params).then(result => result.data);
     }
 
-    checkOutTransactionToSupplier(params) {
-        return this.dataService.checkOutTransactionToSupplier(params).then(result => result.data);
+    checkOutTransactionOutToSupplier(params) {
+        return this.dataService.checkOutTransactionOutToSupplier(params).then(result => result.data);
     }
 
-    saveGtTransactionInFromCustomer(params) {
-        return this.dataService.saveGtTransactionInFromCustomer(params).then(result => result.data);
+    checkOutTransactionOutToCustomer(params) {
+        return this.dataService.checkOutTransactionOutToCustomer(params).then(result => result.data);
     }
 
     checkOutTransactionOutByEmployee(params) {

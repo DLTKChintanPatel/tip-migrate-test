@@ -1,4 +1,4 @@
-// LINT_TAG DFA24C4D58A3E8B0E424FD9740FCF411D7A60CA70CDD77E039B5A50C2E1DE4D4
+// LINT_TAG 5D4FD6F2E002B4E3B0895156E53C56D7A8D53980190AEEB9F7ED58FFE72FEDA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7212,6 +7212,14 @@ class DataService {
 
     checkOutTransactionOutByEmployee(params) {
         return this.doPut('gt/checkOutTransactionOutByEmployee', params);
+    }
+
+    checkOutTransactionOutToSupplier(params) {
+        return this.doPut('gt/checkOutTransactionOutToSupplier', params);
+    }
+
+    checkOutTransactionOutToCustomer(params) {
+        return this.doPut('gt/checkOutTransactionOutToCustomer', params);
     }
 
     getRiTransactHistList(params) {
