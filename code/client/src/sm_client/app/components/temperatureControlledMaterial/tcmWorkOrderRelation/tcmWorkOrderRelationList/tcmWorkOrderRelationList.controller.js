@@ -1,4 +1,4 @@
-// LINT_TAG 47600E74982BE758125B00E5F2E02D998ABC85C2D0CDF86609FA2FC03FBBC614
+// LINT_TAG ACDDBF819C10D7A76E75C84222E18AAE2CF80166EB90DA86FB39CA545E8B0B40
 'use strict';
 
 import $log from 'hlog';
@@ -178,6 +178,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
                     self.tcmWorkOrderRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tcmWorkOrderRowData) {
                         this.domain.currentSelectedRecord = self.tcmWorkOrderRowData;
+                        this.updateInputField();
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -201,13 +202,13 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             $log.info('onSelectionChanged', e);
             if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
                 let selectedRows = e.selectedRowKeys;
-                e.component.deselectRows(selectedRows);
+                e.component.selectRows(this.domain.currentSelectedRecord);
             }
         };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (this.domain.mode == this.enums.FROM_MODE_NEW) {
+            if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
                 return;
             }
             this.domain.currentSelectedRecord = e.data;
