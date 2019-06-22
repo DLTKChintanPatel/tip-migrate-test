@@ -1,4 +1,4 @@
-// LINT_TAG EE9D96C09FA413CDF833AEFB3545E20C9C16456342F57F56CD667877D0FBA106
+// LINT_TAG 72CDFFCACF3C12135E84D2B414273CD7CEB2DE3FF16A2128B52D116164B22609
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -28,7 +28,7 @@ class IpInspectInspectController extends IpInspectController {
         this.RIToolUsageGridGenericName = this.RI_TOOL_USAGE_GRID_GENERIC_NAME;
         this.selectedCriteria = [];
         this.selectedRowIndex = 0;
-        this.RIToolListingData = [];
+        this.reqToolListingData = [];
 
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
@@ -1236,8 +1236,49 @@ class IpInspectInspectController extends IpInspectController {
         this.criteriaToolUsageData = this.ipToolUsageData.filter( row => {
             return ( row.critCode === currRow.critCode ) && ( row.critSn === currRow.critSN ) && ( row.critType === currRow.critType );
         } );
+        this.getRequiredToolsGridList(this.selectedCriteria.critSN, this.selectedCriteria.businessUnit);
         $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
         //modal is already launched by button click.
+        this.reqToolSatisfied();
+    }
+
+    reqToolSatisfied() {
+        this.normalizeAllReqAsset();
+        if (this.criteriaToolUsageData.length > 0 && this.reqToolListingData.length > 0) {
+            this.compareToolNumAndAssetNum();
+        }
+    }
+
+    normalizeAllReqAsset() {
+        this.reqToolListingData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNum() {
+        for (let item of this.criteriaToolUsageData) {
+            let flag = false;
+            for (let item2 of this.reqToolListingData) {
+                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item);
+            }
+        }
+        return flag;
+    }
+
+    compareToolFamilyAndAssetFamily(element) {
+        for (let item of this.reqToolListingData) {
+            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F') {
+                item.req_satisfied = true;
+                break;
+            }
+        }
     }
 
     getIpToolUsageGridConfig ( lang ) {
@@ -1267,20 +1308,6 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     getRIToolListingGridConfig (self) {
-        this.RIToolListingData = [
-            {
-                id: 1,
-                assetName: 'asfdasd',
-                req_satisfied: true
-            },
-            {
-                id: false,
-                assetName: 'asfdasd',
-                req_satisfied: false
-            },
-            
-
-        ];
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getRIToolGridColumns( self.vari[0] );
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -1290,42 +1317,42 @@ class IpInspectInspectController extends IpInspectController {
                 return;
             }
             $.each(columns, function (index, col) {
-
-                 if (col.dataField === 'req_satisfied') {
-                     col.cellTemplate = (container, options) => {
-                         if(options.data.req_satisfied) {
-                         container.append(self.$compile(`<i class="glyphicon glyphicon-ok
+                if (col.dataField === 'req_satisfied') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.req_satisfied) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-ok
                          noMargin pull-right" style="color:green"></i>`)(self.scope));
-                         } else {
+                        } else {
                             container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
                             noMargin pull-right" style="color:red"></i>`)(self.scope));
-                         }
+                        }
                     };
-                 }
+                }
             });
-        }
+        };
         gridConfig.height = 300;
         return gridConfig;
     }
     getRIToolGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'assetName',
-                caption: lang.ASSET_NUMBER_ASSET_FAMILY
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
             },
             {
-                alignment: 'center',
-                dataField: 'req_satisfied',
-                caption: "Req Satisfied"
-            }];
-            return columns;
+                "alignment": 'center',
+                "dataField": 'req_satisfied',
+                "caption":   "Req Satisfied"
+            } ];
+        return columns;
     }
 
     addTool () { //Validate entered Tool Number and save.
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
             this.toolNumEntry.toolNum = angular.uppercase( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
+            this.reqToolSatisfied();
         }
     }
 
@@ -1373,6 +1400,7 @@ class IpInspectInspectController extends IpInspectController {
         let toolRow = rows[0];
         if ( toolRow ) {
             this.ipInspectService.deleteTool( toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData );
+            this.reqToolSatisfied();
         }
     }
 
@@ -2084,6 +2112,20 @@ class IpInspectInspectController extends IpInspectController {
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    getRequiredToolsGridList(critSN, businessUnit) {
+        let params = {
+            "critSn":       critSN,
+            "businessUnit": businessUnit
+        };
+        this.dataService.getIpCriteriaReqToolList(params).then(res => {
+            if (res.data.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.reqToolListingData = res.data.ipCritRequiredToolsList ? res.data.ipCritRequiredToolsList : [];
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5CB4572E14BD754D5596CA93B44606D99D1C03C309C0EA48E572D5291EC01DCA
+// LINT_TAG CF133F6AF75EDE83294F769DFB2CC2F14B61E455C5CAE417A46D3DF15463144D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1213,6 +1213,10 @@ class SpecificCriteriaController extends ComponentController {
             // },
         ];
         return columns;
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 
