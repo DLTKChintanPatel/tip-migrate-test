@@ -1,4 +1,4 @@
-// LINT_TAG 7ECFEC301FF6929A03C2C7B321757F6A61053217DEFB97EC39C730E2EA441988
+// LINT_TAG F6758F701CC51E652F02D0BF93CB08AE2AA41CAFAEF77C1CEF6D4364A644156
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -737,7 +737,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
-                this.critRecord.requiredToolsList = this.requiredToolsList;
+                this.saveRequiredToolsList = [];
+                this.requiredToolsList.forEach(item => {
+                    if (item.saveItem) {
+                        this.saveRequiredToolsList.push(item);
+                    }
+                });
+                this.critRecord.requiredToolsList = this.saveRequiredToolsList;
                 this.specificcriteriadomain.modifiedCritRecord = this.critRecord;
             } else {
                 this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord ? this.specificcriteriadomain.modifiedCritRecord : null;
@@ -1192,6 +1198,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             let NewRecord = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
+            NewRecord.saveItem = true;
             this.requiredToolsList.push(angular.copy(NewRecord));
             this.customEditField.assetName = '';
             this.assetRecordType = '';
@@ -1202,6 +1209,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.requiredToolsEdit = false;
             this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
             this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
         }
 
         this.cancelEdit();
