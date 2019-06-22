@@ -5277,12 +5277,12 @@ public class TestCases {
 		TestStart(method.getName());
 		SM_REQN_1599 SM_REQN_1599 = new SM_REQN_1599(obj);
 		SM_REQN_1599.login();
-			for (int i = 0; i < SM_REQN_1599.iterationCount.size(); i++) {
-			
-				SM_REQN_1599.dataRowNo = Integer.parseInt(SM_REQN_1599.iterationCount.get(i).toString());
-				SM_REQN_1599.testStepInfo(
-					"################################DataSet: " + (i + 1) + "################################");
-				SM_REQN_1599.sM_REQN_1599();
+		for (int i = 0; i < SM_REQN_1599.iterationCount.size(); i++) {
+		
+			SM_REQN_1599.dataRowNo = Integer.parseInt(SM_REQN_1599.iterationCount.get(i).toString());
+			SM_REQN_1599.testStepInfo(
+				"################################DataSet: " + (i + 1) + "################################");
+			SM_REQN_1599.sM_REQN_1599();
 		}
 		obj.testFailure = SM_REQN_1599.testFailure;
 		SM_REQN_1599.logout();
@@ -6423,11 +6423,36 @@ public void SQM_35371_0432(Method method) {
 		
 		
 		
+		
 
 obj.testFailure = ag.testFailure;
 ag.logout();
 TestEnd();
 }	
+	/***
+	 * The Application shall not allow any portal user NC access if the PS module Menu Item access is set to "N"
+	 * ReqNumber SM_REQN_1591
+	 * new implementation 20-06-2019
+	 * 
+	 * @param method
+	 */
+	@Test(alwaysRun = true)
+	public void TC_NC_1591(Method method) {
+
+		TestStart(method.getName());
+		SM_REQN_1591 sM_REQN_1591 = new SM_REQN_1591(obj);
+		sM_REQN_1591.login();
+		for (int i = 0; i < sM_REQN_1591.iterationCount.size(); i++) {
+			
+			sM_REQN_1591.dataRowNo = Integer.parseInt(sM_REQN_1591.iterationCount.get(i).toString());
+			sM_REQN_1591.testStepInfo(
+					"################################DataSet: " + (i + 1) + "################################");
+			sM_REQN_1591.sM_REQN_1591();
+		}
+		obj.testFailure = sM_REQN_1591.testFailure;
+		sM_REQN_1591.logout();
+		TestEnd();
+	}
 
 
 private void TestEnd() {		

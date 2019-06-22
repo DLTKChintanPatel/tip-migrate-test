@@ -5246,22 +5246,27 @@ try {
 		}
 
 	}
-
+	
+	/***
+	 * Verify if the desired tab is present or not under module dropdown.
+	 * 
+	 * @param tabName (The tab which is targeted to verify under module dropdown.)
+	 */
 	public void verifySideTabNotPresent(String tabName) {
-		try {
-			String lnk_sideTab = "Side tab#xpath=//span[contains(text(),'" + tabName + "')]";
+		try {			
+			expandModuleTab();
+			String lnk_sideTab = "Side tab#xpath=//span[text()='" + tabName + "']";
 			if (!isElementPresent(lnk_sideTab)) {
 				testStepPassed("The " + tabName + " is not present");
 			} else {
 				testStepFailed("The " + tabName + " is present");
-
+				
 			}
+		
 		}
-
-		catch (Exception e) {
-			e.printStackTrace();
+		catch(Exception e) {
+			testStepFailed("Tab is not found properly. " +e.getMessage());
 		}
-
 	}
 
 	public void clickonAttachmentButton(String id) {

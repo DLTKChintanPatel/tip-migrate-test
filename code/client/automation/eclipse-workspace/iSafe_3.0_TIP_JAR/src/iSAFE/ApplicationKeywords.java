@@ -1248,4 +1248,30 @@ public void scrolltoGivenData(String objectLocator) {
 
 }
 
+/***
+ * This method will expand the Module dropdown
+ *
+ */
+
+public void expandModuleTab() {
+	boolean flag = true;
+	try {
+		String lnk_sideTab = "Side tab#xpath=//span[text()='Access Control']";
+		String module_drpdwn = "module dropdown#xpath=//div[@id='headingTwo']//span[text()='Modules\u00a0'] | //div[@id='headingTwo']//span[text()='Modules']";
+		if(isElementDisplayed(lnk_sideTab)) {
+			testStepInfo("Old Side Panel UI");
+			flag = false;
+		}
+		if(flag == true) {
+			testStepInfo("NEW Side Panel Module UI Filter");
+			clickOn(module_drpdwn);
+			
+		}
+		testStepPassed("The Side Panel Module Dropdown is expanded.");
+	}
+	catch(Exception e) {
+		testStepFailed("Tab is not found properly. " +e.getMessage());
+	}
+}
+
 }
