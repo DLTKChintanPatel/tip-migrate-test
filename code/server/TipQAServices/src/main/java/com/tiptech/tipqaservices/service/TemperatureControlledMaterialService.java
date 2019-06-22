@@ -1,4 +1,4 @@
-// LINT_TAG CB5C0B666037B74C9911176340B2005994F21906644EDE7111BB842AD871DA79
+// LINT_TAG 6E52464BD89F7CAC6DB4FB926DBF9592C2D1CFA8046CF60E8FDBD90AB55D2024
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -360,6 +360,9 @@ public class TemperatureControlledMaterialService {
                 Long outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                 Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0: inventoryRecord.getRemainingRoomMinutes();
                 remainingRoomMinutes = remainingRoomMinutes - outTime;
+                if(remainingRoomMinutes < 0L) {
+                    remainingRoomMinutes = 0L;
+                }
                 inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                 transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                 TcmInventoryHist inventoryHist = new TcmInventoryHist();

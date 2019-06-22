@@ -7972,3 +7972,4 @@ CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW = A CA Record is Required for the Criteri
 PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE = A Pass/Fail value is required on one or more Criteria (%1%). Do you wish to continue?
 PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW = A Pass/Fail value is required on one or more Criteria (%1%) before the Audit can be completed.
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE = The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration. Do you wish to continue?
+PLEASE_SELECT_A_WORK_ORDER_BEFORE_CONTINUING = Please select a work order before continuing.
