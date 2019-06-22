@@ -1,4 +1,4 @@
-// LINT_TAG 1463B39939BF148F8ECF314A46A79BED16835696AD0E201736BD8AD1909B7F4C
+// LINT_TAG CB5C0B666037B74C9911176340B2005994F21906644EDE7111BB842AD871DA79
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -172,7 +172,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
             }
         }
@@ -306,7 +306,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
             }
         }
